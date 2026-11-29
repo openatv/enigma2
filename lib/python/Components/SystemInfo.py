@@ -726,7 +726,7 @@ BoxInfo.setItem("ImageBackup", not BoxInfo.getItem("dFlash") and not BoxInfo.get
 BoxInfo.setMutableItem("SeekStatePlay", False)
 BoxInfo.setMutableItem("StatePlayPause", False)
 BoxInfo.setMutableItem("StandbyState", False)
-BoxInfo.setMutableItem("FastChannelChange", False)
+BoxInfo.setMutableItem("FastChannelChange", exists("/proc/stb/frontend/fbc/fcc"))
 BoxInfo.setMutableItem("FCCactive", False)
 
 BoxInfo.setItem("CommonInterface", eDVBCIInterfaces.getInstance().getNumOfSlots())

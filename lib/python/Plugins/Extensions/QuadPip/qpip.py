@@ -705,7 +705,7 @@ class QuadPipScreen(Screen, FocusShowHide):
 		self.qpipChannelList = quad_pip_channel_list_instance
 
 		self.oldFccEnable = False
-		self.oldMinitvEanble = False
+		self.oldMinitvEnable = False
 
 		self.onLayoutFinish.append(self.layoutButtons)
 		self.onLayoutFinish.append(self.layoutFinishedCB)
@@ -757,6 +757,7 @@ class QuadPipScreen(Screen, FocusShowHide):
 			return
 
 		self.onClose.append(self.__onClose)
+		self.session.onShutdown.append(self.leaveOnShutdown)
 
 		if self.session.pipshown:  # try to disable pip
 			self.session.pipshown = False
@@ -784,6 +785,8 @@ class QuadPipScreen(Screen, FocusShowHide):
 			self.playLastChannel()
 
 	def __onClose(self):
+		if self.leaveOnShutdown in self.session.onShutdown:
+			self.session.onShutdown.remove(self.leaveOnShutdown)
 		self.disableQuadPip()
 		setDecoderMode("normal")
 
@@ -795,6 +798,15 @@ class QuadPipScreen(Screen, FocusShowHide):
 
 		self.qpipChannelList.saveAll()
 		self.session.nav.playService(self.oldService)
+
+	def leaveOnShutdown(self):
+		self.disableQuadPip()
+		setDecoderMode("normal")
+		if BoxInfo.getItem("FastChannelChange", False) and self.oldFccEnable:
+			config.plugins.fccsetup.activate.value = True
+		if BoxInfo.getItem("MiniTV", False):
+			self.enableMiniTV()
+		self.qpipChannelList.saveAll()
 
 	def getChannelPosMap(self, w, h):
 		rectMap = {}
@@ -1060,15 +1072,15 @@ class QuadPipScreen(Screen, FocusShowHide):
 
 	def disableMiniTV(self):
 		try:
-			self.oldMinitvEanble = config.plugins.minitv.enable.value
-			if self.oldMinitvEanble:
+			self.oldMinitvEnable = config.plugins.minitv.enable.value
+			if self.oldMinitvEnable:
 				config.plugins.minitv.enable.value = False
 		except Exception:
-			self.oldFccEnable = False
+			self.oldMinitvEnable = False
 
 	def enableMiniTV(self):
-		if self.oldMinitvEanble:
+		if self.oldMinitvEnable:
 			try:
-				config.plugins.minitv.enable.value = self.oldMinitvEanble
+				config.plugins.minitv.enable.value = self.oldMinitvEnable
 			except Exception:
 				pass
