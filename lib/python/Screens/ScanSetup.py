@@ -885,7 +885,9 @@ class ScanSetup(ConfigListScreen, Screen, CableTransponderSearchSupport, Terrest
 				else:
 					self.scan_ter.system.value = eDVBFrontendParametersTerrestrial.System_DVB_T
 				if self.ter_channel_input and self.scan_input_as.value == "channel":
-					self.scan_ter.frequency.floatint = channel2frequency(self.scan_ter.channel.value, self.ter_tnumber) // 1000
+					frequency = channel2frequency(self.scan_ter.channel.value, self.ter_tnumber)
+					if frequency:
+						self.scan_ter.frequency.floatint = frequency // 1000
 					self.list.append((_("Channel"), self.scan_ter.channel))
 				else:
 					channel = getChannelNumber(self.scan_ter.frequency.floatint * 1000, self.ter_tnumber)
@@ -1618,7 +1620,11 @@ class ScanSetup(ConfigListScreen, Screen, CableTransponderSearchSupport, Terrest
 		elif nim.isCompatible("DVB-T"):
 			if self.scan_typeterrestrial.value == "single_transponder":
 				if self.scan_input_as.value == "channel":
-					frequency = int(channel2frequency(self.scan_ter.channel.value, self.ter_tnumber))
+					frequency = channel2frequency(self.scan_ter.channel.value, self.ter_tnumber)
+					if not frequency:
+						self.session.open(MessageBox, _("Channel %d is not a valid channel!") % self.scan_ter.channel.value, MessageBox.TYPE_ERROR)
+						return
+					frequency = int(frequency)
 				else:
 					frequency = self.scan_ter.frequency.floatint * 1000
 				self.addTerTransponder(tlist,
