@@ -347,15 +347,13 @@ class RestoreMenu(Screen, ProtectedScreen):
 		self.checkSummary()
 
 	def fill_list(self):
-		self.flist = []
 		self.path = getBackupPath()
-		if not exists(self.path):
-			makedirs(self.path)
-		for file in listdir(self.path):
-			if file.endswith(".tar.gz"):
-				self.flist.append(file)
-				self.entry = True
-		self.flist.sort(reverse=True)
+		try:
+			self.flist = sorted([x for x in listdir(self.path) if x.endswith(".tar.gz")], reverse=True)
+		except OSError as err:
+			self.flist = []
+			print(f"[BackupRestore] Error {err.errno}: Unable to read backup directory '{self.path}'!  ({err.strerror})")
+		self.entry = bool(self.flist)
 		self["filelist"].l.setList(self.flist)
 
 	def KeyOk(self):
