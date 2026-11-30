@@ -1142,6 +1142,12 @@ void eDVBScan::channelDone()
 									t2transponder.frequency = (*freq) * 10;
 									ePtr<eDVBFrontendParameters> feparm = new eDVBFrontendParameters;
 									feparm->setDVBT(t2transponder);
+									if (ns.get() == 0) // T2-only NIT entries have no terrestrial delivery descriptor
+									{
+										unsigned long hash = 0;
+										feparm->getHash(hash);
+										ns = buildNamespace(onid, tsid, hash);
+									}
 									addChannelToScan(feparm);
 								}
 							}
