@@ -988,11 +988,13 @@ class SeekBar(Screen):
 			if not self.seek:
 				print("[InfoBarGenerics] SeekBar: The current service does not support seeking!")
 				self.close()
+				return
 			if self.seek.isCurrentlySeekable() in (1, 3) and serviceReference.type == 1:  # 0=Not seek-able, 1=Blu-ray, 3=Fully seek-able. Type == 1 solves an issue in GStreamer where all media is always seek-able!
 				self.seekable = True
 		else:
 			print("[InfoBarGenerics] SeekBar: There is no current service so there is nothing to seek!")
 			self.close()
+			return
 		self.length = self.seek.getLength()[1] if serviceReference.getPath() else None
 		self.eventTracker = ServiceEventTracker(screen=self, eventmap={
 			iPlayableService.evEOF: self.endOfFile
