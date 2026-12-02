@@ -1159,10 +1159,6 @@ void eDVBScan::channelDone()
 									addChannelToScan(feparm);
 								}
 							}
-							// Short T2 descriptor (e.g. UK) has no cells/frequencies, so ns is still 0.
-							// Without subnetwork_terrestrial the frequency is unknown and ns stays 0.
-							if (ns.get() == 0 && eSimpleConfig::getBool("config.usage.subnetwork_terrestrial", true))
-								ns = buildNamespace(onid, tsid, 0xEEEE0000);
 						}
 						break;
 					}
@@ -1176,6 +1172,17 @@ void eDVBScan::channelDone()
 						SCAN_eDebug("[eDVBScan] descr<%x>", (*desc)->getTag());
 						break;
 					}
+				}
+				// The LCNs must use the same namespace as the services, which get it from the tuned mux.
+				// The NIT frequency can differ slightly from the tuned one or be missing (short T2 descriptor).
+				if (system == iDVBFrontend::feTerrestrial || system == iDVBFrontend::feCable)
+				{
+					unsigned long curhash = 0;
+					m_ch_current->getHash(curhash);
+					if (tsid == m_pat_tsid)
+						ns = buildNamespace(onid, tsid, curhash);
+					else if (ns.get() == 0 && eSimpleConfig::getBool(system == iDVBFrontend::feCable ? "config.usage.subnetwork_cable" : "config.usage.subnetwork_terrestrial", true))
+						ns = buildNamespace(onid, tsid, curhash & 0xFFFF0000); // frequency is not part of the namespace
 				}
 				// we do this after the main loop because we absolutely need the namespace
 				eDVBChannelID chid = eDVBChannelID(ns, tsid, onid);
