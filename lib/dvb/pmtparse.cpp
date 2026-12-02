@@ -334,9 +334,13 @@ int eDVBPMTParser::getProgramInfo(program &program)
 									audio.type = audioStream::atAC3;
 									break;
 								case 0x42535344: // == 'BSSD' (LPCM)
-									isaudio = 1;
-									audio.type = audioStream::atLPCM;
+									if (audio.type != audioStream::atAC3 && audio.type != audioStream::atDDP && audio.type != audioStream::atDTS)
+									{
+										isaudio = 1;
+										audio.type = audioStream::atLPCM;
+									}
 									break;
+
 								case 0x44524131: /*DRA is "DRA1"*/
 									isaudio = 1;
 									audio.type = audioStream::atDRA;
