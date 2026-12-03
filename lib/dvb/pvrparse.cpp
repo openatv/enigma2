@@ -6,7 +6,10 @@
 #include <sys/stat.h>
 #include <fcntl.h>
 #include <byteswap.h>
-#include <sys/mman.h>
+#include <cerrno>
+#include <cstring>
+#include <new>
+#include <unistd.h>
 
 #ifndef BYTE_ORDER
 #	error no byte order defined!
@@ -15,8 +18,7 @@
 #ifndef PAGESIZE
 #	define PAGESIZE 4096
 #endif
-#define ROUND_TO_PAGESIZE(value) ((value) & 0xFFFFF000)
-#define MAPSIZE (PAGESIZE*8)
+#define STRUCTURE_CACHE_SIZE (PAGESIZE*8)
 
 eMPEGStreamInformation::eMPEGStreamInformation():
 	m_structure_read_fd(-1),
@@ -48,11 +50,7 @@ void eMPEGStreamInformation::close()
 {
 	if (m_structure_read_fd >= 0)
 	{
-		if (m_structure_cache != nullptr && m_structure_cache != MAP_FAILED)
-		{
-			//eDebug("[eMPEGStreamInformation] {%d} close - unmap %p size %d", gettid(), m_structure_cache, m_structure_cache_entries * 16);
-			::munmap(m_structure_cache, m_structure_cache_entries * 16);
-		}
+		delete[] m_structure_cache;
 		m_structure_cache = nullptr;
 		::close(m_structure_read_fd);
 		m_structure_cache_entries = 0;
@@ -415,58 +413,46 @@ int eMPEGStreamInformation::moveCache(int index)
 	return loadCache(index);
 }
 
-// Page size is 4k, entry size is 16. To round it down, (((value*16)/PAGESIZE)*PAGESIZE)/16
-
 int eMPEGStreamInformation::loadCache(int index)
 {
-	//eDebug("[eMPEGStreamInformation::loadCache] index=%d", index);
-	if (m_structure_cache != nullptr && m_structure_cache != MAP_FAILED)
-	{
-		//eDebug("[eMPEGStreamInformation] munmap %p size %d index %d", m_structure_cache, m_structure_cache_entries * entry_size, m_cache_index);
-		::munmap(m_structure_cache, m_structure_cache_entries * entry_size);
-	}
-	m_structure_cache = nullptr;
 	m_structure_cache_entries = 0;
 	m_cache_index = -1;
 
-	off_t where = ROUND_TO_PAGESIZE(index * entry_size);
-	off_t until = ::lseek(m_structure_read_fd, 0, SEEK_END);
-	size_t bytes;
-	if (where + MAPSIZE <= until)
-	{
-		bytes = MAPSIZE;
-	}
-	else
-	{
-		if (index * entry_size >= until)
-		{
-			eDebug("[eMPEGStreamInformation] index %d is past EOF", index);
-			return 0;
-		}
-		bytes = (size_t)(until - where);
-		if (bytes == 0)
-		{
-			eDebug("[eMPEGStreamInformation] mmap file is empty");
-			return 0;
-		}
-	}
-	//eDebug("[eMPEGStreamInformation] mmap offset=%lld size %d", where, bytes);
-	m_structure_cache = (unsigned long long*) ::mmap(nullptr, bytes, PROT_READ, MAP_SHARED, m_structure_read_fd, where);
-	if (m_structure_cache == MAP_FAILED)
-	{
-		eDebug("[eMPEGStreamInformation] failed to mmap cache: %m");
-		m_structure_cache = nullptr;
-		m_cache_index = -1;
-		m_structure_cache_entries = 0;
+	// A file-backed mapping can raise SIGBUS on a disk error or truncation.
+	// Read into a reusable buffer so the caller can handle the failure instead.
+	const off_t position = static_cast<off_t>(index) * entry_size;
+	const off_t where = position - position % PAGESIZE;
+	const off_t end = ::lseek(m_structure_read_fd, 0, SEEK_END);
+	if (end < 0)
 		return -1;
+	if (index < 0 || end - position < entry_size)
+		return 0;
+
+	if (!m_structure_cache)
+	{
+		m_structure_cache = new (std::nothrow) unsigned long long[STRUCTURE_CACHE_SIZE / sizeof(unsigned long long)];
+		if (!m_structure_cache)
+			return -1;
 	}
-	/* Hint to kernel: we will scan this sequentially */
-	::madvise(m_structure_cache, bytes, MADV_SEQUENTIAL);
-	m_cache_index = (int)(where / entry_size);
-	//eDebug("[eMPEGStreamInformation] cache index %d starts at %d (%lld) bytes: %d", index, m_cache_index, where, bytes);
-	int num = (int)bytes / entry_size;
-	m_structure_cache_entries = num;
-	return num;
+
+	const size_t bytes = end - where < STRUCTURE_CACHE_SIZE ? end - where : STRUCTURE_CACHE_SIZE;
+	size_t done = 0;
+	while (done < bytes)
+	{
+		ssize_t n = ::pread(m_structure_read_fd, reinterpret_cast<char*>(m_structure_cache) + done, bytes - done, where + done);
+		if (n < 0 && errno == EINTR)
+			continue;
+		if (n <= 0)
+		{
+			eDebug("[eMPEGStreamInformation] Cannot read structure index: %s", n ? strerror(errno) : "unexpected EOF");
+			return -1;
+		}
+		done += n;
+	}
+	m_structure_file_entries = end / entry_size;
+	m_cache_index = where / entry_size;
+	m_structure_cache_entries = bytes / entry_size;
+	return m_structure_cache_entries;
 }
 
 int eMPEGStreamInformation::getStructureEntryFirst(off_t &offset, unsigned long long &data)
@@ -488,12 +474,10 @@ int eMPEGStreamInformation::getStructureEntryFirst(off_t &offset, unsigned long 
 			eDebug("[eMPEGStreamInformation] getStructureEntryFirst failed because file size is zero");
 			return -1;
 		}
-		m_structure_file_entries = l;
-
 		/* do a binary search */
 		int count = l;
 		int i = 0;
-		const int structure_cache_size = MAPSIZE / entry_size;
+		const int structure_cache_size = STRUCTURE_CACHE_SIZE / entry_size;
 		while (count > (structure_cache_size/4))
 		{
 			int step = count >> 1;
@@ -524,7 +508,7 @@ int eMPEGStreamInformation::getStructureEntryFirst(off_t &offset, unsigned long 
 		}
 		if (i < 0)
 			i = 0;
-		int num = moveCache(i);
+		int num = loadCache(i);
 		if (num <= 0)
 			return -1;
 		if ((num < structure_cache_size) && (structureCacheOffset(num - 1) <= offset))
@@ -577,7 +561,7 @@ int eMPEGStreamInformation::getStructureEntryNext(off_t &offset, unsigned long l
 		if (delta < 0)
 		{
 			// When moving backwards, take a bigger step back (but we will probably be moving forward later...)
-			const int structure_cache_size = MAPSIZE / entry_size;
+			const int structure_cache_size = STRUCTURE_CACHE_SIZE / entry_size;
 			where = next - structure_cache_size/2;
 			if (where < 0)
 				where = 0;
@@ -593,6 +577,8 @@ int eMPEGStreamInformation::getStructureEntryNext(off_t &offset, unsigned long l
 			return -1;
 		}
 		index = next - m_cache_index;
+		if (index < 0 || index >= num)
+			return -1;
 		//eDebug("[eMPEGStreamInformation] getStructureEntryNext Moved outside cache, next=%d delta=%d cache=%d index=+%d", next, delta, m_cache_index, index);
 	}
 	offset = structureCacheOffset(index);
