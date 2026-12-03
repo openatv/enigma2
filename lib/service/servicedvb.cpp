@@ -1112,11 +1112,10 @@ RESULT eDVBServiceList::startQuery()
 
 	if (!m_parent.path.empty())
 	{
-		eDVBChannelQuery::compile(q, m_parent.path);
-		if (!q)
+		if (eDVBChannelQuery::compile(q, m_parent.path) || !q)
 		{
 			eDebug("[eDVBServiceList] compile query failed");
-			return err;
+			return -1;
 		}
 	}
 

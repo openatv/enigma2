@@ -3265,9 +3265,19 @@ int eDVBDBListQuery::compareLessEqual(const eServiceReferenceDVB &a, const eServ
 	return aa < bb;
 }
 
+static std::string childQuerySuffix(const std::string &path)
+{
+	// A bare FROM clause has no filter to combine with the child filter.
+	std::string filter = path.substr(0, path.find("FROM"));
+	if (filter.find_first_not_of(' ') == std::string::npos)
+		return " ";
+	return " && " + filter;
+}
+
 eDVBDBSatellitesQuery::eDVBDBSatellitesQuery(eDVBDB *db, const eServiceReference &source, eDVBChannelQuery *query)
 	:eDVBDBListQuery(db, source, query)
 {
+	const std::string suffix = childQuerySuffix(source.path);
 	std::set<unsigned int> found;
 	for (std::map<eServiceReferenceDVB, ePtr<eDVBService> >::iterator it(m_db->m_services.begin());
 		it != m_db->m_services.end(); ++it)
@@ -3282,29 +3292,14 @@ eDVBDBSatellitesQuery::eDVBDBSatellitesQuery(eDVBDB *db, const eServiceReference
 				eServiceReferenceDVB ref;
 				ref.setDVBNamespace(dvbnamespace);
 				ref.flags=eServiceReference::flagDirectory;
-				char buf[128];
-				snprintf(buf, sizeof(buf), "(satellitePosition == %d) && ", dvbnamespace>>16);
-
-				ref.path=buf+source.path;
-				unsigned int pos=ref.path.find("FROM");
-				ref.path.erase(pos);
-				ref.path+="ORDER BY name";
-				// eDebug("[eDVBDB] ref.path now '%s'.", ref.path.c_str());
+				const std::string satellite = "(satellitePosition == " + std::to_string(dvbnamespace >> 16) + ")";
+				ref.path = satellite + suffix + "ORDER BY name";
 				m_list.push_back(ref);
 
-				ref.path=buf+source.path;
-				pos=ref.path.find("FROM");
-				ref.path.erase(pos+5);
-				ref.path+="PROVIDERS ORDER BY name";
-				// eDebug("[eDVBDB] ref.path now '%s'.", ref.path.c_str());
+				ref.path = satellite + suffix + "FROM PROVIDERS ORDER BY name";
 				m_list.push_back(ref);
 
-				snprintf(buf, sizeof(buf), "(satellitePosition == %d) && (flags == %d) && ", dvbnamespace>>16, eDVBService::dxNewFound);
-				ref.path=buf+source.path;
-				pos=ref.path.find("FROM");
-				ref.path.erase(pos);
-				ref.path+="ORDER BY name";
-				// eDebug("[eDVBDB] ref.path now '%s'.", ref.path.c_str());
+				ref.path = satellite + " && (flags == " + std::to_string(eDVBService::dxNewFound) + ")" + suffix + "ORDER BY name";
 				m_list.push_back(ref);
 			}
 		}
@@ -3315,6 +3310,7 @@ eDVBDBSatellitesQuery::eDVBDBSatellitesQuery(eDVBDB *db, const eServiceReference
 eDVBDBProvidersQuery::eDVBDBProvidersQuery(eDVBDB *db, const eServiceReference &source, eDVBChannelQuery *query)
 	:eDVBDBListQuery(db, source, query)
 {
+	const std::string suffix = childQuerySuffix(source.path);
 	std::set<std::string> found;
 	for (std::map<eServiceReferenceDVB, ePtr<eDVBService> >::iterator it(m_db->m_services.begin());
 		it != m_db->m_services.end(); ++it)
@@ -3327,15 +3323,9 @@ eDVBDBProvidersQuery::eDVBDBProvidersQuery(eDVBDB *db, const eServiceReference &
 			{
 				found.insert(std::string(provider_name));
 				eServiceReferenceDVB ref;
-				char buf[64];
 				ref.name=provider_name;
-				snprintf(buf, sizeof(buf), "(provider == \"%s\") && ", provider_name);
-				ref.path=buf+source.path;
-				unsigned int pos = ref.path.find("FROM");
+				ref.path = "(provider == \"" + ref.name + "\")" + suffix + "ORDER BY name";
 				ref.flags=eServiceReference::flagDirectory;
-				ref.path.erase(pos);
-				ref.path+="ORDER BY name";
-				// eDebug("[eDVBDB] ref.path now '%s'.", ref.path.c_str());
 				m_list.push_back(ref);
 			}
 		}
@@ -3371,7 +3361,7 @@ RESULT parseExpression(ePtr<eDVBChannelQuery> &res, std::list<std::string>::cons
 	std::list<std::string>::const_iterator end_of_exp;
 
 	if (begin == end)
-		return 0;
+		return -1;
 
 	if (*begin == "(")
 	{
@@ -3500,6 +3490,7 @@ RESULT parseExpression(ePtr<eDVBChannelQuery> &res, std::list<std::string>::cons
 
 RESULT eDVBChannelQuery::compile(ePtr<eDVBChannelQuery> &res, std::string query)
 {
+	res = 0;
 	std::list<std::string> tokens;
 
 	std::string current_token;
@@ -3515,7 +3506,7 @@ RESULT eDVBChannelQuery::compile(ePtr<eDVBChannelQuery> &res, std::string query)
 		++i;
 
 		int issplit = !!strchr(splitchars, c);
-		int isaln = isalnum(c);
+		int isaln = isalnum(static_cast<unsigned char>(c)) != 0;
 		int iswhite = c == ' ';
 		int isquot = c == '\"';
 
@@ -3558,6 +3549,8 @@ RESULT eDVBChannelQuery::compile(ePtr<eDVBChannelQuery> &res, std::string query)
 			if (it != tokens.end() && *it == "BY")
 			{
 				tokens.erase(it++);
+				if (it == tokens.end())
+					return -1;
 				sort = decodeType(*it);
 				tokens.erase(it++);
 			} else
@@ -3569,6 +3562,8 @@ RESULT eDVBChannelQuery::compile(ePtr<eDVBChannelQuery> &res, std::string query)
 			if (it != tokens.end() && *it == "BOUQUET")
 			{
 				tokens.erase(it++);
+				if (it == tokens.end())
+					return -1;
 				bouquet_name = *it;
 				tokens.erase(it++);
 			}
@@ -3578,8 +3573,8 @@ RESULT eDVBChannelQuery::compile(ePtr<eDVBChannelQuery> &res, std::string query)
 				tokens.erase(it++);
 			else
 			{
-				eDebug("[eDVBChannelQuery] Error: 'FROM %s' is not valid!", (*it).c_str());
-				tokens.erase(it++);
+				eDebug("[eDVBChannelQuery] Error: Invalid FROM clause.");
+				return -1;
 			}
 		}
 		else
@@ -3595,25 +3590,22 @@ RESULT eDVBChannelQuery::compile(ePtr<eDVBChannelQuery> &res, std::string query)
 
 	// eDebug("[eDVBChannelQuery] Sort by %d.", sort);
 
-		/* now we recursivly parse that. */
-	int r = parseExpression(res, tokens.begin(), tokens.end());
-
-		/* we have an empty (but valid!) expression */
-	if (!r && !res)
+	// Only the top-level filter may be empty (e.g. FROM BOUQUET).
+	if (tokens.empty())
 	{
 		res = new eDVBChannelQuery();
 		res->m_inverse = 0;
 		res->m_type = eDVBChannelQuery::tAny;
 	}
-
-	if (res)
+	else if (parseExpression(res, tokens.begin(), tokens.end()))
 	{
-		res->m_sort = sort;
-		res->m_bouquet_name = bouquet_name;
+		res = 0;
+		return -1;
 	}
 
-	// eDebug("[eDVBChannelQuery] Return %d.", r);
-	return r;
+	res->m_sort = sort;
+	res->m_bouquet_name = bouquet_name;
+	return 0;
 }
 
 DEFINE_REF(eDVBChannelQuery);
