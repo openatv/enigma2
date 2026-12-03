@@ -212,11 +212,7 @@ void e2avahi_networkservicebrowser_try_register_all() {
 /* Friend of eNetworkServiceBrowser. */
 void e2avahi_networkservicebrowser_reset_all() {
 	for (NetworkServiceBrowserList::iterator it = networkservice_browsers.begin(); it != networkservice_browsers.end(); ++it) {
-		for (std::map<std::string, AvahiServiceBrowser*>::iterator b = (*it)->m_browsers.begin(); b != (*it)->m_browsers.end(); ++b) {
-			if (b->second)
-				avahi_service_browser_free(b->second);
-		}
-		(*it)->m_browsers.clear();
+		(*it)->resetBrowsers();
 		/* Keep m_instances/m_allForNow as-is - they'll be superseded once the
 		 * client reconnects and browsing resumes, same "stale until refreshed"
 		 * approach the Python-side registry uses (see doc section 4.3). */
@@ -230,6 +226,7 @@ void e2avahi_networkservicebrowser_reset_all() {
 void e2avahi_networkservicebrowser_clear_all() {
 	for (NetworkServiceBrowserList::iterator it = networkservice_browsers.begin(); it != networkservice_browsers.end(); ++it) {
 		(*it)->m_browsers.clear();
+		(*it)->m_resolvers.clear();
 		(*it)->m_instances.clear();
 		(*it)->m_allForNow.clear();
 	}
@@ -449,15 +446,23 @@ void eNetworkServiceBrowser::start() {
 	}
 }
 
-void eNetworkServiceBrowser::stop() {
-	if (!m_started)
-		return;
-	m_restartTimer->stop();
+void eNetworkServiceBrowser::resetBrowsers() {
+	/* Resolvers have their own lifetime and keep this as callback userdata. */
+	for (const auto& entry : m_resolvers)
+		avahi_service_resolver_free(entry.first);
+	m_resolvers.clear();
 	for (std::map<std::string, AvahiServiceBrowser*>::iterator it = m_browsers.begin(); it != m_browsers.end(); ++it) {
 		if (it->second)
 			avahi_service_browser_free(it->second);
 	}
 	m_browsers.clear();
+}
+
+void eNetworkServiceBrowser::stop() {
+	if (!m_started)
+		return;
+	m_restartTimer->stop();
+	resetBrowsers();
 	m_instances.clear();
 	m_allForNow.clear();
 	m_failed = false;
@@ -509,13 +514,17 @@ eNetworkServiceBrowser::InstanceKey eNetworkServiceBrowser::makeKey(int interfac
 
 void eNetworkServiceBrowser::avahiBrowserCallback(AvahiServiceBrowser* browser, AvahiIfIndex iface, AvahiProtocol proto, AvahiBrowserEvent event, const char* name, const char* type,
 												  const char* domain, AvahiLookupResultFlags flags, void* userdata) {
-	((eNetworkServiceBrowser*)userdata)->handleBrowserEvent(browser, (int)iface, (int)proto, event, name, type, domain, flags);
+	ePtr<eNetworkServiceBrowser> self = static_cast<eNetworkServiceBrowser*>(userdata);
+	self->handleBrowserEvent(browser, (int)iface, (int)proto, event, name, type, domain, flags);
 }
 
 void eNetworkServiceBrowser::avahiResolverCallback(AvahiServiceResolver* resolver, AvahiIfIndex iface, AvahiProtocol proto, AvahiResolverEvent event, const char* name, const char* type,
 												   const char* domain, const char* hostName, const AvahiAddress* address, uint16_t port, AvahiStringList* txt, AvahiLookupResultFlags flags,
 												   void* userdata) {
-	((eNetworkServiceBrowser*)userdata)->handleResolverEvent((int)iface, (int)proto, event, name, type, domain, hostName, address, port, txt, flags);
+	/* changed() can stop the search and release the last Python reference. */
+	ePtr<eNetworkServiceBrowser> self = static_cast<eNetworkServiceBrowser*>(userdata);
+	self->m_resolvers.erase(resolver);
+	self->handleResolverEvent((int)iface, (int)proto, event, name, type, domain, hostName, address, port, txt, flags);
 	avahi_service_resolver_free(resolver);
 }
 
@@ -551,11 +560,19 @@ void eNetworkServiceBrowser::handleBrowserEvent(AvahiServiceBrowser* browser, in
 				break;
 			}
 			avahiDebug("[eNetworkServiceBrowser] Resolving '%s' of type '%s' on ifindex=%d proto=%s", name, type, interfaceIndex, protocol == AVAHI_PROTO_INET6 ? "inet6" : "inet");
-			avahi_service_resolver_new(avahi_client, (AvahiIfIndex)interfaceIndex, (AvahiProtocol)protocol, name, type, domain, AVAHI_PROTO_UNSPEC, (AvahiLookupFlags)0, avahiResolverCallback, this);
+			if (auto* resolver = avahi_service_resolver_new(avahi_client, (AvahiIfIndex)interfaceIndex, (AvahiProtocol)protocol, name, type, domain, AVAHI_PROTO_UNSPEC, (AvahiLookupFlags)0, avahiResolverCallback, this))
+				m_resolvers.emplace(resolver, makeKey(interfaceIndex, protocol, name, type, domain));
 			break;
 		case AVAHI_BROWSER_REMOVE: {
 			avahiDebug("[eNetworkServiceBrowser] REMOVE '%s' of type '%s' in domain '%s'", name, type, domain);
 			InstanceKey key = makeKey(interfaceIndex, protocol, name, type, domain);
+			for (auto it = m_resolvers.begin(); it != m_resolvers.end();) {
+				if (it->second == key) {
+					avahi_service_resolver_free(it->first);
+					it = m_resolvers.erase(it);
+				} else
+					++it;
+			}
 			m_instances.erase(key);
 			changed();
 			break;
