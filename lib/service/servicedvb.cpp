@@ -2335,6 +2335,17 @@ RESULT eDVBServicePlay::stop()
 
 	stopTimeshift(); /* in case time shift was enabled, remove buffer etc. */
 
+	// A stopped service can outlive its demux. Release the subtitle readers
+	// before the demux is reused, without clearing the cached track selection.
+	m_subtitle_sync_timer->stop();
+	m_new_dvb_subtitle_page_connection = 0;
+	m_new_subtitle_stream_connection = 0;
+	m_new_subtitle_page_connection = 0;
+	m_subtitle_parser = 0;
+	m_teletext_parser = 0;
+	m_dvb_subtitle_pages.clear();
+	m_subtitle_pages.clear();
+
 	cleanupSoftwareDescrambling();
 
 	m_service_handler_timeshift.free();
@@ -4840,6 +4851,9 @@ void eDVBServicePlay::cutlistToCuesheet()
 
 RESULT eDVBServicePlay::enableSubtitles(iSubtitleUser *user, SubtitleTrack &track)
 {
+	if (!m_subtitle_parser && !m_teletext_parser)
+		return -1;
+
 	if (m_subtitle_widget)
 		disableSubtitles();
 
