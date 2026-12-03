@@ -36,14 +36,16 @@ def getDefaultPiconPath():
 
 
 def getPiconPath(mode=None):
-	if config.picon.mode.value:
+	try:
+		if not config.picon.mode.value:
+			return None
 		if mode not in ("channelselection", "infobar"):
 			mode = "infobar"
 		modeValue = getattr(config.picon, mode).value
 		path = getattr(config.picon, f"set{modeValue}").path.value
-		if isdir(path):
-			return path
-	return None
+	except AttributeError:
+		return None
+	return path if isdir(path) else None
 
 
 def initPiconPaths():
@@ -90,7 +92,10 @@ def onPartitionChange(why, part):
 
 
 def findPicon(serviceName, mode=None):
-	key = mode if config.picon.mode.value else None
+	try:
+		key = mode if config.picon.mode.value else None
+	except AttributeError:
+		key = None  # Use the single-path cache when the Picon configuration is incomplete.
 	cachedPath = piconPathCache.get(key)
 	if cachedPath is not None:
 		pngname = join(cachedPath, f"{serviceName}.png")

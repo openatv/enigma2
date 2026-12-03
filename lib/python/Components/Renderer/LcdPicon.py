@@ -23,11 +23,13 @@ def resetLcdPiconPath():
 
 
 def getPiconPath():
-	if config.picon.mode.value:
+	try:
+		if not config.picon.mode.value:
+			return None
 		path = getattr(config.picon, f"set{config.picon.display.value}").path.value
-		if isdir(path):
-			return path
-	return None
+	except AttributeError:
+		return None
+	return path if isdir(path) else None
 
 
 def initLcdPiconPaths():
