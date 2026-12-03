@@ -4201,8 +4201,20 @@ void eDVBServicePlay::setCutList(ePyObject list)
 			eDebug("[eDVBServicePlay] cutlist entries need to be (pts, type)-tuples (%d %d)", PyLong_Check(ppts), PyLong_Check(ptype));
 			continue;
 		}
-		pts_t pts = PyLong_AsLongLong(ppts);
-		int type = PyLong_AsLong(ptype);
+		int overflow;
+		pts_t pts = PyLong_AsLongLongAndOverflow(ppts, &overflow);
+		if (overflow)
+		{
+			eWarning("[eDVBServicePlay] ignoring cutlist entry %d with an invalid position", i);
+			continue;
+		}
+		long typeValue = PyLong_AsLongAndOverflow(ptype, &overflow);
+		if (overflow || typeValue < 0 || typeValue >= 256)
+		{
+			eWarning("[eDVBServicePlay] ignoring cutlist entry %d with an invalid type", i);
+			continue;
+		}
+		int type = static_cast<int>(typeValue);
 		m_cue_entries.insert(cueEntry(pts, type));
 		eDebug("[eDVBServicePlay] adding %08llx, %d", pts, type);
 	}
