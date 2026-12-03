@@ -1,7 +1,7 @@
 from dataclasses import dataclass
 from ipaddress import ip_address
 from os import rename
-from os.path import exists
+from os.path import exists, join
 from re import IGNORECASE, compile
 
 from enigma import eTimer, gRGB
@@ -1153,6 +1153,7 @@ class NetworkWiFiScan(Screen):
 		self.scanning = False
 		self.accessPoints: dict[str, ScanResult] = {}
 		self.onLayoutFinish.append(self.layoutFinished)
+		self.onClose.append(self.stopScan)
 
 	def layoutFinished(self):
 		self["list"].enableAutoNavigation(False)
@@ -1167,25 +1168,26 @@ class NetworkWiFiScan(Screen):
 			else:
 				self.close(accessPoint)
 
-	def keyClose(self):
-		if self.console:
+	def stopScan(self):
+		if self.scanning:
+			self.scanning = False
 			self.console.killAll()
+
+	def keyClose(self):
 		self.close(None)
 
 	def closeRecursive(self):
-		if self.console:
-			self.console.killAll()
 		self.close(True)
 
 	def keyStartScan(self):
 		def ifUpCallback(results=None, retVal=0, extraArgs=None):
-			def iwScanCallback(results=None, retVal=0, extraArgs=None):
-				self.console.ePopen((iwBin, iwBin, "dev", self.adapter, "scan"), callback=lambda results, rv, ea=None: scanFinishedCallback(results, self.parseIwScan))
+			def scanCallback(results=None, retVal=0, extraArgs=None):
+				if getattr(self, "scanning", False):
+					self.console.ePopen(command, callback=scanFinishedCallback)
 
-			def iwlistScanCallback(results=None, retVal=0, extraArgs=None):
-				self.console.ePopen((iwListBin, iwListBin, self.adapter, "scanning"), callback=lambda results, rv, ea=None: scanFinishedCallback(results, self.parseIwlist))
-
-			def scanFinishedCallback(results, parser):
+			def scanFinishedCallback(results, retVal, extraArgs=None):
+				if not getattr(self, "scanning", False):
+					return
 				self.scanning = False
 				if isinstance(results, bytes):
 					results = results.decode("UTF-8", errors="replace")
@@ -1216,8 +1218,16 @@ class NetworkWiFiScan(Screen):
 					self["list"].setList([])
 					self["description"].setText(_("No networks found."))
 
+			# Screen.doClose() clears the attributes before delayed console callbacks run.
+			if not getattr(self, "scanning", False):
+				return
 			# iw needs nl80211, drivers without cfg80211 only answer wireless extensions.
-			scanCallback = iwScanCallback if exists(f"/sys/class/net/{self.adapter}/phy80211") else iwlistScanCallback
+			if exists(join("/sys/class/net", self.adapter, "phy80211")):
+				command = (iwBin, iwBin, "dev", self.adapter, "scan")
+				parser = self.parseIwScan
+			else:
+				command = (iwListBin, iwListBin, self.adapter, "scanning")
+				parser = self.parseIwlist
 			if not networkManager.wpaSupplicantRunning(self.adapter) and self.adapterObj.isBroadcomWl:
 				self.console.ePopen((wlBin, wlBin, "up"), callback=scanCallback)
 			else:
