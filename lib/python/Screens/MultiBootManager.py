@@ -678,7 +678,7 @@ class KexecSlotManager(Setup):
 					return (data[MOUNT_MOUNTPOINT], status, data)
 			return None
 
-		if deviceId:
+		if deviceId in self.deviceData:
 			print(f"[KexecSlotManager] deviceSelectionCallback DEBUG: deviceId={deviceId}.")
 			self.kexecSlotManagerDevice = deviceId
 			locations = self.kexecSlotManagerLocation.getSelectionList()
@@ -933,14 +933,14 @@ class GPTSlotManager(Setup):
 	def showDeviceSelection(self):
 		def readDevicesCallback():
 			choiceList = [(_("Cancel"), "")]
-			for deviceData in self.deviceData.items():
-				choiceList.append((f"{deviceData[1]} ({deviceData[0]})", 1))
+			for deviceID, (path, name) in self.deviceData.items():
+				choiceList.append((f"{name} ({path})", deviceID))
 			self.session.openWithCallback(self.deviceSelectionCallback, MessageBox, text=_("Please select the device or Cancel to cancel the selection."), list=choiceList, windowTitle=self.getTitle())
 
 		self.readDevices(readDevicesCallback)
 
 	def deviceSelectionCallback(self, selection):
-		if selection:
+		if selection in self.deviceData:
 			print(f"[GPTSlotManager] deviceSelectionCallback DEBUG: selection={selection}.")
 			self.GPTSlotManagerDevice = selection
 			locations = self.GPTSlotManagerLocation.getSelectionList()
@@ -984,7 +984,7 @@ class GPTSlotManager(Setup):
 					displayname = name
 					break
 
-			self.deviceData[1] = (devbase, displayname)
+			self.deviceData[base] = (devbase, displayname)
 			self.updateStatus()
 			if callback and callable(callback):
 				callback()
@@ -1238,7 +1238,7 @@ class ChkrootSlotManager(Setup):
 		self.readDevices(readDevicesCallback)
 
 	def deviceSelectionCallback(self, selection):
-		if not selection:
+		if selection not in self.deviceData:
 			return
 
 		print(f"[ChkrootSlotManager] deviceSelectionCallback: selected device ID = {selection}")
@@ -1622,7 +1622,7 @@ class NativeSlotManager(Setup):
 		self.readDevices(readDevicesCallback)
 
 	def deviceSelectionCallback(self, selection):
-		if not selection:
+		if selection not in self.deviceData:
 			return
 		print(f"[NativeSlotManager] Selected device ID '{selection}'.")
 		self.NativeSlotManagerDevice = selection
@@ -1823,7 +1823,7 @@ class UBISlotManager(Setup):
 		self.readDevices(readDevicesCallback)
 
 	def deviceSelectionCallback(self, selection):
-		if not selection:
+		if selection not in self.deviceData:
 			return
 
 		print(f"[UBISlotManager] deviceSelectionCallback: selected device ID = {selection}")
