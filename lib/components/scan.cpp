@@ -30,8 +30,10 @@ void eComponentScan::scanEvent(int evt)
 			} else
 			{
 				m_scan->insertInto(db);
-				db->flush();
-				eDebug("[eComponentScan] scan done!");
+				if (db->flush() != 0)
+					m_failed = 4;
+				else
+					eDebug("[eComponentScan] scan done!");
 			}
 			break;
 		}

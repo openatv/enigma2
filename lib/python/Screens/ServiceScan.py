@@ -32,7 +32,8 @@ class ServiceScan(Screen):
 		0: _("Problem starting scan"),
 		1: _("Problem while scanning"),
 		2: _("No resource manager"),
-		3: _("No channel list")
+		3: _("No channel list"),
+		4: _("Could not save the channel list. Check the free space in internal storage.")
 	}
 
 	def __init__(self, session, scanList, updateBouquets=False):

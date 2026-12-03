@@ -1028,17 +1028,33 @@ static std::string encode(const std::string s)
 	return res;
 }
 
-void eDVBDB::saveServicelist(const char *file)
+static bool commitServiceFile(CFile &file, const std::string &filename)
+{
+	const std::string tempFilename = filename + ".writing";
+	// Buffered writes can fail as late as flush or close when the flash is full.
+	if (!ferror(file) && fflush(file) == 0 && fsync(fileno(file)) == 0 && file.close() == 0 && rename(tempFilename.c_str(), filename.c_str()) == 0)
+		return true;
+	eWarning("[eDVBDB] Couldn't save '%s' (%m)", filename.c_str());
+	file.close();
+	unlink(tempFilename.c_str());
+	return false;
+}
+
+RESULT eDVBDB::writeServicelist(const std::string &filename)
 {
 	if(m_debug)
 		eDebug("[eDVBDB] Saving lame channel db.");
-	std::string filename = file;
 
-	CFile f((filename + ".writing").c_str(), "w");
+	CFile f(filename + ".writing", "w");
 	int channels=0, services=0;
 	if (!f)
-		eFatal("[eDVBDB] couldn't save lame channel db!");
-	CFile g((filename + "5.writing").c_str(), "w");
+	{
+		eWarning("[eDVBDB] Couldn't open '%s.writing' (%m)", filename.c_str());
+		return -1;
+	}
+	CFile g(filename + "5.writing", "w");
+	if (!g)
+		eWarning("[eDVBDB] Couldn't open '%s5.writing' (%m)", filename.c_str());
 
 	fprintf(f, "eDVB services /4/\n");
 	fprintf(f, "transponders\n");
@@ -1257,19 +1273,30 @@ void eDVBDB::saveServicelist(const char *file)
 	if (g)
 		fprintf(g, "# done. %d channels and %d services\n", channels, services);
 
-	if(m_debug)
-		eDebug("[eDVBDB] Saved %d channels and %d services.", channels, services);
-	f.sync();
-	rename((filename + ".writing").c_str(), filename.c_str());
-	if (g) {
-		g.sync();
-		rename((filename + "5.writing").c_str(), (filename + "5").c_str());
+	if (!commitServiceFile(f, filename))
+	{
+		if (g)
+		{
+			g.close();
+			unlink((filename + "5.writing").c_str());
+		}
+		return -1;
 	}
+	if (g)
+		commitServiceFile(g, filename + "5");
+	if (m_debug)
+		eDebug("[eDVBDB] Saved %d channels and %d services.", channels, services);
+	return 0;
+}
+
+void eDVBDB::saveServicelist(const char *file)
+{
+	writeServicelist(file);
 }
 
 void eDVBDB::saveServicelist()
 {
-	saveServicelist(eEnv::resolve("${sysconfdir}/enigma2/lamedb").c_str());
+	flush();
 }
 
 void eDVBDB::saveIptvServicelist()
@@ -2933,8 +2960,7 @@ RESULT eDVBDB::getService(const eServiceReferenceDVB &reference, ePtr<eDVBServic
 
 RESULT eDVBDB::flush()
 {
-	saveServicelist();
-	return 0;
+	return writeServicelist(eEnv::resolve("${sysconfdir}/enigma2/lamedb"));
 }
 
 RESULT eDVBDB::getBouquet(const eServiceReference &ref, eBouquet* &bouquet)
