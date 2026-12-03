@@ -72,6 +72,7 @@ class eNetworkServiceBrowser : public sigc::trackable, public iObject {
 	std::map<InstanceKey, Instance> m_instances;
 	std::vector<std::string> m_serviceTypes;
 	std::map<std::string, AvahiServiceBrowser*> m_browsers;
+	std::map<AvahiServiceResolver*, InstanceKey> m_resolvers;
 	std::map<std::string, bool> m_allForNow;
 	bool m_started;
 	bool m_failed;
@@ -81,6 +82,7 @@ class eNetworkServiceBrowser : public sigc::trackable, public iObject {
 	static InstanceKey makeKey(int interfaceIndex, int protocol, const char* name, const char* type, const char* domain);
 
 	void tryRegister(const std::string& serviceType);
+	void resetBrowsers();
 	void handleBrowserEvent(AvahiServiceBrowser* browser, int interfaceIndex, int protocol, AvahiBrowserEvent event, const char* name, const char* type, const char* domain,
 							AvahiLookupResultFlags flags);
 	void handleResolverEvent(int interfaceIndex, int protocol, AvahiResolverEvent event, const char* name, const char* type, const char* domain, const char* hostName, const AvahiAddress* address,
