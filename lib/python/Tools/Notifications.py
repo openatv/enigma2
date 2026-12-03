@@ -166,7 +166,11 @@ class NotificationCenter:
 		callback = self.modalCallback
 		self.modalCallback = None
 		if callback and callable(callback):
-			callback(*retval)
+			if self.session.dialog_stack and not self.session.in_exec:
+				# The answer may open a screen while the previous dialog is closing.
+				self.session.pendingCallbacks.append((callback, retval, None))
+			else:
+				callback(*retval)
 		if self.modalQueue:
 			self.nextModalTimer.start(500, True)
 
