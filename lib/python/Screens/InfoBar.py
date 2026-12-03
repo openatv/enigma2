@@ -483,8 +483,10 @@ class MoviePlayer(InfoBarAspectSelection, InfoBarSimpleEventView, InfoBarBase, I
 
 	def __init__(self, session, service, slist=None, lastservice=None, fromMovieSelection=True):
 		Screen.__init__(self, session, enableHelp=True)
-		movieListStyles.refreshChoices()
-		self.skinName = movieListStyles.getProviderScreenNames([config.movielist.playerStyle.value, "MoviePlayer"] if config.movielist.playerStyle.value else ["MoviePlayer"])
+		# Derived players need their own skin and plugin-specific widgets.
+		if self.skinName == "MoviePlayer":
+			movieListStyles.refreshChoices()
+			self.skinName = movieListStyles.getProviderScreenNames([config.movielist.playerStyle.value, "MoviePlayer"] if config.movielist.playerStyle.value else ["MoviePlayer"])
 		self.movieInformation = MovieInformation(self)
 		self.movieFileActions = MoviePlayerFileActions(self)
 		self.pts_pvrStateDialog = ""
