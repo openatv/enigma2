@@ -722,6 +722,8 @@ class KexecSlotManager(Setup):
 						return token[len(mode):]
 				return None
 
+			if not hasattr(self, "session"):
+				return
 			print(f"[KexecSlotManager] readDevicesCallback DEBUG: retVal={retVal}, output='{output}'.")
 			lines = [line for line in output.splitlines() if "UUID=\"" in line and ("/dev/sd" in line or "/dev/cf" in line) and "TYPE=\"ext" in line]
 			self.deviceData = {}
@@ -1273,6 +1275,8 @@ class ChkrootSlotManager(Setup):
 						return token[len(mode):]
 				return None
 
+			if not hasattr(self, "session"):
+				return
 			print(f"[ChkrootSlotManager] readDevicesCallback DEBUG: retVal={retVal}, output='{output}'.")
 			mtdblack = BoxInfo.getItem("mtdblack") or ""
 			blacklist = mtdblack.strip().split()
@@ -1678,6 +1682,8 @@ class NativeSlotManager(Setup):
 
 	def readDevices(self, callback=None):
 		def readDevicesCallback(output=None, retVal=None, extraArgs=None):
+			if not hasattr(self, "session"):
+				return
 			print(f"[NativeSlotManager] readDevicesCallback DEBUG: retVal={retVal}, output='{output}'.")
 			mtdblack = BoxInfo.getItem("mtdblack") or ""
 			blacklist = {self.diskPath(device if device.startswith("/dev/") else f"/dev/{device}") for device in mtdblack.strip().split()}
@@ -1858,6 +1864,8 @@ class UBISlotManager(Setup):
 						return token[len(mode):]
 				return None
 
+			if not hasattr(self, "session"):
+				return
 			print(f"[UBISlotManager] readDevicesCallback DEBUG: retVal={retVal}, output='{output}'.")
 			mtdblack = BoxInfo.getItem("mtdblack") or ""
 			blacklist = mtdblack.strip().split()
