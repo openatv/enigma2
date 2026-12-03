@@ -1,8 +1,9 @@
+from errno import ENOSPC
 from glob import glob
 from os import chdir, makedirs, remove
-from os.path import dirname, exists, isfile, join
+from os.path import dirname, exists, getsize, isfile, join
 from re import S, compile
-from shutil import copy2, rmtree
+from shutil import copy2, disk_usage, rmtree
 from sys import modules
 from tarfile import open as taropen
 from time import localtime, strftime, time
@@ -74,8 +75,11 @@ def installPUSettings(name, link, date):
 				with ZipFile(tempZip) as zipData:
 					zipData.extractall(tempUnzipDir)
 #				system("unzip -q %s -d %s" % (tempZip, tempUnzipDir))
+			except OSError:
+				raise
 			except Exception as err:
 				print(f"ERROR unzip listE2.zip: {err}")
+				return False
 			if not exists(tempSettingsDir):
 				makedirs(tempSettingsDir, 0o755, exist_ok=True)
 				try:
@@ -83,9 +87,12 @@ def installPUSettings(name, link, date):
 					with ZipFile(zipfilename) as zipData:
 						zipData.extractall(tempSettingsDir)
 					#system("unzip -q %s/*.zip -d  %s" % (tempUnzipDir, tempSettingsDir))
+				except OSError:
+					raise
 				except Exception as err:
 					print(f"ERROR unzip {name}.zip: {err}")
-		return False
+					return False
+		return isfile(join(tempSettingsDir, "lamedb"))
 
 	settingsDir = join(Directory, "Settings", "enigma2")
 	tempDir = join(Directory, "Settings", "tmp")
@@ -107,7 +114,7 @@ def installPUSettings(name, link, date):
 			if isfile(file):
 				tar.add(file)
 #	system("tar -czvf %s/%s_enigma2settingsbackup.tar.gz -C / /etc/enigma2/*.tv /etc/enigma2/*.radio /etc/enigma2/lamedb" % (settingsDir, tt))
-	if not downloadPUSetting(link):
+	if downloadPUSetting(link):
 		def getRemoveList():
 			removeList = []
 			inhaltfile = join(tempSettingsDir, "inhalt.lst")
@@ -116,11 +123,14 @@ def installPUSettings(name, link, date):
 					data = f.read()
 				removeList = data.splitlines()
 			return [join("/etc/enigma2/", file) for file in removeList]
+		newFiles = glob(join(tempSettingsDir, "*.tv")) + glob(join(tempSettingsDir, "*.radio")) + [join(tempSettingsDir, "lamedb")]
+		if sum(getsize(x) for x in newFiles) > disk_usage("/etc/enigma2").free:
+			raise OSError(ENOSPC, "Not enough space for the new channel list")
 		for file in getRemoveList() + glob("/etc/enigma2/*.del") + ["/etc/enigma2/lamedb"]:
 			if isfile(file):
 				remove(file)
 		# copy new settings
-		for file in glob(f"{tempSettingsDir}/*.tv") + glob(f"{tempSettingsDir}/*.radio") + [f"{tempSettingsDir}/lamedb"]:
+		for file in newFiles:
 			copy2(file, "/etc/enigma2/")
 		# remove /tmp folder
 		if exists(tempDir):
@@ -143,7 +153,15 @@ class PUCheckTimer:
 			self.timerSetting(True)
 
 	def startDownload(self, name, link, date):
-		if installPUSettings(name, link, date):
+		message = _("Error Download Setting")
+		try:
+			installed = installPUSettings(name, link, date)
+		except OSError as err:
+			print(f"[Programmlisten-Updater] Failed to install '{name}': {err}")
+			if err.errno == ENOSPC:
+				message = _("Not enough free space to install the channel list. Please free up space and try again.")
+			installed = False
+		if installed:
 			# save new name/date
 			config.pud.autocheck.value = True
 			config.pud.lastdate.value = date
@@ -154,7 +172,7 @@ class PUCheckTimer:
 			eDVBDB.getInstance().reloadBouquets()
 			self.session.open(MessageBox, _("New Setting DXAndy ") + name + _(" of ") + date + _(" updated"), MessageBox.TYPE_INFO, timeout=15)
 		else:
-			self.session.open(MessageBox, _("Error Download Setting"), MessageBox.TYPE_ERROR, timeout=15)
+			self.session.open(MessageBox, message, MessageBox.TYPE_ERROR, timeout=15)
 
 	def stopTimer(self):
 		self.UpdateTimer.stop()
@@ -432,8 +450,6 @@ class PUMainScreen(Screen):
 		self.session.openWithCallback(keyOkCallback, MessageBox, _("Selected settings list:\n\nSetting: %s\nDate: %s\n\nDo you want to install this settinglist?") % (self.name, self.date), MessageBox.TYPE_YESNO)
 
 	def showInfo(self):
-		if not exists(self.settingsDir):
-			makedirs(self.settingsDir, 0o755, exist_ok=True)
 		if config.pud.autocheck.value:
 			self["update"].setText(_("update") if config.pud.just_update.value else _("enabled"))
 		else:
