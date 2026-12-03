@@ -6,7 +6,6 @@ from Components.Element import cached
 from Components.NimManager import nimmanager
 from Components.Converter.Converter import Converter
 import Screens.InfoBar
-from Tools.Directories import fileExists
 from Tools.Transponder import ConvertToHumanReadable, getChannelNumber
 
 
@@ -102,9 +101,13 @@ class ServiceName(Converter):
 						else:
 							text = info.getInfoString(iServiceInformation.sServiceref)
 							path = text and eServiceReference(text).getPath()
-							if path and fileExists(f"{path}.meta"):
-								with open(f"{path}.meta") as fd:
-									text = fd.readline().strip()
+							if path:
+								try:
+									# Only the first line contains the service reference.
+									with open(f"{path}.meta", "rb") as fd:
+										text = fd.readline().decode("utf-8").strip() or text
+								except (OSError, UnicodeDecodeError):
+									pass  # Keep the playback reference if the metadata is unavailable.
 				case self.NAME | self.NAME_EVENT | self.NAME_ONLY:
 					name = service and info.getName(service)
 					if name is None:
