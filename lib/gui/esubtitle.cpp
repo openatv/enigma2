@@ -7,6 +7,17 @@
 
 std::map<eSubtitleWidget::subfont_t, eSubtitleWidget::eSubtitleStyle> eSubtitleWidget::subtitleStyles;
 
+static eRect subtitleTextRegion(const eRect &area)
+{
+	// Bottom alignment can extend descenders below the layout box. Keep the
+	// outline and this extra space in both the paint and erase region.
+	const int width = getDesktop(0)->size().width();
+	const int margin = eSubtitleSettings::subtitle_borderwidth * width / 1280 + 1;
+	const int fontSize = eSubtitleSettings::subtitle_fontsize * width / 1280;
+	return eRect(area.left() - margin, area.top() - margin,
+		area.width() + 2 * margin, area.height() + 2 * margin + fontSize / 2);
+}
+
 eSubtitleWidget::eSubtitleWidget(eWidget *parent)
 	: eWidget(parent), m_hide_subtitles_timer(eTimer::create(eApp))
 {
@@ -78,7 +89,7 @@ void eSubtitleWidget::setPage(const eDVBTeletextSubtitlePage &p)
 			area.setTop(size().height() - height - lowerborder);
 			area.setWidth(width);
 			area.setHeight(height);
-			m_visible_region |= area;
+			m_visible_region |= subtitleTextRegion(area);
 		}
 		else
 		{
@@ -110,7 +121,7 @@ void eSubtitleWidget::setPage(const eDVBTeletextSubtitlePage &p)
 				area.setTop(size_per_element * m_page.m_elements[i].m_source_line);
 				area.setWidth(width);
 				area.setHeight(size_per_element * 2); // teletext subtitles are double height only even lines are used
-				m_visible_region |= area;
+				m_visible_region |= subtitleTextRegion(area);
 			}
 		}
 	}
@@ -224,7 +235,7 @@ void eSubtitleWidget::setPage(const ePangoSubtitlePage &p)
 		area.setTop(size_per_element * element + startY - lowerborder);
 		area.setWidth(width);
 		area.setHeight(size_per_element);
-		m_visible_region |= area;
+		m_visible_region |= subtitleTextRegion(area);
 	}
 
 	m_hide_subtitles_timer->start(m_pango_page.m_timeout, true);
@@ -275,9 +286,12 @@ int eSubtitleWidget::event(int event, void *data, void *data2)
 
 		getStyle(style);
 		eWidget::event(event, data, data2);
-		int borderwidth = eSubtitleSettings::subtitle_borderwidth * getDesktop(0)->size().width() / 1280;
+		const int borderwidth = eSubtitleSettings::subtitle_borderwidth * getDesktop(0)->size().width() / 1280;
 		int fontsize = eSubtitleSettings::subtitle_fontsize * getDesktop(0)->size().width() / 1280;
 		int bcktrans = eSubtitleSettings::subtitles_backtrans;
+		const bool textPage = !m_pixmap && (m_page_ok || m_pango_page_ok);
+		if (textPage)
+			painter.clip(m_visible_region);
 
 		if (m_pixmap)
 		{
@@ -297,7 +311,7 @@ int eSubtitleWidget::event(int event, void *data, void *data2)
 				eDVBTeletextSubtitlePageElement &element = m_page.m_elements[i];
 				if (!element.m_text.empty())
 				{
-					eRect &area = element.m_area;
+					eRect area = element.m_area;
 					if (bcktrans != 255)
 					{
 						ePtr<eTextPara> para = new eTextPara(area);
@@ -324,13 +338,12 @@ int eSubtitleWidget::event(int event, void *data, void *data2)
 						}
 						painter.setForegroundColor(gRGB(0, 0, 0, bcktrans));
 						painter.fill(bbox);
-						borderwidth = 0;
 					}
 					if (!subtitleStyles[Subtitle_TTX].have_foreground_color)
 						painter.setForegroundColor(element.m_color);
 					else
 						painter.setForegroundColor(subtitleStyles[Subtitle_TTX].foreground_color);
-					painter.renderText(area, element.m_text, gPainter::RT_WRAP | gPainter::RT_VALIGN_BOTTOM | eSubtitleSettings::subtitle_alignment_flag, subtitleStyles[Subtitle_TTX].border_color, borderwidth);
+					painter.renderText(area, element.m_text, gPainter::RT_WRAP | gPainter::RT_VALIGN_BOTTOM | eSubtitleSettings::subtitle_alignment_flag, subtitleStyles[Subtitle_TTX].border_color, bcktrans == 255 ? borderwidth : 0);
 				}
 			}
 		}
@@ -394,7 +407,7 @@ int eSubtitleWidget::event(int event, void *data, void *data2)
 				}
 				subtitleStyles[face].font->pointSize = fontsize;
 				painter.setFont(subtitleStyles[face].font);
-				eRect &area = element.m_area;
+				eRect area = element.m_area;
 				if (bcktrans != 255)
 				{
 					ePtr<eTextPara> para = new eTextPara(area);
@@ -416,13 +429,12 @@ int eSubtitleWidget::event(int event, void *data, void *data2)
 					area.setTop(area.top() - borderwidth);
 					painter.setForegroundColor(gRGB(0, 0, 0, bcktrans));
 					painter.fill(bbox);
-					borderwidth = 0;
 				}
 				if (!subtitleStyles[face].have_foreground_color && element.m_have_color)
 					painter.setForegroundColor(element.m_color);
 				else
 					painter.setForegroundColor(subtitleStyles[face].foreground_color);
-				painter.renderText(area, text, gPainter::RT_WRAP | gPainter::RT_VALIGN_BOTTOM | eSubtitleSettings::subtitle_alignment_flag, subtitleStyles[face].border_color, borderwidth);
+				painter.renderText(area, text, gPainter::RT_WRAP | gPainter::RT_VALIGN_BOTTOM | eSubtitleSettings::subtitle_alignment_flag, subtitleStyles[face].border_color, bcktrans == 255 ? borderwidth : 0);
 			}
 		}
 		else if (m_dvb_page_ok)
@@ -434,6 +446,8 @@ int eSubtitleWidget::event(int event, void *data, void *data2)
 				painter.blitScale(it->m_pixmap, r);
 			}
 		}
+		if (textPage)
+			painter.clippop();
 		return 0;
 	}
 	default:
