@@ -1,5 +1,6 @@
 from os import listdir
 from os.path import isdir, isfile
+from sys import modules
 
 from enigma import eActionMap, eServiceReference
 
@@ -169,6 +170,17 @@ for button in BUTTON_SETUP_KEYS:
 	setattr(config.misc.ButtonSetup, button[1], ConfigText(default=button[2]))
 
 
+def _getYouTubeTVLauncher():
+	# Inspect the loaded plugin without importing Chromium while building the hotkey list.
+	plugin = modules.get("Plugins.Extensions.Chromium.plugin")
+	if plugin is not None and isPluginInstalled("Chromium"):
+		for name in ("vod2", "start_youtubetv_main"):
+			launcher = getattr(plugin, name, None)
+			if callable(launcher):
+				return launcher
+	return None
+
+
 def getButtonSetupFunctions():
 	textSetup = _("Setup")
 	textEPG = _("EPG")
@@ -308,7 +320,7 @@ def getButtonSetupFunctions():
 		ButtonSetupFunctions.append((_("Kodi MediaCenter"), "Kodi/", textPlugins))
 	if isPluginInstalled("BluetoothSetup"):
 		ButtonSetupFunctions.append((_("Bluetooth Setup"), "Bluetooth/", textPlugins))
-	if isPluginInstalled("Chromium"):
+	if _getYouTubeTVLauncher():
 		ButtonSetupFunctions.append((_("Youtube TV"), "YoutubeTV/", textPlugins))
 	ButtonSetupFunctions.append((_("Reload Skin"), "ReloadSkin/", textSetup))
 	return ButtonSetupFunctions
@@ -721,9 +733,9 @@ class InfoBarButtonSetup():
 					from Plugins.SystemPlugins.BluetoothSetup.plugin import BluetoothSetup
 					self.session.open(BluetoothSetup)
 			elif selected[0] == "YoutubeTV":
-				if isPluginInstalled("Chromium"):
-					from Plugins.Extensions.Chromium.plugin import start_youtubetv_main
-					start_youtubetv_main(self.session)
+				launcher = _getYouTubeTVLauncher()
+				if launcher:
+					launcher(self.session)
 			elif selected[0] == "ReloadSkin":
 				from Screens.ChannelSelection import ChannelSelection
 				from skin import reloadSkins
