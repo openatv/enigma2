@@ -641,7 +641,7 @@ class HdmiCec:
 		self.devices = {}
 		self.tv_vendor = CEC_VENDOR_UNKNOWN
 		self.audio_system_present = False
-		self.system_audio_mode = False
+		self.system_audio_mode = None
 		self.local_vendor_id = CEC_VENDOR_ENIGMA2_STB
 
 		if config.hdmicec.enabled.value:
@@ -974,13 +974,18 @@ class HdmiCec:
 			]
 			self.requestSystemAudioMode()
 
+	def getVolumeDestination(self):
+		# Fall back to device detection only until System Audio Mode is reported.
+		useAudioSystem = self.audio_system_present if self.system_audio_mode is None else self.system_audio_mode
+		return 5 if useAudioSystem else 0
+
 	def updateVolumeForwardingState(self, announce=False, persist=True):
 		if not config.hdmicec.enabled.value or not config.hdmicec.volume_forwarding.value:
 			self.volumeForwardingEnabled = False
 			if persist:
 				self._clearVolumeForwardingState()
 			return
-		self.volumeForwardingDestination = 5 if self.audio_system_present or self.system_audio_mode else 0
+		self.volumeForwardingDestination = self.getVolumeDestination()
 		if self.volumeForwardingDestination == 0 and self.tv_vendor == CEC_VENDOR_LG:
 			self.volumeForwardingEnabled = False
 			if persist:
@@ -1039,7 +1044,6 @@ class HdmiCec:
 			device["type"] = device_type
 			if address == 5 or device_type == 5:
 				self.audio_system_present = True
-				self.volumeForwardingDestination = 5
 				self.updateVolumeForwardingState(config.hdmicec.volume_forwarding.value)
 				self.scheduleSystemAudioModeRequest()
 				if physical is not None and self.isUpstreamPath(physical, eHdmiCEC.getInstance().getPhysicalAddress()):
@@ -1081,7 +1085,7 @@ class HdmiCec:
 				self.wait.start(config.hdmicec.minimum_send_interval.value, True)
 
 	def sendVolumeKey(self, key):
-		address = 5 if self.audio_system_present or self.system_audio_mode else 0
+		address = self.getVolumeDestination()
 		self.volumeForwardingDestination = address
 		self.sendRawMessage(address, 0x44, (key,))
 		self.sendRawMessage(address, 0x45, ())
@@ -1190,7 +1194,7 @@ class HdmiCec:
 					self.sendMessage(address, "osdname")
 				case 0x47 if length:  # set osd name
 					self.updateDevice(address, name=data[:length].strip("\x00"))
-				case 0x7e | 0x72:  # system audio mode status
+				case 0x7e | 0x72 if length and ctrl0 in (0, 1):  # system audio mode status
 					self.audio_system_present = address == 5 or self.audio_system_present
 					self.system_audio_mode = ctrl0 == 1
 					self.updateVolumeForwardingState(config.hdmicec.volume_forwarding.value)
