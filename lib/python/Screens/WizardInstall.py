@@ -11,6 +11,8 @@ from Components.Sources.StaticText import StaticText
 from Screens.Screen import Screen
 from Tools.ServiceAction import ServiceAction
 
+DEFAULT_SAT_ARCHIVE = "/etc/defaultsat.tar.gz"
+
 config.misc.installwizard = ConfigSubsection()
 config.misc.installwizard.hasnetwork = ConfigBoolean(default=False)
 config.misc.installwizard.ipkgloaded = ConfigBoolean(default=False)
@@ -102,15 +104,19 @@ class WizardInstall(ConfigListScreen, Screen):
 	def run(self):
 		if self.mode == self.STATE_UPDATE and config.misc.installwizard.hasnetwork.value:
 			self.session.open(WizardInstallSmallBox)
-		if self.mode == self.STATE_CHANNELLIST and self.enabled.value and self.channellist_type.value == "default":
-			config.misc.installwizard.channellistdownloaded.value = True
+		if self.mode == self.STATE_CHANNELLIST:
+			config.misc.installwizard.channellistdownloaded.value = False
+			if not self.enabled.value or self.channellist_type.value != "default":
+				return
 			try:
-				with TarFile.open("/etc/defaultsat.tar.gz") as tar:
+				with TarFile.open(DEFAULT_SAT_ARCHIVE) as tar:
 					tar.extractall("/etc/enigma2")
-			except TarError:
-				pass
+			except (OSError, TarError, EOFError) as err:
+				print(f"[WizardInstall] Unable to install the default channel list from '{DEFAULT_SAT_ARCHIVE}': {err}")
+				return
 			eDVBDB.getInstance().reloadServicelist()
 			eDVBDB.getInstance().reloadBouquets()
+			config.misc.installwizard.channellistdownloaded.value = True
 
 
 class WizardInstallSmallBox(Screen):
