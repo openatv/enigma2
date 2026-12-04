@@ -705,7 +705,7 @@ class QuadPipScreen(Screen, FocusShowHide):
 		self.qpipChannelList = quad_pip_channel_list_instance
 
 		self.oldFccEnable = False
-		self.oldMinitvEanble = False
+		self.oldMinitvEnable = False
 
 		self.onLayoutFinish.append(self.layoutButtons)
 		self.onLayoutFinish.append(self.layoutFinishedCB)
@@ -757,6 +757,7 @@ class QuadPipScreen(Screen, FocusShowHide):
 			return
 
 		self.onClose.append(self.__onClose)
+		self.session.onShutdown.append(self.__onClose)
 
 		if self.session.pipshown:  # try to disable pip
 			self.session.pipshown = False
@@ -784,16 +785,30 @@ class QuadPipScreen(Screen, FocusShowHide):
 			self.playLastChannel()
 
 	def __onClose(self):
+		if not self.session.shutdown:
+			self.session.onShutdown.remove(self.__onClose)
 		self.disableQuadPip()
-		setDecoderMode("normal")
+		try:
+			setDecoderMode("normal")
+		except OSError as err:
+			print(f"[QuadPip] Unable to restore normal decoder mode: {err}")
 
-		self.enableFCC()
+		if self.session.shutdown:
+			# Navigation has already shut down. Restore the setting without restarting FCC.
+			if self.oldFccEnable:
+				config.plugins.fccsetup.activate.value = True
+		else:
+			self.enableFCC()
 
 		if BoxInfo.getItem("MiniTV", False):
 			self.enableMiniTV()
 
-		self.qpipChannelList.saveAll()
-		self.session.nav.playService(self.oldService)
+		try:
+			self.qpipChannelList.saveAll()
+		except OSError as err:
+			print(f"[QuadPip] Unable to save channels: {err}")
+		if not self.session.shutdown:
+			self.session.nav.playService(self.oldService)
 
 	def getChannelPosMap(self, w, h):
 		rectMap = {}
@@ -937,8 +952,8 @@ class QuadPipScreen(Screen, FocusShowHide):
 
 	def disableQuadPip(self):
 		if self.session.qPips is not None:
-			if self.oldFccEnable:
-				# Release the mosaic decoders before FCC reclaims the main decoder.
+			if self.oldFccEnable or self.session.shutdown:
+				# Release the mosaic decoders before restoring FCC or shutting down.
 				for qPip in self.session.qPips:
 					self.session.deleteDialog(qPip)
 
@@ -1058,15 +1073,15 @@ class QuadPipScreen(Screen, FocusShowHide):
 
 	def disableMiniTV(self):
 		try:
-			self.oldMinitvEanble = config.plugins.minitv.enable.value
-			if self.oldMinitvEanble:
+			self.oldMinitvEnable = config.plugins.minitv.enable.value
+			if self.oldMinitvEnable:
 				config.plugins.minitv.enable.value = False
 		except Exception:
-			self.oldMinitvEanble = False
+			self.oldMinitvEnable = False
 
 	def enableMiniTV(self):
-		if self.oldMinitvEanble:
+		if self.oldMinitvEnable:
 			try:
-				config.plugins.minitv.enable.value = self.oldMinitvEanble
+				config.plugins.minitv.enable.value = self.oldMinitvEnable
 			except Exception:
 				pass
