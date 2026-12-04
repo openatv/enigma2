@@ -1,10 +1,11 @@
+from codecs import getincrementaldecoder
 from errno import EEXIST
 from grp import getgrgid
 from json import loads
 from os import R_OK, X_OK, access, chmod, environ, listdir, lstat, mkdir, readlink, remove, rename, rmdir, stat, symlink
 from os.path import basename, dirname, exists, getsize, isdir, isfile, islink, join, lexists, normpath, splitext
 from pwd import getpwuid
-from re import compile
+from re import compile, sub
 from stat import S_IFBLK, S_IFCHR, S_IFDIR, S_IFIFO, S_IFLNK, S_IFMT, S_IFREG, S_IFSOCK, S_IMODE, S_ISBLK, S_ISCHR, S_ISLNK, filemode
 from string import digits
 from tempfile import gettempdir, mkdtemp
@@ -1887,9 +1888,19 @@ class FileCommanderData(Screen):
 		self["navigationActions"].setEnabled(self["data"].isNavigationNeeded())
 
 	def processArguments(self, directory, arguments, display, finished):
+		zipArchive = getattr(self, "extension", None) == "zip"
+		decoder = getincrementaldecoder("utf-8")("surrogateescape" if zipArchive else "replace")
+
+		def decodeOutput(data, final=False):
+			text = decoder.decode(data, final=final)
+			if zipArchive and not text.isascii():
+				# Legacy ZIP names can contain CP437 bytes alongside valid UTF-8.
+				text = sub(r"[\udc80-\udcff]+", lambda match: match[0].encode("utf-8", "surrogateescape").decode("cp437"), text)
+			return text
+
 		def dataAvail(data):
 			if isinstance(data, bytes):
-				data = data.decode()
+				data = decodeOutput(data)
 			self.textBuffer = f"{self.textBuffer}{data}"
 			if callable(display):
 				display(self.textBuffer)
@@ -1898,6 +1909,7 @@ class FileCommanderData(Screen):
 			del self.container.dataAvail[:]
 			del self.container.appClosed[:]
 			del self.container
+			self.textBuffer += decodeOutput(b"", final=True)
 			if callable(display):
 				display(self.textBuffer)
 			if callable(finished):
