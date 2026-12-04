@@ -767,7 +767,7 @@ class QuadPipScreen(Screen, FocusShowHide):
 		self.oldService = self.session.nav.getCurrentlyPlayingServiceReference()
 		self.session.nav.stopService()
 
-		if BoxInfo.getItem("FastChannelChange", False):
+		if BoxInfo.getItem("FCCactive", False):
 			self.disableFCC()
 
 		if BoxInfo.getItem("MiniTV", False):
@@ -789,8 +789,7 @@ class QuadPipScreen(Screen, FocusShowHide):
 		self.disableQuadPip()
 		setDecoderMode("normal")
 
-		if BoxInfo.getItem("FastChannelChange", False):
-			self.enableFCC()
+		self.enableFCC()
 
 		if BoxInfo.getItem("MiniTV", False):
 			self.enableMiniTV()
@@ -940,8 +939,10 @@ class QuadPipScreen(Screen, FocusShowHide):
 
 	def disableQuadPip(self):
 		if self.session.qPips is not None:
-			for qPip in self.session.qPips:
-				del qPip
+			if self.oldFccEnable:
+				# Release the mosaic decoders before FCC reclaims the main decoder.
+				for qPip in self.session.qPips:
+					self.session.deleteDialog(qPip)
 
 			self.session.qPips = None
 			self.curPlayAudio = -1
@@ -1042,23 +1043,20 @@ class QuadPipScreen(Screen, FocusShowHide):
 			self["ch%d" % idx].setText((channel and channel.getChannelName(str(idx))) or _("No channel"))
 
 	def disableFCC(self):
-		try:
-			self.oldFccEnable = config.plugins.fccsetup.activate.value
-			if self.oldFccEnable:
-				config.plugins.fccsetup.activate.value = False
-				from Plugins.SystemPlugins.FastChannelChange.plugin import FCCChanged
-				FCCChanged()
-		except Exception:
-			self.oldFccEnable = False
+		# The FCC plugin is optional and only available on supported receivers.
+		from Plugins.SystemPlugins.FastChannelChange.plugin import FCCChanged
+		self.oldFccEnable = config.plugins.fccsetup.activate.value
+		if self.oldFccEnable:
+			config.plugins.fccsetup.activate.value = False
+			FCCChanged()
 
 	def enableFCC(self):
 		if self.oldFccEnable:
-			try:
-				config.plugins.fccsetup.activate.value = self.oldFccEnable
-				from Plugins.SystemPlugins.FastChannelChange.plugin import FCCChanged
-				FCCChanged()
-			except Exception:
-				pass
+			# Only restore FCC if this screen disabled it.
+			from Plugins.SystemPlugins.FastChannelChange.plugin import FCCChanged
+			config.plugins.fccsetup.activate.value = True
+			FCCChanged()
+			self.oldFccEnable = False
 
 	def disableMiniTV(self):
 		try:
@@ -1066,7 +1064,7 @@ class QuadPipScreen(Screen, FocusShowHide):
 			if self.oldMinitvEanble:
 				config.plugins.minitv.enable.value = False
 		except Exception:
-			self.oldFccEnable = False
+			self.oldMinitvEanble = False
 
 	def enableMiniTV(self):
 		if self.oldMinitvEanble:
