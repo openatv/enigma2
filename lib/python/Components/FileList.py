@@ -1,5 +1,5 @@
 from os import R_OK, access, listdir, lstat, sep
-from os.path import basename, commonpath, dirname, exists, isdir, islink, join, normpath, realpath, splitext
+from os.path import basename, commonpath, dirname, exists, isdir, islink, ismount, join, normpath, realpath, splitext
 from re import compile
 
 from enigma import BT_SCALE, BT_VALIGN_CENTER, RT_HALIGN_LEFT, RT_VALIGN_CENTER, eListboxPythonMultiContent, eServiceCenter, eServiceReference, eServiceReferenceFS, gFont
@@ -18,6 +18,8 @@ FILE_IS_LINK = 2
 FILE_SELECTED = 3
 FILE_NAME = 4
 FILE_DIR_ICON = 5
+
+AUTOFS_ROOT = "/media/autofs"
 
 SELECT_DIRECTORIES = 0
 SELECT_FILES = 1
@@ -252,16 +254,22 @@ class FileListBase(MenuList):
 		if directory:
 			directory = normpath(directory)
 		if directory is None and self.showMountPoints:  # Present available mount points.
-			seenMountPoints = []  # TO DO: Fix Hardisk.py to remove duplicated mount points!
-			mountPoints = []
+			devices = {}
 			for partition in harddiskmanager.getMountedPartitions():
-				path = normpath(partition.mountpoint)
-				if path in seenMountPoints:  # TO DO: Fix Hardisk.py to remove duplicated mount points!
-					continue
-				seenMountPoints.append(path)
+				devices.setdefault(normpath(partition.mountpoint), partition.description)
+			# The autofs browse map lists new shares before their first mount.
+			if ismount(AUTOFS_ROOT):
+				try:
+					for name in listdir(AUTOFS_ROOT):
+						devices.setdefault(join(AUTOFS_ROOT, name), name)
+				except OSError as err:
+					print(f"[FileList] Unable to list '{AUTOFS_ROOT}': {err}")
+			self.mountPoints = sorted((join(path, "") for path in devices), reverse=True)
+			mountPoints = []
+			for path, description in devices.items():
 				if path not in self.inhibitMounts and not self.inParentDirs(path, self.inhibitDirs):
 					selected = False if self.multiSelect else None
-					mountPoints.append((partition.description, path, selected))
+					mountPoints.append((description, path, selected))
 			mountPoints.sort(key=lambda x: x[0])
 			for description, path, selected in mountPoints:
 				self.fileList.append(self.fileListComponent(name=description, path=join(path, ""), isDir=True, isLink=False, selected=selected, dirIcon=None))
