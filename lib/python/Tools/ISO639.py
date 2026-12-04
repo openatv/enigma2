@@ -317,6 +317,7 @@ LanguageCodes["por"] = LanguageCodes["pt"] = ("Portuguese", "Romance")
 LanguageCodes["pra"] = ("Prakrit languages", "")
 LanguageCodes["pro"] = ("Provençal, Old (to 1500)", "")
 LanguageCodes["pus"] = LanguageCodes["ps"] = ("Pushto", "Iranian")
+LanguageCodes["qaa"] = ("Original language", "")  # DVB convention for this private-use code.
 LanguageCodes["que"] = LanguageCodes["qu"] = ("Quechua", "Amerindian")
 LanguageCodes["raj"] = ("Rajasthani", "")
 LanguageCodes["rap"] = ("Rapanui", "")
