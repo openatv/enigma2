@@ -43,7 +43,9 @@ class QuadPipChannelEntry:
 	def __init__(self, name, idx, ch1, ch2, ch3, ch4):
 		self.name = name
 		self.idx = idx
-		self.channel = {"1": ch1, "2": ch2, "3": ch1, "4": ch1, }
+		if BoxInfo.getItem("model") not in {"gtcombo", "gtxcombo"}:
+			ch3 = ch4 = ch1
+		self.channel = {"1": ch1, "2": ch2, "3": ch3, "4": ch4}
 
 	def __str__(self):
 		return "idx : %d, name : %s, ch0 : %s, ch1 : %s, ch2 : %s, ch3 : %s"\
@@ -705,7 +707,7 @@ class QuadPipScreen(Screen, FocusShowHide):
 		self.qpipChannelList = quad_pip_channel_list_instance
 
 		self.oldFccEnable = False
-		self.oldMinitvEanble = False
+		self.oldMinitvEnable = False
 
 		self.onLayoutFinish.append(self.layoutButtons)
 		self.onLayoutFinish.append(self.layoutFinishedCB)
@@ -757,6 +759,7 @@ class QuadPipScreen(Screen, FocusShowHide):
 			return
 
 		self.onClose.append(self.__onClose)
+		self.session.onShutdown.append(self.__onClose)
 
 		if self.session.pipshown:  # try to disable pip
 			self.session.pipshown = False
@@ -765,7 +768,7 @@ class QuadPipScreen(Screen, FocusShowHide):
 		self.oldService = self.session.nav.getCurrentlyPlayingServiceReference()
 		self.session.nav.stopService()
 
-		if BoxInfo.getItem("FastChannelChange", False):
+		if BoxInfo.getItem("FCCactive", False):
 			self.disableFCC()
 
 		if BoxInfo.getItem("MiniTV", False):
@@ -784,17 +787,30 @@ class QuadPipScreen(Screen, FocusShowHide):
 			self.playLastChannel()
 
 	def __onClose(self):
+		if not self.session.shutdown:
+			self.session.onShutdown.remove(self.__onClose)
 		self.disableQuadPip()
-		setDecoderMode("normal")
+		try:
+			setDecoderMode("normal")
+		except OSError as err:
+			print(f"[QuadPip] Unable to restore normal decoder mode: {err}")
 
-		if BoxInfo.getItem("FastChannelChange", False):
+		if self.session.shutdown:
+			# Navigation has already shut down. Restore the setting without restarting FCC.
+			if self.oldFccEnable:
+				config.plugins.fccsetup.activate.value = True
+		else:
 			self.enableFCC()
 
 		if BoxInfo.getItem("MiniTV", False):
 			self.enableMiniTV()
 
-		self.qpipChannelList.saveAll()
-		self.session.nav.playService(self.oldService)
+		try:
+			self.qpipChannelList.saveAll()
+		except OSError as err:
+			print(f"[QuadPip] Unable to save channels: {err}")
+		if not self.session.shutdown:
+			self.session.nav.playService(self.oldService)
 
 	def getChannelPosMap(self, w, h):
 		rectMap = {}
@@ -825,8 +841,8 @@ class QuadPipScreen(Screen, FocusShowHide):
 		self.labelPositionMap["ch3"] = (w / 8, h / 4 - h / 36 + h / 2, w / 4, h18)
 		self.labelPositionMap["ch4"] = (w / 8 + w / 2, h / 4 - h / 36 + h / 2, w / 4, h18)
 
-		# DreamOne/DreamTwo: the mosaic decoders follow the main and PiP decoders
-		self.decoderIdxMap = [None, 2, 3, 4, 5] if BoxInfo.getItem("model") == "dms922x" else [None, 0, 1, 2, 3]
+		# These Amlogic drivers expose mosaic decoders after the main and PiP devices.
+		self.decoderIdxMap = [None, 2, 3, 4, 5] if BoxInfo.getItem("model") in {"dms922x", "gtcombo", "gtxcombo"} else [None, 0, 1, 2, 3]
 
 		self.fontSize = {1080: 40, 720: 28, 576: 18}.get(h, 40)
 		# The buttons in one row at the bottom, on a bar inside the focus frame
@@ -938,8 +954,10 @@ class QuadPipScreen(Screen, FocusShowHide):
 
 	def disableQuadPip(self):
 		if self.session.qPips is not None:
-			for qPip in self.session.qPips:
-				del qPip
+			if self.oldFccEnable or self.session.shutdown:
+				# Release the mosaic decoders before restoring FCC or shutting down.
+				for qPip in self.session.qPips:
+					self.session.deleteDialog(qPip)
 
 			self.session.qPips = None
 			self.curPlayAudio = -1
@@ -1040,35 +1058,32 @@ class QuadPipScreen(Screen, FocusShowHide):
 			self["ch%d" % idx].setText((channel and channel.getChannelName(str(idx))) or _("No channel"))
 
 	def disableFCC(self):
-		try:
-			self.oldFccEnable = config.plugins.fccsetup.activate.value
-			if self.oldFccEnable:
-				config.plugins.fccsetup.activate.value = False
-				from Plugins.SystemPlugins.FastChannelChange.plugin import FCCChanged
-				FCCChanged()
-		except Exception:
-			self.oldFccEnable = False
+		# The FCC plugin is optional and only available on supported receivers.
+		from Plugins.SystemPlugins.FastChannelChange.plugin import FCCChanged
+		self.oldFccEnable = config.plugins.fccsetup.activate.value
+		if self.oldFccEnable:
+			config.plugins.fccsetup.activate.value = False
+			FCCChanged()
 
 	def enableFCC(self):
 		if self.oldFccEnable:
-			try:
-				config.plugins.fccsetup.activate.value = self.oldFccEnable
-				from Plugins.SystemPlugins.FastChannelChange.plugin import FCCChanged
-				FCCChanged()
-			except Exception:
-				pass
+			# Only restore FCC if this screen disabled it.
+			from Plugins.SystemPlugins.FastChannelChange.plugin import FCCChanged
+			config.plugins.fccsetup.activate.value = True
+			FCCChanged()
+			self.oldFccEnable = False
 
 	def disableMiniTV(self):
 		try:
-			self.oldMinitvEanble = config.plugins.minitv.enable.value
-			if self.oldMinitvEanble:
+			self.oldMinitvEnable = config.plugins.minitv.enable.value
+			if self.oldMinitvEnable:
 				config.plugins.minitv.enable.value = False
 		except Exception:
-			self.oldFccEnable = False
+			self.oldMinitvEnable = False
 
 	def enableMiniTV(self):
-		if self.oldMinitvEanble:
+		if self.oldMinitvEnable:
 			try:
-				config.plugins.minitv.enable.value = self.oldMinitvEanble
+				config.plugins.minitv.enable.value = self.oldMinitvEnable
 			except Exception:
 				pass

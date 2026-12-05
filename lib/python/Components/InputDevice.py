@@ -55,6 +55,10 @@ class InputDevices:
 					"configuredName": None
 				}
 
+				if BoxInfo.getItem("machinebuild") in {"gtcombo", "gtxcombo"} and self.name == "meson-ir":
+					self.devices[device].update(defaultRepeat=70, defaultDelay=300)
+					self.setDeviceDefaults(device)
+
 				# Load default remote control "delay" and "repeat" values for ETxxxx ("QuickFix Scrollspeed Menues" proposed by Xtrend Support).
 				if BoxInfo.getItem("machinebuild").startswith("et"):
 					self.setDeviceDefaults(device)
@@ -92,15 +96,24 @@ class InputDevices:
 	# 	__s32 value;            -> DEFAULTS: 700(REP_DELAY) or 100(REP_PERIOD)
 	# }; -> size = 16
 	#
+	def writeDeviceEvents(self, device, *events):
+		try:
+			fd = osopen(join("/dev/input", device), O_RDWR)
+			try:
+				for event in events:
+					oswrite(fd, event)
+			finally:
+				osclose(fd)
+		except OSError as error:
+			print(f"[InputDevice] Warning: Unable to update '{device}': {error}")
+
 	def setDeviceDefaults(self, device):
 		print(f"[InputDevice] setDeviceDefaults DEBUG: Device '{device}'.")
 		self.setDeviceAttribute(device, "configuredName", None)
-		eventRepeat = pack("LLHHi", 0, 0, 0x14, 0x01, 100)
-		eventDelay = pack("LLHHi", 0, 0, 0x14, 0x00, 700)
-		fd = osopen(join("/dev/input", device), O_RDWR)
-		oswrite(fd, eventRepeat)
-		oswrite(fd, eventDelay)
-		osclose(fd)
+		defaults = self.devices.get(device, {})
+		eventRepeat = pack("LLHHi", 0, 0, 0x14, 0x01, defaults.get("defaultRepeat", 100))
+		eventDelay = pack("LLHHi", 0, 0, 0x14, 0x00, defaults.get("defaultDelay", 700))
+		self.writeDeviceEvents(device, eventRepeat, eventDelay)
 
 	def setDeviceEnabled(self, device, value):
 		oldVal = self.getDeviceAttribute(device, "enabled")
@@ -122,17 +135,13 @@ class InputDevices:
 		if self.getDeviceAttribute(device, "enabled"):
 			# print(f"[InputDevices] setDeviceDelay for device '{device}' to {value} ms.")
 			event = pack("LLHHi", 0, 0, 0x14, 0x00, int(value))
-			fd = osopen(join("/dev/input", device), O_RDWR)
-			oswrite(fd, event)
-			osclose(fd)
+			self.writeDeviceEvents(device, event)
 
 	def setDeviceRepeat(self, device, value):  # REP_PERIOD.
 		if self.getDeviceAttribute(device, "enabled"):
 			# print(f"[InputDevices] setDeviceRepeat for device '{device}' to {value} ms.")
 			event = pack("LLHHi", 0, 0, 0x14, 0x01, int(value))
-			fd = osopen(join("/dev/input", device), O_RDWR)
-			oswrite(fd, event)
-			osclose(fd)
+			self.writeDeviceEvents(device, event)
 
 	def getDeviceAttribute(self, device, attribute):
 		if device in self.devices and attribute in self.devices[device]:
@@ -358,9 +367,12 @@ class InitInputDevices:
 		configItem.enabled.addNotifier(self.inputDevicesEnabledChanged)
 		configItem.name = ConfigText(default="", fixed_size=False)
 		configItem.name.addNotifier(self.inputDevicesNameChanged)
-		configItem.repeat = ConfigSlider(default=BoxInfo.getItem("RemoteRepeat", 100), increment=10, limits=(0, 500))
+		defaults = inputDevices.devices[device]
+		repeat = defaults.get("defaultRepeat", BoxInfo.getItem("RemoteRepeat", 100))
+		delay = defaults.get("defaultDelay", BoxInfo.getItem("RemoteDelay", 700))
+		configItem.repeat = ConfigSlider(default=repeat, increment=10, limits=(0, 500))
 		configItem.repeat.addNotifier(self.inputDevicesRepeatChanged)
-		configItem.delay = ConfigSlider(default=BoxInfo.getItem("RemoteDelay", 700), increment=100, limits=(0, 5000))
+		configItem.delay = ConfigSlider(default=delay, increment=100, limits=(0, 5000))
 		configItem.delay.addNotifier(self.inputDevicesDelayChanged)
 
 	def inputDevicesEnabledChanged(self, configElement):

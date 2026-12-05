@@ -232,14 +232,15 @@ class Console(Screen):
 
 class ConsoleScrollLabel(ScrollLabel):
 	def applySkin(self, desktop, parent):
-		for attribute, value in self.skinAttributes[:]:
-			match attribute:
-				case "commandColor":
-					self.skinAttributes.remove((attribute, value))
-					self.commandColor = rf"\c{parseColor(value, 0x00FFFF00).argb():08X}"
-				case "scriptColor":
-					self.skinAttributes.remove((attribute, value))
-					self.scriptColor = rf"\c{parseColor(value, 0x0000FFFF).argb():08X}"
+		if self.skinAttributes:
+			for attribute, value in self.skinAttributes[:]:
+				match attribute:
+					case "commandColor":
+						self.skinAttributes.remove((attribute, value))
+						self.commandColor = rf"\c{parseColor(value, 0x00FFFF00).argb():08X}"
+					case "scriptColor":
+						self.skinAttributes.remove((attribute, value))
+						self.scriptColor = rf"\c{parseColor(value, 0x0000FFFF).argb():08X}"
 		return ScrollLabel.applySkin(self, desktop, parent)
 
 	def getColors(self):

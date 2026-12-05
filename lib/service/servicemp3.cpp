@@ -5577,8 +5577,20 @@ void eServiceMP3::setCutList(ePyObject list) {
 				   PyLong_Check(ptype));
 			continue;
 		}
-		pts_t pts = PyLong_AsLongLong(ppts);
-		int type = PyLong_AsLong(ptype);
+		int overflow;
+		pts_t pts = PyLong_AsLongLongAndOverflow(ppts, &overflow);
+		if (overflow)
+		{
+			eWarning("[eServiceMP3] ignoring cutlist entry %d with an invalid position", i);
+			continue;
+		}
+		long typeValue = PyLong_AsLongAndOverflow(ptype, &overflow);
+		if (overflow || typeValue < 0 || typeValue >= 256)
+		{
+			eWarning("[eServiceMP3] ignoring cutlist entry %d with an invalid type", i);
+			continue;
+		}
+		int type = static_cast<int>(typeValue);
 		m_cue_entries.insert(cueEntry(pts, type));
 		eDebug("[eServiceMP3] adding %" G_GINT64_FORMAT " type %d", (gint64)pts, type);
 	}

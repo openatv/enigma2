@@ -291,7 +291,9 @@ public:
 		movePageRight,			// for future use
 		moveEnd = moveBottom,	// deprecated
 		pageUp = movePageUp,	// deprecated
-		pageDown = movePageDown // deprecated
+		pageDown = movePageDown, // deprecated
+		prevPage = movePageUp,	// OpenViX compatibility
+		nextPage = movePageDown	// OpenViX compatibility
 	};
 
 	void setItemHeight(int h);

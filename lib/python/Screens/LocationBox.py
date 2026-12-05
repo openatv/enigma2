@@ -1,11 +1,12 @@
 from os import lstat, sep, statvfs
-from os.path import exists, isdir, join, splitext
+from os.path import dirname, exists, isdir, join, normpath, splitext
 
 from enigma import eTimer
 
 from Components.ActionMap import HelpableActionMap, HelpableNumberActionMap
 from Components.config import config
-from Components.FileList import FileList
+from Components.Console import Console
+from Components.FileList import AUTOFS_ROOT, FileList
 from Components.Label import Label
 from Components.MenuList import MenuList
 from Components.Sources.StaticText import StaticText
@@ -94,6 +95,7 @@ class LocationBox(Screen, NumericalTextInput):
 		self["key_blue"] = StaticText(_("Rename"))
 		self["key_menu"] = StaticText(_("MENU"))
 		self.currList = None
+		self.mountCheck = None
 
 		class LocationBoxActionMap(HelpableActionMap):  # Custom action handler.
 			def __init__(self, parent, context, actions=None, prio=0, description=None):
@@ -194,12 +196,13 @@ class LocationBox(Screen, NumericalTextInput):
 			self["targetfreespace"].setText("")
 		elif directory:  # Write combination of directory & filename when directory is valid.
 			self["target"].setText("".join((directory, self.filename)))
-			try:
-				stat = statvfs(directory)
-				free = f"{scaleNumber(stat.f_bfree * stat.f_frsize, format="%0.f")} {_("Free")}"
-			except OSError as err:
-				print(f"[LocationBox] Error {err.errno}: Unable to get '{directory}' status!  ({err.strerror})")
-				free = ""
+			free = ""
+			if not self.isAutofsEntry(directory):  # Avoid mounting a share just by moving the cursor.
+				try:
+					stat = statvfs(directory)
+					free = f"{scaleNumber(stat.f_bfree * stat.f_frsize, format="%0.f")} {_("Free")}"
+				except OSError as err:
+					print(f"[LocationBox] Error {err.errno}: Unable to get '{directory}' status!  ({err.strerror})")
 			self["targetfreespace"].setText(free)
 		else:  # Display a warning otherwise.
 			self["target"].setText(_("Invalid location!"))
@@ -241,15 +244,45 @@ class LocationBox(Screen, NumericalTextInput):
 		self.disableTimer()
 		self.close(None)
 
+	def isAutofsEntry(self, directory):
+		return self.currList == "filelist" and self["filelist"].getCurrentDirectory() is None and directory and dirname(normpath(directory)) == AUTOFS_ROOT
+
+	def accessDirectory(self, callback):
+		def accessDone(data, retVal, extra):
+			if getattr(self, "mountCheck", None) is not check:
+				return
+			self.mountCheck = None
+			if self.execing and self.currList == "filelist" and self.getSelectedDirectory() == directory:
+				if retVal:
+					self.session.showInfo(_("Unable to access '%s'.") % directory)
+				else:
+					callback()
+
+		directory = self.getSelectedDirectory()
+		if not self.isAutofsEntry(directory):
+			callback()
+		else:
+			# Resolve the autofs trigger outside the GUI thread.
+			if self.mountCheck:
+				self.mountCheck.killAll()
+			self.mountCheck = check = Console()
+			check.ePopen(("/usr/bin/test", "test", "-d", join(directory, ".")), accessDone)
+
+	def enterDirectory(self):
+		self["filelist"].descent()
+		self.updateState()
+
 	def keyOk(self):
 		if self.currList == "filelist":
 			if self["filelist"].canDescent():
-				self["filelist"].descent()
-				self.updateState()
+				self.accessDirectory(self.enterDirectory)
 		else:
 			self.keySelect()
 
 	def keySelect(self):
+		self.accessDirectory(self.selectDirectory)
+
+	def selectDirectory(self):
 		if self.currList == "filelist" and self["filelist"].getPath() is None:
 			self.disableTimer()
 			self.close("")

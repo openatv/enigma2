@@ -1649,11 +1649,13 @@ class InformationService(InformationBase):
 				6: _("PGS file"),
 				7: "WebVTT",
 			}
-			subtitleSelected = self.service and self.service.subtitle().getCachedSubtitle()
+			subtitle = self.service and self.service.subtitle()
+			if subtitle is None:
+				return
+			subtitleSelected = subtitle.getCachedSubtitle()
 			if subtitleSelected:
 				subtitleSelected = subtitleSelected[:3]
-			subtitle = self.service and self.service.subtitle()
-			subList = subtitle and subtitle.getSubtitleList() or []
+			subList = subtitle.getSubtitleList() or []
 			for subtitle in subList:
 				indent = "P1F0" if subtitle[:3] == subtitleSelected else "P1"
 				subtitleLang = subtitle[4]
