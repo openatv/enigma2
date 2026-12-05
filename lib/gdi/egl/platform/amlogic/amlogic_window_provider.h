@@ -1,5 +1,8 @@
 #pragma once
 
+#include <lib/gdi/egl/inative_window_provider.h>
+
+#ifndef HAVE_FBDEV_WINDOW_TYPE
 #ifdef HAVE_EGL_FBDEV_WINDOW_H
 #include <EGL/fbdev_window.h>
 #else
@@ -8,7 +11,7 @@ typedef struct fbdev_window {
 	unsigned short height;
 } fbdev_window;
 #endif
-#include <lib/gdi/egl/inative_window_provider.h>
+#endif
 
 class AmlogicWindowProvider : public INativeWindowProvider {
 private:

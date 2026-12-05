@@ -5,10 +5,6 @@
 #include <lib/gdi/egl/egl_config.h>
 #include <lib/gdi/egl/gegldc.h>
 
-#ifdef DREAMNEXTGEN
-#include <lib/gdi/egl/platform/amlogic/amlogic_window_provider.h>
-#endif
-
 class gEGLDCAutoInit : protected eAutoInit
 {
 	ePtr<gEGLDC> m_dc;
@@ -37,7 +33,7 @@ class gEGLDCAutoInit : protected eAutoInit
 
 		INativeWindowProvider *provider = nullptr;
 
-#if !defined(DREAMNEXTGEN) && !defined(HAVE_VUPLUS_EGL) && !defined(HAVE_VUPLUS_MIPSEL_EGL) && !defined(HAVE_NXPL_EGL) && !defined(HAVE_V3DPLATFORM_EGL) && !defined(HAVE_HISILICON_EGL) && !defined(HAVE_DREAMBCM_EGL)
+#if !defined(DREAMNEXTGEN) && !defined(HAVE_AMLOGIC_FBDEV) && !defined(HAVE_VUPLUS_EGL) && !defined(HAVE_VUPLUS_MIPSEL_EGL) && !defined(HAVE_NXPL_EGL) && !defined(HAVE_V3DPLATFORM_EGL) && !defined(HAVE_HISILICON_EGL) && !defined(HAVE_DREAMBCM_EGL)
 		// Fallback for other platforms (SDL/Wayland) once implemented
 		// For now, if not HWDREAMONE, we don't have a default provider here
 		// unless we add SDLWindowProvider or WaylandWindowProvider detection.

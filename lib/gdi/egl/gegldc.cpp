@@ -28,6 +28,8 @@
 #include <vector>
 #ifdef DREAMNEXTGEN
 #include <lib/gdi/dreamge2d.h>
+#endif
+#if defined(DREAMNEXTGEN) || defined(HAVE_AMLOGIC_FBDEV)
 #include <lib/gdi/egl/platform/amlogic/amlogic_window_provider.h>
 #endif
 #ifdef HAVE_VUPLUS_EGL
@@ -1099,7 +1101,7 @@ void gEGLDC::primeEGLSurface(bool preserve_scene) {
 #if !defined(HAVE_DREAMBCM_EGL) && !defined(DREAMNEXTGEN)
 	(void)preserve_scene;
 #endif
-#if defined(HAVE_VUPLUS_EGL) || defined(HAVE_VUPLUS_MIPSEL_EGL) || defined(HAVE_NXPL_EGL) || defined(HAVE_V3DPLATFORM_EGL) || defined(HAVE_HISILICON_EGL) || defined(HAVE_DREAMBCM_EGL) || defined(DREAMNEXTGEN)
+#if defined(HAVE_VUPLUS_EGL) || defined(HAVE_VUPLUS_MIPSEL_EGL) || defined(HAVE_NXPL_EGL) || defined(HAVE_V3DPLATFORM_EGL) || defined(HAVE_AMLOGIC_FBDEV) || defined(HAVE_HISILICON_EGL) || defined(HAVE_DREAMBCM_EGL) || defined(DREAMNEXTGEN)
 	if (m_egl_display == EGL_NO_DISPLAY || m_egl_surface == EGL_NO_SURFACE || m_egl_context == EGL_NO_CONTEXT)
 		return;
 #if defined(HAVE_DREAMBCM_EGL) || defined(DREAMNEXTGEN)
@@ -1237,7 +1239,7 @@ bool gEGLDC::initEGL() {
 
 	const char* egl_extensions = eglQueryString(m_egl_display, EGL_EXTENSIONS);
 	const char* gl_extensions = (const char*)glGetString(GL_EXTENSIONS);
-#if defined(DREAMNEXTGEN) || defined(HAVE_VUPLUS_EGL) || defined(HAVE_VUPLUS_MIPSEL_EGL) || defined(HAVE_NXPL_EGL) || defined(HAVE_V3DPLATFORM_EGL) || defined(HAVE_HISILICON_EGL) || defined(HAVE_DREAMBCM_EGL)
+#if defined(DREAMNEXTGEN) || defined(HAVE_VUPLUS_EGL) || defined(HAVE_VUPLUS_MIPSEL_EGL) || defined(HAVE_NXPL_EGL) || defined(HAVE_V3DPLATFORM_EGL) || defined(HAVE_AMLOGIC_FBDEV) || defined(HAVE_HISILICON_EGL) || defined(HAVE_DREAMBCM_EGL)
 	const bool bgra_upload = false;
 #else
 	const bool bgra_upload = hasExtension(gl_extensions, "GL_EXT_texture_format_BGRA8888");
@@ -2520,7 +2522,7 @@ void gEGLDC::deleteFrameTextures() {
 bool gEGLDC::sceneFramebufferWanted() const {
 #ifdef DREAMNEXTGEN
 	return true;
-#elif defined(HAVE_VUPLUS_EGL) || defined(HAVE_VUPLUS_MIPSEL_EGL) || defined(HAVE_NXPL_EGL) || defined(HAVE_V3DPLATFORM_EGL) || defined(HAVE_HISILICON_EGL) || defined(HAVE_DREAMBCM_EGL)
+#elif defined(HAVE_VUPLUS_EGL) || defined(HAVE_VUPLUS_MIPSEL_EGL) || defined(HAVE_NXPL_EGL) || defined(HAVE_V3DPLATFORM_EGL) || defined(HAVE_AMLOGIC_FBDEV) || defined(HAVE_HISILICON_EGL) || defined(HAVE_DREAMBCM_EGL)
 	if (e2eglForceDestroyedSwap())
 		return true;
 	return !m_preserved_swap;
@@ -4594,7 +4596,7 @@ void gEGLDC::exec(const gOpcode* opcode) {
 
 std::string gEGLDC::getGraphicsWindowProvider() const
 {
-#ifdef DREAMNEXTGEN
+#if defined(DREAMNEXTGEN) || defined(HAVE_AMLOGIC_FBDEV)
 	return "Amlogic";
 #elif defined(HAVE_VUPLUS_EGL)
 	return "Vuplus";
@@ -4961,7 +4963,7 @@ gEGLDC::gEGLDC(INativeWindowProvider* window_provider, int width, int height) : 
 #endif
 
 	if (!window_provider) {
-#if defined(DREAMNEXTGEN) || defined(HAVE_VUPLUS_MIPSEL_EGL) || defined(HAVE_HISILICON_EGL) || defined(HAVE_DREAMBCM_EGL) || defined(HAVE_NXPL_EGL) || defined(HAVE_V3DPLATFORM_EGL)
+#if defined(DREAMNEXTGEN) || defined(HAVE_VUPLUS_MIPSEL_EGL) || defined(HAVE_AMLOGIC_FBDEV) || defined(HAVE_HISILICON_EGL) || defined(HAVE_DREAMBCM_EGL) || defined(HAVE_NXPL_EGL) || defined(HAVE_V3DPLATFORM_EGL)
 		m_fb = new fbClass;
 		if (m_fb->Available())
 			m_fb->getMode(xres, yres, bpp);
@@ -4989,7 +4991,7 @@ gEGLDC::gEGLDC(INativeWindowProvider* window_provider, int width, int height) : 
 		}
 		// The boot loader may leave the framebuffer at 16 bpp, but the EGL configs are RGBA8888.
 		bpp = 32;
-#if defined(DREAMNEXTGEN) || defined(HAVE_VUPLUS_MIPSEL_EGL) || defined(HAVE_HISILICON_EGL) || defined(HAVE_DREAMBCM_EGL) || defined(HAVE_NXPL_EGL) || defined(HAVE_V3DPLATFORM_EGL)
+#if defined(DREAMNEXTGEN) || defined(HAVE_VUPLUS_MIPSEL_EGL) || defined(HAVE_AMLOGIC_FBDEV) || defined(HAVE_HISILICON_EGL) || defined(HAVE_DREAMBCM_EGL) || defined(HAVE_NXPL_EGL) || defined(HAVE_V3DPLATFORM_EGL)
 		if (m_fb && m_fb->Available()) {
 			m_fb->SetMode(xres, yres, bpp);
 			m_fb->getMode(xres, yres, bpp);
@@ -4997,7 +4999,7 @@ gEGLDC::gEGLDC(INativeWindowProvider* window_provider, int width, int height) : 
 #endif
 		width = xres;
 		height = yres;
-#ifdef DREAMNEXTGEN
+#if defined(DREAMNEXTGEN) || defined(HAVE_AMLOGIC_FBDEV)
 		window_provider = new AmlogicWindowProvider(width, height);
 #elif defined(HAVE_VUPLUS_EGL)
 		window_provider = new VuplusWindowProvider();
@@ -5239,7 +5241,7 @@ void gEGLDC::setResolution(int xres, int yres, int bpp) {
 
 	const bool osd_was_fullscreen = m_osd_left == 0 && m_osd_top == 0 && m_osd_width == m_width && m_osd_height == m_height;
 	const bool egl_ready = isInitialized() && m_egl_display != EGL_NO_DISPLAY && m_egl_context != EGL_NO_CONTEXT;
-#ifdef HAVE_HISILICON_EGL
+#if defined(HAVE_HISILICON_EGL) || defined(HAVE_AMLOGIC_FBDEV)
 	// Mali retains the window buffer layout until the EGL client is released, including when shrinking.
 	if (egl_ready && !m_graphics_suspended && m_egl_surface != EGL_NO_SURFACE && surface_size_changed) {
 		if (releaseGraphics(true)) {
@@ -5303,7 +5305,7 @@ void gEGLDC::setResolution(int xres, int yres, int bpp) {
 		m_surface_height = fb_yres;
 		eDebug("[gEGLDC] Hisi framebuffer mode set to %dx%dx%d logical=%dx%d", fb_xres, fb_yres, fb_bpp, m_width, m_height);
 	}
-#elif defined(HAVE_DREAMBCM_EGL)
+#elif defined(HAVE_DREAMBCM_EGL) || defined(HAVE_AMLOGIC_FBDEV)
 	if (m_fb && m_fb->Available()) {
 		int fb_xres = surface_xres, fb_yres = surface_yres, fb_bpp = bpp;
 		m_fb->SetMode(surface_xres, surface_yres, bpp);
@@ -5439,7 +5441,7 @@ void gEGLDC::refresh() {
 		m_surface_height = fb_yres;
 		eDebug("[gEGLDC] Hisi framebuffer mode refreshed to %dx%dx%d logical=%dx%d", fb_xres, fb_yres, fb_bpp, m_width, m_height);
 	}
-#elif defined(HAVE_DREAMBCM_EGL)
+#elif defined(HAVE_DREAMBCM_EGL) || defined(HAVE_AMLOGIC_FBDEV)
 	if (m_fb && m_fb->Available()) {
 		int fb_xres = surfaceWidth(), fb_yres = surfaceHeight(), fb_bpp = 32;
 		m_fb->SetMode(surfaceWidth(), surfaceHeight(), 32);

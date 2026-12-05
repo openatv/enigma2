@@ -171,7 +171,7 @@ static bool regionCoversRect(const gRegion& region, const eRect& bounds)
 
 static bool shouldUseDirectBGRAUpload()
 {
-#ifdef DREAMNEXTGEN
+#if defined(DREAMNEXTGEN) || defined(HAVE_AMLOGIC_FBDEV)
 	return false;
 #elif defined(HAVE_VUPLUS_EGL)
 	return false;
