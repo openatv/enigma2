@@ -50,6 +50,9 @@
 #ifdef HAVE_DREAMBCM_EGL
 #include <lib/gdi/egl/platform/dreambcm/dreambcm_window_provider.h>
 #endif
+#ifdef HAVE_LIBSDL
+#include <lib/gdi/egl/platform/sdl/sdl_window_provider.h>
+#endif
 
 #ifndef EGL_OPENGL_ES3_BIT_KHR
 #define EGL_OPENGL_ES3_BIT_KHR 0x00000040
@@ -2526,6 +2529,10 @@ bool gEGLDC::sceneFramebufferWanted() const {
 	if (e2eglForceDestroyedSwap())
 		return true;
 	return !m_preserved_swap;
+#elif defined(HAVE_LIBSDL)
+	// Mesa reports EGL_BUFFER_PRESERVED without preserving the back buffer;
+	// dirty-region repaints need a persistent scene target.
+	return true;
 #else
 	return false;
 #endif
@@ -5013,6 +5020,8 @@ gEGLDC::gEGLDC(INativeWindowProvider* window_provider, int width, int height) : 
 		window_provider = new HisiliconWindowProvider(width, height);
 #elif defined(HAVE_DREAMBCM_EGL)
 		window_provider = new DreamBcmWindowProvider(width, height);
+#elif defined(HAVE_LIBSDL)
+		window_provider = new SdlWindowProvider();
 #endif
 	}
 

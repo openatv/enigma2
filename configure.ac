@@ -811,6 +811,24 @@ AC_SUBST([V3DPLATFORM_LIBS])
 
 AM_CONDITIONAL(AML_DVB_AV, test "$BOXTYPE" = dms922x -o "$BOXTYPE" = gtcombo -o "$BOXTYPE" = gtxcombo)
 AM_CONDITIONAL(AML_SYSTEM_PLUGINS, test "$BOXTYPE" = dms922x -o "$BOXTYPE" = gtcombo -o "$BOXTYPE" = gtxcombo)
+
+AC_ARG_WITH([wayland-egl],
+  AS_HELP_STRING([--with-wayland-egl], [support Wayland surfaces in the SDL host window]),
+  [], [with_wayland_egl=no])
+
+have_wayland_egl=no
+AS_IF([test "x$with_wayland_egl" != "xno"], [
+  PKG_CHECK_MODULES([WAYLAND_EGL], [wayland-client wayland-egl], [have_wayland_egl=yes], [have_wayland_egl=no])
+])
+AS_IF([test "x$with_wayland_egl" = "xyes" -a "x$have_wayland_egl" != "xyes"], [
+  AC_MSG_ERROR([--with-wayland-egl was given, but wayland-client and/or wayland-egl were not found])
+])
+AS_IF([test "x$have_wayland_egl" = "xyes"], [
+  AC_DEFINE([HAVE_WAYLAND_EGL], [1], [Define if the SDL host window can render into a Wayland surface])
+])
+AC_SUBST([WAYLAND_EGL_CFLAGS])
+AC_SUBST([WAYLAND_EGL_LIBS])
+
 AM_CONDITIONAL(DREAMNEXTGEN, test "$BOXTYPE" == dms922x)
 if test "$BOXTYPE" == "dms922x"; then
 	ALSA_CFLAGS="-lasound"
@@ -1116,6 +1134,7 @@ AC_ARG_WITH(libsdl,
 	[with_libsdl=$withval],[with_libsdl=no])
 if test "$with_libsdl" = "yes"; then
 	PKG_CHECK_MODULES(LIBSDL, sdl2)
+	AC_DEFINE([HAVE_LIBSDL], [1], [Define if SDL2 support is available])
 fi
 AM_CONDITIONAL(HAVE_LIBSDL, test "$with_libsdl" = "yes")
 

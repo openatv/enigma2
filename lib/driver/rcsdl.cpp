@@ -329,6 +329,7 @@ int eSDLInputDevice::translateKey(SDL_Keycode key)
 	P2(SYSREQ,SYSRQ);
 //	P(BREAK);
 	P(MENU);
+	P2(APPLICATION,MENU);
 	P(POWER);
 //	P(EURO);
 	P(UNDO);

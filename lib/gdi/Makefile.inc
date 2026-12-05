@@ -1,6 +1,6 @@
 noinst_LIBRARIES += gdi/libenigma_gdi.a
 
-gdi_libenigma_gdi_a_CXXFLAGS = -O3 $(LIBSDL_CFLAGS) $(EGL_CFLAGS) $(GLES2_CFLAGS) $(NXPL_CFLAGS) $(VUPL_CFLAGS) $(V3DPLATFORM_CFLAGS)
+gdi_libenigma_gdi_a_CXXFLAGS = -O3 $(LIBSDL_CFLAGS) $(WAYLAND_EGL_CFLAGS) $(EGL_CFLAGS) $(GLES2_CFLAGS) $(NXPL_CFLAGS) $(VUPL_CFLAGS) $(V3DPLATFORM_CFLAGS)
 
 gdi_libenigma_gdi_a_SOURCES = \
 	gdi/accel.cpp \
@@ -130,6 +130,13 @@ gdi_libenigma_gdi_a_SOURCES += \
 	gdi/egl/platform/dreambcm/dreambcm_window_provider.cpp
 gdiinclude_HEADERS += \
 	gdi/egl/platform/dreambcm/dreambcm_window_provider.h
+endif
+
+if HAVE_LIBSDL
+gdi_libenigma_gdi_a_SOURCES += \
+	gdi/egl/platform/sdl/sdl_window_provider.cpp
+gdiinclude_HEADERS += \
+	gdi/egl/platform/sdl/sdl_window_provider.h
 endif
 endif
 

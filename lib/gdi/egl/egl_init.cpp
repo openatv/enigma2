@@ -33,10 +33,8 @@ class gEGLDCAutoInit : protected eAutoInit
 
 		INativeWindowProvider *provider = nullptr;
 
-#if !defined(DREAMNEXTGEN) && !defined(HAVE_AMLOGIC_FBDEV) && !defined(HAVE_VUPLUS_EGL) && !defined(HAVE_VUPLUS_MIPSEL_EGL) && !defined(HAVE_NXPL_EGL) && !defined(HAVE_V3DPLATFORM_EGL) && !defined(HAVE_HISILICON_EGL) && !defined(HAVE_DREAMBCM_EGL)
-		// Fallback for other platforms (SDL/Wayland) once implemented
-		// For now, if not HWDREAMONE, we don't have a default provider here
-		// unless we add SDLWindowProvider or WaylandWindowProvider detection.
+#if !defined(DREAMNEXTGEN) && !defined(HAVE_AMLOGIC_FBDEV) && !defined(HAVE_VUPLUS_EGL) && !defined(HAVE_VUPLUS_MIPSEL_EGL) && !defined(HAVE_NXPL_EGL) && !defined(HAVE_V3DPLATFORM_EGL) && !defined(HAVE_HISILICON_EGL) && !defined(HAVE_DREAMBCM_EGL) && !defined(HAVE_LIBSDL)
+		// No native window provider; host builds need --with-libsdl.
 		if (!provider)
 			return;
 #endif

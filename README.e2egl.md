@@ -54,9 +54,9 @@ the header with a GLES2-only library. The DreamNextGen output needs GLES3
 (`glBlitFramebuffer`) and fails to compile without it.
 
 `lib/gdi/Makefile.inc` builds `lib/gdi/egl/*` and the shaders under
-`HAVE_EGL`, plus exactly the provider sources of the active conditional. The
-`sdl` and `wayland` providers in `lib/gdi/egl/platform/` are not part of the
-build.
+`HAVE_EGL`, plus exactly the provider sources of the active conditional. Host
+builds add the `sdl` provider with `--with-libsdl`; `--with-wayland-egl` adds
+Wayland surface support to it. There is no standalone Wayland provider.
 
 ## Startup
 
@@ -490,4 +490,6 @@ All variables are read once at first use.
   only 8 bpp pixmaps are content cached.
 - A full glyph atlas is reset completely, so all glyphs are uploaded again.
 - GPU drawing into offscreen `gPixmap`s only happens on the render thread.
-- The `sdl` and `wayland` window providers are not built.
+- The `sdl` window provider is built only with `--with-libsdl`; Wayland goes
+  through SDL when `--with-wayland-egl` is also given. There is no standalone
+  Wayland provider.
