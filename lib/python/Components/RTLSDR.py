@@ -361,7 +361,12 @@ def enumerateRTLSDRSysfsDevices():
 
 
 def hasRTLSDRUSBHardware():
-	return any((device.get("vendorId"), device.get("productId")) in RTLSDR_USB_DEVICES for device in usbDevices())
+	# Presence detection needs only IDs. Reading USB product strings can block the GUI.
+	for path in glob("/sys/bus/usb/devices/*"):
+		vendor = _read(join(path, "idVendor")).lower()
+		if vendor and (vendor, _read(join(path, "idProduct")).lower()) in RTLSDR_USB_DEVICES:
+			return True
+	return False
 
 
 def isRTLSDRDVBKernelDriverBlacklisted():
@@ -589,25 +594,25 @@ def cacheRTLSDRTuner(device, tuner):
 	return changed
 
 
-def isRTLSDREnabled():
-	return config.dab.rtlsdr.enabled.value and hasRTLSDRDevice()
+def isRTLSDREnabled(hasUSB=None):
+	return config.dab.rtlsdr.enabled.value and (hasRTLSDRDevice() if hasUSB is None else hasUSB)
 
 
 def hasRTLSDRBackend():
 	return exists("/usr/bin/dab-rtlsdr-welle-e2")
 
 
-def canScanRTLSDR():
-	return isRTLSDREnabled() and hasRTLSDRBackend()
+def canScanRTLSDR(hasUSB=None):
+	return isRTLSDREnabled(hasUSB) and hasRTLSDRBackend()
 
 
-def updateDABBoxInfo(configElement=None):
-	hasUSB = hasRTLSDRUSBHardware()
+def updateDABBoxInfo(configElement=None, refreshUSB=True):
+	hasUSB = hasRTLSDRUSBHardware() if refreshUSB else BoxInfo.getItem("HasRTLSDR", False)
 	satellites = getDABSatelliteDefinitions(availableOnly=True)
 	ensureDABSatelliteConfig(satellites)
 	BoxInfo.setMutableItem("HasRTLSDR", hasUSB)
 	BoxInfo.setMutableItem("HasDABSettings", hasUSB or bool(satellites))
-	BoxInfo.setMutableItem("CanScanDAB", canScanRTLSDR() or canScanSatelliteDAB(satellites))
+	BoxInfo.setMutableItem("CanScanDAB", canScanRTLSDR(hasUSB) or canScanSatelliteDAB(satellites))
 
 
 class DABUSBInstaller:
@@ -621,7 +626,7 @@ class DABUSBInstaller:
 
 	def requestInstall(self):
 		updateDABBoxInfo()
-		if self.running or self.hasRTLSDRRuntime() or not hasRTLSDRUSBHardware() or self.session is None:
+		if self.running or self.hasRTLSDRRuntime() or not BoxInfo.getItem("HasRTLSDR") or self.session is None:
 			return
 		self.running = True
 		self.opkg = OpkgComponent()
