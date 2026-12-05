@@ -253,7 +253,7 @@ class ConfigElement:
 	value = property(getValue, setValue)
 
 	def isChanged(self):  # NOTE: self.saved_value should already be stringified, self.default may be a string or None.
-		saved = self.saved_value or self.toString(self.default)
+		saved = self.toString(self.default) if self.saved_value is None else self.saved_value
 		# print(f"[Config] isChanged DEBUG: SavedValue='{self.saved_value}', Default='{self.toString(self.default)}', Saved='{saved}', Value='{self.toString(self.value)}', Changed={self.toString(self.value) != saved}.")
 		# print(f"[Config] isChanged DEBUG: SavedValue='{type(self.saved_value)}', Default='{type(self.toString(self.default))}', Saved='{type(saved)}', Value='{type(self.toString(self.value))}', Changed={self.toString(self.value) != saved}.")
 		return self.toString(self.value) != saved
