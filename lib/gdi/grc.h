@@ -503,7 +503,7 @@ public:
 	virtual unsigned long long animationFrameDeadlineUs() const { return 0; }
 	virtual void renderAnimationFrame() {}
 
-	virtual void renderGlyph(const ePoint &pos, gPixmap *glyph_mask, const gRGB &color);
+	virtual void renderGlyph(const ePoint &pos, gPixmap *glyph_mask, const gRGB &color, const gRegion *textClip = nullptr);
 
 	virtual void enableSpinner();
 	virtual void disableSpinner();

@@ -1345,7 +1345,7 @@ void eTextPara::blit(gDC &dc, const ePoint &offset, const gRGB &cbackground, con
 
 			gPixmap pm(&s);
 			gRGB hardwareColor = (i->flags & GS_INVERT) ? background : currentforeground;
-			dc.renderGlyph(ePoint(rxbase, rybase), &pm, hardwareColor);
+			dc.renderGlyph(ePoint(rxbase, rybase), &pm, hardwareColor, &clip);
 			continue;
 		}
 

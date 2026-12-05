@@ -4119,13 +4119,14 @@ void gEGLDC::incrementSpinner() {
 	m_spinner_i %= m_spinner_num;
 }
 
-void gEGLDC::renderGlyph(const ePoint& pos, gPixmap* glyph_mask, const gRGB& color) {
+void gEGLDC::renderGlyph(const ePoint& pos, gPixmap* glyph_mask, const gRGB& color, const gRegion* textClip) {
 	if (!glyph_mask || !glyph_mask->surface || glyph_mask->surface->bpp != 8)
 		return;
 
+	const gRegion& clip = textClip ? *textClip : m_current_clip;
 	const eRect glyph_bounds(pos.x(), pos.y(), glyph_mask->size().width(), glyph_mask->size().height());
 	const eRect screen_bounds(0, 0, m_width, m_height);
-	if (m_current_clip.empty() || !glyph_bounds.intersects(m_current_clip.extends) || !glyph_bounds.intersects(screen_bounds))
+	if (clip.empty() || !glyph_bounds.intersects(clip.extends) || !glyph_bounds.intersects(screen_bounds))
 		return;
 	recoverFontAtlas();
 
@@ -4153,8 +4154,8 @@ void gEGLDC::renderGlyph(const ePoint& pos, gPixmap* glyph_mask, const gRGB& col
 	const float v_span = uv.v1 - uv.v0;
 	unsigned int clipped_quads = 0;
 
-	for (unsigned int i = 0; i < m_current_clip.rects.size(); ++i) {
-		eRect clipped = glyph_bounds & m_current_clip.rects[i] & screen_bounds;
+	for (unsigned int i = 0; i < clip.rects.size(); ++i) {
+		eRect clipped = glyph_bounds & clip.rects[i] & screen_bounds;
 		if (clipped.empty())
 			continue;
 
