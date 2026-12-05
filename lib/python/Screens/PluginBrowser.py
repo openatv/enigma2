@@ -1471,7 +1471,8 @@ class PackageAction(Screen, NumericalTextInput, ProtectedScreen):
 			case self.opkgComponent.EVENT_LIST_INSTALLED_DONE | self.opkgComponent.EVENT_LIST_INSTALLABLE_DONE | self.opkgComponent.EVENT_LIST_UPDATES_DONE | self.opkgComponent.EVENT_INFO_DONE:
 				# print(f"[PluginBrowser] PackageAction DEBUG: '{self.opkgComponent.getCommandText(self.opkgComponent.command)}' returned event '{self.opkgComponent.getEventText(event)}' with {len(eventData)} parameters.")
 				self.processListCallback(eventData)  # The eventData is a list of dictionary items for each package processed.
-			case self.opkgComponent.EVENT_PICON_STORAGE:
+			# An online update can leave the previous OpkgComponent loaded until the GUI restarts.
+			case _ if hasattr(self.opkgComponent, "EVENT_PICON_STORAGE") and event == self.opkgComponent.EVENT_PICON_STORAGE:
 				self.session.open(MessageBox, eventData, type=MessageBox.TYPE_ERROR)
 			case self.opkgComponent.EVENT_LOG:
 				print("[PluginBrowser] PackageAction: Command log data added to log screen.")
