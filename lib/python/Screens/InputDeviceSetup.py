@@ -1,5 +1,5 @@
 from Components.ActionMap import HelpableActionMap
-from Components.config import ConfigSelection, ConfigYesNo, config, getConfigListEntry
+from Components.config import ConfigSelection, ConfigYesNo, config, configfile, getConfigListEntry
 from Components.InputDevice import iRcTypeControl, inputDevices, keyboard
 from Components.SystemInfo import BoxInfo, getBoxDisplayName
 from Components.Sources.List import List
@@ -395,6 +395,7 @@ class RemoteControlType(Setup):
 		else:
 			config.plugins.remotecontroltype.rctype.value = int(self.rctype.value)
 			config.plugins.remotecontroltype.save()
+			configfile.save()
 			self.close()
 
 	def restoreOldSetting(self):
