@@ -62,7 +62,7 @@ class IconCheckPoller:
 
 	def jobTask(self):
 		if self.symbolNetwork and self.lcdMode:
-			if MACHINEBUILD in {"gtcombo", "gtxcombo"}:
+			if MACHINEBUILD in ("gtcombo", "gtxcombo"):
 				linkState = "1" if fileReadLine("/sys/class/net/eth0/operstate", "down") == "up" else "0"
 				wifi = exists("/sys/class/net/wlan0/operstate") and fileReadLine("/sys/class/net/wlan0/operstate") == "up"
 				wifiLed = "/sys/class/leds/gtcombo::wifi/brightness" if MACHINEBUILD == "gtcombo" else "/sys/class/leds/gtx::wifi/brightness"
