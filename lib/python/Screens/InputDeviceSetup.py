@@ -179,7 +179,7 @@ class RemoteControlType(Setup):
 			("5", "et9000/et9100"),
 			("6", _("DMM advanced")),
 			("7", "et5000/6000"),
-			("8", "VU+"),
+			("8", "VU+ vuduo/vusolo/vuuno"),
 			("9", "et8000/et10000/et13000/SF5008"),
 			("11", "et9200/9500/6500"),
 			("13", "et4000"),
@@ -190,6 +190,7 @@ class RemoteControlType(Setup):
 			("19", "HD2400"),
 			("20", "Zgemma Star S/2S/H1/H2"),
 			("21", "Zgemma H.S/H.2S/H.2H/H5/H7/H17"),
+			("31", "VU+ vuduo4k/vuduo4kse/vuuno4kse/vuzero4k"),
 			("500", "WWIO_BRE2ZE_TC"),
 			("501", "OCTAGON_SF4008"),
 			("502", "GIGABLUE Black"),
@@ -262,7 +263,7 @@ class RemoteControlType(Setup):
 			("5", "et9000/et9100"),
 			("6", _("DMM advanced")),
 			("7", "et5000/6000"),
-			("8", "VU+"),
+			("8", "VU+ vuduo/vusolo/vuuno"),
 			("9", "et8000/et10000/et13000"),
 			("11", "et9200/9500/6500"),
 			("13", "et4000"),
@@ -279,7 +280,8 @@ class RemoteControlType(Setup):
 			("25", "Zgemma H8/H0/H9/I55Plus old Model"),
 			("26", "Protek 4K UHD/HD61"),
 			("27", "HD60/HD66SE/Multibox/Multiboxse/Multiboxpro"),
-			("28", _("H8SE/I55SE/H7/H17/H9/H9SE/H9COMBO/H9COMBOSE/H10/H11 new Model"))
+			("28", _("H8SE/I55SE/H7/H17/H9/H9SE/H9COMBO/H9COMBOSE/H10/H11 new Model")),
+			("31", "VU+ vuduo4k/vuduo4kse/vuuno4kse/vuzero4k")
 		]
 		defaultRcList = [
 			("default", 0),
@@ -366,23 +368,16 @@ class RemoteControlType(Setup):
 		return "Default"
 
 	def getDefaultRcType(self):
-		boxtype = BoxInfo.getItem("machinebuild")
-		boxtypecompat = self.getBoxTypeCompatible()
 		self.defaultRcType = 0
-		# print("[InputDeviceSetup] Boxtype is {boxtype}.")
-		for x in self.defaultRcList:
-			if x[0] in boxtype:
-				self.defaultRcType = x[1]
-				# print(f"[InputDeviceSetup] Selecting {self.defaultRcType} as defaultRcType")
+		for boxType in (BoxInfo.getItem("machinebuild"), self.getBoxTypeCompatible().strip()):
+			# Prefer the full model name before checking legacy model aliases.
+			self.defaultRcType = next((x[1] for x in self.defaultRcList if x[0] == boxType), 0)
+			if self.defaultRcType == 0:
+				self.defaultRcType = next((x[1] for x in self.defaultRcList if x[0] in boxType), 0)
+			if self.defaultRcType:
 				break
-
-		# boxtypecompat should be removed in the future.
-		if (self.defaultRcType == 0):
-			for x in self.defaultRcList:
-				if x[0] in boxtypecompat:
-					self.defaultRcType = x[1]
-					# print("[InputDeviceSetup] Selecting {self.defaultRcType} as defaultRcType")
-					break
+		if self.defaultRcType == 0:
+			self.defaultRcType = iRcTypeControl.readRcType()
 
 	def setDefaultRcType(self):
 		iRcTypeControl.writeRcType(self.defaultRcType)
