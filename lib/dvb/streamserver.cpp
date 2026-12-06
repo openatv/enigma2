@@ -1,4 +1,5 @@
 #include <algorithm>
+#include <arpa/inet.h>
 #include <stdio.h>
 #include <sys/select.h>
 #include <unistd.h>
@@ -76,10 +77,15 @@ static const char *classic_encoder_lock_file = "/tmp/enigma2-classic-transcoding
 
 static bool isLocalStreamHost(const std::string &remotehost)
 {
-	return remotehost == "::1" ||
-		remotehost == "127.0.0.1" ||
-		remotehost.find("127.0.0.1") != std::string::npos ||
-		remotehost.find("::ffff:127.") != std::string::npos;
+	struct in_addr address4 = {};
+	if (inet_pton(AF_INET, remotehost.c_str(), &address4) == 1)
+		return (ntohl(address4.s_addr) & 0xff000000U) == 0x7f000000U;
+
+	struct in6_addr address6 = {};
+	if (inet_pton(AF_INET6, remotehost.c_str(), &address6) != 1)
+		return false;
+	return IN6_IS_ADDR_LOOPBACK(&address6) ||
+		(IN6_IS_ADDR_V4MAPPED(&address6) && address6.s6_addr[12] == 127);
 }
 
 struct eStreamServerDBus: public sigc::trackable
@@ -604,7 +610,9 @@ void eStreamClient::notifier(int what)
 	{
 		size_t pos;
 		size_t posdur;
-		if (eSimpleConfig::getBool("config.streaming.authentication", false))
+		// Internal upstreams such as live555 connect over loopback without credentials.
+		// m_remotehost comes from the accepted socket, never from HTTP headers.
+		if (eSimpleConfig::getBool("config.streaming.authentication", false) && !isLocalStreamHost(m_remotehost))
 		{
 			bool authenticated = false;
 			if ((pos = request.find("Authorization: Basic ")) != std::string::npos)
