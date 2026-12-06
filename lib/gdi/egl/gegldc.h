@@ -116,6 +116,10 @@ private:
 		int durationMs = 0;
 		int style = 0;
 		int frames = 0;
+		// Collected only with E2EGL_TRACE_GL; dispatch timestamp, not queue wait.
+		unsigned long long first_seen_us = 0;
+		int queued_opcodes = 0;
+		int queued_draws = 0;
 		gAnimationToken completion;
 	} m_event_animation;
 	std::atomic<unsigned long long> m_animation_deadline{0};

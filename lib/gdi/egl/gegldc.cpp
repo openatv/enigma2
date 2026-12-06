@@ -3816,6 +3816,9 @@ bool gEGLDC::startEventAnimation(GLuint oldFrame, GLuint newFrame, bool scene, c
 	m_event_animation.started = e2eglNowUs();
 	m_event_animation.durationMs = durationMs;
 	m_event_animation.style = style;
+	m_event_animation.first_seen_us = 0;
+	m_event_animation.queued_opcodes = 0;
+	m_event_animation.queued_draws = 0;
 	if (selection) {
 		// ePtr's assignment operator accepts a mutable smart pointer.
 		SelectionTransition copy(*selection);
@@ -3854,8 +3857,15 @@ void gEGLDC::finishEventAnimation(bool present)
 	}
 	if (present)
 		flip();
-	eDebug("[e2egl:event-animation] end selection=%d frames=%d elapsed_us=%llu interrupted=%d",
-		animation.is_selection, animation.frames, e2eglNowUs() - animation.started, !present);
+	const unsigned long long elapsed_us = e2eglNowUs() - animation.started;
+	if (e2eglTraceGlEnabled())
+		eDebug("[e2egl:event-animation] end selection=%d frames=%d elapsed_us=%llu interrupted=%d queued_opcodes=%d queued_draws=%d first_seen_us=%llu",
+			animation.is_selection, animation.frames, elapsed_us, !present,
+			animation.queued_opcodes, animation.queued_draws,
+			animation.first_seen_us ? animation.first_seen_us - animation.started : 0);
+	else
+		eDebug("[e2egl:event-animation] end selection=%d frames=%d elapsed_us=%llu interrupted=%d",
+			animation.is_selection, animation.frames, elapsed_us, !present);
 }
 
 void gEGLDC::abortEventAnimation()
@@ -3873,8 +3883,15 @@ void gEGLDC::abortEventAnimation()
 	m_scene_animation_old_valid = false;
 	m_last_frame_presented = false;
 	m_frame_restore_pending = true;
-	eDebug("[e2egl:event-animation] aborted selection=%d frames=%d elapsed_us=%llu",
-		animation.is_selection, animation.frames, e2eglNowUs() - animation.started);
+	const unsigned long long elapsed_us = e2eglNowUs() - animation.started;
+	if (e2eglTraceGlEnabled())
+		eDebug("[e2egl:event-animation] aborted selection=%d frames=%d elapsed_us=%llu queued_opcodes=%d queued_draws=%d first_seen_us=%llu",
+			animation.is_selection, animation.frames, elapsed_us,
+			animation.queued_opcodes, animation.queued_draws,
+			animation.first_seen_us ? animation.first_seen_us - animation.started : 0);
+	else
+		eDebug("[e2egl:event-animation] aborted selection=%d frames=%d elapsed_us=%llu",
+			animation.is_selection, animation.frames, elapsed_us);
 }
 
 void gEGLDC::renderAnimationFrame()
@@ -4438,6 +4455,14 @@ void gEGLDC::exec(const gOpcode* opcode) {
 	// animation alive and update the final scene; new window transitions still cancel.
 	const bool liveWindowAnimation = m_animation_deadline && m_event_animation.scene && !m_event_animation.is_selection &&
 		(m_event_animation.style == 17 || m_event_animation.style == 22 || m_event_animation.style == 23);
+	// Trace-only: count opcodes and draws seen while the animation is live.
+	if (e2eglTraceGlEnabled() && m_animation_deadline && opcode->opcode != gOpcode::flush && opcode->opcode != gOpcode::flip) {
+		if (!m_event_animation.first_seen_us)
+			m_event_animation.first_seen_us = e2eglNowUs();
+		++m_event_animation.queued_opcodes;
+		if (draws_to_surface)
+			++m_event_animation.queued_draws;
+	}
 	if (m_animation_deadline && ((draws_to_surface && !liveWindowAnimation) || opcode->opcode == gOpcode::sendShow ||
 		opcode->opcode == gOpcode::sendHide || opcode->opcode == gOpcode::sendListboxAnimation))
 		finishEventAnimation(false);
