@@ -24,8 +24,7 @@ void eSDLInputDevice::handleCode(long arg)
 	int code, flags;
 
 	if (event->type == SDL_KEYDOWN) {
-//		m_unicode = key->unicode;
-		flags = eRCKey::flagMake;
+		flags = event->repeat ? eRCKey::flagRepeat : eRCKey::flagMake;
 	} else {
 		flags = eRCKey::flagBreak;
 	}
@@ -329,6 +328,7 @@ int eSDLInputDevice::translateKey(SDL_Keycode key)
 	P2(SYSREQ,SYSRQ);
 //	P(BREAK);
 	P(MENU);
+	P2(APPLICATION,MENU);
 	P(POWER);
 //	P(EURO);
 	P(UNDO);
