@@ -3960,6 +3960,7 @@ void gEGLDC::renderAnimationFrame()
 		flip();
 	}
 	++animation.frames;
+	/* Next slot from this frame; late states are skipped by time-based progress. */
 	m_animation_deadline = started + 16000ULL;
 }
 
