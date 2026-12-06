@@ -23,9 +23,19 @@ bool SdlWindowProvider::init(int width, int height) {
 	m_width = width;
 	m_height = height;
 
-	if (SDL_Init(SDL_INIT_VIDEO) < 0) {
+	if (!SDL_WasInit(SDL_INIT_VIDEO) && SDL_Init(SDL_INIT_VIDEO) < 0) {
 		eDebug("[SdlWindowProvider] failed to initialize sdl2: %s", SDL_GetError());
 		return false;
+	}
+
+	// Resolution changes call init() again without cleanup; keep the window.
+	if (m_window) {
+		SDL_SetWindowSize(m_window, width, height);
+#ifdef HAVE_WAYLAND_EGL
+		if (m_wl_egl_window)
+			wl_egl_window_resize(m_wl_egl_window, width, height, 0, 0);
+#endif
+		return true;
 	}
 
 	m_window = SDL_CreateWindow("Enigma2 GLES3.0 Debug Window", SDL_WINDOWPOS_CENTERED, SDL_WINDOWPOS_CENTERED, width, height, SDL_WINDOW_OPENGL | SDL_WINDOW_SHOWN);
@@ -37,6 +47,8 @@ bool SdlWindowProvider::init(int width, int height) {
 
 	if (!extractNativeHandles()) {
 		eDebug("[SdlWindowProvider] failed to extract native handles from sdl2 window.");
+		SDL_DestroyWindow(m_window);
+		m_window = nullptr;
 		return false;
 	}
 
@@ -46,7 +58,7 @@ bool SdlWindowProvider::init(int width, int height) {
 #endif
 
 	// SDL was initialised on this thread; poll its event queue here.
-	if (eApp) {
+	if (eApp && !m_inputTimer) {
 		m_inputTimer = eTimer::create(eApp);
 		CONNECT(m_inputTimer->timeout, SdlWindowProvider::pollInput);
 		m_inputTimer->start(20);
@@ -61,9 +73,6 @@ void SdlWindowProvider::pollInput() {
 	while (SDL_PollEvent(&event)) {
 		switch (event.type) {
 			case SDL_KEYDOWN:
-				if (event.key.repeat)
-					break;
-				// fall through
 			case SDL_KEYUP:
 				if (eSDLInputDriver *driver = eSDLInputDriver::getInstance())
 					driver->keyPressed(&event.key);

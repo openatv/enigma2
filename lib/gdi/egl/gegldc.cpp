@@ -1104,7 +1104,7 @@ void gEGLDC::primeEGLSurface(bool preserve_scene) {
 #if !defined(HAVE_DREAMBCM_EGL) && !defined(DREAMNEXTGEN)
 	(void)preserve_scene;
 #endif
-#if defined(HAVE_VUPLUS_EGL) || defined(HAVE_VUPLUS_MIPSEL_EGL) || defined(HAVE_NXPL_EGL) || defined(HAVE_V3DPLATFORM_EGL) || defined(HAVE_AMLOGIC_FBDEV) || defined(HAVE_HISILICON_EGL) || defined(HAVE_DREAMBCM_EGL) || defined(DREAMNEXTGEN)
+#if defined(HAVE_VUPLUS_EGL) || defined(HAVE_VUPLUS_MIPSEL_EGL) || defined(HAVE_NXPL_EGL) || defined(HAVE_V3DPLATFORM_EGL) || defined(HAVE_AMLOGIC_FBDEV) || defined(HAVE_HISILICON_EGL) || defined(HAVE_DREAMBCM_EGL) || defined(HAVE_LIBSDL) || defined(DREAMNEXTGEN)
 	if (m_egl_display == EGL_NO_DISPLAY || m_egl_surface == EGL_NO_SURFACE || m_egl_context == EGL_NO_CONTEXT)
 		return;
 #if defined(HAVE_DREAMBCM_EGL) || defined(DREAMNEXTGEN)
