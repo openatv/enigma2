@@ -25,7 +25,7 @@ class VFDSymbolsUpdater:
 		self.recMode, self.recPath = self.getRecModes()
 		self.onClose = []  # This is needed for ServiceEventTracker
 		eventMap = {iPlayableService.evUpdatedInfo: self.evUpdatedInfo}
-		if BOX_TYPE in {"gtcombo", "gtxcombo"}:
+		if BoxInfo.getItem("GTMediaCombo"):
 			self.tunerSymbol = None
 			self.tunerLedPrefix = "gtcombo" if BOX_TYPE == "gtcombo" else "gtx"
 			eventMap[iPlayableService.evEnd] = self.setTunerSymbol
@@ -96,7 +96,7 @@ class VFDSymbolsUpdater:
 
 	def evUpdatedInfo(self):
 		self.service = self.session.nav.getCurrentService()
-		if BOX_TYPE in {"gtcombo", "gtxcombo"}:
+		if BoxInfo.getItem("GTMediaCombo"):
 			info = self.service and self.service.info()
 			transponder = info and info.getInfoObject(iServiceInformation.sTransponderData)
 			tunerType = transponder.get("tuner_type") if isinstance(transponder, dict) else None
