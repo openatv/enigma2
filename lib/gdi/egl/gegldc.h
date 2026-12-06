@@ -404,6 +404,7 @@ public:
 	int islocked() const override;
 	unsigned long long animationFrameDeadlineUs() const override { return m_animation_deadline.load(); }
 	void renderAnimationFrame() override;
+	bool canStepAnimationBetweenOpcodes() const override { return m_animation_deadline && m_event_animation.scene && sceneFramebufferActive(); }
 	std::string getGraphicsBackend() const override { return "e2egl"; }
 	std::string getGraphicsWindowProvider() const override;
 	std::string getGraphicsAccelerator() const override;

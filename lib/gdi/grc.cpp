@@ -178,6 +178,23 @@ void *gRC::thread()
 			/* make sure the spinner is not displayed when something is painted */
 			disableSpinner();
 
+			/* One due animation frame per iteration, so a busy queue cannot starve it.
+			   Safe only when the DC's animation target differs from the paint target. */
+			if (m_animation_dc) {
+				const unsigned long long deadline = m_animation_dc->animationFrameDeadlineUs();
+				if (!deadline)
+					m_animation_dc = nullptr;
+				else if (deadline <= monotonicMs() * 1000ULL && m_animation_dc->canStepAnimationBetweenOpcodes()) {
+#ifndef SYNC_PAINT
+					pthread_mutex_unlock(&mutex);
+#endif
+					m_animation_dc->renderAnimationFrame();
+#ifndef SYNC_PAINT
+					pthread_mutex_lock(&mutex);
+#endif
+				}
+			}
+
 			gOpcode o(queue[rp++]);
 			if (rp == MAXSIZE)
 				rp = 0;
