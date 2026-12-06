@@ -121,6 +121,7 @@ private:
 	std::atomic<unsigned long long> m_animation_deadline{0};
 	bool startEventAnimation(GLuint oldFrame, GLuint newFrame, bool scene, const eRect& source, bool show, int durationMs, const SelectionTransition* selection = nullptr, int style = 0, bool compact = false, gAnimationToken completion = {});
 	void finishEventAnimation(bool present);
+	void abortEventAnimation();
 	GLuint m_compactOld = 0;
 	GLuint m_compactNew = 0;
 	bool captureCompactTexture(GLuint& texture, const eRect& source);

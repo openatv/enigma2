@@ -3858,18 +3858,34 @@ void gEGLDC::finishEventAnimation(bool present)
 		animation.is_selection, animation.frames, e2eglNowUs() - animation.started, !present);
 }
 
+void gEGLDC::abortEventAnimation()
+{
+	if (!m_animation_deadline.exchange(0))
+		return;
+	const EventAnimation animation = m_event_animation;
+	gAnimationCompletionGuard completionGuard(animation.completion);
+	m_event_animation.completion.reset();
+	m_event_animation.selection.selection_pixmap = nullptr;
+	if (animation.compact && eglGetCurrentContext() == m_egl_context && m_egl_context != EGL_NO_CONTEXT)
+		deleteCompactTextures();
+	// No frame composed: drop the scene snapshot; the next paint restores.
+	m_scene_animation_old_texture = 0;
+	m_scene_animation_old_valid = false;
+	m_last_frame_presented = false;
+	m_frame_restore_pending = true;
+	eDebug("[e2egl:event-animation] aborted selection=%d frames=%d elapsed_us=%llu",
+		animation.is_selection, animation.frames, e2eglNowUs() - animation.started);
+}
+
 void gEGLDC::renderAnimationFrame()
 {
 	std::lock_guard<std::recursive_mutex> lock(m_egl_mutex);
 	if (!m_animation_deadline)
 		return;
 	if (m_graphics_suspended || !isInitialized() || !makeCurrent()) {
-		if (m_event_animation.completion)
-			m_event_animation.completion->done = true;
-		m_event_animation.completion.reset();
-		completeAnimation(m_event_animation.completion);
-		m_animation_deadline = 0;
-		m_event_animation.selection.selection_pixmap = nullptr;
+		eDebug("[e2egl:event-animation] abort selection=%d suspended=%d initialized=%d",
+			m_event_animation.is_selection, m_graphics_suspended ? 1 : 0, isInitialized() ? 1 : 0);
+		abortEventAnimation();
 		return;
 	}
 	const unsigned long long started = e2eglNowUs();
