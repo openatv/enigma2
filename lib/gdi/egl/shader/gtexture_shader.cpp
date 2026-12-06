@@ -81,7 +81,7 @@ static const char *fragment_shader_es3 = R"(#version 300 es
             tex_color.rgb /= tex_color.a;
         if (u_luma_texture == 1)
             tex_color = vec4(tex_color.r, tex_color.r, tex_color.r, tex_color.a);
-        if (u_alpha_test == 1 && tex_color.a < 0.5) discard;
+        if (u_alpha_test == 1 && tex_color.a <= 0.0) discard; // match gPixmap::blit: skip only fully transparent texels
         frag_color = vec4(u_output_bgra == 1 ? tex_color.bgr : tex_color.rgb, tex_color.a * u_global_alpha * coverage);
     }
 )";
@@ -172,7 +172,7 @@ static const char *fragment_shader_es2 = R"(#version 100
             tex_color.rgb /= tex_color.a;
         if (u_luma_texture == 1)
             tex_color = vec4(tex_color.r, tex_color.r, tex_color.r, tex_color.a);
-        if (u_alpha_test == 1 && tex_color.a < 0.5) discard;
+        if (u_alpha_test == 1 && tex_color.a <= 0.0) discard; // match gPixmap::blit: skip only fully transparent texels
         gl_FragColor = vec4(u_output_bgra == 1 ? tex_color.bgr : tex_color.rgb, tex_color.a * u_global_alpha * coverage);
     }
 )";
