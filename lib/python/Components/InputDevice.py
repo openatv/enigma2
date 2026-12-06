@@ -419,6 +419,15 @@ class RcTypeControl():
 	def multipleRcSupported(self):
 		return self.isSupported
 
+	def readRcType(self):
+		rcType = 0
+		if self.isSupported:
+			try:
+				rcType = int(fileReadLine("/proc/stb/ir/rc/type", "0", source=MODULE_NAME))
+			except ValueError:
+				pass
+		return rcType
+
 	def writeRcType(self, rctype):
 		fd = open("/proc/stb/ir/rc/type", "w")
 		fd.write(f"{rctype}")
