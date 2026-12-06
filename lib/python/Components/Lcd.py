@@ -434,7 +434,7 @@ def InitLcd():
 		if exists("/proc/stb/fp/power4x7standby"):
 			config.usage.lcd_power4x7standby.addNotifier(setPower4x7Standby)
 
-		config.usage.lcd_power4x7suspend = ConfigOnOff(default=MACHINEBUILD not in {"gtcombo", "gtxcombo"})
+		config.usage.lcd_power4x7suspend = ConfigOnOff(default=MACHINEBUILD not in ("gtcombo", "gtxcombo"))
 		if exists("/proc/stb/fp/power4x7suspend"):
 			config.usage.lcd_power4x7suspend.addNotifier(setPower4x7Suspend)
 
