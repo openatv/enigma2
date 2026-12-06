@@ -853,7 +853,7 @@ class FlashImage(Screen, ProtectedScreen):
 			else:
 				mtdKernel = BoxInfo.getItem("mtdkernel")
 				mtdRootFS = BoxInfo.getItem("mtdrootfs")
-				if BoxInfo.getItem("model") in ("dreamone", "dreamtwo"):
+				if BoxInfo.getItem("DreamOneTwo"):
 					try:
 						with open("/proc/cmdline") as fd:
 							for arg in fd.read().split():
@@ -878,9 +878,9 @@ class FlashImage(Screen, ProtectedScreen):
 					cmdArgs = ["-r%s" % mtdRootFS, "-k", "-m%s" % self.slotCode]
 					if "uuid" in bootSlots[self.slotCode] and "mmcblk" not in mtdRootFS:
 						cmdArgs.insert(2, "-s%s/linuxrootfs" % BoxInfo.getItem("model")[2:])
-			elif BoxInfo.getItem("model") in ("dreamone", "dreamtwo") and not BoxInfo.getItem("HasGPT"):  # Temp solution ofgwrite auto detection not ready.
+			elif BoxInfo.getItem("DreamOneTwo") and not BoxInfo.getItem("HasGPT"):  # Temp solution ofgwrite auto detection not ready.
 				cmdArgs = ["-r%s" % mtdRootFS, "-k%s" % mtdKernel]
-			elif BoxInfo.getItem("model") in ("dreamone", "dreamtwo") and BoxInfo.getItem("HasGPT"):  # Temp solution ofgwrite auto detection not ready.
+			elif BoxInfo.getItem("DreamOneTwo") and BoxInfo.getItem("HasGPT"):  # Temp solution ofgwrite auto detection not ready.
 				cmdArgs = ["-r%s" % mtdRootFS, "-a"]
 			elif BoxInfo.getItem("model") in ("dm820", "dm7080"):
 				if rootSubDir is None:
@@ -920,7 +920,7 @@ class FlashImage(Screen, ProtectedScreen):
 		self.containerOFGWrite = None
 		if retVal == 0:
 			slotCode = getattr(self, "slotCode", None)
-			if slotCode and ((BoxInfo.getItem("model") in ("dreamone", "dreamtwo") and BoxInfo.getItem("HasGPT")) or any("kernelpolicy=slot1" in x.split() for x in (MultiBoot.getBootSlots() or {}).get(slotCode, {}).get("cmdline", {}).values())):
+			if slotCode and ((BoxInfo.getItem("DreamOneTwo") and BoxInfo.getItem("HasGPT")) or any("kernelpolicy=slot1" in x.split() for x in (MultiBoot.getBootSlots() or {}).get(slotCode, {}).get("cmdline", {}).values())):
 				MultiBoot.updateDreamBootSection(slotCode)
 			self["header"].setText(_("Flashing image successful"))
 			self["summary_header"].setText(self["header"].getText())

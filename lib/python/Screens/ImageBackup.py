@@ -532,7 +532,7 @@ class ImageBackup(Screen):
 				cmdLines.append(f"\t{self.copyCmd} {backupRoot}etc/image-version {mainDestination}")
 				cmdLines.append("fi")
 				if not recovery:
-					if model in ("dm800se", "dm500hd", "dreamone", "dreamtwo"):
+					if model in ("dm800se", "dm500hd") or BoxInfo.getItem("DreamOneTwo"):
 						cmdLines.append(f"{self.touchCmd} {mainDestination}{kernelFile}")
 					elif MultiBoot.canMultiBoot() or mtdKernel.startswith("mmcblk0") or model in ("h8", "h8se", "hzero"):
 						cmdLines.append(f"{self.moveCmd} {workDir}{kernelFile} {mainDestination}")
@@ -540,7 +540,7 @@ class ImageBackup(Screen):
 						cmdLines.append(f"{self.moveCmd} {workDir}vmlinux.gz {mainDestination}{kernelFile}")
 					rootFile = "rootfs.tar.bz2" if smallBoxBackup else (slotInfo.get("rootfile") or BoxInfo.getItem("rootfile"))
 					if rootFile in ("rootfs.tar.bz2", "rootfs-two.tar.bz2", "rootfs-one.tar.bz2"):
-						if model in ("dreamone", "dreamtwo"):
+						if BoxInfo.getItem("DreamOneTwo"):
 							cmdLines.append(f"{self.moveCmd} {workDir}rootfs.tar.bz2 {mainDestination}{rootFile}")
 						else:
 							cmdLines.append(f"{self.moveCmd} {workDir}{rootFile} {mainDestination}")

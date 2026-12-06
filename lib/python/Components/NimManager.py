@@ -1409,7 +1409,7 @@ class NimManager:
 			slot.inputGroupSlots = ()
 			if slot.frontend_id is None or slot.isFBCTuner() or not all(slot.canBeCompatible(x) for x in ("DVB-S", "DVB-C", "DVB-T")):
 				continue
-			fixedCombo = machine in ("dreamone", "dreamtwo") and slot.description == "Si2169D"
+			fixedCombo = BoxInfo.getItem("DreamOneTwo") and slot.description == "Si2169D"
 			plugInTriple = machine in ("dm900", "dm920", "dm820", "dm7080") and slot.description == "Si2169C"
 			name = slot.input_name or ""
 			if not (fixedCombo or plugInTriple) or len(name) != 2 or name[1] not in "12":

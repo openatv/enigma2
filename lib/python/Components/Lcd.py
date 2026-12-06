@@ -62,7 +62,7 @@ class IconCheckPoller:
 
 	def jobTask(self):
 		if self.symbolNetwork and self.lcdMode:
-			if MACHINEBUILD in {"gtcombo", "gtxcombo"}:
+			if BoxInfo.getItem("GTMediaCombo"):
 				linkState = "1" if fileReadLine("/sys/class/net/eth0/operstate", "down") == "up" else "0"
 				wifi = exists("/sys/class/net/wlan0/operstate") and fileReadLine("/sys/class/net/wlan0/operstate") == "up"
 				wifiLed = "/sys/class/leds/gtcombo::wifi/brightness" if MACHINEBUILD == "gtcombo" else "/sys/class/leds/gtx::wifi/brightness"
@@ -434,7 +434,7 @@ def InitLcd():
 		if exists("/proc/stb/fp/power4x7standby"):
 			config.usage.lcd_power4x7standby.addNotifier(setPower4x7Standby)
 
-		config.usage.lcd_power4x7suspend = ConfigOnOff(default=MACHINEBUILD not in {"gtcombo", "gtxcombo"})
+		config.usage.lcd_power4x7suspend = ConfigOnOff(default=not BoxInfo.getItem("GTMediaCombo"))
 		if exists("/proc/stb/fp/power4x7suspend"):
 			config.usage.lcd_power4x7suspend.addNotifier(setPower4x7Suspend)
 
