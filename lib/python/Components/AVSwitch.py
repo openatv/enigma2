@@ -12,7 +12,8 @@ from Tools.Directories import fileReadLine, fileWriteLine
 MODULE_NAME = __name__.split(".")[-1]
 AMLOGIC = BoxInfo.getItem("AmlogicFamily")
 MACHINEBUILD = BoxInfo.getItem("machinebuild")
-GTMEDIA_COMBO = MACHINEBUILD in {"gtcombo", "gtxcombo"}
+GTMEDIA_COMBO = BoxInfo.getItem("GTMediaCombo")
+DREAM_GTMEDIA = GTMEDIA_COMBO or BoxInfo.getItem("DreamOneTwo")
 
 config.av = ConfigSubsection()
 config.av.edid_override = ConfigYesNo(default=False)
@@ -408,11 +409,11 @@ def InitAVSwitch():
 	else:
 		config.av.boxmode = ConfigNothing()
 	colorDepth = fileReadLine("/proc/stb/video/hdmi_colordepth", default=None, source=MODULE_NAME)
-	colorDepth = colorDepth.split() if colorDepth else MACHINEBUILD in {"dreamone", "dreamtwo", "gtcombo", "gtxcombo"}
+	colorDepth = colorDepth.split() if colorDepth else DREAM_GTMEDIA
 	BoxInfo.setItem("havehdmicolordepth", colorDepth)
 	if colorDepth:
 		def setColorDepth(configElement):
-			if MACHINEBUILD in {"dreamone", "dreamtwo", "gtcombo", "gtxcombo"}:
+			if DREAM_GTMEDIA:
 				eAVControl.getInstance().setHDMIColordepth(configElement.value)
 			else:
 				fileWriteLine("/proc/stb/video/hdmi_colordepth", configElement.value, source=MODULE_NAME)
@@ -684,7 +685,7 @@ def InitAVSwitch():
 				("multichannel", _("Convert to multi-channel PCM")),
 				("hdmi_best", _("Use best / Controlled by HDMI"))
 			])
-		elif MACHINEBUILD in ("dreamone", "dreamtwo"):
+		elif BoxInfo.getItem("DreamOneTwo"):
 			config.av.downmix_ac3 = ConfigSelection(default="0", choices=[
 				("0", _("Downmix")),
 				("1", _("Pass-through")),
@@ -697,7 +698,7 @@ def InitAVSwitch():
 		config.av.downmix_ac3 = ConfigNothing()
 	AC3plusTranscode = fileReadLine("/proc/stb/audio/ac3plus_choices", default=None, source=MODULE_NAME)
 	AC3plusTranscode = AC3plusTranscode.split() if AC3plusTranscode else False
-	if not AC3plusTranscode and MACHINEBUILD in {"dreamone", "dreamtwo", "gtcombo", "gtxcombo"}:
+	if not AC3plusTranscode and DREAM_GTMEDIA:
 		AC3plusTranscode = ["downmix", "passthrough", "hdmi_best", "force_ac3"]
 	BoxInfo.setItem("CanAC3plusTranscode", AC3plusTranscode)
 	if AC3plusTranscode:
@@ -720,7 +721,7 @@ def InitAVSwitch():
 					("multichannel", _("Convert to multi-channel PCM")),
 					("force_dts", _("Convert to DTS"))
 				]
-		elif MACHINEBUILD in {"dreamone", "dreamtwo", "gtcombo", "gtxcombo"}:
+		elif DREAM_GTMEDIA:
 			choiceList = [
 					("hdmi_best", _("Use best / Controlled by HDMI")),
 					("passthrough", _("Pass-through")),
@@ -734,7 +735,7 @@ def InitAVSwitch():
 				]
 		config.av.transcodeac3plus = ConfigSelection(default="force_ac3", choices=choiceList)
 		config.av.transcodeac3plus.addNotifier(setAC3plusTranscode)
-	AC4 = MACHINEBUILD in {"dreamone", "dreamtwo", "gtcombo", "gtxcombo"}
+	AC4 = DREAM_GTMEDIA
 	BoxInfo.setItem("CanAC4", AC4)
 	if AC4:
 		def setAC4(configElement):
@@ -750,7 +751,7 @@ def InitAVSwitch():
 		config.av.ac4 = ConfigNothing()
 	dtsHD = fileReadLine("/proc/stb/audio/dtshd_choices", default=None, source=MODULE_NAME)
 	dtsHD = dtsHD.split() if dtsHD else False
-	if not dtsHD and MACHINEBUILD in {"dreamone", "dreamtwo", "gtcombo", "gtxcombo"}:
+	if not dtsHD and DREAM_GTMEDIA:
 		dtsHD = ["downmix", "passthrough", "hdmi_best"]
 	if GTMEDIA_COMBO and "dts_core" not in dtsHD:
 		dtsHD.append("dts_core")
@@ -765,7 +766,7 @@ def InitAVSwitch():
 				("use_hdmi_caps", _("Controlled by HDMI")),
 				("force_dts", _("Convert to DTS"))
 			]
-		elif MACHINEBUILD in {"dreamone", "dreamtwo", "gtcombo", "gtxcombo"}:
+		elif DREAM_GTMEDIA:
 			default = "downmix"
 			choiceList = [
 				("hdmi_best", _("Use best / Controlled by HDMI")),
@@ -785,7 +786,7 @@ def InitAVSwitch():
 			choiceList.insert(2, ("dts_core", _("DTS Digital Surround (DTS Core)")))
 		config.av.dtshd = ConfigSelection(default=default, choices=choiceList)
 		config.av.dtshd.addNotifier(setDTSHD)
-	if MACHINEBUILD in {"dreamone", "dreamtwo", "gtcombo", "gtxcombo"}:
+	if DREAM_GTMEDIA:
 		def setTrueHD(configElement):
 			setAudioMode("truehd", configElement.value)
 
@@ -878,7 +879,7 @@ def InitAVSwitch():
 		print(f"[AVSwitch] aactranscodeChoices choices={aactranscodeChoices}, default={default}.")
 	else:
 		aacTranscode = False
-	if not aacTranscode and MACHINEBUILD in {"dreamone", "dreamtwo", "gtcombo", "gtxcombo"}:
+	if not aacTranscode and DREAM_GTMEDIA:
 		aacTranscode = [("off", _("Off")), ("force_ac3", _("Convert to AC3"))]
 		default = "off"
 	BoxInfo.setItem("CanAACTranscode", aacTranscode)
@@ -1259,14 +1260,15 @@ class AVSwitchBase:
 	def matchFrameRate(self, port, mode, rate, frameRate):
 		if port != "HDMI" or rate not in ("auto", "multi"):
 			return False
-		if frameRate in (23976, 24000):
-			refresh = 24 if rate == "auto" else 60
-		elif frameRate in (25000, 50000):
-			refresh = 50
-		elif frameRate in (29970, 30000, 59940, 60000):
-			refresh = 60
-		else:
-			return False
+		match frameRate:
+			case 23976 | 24000:
+				refresh = 24 if rate == "auto" else 60
+			case 25000 | 50000:
+				refresh = 50
+			case 29970 | 30000 | 59940 | 60000:
+				refresh = 60
+			case _:
+				return False
 		target = self.rates.get(mode, {}).get(rate, {}).get(refresh)
 		if target and target in self.modes_preferred:
 			eAVControl.getInstance().setMatchedVideoMode(target, frameRate in (23976, 29970, 59940))
