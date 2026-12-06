@@ -3405,8 +3405,8 @@ void gEGLDC::executeWindowAnimationOpcode(const gOpcode* op, bool show) {
 					m_pending_window_animation.completion->done = true;
 				m_pending_window_animation.completion = op->parm.setShowHideInfo->completion;
 				completionGuard.transfer();
-				m_pending_listbox_animation.active = false;
-				m_pending_listbox_animation.selection_pixmap = nullptr;
+				m_pending_selection_transition.active = false;
+				m_pending_selection_transition.selection_pixmap = nullptr;
 				m_pending_window_animation.active = true;
 				m_pending_window_animation.show = show;
 				m_pending_window_animation.rect = rect;
@@ -3610,7 +3610,7 @@ bool gEGLDC::runPendingWindowAnimation() {
 	return true;
 }
 
-void gEGLDC::executeListboxAnimationOpcode(const gOpcode* op) {
+void gEGLDC::queueSelectionTransition(const gOpcode* op) {
 	const gOpcode::para::plistboxAnimation* info = op->parm.listboxAnimation;
 	if (!info)
 		return;
@@ -3624,16 +3624,16 @@ void gEGLDC::executeListboxAnimationOpcode(const gOpcode* op) {
 			if (!scene_animation_ready && !presented_ready)
 				captureCurrentFrameAsLast();
 			if (scene_animation_ready || m_last_frame_valid) {
-				m_pending_listbox_animation.active = true;
-				m_pending_listbox_animation.from = from;
-				m_pending_listbox_animation.to = to;
-				m_pending_listbox_animation.background_color = info->backgroundColor;
-				m_pending_listbox_animation.gradient_colors = info->gradientColors;
-				m_pending_listbox_animation.gradient_orientation = info->gradientOrientation;
-				m_pending_listbox_animation.gradient_alpha_blend = info->gradientAlphaBlend;
-				m_pending_listbox_animation.radius = info->radius;
-				m_pending_listbox_animation.radius_edges = info->radiusEdges;
-				m_pending_listbox_animation.selection_pixmap = info->selectionPixmap;
+				m_pending_selection_transition.active = true;
+				m_pending_selection_transition.from = from;
+				m_pending_selection_transition.to = to;
+				m_pending_selection_transition.background_color = info->backgroundColor;
+				m_pending_selection_transition.gradient_colors = info->gradientColors;
+				m_pending_selection_transition.gradient_orientation = info->gradientOrientation;
+				m_pending_selection_transition.gradient_alpha_blend = info->gradientAlphaBlend;
+				m_pending_selection_transition.radius = info->radius;
+				m_pending_selection_transition.radius_edges = info->radiusEdges;
+				m_pending_selection_transition.selection_pixmap = info->selectionPixmap;
 			}
 		}
 	}
@@ -3643,7 +3643,7 @@ void gEGLDC::executeListboxAnimationOpcode(const gOpcode* op) {
 	delete info;
 }
 
-void gEGLDC::drawListboxSelection(const eRect& area, const PendingListboxAnimation& animation) {
+void gEGLDC::drawSelectionBar(const eRect& area, const SelectionTransition& animation) {
 	if (area.empty())
 		return;
 
@@ -3679,13 +3679,13 @@ void gEGLDC::drawListboxSelection(const eRect& area, const PendingListboxAnimati
 	glDisable(GL_BLEND);
 }
 
-bool gEGLDC::runPendingListboxAnimation() {
-	if (!m_pending_listbox_animation.active)
+bool gEGLDC::runPendingSelectionTransition() {
+	if (!m_pending_selection_transition.active)
 		return false;
 
-	const PendingListboxAnimation animation = m_pending_listbox_animation;
-	m_pending_listbox_animation.active = false;
-	m_pending_listbox_animation.selection_pixmap = nullptr;
+	const SelectionTransition animation = m_pending_selection_transition;
+	m_pending_selection_transition.active = false;
+	m_pending_selection_transition.selection_pixmap = nullptr;
 	const bool use_scene_frames = m_scene_animation_old_valid && sceneFramebufferActive();
 	if (!s_egl_animation_listbox || (!m_last_frame_valid && !use_scene_frames)) {
 		if (use_scene_frames)
@@ -3757,7 +3757,7 @@ bool gEGLDC::runPendingListboxAnimation() {
 		// The new frame already contains the old row unselected. Restore the
 		// destination from the old frame as well, then animate only the focus bar.
 		drawCopiedFrameTexture(old_frame, to, to, 1.0f, false);
-		drawListboxSelection(moving, animation);
+		drawSelectionBar(moving, animation);
 		// Inside the old and new row the bar is taken from the frame that shows
 		// that row selected, so the row text stays on top of the bar.
 		const eRect moving_from = moving & from;
@@ -3802,7 +3802,7 @@ bool gEGLDC::runPendingListboxAnimation() {
 	return true;
 }
 
-bool gEGLDC::startEventAnimation(GLuint oldFrame, GLuint newFrame, bool scene, const eRect& source, bool show, int durationMs, const PendingListboxAnimation* selection, int style, bool compact, gAnimationToken completion)
+bool gEGLDC::startEventAnimation(GLuint oldFrame, GLuint newFrame, bool scene, const eRect& source, bool show, int durationMs, const SelectionTransition* selection, int style, bool compact, gAnimationToken completion)
 {
 #ifdef SYNC_PAINT
 	return false;
@@ -3813,7 +3813,7 @@ bool gEGLDC::startEventAnimation(GLuint oldFrame, GLuint newFrame, bool scene, c
 	m_event_animation.completion = completion;
 	m_event_animation.frames = 0;
 	m_event_animation.selection.selection_pixmap = nullptr;
-	m_event_animation.listbox = selection != nullptr;
+	m_event_animation.is_selection = selection != nullptr;
 	m_event_animation.compact = compact;
 	m_event_animation.scene = scene;
 	m_event_animation.show = show;
@@ -3823,13 +3823,16 @@ bool gEGLDC::startEventAnimation(GLuint oldFrame, GLuint newFrame, bool scene, c
 	m_event_animation.started = e2eglNowUs();
 	m_event_animation.durationMs = durationMs;
 	m_event_animation.style = style;
+	m_event_animation.first_seen_us = 0;
+	m_event_animation.queued_opcodes = 0;
+	m_event_animation.queued_draws = 0;
 	if (selection) {
 		// ePtr's assignment operator accepts a mutable smart pointer.
-		PendingListboxAnimation copy(*selection);
+		SelectionTransition copy(*selection);
 		m_event_animation.selection = copy;
 	}
 	m_animation_deadline = m_event_animation.started;
-	eDebug("[e2egl:event-animation] start listbox=%d duration_ms=%d scene=%d style=%d show=%d rect=%d,%d %dx%d", selection != nullptr, durationMs, scene, style, show, source.x(), source.y(), source.width(), source.height());
+	eDebug("[e2egl:event-animation] start selection=%d duration_ms=%d scene=%d style=%d show=%d rect=%d,%d %dx%d", selection != nullptr, durationMs, scene, style, show, source.x(), source.y(), source.width(), source.height());
 	renderAnimationFrame();
 	return true;
 #endif
@@ -3861,8 +3864,41 @@ void gEGLDC::finishEventAnimation(bool present)
 	}
 	if (present)
 		flip();
-	eDebug("[e2egl:event-animation] end listbox=%d frames=%d elapsed_us=%llu interrupted=%d",
-		animation.listbox, animation.frames, e2eglNowUs() - animation.started, !present);
+	const unsigned long long elapsed_us = e2eglNowUs() - animation.started;
+	if (e2eglTraceGlEnabled())
+		eDebug("[e2egl:event-animation] end selection=%d frames=%d elapsed_us=%llu interrupted=%d queued_opcodes=%d queued_draws=%d first_seen_us=%llu",
+			animation.is_selection, animation.frames, elapsed_us, !present,
+			animation.queued_opcodes, animation.queued_draws,
+			animation.first_seen_us ? animation.first_seen_us - animation.started : 0);
+	else
+		eDebug("[e2egl:event-animation] end selection=%d frames=%d elapsed_us=%llu interrupted=%d",
+			animation.is_selection, animation.frames, elapsed_us, !present);
+}
+
+void gEGLDC::abortEventAnimation()
+{
+	if (!m_animation_deadline.exchange(0))
+		return;
+	const EventAnimation animation = m_event_animation;
+	gAnimationCompletionGuard completionGuard(animation.completion);
+	m_event_animation.completion.reset();
+	m_event_animation.selection.selection_pixmap = nullptr;
+	if (animation.compact && eglGetCurrentContext() == m_egl_context && m_egl_context != EGL_NO_CONTEXT)
+		deleteCompactTextures();
+	// No frame composed: drop the scene snapshot; the next paint restores.
+	m_scene_animation_old_texture = 0;
+	m_scene_animation_old_valid = false;
+	m_last_frame_presented = false;
+	m_frame_restore_pending = true;
+	const unsigned long long elapsed_us = e2eglNowUs() - animation.started;
+	if (e2eglTraceGlEnabled())
+		eDebug("[e2egl:event-animation] aborted selection=%d frames=%d elapsed_us=%llu queued_opcodes=%d queued_draws=%d first_seen_us=%llu",
+			animation.is_selection, animation.frames, elapsed_us,
+			animation.queued_opcodes, animation.queued_draws,
+			animation.first_seen_us ? animation.first_seen_us - animation.started : 0);
+	else
+		eDebug("[e2egl:event-animation] aborted selection=%d frames=%d elapsed_us=%llu",
+			animation.is_selection, animation.frames, elapsed_us);
 }
 
 void gEGLDC::renderAnimationFrame()
@@ -3871,12 +3907,9 @@ void gEGLDC::renderAnimationFrame()
 	if (!m_animation_deadline)
 		return;
 	if (m_graphics_suspended || !isInitialized() || !makeCurrent()) {
-		if (m_event_animation.completion)
-			m_event_animation.completion->done = true;
-		m_event_animation.completion.reset();
-		completeAnimation(m_event_animation.completion);
-		m_animation_deadline = 0;
-		m_event_animation.selection.selection_pixmap = nullptr;
+		eDebug("[e2egl:event-animation] abort selection=%d suspended=%d initialized=%d",
+			m_event_animation.is_selection, m_graphics_suspended ? 1 : 0, isInitialized() ? 1 : 0);
+		abortEventAnimation();
 		return;
 	}
 	const unsigned long long started = e2eglNowUs();
@@ -3904,15 +3937,15 @@ void gEGLDC::renderAnimationFrame()
 		if (animation.show)
 			drawCompactTexture(animation.oldFrame, animation.source, 1.0f, false);
 		drawCompactTexture(animation.show ? animation.newFrame : animation.oldFrame, moving, alpha, true);
-	} else if (animation.listbox) {
-		const PendingListboxAnimation& selection = animation.selection;
+	} else if (animation.is_selection) {
+		const SelectionTransition& selection = animation.selection;
 		const eRect& from = selection.from;
 		const eRect& to = selection.to;
 		const float progress = easeInOut(t);
 		const eRect moving(from.x() + (int)((to.x() - from.x()) * progress), from.y() + (int)((to.y() - from.y()) * progress), from.width(), from.height());
 		drawCopiedFrameTexture(animation.newFrame, fullFrame, fullFrame, 1.0f, false);
 		drawCopiedFrameTexture(animation.oldFrame, to, to, 1.0f, false);
-		drawListboxSelection(moving, selection);
+		drawSelectionBar(moving, selection);
 		const eRect movingFrom = moving & from;
 		const eRect movingTo = moving & to;
 		if (!movingFrom.empty())
@@ -3934,6 +3967,7 @@ void gEGLDC::renderAnimationFrame()
 		flip();
 	}
 	++animation.frames;
+	/* Next slot from this frame; late states are skipped by time-based progress. */
 	m_animation_deadline = started + 16000ULL;
 }
 
@@ -4427,8 +4461,16 @@ void gEGLDC::exec(const gOpcode* opcode) {
 	const bool draws_to_surface = opcodeDrawsToSurface(opcode->opcode);
 	// Position/time updates repaint an already visible MediaInfoBar. Keep its
 	// animation alive and update the final scene; new window transitions still cancel.
-	const bool liveWindowAnimation = m_animation_deadline && m_event_animation.scene && !m_event_animation.listbox &&
+	const bool liveWindowAnimation = m_animation_deadline && m_event_animation.scene && !m_event_animation.is_selection &&
 		(m_event_animation.style == 17 || m_event_animation.style == 22 || m_event_animation.style == 23);
+	// Trace-only: count opcodes and draws seen while the animation is live.
+	if (e2eglTraceGlEnabled() && m_animation_deadline && opcode->opcode != gOpcode::flush && opcode->opcode != gOpcode::flip) {
+		if (!m_event_animation.first_seen_us)
+			m_event_animation.first_seen_us = e2eglNowUs();
+		++m_event_animation.queued_opcodes;
+		if (draws_to_surface)
+			++m_event_animation.queued_draws;
+	}
 	if (m_animation_deadline && ((draws_to_surface && !liveWindowAnimation) || opcode->opcode == gOpcode::sendShow ||
 		opcode->opcode == gOpcode::sendHide || opcode->opcode == gOpcode::sendListboxAnimation))
 		finishEventAnimation(false);
@@ -4558,7 +4600,7 @@ void gEGLDC::exec(const gOpcode* opcode) {
 				gDC::exec(opcode);
 				break;
 			}
-			if (!runPendingWindowAnimation() && !runPendingListboxAnimation()) {
+			if (!runPendingWindowAnimation() && !runPendingSelectionTransition()) {
 				if (!m_preserved_swap && !sceneFramebufferActive())
 					capturePresentedFrame();
 				flip();
@@ -4578,7 +4620,7 @@ void gEGLDC::exec(const gOpcode* opcode) {
 
 		case gOpcode::sendListboxAnimation:
 			flushTextBatch();
-			executeListboxAnimationOpcode(opcode);
+			queueSelectionTransition(opcode);
 			break;
 
 		default:
@@ -4797,8 +4839,8 @@ bool gEGLDC::releaseGraphics(bool releaseClient)
 	m_preserved_swap = false;
 	completeAnimation(m_pending_window_animation.completion);
 	m_pending_window_animation.active = false;
-	m_pending_listbox_animation.active = false;
-	m_pending_listbox_animation.selection_pixmap = nullptr;
+	m_pending_selection_transition.active = false;
+	m_pending_selection_transition.selection_pixmap = nullptr;
 	m_frame_restore_pending = false;
 	invalidateSpinnerBackground(true);
 	std::vector<float>().swap(m_text_batch_buffer);
@@ -4922,8 +4964,8 @@ bool gEGLDC::setOSDPosition(int left, int top, int width, int height)
 	if (egl_current) {
 		completeAnimation(m_pending_window_animation.completion);
 		m_pending_window_animation.active = false;
-		m_pending_listbox_animation.active = false;
-		m_pending_listbox_animation.selection_pixmap = nullptr;
+		m_pending_selection_transition.active = false;
+		m_pending_selection_transition.selection_pixmap = nullptr;
 		invalidateSpinnerBackground();
 		m_frame_restore_pending = false;
 
@@ -5382,8 +5424,8 @@ void gEGLDC::setResolution(int xres, int yres, int bpp) {
 			deleteFrameTextures();
 			completeAnimation(m_pending_window_animation.completion);
 			m_pending_window_animation.active = false;
-			m_pending_listbox_animation.active = false;
-			m_pending_listbox_animation.selection_pixmap = nullptr;
+			m_pending_selection_transition.active = false;
+			m_pending_selection_transition.selection_pixmap = nullptr;
 			invalidateSpinnerBackground();
 			m_flip_count = 0;
 			applyWindowViewport();
@@ -5533,8 +5575,8 @@ void gEGLDC::refresh() {
 		m_scene_framebuffer_unavailable = false;
 		completeAnimation(m_pending_window_animation.completion);
 		m_pending_window_animation.active = false;
-		m_pending_listbox_animation.active = false;
-		m_pending_listbox_animation.selection_pixmap = nullptr;
+		m_pending_selection_transition.active = false;
+		m_pending_selection_transition.selection_pixmap = nullptr;
 		m_scene_animation_old_texture = 0;
 		m_scene_animation_old_valid = false;
 		invalidateSpinnerBackground();

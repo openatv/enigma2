@@ -502,6 +502,9 @@ public:
 	// Render-thread deadlines allow animation frames without blocking queued UI work.
 	virtual unsigned long long animationFrameDeadlineUs() const { return 0; }
 	virtual void renderAnimationFrame() {}
+	// Only when animated and painted frames target different buffers.
+	// Render thread only.
+	virtual bool canStepAnimationBetweenOpcodes() const { return false; }
 
 	virtual void renderGlyph(const ePoint &pos, gPixmap *glyph_mask, const gRGB &color, const gRegion *textClip = nullptr);
 

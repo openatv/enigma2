@@ -163,6 +163,7 @@ void gRC::invoke(const std::function<void()>& function, gDC* dc)
 void *gRC::thread()
 {
 	int need_notify = 0;
+	int animation_drain = 0;
 #ifndef SYNC_PAINT
 	while (1)
 	{
@@ -178,9 +179,30 @@ void *gRC::thread()
 			/* make sure the spinner is not displayed when something is painted */
 			disableSpinner();
 
+			/* One due animation frame, then service the opcodes that queued while
+			   it was presented so a slow frame does not delay each one by a frame.
+			   Safe only when the DC's animation target differs from the paint target. */
+			if (m_animation_dc && animation_drain == 0) {
+				const unsigned long long deadline = m_animation_dc->animationFrameDeadlineUs();
+				if (!deadline)
+					m_animation_dc = nullptr;
+				else if (deadline <= monotonicMs() * 1000ULL && m_animation_dc->canStepAnimationBetweenOpcodes()) {
+#ifndef SYNC_PAINT
+					pthread_mutex_unlock(&mutex);
+#endif
+					m_animation_dc->renderAnimationFrame();
+#ifndef SYNC_PAINT
+					pthread_mutex_lock(&mutex);
+#endif
+					animation_drain = (wp - rp + MAXSIZE) % MAXSIZE;
+				}
+			}
+
 			gOpcode o(queue[rp++]);
 			if (rp == MAXSIZE)
 				rp = 0;
+			if (animation_drain > 0)
+				--animation_drain;
 #ifndef SYNC_PAINT
 			pthread_mutex_unlock(&mutex);
 #endif
@@ -227,6 +249,7 @@ void *gRC::thread()
 						pthread_mutex_unlock(&mutex);
 						m_animation_dc->renderAnimationFrame();
 						pthread_mutex_lock(&mutex);
+						animation_drain = (wp - rp + MAXSIZE) % MAXSIZE;
 						continue;
 					} else
 						animation_delay_ms = (deadline - now + 999) / 1000;
