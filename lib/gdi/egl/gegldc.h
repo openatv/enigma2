@@ -87,7 +87,7 @@ private:
 	};
 
 	PendingWindowAnimation m_pending_window_animation;
-	struct PendingListboxAnimation {
+	struct SelectionTransition {
 		bool active;
 		eRect from;
 		eRect to;
@@ -98,20 +98,20 @@ private:
 		int radius;
 		uint8_t radius_edges;
 		ePtr<gPixmap> selection_pixmap;
-		PendingListboxAnimation() : active(false), from(eRect()), to(eRect()), background_color(gRGB()),
+		SelectionTransition() : active(false), from(eRect()), to(eRect()), background_color(gRGB()),
 			gradient_orientation(0), gradient_alpha_blend(false), radius(0), radius_edges(0) {}
 	};
 
-	PendingListboxAnimation m_pending_listbox_animation;
+	SelectionTransition m_pending_selection_transition;
 	struct EventAnimation {
-		bool listbox = false;
+		bool is_selection = false;
 		bool compact = false;
 		bool scene = false;
 		bool show = true;
 		GLuint oldFrame = 0;
 		GLuint newFrame = 0;
 		eRect source;
-		PendingListboxAnimation selection;
+		SelectionTransition selection;
 		unsigned long long started = 0;
 		int durationMs = 0;
 		int style = 0;
@@ -119,7 +119,7 @@ private:
 		gAnimationToken completion;
 	} m_event_animation;
 	std::atomic<unsigned long long> m_animation_deadline{0};
-	bool startEventAnimation(GLuint oldFrame, GLuint newFrame, bool scene, const eRect& source, bool show, int durationMs, const PendingListboxAnimation* selection = nullptr, int style = 0, bool compact = false, gAnimationToken completion = {});
+	bool startEventAnimation(GLuint oldFrame, GLuint newFrame, bool scene, const eRect& source, bool show, int durationMs, const SelectionTransition* selection = nullptr, int style = 0, bool compact = false, gAnimationToken completion = {});
 	void finishEventAnimation(bool present);
 	GLuint m_compactOld = 0;
 	GLuint m_compactNew = 0;
@@ -332,9 +332,9 @@ private:
 	void restoreFrameIfNeeded();
 	void executeWindowAnimationOpcode(const gOpcode* op, bool show);
 	bool runPendingWindowAnimation();
-	void executeListboxAnimationOpcode(const gOpcode* op);
-	bool runPendingListboxAnimation();
-	void drawListboxSelection(const eRect& area, const PendingListboxAnimation& animation);
+	void queueSelectionTransition(const gOpcode* op);
+	bool runPendingSelectionTransition();
+	void drawSelectionBar(const eRect& area, const SelectionTransition& animation);
 	void copiedTextureSize(GLuint texture, int& width, int& height) const;
 	void drawCopiedFrameTexture(GLuint texture, const eRect& dest, const eRect& source, float alpha, bool blend);
 	eRect animatedWindowDestRect(const eRect& source, float visible_progress, bool show, int animation, float* alpha = 0) const;
