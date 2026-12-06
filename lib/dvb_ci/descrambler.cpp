@@ -155,17 +155,21 @@ int descrambler_init(eDVBCISlot *slot, uint8_t ca_demux_id)
 {
 	int desc_fd;
 
-	std::string filename = "/dev/dvb/adapter0/ca" + std::to_string(ca_demux_id);
-
-	if (slot->getDescramblingOptions() > 1)
-		filename = "/dev/dvb/adapter0/ca" + std::to_string(ca_demux_id + 1);
+#ifdef HWDM7080
+	// The DM7080 driver rejects CA_SET_PID on ca1 when another tuner is recording.
+	const int caDevice = 0;
+#else
+	const int caDevice = ca_demux_id + (slot->getDescramblingOptions() > 1 ? 1 : 0);
+#endif
+	const std::string filename = "/dev/dvb/adapter0/ca" + std::to_string(caDevice);
 
 	desc_fd = open(filename.c_str(), O_RDWR | O_NONBLOCK | O_CLOEXEC);
 	if (desc_fd == -1)
 	{
 		eWarning("[CI%d descrambler] can not open %s", slot->getSlotID(), filename.c_str());
 	}
-	eDebug("[CI%d descrambler] using ca device %s", slot->getSlotID(), filename.c_str());
+	else
+		eDebug("[CI%d descrambler] demux %d using ca device %s", slot->getSlotID(), ca_demux_id, filename.c_str());
 
 	return desc_fd;
 }
