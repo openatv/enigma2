@@ -8,7 +8,7 @@ from Components.DateTimes import dateTimes
 def formatDate(date):  # "date" must be a string "YYYY-MM-DD", "YYYYMMDD" or integer YYYYMMDD.
 	try:
 		date = str(date) if isinstance(date, int) else date.strip().replace("-", "").replace("/", "").replace(":", "").replace(",", "").replace(".", "").replace(" ", "")
-		return dateTimes.getDateNoDayShortMonth(strptime(date, "%Y%m%d"))
+		return dateTimes.getDateShortDayShortMonth(strptime(date, "%Y%m%d"))
 	except Exception:
 		pass
 	return _("Unknown")
