@@ -1,18 +1,12 @@
 #include <lib/gui/ewidget.h>
 #include <lib/gui/ewidgetdesktop.h>
+#include <lib/gdi/ganimation.h>
 #include <algorithm>
-#include <time.h>
 
 namespace {
 bool contentAnimationsEnabled = false;
 bool displayContentAnimationsEnabled = false;
 int contentAnimationDuration = 400;
-
-unsigned long long contentNowMs() {
-	timespec now = {};
-	clock_gettime(CLOCK_MONOTONIC, &now);
-	return static_cast<unsigned long long>(now.tv_sec) * 1000 + now.tv_nsec / 1000000;
-}
 }
 
 void eWidget::setContentAnimationDefaults(bool enabled, int durationMs, int budgetMiB, bool display)
@@ -127,7 +121,7 @@ void eWidget::endContentChange()
 	contentWasTransparent = isTransparent();
 	contentVisibilityChanged = true;
 	setTransparent(1); // Repaint the parent beneath partially visible content.
-	contentStarted = contentNowMs();
+	contentStarted = gAnimationNowUs();
 	contentRunningDuration = contentDuration > 0 ? contentDuration : contentAnimationDuration;
 	if (!contentTimer) {
 		contentTimer = eTimer::create(eApp);
@@ -139,7 +133,9 @@ void eWidget::endContentChange()
 
 float eWidget::contentProgress() const
 {
-	return contentRunningDuration ? std::min(1.0f, float(contentNowMs() - contentStarted) / contentRunningDuration) : 1.0f;
+	gAnimationClock progress;
+	progress.start(contentStarted, contentRunningDuration, gAnimationEasingLinear);
+	return progress.sample(gAnimationNowUs()).value;
 }
 
 void eWidget::cancelContentTransition()

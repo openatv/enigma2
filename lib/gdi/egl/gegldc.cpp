@@ -5,6 +5,7 @@
 #include <lib/gdi/egl/gegldc.h>
 #include <lib/gdi/egl/gles_version.h>
 #include <lib/gdi/fb.h>
+#include <lib/gdi/ganimation.h>
 #ifdef ENABLE_GLES_TESTLAB
 #include <lib/gdi/grendertest.h>
 #endif
@@ -514,17 +515,6 @@ static int windowAnimationDurationMs(const eRect& source, int screen_width, int 
 	return toast_like ? clampInt(speed * duration_factor, 60, 240) : clampInt(speed * duration_factor, 80, 420);
 }
 
-static float easeOut(float t) {
-	t = clampFloat(t, 0.0f, 1.0f);
-	const float inv = 1.0f - t;
-	return 1.0f - inv * inv;
-}
-
-static float easeInOut(float t) {
-	t = clampFloat(t, 0.0f, 1.0f);
-	return t * t * (3.0f - 2.0f * t);
-}
-
 static bool opcodeDrawsToSurface(gOpcode::Opcode opcode) {
 	switch (opcode) {
 	case gOpcode::renderText:
@@ -641,14 +631,14 @@ static bool textRectsCanMerge(const eRect& a, const eRect& b) {
 }
 
 static unsigned long long e2eglNowUs() {
-	struct timespec ts;
-	clock_gettime(CLOCK_MONOTONIC, &ts);
-	return (unsigned long long)ts.tv_sec * 1000000ULL + (unsigned long long)ts.tv_nsec / 1000ULL;
+	return gAnimationNowUs();
 }
 
 // Animation progress follows the elapsed time, so the duration does not depend on the output frame rate.
 static float animationProgress(unsigned long long start_us, int duration_ms) {
-	return duration_ms > 0 ? clampFloat((float)(e2eglNowUs() - start_us) / ((float)duration_ms * 1000.0f), 0.0f, 1.0f) : 1.0f;
+	gAnimationClock clock;
+	clock.start(start_us, duration_ms, gAnimationEasingLinear);
+	return clock.sample(gAnimationNowUs()).t;
 }
 
 // Keeps animation frames at least 16 ms apart where presenting does not wait for the display.
@@ -3528,7 +3518,7 @@ bool gEGLDC::runPendingWindowAnimation() {
 	int frames = 0;
 	for (float t = 0.0f;; t = animationProgress(animation_start_us, duration_ms)) {
 		const unsigned long long animation_draw_start_us = e2eglNowUs();
-		const float progress = easeOut(t);
+		const float progress = gAnimationEase(gAnimationEasingEaseOut, t);
 		const float visible_progress = show ? progress : (1.0f - progress);
 
 		if (use_scene_frames)
@@ -3740,7 +3730,7 @@ bool gEGLDC::runPendingSelectionTransition() {
 	int frames = 0;
 	for (float t = 0.0f;; t = animationProgress(animation_start_us, duration_ms)) {
 		const unsigned long long draw_start_us = e2eglNowUs();
-		const float progress = easeInOut(t);
+		const float progress = gAnimationEase(gAnimationEasingSmoothStep, t);
 		const int x = from.x() + (int)((to.x() - from.x()) * progress);
 		const int y = from.y() + (int)((to.y() - from.y()) * progress);
 		const eRect moving(x, y, from.width(), from.height());
@@ -3929,7 +3919,7 @@ void gEGLDC::renderAnimationFrame()
 	++m_frame_stats.clear_rects;
 	m_frame_stats.clear_pixels += rectPixels(fullFrame);
 	if (animation.compact) {
-		const float progress = easeOut(t);
+		const float progress = gAnimationEase(gAnimationEasingEaseOut, t);
 		const float visible = animation.show ? progress : 1.0f - progress;
 		float alpha = visible;
 		const eRect moving = animatedWindowDestRect(animation.source, visible, animation.show, animation.style, &alpha);
@@ -3941,7 +3931,7 @@ void gEGLDC::renderAnimationFrame()
 		const SelectionTransition& selection = animation.selection;
 		const eRect& from = selection.from;
 		const eRect& to = selection.to;
-		const float progress = easeInOut(t);
+		const float progress = gAnimationEase(gAnimationEasingSmoothStep, t);
 		const eRect moving(from.x() + (int)((to.x() - from.x()) * progress), from.y() + (int)((to.y() - from.y()) * progress), from.width(), from.height());
 		drawCopiedFrameTexture(animation.newFrame, fullFrame, fullFrame, 1.0f, false);
 		drawCopiedFrameTexture(animation.oldFrame, to, to, 1.0f, false);
@@ -3953,7 +3943,7 @@ void gEGLDC::renderAnimationFrame()
 		if (!movingTo.empty())
 			drawCopiedFrameTexture(animation.newFrame, movingTo, movingTo, 1.0f, false);
 	} else {
-		const float progress = easeOut(t);
+		const float progress = gAnimationEase(gAnimationEasingEaseOut, t);
 		drawCopiedFrameTexture(animation.show ? animation.oldFrame : animation.newFrame, fullFrame, fullFrame, 1.0f, false);
 		drawAnimatedWindowTexture(animation.show ? animation.newFrame : animation.oldFrame, animation.source,
 			animation.show ? progress : 1.0f - progress, animation.show, animation.style);
