@@ -2,6 +2,7 @@
 #include <lib/base/init.h>
 #include <lib/base/init_num.h>
 #include <lib/base/modelinformation.h>
+#include <lib/gdi/egl/ganimationstyles.h>
 #include <lib/gdi/egl/gegldc.h>
 #include <lib/gdi/egl/gles_version.h>
 #include <lib/gdi/fb.h>
@@ -458,7 +459,7 @@ static int s_egl_animation_popup = 16;
 static int s_egl_animation_toast = 17;
 static int s_egl_animation_toast_speed = 10;
 static bool s_egl_animation_listbox = false;
-static const int E2EGL_WINDOW_ANIMATION_MAX = 23;
+static const int E2EGL_WINDOW_ANIMATION_MAX = gWindowAnimationPresetCount - 1;
 
 static int clampInt(int value, int min_value, int max_value) {
 	return std::max(min_value, std::min(max_value, value));
@@ -3153,137 +3154,41 @@ eRect gEGLDC::animatedWindowDestRect(const eRect& source, float visible_progress
 	const bool left_panel = source.left() < (int)(screen_w * 0.12f) && width_ratio < 0.76f && height_ratio > 0.42f;
 	const bool right_panel = source.right() > (int)(screen_w * 0.88f) && width_ratio < 0.76f && height_ratio > 0.42f;
 
-	switch (animation) {
-	case 2: // simple zoom
-		scale_x = scale_y = 0.86f + 0.14f * visible_progress;
-		break;
-	case 3: // grow drop
-		y -= hidden * h * 0.30f;
-		scale_y = 0.68f + 0.32f * visible_progress;
-		anchor_y = 0.0f;
-		break;
-	case 4: // grow from left
-		x -= hidden * w * 0.20f;
-		scale_x = 0.68f + 0.32f * visible_progress;
-		anchor_x = 0.0f;
-		break;
-	case 5: // extrude from left
-		scale_x = 0.08f + 0.92f * visible_progress;
-		anchor_x = 0.0f;
-		alpha = 1.0f;
-		break;
-	case 6: // popup
-		scale_x = scale_y = 0.72f + 0.28f * visible_progress;
-		break;
-	case 7: // slide drop
-		y -= hidden * h;
-		alpha = 1.0f;
-		break;
-	case 8: // slide from left
-		x -= hidden * w;
-		alpha = 1.0f;
-		break;
-	case 9: // slide left to right
-		x = -w + visible_progress * ((float)source.x() + w);
-		alpha = 1.0f;
-		break;
-	case 10: // slide right to left
-		x = (float)m_width - visible_progress * ((float)m_width - (float)source.x());
-		alpha = 1.0f;
-		break;
-	case 11: // slide top to bottom
-		y = -h + visible_progress * ((float)source.y() + h);
-		alpha = 1.0f;
-		break;
-	case 12: // zoom from left
-		scale_x = scale_y = 0.74f + 0.26f * visible_progress;
-		anchor_x = 0.0f;
-		break;
-	case 13: // zoom from right
-		scale_x = scale_y = 0.74f + 0.26f * visible_progress;
-		anchor_x = 1.0f;
-		break;
-	case 15: // basis animation
-	{
-		if (bottom_panel) {
-			y += hidden * std::min(h, screen_h * 0.16f);
-		} else if (top_panel) {
-			y -= hidden * std::min(h, screen_h * 0.12f);
-		} else if (left_panel && !large_window) {
-			x -= hidden * std::min(w, screen_w * 0.14f);
-		} else if (right_panel && !large_window) {
-			x += hidden * std::min(w, screen_w * 0.14f);
-		} else if (small_dialog) {
-			scale_x = scale_y = 0.88f + 0.12f * visible_progress;
-			y += hidden * screen_h * 0.015f;
-		} else {
-			scale_x = scale_y = 0.98f + 0.02f * visible_progress;
-		}
-		break;
-	}
-	case 16: // modern adaptive
-		if (bottom_panel) {
-			y += hidden * std::min(h, screen_h * 0.24f);
-			alpha = 0.18f + 0.82f * visible_progress;
-		} else if (top_panel) {
-			y -= hidden * std::min(h, screen_h * 0.18f);
-			alpha = 0.18f + 0.82f * visible_progress;
-		} else if (left_panel && !large_window) {
-			x -= hidden * std::min(w, screen_w * 0.22f);
-			alpha = 0.20f + 0.80f * visible_progress;
-		} else if (right_panel && !large_window) {
-			x += hidden * std::min(w, screen_w * 0.22f);
-			alpha = 0.20f + 0.80f * visible_progress;
-		} else if (small_dialog) {
-			scale_x = scale_y = 0.82f + 0.18f * visible_progress;
-			y += hidden * screen_h * 0.025f;
-			alpha = 0.18f + 0.82f * visible_progress;
-		} else if (large_window) {
-			scale_x = scale_y = 0.985f + 0.015f * visible_progress;
-			alpha = 0.35f + 0.65f * visible_progress;
-		} else {
-			scale_x = scale_y = 0.94f + 0.06f * visible_progress;
-			alpha = 0.28f + 0.72f * visible_progress;
-		}
-		break;
-	case 17: // fade in / fade out
-		alpha = clampFloat(visible_progress * 1.35f, 0.0f, 1.0f);
-		break;
-	case 18: // dialog pop
-		scale_x = scale_y = 0.78f + 0.22f * visible_progress;
-		y += hidden * std::min(h * 0.12f, screen_h * 0.035f);
-		alpha = 0.16f + 0.84f * visible_progress;
-		break;
-	case 19: // toast slide
-		if (source.top() < (int)(screen_h * 0.5f))
-			y -= hidden * std::min(h, screen_h * 0.20f);
-		else
-			y += hidden * std::min(h, screen_h * 0.20f);
-		alpha = 0.12f + 0.88f * visible_progress;
-		break;
-	case 20: // side sheet
-		if (source.x() + source.width() / 2 < (int)(screen_w * 0.5f)) {
-			x -= hidden * std::min(w, screen_w * 0.28f);
-			anchor_x = 0.0f;
-		} else {
-			x += hidden * std::min(w, screen_w * 0.28f);
-			anchor_x = 1.0f;
-		}
-		alpha = 0.18f + 0.82f * visible_progress;
-		break;
-	case 21: // zoom and fade
-		scale_x = scale_y = 0.72f + 0.28f * visible_progress;
-		alpha = 0.12f + 0.88f * visible_progress;
-		break;
-	case 22: // enter from below the screen; hide along exactly the reverse path
-	case 23: // same path with fade
-		y = screen_h - visible_progress * (screen_h - source.top());
-		alpha = animation == 22 ? 1.0f : visible_progress;
-		break;
-	case 1: // simple fade
-	default:
-		break;
-	}
+	gWindowAnimationParams params;
+	params.x = x;
+	params.y = y;
+	params.w = w;
+	params.h = h;
+	params.alpha = visible_progress;
+	params.scale_x = scale_x;
+	params.scale_y = scale_y;
+	params.anchor_x = anchor_x;
+	params.anchor_y = anchor_y;
+	params.progress = visible_progress;
+	params.hidden = hidden;
+	params.source = &source;
+	params.screen_w = screen_w;
+	params.screen_h = screen_h;
+	params.small_dialog = small_dialog;
+	params.large_window = large_window;
+	params.bottom_panel = bottom_panel;
+	params.top_panel = top_panel;
+	params.left_panel = left_panel;
+	params.right_panel = right_panel;
+
+	const gWindowAnimationPreset& preset = windowAnimationPreset(animation);
+	if (preset.apply)
+		preset.apply(params);
+
+	x = params.x;
+	y = params.y;
+	w = params.w;
+	h = params.h;
+	alpha = params.alpha;
+	scale_x = params.scale_x;
+	scale_y = params.scale_y;
+	anchor_x = params.anchor_x;
+	anchor_y = params.anchor_y;
 
 	if (scale_x != 1.0f) {
 		const float new_w = w * scale_x;
@@ -3302,7 +3207,7 @@ eRect gEGLDC::animatedWindowDestRect(const eRect& source, float visible_progress
 }
 
 void gEGLDC::drawAnimatedWindowTexture(GLuint texture, const eRect& source, float visible_progress, bool show, int animation) {
-	if (animation == 14) {
+	if (windowAnimationIsStriped(animation)) {
 		drawStripedWindowTexture(texture, source, visible_progress);
 		return;
 	}
@@ -3388,7 +3293,7 @@ void gEGLDC::queueWindowAnimation(const gAnimationSpec& spec) {
 #ifndef SYNC_PAINT
 		const char* eventEnabled = getenv("E2EGL_EVENT_ANIMATION");
 		if (!compactReady && !m_pending_window_animation.active && !m_scene_animation_old_valid && explicitStyle &&
-			eventEnabled && eventEnabled[0] == '1' && (animation == 17 || animation == 22 || animation == 23) &&
+			eventEnabled && eventEnabled[0] == '1' && windowAnimationIsCompact(animation) &&
 			rectPixels(rect) * 2 < (unsigned long long)m_width * m_height)
 			compactReady = captureCompactTexture(m_compactOld, rect);
 #endif
@@ -3545,7 +3450,7 @@ bool gEGLDC::runPendingWindowAnimation() {
 			frame.after = new_frame;
 			frame.progress = progress;
 			if (damage_only) {
-				eRect damage = animation == 14 ? stripedWindowDamageRect(source) : animatedWindowDestRect(source, visible_progress, show, animation);
+				eRect damage = windowAnimationIsStriped(animation) ? stripedWindowDamageRect(source) : animatedWindowDestRect(source, visible_progress, show, animation);
 				damage = clampToScreen((damage | source) | previous_damage);
 				frame.damage = damage;
 				// Empty damage means nothing to redraw here; the effect's
@@ -4502,7 +4407,7 @@ void gEGLDC::exec(const gOpcode* opcode) {
 	// Position/time updates repaint an already visible MediaInfoBar. Keep its
 	// animation alive and update the final scene; new window transitions still cancel.
 	const bool liveWindowAnimation = m_animation_deadline && m_event_animation.scene && !m_event_animation.is_selection &&
-		(m_event_animation.style == 17 || m_event_animation.style == 22 || m_event_animation.style == 23);
+		windowAnimationIsLive(m_event_animation.style);
 	// Trace-only: count opcodes and draws seen while the animation is live.
 	if (e2eglTraceGlEnabled() && m_animation_deadline && opcode->opcode != gOpcode::flush && opcode->opcode != gOpcode::flip) {
 		if (!m_event_animation.first_seen_us)
