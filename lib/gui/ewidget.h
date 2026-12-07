@@ -8,6 +8,10 @@
 #include <sstream>
 #include <vector>
 
+#ifndef SWIG
+#include <lib/gui/eanimationticker.h>
+#endif
+
 #define MAX_LAYER 16
 
 class eWidgetDesktop;
@@ -112,15 +116,12 @@ private:
 	eWidgetDesktop* m_desktop;
 #ifndef SWIG
 	std::shared_ptr<gContentTransition> contentTransition;
-	ePtr<eTimer> contentTimer;
-	unsigned long long contentStarted = 0;
+	eAnimationTicker contentTicker;
 	int contentDuration = -1;
-	int contentRunningDuration = 0;
 	bool contentEligible = true;
 	bool contentAllowed = true;
 	bool contentWasTransparent = false;
 	bool contentVisibilityChanged = false;
-	void contentTick();
 	void cancelContentTransition();
 	float contentProgress() const;
 #endif

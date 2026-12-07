@@ -121,26 +121,23 @@ void eWidget::endContentChange()
 	contentWasTransparent = isTransparent();
 	contentVisibilityChanged = true;
 	setTransparent(1); // Repaint the parent beneath partially visible content.
-	contentStarted = gAnimationNowUs();
-	contentRunningDuration = contentDuration > 0 ? contentDuration : contentAnimationDuration;
-	if (!contentTimer) {
-		contentTimer = eTimer::create(eApp);
-		CONNECT(contentTimer->timeout, eWidget::contentTick);
-	}
-	contentTimer->start(16, false);
+	const int duration = contentDuration > 0 ? contentDuration : contentAnimationDuration;
+	contentTicker.start(duration, gAnimationEasingLinear, [this](float t, float) {
+		if (!isVisible() || t >= 1.0f)
+			cancelContentTransition();
+		invalidate();
+	});
 	invalidate();
 }
 
 float eWidget::contentProgress() const
 {
-	gAnimationClock progress;
-	progress.start(contentStarted, contentRunningDuration, gAnimationEasingLinear);
-	return progress.sample(gAnimationNowUs()).value;
+	return contentTicker.sample();
 }
 
 void eWidget::cancelContentTransition()
 {
-	if (contentTimer) contentTimer->stop();
+	contentTicker.stop();
 	contentTransition.reset();
 	if (contentVisibilityChanged) {
 		contentVisibilityChanged = false;
@@ -152,12 +149,6 @@ void eWidget::abortContentChange()
 {
 	if (!contentTransition) return;
 	cancelContentTransition();
-	invalidate();
-}
-
-void eWidget::contentTick()
-{
-	if (!isVisible() || contentProgress() >= 1.0f) cancelContentTransition();
 	invalidate();
 }
 
