@@ -103,6 +103,7 @@ private:
 	struct PendingSelectionAnimation {
 		bool active = false;
 		std::shared_ptr<SelectionBarEffect> effect;
+		gAnimationToken completion;
 	};
 	PendingSelectionAnimation m_pending_selection_transition;
 	struct EventAnimation {
@@ -337,9 +338,10 @@ private:
 	void captureCurrentFrameAsLast();
 	void capturePresentedFrame();
 	void restoreFrameIfNeeded();
-	void executeWindowAnimationOpcode(const gOpcode* op, bool show);
+	void queueWindowAnimation(const gAnimationSpec& spec);
 	bool runPendingWindowAnimation();
-	void queueSelectionTransition(const gOpcode* op);
+	bool queueSelectionTransition(const gAnimationSpec& spec);
+	void queueAnimation(const gOpcode* op);
 	bool runPendingSelectionTransition();
 	void drawBar(const eRect& area, const gBarStyle& bar);
 	void copiedTextureSize(GLuint texture, int& width, int& height) const;

@@ -303,16 +303,18 @@ suspends the spinner and resumes it after a 1000 ms hold
 
 ### Opcodes
 
-- `eWindow::show()`/`hide()` send `sendShow`/`sendHide` with the window
-  geometry if the window's animation mode has the show (`0x01`) or hide
-  (`0x10`) bit set; the default is `0x11` when the desktop's DC supports
-  animations (`lib/gui/ewindow.cpp`).
-- `eListbox` sends `sendListboxAnimation` from its paint when the selection
+- Window and listbox transitions share one `startAnimation` opcode carrying a
+  GL-free `gAnimationSpec`; the DC capability check is per kind
+  (`gDC::supportsAnimation`).
+- `eWindow::show()`/`hide()` send the window geometry if the window's
+  animation mode has the show (`0x01`) or hide (`0x10`) bit set; the default
+  is `0x11` when the desktop's DC supports animations (`lib/gui/ewindow.cpp`).
+- `eListbox` sends a selection animation from its paint when the selection
   moves within a stable viewport and old and new row are fully visible
   (`lib/gui/elistbox.cpp`). It carries both rects, the selection colour,
   gradient, corner radius and selection pixmap.
 
-On `sendShow`/`sendHide` the backend keeps the current frame as the old frame:
+For a window animation the backend keeps the current frame as the old frame:
 with a scene FBO by copying it into a spare FBO and swapping the two, without
 one by capturing the frame into a texture. At the next `flush`/`flip` the new
 frame is complete and the animation runs instead of the plain present.
