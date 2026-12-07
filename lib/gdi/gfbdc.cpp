@@ -375,16 +375,6 @@ void gFBDC::exec(const gOpcode *o)
 		dinibot_accel_notify();
 #endif
 		break;
-	case gOpcode::sendShow:
-	{
-		delete o->parm.setShowHideInfo;
-		break;
-	}
-	case gOpcode::sendHide:
-	{
-		delete o->parm.setShowHideInfo;
-		break;
-	}
 	default:
 		gDC::exec(o);
 		break;

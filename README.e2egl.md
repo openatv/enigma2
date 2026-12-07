@@ -303,27 +303,36 @@ suspends the spinner and resumes it after a 1000 ms hold
 
 ### Opcodes
 
-- `eWindow::show()`/`hide()` send `sendShow`/`sendHide` with the window
-  geometry if the window's animation mode has the show (`0x01`) or hide
-  (`0x10`) bit set; the default is `0x11` when the desktop's DC supports
-  animations (`lib/gui/ewindow.cpp`).
-- `eListbox` sends `sendListboxAnimation` from its paint when the selection
+- Window and listbox transitions share one `startAnimation` opcode carrying a
+  GL-free `gAnimationSpec`; the DC capability check is per kind
+  (`gDC::supportsAnimation`).
+- `eWindow::show()`/`hide()` send the window geometry if the window's
+  animation mode has the show (`0x01`) or hide (`0x10`) bit set; the default
+  is `0x11` when the desktop's DC supports animations (`lib/gui/ewindow.cpp`).
+- `eListbox` sends a selection animation from its paint when the selection
   moves within a stable viewport and old and new row are fully visible
   (`lib/gui/elistbox.cpp`). It carries both rects, the selection colour,
   gradient, corner radius and selection pixmap.
 
-On `sendShow`/`sendHide` the backend keeps the current frame as the old frame:
+For a window animation the backend keeps the current frame as the old frame:
 with a scene FBO by copying it into a spare FBO and swapping the two, without
 one by capturing the frame into a texture. At the next `flush`/`flip` the new
 frame is complete and the animation runs instead of the plain present.
 
+The compositing lives in `lib/gdi/egl/ganimationeffects.*` as
+`gAnimationEffect` implementations (`SelectionBarEffect`, `WindowEffect`,
+`CompactWindowEffect`). `gBarStyle` plus `drawBar` keep the focus bar's
+appearance separate from the selection geometry, and the event renderer and
+the synchronous fallback compose with the same effects.
+
 ### Pacing
 
-Animations run synchronously on the render thread. Progress is taken from the
-elapsed time (`animationProgress()`), not from a frame count, and the loop
-ends once progress reaches 1, so the duration does not depend on the output
-rate. Frames are at least 16 ms apart (`waitForNextAnimationFrame()`), which
-matters where presenting does not wait for the display.
+By default, animations run synchronously on the render thread. Progress is
+taken from the elapsed time (`animationProgress()`), not from a frame count,
+and the loop ends once progress reaches 1, so the duration does not depend on
+the output rate. Frames are at least 16 ms apart
+(`waitForNextAnimationFrame()`), which matters where presenting does not wait
+for the display.
 
 - Windows: duration `speed * 6` ms (`* 12` on DreamNextGen), clamped to
   80-420 ms; toast-like windows use the toast speed, clamped to 60-240 ms.
@@ -333,8 +342,22 @@ matters where presenting does not wait for the display.
 With a scene FBO each animation frame is composed from the old and new scene
 textures. On DreamNextGen this is drawn straight into the back fb0 page with
 a top-down viewport and projection and shown with a pan; elsewhere it goes to
-the window surface. Without a scene FBO but with preserved swap, only the
-damaged area is redrawn per frame (`E2EGL_ANIMATION_DAMAGE`).
+the window surface. Without a scene FBO but with preserved swap, listbox
+selection transitions and the synchronous window fallback redraw only the
+damaged area per frame (`E2EGL_ANIMATION_DAMAGE`); event-driven window
+animations still redraw full frames. Where the old frame is captured into a
+texture it stays intact for the whole run, so `before` holds the old content
+on every frame.
+
+### Animation ticker
+
+`eAnimationTicker` (`lib/gui/eanimationticker.*`) drives main-thread property
+animations from the same wall clock. It ticks every 16 ms, runs one immediate
+step on `start()` so the first frame already moves, and takes progress from
+elapsed time, so a late tick does not change the motion. `sample()` gives the
+paint-time value without changing state. `eWidget` uses a ticker for its
+content transitions. A looping ticker never completes by itself; the owner
+calls `stop()`.
 
 ### Window animation types
 
@@ -350,8 +373,8 @@ damaged area is redrawn per frame (`E2EGL_ANIMATION_DAMAGE`).
 | 7 | slide drop | 19 | toast slide |
 | 8 | slide from left | 20 | side sheet |
 | 9 | slide left to right | 21 | zoom and fade |
-| 10 | slide right to left | | |
-| 11 | slide top to bottom | | |
+| 10 | slide right to left | 22 | enter from below |
+| 11 | slide top to bottom | 23 | enter from below with fade |
 
 15 and 16 adapt to the window geometry (bottom/top panel, left/right panel,
 small dialog, large window). With profiles enabled and a base animation of 15
@@ -360,6 +383,9 @@ screen width, under 28 % of its height, near the top or bottom) use the toast
 profile, small dialogs (under 68 % in both directions) the dialog profile,
 side panels and popup panels the popup profile.
 
+17, 22 and 23 are compact-eligible: the event renderer can animate them from
+small per-window snapshots instead of a full-frame capture.
+
 ### Listbox selection
 
 The listbox animation draws the new frame, restores the target row from the
@@ -367,8 +393,8 @@ old frame and moves the selection bar (selection pixmap or advanced shader
 rect) with 0.82 alpha. Inside the old and the new row the bar is taken from
 the frame that shows that row selected, so the row text stays above it.
 Because the listbox repaints both rows before it sends the opcode, the
-presented frame is captured at every flip while listbox animations are on and
-used as the old frame.
+presented frame is captured on flips outside a running animation while listbox
+animations are on and used as the old frame.
 
 ### Settings
 
@@ -463,8 +489,9 @@ All variables are read once at first use.
 
 | Variable | Default | Effect |
 | --- | --- | --- |
-| `E2EGL_ANIMATION_DAMAGE` | on | Unset, empty or anything but `0`: window animations without a scene FBO but with preserved swap redraw only the damaged area per frame. `0` redraws the full frame. |
+| `E2EGL_ANIMATION_DAMAGE` | on | Unset, empty or anything but `0`: listbox selection transitions and the synchronous window fallback without a scene FBO but with preserved swap redraw only the damaged area per frame. `0` redraws the full frame. |
 | `E2EGL_DREAMBCM_WINDOW` | unset | Dreambox BCM: unset, empty, `0`, `none` or `null` passes a null native window to `eglCreateWindowSurface` (driver default window); any other value passes an `fbdev_window` with the surface size. |
+| `E2EGL_EVENT_ANIMATION` | off | A value starting with `1`: window and listbox animations are driven from the render thread instead of running synchronously; compact window snapshots are captured for this path. Any other value keeps synchronous animations. |
 | `E2EGL_GPIXMAP_GLES` | on | A value starting with `0`, `n`, `N`, `f` or `F` disables the GPU path for `gPixmap` offscreen drawing. |
 | `E2EGL_NXPL_RELEASE_NXPL` | off | NXPL: non-empty and not starting with `0` destroys the native window, unregisters the display and leaves the platform at shutdown; otherwise teardown is skipped. |
 | `E2EGL_NXPL_UNINIT_NEXUS` | off | NXPL: with `E2EGL_NXPL_RELEASE_NXPL` on and a join via `NxClient_Join`, also calls `NxClient_Uninit` at shutdown; otherwise the client stays joined. |

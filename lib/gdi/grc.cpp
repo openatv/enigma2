@@ -876,6 +876,22 @@ void gPainter::end()
 		return;
 }
 
+void gPainter::startAnimation(const gAnimationSpec &spec)
+{
+	// An unsupported DC performs the final state now; the caller keeps its refs.
+	if (m_dc->islocked() || !m_dc->supportsAnimation(spec.kind))
+	{
+		if (spec.completion)
+			spec.completion->done = true;
+		return;
+	}
+	gOpcode o;
+	o.opcode = gOpcode::startAnimation;
+	o.dc = m_dc.grabRef();
+	o.parm.animationSpec = new gAnimationSpec(spec);
+	m_rc->submit(o);
+}
+
 void gPainter::sendShow(ePoint point, eSize size, int animation, int durationMs)
 {
 	sendWindowAnimation(true, point, size, animation, durationMs, {});
@@ -888,44 +904,32 @@ void gPainter::sendHide(ePoint point, eSize size, int animation, int durationMs)
 
 void gPainter::sendWindowAnimation(bool show, ePoint point, eSize size, int animation, int durationMs, gAnimationToken completion)
 {
-	if (m_dc->islocked()) {
-		if (completion) completion->done = true;
-		return;
-	}
-	gOpcode o;
-	o.opcode = show ? gOpcode::sendShow : gOpcode::sendHide;
-	o.dc = m_dc.grabRef();
-	o.parm.setShowHideInfo = new gOpcode::para::psetShowHideInfo;
-	o.parm.setShowHideInfo->point = point;
-	o.parm.setShowHideInfo->size = size;
-	o.parm.setShowHideInfo->animation = animation;
-	o.parm.setShowHideInfo->durationMs = durationMs;
-	o.parm.setShowHideInfo->completion = completion;
-	m_rc->submit(o);
+	gAnimationSpec spec;
+	spec.kind = gAnimationKind::Window;
+	spec.completion = completion;
+	spec.window.rect = eRect(point, size);
+	spec.window.show = show;
+	spec.window.style = animation;
+	spec.window.durationMs = durationMs;
+	startAnimation(spec);
 }
 
 void gPainter::sendListboxAnimation(const eRect &from, const eRect &to, const gRGB &backgroundColor,
 	const std::vector<gRGB> &gradientColors, uint8_t gradientOrientation, bool gradientAlphaBlend,
 	int radius, uint8_t radiusEdges, gPixmap *selectionPixmap)
 {
-	if (m_dc->islocked() || !m_dc->supportsListboxAnimations())
-		return;
-	gOpcode o;
-	o.opcode = gOpcode::sendListboxAnimation;
-	o.dc = m_dc.grabRef();
-	o.parm.listboxAnimation = new gOpcode::para::plistboxAnimation;
-	o.parm.listboxAnimation->from = from;
-	o.parm.listboxAnimation->to = to;
-	o.parm.listboxAnimation->backgroundColor = backgroundColor;
-	o.parm.listboxAnimation->gradientColors = gradientColors;
-	o.parm.listboxAnimation->gradientOrientation = gradientOrientation;
-	o.parm.listboxAnimation->gradientAlphaBlend = gradientAlphaBlend;
-	o.parm.listboxAnimation->radius = radius;
-	o.parm.listboxAnimation->radiusEdges = radiusEdges;
-	o.parm.listboxAnimation->selectionPixmap = selectionPixmap;
-	if (selectionPixmap)
-		selectionPixmap->AddRef();
-	m_rc->submit(o);
+	gAnimationSpec spec;
+	spec.kind = gAnimationKind::Selection;
+	spec.selection.from = from;
+	spec.selection.to = to;
+	spec.selection.backgroundColor = backgroundColor;
+	spec.selection.gradientColors = gradientColors;
+	spec.selection.gradientOrientation = gradientOrientation;
+	spec.selection.gradientAlphaBlend = gradientAlphaBlend;
+	spec.selection.radius = radius;
+	spec.selection.radiusEdges = radiusEdges;
+	spec.selection.selectionPixmap = selectionPixmap;
+	startAnimation(spec);
 }
 
 gDC::gDC()
@@ -1021,16 +1025,10 @@ void gDC::discardOpcode(const gOpcode *o)
 	case gOpcode::addClip:
 		delete o->parm.clip;
 		break;
-	case gOpcode::sendShow:
-	case gOpcode::sendHide:
-		if (o->parm.setShowHideInfo->completion)
-			o->parm.setShowHideInfo->completion->done = true;
-		delete o->parm.setShowHideInfo;
-		break;
-	case gOpcode::sendListboxAnimation:
-		if (o->parm.listboxAnimation->selectionPixmap)
-			o->parm.listboxAnimation->selectionPixmap->Release();
-		delete o->parm.listboxAnimation;
+	case gOpcode::startAnimation:
+		if (o->parm.animationSpec->completion)
+			o->parm.animationSpec->completion->done = true;
+		delete o->parm.animationSpec;
 		break;
 	case gOpcode::popClip:
 	case gOpcode::flush:
@@ -1428,16 +1426,10 @@ void gDC::exec(const gOpcode *o)
 		break;
 	case gOpcode::flush:
 		break;
-	case gOpcode::sendShow:
-	case gOpcode::sendHide:
-		if (o->parm.setShowHideInfo->completion)
-			o->parm.setShowHideInfo->completion->done = true;
-		delete o->parm.setShowHideInfo;
-		break;
-	case gOpcode::sendListboxAnimation:
-		if (o->parm.listboxAnimation->selectionPixmap)
-			o->parm.listboxAnimation->selectionPixmap->Release();
-		delete o->parm.listboxAnimation;
+	case gOpcode::startAnimation:
+		if (o->parm.animationSpec->completion)
+			o->parm.animationSpec->completion->done = true;
+		delete o->parm.animationSpec;
 		break;
 	case gOpcode::enableSpinner:
 		enableSpinner();

@@ -13,6 +13,7 @@
 #include <lib/gdi/egl/shader/gshader.h>
 #include <lib/gdi/egl/shader/gtext_shader.h>
 #include <lib/gdi/egl/shader/gtexture_shader.h>
+#include <lib/gdi/egl/ganimationeffects.h>
 #include <lib/gdi/gfont_atlas.h>
 #include <lib/gdi/gmaindc.h>
 #ifdef DREAMNEXTGEN
@@ -27,8 +28,19 @@
 class gEGLDCAutoInit;
 class fbClass;
 
+struct gAnimationFrame {
+	GLuint before = 0;   // old content
+	GLuint after = 0;    // new content
+	eRect damage;        // empty = full frame
+	float progress = 0.0f; // already eased
+};
+
 class gEGLDC : public gMainDC {
 private:
+	friend class SelectionBarEffect;
+	friend class WindowEffect;
+	friend class CompactWindowEffect;
+
 	INativeWindowProvider* m_window_provider;
 	fbClass* m_fb;
 	EGLDisplay m_egl_display;
@@ -87,22 +99,13 @@ private:
 	};
 
 	PendingWindowAnimation m_pending_window_animation;
-	struct SelectionTransition {
-		bool active;
-		eRect from;
-		eRect to;
-		gRGB background_color;
-		std::vector<gRGB> gradient_colors;
-		uint8_t gradient_orientation;
-		bool gradient_alpha_blend;
-		int radius;
-		uint8_t radius_edges;
-		ePtr<gPixmap> selection_pixmap;
-		SelectionTransition() : active(false), from(eRect()), to(eRect()), background_color(gRGB()),
-			gradient_orientation(0), gradient_alpha_blend(false), radius(0), radius_edges(0) {}
-	};
 
-	SelectionTransition m_pending_selection_transition;
+	struct PendingSelectionAnimation {
+		bool active = false;
+		std::shared_ptr<SelectionBarEffect> effect;
+		gAnimationToken completion;
+	};
+	PendingSelectionAnimation m_pending_selection_transition;
 	struct EventAnimation {
 		bool is_selection = false;
 		bool compact = false;
@@ -111,7 +114,8 @@ private:
 		GLuint oldFrame = 0;
 		GLuint newFrame = 0;
 		eRect source;
-		SelectionTransition selection;
+		std::shared_ptr<const gAnimationEffect> effect;
+		eRect damage;        // empty = full frame
 		unsigned long long started = 0;
 		int durationMs = 0;
 		int style = 0;
@@ -123,9 +127,10 @@ private:
 		gAnimationToken completion;
 	} m_event_animation;
 	std::atomic<unsigned long long> m_animation_deadline{0};
-	bool startEventAnimation(GLuint oldFrame, GLuint newFrame, bool scene, const eRect& source, bool show, int durationMs, const SelectionTransition* selection = nullptr, int style = 0, bool compact = false, gAnimationToken completion = {});
+	bool startEventAnimation(GLuint oldFrame, GLuint newFrame, bool scene, const eRect& source, bool show, int durationMs, std::shared_ptr<const gAnimationEffect> effect, int style = 0, bool compact = false, gAnimationToken completion = {});
 	void finishEventAnimation(bool present);
 	void abortEventAnimation();
+	bool canAnimateWithDamage(const EventAnimation& animation) const;
 	GLuint m_compactOld = 0;
 	GLuint m_compactNew = 0;
 	bool captureCompactTexture(GLuint& texture, const eRect& source);
@@ -141,6 +146,7 @@ private:
 	bool m_last_frame_valid;
 	bool m_last_frame_presented = false;
 	bool m_frame_restore_pending;
+	bool m_frame_capture_hold = false;
 	bool m_frame_texture_surface;
 	bool m_frame_texture_scene_scaled;
 	int m_frame_texture_width;
@@ -335,11 +341,12 @@ private:
 	void captureCurrentFrameAsLast();
 	void capturePresentedFrame();
 	void restoreFrameIfNeeded();
-	void executeWindowAnimationOpcode(const gOpcode* op, bool show);
+	void queueWindowAnimation(const gAnimationSpec& spec);
 	bool runPendingWindowAnimation();
-	void queueSelectionTransition(const gOpcode* op);
+	bool queueSelectionTransition(const gAnimationSpec& spec);
+	void queueAnimation(const gOpcode* op);
 	bool runPendingSelectionTransition();
-	void drawSelectionBar(const eRect& area, const SelectionTransition& animation);
+	void drawBar(const eRect& area, const gBarStyle& bar);
 	void copiedTextureSize(GLuint texture, int& width, int& height) const;
 	void drawCopiedFrameTexture(GLuint texture, const eRect& dest, const eRect& source, float alpha, bool blend);
 	eRect animatedWindowDestRect(const eRect& source, float visible_progress, bool show, int animation, float* alpha = 0) const;

@@ -2,9 +2,11 @@
 #include <lib/base/init.h>
 #include <lib/base/init_num.h>
 #include <lib/base/modelinformation.h>
+#include <lib/gdi/egl/ganimationstyles.h>
 #include <lib/gdi/egl/gegldc.h>
 #include <lib/gdi/egl/gles_version.h>
 #include <lib/gdi/fb.h>
+#include <lib/gdi/ganimation.h>
 #ifdef ENABLE_GLES_TESTLAB
 #include <lib/gdi/grendertest.h>
 #endif
@@ -457,7 +459,7 @@ static int s_egl_animation_popup = 16;
 static int s_egl_animation_toast = 17;
 static int s_egl_animation_toast_speed = 10;
 static bool s_egl_animation_listbox = false;
-static const int E2EGL_WINDOW_ANIMATION_MAX = 23;
+static const int E2EGL_WINDOW_ANIMATION_MAX = gWindowAnimationPresetCount - 1;
 
 static int clampInt(int value, int min_value, int max_value) {
 	return std::max(min_value, std::min(max_value, value));
@@ -512,17 +514,6 @@ static int windowAnimationDurationMs(const eRect& source, int screen_width, int 
 	const int duration_factor = 6;
 #endif
 	return toast_like ? clampInt(speed * duration_factor, 60, 240) : clampInt(speed * duration_factor, 80, 420);
-}
-
-static float easeOut(float t) {
-	t = clampFloat(t, 0.0f, 1.0f);
-	const float inv = 1.0f - t;
-	return 1.0f - inv * inv;
-}
-
-static float easeInOut(float t) {
-	t = clampFloat(t, 0.0f, 1.0f);
-	return t * t * (3.0f - 2.0f * t);
 }
 
 static bool opcodeDrawsToSurface(gOpcode::Opcode opcode) {
@@ -641,14 +632,14 @@ static bool textRectsCanMerge(const eRect& a, const eRect& b) {
 }
 
 static unsigned long long e2eglNowUs() {
-	struct timespec ts;
-	clock_gettime(CLOCK_MONOTONIC, &ts);
-	return (unsigned long long)ts.tv_sec * 1000000ULL + (unsigned long long)ts.tv_nsec / 1000ULL;
+	return gAnimationNowUs();
 }
 
 // Animation progress follows the elapsed time, so the duration does not depend on the output frame rate.
 static float animationProgress(unsigned long long start_us, int duration_ms) {
-	return duration_ms > 0 ? clampFloat((float)(e2eglNowUs() - start_us) / ((float)duration_ms * 1000.0f), 0.0f, 1.0f) : 1.0f;
+	gAnimationClock clock;
+	clock.start(start_us, duration_ms, gAnimationEasingLinear);
+	return clock.sample(gAnimationNowUs()).t;
 }
 
 // Keeps animation frames at least 16 ms apart where presenting does not wait for the display.
@@ -667,6 +658,14 @@ public:
 private:
 	unsigned long long& m_target;
 	unsigned long long m_start_us;
+};
+
+// A synchronous animation samples the captured frame as its old content;
+// holding the capture keeps per-frame output from replacing it.
+struct FrameCaptureHold {
+	explicit FrameCaptureHold(bool& flag) : held(flag) { held = true; }
+	~FrameCaptureHold() { held = false; }
+	bool& held;
 };
 
 static bool e2eglTraceGlEnabled() {
@@ -2490,7 +2489,7 @@ eRect gEGLDC::clampToScreen(const eRect& rect) const {
 void gEGLDC::deleteFrameTextures() {
 	completeAnimation(m_event_animation.completion);
 	m_animation_deadline = 0;
-	m_event_animation.selection.selection_pixmap = nullptr;
+	m_event_animation.effect.reset();
 	if (!isInitialized()) {
 		m_last_frame_texture = 0;
 		m_animation_frame_texture = 0;
@@ -2776,7 +2775,7 @@ void gEGLDC::deleteSceneFramebuffer() {
 	completeAnimation(m_event_animation.completion);
 	m_animation_deadline = 0;
 	deleteCompactTextures();
-	m_event_animation.selection.selection_pixmap = nullptr;
+	m_event_animation.effect.reset();
 	if (!m_scene_framebuffer && !m_scene_frame_texture && !m_scene_spare_framebuffer && !m_scene_spare_frame_texture) {
 		m_scene_frame_width = 0;
 		m_scene_frame_height = 0;
@@ -3155,137 +3154,41 @@ eRect gEGLDC::animatedWindowDestRect(const eRect& source, float visible_progress
 	const bool left_panel = source.left() < (int)(screen_w * 0.12f) && width_ratio < 0.76f && height_ratio > 0.42f;
 	const bool right_panel = source.right() > (int)(screen_w * 0.88f) && width_ratio < 0.76f && height_ratio > 0.42f;
 
-	switch (animation) {
-	case 2: // simple zoom
-		scale_x = scale_y = 0.86f + 0.14f * visible_progress;
-		break;
-	case 3: // grow drop
-		y -= hidden * h * 0.30f;
-		scale_y = 0.68f + 0.32f * visible_progress;
-		anchor_y = 0.0f;
-		break;
-	case 4: // grow from left
-		x -= hidden * w * 0.20f;
-		scale_x = 0.68f + 0.32f * visible_progress;
-		anchor_x = 0.0f;
-		break;
-	case 5: // extrude from left
-		scale_x = 0.08f + 0.92f * visible_progress;
-		anchor_x = 0.0f;
-		alpha = 1.0f;
-		break;
-	case 6: // popup
-		scale_x = scale_y = 0.72f + 0.28f * visible_progress;
-		break;
-	case 7: // slide drop
-		y -= hidden * h;
-		alpha = 1.0f;
-		break;
-	case 8: // slide from left
-		x -= hidden * w;
-		alpha = 1.0f;
-		break;
-	case 9: // slide left to right
-		x = -w + visible_progress * ((float)source.x() + w);
-		alpha = 1.0f;
-		break;
-	case 10: // slide right to left
-		x = (float)m_width - visible_progress * ((float)m_width - (float)source.x());
-		alpha = 1.0f;
-		break;
-	case 11: // slide top to bottom
-		y = -h + visible_progress * ((float)source.y() + h);
-		alpha = 1.0f;
-		break;
-	case 12: // zoom from left
-		scale_x = scale_y = 0.74f + 0.26f * visible_progress;
-		anchor_x = 0.0f;
-		break;
-	case 13: // zoom from right
-		scale_x = scale_y = 0.74f + 0.26f * visible_progress;
-		anchor_x = 1.0f;
-		break;
-	case 15: // basis animation
-	{
-		if (bottom_panel) {
-			y += hidden * std::min(h, screen_h * 0.16f);
-		} else if (top_panel) {
-			y -= hidden * std::min(h, screen_h * 0.12f);
-		} else if (left_panel && !large_window) {
-			x -= hidden * std::min(w, screen_w * 0.14f);
-		} else if (right_panel && !large_window) {
-			x += hidden * std::min(w, screen_w * 0.14f);
-		} else if (small_dialog) {
-			scale_x = scale_y = 0.88f + 0.12f * visible_progress;
-			y += hidden * screen_h * 0.015f;
-		} else {
-			scale_x = scale_y = 0.98f + 0.02f * visible_progress;
-		}
-		break;
-	}
-	case 16: // modern adaptive
-		if (bottom_panel) {
-			y += hidden * std::min(h, screen_h * 0.24f);
-			alpha = 0.18f + 0.82f * visible_progress;
-		} else if (top_panel) {
-			y -= hidden * std::min(h, screen_h * 0.18f);
-			alpha = 0.18f + 0.82f * visible_progress;
-		} else if (left_panel && !large_window) {
-			x -= hidden * std::min(w, screen_w * 0.22f);
-			alpha = 0.20f + 0.80f * visible_progress;
-		} else if (right_panel && !large_window) {
-			x += hidden * std::min(w, screen_w * 0.22f);
-			alpha = 0.20f + 0.80f * visible_progress;
-		} else if (small_dialog) {
-			scale_x = scale_y = 0.82f + 0.18f * visible_progress;
-			y += hidden * screen_h * 0.025f;
-			alpha = 0.18f + 0.82f * visible_progress;
-		} else if (large_window) {
-			scale_x = scale_y = 0.985f + 0.015f * visible_progress;
-			alpha = 0.35f + 0.65f * visible_progress;
-		} else {
-			scale_x = scale_y = 0.94f + 0.06f * visible_progress;
-			alpha = 0.28f + 0.72f * visible_progress;
-		}
-		break;
-	case 17: // fade in / fade out
-		alpha = clampFloat(visible_progress * 1.35f, 0.0f, 1.0f);
-		break;
-	case 18: // dialog pop
-		scale_x = scale_y = 0.78f + 0.22f * visible_progress;
-		y += hidden * std::min(h * 0.12f, screen_h * 0.035f);
-		alpha = 0.16f + 0.84f * visible_progress;
-		break;
-	case 19: // toast slide
-		if (source.top() < (int)(screen_h * 0.5f))
-			y -= hidden * std::min(h, screen_h * 0.20f);
-		else
-			y += hidden * std::min(h, screen_h * 0.20f);
-		alpha = 0.12f + 0.88f * visible_progress;
-		break;
-	case 20: // side sheet
-		if (source.x() + source.width() / 2 < (int)(screen_w * 0.5f)) {
-			x -= hidden * std::min(w, screen_w * 0.28f);
-			anchor_x = 0.0f;
-		} else {
-			x += hidden * std::min(w, screen_w * 0.28f);
-			anchor_x = 1.0f;
-		}
-		alpha = 0.18f + 0.82f * visible_progress;
-		break;
-	case 21: // zoom and fade
-		scale_x = scale_y = 0.72f + 0.28f * visible_progress;
-		alpha = 0.12f + 0.88f * visible_progress;
-		break;
-	case 22: // enter from below the screen; hide along exactly the reverse path
-	case 23: // same path with fade
-		y = screen_h - visible_progress * (screen_h - source.top());
-		alpha = animation == 22 ? 1.0f : visible_progress;
-		break;
-	case 1: // simple fade
-	default:
-		break;
-	}
+	gWindowAnimationParams params;
+	params.x = x;
+	params.y = y;
+	params.w = w;
+	params.h = h;
+	params.alpha = visible_progress;
+	params.scale_x = scale_x;
+	params.scale_y = scale_y;
+	params.anchor_x = anchor_x;
+	params.anchor_y = anchor_y;
+	params.progress = visible_progress;
+	params.hidden = hidden;
+	params.source = &source;
+	params.screen_w = screen_w;
+	params.screen_h = screen_h;
+	params.small_dialog = small_dialog;
+	params.large_window = large_window;
+	params.bottom_panel = bottom_panel;
+	params.top_panel = top_panel;
+	params.left_panel = left_panel;
+	params.right_panel = right_panel;
+
+	const gWindowAnimationPreset& preset = windowAnimationPreset(animation);
+	if (preset.apply)
+		preset.apply(params);
+
+	x = params.x;
+	y = params.y;
+	w = params.w;
+	h = params.h;
+	alpha = params.alpha;
+	scale_x = params.scale_x;
+	scale_y = params.scale_y;
+	anchor_x = params.anchor_x;
+	anchor_y = params.anchor_y;
 
 	if (scale_x != 1.0f) {
 		const float new_w = w * scale_x;
@@ -3304,7 +3207,7 @@ eRect gEGLDC::animatedWindowDestRect(const eRect& source, float visible_progress
 }
 
 void gEGLDC::drawAnimatedWindowTexture(GLuint texture, const eRect& source, float visible_progress, bool show, int animation) {
-	if (animation == 14) {
+	if (windowAnimationIsStriped(animation)) {
 		drawStripedWindowTexture(texture, source, visible_progress);
 		return;
 	}
@@ -3369,55 +3272,52 @@ void gEGLDC::drawCompactTexture(GLuint texture, const eRect& dest, float alpha, 
 	m_frame_stats.frame_copy_pixels += rectPixels(dest);
 }
 
-void gEGLDC::executeWindowAnimationOpcode(const gOpcode* op, bool show) {
-	if (op->parm.setShowHideInfo) {
-		gAnimationCompletionGuard completionGuard(op->parm.setShowHideInfo->completion);
-		const bool explicitStyle = op->parm.setShowHideInfo->animation >= 0;
-		// InfoBar show/hide also toggles companion windows before the same repaint.
-		// Their generic effects must not replace the user's explicit InfoBar effect.
-		if (m_pending_window_animation.active && m_pending_window_animation.explicitStyle && !explicitStyle) {
-			delete op->parm.setShowHideInfo;
-			return;
+void gEGLDC::queueWindowAnimation(const gAnimationSpec& spec) {
+	gAnimationCompletionGuard completionGuard(spec.completion);
+	const gAnimationWindowSpec& window = spec.window;
+	const bool explicitStyle = window.style >= 0;
+	// InfoBar show/hide also toggles companion windows before the same repaint.
+	// Their generic effects must not replace the user's explicit InfoBar effect.
+	if (m_pending_window_animation.active && m_pending_window_animation.explicitStyle && !explicitStyle)
+		return;
+	eRect rect = clampToScreen(window.rect);
+	const int animation = window.style < 0 ? effectiveWindowAnimationForRect(rect, m_width, m_height) :
+		clampInt(window.style, 0, E2EGL_WINDOW_ANIMATION_MAX);
+	if (animation > 0 && !rect.empty()) {
+		if (m_compactOld && m_pending_window_animation.rect != rect) {
+			deleteCompactTextures();
+			completeAnimation(m_pending_window_animation.completion);
+			m_pending_window_animation.active = false;
 		}
-		eRect rect(op->parm.setShowHideInfo->point, op->parm.setShowHideInfo->size);
-		rect = clampToScreen(rect);
-		const int animation = op->parm.setShowHideInfo->animation < 0 ? effectiveWindowAnimationForRect(rect, m_width, m_height) :
-			clampInt(op->parm.setShowHideInfo->animation, 0, E2EGL_WINDOW_ANIMATION_MAX);
-		if (animation > 0 && !rect.empty()) {
-			if (m_compactOld && m_pending_window_animation.rect != rect) {
-				deleteCompactTextures();
-				completeAnimation(m_pending_window_animation.completion);
-				m_pending_window_animation.active = false;
-			}
-			bool compactReady = m_compactOld != 0;
+		bool compactReady = m_compactOld != 0;
 #ifndef SYNC_PAINT
-			const char* eventEnabled = getenv("E2EGL_EVENT_ANIMATION");
-			if (!compactReady && !m_pending_window_animation.active && !m_scene_animation_old_valid && explicitStyle &&
-				eventEnabled && eventEnabled[0] == '1' && (animation == 17 || animation == 22 || animation == 23) &&
-				rectPixels(rect) * 2 < (unsigned long long)m_width * m_height)
-				compactReady = captureCompactTexture(m_compactOld, rect);
+		const char* eventEnabled = getenv("E2EGL_EVENT_ANIMATION");
+		if (!compactReady && !m_pending_window_animation.active && !m_scene_animation_old_valid && explicitStyle &&
+			eventEnabled && eventEnabled[0] == '1' && windowAnimationIsCompact(animation) &&
+			rectPixels(rect) * 2 < (unsigned long long)m_width * m_height)
+			compactReady = captureCompactTexture(m_compactOld, rect);
 #endif
-			const bool scene_animation_ready = !compactReady && (m_scene_animation_old_valid || beginSceneFramebufferAnimation());
-			if (!compactReady && !scene_animation_ready)
-				captureCurrentFrameAsLast();
-			if (compactReady || scene_animation_ready || m_last_frame_valid) {
-				if (m_pending_window_animation.completion)
-					m_pending_window_animation.completion->done = true;
-				m_pending_window_animation.completion = op->parm.setShowHideInfo->completion;
-				completionGuard.transfer();
-				m_pending_selection_transition.active = false;
-				m_pending_selection_transition.selection_pixmap = nullptr;
-				m_pending_window_animation.active = true;
-				m_pending_window_animation.show = show;
-				m_pending_window_animation.rect = rect;
-				m_pending_window_animation.style = animation;
-				m_pending_window_animation.durationMs = op->parm.setShowHideInfo->durationMs;
-				m_pending_window_animation.explicitStyle = explicitStyle;
-				if (e2eglTraceGlEnabled())
-					eDebug("[e2egl:animation] pending style=%d explicit=%d show=%d rect=%d,%d %dx%d", animation, explicitStyle, show, rect.x(), rect.y(), rect.width(), rect.height());
-			}
+		const bool scene_animation_ready = !compactReady && (m_scene_animation_old_valid || beginSceneFramebufferAnimation());
+		if (!compactReady && !scene_animation_ready)
+			captureCurrentFrameAsLast();
+		if (compactReady || scene_animation_ready || m_last_frame_valid) {
+			if (m_pending_window_animation.completion)
+				m_pending_window_animation.completion->done = true;
+			m_pending_window_animation.completion = spec.completion;
+			completionGuard.transfer();
+			// A window animation preempts the pending selection; its token still completes.
+			completeAnimation(m_pending_selection_transition.completion);
+			m_pending_selection_transition.active = false;
+			m_pending_selection_transition.effect.reset();
+			m_pending_window_animation.active = true;
+			m_pending_window_animation.show = window.show;
+			m_pending_window_animation.rect = rect;
+			m_pending_window_animation.style = animation;
+			m_pending_window_animation.durationMs = window.durationMs;
+			m_pending_window_animation.explicitStyle = explicitStyle;
+			if (e2eglTraceGlEnabled())
+				eDebug("[e2egl:animation] pending style=%d explicit=%d show=%d rect=%d,%d %dx%d", animation, explicitStyle, window.show, rect.x(), rect.y(), rect.width(), rect.height());
 		}
-		delete op->parm.setShowHideInfo;
 	}
 }
 
@@ -3445,7 +3345,11 @@ bool gEGLDC::runPendingWindowAnimation() {
 			eDebug("[e2egl:compact-animation] snapshot_bytes=%llu full_scene_bytes=%llu rect=%d,%d %dx%d",
 				rectPixels(logicalToSceneRect(pending.rect)) * 8ULL, (unsigned long long)m_scene_frame_width * m_scene_frame_height * 4ULL,
 				pending.rect.x(), pending.rect.y(), pending.rect.width(), pending.rect.height());
-			if (startEventAnimation(m_compactOld, m_compactNew, true, pending.rect, pending.show, duration, nullptr, pending.style, true, completion)) {
+			auto effect = std::make_shared<CompactWindowEffect>();
+			effect->source = pending.rect;
+			effect->show = pending.show;
+			effect->style = pending.style;
+			if (startEventAnimation(m_compactOld, m_compactNew, true, pending.rect, pending.show, duration, effect, pending.style, true, completion)) {
 				completionGuard.transfer();
 				return true;
 			}
@@ -3515,7 +3419,11 @@ bool gEGLDC::runPendingWindowAnimation() {
 	const bool show = m_pending_window_animation.show;
 	const eRect full_frame(0, 0, m_width, m_height);
 	const int duration_ms = m_pending_window_animation.durationMs > 0 ? clampInt(m_pending_window_animation.durationMs, 60, 1500) : windowAnimationDurationMs(source, m_width, m_height);
-	if (startEventAnimation(old_frame, new_frame, use_scene_frames, source, show, duration_ms, nullptr, animation, false, completion)) {
+	auto effect = std::make_shared<WindowEffect>();
+	effect->source = source;
+	effect->show = show;
+	effect->style = animation;
+	if (startEventAnimation(old_frame, new_frame, use_scene_frames, source, show, duration_ms, effect, animation, false, completion)) {
 		completionGuard.transfer();
 		return true;
 	}
@@ -3526,52 +3434,55 @@ bool gEGLDC::runPendingWindowAnimation() {
 			animation, show ? 1 : 0, source.x(), source.y(), source.width(), source.height(), duration_ms, use_scene_frames ? 1 : 0, source_sync_us);
 
 	int frames = 0;
-	for (float t = 0.0f;; t = animationProgress(animation_start_us, duration_ms)) {
-		const unsigned long long animation_draw_start_us = e2eglNowUs();
-		const float progress = easeOut(t);
-		const float visible_progress = show ? progress : (1.0f - progress);
+	{
+		// The loop samples the captured frame; keep it from being overwritten.
+		FrameCaptureHold captureHold(m_frame_capture_hold);
+		for (float t = 0.0f;; t = animationProgress(animation_start_us, duration_ms)) {
+			const unsigned long long animation_draw_start_us = e2eglNowUs();
+			const float progress = gAnimationEase(effect->easing(), t);
+			const float visible_progress = show ? progress : (1.0f - progress);
 
-		if (use_scene_frames)
-			bindAnimationFramebuffer();
-		glDisable(GL_SCISSOR_TEST);
-		if (damage_only) {
-			eRect damage = animation == 14 ? stripedWindowDamageRect(source) : animatedWindowDestRect(source, visible_progress, show, animation);
-			damage = clampToScreen((damage | source) | previous_damage);
-			if (!damage.empty()) {
-				drawCopiedFrameTexture(show ? old_frame : new_frame, damage, damage, 1.0f, false);
-				drawAnimatedWindowTexture(show ? new_frame : old_frame, source, visible_progress, show, animation);
-			}
-			previous_damage = damage;
-		} else {
-			{
-				e2eglScopedTimer timer(m_frame_stats.clear_us);
-				glClearColor(0.0f, 0.0f, 0.0f, 0.0f);
-				glClear(GL_COLOR_BUFFER_BIT);
-			}
-			++m_frame_stats.clear_ops;
-			++m_frame_stats.clear_rects;
-			m_frame_stats.clear_pixels += rectPixels(full_frame);
-			if (show) {
-				drawCopiedFrameTexture(old_frame, full_frame, full_frame, 1.0f, false);
-				drawAnimatedWindowTexture(new_frame, source, visible_progress, true, animation);
+			if (use_scene_frames)
+				bindAnimationFramebuffer();
+			glDisable(GL_SCISSOR_TEST);
+			gAnimationFrame frame;
+			frame.before = old_frame;
+			frame.after = new_frame;
+			frame.progress = progress;
+			if (damage_only) {
+				eRect damage = windowAnimationIsStriped(animation) ? stripedWindowDamageRect(source) : animatedWindowDestRect(source, visible_progress, show, animation);
+				damage = clampToScreen((damage | source) | previous_damage);
+				frame.damage = damage;
+				// Empty damage means nothing to redraw here; the effect's
+				// empty-damage path draws the full frame, so only call it when set.
+				if (!damage.empty())
+					effect->compose(*this, frame);
+				previous_damage = damage;
 			} else {
-				drawCopiedFrameTexture(new_frame, full_frame, full_frame, 1.0f, false);
-				drawAnimatedWindowTexture(old_frame, source, visible_progress, false, animation);
+				{
+					e2eglScopedTimer timer(m_frame_stats.clear_us);
+					glClearColor(0.0f, 0.0f, 0.0f, 0.0f);
+					glClear(GL_COLOR_BUFFER_BIT);
+				}
+				++m_frame_stats.clear_ops;
+				++m_frame_stats.clear_rects;
+				m_frame_stats.clear_pixels += rectPixels(full_frame);
+				effect->compose(*this, frame);
 			}
-		}
 
-		glDisable(GL_BLEND);
-		m_frame_stats.draw_us += e2eglNowUs() - animation_draw_start_us;
-		if (use_scene_frames) {
-			if (presentAnimationFrame())
-				logAndResetFrameStats();
-		} else {
-			flip();
+			glDisable(GL_BLEND);
+			m_frame_stats.draw_us += e2eglNowUs() - animation_draw_start_us;
+			if (use_scene_frames) {
+				if (presentAnimationFrame())
+					logAndResetFrameStats();
+			} else {
+				flip();
+			}
+			++frames;
+			if (t >= 1.0f)
+				break;
+			waitForNextAnimationFrame(animation_draw_start_us);
 		}
-		++frames;
-		if (t >= 1.0f)
-			break;
-		waitForNextAnimationFrame(animation_draw_start_us);
 	}
 
 	const unsigned long long animation_final_draw_start_us = e2eglNowUs();
@@ -3610,40 +3521,57 @@ bool gEGLDC::runPendingWindowAnimation() {
 	return true;
 }
 
-void gEGLDC::queueSelectionTransition(const gOpcode* op) {
-	const gOpcode::para::plistboxAnimation* info = op->parm.listboxAnimation;
-	if (!info)
-		return;
+bool gEGLDC::queueSelectionTransition(const gAnimationSpec& spec) {
+	const gAnimationSelectionSpec& info = spec.selection;
 
 	if (s_egl_animation_listbox && !m_pending_window_animation.active && !m_scene_animation_old_valid) {
-		const eRect from = clampToScreen(info->from);
-		const eRect to = clampToScreen(info->to);
+		const eRect from = clampToScreen(info.from);
+		const eRect to = clampToScreen(info.to);
 		if (!from.empty() && !to.empty() && from.size() == to.size() && from.topLeft() != to.topLeft()) {
 			const bool presented_ready = m_last_frame_valid && m_last_frame_presented;
 			const bool scene_animation_ready = beginSceneFramebufferAnimation();
 			if (!scene_animation_ready && !presented_ready)
 				captureCurrentFrameAsLast();
 			if (scene_animation_ready || m_last_frame_valid) {
+				auto effect = std::make_shared<SelectionBarEffect>();
+				effect->from = from;
+				effect->to = to;
+				effect->bar.color = info.backgroundColor;
+				effect->bar.gradient = info.gradientColors;
+				effect->bar.gradient_orientation = info.gradientOrientation;
+				effect->bar.gradient_alpha_blend = info.gradientAlphaBlend;
+				effect->bar.radius = info.radius;
+				effect->bar.radius_edges = info.radiusEdges;
+				effect->bar.pixmap = info.selectionPixmap;
+				// The newest state wins; the superseded selection still completes.
+				completeAnimation(m_pending_selection_transition.completion);
 				m_pending_selection_transition.active = true;
-				m_pending_selection_transition.from = from;
-				m_pending_selection_transition.to = to;
-				m_pending_selection_transition.background_color = info->backgroundColor;
-				m_pending_selection_transition.gradient_colors = info->gradientColors;
-				m_pending_selection_transition.gradient_orientation = info->gradientOrientation;
-				m_pending_selection_transition.gradient_alpha_blend = info->gradientAlphaBlend;
-				m_pending_selection_transition.radius = info->radius;
-				m_pending_selection_transition.radius_edges = info->radiusEdges;
-				m_pending_selection_transition.selection_pixmap = info->selectionPixmap;
+				m_pending_selection_transition.effect = effect;
+				m_pending_selection_transition.completion = spec.completion;
+				return true;
 			}
 		}
 	}
-
-	if (info->selectionPixmap)
-		info->selectionPixmap->Release();
-	delete info;
+	return false;
 }
 
-void gEGLDC::drawSelectionBar(const eRect& area, const SelectionTransition& animation) {
+void gEGLDC::queueAnimation(const gOpcode* op) {
+	const gAnimationSpec* spec = op->parm.animationSpec;
+	if (!spec)
+		return;
+	if (spec->kind == gAnimationKind::Selection) {
+		// The queued selection owns the token; a request it cannot run completes now.
+		if (!queueSelectionTransition(*spec)) {
+			gAnimationToken completion = spec->completion;
+			completeAnimation(completion);
+		}
+	} else {
+		queueWindowAnimation(*spec);
+	}
+	delete spec;
+}
+
+void gEGLDC::drawBar(const eRect& area, const gBarStyle& bar) {
 	if (area.empty())
 		return;
 
@@ -3653,10 +3581,10 @@ void gEGLDC::drawSelectionBar(const eRect& area, const SelectionTransition& anim
 	glEnable(GL_BLEND);
 	glBlendFuncSeparate(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA, GL_ONE, GL_ONE_MINUS_SRC_ALPHA);
 
-	if (animation.selection_pixmap) {
-		GLuint texture = m_texture_manager.getTexture(animation.selection_pixmap);
+	if (bar.pixmap) {
+		GLuint texture = m_texture_manager.getTexture(bar.pixmap);
 		if (texture) {
-			const eSize pixmap_size = animation.selection_pixmap->size();
+			const eSize pixmap_size = bar.pixmap->size();
 			const int width = std::min(area.width(), pixmap_size.width());
 			const int height = std::min(area.height(), pixmap_size.height());
 			const eRect dest(area.x() + (area.width() - width) / 2, area.y() + (area.height() - height) / 2, width, height);
@@ -3665,14 +3593,14 @@ void gEGLDC::drawSelectionBar(const eRect& area, const SelectionTransition& anim
 				0.0f, 0, 0.0f, 0.0f, (float)width / (float)pixmap_size.width(), (float)height / (float)pixmap_size.height(), false);
 		}
 	} else {
-		gRGB background = animation.background_color;
-		std::vector<gRGB> gradient = animation.gradient_colors;
+		gRGB background = bar.color;
+		std::vector<gRGB> gradient = bar.gradient;
 		const unsigned char min_transparency = (unsigned char)((1.0f - animation_alpha) * 255.0f);
 		background.a = std::max(background.a, min_transparency);
 		for (gRGB& color : gradient)
 			color.a = std::max(color.a, min_transparency);
-		m_advanced_shader.drawAdvancedRect(area.x(), area.y(), area.width(), area.height(), animation.radius,
-			animation.radius_edges, gradient, animation.gradient_orientation, true, 0,
+		m_advanced_shader.drawAdvancedRect(area.x(), area.y(), area.width(), area.height(), bar.radius,
+			bar.radius_edges, gradient, bar.gradient_orientation, true, 0,
 			colorAlpha(background), background);
 	}
 
@@ -3683,9 +3611,17 @@ bool gEGLDC::runPendingSelectionTransition() {
 	if (!m_pending_selection_transition.active)
 		return false;
 
-	const SelectionTransition animation = m_pending_selection_transition;
+	std::shared_ptr<SelectionBarEffect> effect = m_pending_selection_transition.effect;
+	gAnimationToken completion = m_pending_selection_transition.completion;
+	m_pending_selection_transition.completion.reset();
 	m_pending_selection_transition.active = false;
-	m_pending_selection_transition.selection_pixmap = nullptr;
+	m_pending_selection_transition.effect.reset();
+	// Every early return below drops the effect, so the guard owns the token.
+	gAnimationCompletionGuard completionGuard(completion);
+	if (!effect)
+		return false;
+	effect->from = clampToScreen(effect->from);
+	effect->to = clampToScreen(effect->to);
 	const bool use_scene_frames = m_scene_animation_old_valid && sceneFramebufferActive();
 	if (!s_egl_animation_listbox || (!m_last_frame_valid && !use_scene_frames)) {
 		if (use_scene_frames)
@@ -3693,8 +3629,8 @@ bool gEGLDC::runPendingSelectionTransition() {
 		return false;
 	}
 
-	const eRect from = clampToScreen(animation.from);
-	const eRect to = clampToScreen(animation.to);
+	const eRect& from = effect->from;
+	const eRect& to = effect->to;
 	if (from.empty() || to.empty() || from.size() != to.size() || from.topLeft() == to.topLeft()) {
 		if (use_scene_frames)
 			finishSceneFramebufferAnimation();
@@ -3731,53 +3667,61 @@ bool gEGLDC::runPendingSelectionTransition() {
 	const unsigned long long animation_start_us = e2eglNowUs();
 	const eRect full_frame(0, 0, m_width, m_height);
 	const int duration_ms = clampInt(s_egl_animation_speed * 7, 90, 210);
-	if (startEventAnimation(old_frame, new_frame, use_scene_frames, to, true, duration_ms, &animation))
+	if (startEventAnimation(old_frame, new_frame, use_scene_frames, to, true, duration_ms, effect, 0, false, completion)) {
+		completionGuard.transfer();
 		return true;
+	}
+	const bool damage_only = !use_scene_frames && !sceneFramebufferActive() && m_preserved_swap && e2eglAnimationDamageEnabled();
+	// The effect owns its damaged region; keep the event and sync paths on one definition.
+	const eRect damage = damage_only ? clampToScreen(effect->damage()) : eRect();
 	if (e2eglTraceGlEnabled())
-		eDebug("[e2egl:listbox] start from=%d,%d %dx%d to=%d,%d duration_ms=%d scene=%d",
-			from.x(), from.y(), from.width(), from.height(), to.x(), to.y(), duration_ms, use_scene_frames ? 1 : 0);
+		eDebug("[e2egl:listbox] start from=%d,%d %dx%d to=%d,%d duration_ms=%d scene=%d damage=%d,%d %dx%d",
+			from.x(), from.y(), from.width(), from.height(), to.x(), to.y(), duration_ms, use_scene_frames ? 1 : 0,
+			damage.x(), damage.y(), damage.width(), damage.height());
 
 	int frames = 0;
-	for (float t = 0.0f;; t = animationProgress(animation_start_us, duration_ms)) {
-		const unsigned long long draw_start_us = e2eglNowUs();
-		const float progress = easeInOut(t);
-		const int x = from.x() + (int)((to.x() - from.x()) * progress);
-		const int y = from.y() + (int)((to.y() - from.y()) * progress);
-		const eRect moving(x, y, from.width(), from.height());
+	{
+		// The loop samples the captured frame; keep it from being overwritten.
+		FrameCaptureHold captureHold(m_frame_capture_hold);
+		for (float t = 0.0f;; t = animationProgress(animation_start_us, duration_ms)) {
+			const unsigned long long draw_start_us = e2eglNowUs();
+			const float progress = gAnimationEase(effect->easing(), t);
 
-		if (use_scene_frames)
-			bindAnimationFramebuffer();
-		glDisable(GL_SCISSOR_TEST);
-		glClearColor(0.0f, 0.0f, 0.0f, 0.0f);
-		glClear(GL_COLOR_BUFFER_BIT);
-		++m_frame_stats.clear_ops;
-		++m_frame_stats.clear_rects;
-		m_frame_stats.clear_pixels += rectPixels(full_frame);
-		drawCopiedFrameTexture(new_frame, full_frame, full_frame, 1.0f, false);
-		// The new frame already contains the old row unselected. Restore the
-		// destination from the old frame as well, then animate only the focus bar.
-		drawCopiedFrameTexture(old_frame, to, to, 1.0f, false);
-		drawSelectionBar(moving, animation);
-		// Inside the old and new row the bar is taken from the frame that shows
-		// that row selected, so the row text stays on top of the bar.
-		const eRect moving_from = moving & from;
-		const eRect moving_to = moving & to;
-		if (!moving_from.empty())
-			drawCopiedFrameTexture(old_frame, moving_from, moving_from, 1.0f, false);
-		if (!moving_to.empty())
-			drawCopiedFrameTexture(new_frame, moving_to, moving_to, 1.0f, false);
-		glDisable(GL_BLEND);
-		m_frame_stats.draw_us += e2eglNowUs() - draw_start_us;
+			if (use_scene_frames)
+				bindAnimationFramebuffer();
+			if (!damage.empty()) {
+				// Scissor assumes the standard bottom-up viewport of the animation framebuffer.
+				glEnable(GL_SCISSOR_TEST);
+				setGlScissor(damage);
+			} else {
+				glDisable(GL_SCISSOR_TEST);
+				glClearColor(0.0f, 0.0f, 0.0f, 0.0f);
+				glClear(GL_COLOR_BUFFER_BIT);
+				++m_frame_stats.clear_ops;
+				++m_frame_stats.clear_rects;
+				m_frame_stats.clear_pixels += rectPixels(full_frame);
+			}
+			gAnimationFrame frame;
+			frame.before = old_frame;
+			frame.after = new_frame;
+			frame.progress = progress;
+			frame.damage = damage;
+			effect->compose(*this, frame);
+			if (!damage.empty())
+				glDisable(GL_SCISSOR_TEST);
+			glDisable(GL_BLEND);
+			m_frame_stats.draw_us += e2eglNowUs() - draw_start_us;
 
-		if (use_scene_frames) {
-			if (presentAnimationFrame())
-				logAndResetFrameStats();
-		} else
-			flip();
-		++frames;
-		if (t >= 1.0f)
-			break;
-		waitForNextAnimationFrame(draw_start_us);
+			if (use_scene_frames) {
+				if (presentAnimationFrame())
+					logAndResetFrameStats();
+			} else
+				flip();
+			++frames;
+			if (t >= 1.0f)
+				break;
+			waitForNextAnimationFrame(draw_start_us);
+		}
 	}
 
 	const unsigned long long final_draw_start_us = e2eglNowUs();
@@ -3787,9 +3731,13 @@ bool gEGLDC::runPendingSelectionTransition() {
 		flip();
 	} else {
 		glDisable(GL_SCISSOR_TEST);
-		glClearColor(0.0f, 0.0f, 0.0f, 0.0f);
-		glClear(GL_COLOR_BUFFER_BIT);
-		drawCopiedFrameTexture(new_frame, full_frame, full_frame, 1.0f, false);
+		if (!damage.empty()) {
+			drawCopiedFrameTexture(new_frame, damage, damage, 1.0f, false);
+		} else {
+			glClearColor(0.0f, 0.0f, 0.0f, 0.0f);
+			glClear(GL_COLOR_BUFFER_BIT);
+			drawCopiedFrameTexture(new_frame, full_frame, full_frame, 1.0f, false);
+		}
 		glDisable(GL_BLEND);
 		std::swap(m_last_frame_texture, m_animation_frame_texture);
 		m_last_frame_valid = true;
@@ -3798,11 +3746,12 @@ bool gEGLDC::runPendingSelectionTransition() {
 	}
 
 	if (e2eglTraceGlEnabled())
-		eDebug("[e2egl:listbox] end frames=%d elapsed_us=%llu", frames, e2eglNowUs() - animation_start_us);
+		eDebug("[e2egl:listbox] end frames=%d elapsed_us=%llu damage=%d,%d %dx%d", frames, e2eglNowUs() - animation_start_us,
+			damage.x(), damage.y(), damage.width(), damage.height());
 	return true;
 }
 
-bool gEGLDC::startEventAnimation(GLuint oldFrame, GLuint newFrame, bool scene, const eRect& source, bool show, int durationMs, const SelectionTransition* selection, int style, bool compact, gAnimationToken completion)
+bool gEGLDC::startEventAnimation(GLuint oldFrame, GLuint newFrame, bool scene, const eRect& source, bool show, int durationMs, std::shared_ptr<const gAnimationEffect> effect, int style, bool compact, gAnimationToken completion)
 {
 #ifdef SYNC_PAINT
 	return false;
@@ -3812,27 +3761,25 @@ bool gEGLDC::startEventAnimation(GLuint oldFrame, GLuint newFrame, bool scene, c
 		return false;
 	m_event_animation.completion = completion;
 	m_event_animation.frames = 0;
-	m_event_animation.selection.selection_pixmap = nullptr;
-	m_event_animation.is_selection = selection != nullptr;
+	m_event_animation.effect = std::move(effect);
+	m_event_animation.is_selection = m_event_animation.effect && m_event_animation.effect->isSelection();
 	m_event_animation.compact = compact;
 	m_event_animation.scene = scene;
 	m_event_animation.show = show;
 	m_event_animation.oldFrame = oldFrame;
 	m_event_animation.newFrame = newFrame;
 	m_event_animation.source = source;
+	m_event_animation.damage = eRect();
+	if (m_event_animation.is_selection && !scene && !sceneFramebufferActive() && m_preserved_swap && e2eglAnimationDamageEnabled())
+		m_event_animation.damage = clampToScreen(m_event_animation.effect->damage());
 	m_event_animation.started = e2eglNowUs();
 	m_event_animation.durationMs = durationMs;
 	m_event_animation.style = style;
 	m_event_animation.first_seen_us = 0;
 	m_event_animation.queued_opcodes = 0;
 	m_event_animation.queued_draws = 0;
-	if (selection) {
-		// ePtr's assignment operator accepts a mutable smart pointer.
-		SelectionTransition copy(*selection);
-		m_event_animation.selection = copy;
-	}
 	m_animation_deadline = m_event_animation.started;
-	eDebug("[e2egl:event-animation] start selection=%d duration_ms=%d scene=%d style=%d show=%d rect=%d,%d %dx%d", selection != nullptr, durationMs, scene, style, show, source.x(), source.y(), source.width(), source.height());
+	eDebug("[e2egl:event-animation] start selection=%d duration_ms=%d scene=%d style=%d show=%d rect=%d,%d %dx%d", m_event_animation.is_selection, durationMs, scene, style, show, source.x(), source.y(), source.width(), source.height());
 	renderAnimationFrame();
 	return true;
 #endif
@@ -3845,17 +3792,21 @@ void gEGLDC::finishEventAnimation(bool present)
 	const EventAnimation animation = m_event_animation;
 	gAnimationCompletionGuard completionGuard(animation.completion);
 	m_event_animation.completion.reset();
-	m_event_animation.selection.selection_pixmap = nullptr;
+	m_event_animation.effect.reset();
 	if (animation.compact)
 		deleteCompactTextures();
 	if (animation.scene) {
 		finishSceneFramebufferAnimation();
 	} else {
-		const eRect fullFrame(0, 0, m_width, m_height);
 		glDisable(GL_SCISSOR_TEST);
-		glClearColor(0, 0, 0, 0);
-		glClear(GL_COLOR_BUFFER_BIT);
-		drawCopiedFrameTexture(animation.newFrame, fullFrame, fullFrame, 1.0f, false);
+		if (canAnimateWithDamage(animation)) {
+			drawCopiedFrameTexture(animation.newFrame, animation.damage, animation.damage, 1.0f, false);
+		} else {
+			const eRect fullFrame(0, 0, m_width, m_height);
+			glClearColor(0, 0, 0, 0);
+			glClear(GL_COLOR_BUFFER_BIT);
+			drawCopiedFrameTexture(animation.newFrame, fullFrame, fullFrame, 1.0f, false);
+		}
 		glDisable(GL_BLEND);
 		std::swap(m_last_frame_texture, m_animation_frame_texture);
 		m_last_frame_valid = true;
@@ -3882,7 +3833,7 @@ void gEGLDC::abortEventAnimation()
 	const EventAnimation animation = m_event_animation;
 	gAnimationCompletionGuard completionGuard(animation.completion);
 	m_event_animation.completion.reset();
-	m_event_animation.selection.selection_pixmap = nullptr;
+	m_event_animation.effect.reset();
 	if (animation.compact && eglGetCurrentContext() == m_egl_context && m_egl_context != EGL_NO_CONTEXT)
 		deleteCompactTextures();
 	// No frame composed: drop the scene snapshot; the next paint restores.
@@ -3899,6 +3850,11 @@ void gEGLDC::abortEventAnimation()
 	else
 		eDebug("[e2egl:event-animation] aborted selection=%d frames=%d elapsed_us=%llu",
 			animation.is_selection, animation.frames, elapsed_us);
+}
+
+// Render and finish share this predicate; only selection effects produce event damage.
+bool gEGLDC::canAnimateWithDamage(const EventAnimation& animation) const {
+	return animation.is_selection && !animation.damage.empty();
 }
 
 void gEGLDC::renderAnimationFrame()
@@ -3922,43 +3878,32 @@ void gEGLDC::renderAnimationFrame()
 	const eRect fullFrame(0, 0, m_width, m_height);
 	if (animation.scene)
 		bindAnimationFramebuffer();
-	glDisable(GL_SCISSOR_TEST);
-	glClearColor(0, 0, 0, 0);
-	glClear(GL_COLOR_BUFFER_BIT);
-	++m_frame_stats.clear_ops;
-	++m_frame_stats.clear_rects;
-	m_frame_stats.clear_pixels += rectPixels(fullFrame);
-	if (animation.compact) {
-		const float progress = easeOut(t);
-		const float visible = animation.show ? progress : 1.0f - progress;
-		float alpha = visible;
-		const eRect moving = animatedWindowDestRect(animation.source, visible, animation.show, animation.style, &alpha);
-		drawCopiedFrameTexture(m_scene_frame_texture, fullFrame, fullFrame, 1.0f, false);
-		if (animation.show)
-			drawCompactTexture(animation.oldFrame, animation.source, 1.0f, false);
-		drawCompactTexture(animation.show ? animation.newFrame : animation.oldFrame, moving, alpha, true);
-	} else if (animation.is_selection) {
-		const SelectionTransition& selection = animation.selection;
-		const eRect& from = selection.from;
-		const eRect& to = selection.to;
-		const float progress = easeInOut(t);
-		const eRect moving(from.x() + (int)((to.x() - from.x()) * progress), from.y() + (int)((to.y() - from.y()) * progress), from.width(), from.height());
-		drawCopiedFrameTexture(animation.newFrame, fullFrame, fullFrame, 1.0f, false);
-		drawCopiedFrameTexture(animation.oldFrame, to, to, 1.0f, false);
-		drawSelectionBar(moving, selection);
-		const eRect movingFrom = moving & from;
-		const eRect movingTo = moving & to;
-		if (!movingFrom.empty())
-			drawCopiedFrameTexture(animation.oldFrame, movingFrom, movingFrom, 1.0f, false);
-		if (!movingTo.empty())
-			drawCopiedFrameTexture(animation.newFrame, movingTo, movingTo, 1.0f, false);
+	const bool damage_only = canAnimateWithDamage(animation);
+	const eRect damage = damage_only ? animation.damage : eRect();
+	if (!damage.empty()) {
+		// The preserved back buffer already holds everything outside the change.
+		// The scissor assumes the standard bottom-up viewport of the animation framebuffer.
+		glEnable(GL_SCISSOR_TEST);
+		setGlScissor(damage);
 	} else {
-		const float progress = easeOut(t);
-		drawCopiedFrameTexture(animation.show ? animation.oldFrame : animation.newFrame, fullFrame, fullFrame, 1.0f, false);
-		drawAnimatedWindowTexture(animation.show ? animation.newFrame : animation.oldFrame, animation.source,
-			animation.show ? progress : 1.0f - progress, animation.show, animation.style);
+		glDisable(GL_SCISSOR_TEST);
+		glClearColor(0, 0, 0, 0);
+		glClear(GL_COLOR_BUFFER_BIT);
+		++m_frame_stats.clear_ops;
+		++m_frame_stats.clear_rects;
+		m_frame_stats.clear_pixels += rectPixels(fullFrame);
+	}
+	if (animation.effect) {
+		gAnimationFrame frame;
+		frame.before = animation.oldFrame;
+		frame.after = animation.newFrame;
+		frame.progress = gAnimationEase(animation.effect->easing(), t);
+		frame.damage = damage;
+		animation.effect->compose(*this, frame);
 	}
 	glDisable(GL_BLEND);
+	if (!damage.empty())
+		glDisable(GL_SCISSOR_TEST);
 	m_frame_stats.draw_us += e2eglNowUs() - started;
 	if (animation.scene) {
 		if (presentAnimationFrame())
@@ -4462,7 +4407,7 @@ void gEGLDC::exec(const gOpcode* opcode) {
 	// Position/time updates repaint an already visible MediaInfoBar. Keep its
 	// animation alive and update the final scene; new window transitions still cancel.
 	const bool liveWindowAnimation = m_animation_deadline && m_event_animation.scene && !m_event_animation.is_selection &&
-		(m_event_animation.style == 17 || m_event_animation.style == 22 || m_event_animation.style == 23);
+		windowAnimationIsLive(m_event_animation.style);
 	// Trace-only: count opcodes and draws seen while the animation is live.
 	if (e2eglTraceGlEnabled() && m_animation_deadline && opcode->opcode != gOpcode::flush && opcode->opcode != gOpcode::flip) {
 		if (!m_event_animation.first_seen_us)
@@ -4471,10 +4416,10 @@ void gEGLDC::exec(const gOpcode* opcode) {
 		if (draws_to_surface)
 			++m_event_animation.queued_draws;
 	}
-	if (m_animation_deadline && ((draws_to_surface && !liveWindowAnimation) || opcode->opcode == gOpcode::sendShow ||
-		opcode->opcode == gOpcode::sendHide || opcode->opcode == gOpcode::sendListboxAnimation))
+	const bool animation_start = opcode->opcode == gOpcode::startAnimation;
+	if (m_animation_deadline && ((draws_to_surface && !liveWindowAnimation) || animation_start))
 		finishEventAnimation(false);
-	const bool may_flush_to_surface = opcode->opcode == gOpcode::flush || opcode->opcode == gOpcode::flip || opcode->opcode == gOpcode::sendShow || opcode->opcode == gOpcode::sendHide || opcode->opcode == gOpcode::sendListboxAnimation;
+	const bool may_flush_to_surface = opcode->opcode == gOpcode::flush || opcode->opcode == gOpcode::flip || animation_start;
 	bool using_scene_framebuffer = false;
 	if (sceneFramebufferWanted() && (draws_to_surface || may_flush_to_surface))
 		using_scene_framebuffer = bindSceneFramebuffer();
@@ -4601,26 +4546,17 @@ void gEGLDC::exec(const gOpcode* opcode) {
 				break;
 			}
 			if (!runPendingWindowAnimation() && !runPendingSelectionTransition()) {
-				if (!m_preserved_swap && !sceneFramebufferActive())
+				// Same invariant as flip(): a running animation owns m_last_frame_texture.
+				if (!m_animation_deadline && !m_frame_capture_hold && !m_preserved_swap && !sceneFramebufferActive())
 					capturePresentedFrame();
 				flip();
 			}
 			gDC::exec(opcode);
 			break;
 
-		case gOpcode::sendShow:
+		case gOpcode::startAnimation:
 			flushTextBatch();
-			executeWindowAnimationOpcode(opcode, true);
-			break;
-
-		case gOpcode::sendHide:
-			flushTextBatch();
-			executeWindowAnimationOpcode(opcode, false);
-			break;
-
-		case gOpcode::sendListboxAnimation:
-			flushTextBatch();
-			queueSelectionTransition(opcode);
+			queueAnimation(opcode);
 			break;
 
 		default:
@@ -4839,8 +4775,9 @@ bool gEGLDC::releaseGraphics(bool releaseClient)
 	m_preserved_swap = false;
 	completeAnimation(m_pending_window_animation.completion);
 	m_pending_window_animation.active = false;
+	completeAnimation(m_pending_selection_transition.completion);
 	m_pending_selection_transition.active = false;
-	m_pending_selection_transition.selection_pixmap = nullptr;
+	m_pending_selection_transition.effect.reset();
 	m_frame_restore_pending = false;
 	invalidateSpinnerBackground(true);
 	std::vector<float>().swap(m_text_batch_buffer);
@@ -4948,7 +4885,8 @@ bool gEGLDC::setOSDPosition(int left, int top, int width, int height)
 		egl_current = makeCurrent();
 		if (egl_current) {
 			flushTextBatch();
-			if (!sceneFramebufferActive() && old_osd_fullscreen)
+			// A running event animation samples m_last_frame_texture as its old frame.
+			if (!m_animation_deadline && !sceneFramebufferActive() && old_osd_fullscreen)
 				captureCurrentFrameAsLast();
 		}
 	}
@@ -4964,8 +4902,9 @@ bool gEGLDC::setOSDPosition(int left, int top, int width, int height)
 	if (egl_current) {
 		completeAnimation(m_pending_window_animation.completion);
 		m_pending_window_animation.active = false;
+		completeAnimation(m_pending_selection_transition.completion);
 		m_pending_selection_transition.active = false;
-		m_pending_selection_transition.selection_pixmap = nullptr;
+		m_pending_selection_transition.effect.reset();
 		invalidateSpinnerBackground();
 		m_frame_restore_pending = false;
 
@@ -5424,8 +5363,9 @@ void gEGLDC::setResolution(int xres, int yres, int bpp) {
 			deleteFrameTextures();
 			completeAnimation(m_pending_window_animation.completion);
 			m_pending_window_animation.active = false;
+			completeAnimation(m_pending_selection_transition.completion);
 			m_pending_selection_transition.active = false;
-			m_pending_selection_transition.selection_pixmap = nullptr;
+			m_pending_selection_transition.effect.reset();
 			invalidateSpinnerBackground();
 			m_flip_count = 0;
 			applyWindowViewport();
@@ -5575,8 +5515,9 @@ void gEGLDC::refresh() {
 		m_scene_framebuffer_unavailable = false;
 		completeAnimation(m_pending_window_animation.completion);
 		m_pending_window_animation.active = false;
+		completeAnimation(m_pending_selection_transition.completion);
 		m_pending_selection_transition.active = false;
-		m_pending_selection_transition.selection_pixmap = nullptr;
+		m_pending_selection_transition.effect.reset();
 		m_scene_animation_old_texture = 0;
 		m_scene_animation_old_valid = false;
 		invalidateSpinnerBackground();
@@ -5610,8 +5551,10 @@ void gEGLDC::flip() {
 			bindSceneFramebuffer();
 		flushTextBatch();
 		// A listbox repaints its rows before it sends the animation opcode, so
-		// its old frame has to be the one presented here.
-		if (s_egl_animation_listbox && (m_preserved_swap || sceneFramebufferActive()))
+		// its old frame has to be the one presented here. A running animation
+		// samples that captured frame, so it must not capture intermediate output.
+		if (s_egl_animation_listbox && !m_animation_deadline && !m_frame_capture_hold &&
+			(m_preserved_swap || sceneFramebufferActive()))
 			capturePresentedFrame();
 		const bool scene_presented = presentSceneFramebuffer();
 		const bool swapped = swapWindowFramebuffer();
