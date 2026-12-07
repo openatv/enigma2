@@ -192,7 +192,7 @@ and the placeholder surface stay. `getGraphicsAccelerator()` reports
 | --- | --- |
 | `gShader` (basic) | solid quads, solid rect batches, per-vertex coloured batches, lines |
 | `gAdvancedShader` | rounded rectangles (per-corner edge mask), gradients with up to 16 stops, orientation and alpha blend |
-| `gTextureShader` | pixmaps and frame copies; global alpha, rounded clip mask, alpha test (`alpha < 0.5` is discarded), luminance textures |
+| `gTextureShader` | pixmaps and frame copies; global alpha, rounded clip mask, alpha test (see "Pixmaps and textures"), luminance textures |
 | `gTextShader` | batched glyph quads sampling the 8-bit atlas |
 
 Each shader has GLSL ES 3.00 and 1.00 sources; the ES2 variants replace the
@@ -225,6 +225,12 @@ the whole area, once per clip rect.
 per clip rect with the texture shader, honouring alignment, scaling, keep
 aspect ratio, alpha test/blend and the corner radius. Alpha textures use
 `GL_NEAREST`, others `GL_LINEAR`.
+
+The alpha test follows `gPixmap::blit()` with `blitAlphaTest`: unscaled 32 bpp
+sources discard only texels with alpha 0, scaled sources and 8 bpp palette
+sources discard texels with alpha below 128
+(`gTextureShader::alphaTestMode()`). Written texels keep their alpha; blending
+stays off.
 
 Upload paths (`gTextureManager::createTextureFromSurface()`):
 

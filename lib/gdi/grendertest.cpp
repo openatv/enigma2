@@ -130,6 +130,41 @@ int gRenderTest::createPixmap(ePtr<gPixmap>& output, int width, int height, int 
 	return 0;
 }
 
+// White horizontal ramp through all 256 alpha values: column x has alpha x * 256 / width.
+// 8-bit sources use a 256-entry palette with the same alpha per index.
+int gRenderTest::createAlphaRamp(ePtr<gPixmap>& output, int width, int height, int bpp, int accel)
+{
+	output = 0;
+	if (width < 1 || height < 1 || width > 1024 || height > 1024 || (bpp != 8 && bpp != 32) || accel < -1 || accel > 1)
+		return -1;
+	output = new gPixmap(eSize(width, height), bpp, accel);
+	gUnmanagedSurface* surface = output->surface;
+	if (!surface || !surface->data) {
+		output = 0;
+		return -1;
+	}
+	if (bpp == 8) {
+		delete[] surface->clut.data;
+		surface->clut.start = 0;
+		surface->clut.colors = 256;
+		surface->clut.data = new gRGB[256];
+		for (int i = 0; i < 256; ++i)
+			surface->clut.data[i] = gRGB(255, 255, 255, 255 - i); // E2 alpha: 0 is opaque
+	}
+	for (int y = 0; y < height; ++y) {
+		unsigned char* row = static_cast<unsigned char*>(surface->data) + y * surface->stride;
+		for (int x = 0; x < width; ++x) {
+			const uint32_t alpha = x * 256 / width;
+			if (bpp == 8)
+				row[x] = alpha;
+			else
+				reinterpret_cast<uint32_t*>(row)[x] = (alpha << 24) | 0x00ffffff;
+		}
+	}
+	surface->transparent = true;
+	return 0;
+}
+
 std::string gRenderTest::pixmapInfo(ePtr<gPixmap>& pixmap)
 {
 	if (!pixmap || !pixmap->surface)

@@ -80,7 +80,7 @@ class RenderMeasurements:
 
 
 class GlesTestLabScreen(Screen):
-	PAGES = ("Pixelformate", "Füllflächen und Alpha", "Runde Ecken und Rahmen", "Farbverläufe", "Überlagerte Ebenen", "Text und Mischformen", "Neue Texturen / ION", "Gemeinsame Schreibflächen / CPU-Vergleich", "Wiederverwendung / gepolsterte Zeilen", "Native Inhaltsanimationen")
+	PAGES = ("Pixelformate", "Füllflächen und Alpha", "Runde Ecken und Rahmen", "Farbverläufe", "Überlagerte Ebenen", "Text und Mischformen", "Neue Texturen / ION", "Gemeinsame Schreibflächen / CPU-Vergleich", "Wiederverwendung / gepolsterte Zeilen", "Native Inhaltsanimationen", "Alpha-Test-Schwellen")
 	SKIN_TEXT = "#00eef4ff"
 	LABEL_COUNT = 64
 	PIXMAP_COUNT = 24
@@ -187,6 +187,15 @@ class GlesTestLabScreen(Screen):
 		if gRenderTest is None:
 			return None
 		pixmap = gRenderTest.createPixmap(320, 160, bpp, alpha, accel)
+		if pixmap is not None:
+			self.nativePixmaps.append(pixmap)
+			self.formats.append(loads(gRenderTest.pixmapInfo(pixmap)))
+		return pixmap
+
+	def alphaRamp(self, width, height, bpp, accel=-1):
+		if gRenderTest is None or not hasattr(gRenderTest, "createAlphaRamp"):
+			return None
+		pixmap = gRenderTest.createAlphaRamp(width, height, bpp, accel)
 		if pixmap is not None:
 			self.nativePixmaps.append(pixmap)
 			self.formats.append(loads(gRenderTest.pixmapInfo(pixmap)))
@@ -314,6 +323,19 @@ class GlesTestLabScreen(Screen):
 					if case == 5:
 						self.label(xPos + 110, yPos + 125, 330, 75, "Ebene bleibt darüber", color=0x00243346, zPosition=35)
 				title = ("", "", "", "Bilder · Alpha-Crossfade", "Bilder · runde Ecken", "Bilder · weitere Ebene darüber")[case]
+		elif self.page == 10:
+			# gPixmap::blit alpha test: unscaled 32-bit writes alpha >= 1, scaled and 8-bit palette sources write alpha >= 128.
+			bpp, scaled, accel = ((32, False, -1), (32, True, -1), (8, False, -1), (8, True, -1), (32, False, 1), (32, True, 1))[case]
+			threshold = 128 if scaled or bpp == 8 else 1
+			title = f"{bpp} bpp{' Palette' if bpp == 8 else ''} · {'skaliert' if scaled else 'unskaliert'}{' · HW' if accel == 1 else ''} · sichtbar ab Alpha {threshold}"
+			# Unscaled fixtures match the widget size in screen pixels, so blitScale is dropped.
+			fixture = self.alphaRamp(256, 32, bpp, accel) if scaled else self.alphaRamp(self.sx(512), self.sy(150), bpp, accel)
+			if fixture is not None:
+				self.pixmap(fixture, xPos + 24, yPos + 70, 512, 150, alpha=1)
+				for markerY in (yPos + 56, yPos + 224):
+					self.label(xPos + 23 + threshold * 2, markerY, 3, 12, color=0x00ff3030, zPosition=30)
+				for text, textX in (("0", xPos + 20), ("128", xPos + 262), ("255", xPos + 500)):
+					self.label(textX, yPos + 238, 48, 30, text, zPosition=30)
 		else:
 			title = f"Text, Kanten und Mischung · Fall {case + 1}"
 			self.label(xPos + 20, yPos + 65, 520, 210, color=0x70172c60, alpha=True, radius=30, border=2)
