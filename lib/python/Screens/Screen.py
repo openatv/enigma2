@@ -110,6 +110,13 @@ class Screen(dict):
 		self.hide()
 		for method in self.onClose:
 			method()
+		# Screen inherits from dict, so remove by identity rather than equal contents.
+		allDialogs = getattr(getattr(self, "session", None), "allDialogs", None)
+		if allDialogs:
+			for index, dialog in enumerate(allDialogs):
+				if dialog is self:
+					del allDialogs[index]
+					break
 		del self.helpList  # Fix up circular references.
 		self.deleteGUIScreen()
 		# First disconnect all renderers from their sources. We might split this out into
