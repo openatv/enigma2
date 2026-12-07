@@ -465,7 +465,7 @@ All variables are read once at first use.
 
 | Variable | Default | Effect |
 | --- | --- | --- |
-| `E2EGL_ANIMATION_DAMAGE` | on | Unset, empty or anything but `0`: window animations without a scene FBO but with preserved swap redraw only the damaged area per frame. `0` redraws the full frame. |
+| `E2EGL_ANIMATION_DAMAGE` | on | Unset, empty or anything but `0`: window and listbox animations without a scene FBO but with preserved swap redraw only the damaged area per frame. `0` redraws the full frame. |
 | `E2EGL_DREAMBCM_WINDOW` | unset | Dreambox BCM: unset, empty, `0`, `none` or `null` passes a null native window to `eglCreateWindowSurface` (driver default window); any other value passes an `fbdev_window` with the surface size. |
 | `E2EGL_GPIXMAP_GLES` | on | A value starting with `0`, `n`, `N`, `f` or `F` disables the GPU path for `gPixmap` offscreen drawing. |
 | `E2EGL_NXPL_RELEASE_NXPL` | off | NXPL: non-empty and not starting with `0` destroys the native window, unregisters the display and leaves the platform at shutdown; otherwise teardown is skipped. |

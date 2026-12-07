@@ -4,7 +4,9 @@
 void SelectionBarEffect::compose(gEGLDC& dc, const gAnimationFrame& frame) const {
 	const eRect fullFrame(0, 0, dc.m_width, dc.m_height);
 	const eRect moving(from.x() + (int)((to.x() - from.x()) * frame.progress), from.y() + (int)((to.y() - from.y()) * frame.progress), from.width(), from.height());
-	dc.drawCopiedFrameTexture(frame.after, fullFrame, fullFrame, 1.0f, false);
+	// Outside the damage rect the preserved frame already holds this content.
+	const eRect base = frame.damage.empty() ? fullFrame : frame.damage;
+	dc.drawCopiedFrameTexture(frame.after, base, base, 1.0f, false);
 	// The new frame already contains the old row unselected. Restore the
 	// destination from the old frame as well, then animate only the focus bar.
 	dc.drawCopiedFrameTexture(frame.before, to, to, 1.0f, false);
