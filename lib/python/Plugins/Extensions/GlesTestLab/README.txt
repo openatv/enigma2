@@ -23,6 +23,11 @@ two/three-color horizontal/vertical gradients, overlapping layers, text and
 new-texture upload pressure. Existing skin widget APIs are used for shapes.
 This is a fixed initial matrix, not exhaustive coverage of all possible skins.
 
+The alpha-test page draws white ramps through all 256 alpha values with
+alpha test on: 32-bit unscaled/scaled (CPU and HW-requested) and 8-bit palette
+unscaled/scaled. Red marks show where pixels must start replacing the checker
+(alpha 1 for unscaled 32-bit, alpha 128 otherwise), on GLES and framebuffer.
+
 16-bit sources use E2's big-endian BGR565 storage and a real two-byte RGB565
 GLES upload. rgb565Uploads counts this path. RGB565 has no pixel alpha.
 8-bit palette entries have alpha; 32-bit fixtures contain straight BGRA alpha.

@@ -81,7 +81,7 @@ static const char *fragment_shader_es3 = R"(#version 300 es
             tex_color.rgb /= tex_color.a;
         if (u_luma_texture == 1)
             tex_color = vec4(tex_color.r, tex_color.r, tex_color.r, tex_color.a);
-        if (u_alpha_test == 1 && tex_color.a < 0.5) discard;
+        if ((u_alpha_test == 1 && tex_color.a < 0.5) || (u_alpha_test == 2 && tex_color.a <= 0.0)) discard;
         frag_color = vec4(u_output_bgra == 1 ? tex_color.bgr : tex_color.rgb, tex_color.a * u_global_alpha * coverage);
     }
 )";
@@ -172,7 +172,7 @@ static const char *fragment_shader_es2 = R"(#version 100
             tex_color.rgb /= tex_color.a;
         if (u_luma_texture == 1)
             tex_color = vec4(tex_color.r, tex_color.r, tex_color.r, tex_color.a);
-        if (u_alpha_test == 1 && tex_color.a < 0.5) discard;
+        if ((u_alpha_test == 1 && tex_color.a < 0.5) || (u_alpha_test == 2 && tex_color.a <= 0.0)) discard;
         gl_FragColor = vec4(u_output_bgra == 1 ? tex_color.bgr : tex_color.rgb, tex_color.a * u_global_alpha * coverage);
     }
 )";
@@ -318,7 +318,7 @@ void gTextureShader::setFramebufferResolution(float width, float height)
     glUniformMatrix4fv(m_projection_location, 1, GL_FALSE, ortho);
 }
 
-void gTextureShader::drawTexture(float x, float y, float width, float height, GLuint texture_id, float global_alpha, float radius, uint8_t edges, float u0, float v0, float u1, float v1, bool alpha_test,
+void gTextureShader::drawTexture(float x, float y, float width, float height, GLuint texture_id, float global_alpha, float radius, uint8_t edges, float u0, float v0, float u1, float v1, int alpha_test,
 								 bool luma_texture, float mask_x, float mask_y, float mask_width, float mask_height, bool output_bgra, GLuint previousTexture, float transition, bool currentPremultiplied, bool previousPremultiplied)
 {
     bind();
@@ -327,7 +327,7 @@ void gTextureShader::drawTexture(float x, float y, float width, float height, GL
     glBindTexture(GL_TEXTURE_2D, texture_id);
     glUniform1i(m_texture_location, 0);
     glUniform1f(m_alpha_location, global_alpha);
-    glUniform1i(m_alpha_test_location, alpha_test ? 1 : 0);
+    glUniform1i(m_alpha_test_location, alpha_test);
     glUniform1i(m_luma_texture_location, luma_texture ? 1 : 0);
     glUniform1i(m_output_bgra_location, output_bgra ? 1 : 0);
     GLint previousBinding = 0;

@@ -8,6 +8,25 @@
 #endif
 
 class gTextureShader {
+public:
+	/*
+	 * Alpha test modes, matching gPixmap::blit with blitAlphaTest:
+	 * unscaled 32-bit sources skip only texels with alpha 0, scaled sources
+	 * and 8-bit palette sources skip texels with alpha below 128.
+	 */
+	enum {
+		alphaTestOff = 0,
+		alphaTestThreshold128 = 1,
+		alphaTestNonZero = 2
+	};
+
+	static int alphaTestMode(bool alphaTest, bool scaled, bool palette)
+	{
+		if (!alphaTest)
+			return alphaTestOff;
+		return (scaled || palette) ? alphaTestThreshold128 : alphaTestNonZero;
+	}
+
 private:
 	GLuint m_program_id;
 	GLuint m_vbo;
@@ -47,6 +66,6 @@ public:
 	void setResolution(float width, float height);
 	void setFramebufferResolution(float width, float height);
 	void drawTexture(float x, float y, float width, float height, GLuint texture_id, float global_alpha = 1.0f, float radius = 0.0f, uint8_t edges = 0, float u0 = 0.0f, float v0 = 0.0f,
-					 float u1 = 1.0f, float v1 = 1.0f, bool alpha_test = false, bool luma_texture = false, float mask_x = 0.0f, float mask_y = 0.0f, float mask_width = -1.0f,
+					 float u1 = 1.0f, float v1 = 1.0f, int alpha_test = alphaTestOff, bool luma_texture = false, float mask_x = 0.0f, float mask_y = 0.0f, float mask_width = -1.0f,
 					 float mask_height = -1.0f, bool output_bgra = false, GLuint previousTexture = 0, float transition = 1.0f, bool currentPremultiplied = false, bool previousPremultiplied = false);
 };

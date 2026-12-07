@@ -1401,7 +1401,8 @@ bool gTextureManager::blitSurface(gUnmanagedSurface* dst, gUnmanagedSurface* src
 
 	m_offscreen_texture_shader.setFramebufferResolution((float)dst->x, (float)dst->y);
 	m_offscreen_texture_shader.drawTexture(dest_rect.x(), dest_rect.y(), dest_rect.width(), dest_rect.height(), texture_id, 1.0f, (float)radius, edges, 0.0f, 0.0f, 1.0f, 1.0f,
-		alpha_test, false, 0, 0, -1, -1, dst->nativeSwapChannels);
+		gTextureShader::alphaTestMode(alpha_test, (flags & gPixmap::blitScale) && (dest_rect.width() != src->x || dest_rect.height() != src->y), false), false, 0, 0, -1, -1,
+		dst->nativeSwapChannels);
 
 	GLenum err = glGetError();
 	if (blend_enabled)

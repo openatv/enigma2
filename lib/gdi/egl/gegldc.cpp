@@ -2079,6 +2079,7 @@ void gEGLDC::executeBlit(const gOpcode* opcode) {
 
 	const bool alpha_texture = flags & (gPixmap::blitAlphaTest | gPixmap::blitAlphaBlend);
 	setTextureFiltering(tex_id, !alpha_texture);
+	const int alpha_test = gTextureShader::alphaTestMode(flags & gPixmap::blitAlphaTest, flags & gPixmap::blitScale, op->pixmap->surface->bpp == 8);
 
 	glEnable(GL_SCISSOR_TEST);
 	for (unsigned int i = 0; i < clip.rects.size(); ++i) {
@@ -2108,7 +2109,7 @@ void gEGLDC::executeBlit(const gOpcode* opcode) {
 
 		setGlScissor(area);
 		logBlitOp("blit", area, srcarea, op->pixmap, flags);
-		m_texture_shader.drawTexture(area.x(), area.y(), area.width(), area.height(), tex_id, 1.0f, m_radius, m_radius_edges, u0, v0, u1, v1, flags & gPixmap::blitAlphaTest,
+		m_texture_shader.drawTexture(area.x(), area.y(), area.width(), area.height(), tex_id, 1.0f, m_radius, m_radius_edges, u0, v0, u1, v1, alpha_test,
 			luma_texture, pos.x(), pos.y(), pos.width(), pos.height());
 		++m_frame_stats.blit_rects;
 		m_frame_stats.blit_pixels += rectPixels(area);
@@ -2187,7 +2188,8 @@ void gEGLDC::drawPixmap(gPixmap* pixmap, const eRect& pos, int flags) {
 	glEnable(GL_SCISSOR_TEST);
 	setGlScissor(area);
 	logBlitOp("drawPixmap", area, srcarea, pixmap, flags);
-	m_texture_shader.drawTexture(area.x(), area.y(), area.width(), area.height(), tex_id, 1.0f, 0.0f, 0, u0, v0, u1, v1, flags & gPixmap::blitAlphaTest, luma_texture);
+	const int alpha_test = gTextureShader::alphaTestMode(flags & gPixmap::blitAlphaTest, (flags & gPixmap::blitScale) && dest.size() != src_size, pixmap->surface->bpp == 8);
+	m_texture_shader.drawTexture(area.x(), area.y(), area.width(), area.height(), tex_id, 1.0f, 0.0f, 0, u0, v0, u1, v1, alpha_test, luma_texture);
 	glDisable(GL_SCISSOR_TEST);
 	++m_frame_stats.blit_ops;
 	++m_frame_stats.blit_rects;
@@ -4490,13 +4492,15 @@ void gEGLDC::exec(const gOpcode* opcode) {
 					glBlendFuncSeparate(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA, GL_ONE, GL_ONE_MINUS_SRC_ALPHA);
 				} else
 					glDisable(GL_BLEND);
+				const int alpha_test = gTextureShader::alphaTestMode(transition.content->blitFlags & gPixmap::blitAlphaTest,
+					position.size() != transition.content->after->size(), transition.content->after->surface->bpp == 8);
 				glEnable(GL_SCISSOR_TEST);
 				for (const eRect& rect : m_current_clip.rects) {
 					const eRect clipped = rect & position;
 					if (clipped.empty()) continue;
 					setGlScissor(clipped);
 					m_texture_shader.drawTexture(position.x(), position.y(), position.width(), position.height(), current,
-						1.0f, transition.content->radius, transition.content->edges, 0, 0, 1, 1, transition.content->blitFlags & gPixmap::blitAlphaTest, false, 0, 0, -1, -1, false, previous, previous ? transition.progress : 1.0f,
+						1.0f, transition.content->radius, transition.content->edges, 0, 0, 1, 1, alpha_test, false, 0, 0, -1, -1, false, previous, previous ? transition.progress : 1.0f,
 						transition.content->afterPremultiplied, transition.content->beforePremultiplied);
 					++m_frame_stats.blit_rects;
 					m_frame_stats.blit_pixels += rectPixels(clipped);
