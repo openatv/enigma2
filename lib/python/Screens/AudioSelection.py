@@ -367,12 +367,12 @@ class AudioSelection(ConfigListScreen, Screen):
 						number = str(int(number) + 1)
 
 					elif x[0] == 1:
-						description = "teletext"
+						description = _("teletext")
 						number = "%x%02x" % (x[3] and x[3] or 8, x[2])
 
 					elif x[0] == 2:
-						types = ("unknown", "embedded", "SSA file", "ASS file",
-								"SRT file", "VOB file", "PGS file", "WebVTT",
+						types = (_("unknown"), _("embedded"), _("SSA file"), _("ASS file"),
+								_("SRT file"), _("VOB file"), _("PGS file"), "WebVTT",
 								"DVB", "CC")
 						try:
 							description = types[x[2]]
