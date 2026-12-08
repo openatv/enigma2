@@ -1,10 +1,11 @@
 from enigma import eDVBDB, eSize, eTimer, iPlayableService, iServiceInformation
 
-from Components.ActionMap import NumberActionMap
+from Components.ActionMap import HelpableNumberActionMap
 from Components.config import ConfigNothing, ConfigOnOff, ConfigSelection, ConfigSlider, ConfigSubsection, config, getConfigListEntry
 from Components.ConfigList import ConfigListScreen
 from Components.Label import Label
 from Components.Pixmap import Pixmap
+from Components.PluginComponent import plugins
 from Components.ServiceEventTracker import ServiceEventTracker
 from Components.SystemInfo import BoxInfo
 from Components.UsageConfig import originalAudioTracks, visuallyImpairedCommentary
@@ -12,22 +13,16 @@ from Components.VolumeControl import VolumeControl
 from Components.Sources.Boolean import Boolean
 from Components.Sources.List import List
 from Components.Sources.StaticText import StaticText
+from Plugins.Plugin import PluginDescriptor
 from Screens.InputBox import PinInput
 from Screens.MessageBox import MessageBox
 from Screens.Screen import Screen
 from Screens.Setup import Setup, setupDom
 from Tools.ISO639 import LanguageCodes
+
 FOCUS_CONFIG, FOCUS_STREAMS = range(2)
 [PAGE_AUDIO, PAGE_SUBTITLES] = ["audio", "subtitles"]
 SUBTITLE_PGS = 3  # iSubtitleOutput track type: 0 DVB, 1 teletext, 2 text, 3 PGS
-
-
-def getConfigMenuItem(configElementName):
-	configElement = f"config.subtitles.{configElementName}"
-	for item in setupDom().findall(".//item"):
-		if item.text == configElement:
-			return _(item.attrib["text"]), getattr(config.subtitles, configElementName)  # eval(configElement)
-	return "", None
 
 
 class AudioSelection(ConfigListScreen, Screen):
@@ -41,7 +36,6 @@ class AudioSelection(ConfigListScreen, Screen):
 
 	def __init__(self, session, infobar=None, page=PAGE_AUDIO):
 		Screen.__init__(self, session)
-
 		self["streams"] = List([], enableWrapAround=True)
 		self["key_red"] = Boolean(False)
 		self["key_green"] = Boolean(False)
@@ -51,23 +45,18 @@ class AudioSelection(ConfigListScreen, Screen):
 		self["key_right"] = Pixmap()
 		self["switchdescription"] = Label(_("Switch between Audio-, Subtitlepage"))
 		self["summary_description"] = StaticText()
-
 		self.protectContextMenu = True
-
 		ConfigListScreen.__init__(self, [])
 		self["charConfigActions"].setEnabled(False)  # Number keys are used for stream selection.
 		self.infobar = infobar or self.session.infobar
 		if not hasattr(self.infobar, "selected_subtitle"):
 			self.infobar.selected_subtitle = None
-
 		self.__event_tracker = ServiceEventTracker(screen=self, eventmap={
-				iPlayableService.evUpdatedInfo: self.__updatedInfo
-			})
+			iPlayableService.evUpdatedInfo: self.__updatedInfo
+		})
 		self.cached_subtitle_checked = False
 		self.__selected_subtitle = None
-
-		self["actions"] = NumberActionMap(["ColorActions", "OkCancelActions", "DirectionActions", "MenuActions", "NumberActions", "InfobarAudioSelectionActions", "InfobarSubtitleSelectionActions"],
-		{
+		self["actions"] = HelpableNumberActionMap(self, ["ColorActions", "OkCancelActions", "DirectionActions", "MenuActions", "NumberActions", "InfobarAudioSelectionActions", "InfobarSubtitleSelectionActions"], {
 			"red": self.keyRed,
 			"green": self.keyGreen,
 			"yellow": self.keyYellow,
@@ -91,160 +80,109 @@ class AudioSelection(ConfigListScreen, Screen):
 			"8": self.keyNumberGlobal,
 			"9": self.keyNumberGlobal,
 		}, -2)
-
 		self.settings = ConfigSubsection()
 		choicelist = [(PAGE_AUDIO, ""), (PAGE_SUBTITLES, "")]
 		self.settings.menupage = ConfigSelection(choices=choicelist, default=page)
 		self.focus = FOCUS_STREAMS
 		self["streams"].onSelectionChanged.append(self.updateSummary)
 		self["config"].onSelectionChanged.append(self.updateSummary)
-		self.onLayoutFinish.append(self.__layoutFinished)
+		self.onLayoutFinish.append(self.layoutFinished)
 
-	def runHooks(self, type):
-		if type == self.TYPE_ALL:
-			for hook in AudioSelection.hooks:
-				if callable(hook):
-					hook()
-		elif type == self.TYPE_AUDIO:
-			for hook in AudioSelection.audioHooks:
-				if callable(hook):
-					hook()
-		elif type == self.TYPE_SUBTITLE:
-			for hook in AudioSelection.subtitleHooks:
-				if callable(hook):
-					hook()
+	def runHooks(self, hookType):
+		match hookType:
+			case self.TYPE_ALL:
+				for hook in AudioSelection.hooks:
+					if callable(hook):
+						hook()
+			case self.TYPE_AUDIO:
+				for hook in AudioSelection.audioHooks:
+					if callable(hook):
+						hook()
+			case self.TYPE_SUBTITLE:
+				for hook in AudioSelection.subtitleHooks:
+					if callable(hook):
+						hook()
 
-	def __layoutFinished(self):
+	def layoutFinished(self):
 		self["config"].instance.setSelectionEnable(False)
 		self.settings.menupage.addNotifier(self.fillList)
 
 	def fillList(self, arg=None):
+		def createConfigItem(configItem):
+			return ConfigSelection(choices=configItem.getSelectionList(), default=configItem.value) if isinstance(configItem, ConfigSelection) else ConfigOnOff(default=configItem.value)
+
 		streams = []
 		conflist = []
 		selectedidx = 0
-
 		self["key_red"].setBoolean(False)
 		self["key_green"].setBoolean(False)
 		self["key_yellow"].setBoolean(False)
 		self["key_blue"].setBoolean(False)
-
 		service = self.session.nav.getCurrentService()
 		self.audioTracks = audio = service and service.audioTracks()
 		n = audio and audio.getNumberOfTracks() or 0
-
 		subtitlelist = self.getSubtitleList()
-
 		if self.settings.menupage.value == PAGE_AUDIO:
 			self.setTitle(_("Select audio track"))
 			service = self.session.nav.getCurrentService()
 			self.audioTracks = audio = service and service.audioTracks()
 			n = audio and audio.getNumberOfTracks() or 0
-
 			if BoxInfo.getItem("CanDownmixAC3"):
-				if BoxInfo.getItem("machinebuild") in ("dm900", "dm920", "dm7080", "dm820", "dm520"):
-					choice_list = [("downmix", _("Downmix")), ("passthrough", _("Pass-through")), ("multichannel", _("Convert to multi-channel PCM")), ("hdmi_best", _("Use best / Controlled by HDMI"))]
-					self.settings.downmix_ac3 = ConfigSelection(choices=choice_list, default=config.av.downmix_ac3.value)
-				elif BoxInfo.getItem("machinebuild") in ("dreamone", "dreamtwo"):
-					choice_list = [("0", _("Downmix")), ("1", _("Pass-through")), ("2", _("Use best / Controlled by HDMI"))]
-					self.settings.downmix_ac3 = ConfigSelection(choices=choice_list, default=config.av.downmix_ac3.value)
-				else:
-					self.settings.downmix_ac3 = ConfigOnOff(default=config.av.downmix_ac3.value)
+				self.settings.downmix_ac3 = createConfigItem(config.av.downmix_ac3)
 				self.settings.downmix_ac3.addNotifier(self.changeAC3Downmix, initial_call=False)
 				conflist.append(getConfigListEntry(_("AC3 downmix"), self.settings.downmix_ac3, None))
-
 			if BoxInfo.getItem("CanDownmixDTS"):
 				self.settings.downmix_dts = ConfigOnOff(default=config.av.downmix_dts.value)
 				self.settings.downmix_dts.addNotifier(self.changeDTSDownmix, initial_call=False)
 				conflist.append(getConfigListEntry(_("DTS downmix"), self.settings.downmix_dts, None))
-
 			if BoxInfo.getItem("CanDownmixAAC"):
-				if BoxInfo.getItem("machinebuild") in ("dm900", "dm920", "dm7080", "dm820", "dm520"):
-					choice_list = [("downmix", _("Downmix")), ("passthrough", _("Pass-through")), ("multichannel", _("Convert to multi-channel PCM")), ("hdmi_best", _("Use best / Controlled by HDMI"))]
-					self.settings.downmix_aac = ConfigSelection(choices=choice_list, default=config.av.downmix_aac.value)
-				elif BoxInfo.getItem("machinebuild") in ("gbquad4k", "gbquad4kpro", "gbue4k", "gbx34k", "vuduo4klite"):
-					choice_list = [("downmix", _("Downmix")), ("passthrough", _("Pass-through")), ("multichannel", _("Convert to multi-channel PCM")), ("force_ac3", _("Convert to AC3")), ("force_dts", _("Convert to DTS")), ("use_hdmi_caps", _("Use best / Controlled by HDMI"))]
-					self.settings.downmix_aac = ConfigSelection(choices=choice_list, default=config.av.downmix_aac.value)
-				else:
-					self.settings.downmix_aac = ConfigOnOff(default=config.av.downmix_aac.value)
+				self.settings.downmix_aac = createConfigItem(config.av.downmix_aac)
 				self.settings.downmix_aac.addNotifier(self.changeAACDownmix, initial_call=False)
 				conflist.append(getConfigListEntry(_("AAC downmix"), self.settings.downmix_aac, None))
-
 			if BoxInfo.getItem("CanDownmixAACPlus"):
-				choice_list = [("downmix", _("Downmix")), ("passthrough", _("Pass-through")), ("multichannel", _("Convert to multi-channel PCM")), ("force_ac3", _("Convert to AC3")), ("force_dts", _("Convert to DTS")), ("use_hdmi_caps", _("Use best / Controlled by HDMI"))]
-				self.settings.downmix_aacplus = ConfigSelection(choices=choice_list, default=config.av.downmix_aacplus.value)
+				self.settings.downmix_aacplus = createConfigItem(config.av.downmix_aacplus)
 				self.settings.downmix_aacplus.addNotifier(self.changeAACDownmixPlus, initial_call=False)
 				conflist.append(getConfigListEntry(_("AAC plus downmix"), self.settings.downmix_aacplus, None))
-
 			if BoxInfo.getItem("CanAACTranscode"):
 				choice_list = BoxInfo.getItem("CanAACTranscode")
 				self.settings.transcodeaac = ConfigSelection(choices=choice_list, default=config.av.transcodeaac.value)
 				self.settings.transcodeaac.addNotifier(self.setAACTranscode, initial_call=False)
 				conflist.append(getConfigListEntry(_("AAC transcoding"), self.settings.transcodeaac, None))
-
 			if BoxInfo.getItem("CanAC3plusTranscode"):
-				if BoxInfo.getItem("machinebuild") in ("dm900", "dm920", "dm7080", "dm820", "dm520"):
-					choice_list = [("use_hdmi_caps", _("Controlled by HDMI")), ("force_ac3", _("Convert to AC3")), ("multichannel", _("Convert to multi-channel PCM")), ("hdmi_best", _("Use best / Controlled by HDMI")), ("force_ddp", _("Force AC3plus"))]
-					self.settings.transcodeac3plus = ConfigSelection(choices=choice_list, default=config.av.transcodeac3plus.value)
-				elif BoxInfo.getItem("machinebuild") in ("gbquad4k", "gbquad4kpro", "gbue4k", "gbx34k", "vuduo4klite"):
-					choice_list = [("downmix", _("Downmix")), ("passthrough", _("Pass-through")), ("force_ac3", _("Convert to AC3")), ("multichannel", _("Convert to multi-channel PCM")), ("force_dts", _("Convert to DTS"))]
-					self.settings.transcodeac3plus = ConfigSelection(choices=choice_list, default=config.av.transcodeac3plus.value)
-				elif BoxInfo.getItem("machinebuild") in {"dreamone", "dreamtwo", "gtcombo", "gtxcombo"}:
-					choice_list = [("hdmi_best", _("Use best / Controlled by HDMI")), ("passthrough", _("Pass-through")), ("downmix", _("Downmix")), ("force_ac3", _("Convert to AC3"))]
-				else:
-					choice_list = [("use_hdmi_caps", _("Controlled by HDMI")), ("force_ac3", _("Convert to AC3"))]
-				self.settings.transcodeac3plus = ConfigSelection(choices=choice_list, default=config.av.transcodeac3plus.value)
+				self.settings.transcodeac3plus = createConfigItem(config.av.transcodeac3plus)
 				self.settings.transcodeac3plus.addNotifier(self.setAC3plusTranscode, initial_call=False)
 				conflist.append(getConfigListEntry(_("AC3plus transcoding"), self.settings.transcodeac3plus, None))
-
 			if BoxInfo.getItem("CanAC4"):
-				choice_list = [("hdmi_best", _("Use best / Controlled by HDMI")), ("passthrough", _("Pass-through")), ("downmix", _("Downmix"))]
-				self.settings.ac4 = ConfigSelection(choices=choice_list, default=config.av.ac4.value)
+				self.settings.ac4 = createConfigItem(config.av.ac4)
 				self.settings.ac4.addNotifier(self.setAC4, initial_call=False)
 				conflist.append(getConfigListEntry("AC4", self.settings.ac4, None))
-
 			if BoxInfo.getItem("CanPcmMultichannel"):
-				if BoxInfo.getItem("machinebuild") in ("dm900", "dm920", "dm7080", "dm820", "dm520"):
-					choice_list = [("downmix", _("Downmix")), ("passthrough", _("Pass-through")), ("multichannel", _("Convert to multi-channel PCM")), ("hdmi_best", _("Use best / Controlled by HDMI"))]
-					self.settings.pcm_multichannel = ConfigSelection(choices=choice_list, default=config.av.pcm_multichannel.value)
-				else:
-					self.settings.pcm_multichannel = ConfigOnOff(default=config.av.pcm_multichannel.value)
+				self.settings.pcm_multichannel = createConfigItem(config.av.pcm_multichannel)
 				self.settings.pcm_multichannel.addNotifier(self.changePCMMultichannel, initial_call=False)
 				conflist.append(getConfigListEntry(_("PCM Multichannel"), self.settings.pcm_multichannel, None))
-
 			if BoxInfo.getItem("CanDTSHD"):
-				if BoxInfo.getItem("machinebuild") in ("dm7080", "dm820"):
-					choice_list = [("use_hdmi_caps", _("Controlled by HDMI")), ("force_dts", _("Convert to DTS"))]
-				elif BoxInfo.getItem("machinebuild") in {"dreamone", "dreamtwo", "gtcombo", "gtxcombo"}:
-					choice_list = config.av.dtshd.getSelectionList()
-				else:
-					choice_list = [("downmix", _("Downmix")), ("force_dts", _("Convert to DTS")), ("use_hdmi_caps", _("Controlled by HDMI")), ("multichannel", _("Convert to multi-channel PCM")), ("hdmi_best", _("Use best / Controlled by HDMI"))]
-				self.settings.dtshd = ConfigSelection(choices=choice_list, default=config.av.dtshd.value)
+				self.settings.dtshd = createConfigItem(config.av.dtshd)
 				self.settings.dtshd.addNotifier(self.setDTSHD, initial_call=False)
 				conflist.append(getConfigListEntry(_("DTS HD downmix"), self.settings.dtshd, None))
-
 			if BoxInfo.getItem("CanTrueHD"):
 				choice_list = [("hdmi_best", _("Use best / Controlled by HDMI")), ("passthrough", _("Pass-through")), ("downmix", _("Downmix"))]
 				self.settings.truehd = ConfigSelection(choices=choice_list, default=config.av.truehd.value)
 				self.settings.truehd.addNotifier(self.setTrueHD, initial_call=False)
 				conflist.append(getConfigListEntry("Dolby TrueHD", self.settings.truehd, None))
-
 			if BoxInfo.getItem("CanWMAPRO"):
 				choice_list = [("downmix", _("Downmix")), ("passthrough", _("Pass-through")), ("multichannel", _("Convert to multi-channel PCM")), ("hdmi_best", _("Use best / Controlled by HDMI"))]
 				self.settings.wmapro = ConfigSelection(choices=choice_list, default=config.av.wmapro.value)
 				self.settings.wmapro.addNotifier(self.setWMAPro, initial_call=False)
 				conflist.append(getConfigListEntry(_("WMA Pro downmix"), self.settings.wmapro, None))
-
 			if BoxInfo.getItem("Canaudiosource"):
 				choice_list = [("0", "PCM"), ("1", "SPDIF"), ("2", _("Bluetooth"))] if BoxInfo.getItem("AmlogicFamily") else [("pcm", "PCM"), ("spdif", "S/PDIF")]
 				self.settings.audio_source = ConfigSelection(choices=choice_list, default=config.av.audio_source.value)
 				self.settings.audio_source.addNotifier(self.setAudioSource, initial_call=False)
 				conflist.append(getConfigListEntry(_("Audio Source"), self.settings.audio_source, None))
-
 			if BoxInfo.getItem("CanBTAudio"):
 				self.settings.btaudio = ConfigOnOff(default=config.av.btaudio.value)
 				self.settings.btaudio.addNotifier(self.changeBTAudio, initial_call=False)
 				conflist.append(getConfigListEntry(_("Bluetooth Audio"), self.settings.btaudio, None))
-
 			if n > 0:
 				self.audioChannel = service.audioChannel()
 				if self.audioChannel:
@@ -253,18 +191,16 @@ class AudioSelection(ConfigListScreen, Screen):
 					self.settings.channelmode.addNotifier(self.changeMode, initial_call=False)
 					conflist.append(getConfigListEntry(_("Audio Channel"), self.settings.channelmode, None))
 				selectedAudio = self.audioTracks.getCurrentTrack()
-				for x in list(range(n)):
+				for x in range(n):
 					number = str(x + 1)
 					i = audio.getTrackInfo(x)
 					languages = i.getLanguage().split("/")
 					description = i.getDescription()
 					selected = ""
 					language = ""
-
 					if selectedAudio == x:
 						selected = "X"
 						selectedidx = x
-
 					cnt = 0
 					for lang in languages:
 						if cnt:
@@ -280,39 +216,29 @@ class AudioSelection(ConfigListScreen, Screen):
 						else:
 							language += lang
 						cnt += 1
-
 					streams.append((x, "", number, description, language, selected))
-
 			else:
 				conflist.append(("",))
-
 			if BoxInfo.getItem("Can3DSurround"):
 				choice_list = [("none", _("Off")), ("hdmi", _("HDMI")), ("spdif", _("SPDIF")), ("dac", _("DAC"))]
 				self.settings.surround_3d = ConfigSelection(choices=choice_list, default=config.av.surround_3d.value)
 				self.settings.surround_3d.addNotifier(self.change3DSurround, initial_call=False)
 				conflist.append(getConfigListEntry(_("3D Surround"), self.settings.surround_3d, None))
-
 			if BoxInfo.getItem("Can3DSpeaker") and config.av.surround_3d.value != "none":
 				choice_list = [("center", _("Center")), ("wide", _("Wide")), ("extrawide", _("Extra wide"))]
 				self.settings.surround_3d_speaker = ConfigSelection(choices=choice_list, default=config.av.surround_3d_speaker.value)
 				self.settings.surround_3d_speaker.addNotifier(self.change3DSurroundSpeaker, initial_call=False)
 				conflist.append(getConfigListEntry(_("3D Surround Speaker Position"), self.settings.surround_3d_speaker, None))
-
 			if BoxInfo.getItem("CanAutoVolume"):
 				choice_list = [("none", _("Off")), ("hdmi", _("HDMI")), ("spdif", _("SPDIF")), ("dac", _("DAC"))]
 				self.settings.autovolume = ConfigSelection(choices=choice_list, default=config.av.autovolume.value)
 				self.settings.autovolume.addNotifier(self.changeAutoVolume, initial_call=False)
 				conflist.append(getConfigListEntry(_("Auto Volume Level"), self.settings.autovolume, None))
-
 			if config.hdmicec.enabled.value and config.hdmicec.volume_forwarding.value and VolumeControl.instance:
 				volumeCtrl = VolumeControl.instance.volumeControl
 				self.settings.volume = ConfigSlider(default=volumeCtrl.getVolume(), increment=1, limits=(0, 100))
 				self.settings.volume.addNotifier(self.changeVolume, initial_call=False)
 				conflist.append(getConfigListEntry(_("Volume"), self.settings.volume, None))
-
-			from Components.PluginComponent import plugins
-			from Plugins.Plugin import PluginDescriptor
-
 			if hasattr(self.infobar, "runPlugin"):
 				class PluginCaller:
 					def __init__(self, fnc, *args):
@@ -324,11 +250,8 @@ class AudioSelection(ConfigListScreen, Screen):
 
 				for item in [(p.name, PluginCaller(self.infobar.runPlugin, p)) for p in plugins.getPlugins(where=PluginDescriptor.WHERE_AUDIOMENU) if p.key != "AudioEffect"]:  # Ignore AudioEffect because it's always Blue button.
 					conflist.append(getConfigListEntry(item[0], ConfigNothing(), item[1]))
-
 		elif self.settings.menupage.value == PAGE_SUBTITLES:
-
 			self.setTitle(_("Subtitle Selection"))
-
 			idx = 0
 			if (subtitlelist is not None):
 				for x in subtitlelist:
@@ -336,11 +259,9 @@ class AudioSelection(ConfigListScreen, Screen):
 					description = "?"
 					language = ""
 					selected = ""
-
 					if self.selectedSubtitle and x[:4] == self.selectedSubtitle[:4]:
 						selected = "X"
 						selectedidx = idx
-
 					try:
 						if x[4] != "und":
 							if x[4] in LanguageCodes:
@@ -349,7 +270,6 @@ class AudioSelection(ConfigListScreen, Screen):
 								language = x[4]
 					except Exception:
 						language = ""
-
 					languagetype = ""
 					if language and len(x) == 6 and x[5] and isinstance(x[5], str):
 						languagetype = x[5].split()
@@ -357,35 +277,27 @@ class AudioSelection(ConfigListScreen, Screen):
 							language = "%s (%s)" % (language, languagetype[1])
 						elif x[5] != language:
 							language = "%s (%s)" % (language, x[5])
-
-					if x[0] == 0:
-						description = "DVB"
-						number = "%x" % (x[1])
-
-					elif x[0] == SUBTITLE_PGS:
-						description = "PGS"
-						number = str(int(number) + 1)
-
-					elif x[0] == 1:
-						description = "teletext"
-						number = "%x%02x" % (x[3] and x[3] or 8, x[2])
-
-					elif x[0] == 2:
-						types = ("unknown", "embedded", "SSA file", "ASS file",
-								"SRT file", "VOB file", "PGS file", "WebVTT",
-								"DVB", "CC")
-						try:
-							description = types[x[2]]
-						except Exception:
-							description = _("unknown") + ": %s" % x[2]
-						number = str(int(number) + 1)
-
+					match x[0]:
+						case 0:
+							description = "DVB"
+							number = "%x" % (x[1])
+						case 3:
+							description = "PGS"
+							number = str(int(number) + 1)
+						case 1:
+							description = _("teletext")
+							number = "%x%02x" % (x[3] and x[3] or 8, x[2])
+						case 2:
+							types = (_("unknown"), _("embedded"), _("SSA file"), _("ASS file"), _("SRT file"), _("VOB file"), _("PGS file"), "WebVTT", "DVB", "CC")
+							try:
+								description = types[x[2]]
+							except Exception:
+								description = _("unknown") + ": %s" % x[2]
+							number = str(int(number) + 1)
 					streams.append((x, "", number, description, language, selected))
 					idx += 1
-
 			if self.infobar.selected_subtitle and self.infobar.selected_subtitle != (0, 0, 0, 0) and ".DVDPlayer'>" not in repr(self.infobar):
 				conflist.append(getConfigListEntry(_("Subtitle Quickmenu"), ConfigNothing(), None))
-
 		if len(conflist) > 0 and conflist[0][0]:
 			self["key_red"].setBoolean(True)
 		if len(conflist) > 1 and conflist[1][0]:
@@ -394,10 +306,8 @@ class AudioSelection(ConfigListScreen, Screen):
 			self["key_yellow"].setBoolean(True)
 		if len(conflist) > 3 and conflist[3][0]:
 			self["key_blue"].setBoolean(True)
-
 		self["config"].list = conflist
 		self["config"].l.setList(conflist)
-
 		self["streams"].list = streams
 		self["streams"].setIndex(selectedidx)
 		self.updateSummary()
@@ -465,15 +375,9 @@ class AudioSelection(ConfigListScreen, Screen):
 		VolumeControl.instance.volumeControl.setVolume(volume.value, volume.value)
 
 	def changeAC3Downmix(self, downmix):
-		if BoxInfo.getItem("machinebuild") in ("dm900", "dm920", "dm7080", "dm820", "dm520", "dreamone", "dreamtwo"):
-			config.av.downmix_ac3.setValue(downmix.value)
-		else:
-			if downmix.value:
-				config.av.downmix_ac3.setValue(True)
-				if BoxInfo.getItem("supportPcmMultichannel"):
-					config.av.pcm_multichannel.setValue(False)
-			else:
-				config.av.downmix_ac3.setValue(False)
+		config.av.downmix_ac3.setValue(downmix.value)
+		if downmix.value is True and BoxInfo.getItem("supportPcmMultichannel"):
+			config.av.pcm_multichannel.setValue(False)
 		config.av.downmix_ac3.save()
 		if BoxInfo.getItem("supportPcmMultichannel"):
 			config.av.pcm_multichannel.save()
@@ -484,24 +388,12 @@ class AudioSelection(ConfigListScreen, Screen):
 		config.av.btaudio.save()
 
 	def changePCMMultichannel(self, multichan):
-		if BoxInfo.getItem("machinebuild") in ("dm900", "dm920", "dm7080", "dm820", "dm520"):
-			config.av.pcm_multichannel.setValue(multichan.value)
-		else:
-			if multichan.value:
-				config.av.pcm_multichannel.setValue(True)
-			else:
-				config.av.pcm_multichannel.setValue(False)
+		config.av.pcm_multichannel.setValue(multichan.value)
 		config.av.pcm_multichannel.save()
 		self.fillList()
 
 	def changeAACDownmix(self, downmix):
-		if BoxInfo.getItem("machinebuild") in ("dm900", "dm920", "dm7080", "dm820", "dm520", "gbquad4k", "gbquad4kpro", "gbue4k", "gbx34k", "vuduo4klite"):
-			config.av.downmix_aac.setValue(downmix.value)
-		else:
-			if downmix.value:
-				config.av.downmix_aac.setValue(True)
-			else:
-				config.av.downmix_aac.setValue(False)
+		config.av.downmix_aac.setValue(downmix.value)
 		config.av.downmix_aac.save()
 
 	def changeAACDownmixPlus(self, downmix):
@@ -727,71 +619,64 @@ class QuickSubtitlesConfigMenu(ConfigListScreen, Screen):
 	def __init__(self, session, infobar):
 		Screen.__init__(self, session)
 		self.infobar = infobar or self.session.infobar
-
 		self.wait = eTimer()
 		self.wait.timeout.get().append(self.resyncSubtitles)
-
 		self.resume = eTimer()
 		self.resume.timeout.get().append(self.resyncSubtitlesResume)
-
 		self["videofps"] = Label()
-
 		sub = self.infobar.selected_subtitle
 		menu = []
 		if sub[0] in (0, 1) and BoxInfo.getItem("AISubs"):
 			menu.extend([
-				getConfigMenuItem("ai_enabled"),
-				getConfigMenuItem("ai_translate_to"),
-				getConfigMenuItem("ai_subtitle_colors")
+				self.getConfigMenuItem("ai_enabled"),
+				self.getConfigMenuItem("ai_translate_to"),
+				self.getConfigMenuItem("ai_subtitle_colors")
 			])
 		if sub[0] == SUBTITLE_PGS:  # bitmap, only the position settings reach it
 			menu.extend([
-				getConfigMenuItem("dvb_subtitles_original_position"),
-				getConfigMenuItem("subtitle_position")
+				self.getConfigMenuItem("dvb_subtitles_original_position"),
+				self.getConfigMenuItem("subtitle_position")
 			])
 		elif sub[0] == 0:  # dvb
 			menu.extend([
-				getConfigMenuItem("dvb_subtitles_color"),
-				getConfigMenuItem("dvb_subtitles_backtrans"),
-				getConfigMenuItem("dvb_subtitles_original_position"),
-				getConfigMenuItem("subtitle_position"),
-				getConfigMenuItem("subtitle_bad_timing_delay"),
-				getConfigMenuItem("subtitle_noPTSrecordingdelay")
+				self.getConfigMenuItem("dvb_subtitles_color"),
+				self.getConfigMenuItem("dvb_subtitles_backtrans"),
+				self.getConfigMenuItem("dvb_subtitles_original_position"),
+				self.getConfigMenuItem("subtitle_position"),
+				self.getConfigMenuItem("subtitle_bad_timing_delay"),
+				self.getConfigMenuItem("subtitle_noPTSrecordingdelay")
 			])
 		elif sub[0] == 1:  # teletext
 			menu.extend([
-				getConfigMenuItem("ttx_subtitle_colors"),
-				getConfigMenuItem("subtitle_borderwidth"),
-				getConfigMenuItem("subtitles_backtrans"),
-				getConfigMenuItem("ttx_subtitle_original_position"),
-				getConfigMenuItem("subtitle_fontsize"),
-				getConfigMenuItem("subtitle_position"),
-				getConfigMenuItem("subtitle_alignment"),
-				getConfigMenuItem("subtitle_rewrap"),
-				getConfigMenuItem("subtitle_bad_timing_delay"),
-				getConfigMenuItem("subtitle_noPTSrecordingdelay")
+				self.getConfigMenuItem("ttx_subtitle_colors"),
+				self.getConfigMenuItem("subtitle_borderwidth"),
+				self.getConfigMenuItem("subtitles_backtrans"),
+				self.getConfigMenuItem("ttx_subtitle_original_position"),
+				self.getConfigMenuItem("subtitle_fontsize"),
+				self.getConfigMenuItem("subtitle_position"),
+				self.getConfigMenuItem("subtitle_alignment"),
+				self.getConfigMenuItem("subtitle_rewrap"),
+				self.getConfigMenuItem("subtitle_bad_timing_delay"),
+				self.getConfigMenuItem("subtitle_noPTSrecordingdelay")
 			])
-		else: 		# pango
+		else:  # pango
 			menu.extend([
-				getConfigMenuItem("pango_subtitles_delay"),
-				getConfigMenuItem("pango_subtitle_colors"),
-				getConfigMenuItem("subtitle_borderwidth"),
-				getConfigMenuItem("subtitles_backtrans"),
-				getConfigMenuItem("pango_subtitle_fontswitch"),
-				getConfigMenuItem("colourise_dialogs"),
-				getConfigMenuItem("subtitle_fontsize"),
-				getConfigMenuItem("subtitle_position"),
-				getConfigMenuItem("subtitle_alignment"),
-				getConfigMenuItem("subtitle_rewrap"),
-				getConfigMenuItem("pango_subtitle_removehi"),
-				getConfigMenuItem("pango_subtitles_fps")
+				self.getConfigMenuItem("pango_subtitles_delay"),
+				self.getConfigMenuItem("pango_subtitle_colors"),
+				self.getConfigMenuItem("subtitle_borderwidth"),
+				self.getConfigMenuItem("subtitles_backtrans"),
+				self.getConfigMenuItem("pango_subtitle_fontswitch"),
+				self.getConfigMenuItem("colourise_dialogs"),
+				self.getConfigMenuItem("subtitle_fontsize"),
+				self.getConfigMenuItem("subtitle_position"),
+				self.getConfigMenuItem("subtitle_alignment"),
+				self.getConfigMenuItem("subtitle_rewrap"),
+				self.getConfigMenuItem("pango_subtitle_removehi"),
+				self.getConfigMenuItem("pango_subtitles_fps")
 			])
-			self["videofps"].setText(_("Video: %s fps") % (self.getFps().rstrip(".000")))
-
+			self["videofps"].setText(_("Video: %s fps") % self.getFps().removesuffix(".000"))
 		ConfigListScreen.__init__(self, menu, self.session, on_change=self.changedEntry)
-
-		self["actions"] = NumberActionMap(["SetupActions"],
-		{
+		self["actions"] = HelpableNumberActionMap(self, ["SetupActions"], {
 			"cancel": self.cancel,
 			"ok": self.ok,
 			"1": self.keyNumber,
@@ -802,45 +687,49 @@ class QuickSubtitlesConfigMenu(ConfigListScreen, Screen):
 			"9": self.keyNumber,
 			"0": self.keyNumber,
 		}, -2)
-
 		self.onLayoutFinish.append(self.layoutFinished)
 
 	def layoutFinished(self):
 		if not self["videofps"].text:
 			self.instance.resize(eSize(self.instance.size().width(), self["config"].l.getItemSize().height() * len(self["config"].getList()) + 10))
 
+	def getConfigMenuItem(self, configElementName):
+		configElement = f"config.subtitles.{configElementName}"
+		for item in setupDom().findall(".//item"):
+			if item.text == configElement:
+				return _(item.attrib["text"]), getattr(config.subtitles, configElementName)  # eval(configElement)
+		return "", None
+
 	def keyNumber(self, number):
-		menuEntry = getConfigMenuItem("pango_subtitles_delay")
+		menuEntry = self.getConfigMenuItem("pango_subtitles_delay")
 		if self["config"].getCurrent() != menuEntry:
 			return
 		configItem = menuEntry[1]
 		delay = int(configItem.getValue())
 		minDelay = int(configItem.choices[0])
 		maxDelay = int(configItem.choices[len(configItem.choices) - 1])
-
-		if number == 1:
-			delay -= 45000  # -0.5sec
-		elif number == 3:
-			delay += 45000  # +0.5sec
-		elif number == 4:
-			delay -= 90000 * 5  # -5sec
-		elif number == 6:
-			delay += 90000 * 5  # +5sec
-		elif number == 7:
-			delay -= 90000 * 30  # -30sec
-		elif number == 9:
-			delay += 90000 * 30  # +30sec
-		elif number == 0:
-			delay = 0  # reset to "No delay"
-
+		match number:
+			case 1:
+				delay -= 45000  # -0.5sec
+			case 3:
+				delay += 45000  # +0.5sec
+			case 4:
+				delay -= 90000 * 5  # -5sec
+			case 6:
+				delay += 90000 * 5  # +5sec
+			case 7:
+				delay -= 90000 * 30  # -30sec
+			case 9:
+				delay += 90000 * 30  # +30sec
+			case 0:
+				delay = 0  # reset to "No delay"
 		delay = min(max(delay, minDelay), maxDelay)
-
 		configItem.setValue(str(delay))
 		self["config"].invalidate(menuEntry)
 		self.wait.start(500, True)
 
 	def changedEntry(self):
-		if self["config"].getCurrent() in [getConfigMenuItem("pango_subtitles_delay"), getConfigMenuItem("pango_subtitles_fps")]:
+		if self["config"].getCurrent() in [self.getConfigMenuItem("pango_subtitles_delay"), self.getConfigMenuItem("pango_subtitles_fps")]:
 			self.wait.start(500, True)
 
 	def resyncSubtitles(self):
