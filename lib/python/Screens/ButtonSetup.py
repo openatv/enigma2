@@ -672,7 +672,7 @@ class InfoBarButtonSetup():
 				else:
 					return 0
 			elif selected[0] == "Module":
-				# A deep standby hotkey behaves like the power key (#3441).
+				# A deep standby hotkey behaves like the power key.
 				if selected[1:] == ["Screens.Standby", "TryQuitMainloop", "1"] and "deepstandby" in globalActionMap.actions:
 					globalActionMap.actions["deepstandby"]()
 					return

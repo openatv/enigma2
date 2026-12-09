@@ -368,6 +368,14 @@ class TryQuitMainloop(MessageBox):
 	def __init__(self, session, retvalue=QUIT_SHUTDOWN, timeout=-1, default_yes=True):
 		self.retval = retvalue
 		self.ptsmainloopvalue = retvalue
+		if inStandby and retvalue == QUIT_SHUTDOWN and session.nav.getRecordingsCheckBeforeActivateDeepStandby():  # Like the power key: shut down after the recording.
+			self.isMessageBox = False
+			self.skin = """<screen position="1310,0" size="0,0"/>"""
+			Screen.__init__(self, session)
+			self.closeTimer = eTimer()
+			self.closeTimer.callback.append(self.closeWithoutShutdown)
+			self.closeTimer.start(0, True)
+			return
 		recordings = session.nav.getRecordings(False, Components.RecordingConfig.recType(config.recording.warn_box_restart_rec_types.getValue()))
 		jobs = len(job_manager.getPendingJobs())
 		if BoxInfo.getItem("CanDescrambleInStandby"):
@@ -426,15 +434,7 @@ class TryQuitMainloop(MessageBox):
 			default_yes = False
 			self.descramble = True
 			timeout = 30
-		if inStandby and retvalue == QUIT_SHUTDOWN and session.nav.getRecordingsCheckBeforeActivateDeepStandby():  # Same as the power key, shut down after recording (#3441).
-			self.isMessageBox = False
-			self.skin = """<screen position="1310,0" size="0,0"/>"""
-			Screen.__init__(self, session)
-			self.closeTimer = eTimer()
-			self.closeTimer.callback.append(self.closeWithoutShutdown)
-			self.closeTimer.start(0, True)
-			return
-		elif reason and inStandby:
+		if reason and inStandby:
 			session.nav.record_event.append(self.getRecordEvent)
 			self.skinName = ""
 		elif reason and not inStandby:
