@@ -17,15 +17,6 @@ from Tools.MultiBoot import MultiBoot
 
 MODULE_NAME = __name__.split(".")[-1]
 
-
-def readableFilesCondition(files):
-	"""Return a shell condition that is only true when every file in files is readable.
-
-	"[ -r a -a b ]" only checks "a"; "-a b" just tests that the string "b" is not empty.
-	"""
-	return " && ".join(f"[ -r {quote(file)} ]" for file in files) or "false"
-
-
 MACHINE_BRAND = BoxInfo.getItem("displaybrand")
 MACHINE_NAME = BoxInfo.getItem("displaymodel")
 
@@ -615,11 +606,10 @@ class ImageBackup(Screen):
 				cmdLines.append(f"{self.copyCmd} -f /usr/share/bootargs.bin {mainDestinationRoot}")
 			name = "recovery_emmc" if BoxInfo.getItem("canRecovery") and recovery else "usb"
 			cmdLines.append(f"{self.echoCmd} 3 > /proc/sys/vm/drop_caches")  # Clear memory caches.
-			# Only create the zip file when all image files exist, an incomplete backup must not look usable.
-			cmdLines.append(f"if {readableFilesCondition(checkFiles)}; then")
-			cmdLines.append(f"\t{self.echoCmd} \"{_("Create backup image zip file.")}\"")
-			cmdLines.append(f"\tZipName=$Distro-$ImageVersion-{boxName}-backup-`{self.dateCmd} +\"%Y%m%d_%H%M\"`_{name}.zip")
-			cmdLines.append(f"\t{self.zipCmd} a -r -bt -bd -bso0 {target}/$ZipName {join(mainDestinationRoot, "*")}")
+			cmdLines.append(f"{self.echoCmd} \"{_("Create backup image zip file.")}\"")
+			cmdLines.append(f"ZipName=$Distro-$ImageVersion-{boxName}-backup-`{self.dateCmd} +\"%Y%m%d_%H%M\"`_{name}.zip")
+			# Only zip a complete backup.
+			cmdLines.append(f"if {" && ".join(f"[ -r {quote(x)} ]" for x in checkFiles)} && {self.zipCmd} a -r -bt -bd -bso0 {target}/$ZipName {join(mainDestinationRoot, "*")}; then")
 			cmdLines.append(f"\t{self.syncCmd}")
 			if MultiBoot.canMultiBoot() and not recovery and rootfsSubDir is None:
 				lines = []
@@ -640,6 +630,7 @@ class ImageBackup(Screen):
 				lines.append(_("To restore the image check the manual or documentation for the receiver."))
 				cmdLines.append(f"\t{self.echoCmd} \"{"\n".join(lines)}\"")
 			cmdLines.append("else")
+			cmdLines.append(f"\t{self.removeCmd} -f {target}/$ZipName")
 			lines = []
 			lines.append(f"{_("Image creation failed!")}")
 			lines.append(f"{_("Possible causes could be:")}")
