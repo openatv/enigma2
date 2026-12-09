@@ -426,7 +426,19 @@ class TryQuitMainloop(MessageBox):
 			default_yes = False
 			self.descramble = True
 			timeout = 30
-		if reason and inStandby:
+		if reason and inStandby and retvalue == QUIT_SHUTDOWN and (recordings or (nextRecordingTime > 0 and (nextRecordingTime - time()) < 360)):
+			# In standby there is nobody to answer a question, and closing right away would stop
+			# the recording(s). Do what the power key does (PowerKey.shutdown): let the record
+			# timer(s) shut the box down after recording.  See #3441.
+			session.nav.getRecordingsCheckBeforeActivateDeepStandby()
+			self.isMessageBox = False
+			self.skin = """<screen position="1310,0" size="0,0"/>"""
+			Screen.__init__(self, session)
+			self.closeTimer = eTimer()
+			self.closeTimer.callback.append(self.closeWithoutShutdown)
+			self.closeTimer.start(0, True)  # Can't close a screen that is still being opened.
+			return
+		elif reason and inStandby:
 			session.nav.record_event.append(self.getRecordEvent)
 			self.skinName = ""
 		elif reason and not inStandby:
@@ -456,6 +468,10 @@ class TryQuitMainloop(MessageBox):
 		self.skin = """<screen position="1310,0" size="0,0"/>"""
 		Screen.__init__(self, session)
 		self.close(True)
+
+	def closeWithoutShutdown(self):
+		print("[Standby] Recording(s) running or coming up, shutdown will follow after recording.")
+		Screen.close(self, False)
 
 	def getRecordEvent(self, recservice, event):
 		if event == iRecordableService.evEnd and config.timeshift.isRecording.value:
