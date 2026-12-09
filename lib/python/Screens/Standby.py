@@ -228,11 +228,8 @@ class Standby2(Screen):
 				self.paused_service.pauseService()
 		if not self.paused_service:
 			self.timeHandler = eDVBLocalTimeHandler.getInstance()
-			# Only keep the service running for the transponder time when the time
-			# comes from the transponder. With NTP, setUseDVBTime(False) makes the
-			# time handler ready without emitting m_timeUpdated, so waiting for it
-			# would keep the tuner active for the whole standby (#4131).
-			if self.timeHandler.ready() or config.misc.SyncTimeUsing.value != "0":
+			# With NTP the time handler is ready without emitting m_timeUpdated (#4131).
+			if self.timeHandler.ready() or (config.misc.SyncTimeUsing.value != "0" and time() > 1072224000):
 				if self.session.nav.getCurrentlyPlayingServiceOrGroup():
 					self.stopService()
 				else:
