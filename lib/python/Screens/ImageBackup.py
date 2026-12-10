@@ -608,10 +608,9 @@ class ImageBackup(Screen):
 			cmdLines.append(f"{self.echoCmd} 3 > /proc/sys/vm/drop_caches")  # Clear memory caches.
 			cmdLines.append(f"{self.echoCmd} \"{_("Create backup image zip file.")}\"")
 			cmdLines.append(f"ZipName=$Distro-$ImageVersion-{boxName}-backup-`{self.dateCmd} +\"%Y%m%d_%H%M\"`_{name}.zip")
-			cmdLines.append(f"{self.zipCmd} a -r -bt -bd -bso0 {target}/$ZipName {join(mainDestinationRoot, "*")}")
-			cmdLines.append(self.syncCmd)
-			checkFiles = "\" -a \"".join(checkFiles)
-			cmdLines.append(f"if [ -r \"{checkFiles}\" ]; then")
+			# Only zip a complete backup.
+			cmdLines.append(f"if {" && ".join(f"[ -r {quote(x)} ]" for x in checkFiles)} && {self.zipCmd} a -r -bt -bd -bso0 {target}/$ZipName {join(mainDestinationRoot, "*")}; then")
+			cmdLines.append(f"\t{self.syncCmd}")
 			if MultiBoot.canMultiBoot() and not recovery and rootfsSubDir is None:
 				lines = []
 				lines.append(self.separator)
@@ -631,6 +630,7 @@ class ImageBackup(Screen):
 				lines.append(_("To restore the image check the manual or documentation for the receiver."))
 				cmdLines.append(f"\t{self.echoCmd} \"{"\n".join(lines)}\"")
 			cmdLines.append("else")
+			cmdLines.append(f"\t{self.removeCmd} -f {target}/$ZipName")
 			lines = []
 			lines.append(f"{_("Image creation failed!")}")
 			lines.append(f"{_("Possible causes could be:")}")
