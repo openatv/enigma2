@@ -1,0 +1,62 @@
+#include <lib/gdi/egl/gselectiongesture.h>
+
+void gSelectionGesture::queue(gSelectionSpec spec, gAnimationToken completion) {
+	completeAnimation(m_pending_completion);
+	m_pending = true;
+	m_pending_spec = spec;
+	m_pending_completion = completion;
+}
+
+bool gSelectionGesture::takePending(gSelectionSpec& spec, gAnimationToken& completion) {
+	if (!m_pending)
+		return false;
+	spec = m_pending_spec;
+	completion = m_pending_completion;
+	m_pending_completion.reset();
+	m_pending = false;
+	m_pending_spec.bar.pixmap = nullptr;
+	return true;
+}
+
+void gSelectionGesture::dropPending() {
+	completeAnimation(m_pending_completion);
+	m_pending = false;
+	m_pending_spec.bar.pixmap = nullptr;
+}
+
+void gSelectionGesture::dropPending(unsigned long long source) {
+	if (m_pending && m_pending_spec.source == source)
+		dropPending();
+}
+
+void gSelectionGesture::endCycle() {
+	m_repaint_pending = false;
+	m_bar_erased = false;
+	m_dirty = eRect();
+}
+
+unsigned int gSelectionGesture::takeBefore() {
+	const unsigned int texture = m_before_texture;
+	clearBefore();
+	return texture;
+}
+
+bool gSelectionGesture::takeErase() {
+	if (m_bar_erased || m_damage.empty())
+		return false;
+	m_bar_erased = true;
+	return true;
+}
+
+void gSelectionGesture::reset() {
+	m_repaint_pending = false;
+	clearBefore();
+	resetDamage();
+}
+
+void gSelectionGesture::resetDamage() {
+	m_bounds = eRect();
+	m_damage = eRect();
+	m_bar_erased = false;
+	m_dirty = eRect();
+}

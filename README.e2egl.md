@@ -343,17 +343,27 @@ for the display.
 - Windows: duration `speed * 6` ms (`* 12` on DreamNextGen), clamped to
   80-420 ms; toast-like windows use the toast speed, clamped to 60-240 ms.
   Ease-out.
-- Listbox: duration `speed * 7` ms, clamped to 90-210 ms. Ease-in-out.
+- Listbox: one row takes `speed * 7` ms, clamped to 90-210 ms.
+  - Event renderer: the bar chases the newest row. Repeats faster than one
+    row time raise its speed to cover the distance (counted up to two rows)
+    within the list's own press interval. A single press uses the row time;
+    a skip over hidden rows is capped like the synchronous path. A lone wrap
+    takes 300 ms at speed 30, scaled with the row time; a wrap or grid line
+    change during a repeat snaps. A repeat also snaps to the newest row if
+    more than two presses in one paint leave more than two rows to travel,
+    or if the bar is already over a row behind when a fast repeat arrives.
+  - Synchronous (event renderer off, or neither scene FBO nor preserved
+    swap): eased per move, distance-scaled, at least 60 ms, same wrap cap.
 
 With a scene FBO each animation frame is composed from the old and new scene
 textures. On DreamNextGen this is drawn straight into the back fb0 page with
 a top-down viewport and projection and shown with a pan; elsewhere it goes to
 the window surface. Without a scene FBO but with preserved swap, listbox
 selection transitions and the synchronous window fallback redraw only the
-damaged area per frame (`E2EGL_ANIMATION_DAMAGE`); event-driven window
-animations still redraw full frames. Where the old frame is captured into a
-texture it stays intact for the whole run, so `before` holds the old content
-on every frame.
+damaged area per frame (`E2EGL_ANIMATION_DAMAGE`). Event-driven window
+animations need a scene FBO and redraw full frames; without one they run
+synchronously. Where the old frame is captured into a texture it stays
+intact for the whole run, so `before` holds the old content on every frame.
 
 ### Animation ticker
 
@@ -398,9 +408,31 @@ The listbox animation draws the new frame, restores the target row from the
 old frame and moves the selection bar (selection pixmap or advanced shader
 rect) with 0.82 alpha. Inside the old and the new row the bar is taken from
 the frame that shows that row selected, so the row text stays above it.
-Because the listbox repaints both rows before it sends the opcode, the
+Because the listbox repaints both rows around the opcode, the
 presented frame is captured on flips outside a running animation while listbox
 animations are on and used as the old frame.
+
+Event renderer: a key repeat is one gesture. A spec during a gesture only
+moves the target; the gesture ends when the bar reaches it. A wrap (the
+index crossing the list end against the key direction) during a gesture
+repositions the bar; a wrap that starts one sweeps, and if a spec follows
+before it lands, the wrap row is shown for one refresh first. Frames pause
+from the first draw of a paint cycle to its flush.
+
+- Scene FBO: the flush of a spec-bearing cycle captures the scene once; it
+  is the next spec's before-frame. Every frame is composed in full.
+- Preserved swap, no scene FBO (`E2EGL_ANIMATION_DAMAGE` on): frames are
+  composed into the window surface, scissored to the rows moved between.
+  Each spec copies the gesture's bounds (the listbox rect sent with the
+  spec plus the move, clamped to the screen) into the spare frame texture
+  as the new after-frame. The bar lives in the surface, so the first draw
+  of a cycle and the gesture end restore it from there.
+
+A repaint without a spec keeps the gesture; without a scene FBO it copies
+only the part of the list it drew. A viewport move, new content, hiding or
+deleting the list cancels its own gesture; a spec from another or a moved
+list starts a new one; a window animation ends it. A row changed by a spec-less repaint shows its old
+content until the bar arrives.
 
 ### Settings
 
@@ -497,7 +529,7 @@ All variables are read once at first use.
 | --- | --- | --- |
 | `E2EGL_ANIMATION_DAMAGE` | on | Unset, empty or anything but `0`: listbox selection transitions and the synchronous window fallback without a scene FBO but with preserved swap redraw only the damaged area per frame. `0` redraws the full frame. |
 | `E2EGL_DREAMBCM_WINDOW` | unset | Dreambox BCM: unset, empty, `0`, `none` or `null` passes a null native window to `eglCreateWindowSurface` (driver default window); any other value passes an `fbdev_window` with the surface size. |
-| `E2EGL_EVENT_ANIMATION` | off | A value starting with `1`: window and listbox animations are driven from the render thread instead of running synchronously; compact window snapshots are captured for this path. Any other value keeps synchronous animations. |
+| `E2EGL_EVENT_ANIMATION` | off | A value starting with `1`: window and listbox animations are driven from the render thread instead of running synchronously; compact window snapshots are captured for this path. Windows need a scene FBO; listbox selections also run on a preserved surface without one. Otherwise synchronous. |
 | `E2EGL_GPIXMAP_GLES` | on | A value starting with `0`, `n`, `N`, `f` or `F` disables the GPU path for `gPixmap` offscreen drawing. |
 | `E2EGL_NXPL_RELEASE_NXPL` | off | NXPL: non-empty and not starting with `0` destroys the native window, unregisters the display and leaves the platform at shutdown; otherwise teardown is skipped. |
 | `E2EGL_NXPL_UNINIT_NEXUS` | off | NXPL: with `E2EGL_NXPL_RELEASE_NXPL` on and a join via `NxClient_Join`, also calls `NxClient_Uninit` at shutdown; otherwise the client stays joined. |

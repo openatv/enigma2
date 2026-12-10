@@ -14,6 +14,8 @@
 #include <lib/gdi/egl/shader/gtext_shader.h>
 #include <lib/gdi/egl/shader/gtexture_shader.h>
 #include <lib/gdi/egl/ganimationeffects.h>
+#include <lib/gdi/egl/gselectionanimation.h>
+#include <lib/gdi/egl/gselectiongesture.h>
 #include <lib/gdi/gfont_atlas.h>
 #include <lib/gdi/gmaindc.h>
 #ifdef DREAMNEXTGEN
@@ -24,6 +26,9 @@
 #include <mutex>
 #include <pthread.h>
 #include <vector>
+
+// E2EGL_TRACE_GL is set to a value other than 0; read once.
+bool e2eglTraceGlEnabled();
 
 class gEGLDCAutoInit;
 class fbClass;
@@ -37,7 +42,7 @@ struct gAnimationFrame {
 
 class gEGLDC : public gMainDC {
 private:
-	friend class SelectionBarEffect;
+	friend class gSelectionAnimation;
 	friend class WindowEffect;
 	friend class CompactWindowEffect;
 
@@ -100,12 +105,6 @@ private:
 
 	PendingWindowAnimation m_pending_window_animation;
 
-	struct PendingSelectionAnimation {
-		bool active = false;
-		std::shared_ptr<SelectionBarEffect> effect;
-		gAnimationToken completion;
-	};
-	PendingSelectionAnimation m_pending_selection_transition;
 	struct EventAnimation {
 		bool is_selection = false;
 		bool compact = false;
@@ -114,8 +113,7 @@ private:
 		GLuint oldFrame = 0;
 		GLuint newFrame = 0;
 		eRect source;
-		std::shared_ptr<const gAnimationEffect> effect;
-		eRect damage;        // empty = full frame
+		std::shared_ptr<gAnimationEffect> effect;
 		unsigned long long started = 0;
 		int durationMs = 0;
 		int style = 0;
@@ -125,12 +123,21 @@ private:
 		int queued_opcodes = 0;
 		int queued_draws = 0;
 		gAnimationToken completion;
+		gSelectionAnimation* selection = nullptr;
 	} m_event_animation;
 	std::atomic<unsigned long long> m_animation_deadline{0};
-	bool startEventAnimation(GLuint oldFrame, GLuint newFrame, bool scene, const eRect& source, bool show, int durationMs, std::shared_ptr<const gAnimationEffect> effect, int style = 0, bool compact = false, gAnimationToken completion = {});
+	gSelectionGesture m_selection;
+	bool selectionDamageAllowed() const;
+	bool selectionDamageGesture() const;
+	GLuint* frameTextureSlot(GLuint texture);
+	bool copyFrameRectToTexture(GLuint& texture, const eRect& rect);
+	void eraseSelectionBar();
+	bool updateSelectionDamageTarget(gSelectionSpec& next, gAnimationToken completion);
+	bool startEventAnimation(GLuint oldFrame, GLuint newFrame, bool scene, const eRect& source, bool show, int durationMs, std::shared_ptr<gAnimationEffect> effect, int style = 0, bool compact = false, gAnimationToken completion = {});
+	void captureSelectionBefore(const char* reason, bool flush);
+	bool updateSelectionTarget(gSelectionSpec& next, gAnimationToken completion);
 	void finishEventAnimation(bool present);
 	void abortEventAnimation();
-	bool canAnimateWithDamage(const EventAnimation& animation) const;
 	GLuint m_compactOld = 0;
 	GLuint m_compactNew = 0;
 	bool captureCompactTexture(GLuint& texture, const eRect& source);
@@ -416,7 +423,10 @@ public:
 	int islocked() const override;
 	unsigned long long animationFrameDeadlineUs() const override { return m_animation_deadline.load(); }
 	void renderAnimationFrame() override;
-	bool canStepAnimationBetweenOpcodes() const override { return m_animation_deadline && m_event_animation.scene && sceneFramebufferActive(); }
+	bool canStepAnimationBetweenOpcodes() const override {
+		return m_animation_deadline && !m_selection.repaintPending() &&
+			((m_event_animation.scene && sceneFramebufferActive()) || selectionDamageGesture());
+	}
 	std::string getGraphicsBackend() const override { return "e2egl"; }
 	std::string getGraphicsWindowProvider() const override;
 	std::string getGraphicsAccelerator() const override;

@@ -3,6 +3,7 @@
 
 #include <lib/gui/ewidget.h>
 #include <lib/gui/elabel.h>
+#include <lib/gdi/ganimation.h>
 #include <connection.h>
 #include <vector>
 
@@ -155,6 +156,9 @@ struct eListboxStyle
 class eListbox : public eWidget
 {
 	void updateScrollBar();
+	eRect itemSelectionRect(int index);
+	eRect selectionRect();
+	void noteSelectionRectChange(const eRect& before);
 
 public:
 	eListbox(eWidget *parent);
@@ -252,7 +256,7 @@ public:
 	void enableAutoNavigation(bool allow) { allowNativeKeys(allow); }
 
 	int getCurrentIndex() const;
-	void moveSelection(int how);
+	void moveSelection(int dir, bool key = false);
 	void moveSelectionTo(int index);
 	void moveToEnd(); // Deprecated
 	bool atBegin() const;
@@ -260,12 +264,12 @@ public:
 
 	void goTop() { moveSelection(moveTop); }
 	void goBottom() { moveSelection(moveBottom); }
-	void goLineUp() { moveSelection(moveUp); }
-	void goLineDown() { moveSelection(moveDown); }
+	void goLineUp() { moveSelection(moveUp, true); }
+	void goLineDown() { moveSelection(moveDown, true); }
 	void goPageUp() { moveSelection(movePageUp); }
 	void goPageDown() { moveSelection(movePageDown); }
-	void goLeft() { moveSelection(moveLeft); }
-	void goRight() { moveSelection(moveRight); }
+	void goLeft() { moveSelection(moveLeft, true); }
+	void goRight() { moveSelection(moveRight, true); }
 
 	// for future use
 	void goPageLeft() { moveSelection(movePageLeft); }
@@ -579,7 +583,22 @@ private:
 	uint8_t m_scrollbar_mode = showNever;
 	uint8_t m_scrollbar_scroll = byPage;
 	bool m_content_changed = false;
-	bool m_selection_animation_pending = false;
+	static unsigned long long newSelectionToken();
+	unsigned long long m_selection_animation_token = newSelectionToken();
+	enum class SelectionAnimation : uint8_t { None, Move, Cancel };
+	SelectionAnimation m_selection_animation = SelectionAnimation::None;
+	// List coordinates; valid while m_selection_animation is Move.
+	gSelectionMove m_selection_move;
+	bool m_selection_animation_sent = false;
+	// Hide, delete, reset: end the gesture now.
+	void cancelSelectionAnimation();
+	// Keeps a queued cancel.
+	void dropSelectionMove()
+	{
+		if (m_selection_animation == SelectionAnimation::Move)
+			m_selection_animation = SelectionAnimation::None;
+	}
+	unsigned long long m_last_press_us = 0;
 	bool m_enabled_wrap_around = false;
 	bool m_itemwidth_set = false;
 	bool m_itemheight_set = false;
@@ -611,8 +630,6 @@ private:
 
 	ePoint m_spacing;
 	ePoint m_defined_spacing;
-	eRect m_selection_animation_from;
-	eRect m_selection_animation_to;
 	bool m_spacing_innerOnly;
 	ePtr<iListboxContent> m_content;
 	eSlider *m_scrollbar = nullptr;
