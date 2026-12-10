@@ -27,16 +27,23 @@ from Tools.Notifications import AddNotification
 from Tools.Trashcan import TRASHCAN
 
 
+def runningRecordTimer(session, path):
+	def isRecording(timer):
+		recording = normpath(getattr(timer, "Filename", "") or "")
+		return timer.isRunning() and not timer.justplay and (recording in (base, path) or recording.startswith(join(path, "")))
+
+	path = normpath(path)
+	base = splitext(path)[0]
+	return next((x for x in session.nav.RecordTimer.timer_list if isRecording(x)), None)
+
+
 def movieOperationGuard(session, path):
 	path = normpath(path)
 	playing = session.nav.getCurrentlyPlayingServiceReference()
 	if playing is not None and (normpath(playing.getPath()) == path or normpath(playing.getPath()).startswith(join(path, ""))):
 		return _("Stop playback or preview before changing this movie.")
-	base = splitext(path)[0]
-	for timer in session.nav.RecordTimer.timer_list:
-		recording = normpath(getattr(timer, "Filename", "") or "")
-		if timer.isRunning() and not timer.justplay and (recording in (base, path) or recording.startswith(join(path, ""))):
-			return _("The movie is currently being recorded.")
+	if runningRecordTimer(session, path) is not None:
+		return _("The movie is currently being recorded.")
 	return ""
 
 
@@ -395,6 +402,15 @@ class MovieSelectionActions:
 			self.screen.selectMovieLocation(_("Select destination for %d movies") % len(operations), transferDestination)
 
 	def delete(self):
+		def recordingChoice(choice):
+			action = choice and choice[1]
+			if action == "stop":
+				for timer in set(timers.values()):
+					self.screen.stopTimer(timer)
+				self.confirmDelete(operations, ask=False)
+			elif action == "skip":
+				self.confirmDelete([x for x in operations if x["path"] not in timers], ask=False)
+
 		operations = self.operations("delete")
 		if not operations:
 			return
@@ -402,11 +418,21 @@ class MovieSelectionActions:
 		if any(inTrash) and not all(inTrash):
 			self.screen.session.open(MessageBox, _("Select movies inside or outside the trashcan separately."), type=MessageBox.TYPE_INFO)
 			return
-		trash = config.usage.movielist_trashcan.value and not any(inTrash)
+		timers = {x["path"]: timer for x in operations if (timer := runningRecordTimer(self.screen.session, x["path"])) is not None}
+		if timers:
+			choices = [(_("Cancel"), None), (_("Stop recording and delete"), "stop")]
+			if len(timers) < len(operations):
+				choices.append((_("Delete only movies not being recorded"), "skip"))
+			self.screen.session.openWithCallback(recordingChoice, ChoiceBox, title=f"{_("Recording in progress!")}\n{_("%d of %d selected movies are being recorded.") % (len(timers), len(operations))}", list=choices)
+		else:
+			self.confirmDelete(operations)
+
+	def confirmDelete(self, operations, ask=True):
+		trash = config.usage.movielist_trashcan.value and TRASHCAN not in normpath(operations[0]["path"]).split("/")
 		if trash:
 			for operation in operations:
 				operation["action"] = "trash"
-			if not config.usage.movielistTrashcanConfirm.value:
+			if not ask or not config.usage.movielistTrashcanConfirm.value:
 				self.run(operations)
 				return
 		message = (_("Move %d selected movies and their companion files to the trashcan?") if trash else _("Permanently delete %d selected movies and their companion files?")) % len(operations)
