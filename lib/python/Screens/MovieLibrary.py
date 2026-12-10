@@ -594,7 +594,7 @@ class MovieLibraryView:
 			self.load()
 
 	def getMenu(self):
-		choices = [(_("View") + "...", self.screen.selectMovieView), (_("Temporary layout and sorting"), self.movieActions.temporaryView), (_("Virtual collections"), self.screen.folderView.collections), (_("Play queue / playlists"), self.movieActions.queueMenu), (_("Hidden folders"), self.movieActions.hiddenFolders), (_("Settings") + "...", self.screen.configure), (_("Refresh library"), self.load)]
+		choices = [(_("View") + "...", self.screen.selectMovieView), (_("Temporary layout and sorting"), self.movieActions.temporaryView), (_("Virtual collections"), self.screen.folderView.collections), (_("Play queue / playlists"), self.movieActions.queueMenu), (_("Hidden folders"), self.movieActions.hiddenFolders), (_("Refresh library"), self.load)]
 		choices.append((_("Movie maintenance"), self.movieActions.maintenance))
 		if movieLibrary.getProvider() is None and self.parameters.get("view") == "latest":
 			choices.append((_("Update movie folder snapshot"), self.movieActions.scanCatalogue))
