@@ -306,8 +306,11 @@ void eDVBLocalTimeHandler::setUseDVBTime(bool b)
 				eDebug("[eDVBLocalTimeHandler] Invalid system time, refusing to disable transponder time sync!");
 				return;
 			}
-			else
+			else if (!m_time_ready)
+			{
 				m_time_ready = true;
+				/*emit*/ m_timeUpdated();
+			}
 		}
 		if (m_use_dvb_time)
 		{
