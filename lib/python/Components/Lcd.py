@@ -623,6 +623,9 @@ def InitLcd():
 	def setPowerLEDstate2(configElement):
 		fileWriteLine("/proc/stb/power/powerled2", "on" if configElement.value else "off")
 
+	def setPowerLEDRecordingBlink(configElement):
+		fileWriteLine("/sys/module/ledtrig_stbfp/parameters/blink", "1" if configElement.value else "0")
+
 	def setPowerLEDstanbystate(configElement):
 		fileWriteLine("/proc/stb/power/standbyled", "on" if configElement.value else "off")
 
@@ -635,6 +638,9 @@ def InitLcd():
 	if BoxInfo.getItem("PowerLed2"):
 		config.usage.lcd_powerled2 = ConfigOnOff(default=True)
 		config.usage.lcd_powerled2.addNotifier(setPowerLEDstate2)
+	if BoxInfo.getItem("PowerLedRecordingBlink"):
+		config.usage.powerLEDRecordingBlink = ConfigYesNo(default=True)
+		config.usage.powerLEDRecordingBlink.addNotifier(setPowerLEDRecordingBlink)
 	if BoxInfo.getItem("StandbyPowerLed"):
 		config.usage.lcd_standbypowerled = ConfigOnOff(default=True)
 		config.usage.lcd_standbypowerled.addNotifier(setPowerLEDstanbystate)
