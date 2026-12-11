@@ -327,6 +327,7 @@ class MovieSelection(Screen, SelectionEventInfo, InfoBarBase, ProtectedScreen):
 		self.list = self["list"]
 		self.movieInformation = MovieInformation(self, self.list)
 		self.movieActions = MovieSelectionActions(self)
+		self.okState = None  # Tracks the OK key: None, "pressed" or "long".
 		self.folderView = MovieFolderView(self)
 		self.libraryView = MovieLibraryView(self)
 		self.autoPreviewTimer = eTimer()
@@ -406,8 +407,10 @@ class MovieSelection(Screen, SelectionEventInfo, InfoBarBase, ProtectedScreen):
 			"f3": (self.btn_F3, boundFunction(self.getinitUserDefinedActionsDescription, "btn_F3"))
 		}, prio=0)
 		self["OkCancelActions"] = HelpableActionMap(self, ["OkCancelActions"], {
-			"cancel": (self.abort, _("Exit Movie Selection")),
-			"ok": (self.itemSelected, _("Select movie"))
+			"cancel": (self.abort, _("Exit Movie Selection / Clear movie selection")),
+			"ok": self.keyOkPressed,
+			"OK": (self.keyOk, _("Select movie / Mark or unmark movie")),
+			"OKLong": (self.keyOkLong, _("Start or end multi selection"))
 		}, prio=0)
 		self["navigationActions"] = HelpableActionMap(self, ["NavigationActions"], {
 			"top": (self.keyTop, _("Move to the first line / screen")),
@@ -1109,6 +1112,26 @@ class MovieSelection(Screen, SelectionEventInfo, InfoBarBase, ProtectedScreen):
 				self.LivePlayTimer.start(100)
 			self.filePlayingTimer.start(100)
 
+	def keyOkPressed(self):
+		self.okState = "pressed"
+
+	def keyOk(self):
+		# Only act on a release that started here and was not a long press.
+		if self.okState == "pressed":
+			if self.list.markedPaths:
+				self.movieActions.toggleMark()  # Folders are ignored by toggleMark.
+			else:
+				self.itemSelected()
+		self.okState = None
+
+	def keyOkLong(self):
+		if self.okState == "pressed":
+			self.okState = "long"
+			if self.list.markedPaths:
+				self.movieActions.clearMarks()
+			else:
+				self.movieActions.toggleMark()
+
 	def itemSelected(self, answer=True):
 		self.autoPreviewTimer.stop()
 		current = self.getCurrent()
@@ -1198,7 +1221,6 @@ class MovieSelection(Screen, SelectionEventInfo, InfoBarBase, ProtectedScreen):
 								])
 						else:
 							menu.extend([
-								(_("Mark / unmark movie"), self.movieActions.toggleMark),
 								(_("Select all movies in this list"), self.movieActions.markAll),
 								(_("Clear movie selection"), self.movieActions.clearMarks),
 								(_("Play selected movies"), self.movieActions.playSelected),
@@ -1217,7 +1239,8 @@ class MovieSelection(Screen, SelectionEventInfo, InfoBarBase, ProtectedScreen):
 								(_("Move"), self.do_move),
 								(_("Copy"), self.do_copy),
 								(_("Reset playback position"), self.do_reset),
-								(_("Rename"), self.do_rename)
+								(_("Rename"), self.do_rename),
+								(_("Mark / unmark movie"), self.movieActions.toggleMark)
 							])
 							if BoxInfo.getItem("CanOfflineDecode"):
 								menu.append((_("Start offline decode"), self.do_decode))
@@ -1419,6 +1442,9 @@ class MovieSelection(Screen, SelectionEventInfo, InfoBarBase, ProtectedScreen):
 
 	def abort(self):
 		self.autoPreviewTimer.stop()
+		if self.list.markedPaths:
+			self.movieActions.clearMarks()
+			return
 		if not self.libraryActive and self.folderView.back():
 			return
 		global playlist

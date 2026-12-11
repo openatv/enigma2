@@ -254,7 +254,7 @@ class MovieSelectionActions:
 
 	def toggleMark(self):
 		item = self.screen.getCurrentSelection()
-		if self.isMediaItem(item):
+		if getattr(self.screen, "physical", True) and self.isMediaItem(item):
 			path = item[0].getPath()
 			marks = self.screen.list.markedPaths
 			if path in marks:
@@ -339,6 +339,7 @@ class MovieSelectionActions:
 			if any(splitext(x.getPath())[1].lower() in DVD_EXTENSIONS for x in services):
 				self.screen.session.open(MessageBox, _("Open DVD images individually with the DVD player."), type=MessageBox.TYPE_INFO)
 			else:
+				self.clearMarks()
 				self.screen.playServices(services)
 
 	def markers(self):
@@ -692,6 +693,7 @@ class MovieSelectionActions:
 			title = self.screen.list.movieMetadata.get(path, {}).get("title") or (info.getName(service) if info is not None else basename(path))
 			items.append({"path": path, "title": title})
 		moviePlayQueue.add(items)
+		self.clearMarks()
 		self.screen.showActionFeedback(_("Play queue: %d movies (maximum 1024)") % len(moviePlayQueue.items))
 
 	def queueEdit(self):
