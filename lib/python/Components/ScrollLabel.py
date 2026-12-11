@@ -132,6 +132,8 @@ class ScrollLabel(GUIComponent):
 			retVal = True
 		else:
 			retVal = False
+		if sliderMode == eListbox.showOnDemandShrink:  # ScrollLabel always shrinks the text when the scrollbar is shown.
+			sliderMode = eListbox.showOnDemand
 		self.lineWrap = lineWrap
 		self.lineHeight = eLabel.calculateTextSize(self.leftText.getFont(), "Abcdefgh", eSize(10000, 10000), True).height()
 		self.pageWidth = self.leftText.size().width()
