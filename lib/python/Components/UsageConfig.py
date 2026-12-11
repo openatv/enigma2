@@ -1898,6 +1898,16 @@ def InitUsageConfig():
 		choices=[(0, _("Disabled")), (-1, _("Automatic"))] + [(x, _("%d ms") % x) for x in list(range(250, 2001, 250)) + list(range(2500, 5001, 500))]
 	)
 	config.softcsa.playbackDelay.addNotifier(setSoftCSAPlaybackDelay)
+
+	def setSoftCSABufferTime(configElement):
+		if exists("/sys/module/dmxcsa/parameters/prebuffer"):
+			fileWriteLine("/sys/module/dmxcsa/parameters/prebuffer", str(configElement.value), source=MODULE_NAME)
+
+	config.softcsa.bufferTime = ConfigSelection(
+		default=0,
+		choices=[(0, _("Disabled"))] + [(x, _("%d ms") % x) for x in range(100, 2001, 100)]
+	)
+	config.softcsa.bufferTime.addNotifier(setSoftCSABufferTime)
 	config.softcsa.notifications = ConfigYesNo(default=True)
 
 	config.misc.softcam_streamrelay_url = ConfigIP(default=[127, 0, 0, 1], auto_jump=True)
