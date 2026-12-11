@@ -26,8 +26,13 @@ class eHttpsStream: public iTsSource, public sigc::trackable, public eThread
 	char* tmpBuf;
 	size_t tmpBufSize;
 	int startDelay;
+	std::atomic<bool> reconnecting;
+	bool finiteBody;
+	unsigned int reconnectCount;
+	time_t lastReconnect;
 
 	int openUrl(const std::string &url, std::string &newurl);
+	bool startReconnect();
 	void thread();
 	ssize_t httpChunkedRead(void *buf, size_t count);
 	ssize_t syncNextRead(void *buf, ssize_t count);
