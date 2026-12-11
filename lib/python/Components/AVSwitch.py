@@ -733,7 +733,9 @@ def InitAVSwitch():
 					("use_hdmi_caps", _("Controlled by HDMI")),
 					("force_ac3", _("Convert to AC3"))
 				]
-		config.av.transcodeac3plus = ConfigSelection(default="force_ac3", choices=choiceList)
+		choiceList = [x for x in choiceList if x[0] in AC3plusTranscode] or choiceList  # Only offer modes the driver reports.
+		default = "force_ac3" if "force_ac3" in [x[0] for x in choiceList] else choiceList[0][0]
+		config.av.transcodeac3plus = ConfigSelection(default=default, choices=choiceList)
 		config.av.transcodeac3plus.addNotifier(setAC3plusTranscode)
 	AC4 = DREAM_GTMEDIA
 	BoxInfo.setItem("CanAC4", AC4)
