@@ -17,6 +17,7 @@ from Components.Sources.StaticText import StaticText
 from Screens.MessageBox import MessageBox
 from Screens.ParentalControlSetup import ProtectedScreen
 from Screens.Screen import Screen, ScreenSummary
+from Screens.Setup import SetupSummary
 from Screens.Standby import QUIT_REBOOT, TryQuitMainloop
 from Tools.Directories import SCOPE_GUISKIN, resolveFilename
 from Tools.LoadPixmap import LoadPixmap
@@ -526,16 +527,12 @@ class RunSoftwareUpdate(Screen, ProtectedScreen):
 		return RunSoftwareUpdateSummary
 
 
-class RunSoftwareUpdateSummary(ScreenSummary):
+class RunSoftwareUpdateSummary(SetupSummary):
 	def __init__(self, session, parent):
-		ScreenSummary.__init__(self, session, parent=parent)
-		self["entry"] = StaticText()  # Use the same widget as the Setup Summary screen so the screens can be shared.
-		self["value"] = StaticText()  # Use the same widget as the Setup Summary screen so the screens can be shared.
+		SetupSummary.__init__(self, session, parent=parent)
+		self.skinName.insert(-1, "SetupSummary")  # Fall back to the SetupSummary skin before ScreenSummary.
 		self["activity"] = Slider(0, 100)
-		if self.addWatcher not in self.onShow:
-			self.onShow.append(self.addWatcher)
-		if self.removeWatcher not in self.onHide:
-			self.onHide.append(self.removeWatcher)
+		self.ignoreWidgets.append("activity")
 
 	def addWatcher(self):
 		if self.update not in self.parent.onTimerTick:
