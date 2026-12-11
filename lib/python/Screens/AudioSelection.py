@@ -175,7 +175,7 @@ class AudioSelection(ConfigListScreen, Screen):
 				self.settings.wmapro.addNotifier(self.setWMAPro, initial_call=False)
 				conflist.append(getConfigListEntry(_("WMA Pro downmix"), self.settings.wmapro, None))
 			if BoxInfo.getItem("Canaudiosource"):
-				choice_list = [("0", "PCM"), ("1", "SPDIF"), ("2", _("Bluetooth"))] if BoxInfo.getItem("AmlogicFamily") else [("pcm", "PCM"), ("spdif", "S/PDIF")]
+				choice_list = [("0", "PCM"), ("1", "SPDIF"), ("2", _("Bluetooth"))] if BoxInfo.getItem("AmlogicFamily") else config.av.audio_source.getSelectionList()
 				self.settings.audio_source = ConfigSelection(choices=choice_list, default=config.av.audio_source.value)
 				self.settings.audio_source.addNotifier(self.setAudioSource, initial_call=False)
 				conflist.append(getConfigListEntry(_("Audio Source"), self.settings.audio_source, None))
