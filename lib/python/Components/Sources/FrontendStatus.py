@@ -23,7 +23,7 @@ class FrontendStatus(Source):
 			self.invalidate()
 		else:
 			self.snr = status.get("tuner_signal_quality")
-			if self.snr < 0:
+			if self.snr is not None and self.snr < 0:
 				self.snr = 65536
 			self.snr_db = status.get("tuner_signal_quality_db")
 			self.agc = status.get("tuner_signal_power")
@@ -50,7 +50,7 @@ class FrontendStatus(Source):
 		if suspended:
 			self.poll_timer.stop()
 		else:
-			self.updateFrontendStatus()
+			self.poll_timer.start(0, True)
 
 	def destroy(self):
 		self.poll_timer.callback.remove(self.updateFrontendStatus)
