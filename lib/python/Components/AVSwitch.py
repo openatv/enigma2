@@ -733,7 +733,9 @@ def InitAVSwitch():
 					("use_hdmi_caps", _("Controlled by HDMI")),
 					("force_ac3", _("Convert to AC3"))
 				]
-		config.av.transcodeac3plus = ConfigSelection(default="force_ac3", choices=choiceList)
+		choiceList = [x for x in choiceList if x[0] in AC3plusTranscode] or choiceList  # Only offer modes the driver reports.
+		default = "force_ac3" if "force_ac3" in [x[0] for x in choiceList] else choiceList[0][0]
+		config.av.transcodeac3plus = ConfigSelection(default=default, choices=choiceList)
 		config.av.transcodeac3plus.addNotifier(setAC3plusTranscode)
 	AC4 = DREAM_GTMEDIA
 	BoxInfo.setItem("CanAC4", AC4)
@@ -777,6 +779,7 @@ def InitAVSwitch():
 			default = "downmix"
 			choiceList = [
 				("downmix", _("Downmix")),
+				("passthrough", _("Pass-through")),
 				("force_dts", _("Convert to DTS")),
 				("use_hdmi_caps", _("Controlled by HDMI")),
 				("multichannel", _("Convert to multi-channel PCM")),
@@ -784,6 +787,9 @@ def InitAVSwitch():
 			]
 		if GTMEDIA_COMBO:
 			choiceList.insert(2, ("dts_core", _("DTS Digital Surround (DTS Core)")))
+		choiceList = [x for x in choiceList if x[0] in dtsHD] or choiceList  # Only offer modes the driver reports.
+		if default not in [x[0] for x in choiceList]:
+			default = choiceList[0][0]
 		config.av.dtshd = ConfigSelection(default=default, choices=choiceList)
 		config.av.dtshd.addNotifier(setDTSHD)
 	if DREAM_GTMEDIA:
