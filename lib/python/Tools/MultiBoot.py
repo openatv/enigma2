@@ -287,6 +287,11 @@ class MultiBootClass():
 				return None, None  # The standalone C20 SD image has no internal slots.
 			bootOptions = "/dev/block/by-name/bootoptions"
 			bootDeviceList = (bootOptions, *(x for x in bootDeviceList if x != bootOptions))
+		elif model == "wetekplay2":
+			# The SD card and the eMMC can both carry STARTUP files. Take the boot partition (p1) of the disk with the running root first.
+			bootDevice = self.getWetekBootDevice()
+			if bootDevice:
+				bootDeviceList = (bootDevice, *(x for x in bootDeviceList if x != bootDevice))
 		for device in bootDeviceList:
 			bootDevice = None
 			startupCmdLine = None
@@ -307,6 +312,14 @@ class MultiBootClass():
 				print(f"[MultiBoot] Startup command line '{startupCmdLine}'.")
 				break
 		return bootDevice, startupCmdLine
+
+	def getWetekBootDevice(self):  # Returns None on failure.
+		for token in fileReadLine("/proc/cmdline", default="", source=MODULE_NAME).split():
+			if token.startswith("root=UUID="):
+				device = self.getUUIDtoDevice(token[5:])
+				match = search(r"^(/dev/mmcblk\d+)p\d+$", device or "")
+				return f"{match.group(1)}p1" if match else None
+		return None
 
 	def loadBootSlots(self):
 		def saveKernel(bootSlots, slotCode, kernel):

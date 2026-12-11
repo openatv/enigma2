@@ -227,7 +227,7 @@ class BoxInformation:  # To maintain data integrity class variables should not b
 			else:
 				result = _("%s MHz") % " / ".join(str(int(x)) for x in speeds)
 			for device in glob("/sys/class/thermal/cooling_device*"):
-				if fileReadLine(f"{device}/type", default="", source=MODULE_NAME).startswith("thermal-cpufreq"):
+				if fileReadLine(f"{device}/type", default="", source=MODULE_NAME).startswith(("thermal-cpufreq", "cpufreq-")):
 					state = fileReadLine(f"{device}/cur_state", default="0", source=MODULE_NAME)
 					if state.isdigit() and int(state) > 0:
 						result = f"{result} ({_("throttled")})"
@@ -242,6 +242,8 @@ class BoxInformation:  # To maintain data integrity class variables should not b
 			result = _("HiSilicon")
 		elif socFamily.startswith("smp"):
 			result = _("Sigma Designs")
+		elif socFamily in ("gxbb",):  # Amlogic on the mainline kernel, without AmlogicFamily
+			result = _("Amlogic")
 		elif socFamily.startswith("bcm") or self.getItem("brand") == "rpi":
 			result = _("Broadcom")
 		else:
