@@ -275,9 +275,6 @@ class SetupSummary(ScreenSummary):
 		ScreenSummary.__init__(self, session, parent=parent)
 		self["entry"] = StaticText()
 		self["value"] = StaticText()
-		self["SetupTitle"] = StaticText(parent.getTitle())  # DEBUG: Deprecated widget name, this will be removed soon.
-		self["SetupEntry"] = StaticText()  # DEBUG: Deprecated widget name, this will be removed soon.
-		self["SetupValue"] = StaticText()  # DEBUG: Deprecated widget name, this will be removed soon.
 		if self.addWatcher not in self.onShow:
 			self.onShow.append(self.addWatcher)
 		if self.removeWatcher not in self.onHide:
@@ -299,8 +296,6 @@ class SetupSummary(ScreenSummary):
 	def selectionChanged(self):
 		self["entry"].setText(self.parent.getCurrentEntry())
 		self["value"].setText(self.parent.getCurrentValue())
-		self["SetupEntry"].setText(self.parent.getCurrentEntry())  # DEBUG: Deprecated widget name, this will be removed soon.
-		self["SetupValue"].setText(self.parent.getCurrentValue())  # DEBUG: Deprecated widget name, this will be removed soon.
 
 
 # Read the setup XML file.
