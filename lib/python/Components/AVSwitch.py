@@ -573,10 +573,10 @@ def InitAVSwitch():
 				("2", _("Bluetooth"))
 			])
 		else:
-			config.av.audio_source = ConfigSelection(default="pcm", choices=[
-				("pcm", "PCM"),
-				("spdif", "S/PDIF")
-			])
+			# the driver lists its sources; the WeTek Play2 adds bluetooth
+			names = {"pcm": "PCM", "spdif": "S/PDIF", "bluetooth": _("Bluetooth")}
+			sources = fileReadLine("/proc/stb/hdmi/audio_source_choices", default="pcm spdif", source=MODULE_NAME).split()
+			config.av.audio_source = ConfigSelection(default="pcm", choices=[(x, names.get(x, x)) for x in sources])
 		config.av.audio_source.addNotifier(setAudioSource)
 	else:
 		config.av.audio_source = ConfigNothing()
