@@ -4,7 +4,6 @@ from ipaddress import ip_address
 from json import loads
 from os.path import exists
 from pathlib import Path
-from re import compile
 from socket import gaierror, getaddrinfo, gethostname
 from ssl import _create_unverified_context as SkipCertificateVerification, create_default_context
 from time import time
@@ -1113,7 +1112,6 @@ class OSCamInfoSetup(Setup):
 	def __init__(self, session):
 		self.status = None
 		self.oldIP = config.oscaminfo.ip.value
-		self.hostValidator = compile(r"(\d*[a-zA-Z]+[\.]*\d*)+$")
 		Setup.__init__(self, session, setup="OSCamInfoSetup")
 
 	def selectionChanged(self):
@@ -1126,12 +1124,13 @@ class OSCamInfoSetup(Setup):
 
 	def validate(self):
 		footnote = None
-		if self.getCurrentItem() == config.oscaminfo.ip and self.oldIP != config.oscaminfo.ip.value:
-			try:
-				if not self.hostValidator.match(config.oscaminfo.ip.value):
-					ip_address(config.oscaminfo.ip.value)
-			except ValueError:
-				footnote = _("IP address is invalid!")
+		value = config.oscaminfo.ip.value
+		if self.getCurrentItem() == config.oscaminfo.ip and self.oldIP != value:
+			if not (all(x.isalnum() or x in ".-" for x in value) and any(x.isalpha() for x in value)):  # Not a hostname, so it must be an IP address.
+				try:
+					ip_address(value)
+				except ValueError:
+					footnote = _("IP address is invalid!")
 			self.setFootnote(footnote)
 			self.status = footnote
 
