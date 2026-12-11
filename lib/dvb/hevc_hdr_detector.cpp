@@ -210,6 +210,12 @@ void eHEVCHDRDetector::scheduleResult(int gamma)
 
 void eHEVCHDRDetector::timerExpired()
 {
+	/* Paused PVR playback delivers no data. Closing the tap then stalls the live timeshift recording on Vu+. */
+	if (m_running && !m_bytes_received && m_demux->getSource() < 0)
+	{
+		m_timer->start(ScanTimeoutMs, true);
+		return;
+	}
 	int gamma = m_pending_gamma;
 	if (gamma == eHEVCHDRParser::GammaUnknown)
 		gamma = m_parser.finishPES();
