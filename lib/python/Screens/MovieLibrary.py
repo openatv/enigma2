@@ -294,8 +294,10 @@ class MovieLibraryView:
 		self.refreshTimer = eTimer()
 		self.refreshTimer.callback.append(self.load)
 		screen["libraryActions"] = HelpableActionMap(screen, ["OkCancelActions", "ColorActions", "MoviePlayerActions", "MovieSelectionActions", "InfobarActions", "MovielistSeekActions"], {
-			"ok": (self.openItem, _("Open selected movie or series")),
-			"cancel": (self.back, _("Back")),
+			"ok": screen.keyOkPressed,
+			"OK": (self.keyOk, _("Open selected movie or series / Mark or unmark movie")),
+			"OKLong": (screen.keyOkLong, _("Start or end multi selection")),
+			"cancel": (self.back, _("Back / Clear movie selection")),
 			"red": (screen.abort, _("Exit Movie Selection")),
 			"green": (self.nextPage, _("Next page")),
 			"yellow": (self.search, _("Search")),
@@ -474,8 +476,19 @@ class MovieLibraryView:
 			self.parameters["page"] -= 1
 			self.load()
 
+	def keyOk(self):
+		# Only act on a release that started here and was not a long press.
+		if self.screen.okState == "pressed":
+			if self.list.markedPaths:
+				self.movieActions.toggleMark()
+			else:
+				self.openItem()
+		self.screen.okState = None
+
 	def back(self):
-		if self.history:
+		if self.list.markedPaths:
+			self.movieActions.clearMarks()
+		elif self.history:
 			self.parameters = self.history.pop()
 			self.load()
 		elif self.parameters.get("returnToFolders"):
@@ -594,14 +607,14 @@ class MovieLibraryView:
 			self.load()
 
 	def getMenu(self):
-		choices = [(_("View") + "...", self.screen.selectMovieView), (_("Temporary layout and sorting"), self.movieActions.temporaryView), (_("Virtual collections"), self.screen.folderView.collections), (_("Play queue / playlists"), self.movieActions.queueMenu), (_("Hidden folders"), self.movieActions.hiddenFolders), (_("Settings") + "...", self.screen.configure), (_("Refresh library"), self.load)]
+		choices = [(_("View") + "...", self.screen.selectMovieView), (_("Temporary layout and sorting"), self.movieActions.temporaryView), (_("Virtual collections"), self.screen.folderView.collections), (_("Play queue / playlists"), self.movieActions.queueMenu), (_("Hidden folders"), self.movieActions.hiddenFolders), (_("Refresh library"), self.load)]
 		choices.append((_("Movie maintenance"), self.movieActions.maintenance))
 		if movieLibrary.getProvider() is None and self.parameters.get("view") == "latest":
 			choices.append((_("Update movie folder snapshot"), self.movieActions.scanCatalogue))
 		if not self.physical and self.getCurrentSelection() is not None:
 			choices.append((_("Open selected movie or series"), self.openItem))
 		if self.physical and self.getCurrentSelection() is not None:
-			choices.extend([(_("Mark / unmark movie"), self.movieActions.toggleMark), (_("Select all movies on this page"), self.movieActions.markAll), (_("Clear movie selection"), self.movieActions.clearMarks), (_("Edit movie"), self.movieActions.renameMenu), (_("Move"), partial(self.movieActions.transfer, "move")), (_("Copy"), partial(self.movieActions.transfer, "copy")), (_("Delete"), self.movieActions.delete), (_("Mark as watched"), partial(self.movieActions.setWatched, True)), (_("Mark as unwatched"), partial(self.movieActions.setWatched, False))])
+			choices.extend([(_("Select all movies on this page"), self.movieActions.markAll), (_("Clear movie selection"), self.movieActions.clearMarks), (_("Edit movie"), self.movieActions.renameMenu), (_("Move"), partial(self.movieActions.transfer, "move")), (_("Copy"), partial(self.movieActions.transfer, "copy")), (_("Delete"), self.movieActions.delete), (_("Mark as watched"), partial(self.movieActions.setWatched, True)), (_("Mark as unwatched"), partial(self.movieActions.setWatched, False)), (_("Mark / unmark movie"), self.movieActions.toggleMark)])
 			selected = tuple(item[0] for item in self.movieActions.selectedItems())
 			choices.extend([(_("Play selected movies"), self.movieActions.playSelected), (_("Chapter markers and playback position"), self.movieActions.markers)])
 			if config.movielist.eitMode.value != "off":
