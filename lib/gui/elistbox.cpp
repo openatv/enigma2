@@ -1582,6 +1582,8 @@ void eListbox::moveSelection(int dir, bool key)
 	int maxItems = (m_orientation == orVertical) ? effectiveMaxRows() : m_max_columns;
 	if (m_orientation == orGrid)
 	{
+		if (m_max_rows <= 0 || m_max_columns <= 0)
+			return;
 		maxItems = m_max_rows * m_max_columns;
 	}
 
@@ -1615,8 +1617,8 @@ void eListbox::moveSelection(int dir, bool key)
 	int prevSel = oldSel;
 	int newSel;
 	int pageOffset = (m_page_size > 0 && m_scrollbar_scroll == byLine) ? m_page_size : maxItems;
-	int oldRow = (isGrid && m_max_columns != 0) ? oldSel / m_max_columns : 0;
-	int oldColumn = (isGrid && m_max_columns != 0) ? oldSel % m_max_columns : 0;
+	int oldRow = isGrid ? oldSel / m_max_columns : 0;
+	int oldColumn = isGrid ? oldSel % m_max_columns : 0;
 
 	bool indexChanged = dir > 100;
 	if (indexChanged)
