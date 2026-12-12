@@ -369,7 +369,7 @@ private:
 	void restoreFrameIfNeeded();
 	void queueWindowAnimation(const gAnimationSpec& spec);
 	bool runPendingWindowAnimation();
-	bool queueSelectionTransition(const gAnimationSpec& spec);
+	bool queueSelectionTransition(gAnimationSpec& spec);
 	void queueAnimation(const gOpcode* op);
 	bool runPendingSelectionTransition();
 	void drawBar(const eRect& area, const gBarStyle& bar);

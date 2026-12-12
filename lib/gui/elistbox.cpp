@@ -687,7 +687,7 @@ int eListbox::event(int event, void *data, void *data2)
 			selection.radius = m_style.cornerRadius(1);
 			selection.radiusEdges = m_style.cornerRadiusEdges(1);
 			selection.selectionPixmap = m_style.m_selection;
-			painter.sendListboxAnimation(selection);
+			painter.sendListboxAnimation(std::move(selection));
 			m_selection_animation_sent = dc && dc->supportsListboxAnimations();
 		}
 

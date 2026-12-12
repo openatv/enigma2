@@ -437,7 +437,7 @@ public:
 	void setCompositing(gCompositingData *comp);
 
 	void flush();
-	void startAnimation(const gAnimationSpec &spec);
+	void startAnimation(gAnimationSpec spec);
 	void sendShow(ePoint point, eSize size, int animation = -1, int durationMs = 0);
 	void sendHide(ePoint point, eSize size, int animation = -1, int durationMs = 0);
 	void sendWindowAnimation(bool show, ePoint point, eSize size, int animation, int durationMs, gAnimationToken completion);

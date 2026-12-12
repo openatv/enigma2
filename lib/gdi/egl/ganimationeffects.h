@@ -13,6 +13,7 @@ struct gAnimationFrame;
 
 // Appearance of a moving focus bar, independent of what is moving.
 struct gBarStyle {
+	static constexpr float animationAlpha = 0.82f;
 	gRGB color;
 	std::vector<gRGB> gradient;
 	uint8_t gradient_orientation = 0;

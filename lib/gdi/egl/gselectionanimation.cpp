@@ -126,7 +126,6 @@ void gSelectionAnimation::retarget(gSelectionSpec& spec, unsigned long long now_
 		m_y = wrap_y;
 	}
 
-	m_spec = spec;
 	m_reached = false;
 
 	const float interval_ms = computeIntervalMs(spec, now_us, m_target_us);
@@ -153,6 +152,7 @@ void gSelectionAnimation::retarget(gSelectionSpec& spec, unsigned long long now_
 		eDebug("[e2egl:listbox] target pos=%.1f,%.1f to=%d,%d interval_ms=%.1f velocity=%.3f snapped=%d wrapped=%d landed=%d",
 			m_x, m_y, spec.to.x(), spec.to.y(), interval_ms, m_velocity,
 			snapped ? 1 : 0, spec.wrapped ? 1 : 0, landing ? 1 : 0);
+	m_spec.takeFrom(spec);
 }
 
 gSelectionAnimation::Step gSelectionAnimation::advance(unsigned long long now_us) {

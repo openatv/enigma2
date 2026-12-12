@@ -880,19 +880,20 @@ void gPainter::end()
 		return;
 }
 
-void gPainter::startAnimation(const gAnimationSpec &spec)
+void gPainter::startAnimation(gAnimationSpec spec)
 {
-	// An unsupported DC performs the final state now; the caller keeps its refs.
+	// Complete immediately if the DC cannot run the animation.
 	if (m_dc->islocked() || !m_dc->supportsAnimation(spec.kind))
 	{
 		if (spec.completion)
 			spec.completion->done = true;
 		return;
 	}
+	auto queuedSpec = std::make_unique<gAnimationSpec>(std::move(spec));
 	gOpcode o;
 	o.opcode = gOpcode::startAnimation;
 	o.dc = m_dc.grabRef();
-	o.parm.animationSpec = new gAnimationSpec(spec);
+	o.parm.animationSpec = queuedSpec.release();
 	m_rc->submit(o);
 }
 
@@ -915,15 +916,13 @@ void gPainter::sendWindowAnimation(bool show, ePoint point, eSize size, int anim
 	spec.window.show = show;
 	spec.window.style = animation;
 	spec.window.durationMs = durationMs;
-	startAnimation(spec);
+	startAnimation(std::move(spec));
 }
 
 void gPainter::sendListboxAnimation(gAnimationSelectionSpec selection)
 {
-	gAnimationSpec spec;
-	spec.kind = gAnimationKind::Selection;
-	spec.selection = selection;
-	startAnimation(spec);
+	startAnimation(gAnimationSpec{
+		.kind = gAnimationKind::Selection, .selection = std::move(selection)});
 }
 
 void gPainter::sendListboxAnimationCancel(unsigned long long source)
@@ -932,7 +931,7 @@ void gPainter::sendListboxAnimationCancel(unsigned long long source)
 	spec.kind = gAnimationKind::Selection;
 	spec.selection.cancel = true;
 	spec.selection.source = source;
-	startAnimation(spec);
+	startAnimation(std::move(spec));
 }
 
 gDC::gDC()

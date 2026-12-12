@@ -3555,8 +3555,8 @@ bool gEGLDC::runPendingWindowAnimation() {
 	return true;
 }
 
-bool gEGLDC::queueSelectionTransition(const gAnimationSpec& spec) {
-	const gAnimationSelectionSpec& info = spec.selection;
+bool gEGLDC::queueSelectionTransition(gAnimationSpec& spec) {
+	gAnimationSelectionSpec& info = spec.selection;
 	if (info.cancel) {
 		// Only the sender's spec and gesture; other lists keep theirs.
 		const bool pending = m_selection.hasPending();
@@ -3599,14 +3599,14 @@ bool gEGLDC::queueSelectionTransition(const gAnimationSpec& spec) {
 				selection_spec.from = from;
 				selection_spec.to = to;
 				selection_spec.bar.color = info.backgroundColor;
-				selection_spec.bar.gradient = info.gradientColors;
+				selection_spec.bar.gradient = std::move(info.gradientColors);
 				selection_spec.bar.gradient_orientation = info.gradientOrientation;
 				selection_spec.bar.gradient_alpha_blend = info.gradientAlphaBlend;
 				selection_spec.bar.radius = info.radius;
 				selection_spec.bar.radius_edges = info.radiusEdges;
 				selection_spec.bar.pixmap = info.selectionPixmap;
 				// The newest state wins; the superseded selection still completes.
-				m_selection.queue(selection_spec, spec.completion);
+				m_selection.queue(std::move(selection_spec), spec.completion);
 				return true;
 			}
 		}
@@ -3615,7 +3615,7 @@ bool gEGLDC::queueSelectionTransition(const gAnimationSpec& spec) {
 }
 
 void gEGLDC::queueAnimation(const gOpcode* op) {
-	const gAnimationSpec* spec = op->parm.animationSpec;
+	gAnimationSpec* spec = op->parm.animationSpec;
 	if (!spec)
 		return;
 	if (spec->kind == gAnimationKind::Selection) {
@@ -3634,9 +3634,6 @@ void gEGLDC::drawBar(const eRect& area, const gBarStyle& bar) {
 	if (area.empty())
 		return;
 
-	// Keep the moving focus slightly translucent so the fixed row text remains
-	// readable while the bar passes underneath it.
-	constexpr float animation_alpha = 0.82f;
 	glEnable(GL_BLEND);
 	glBlendFuncSeparate(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA, GL_ONE, GL_ONE_MINUS_SRC_ALPHA);
 
@@ -3648,19 +3645,13 @@ void gEGLDC::drawBar(const eRect& area, const gBarStyle& bar) {
 			const int height = std::min(area.height(), pixmap_size.height());
 			const eRect dest(area.x() + (area.width() - width) / 2, area.y() + (area.height() - height) / 2, width, height);
 			setTextureFiltering(texture, false);
-			m_texture_shader.drawTexture(dest.x(), dest.y(), dest.width(), dest.height(), texture, animation_alpha,
+			m_texture_shader.drawTexture(dest.x(), dest.y(), dest.width(), dest.height(), texture, gBarStyle::animationAlpha,
 				0.0f, 0, 0.0f, 0.0f, (float)width / (float)pixmap_size.width(), (float)height / (float)pixmap_size.height(), false);
 		}
 	} else {
-		gRGB background = bar.color;
-		std::vector<gRGB> gradient = bar.gradient;
-		const unsigned char min_transparency = (unsigned char)((1.0f - animation_alpha) * 255.0f);
-		background.a = std::max(background.a, min_transparency);
-		for (gRGB& color : gradient)
-			color.a = std::max(color.a, min_transparency);
 		m_advanced_shader.drawAdvancedRect(area.x(), area.y(), area.width(), area.height(), bar.radius,
-			bar.radius_edges, gradient, bar.gradient_orientation, true, 0,
-			colorAlpha(background), background);
+			bar.radius_edges, bar.gradient, bar.gradient_orientation, true, 0,
+			colorAlpha(bar.color), bar.color);
 	}
 
 	glDisable(GL_BLEND);
@@ -3736,7 +3727,7 @@ bool gEGLDC::runPendingSelectionTransition() {
 
 	const unsigned long long animation_start_us = e2eglNowUs();
 	const eRect full_frame(0, 0, m_width, m_height);
-	auto animation = std::make_shared<gSelectionAnimation>(spec);
+	auto animation = std::make_shared<gSelectionAnimation>(std::move(spec));
 	const int duration_ms = gSelectionAnimation::durationMs(
 		gSelectionAnimation::distance(from, to), gSelectionAnimation::span(from, to));
 	m_selection.clearRepaint();
