@@ -78,6 +78,7 @@ public:
 	virtual ~gRegion();
 
 	gRegion operator&(const gRegion &r2) const;
+	gRegion operator&(const eRect &clip) const;
 	gRegion operator-(const gRegion &r2) const;
 	gRegion operator|(const gRegion &r2) const;
 	gRegion &operator&=(const gRegion &r2);
