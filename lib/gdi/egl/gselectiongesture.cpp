@@ -31,6 +31,7 @@ void gSelectionGesture::dropPending(unsigned long long source) {
 
 void gSelectionGesture::endCycle() {
 	m_repaint_pending = false;
+	m_scene_paint_started = false;
 	m_bar_erased = false;
 	m_dirty = eRect();
 }
@@ -41,15 +42,16 @@ unsigned int gSelectionGesture::takeBefore() {
 	return texture;
 }
 
-bool gSelectionGesture::takeErase() {
-	if (m_bar_erased || m_damage.empty())
-		return false;
+gSelectionGesture::BarRestore gSelectionGesture::takeErase(unsigned int after) {
+	if (!after || m_bar_erased || m_damage.empty())
+		return {};
 	m_bar_erased = true;
-	return true;
+	return {after, m_damage};
 }
 
 void gSelectionGesture::reset() {
 	m_repaint_pending = false;
+	m_scene_paint_started = false;
 	clearBefore();
 	resetDamage();
 }

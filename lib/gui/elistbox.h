@@ -151,6 +151,35 @@ struct eListboxStyle
 	std::vector<gRGB> m_scrollbarforegroundgradient_colors;
 	std::vector<gRGB> m_scrollbarbackgroundgradient_colors;
 };
+
+// After a viewport or content change the presented frame shows stale rows:
+// no move animates until the next paint, the bar snaps.
+struct eListboxSelectionPaint
+{
+	bool cancel = false;
+	bool move = false;
+	bool stale = false;
+
+	void invalidateGeometry() { cancel = true; move = false; stale = true; }
+	// Cancel already sent (content reset, hide, delete).
+	void cancelled() { cancel = false; move = false; stale = true; }
+	bool mayAnimate() const { return !stale; }
+	eListboxSelectionPaint take()
+	{
+		const auto pending = *this;
+		*this = {};
+		return pending;
+	}
+};
+
+// Must still match at paint time for a queued move to stay valid.
+struct eListboxSelectionGeometry
+{
+	eRect rect;
+	int top = 0, left = 0;
+	eSize size;
+	bool operator==(const eListboxSelectionGeometry&) const = default;
+};
 #endif
 
 class eListbox : public eWidget
@@ -158,7 +187,6 @@ class eListbox : public eWidget
 	void updateScrollBar();
 	eRect itemSelectionRect(int index);
 	eRect selectionRect();
-	void noteSelectionRectChange(const eRect& before);
 
 public:
 	eListbox(eWidget *parent);
@@ -585,19 +613,16 @@ private:
 	bool m_content_changed = false;
 	static unsigned long long newSelectionToken();
 	unsigned long long m_selection_animation_token = newSelectionToken();
-	enum class SelectionAnimation : uint8_t { None, Move, Cancel };
-	SelectionAnimation m_selection_animation = SelectionAnimation::None;
-	// List coordinates; valid while m_selection_animation is Move.
+	eListboxSelectionPaint m_selection_paint;
+	eListboxSelectionGeometry selectionGeometry() { return {selectionRect(), m_top, m_left, size()}; }
+	void noteSelectionGeometryChange(const eListboxSelectionGeometry& before);
+	// List coordinates; valid while m_selection_paint.move.
 	gSelectionMove m_selection_move;
 	bool m_selection_animation_sent = false;
 	// Hide, delete, reset: end the gesture now.
 	void cancelSelectionAnimation();
 	// Keeps a queued cancel.
-	void dropSelectionMove()
-	{
-		if (m_selection_animation == SelectionAnimation::Move)
-			m_selection_animation = SelectionAnimation::None;
-	}
+	void dropSelectionMove() { m_selection_paint.move = false; }
 	unsigned long long m_last_press_us = 0;
 	bool m_enabled_wrap_around = false;
 	bool m_itemwidth_set = false;

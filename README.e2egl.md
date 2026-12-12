@@ -431,7 +431,10 @@ from the first draw of a paint cycle to its flush.
 A repaint without a spec keeps the gesture; without a scene FBO it copies
 only the part of the list it drew. A viewport move, new content, hiding or
 deleting the list cancels its own gesture; a spec from another or a moved
-list starts a new one; a window animation ends it. A row changed by a spec-less repaint shows its old
+list starts a new one; a window animation ends it. After such a cancellation
+the list sends no move until its next paint: the before-frame still shows the
+old rows, so the bar snaps for that cycle. A scroll counts even when the
+selection keeps its place on screen. A row changed by a spec-less repaint shows its old
 content until the bar arrives.
 
 ### Settings
@@ -507,7 +510,13 @@ first calls `gMainDC::setOSDPosition()` and only falls back to
 `/proc/stb/fb/dst_*` or the Amlogic `window_axis` (written as inclusive end
 coordinates) if the DC does not handle it. `gEGLDC` stores the rect in logical
 coordinates, presents the scene into that destination viewport (scaled) and
-reports `getOSDAxis()` as `0 0 <logical width> <logical height>`. With
+reports `getOSDAxis()` as `0 0 <logical width> <logical height>`. It always
+accepts the rect, so the hardware scaler is never programmed as well. The new
+mapping applies once the presented frame can be carried over to it: the
+context is current, a running damage gesture has restored its rows under the
+old viewport, and a complete frame is available. Until then the old mapping
+stays on screen and the render thread retries every 16 ms. After 30
+attempts it applies the mapping without carrying the frame over. With
 `E2EGL_NXPL_SYNC_FB_DST` (gb7252, vuduo4klite) the rect is also written to
 `/proc/stb/fb/dst_*`, scaled to the 720x576 space the driver expects, and
 applied.

@@ -24,6 +24,13 @@ public:
 	bool repaintPending() const { return m_repaint_pending; }
 	void endCycle();
 
+	// Only the first draw sees the complete pre-paint scene.
+	bool needsBeforeCapture() {
+		const bool capture = !m_scene_paint_started && !beforeReady();
+		m_scene_paint_started = true;
+		return capture;
+	}
+
 	// Scene FBO: before-frame from the previous spec flush.
 	void setBefore(unsigned int texture) { m_before_texture = texture; m_before_ready = true; }
 	void clearBefore() { m_before_texture = 0; m_before_ready = false; }
@@ -41,8 +48,12 @@ public:
 	void addDamage(const eRect& rect) { m_damage |= rect; }
 	void noteDirty(const eRect& painted) { m_dirty |= painted & m_bounds; }
 	const eRect& dirty() const { return m_dirty; }
-	// True once per cycle while the bar is in the surface.
-	bool takeErase();
+	// Outlives an aborted gesture until the surface is current again.
+	struct BarRestore {
+		unsigned int texture = 0;
+		eRect damage;
+	};
+	BarRestore takeErase(unsigned int after);
 
 	// Everything but the pending spec.
 	void reset();
@@ -54,6 +65,7 @@ private:
 	gAnimationToken m_pending_completion;
 
 	bool m_repaint_pending = false;
+	bool m_scene_paint_started = false;
 	bool m_before_ready = false;
 	unsigned int m_before_texture = 0;
 

@@ -959,18 +959,27 @@ bool gEGLDC::createFramebufferOutput() {
 }
 #endif
 
-bool gEGLDC::makeCurrent() {
+bool gEGLDC::makeCurrent(bool* alreadyCurrent) {
 	if (!isInitialized() || m_egl_display == EGL_NO_DISPLAY || m_egl_surface == EGL_NO_SURFACE)
 		return false;
 
-	if (eglGetCurrentContext() == m_egl_context)
-		return true;
-
-	if (!eglMakeCurrent(m_egl_display, m_egl_surface, m_egl_surface, m_egl_context)) {
+	const bool current = eglGetCurrentContext() == m_egl_context;
+	if (alreadyCurrent)
+		*alreadyCurrent = current;
+	if (!current && !eglMakeCurrent(m_egl_display, m_egl_surface, m_egl_surface, m_egl_context)) {
 		eDebug("[gEGLDC] eglMakeCurrent failed. EGL error: 0x%x", eglGetError());
 		return false;
 	}
 
+	// Before any draw or capture can reuse the slots.
+	if (m_discard_compact)
+		deleteCompactTextures();
+	if (m_deferred_restore.texture) {
+		const auto restore = m_deferred_restore;
+		m_deferred_restore = {};
+		if (m_preserved_swap && frameTextureSlot(restore.texture))
+			restoreSelectionDamage(restore);
+	}
 	return true;
 }
 
@@ -2274,8 +2283,8 @@ bool gEGLDC::readOSDToBGRA(std::vector<unsigned char>& pixels, int& width, int& 
 	if (!isInitialized() || m_egl_display == EGL_NO_DISPLAY || m_egl_surface == EGL_NO_SURFACE || m_egl_context == EGL_NO_CONTEXT)
 		return false;
 
-	const bool already_current = eglGetCurrentContext() == m_egl_context;
-	if (!already_current && !makeCurrent())
+	bool already_current;
+	if (!makeCurrent(&already_current))
 		return false;
 
 	flushFillBatch();
@@ -2490,6 +2499,13 @@ eRect gEGLDC::clampToScreen(const eRect& rect) const {
 }
 
 void gEGLDC::deleteFrameTextures() {
+	m_deferred_restore = {};
+	// A resize invalidates the capture slots; drop the snapshot without rebinding.
+	if (m_animation_deadline && m_event_animation.scene) {
+		m_scene_animation_old_texture = 0;
+		m_scene_animation_old_valid = false;
+	}
+	m_last_frame_presented = false;
 	// Otherwise the bar stays in the surface.
 	if (selectionDamageGesture() && eglGetCurrentContext() == m_egl_context && m_egl_context != EGL_NO_CONTEXT)
 		eraseSelectionBar();
@@ -3022,14 +3038,23 @@ bool gEGLDC::copyCurrentFrameToTexture(GLuint& texture) {
 	return glGetError() == GL_NO_ERROR;
 }
 
+void gEGLDC::markFullFrame() {
+	m_last_frame_valid = true;
+	// Keep the original crop across repeated OSD moves.
+	m_last_frame_osd = m_frame_texture_surface ? osdDestinationSurface()
+		: eRect(0, 0, m_frame_texture_width, m_frame_texture_height);
+}
+
 void gEGLDC::captureCurrentFrameAsLast() {
 	flushTextBatch();
 	const unsigned long long start_us = e2eglNowUs();
 	m_last_frame_presented = false;
-	m_last_frame_valid = copyCurrentFrameToTexture(m_last_frame_texture);
-	m_frame_stats.capture_us += e2eglNowUs() - start_us;
-	if (m_last_frame_valid)
+	m_last_frame_valid = false;
+	if (copyCurrentFrameToTexture(m_last_frame_texture)) {
+		markFullFrame();
 		++m_frame_stats.frame_captures;
+	}
+	m_frame_stats.capture_us += e2eglNowUs() - start_us;
 }
 
 void gEGLDC::capturePresentedFrame() {
@@ -3229,6 +3254,7 @@ void gEGLDC::drawAnimatedWindowTexture(GLuint texture, const eRect& source, floa
 
 void gEGLDC::deleteCompactTextures()
 {
+	m_discard_compact = false;
 	if (eglGetCurrentContext() == m_egl_context && m_egl_context != EGL_NO_CONTEXT) {
 		if (m_compactOld) glDeleteTextures(1, &m_compactOld);
 		if (m_compactNew) glDeleteTextures(1, &m_compactNew);
@@ -3521,7 +3547,7 @@ bool gEGLDC::runPendingWindowAnimation() {
 	glDisable(GL_BLEND);
 
 	std::swap(m_last_frame_texture, m_animation_frame_texture);
-	m_last_frame_valid = true;
+	markFullFrame();
 	m_frame_stats.draw_us += e2eglNowUs() - animation_final_draw_start_us;
 	flip();
 	if (e2eglTraceGlEnabled())
@@ -3533,7 +3559,10 @@ bool gEGLDC::queueSelectionTransition(const gAnimationSpec& spec) {
 	const gAnimationSelectionSpec& info = spec.selection;
 	if (info.cancel) {
 		// Only the sender's spec and gesture; other lists keep theirs.
+		const bool pending = m_selection.hasPending();
 		m_selection.dropPending(info.source);
+		if (pending && !m_selection.hasPending() && !m_animation_deadline && m_scene_animation_old_valid)
+			finishSceneFramebufferAnimation();
 		if (m_animation_deadline && m_event_animation.is_selection &&
 			gSelectionGesture::cancelEnds(info.source, m_event_animation.selection)) {
 			if (e2eglTraceGlEnabled())
@@ -3659,15 +3688,14 @@ bool gEGLDC::runPendingSelectionTransition() {
 			completionGuard.transfer();
 			return true;
 		}
+		// No valid before-frame; the flush presents the target.
 		finishEventAnimation(false);
+		return false;
 	}
 
 	const bool use_scene_frames = m_scene_animation_old_valid && sceneFramebufferActive();
-	if (!m_last_frame_valid && !use_scene_frames) {
-		if (use_scene_frames)
-			finishSceneFramebufferAnimation();
+	if (!m_last_frame_valid && !use_scene_frames)
 		return false;
-	}
 
 	GLuint old_frame = 0;
 	GLuint new_frame = 0;
@@ -3784,7 +3812,7 @@ bool gEGLDC::runPendingSelectionTransition() {
 		}
 		glDisable(GL_BLEND);
 		std::swap(m_last_frame_texture, m_animation_frame_texture);
-		m_last_frame_valid = true;
+		markFullFrame();
 		m_frame_stats.draw_us += e2eglNowUs() - final_draw_start_us;
 		flip();
 	}
@@ -3810,7 +3838,7 @@ bool gEGLDC::updateSelectionTarget(gSelectionSpec& next, gAnimationToken complet
 	m_selection.clearRepaint();
 	m_event_animation.selection->retarget(next, e2eglNowUs());
 	m_animation_deadline = e2eglNowUs();
-	renderAnimationFrame();
+	renderEventFrame();
 	return true;
 }
 
@@ -3826,7 +3854,7 @@ void gEGLDC::captureSelectionBefore(const char* reason, bool flush) {
 		if (!m_event_animation.selection)
 			return;
 		if (last) {
-			m_last_frame_valid = true;
+			markFullFrame();
 			m_last_frame_presented = false;
 		}
 		m_selection.setBefore(*target);
@@ -3834,6 +3862,8 @@ void gEGLDC::captureSelectionBefore(const char* reason, bool flush) {
 			eDebug("[e2egl:listbox] capture reason=%s target=%s texture=%u flush=%d",
 				reason, last ? "last" : "animation", *target, flush ? 1 : 0);
 	} else {
+		if (last)
+			m_last_frame_valid = m_last_frame_presented = false;
 		m_selection.clearBefore();
 		if (e2eglTraceGlEnabled())
 			eDebug("[e2egl:listbox] capture failed reason=%s flush=%d", reason, flush ? 1 : 0);
@@ -3865,6 +3895,11 @@ GLuint* gEGLDC::frameTextureSlot(GLuint texture) {
 
 // Partial copy; the rest of the texture is kept.
 bool gEGLDC::copyFrameRectToTexture(GLuint& texture, const eRect& rect) {
+	// After a partial write, even a failed one, the slot is no full frame.
+	if (&texture == &m_last_frame_texture) {
+		m_last_frame_valid = false;
+		m_last_frame_presented = false;
+	}
 	if (rect.empty())
 		return true;
 	flushFillBatch();
@@ -3907,13 +3942,18 @@ bool gEGLDC::copyFrameRectToTexture(GLuint& texture, const eRect& rect) {
 
 // Restores the damage from the bar-less after-frame, once per paint cycle.
 void gEGLDC::eraseSelectionBar() {
-	if (!selectionDamageGesture() || !m_event_animation.newFrame || !m_selection.takeErase())
+	if (selectionDamageGesture())
+		restoreSelectionDamage(m_selection.takeErase(m_event_animation.newFrame));
+}
+
+void gEGLDC::restoreSelectionDamage(const gSelectionGesture::BarRestore& restore) {
+	if (!restore.texture)
 		return;
 	flushFillBatch();
 	flushTextBatch();
 	bindWindowFramebuffer();
 	glDisable(GL_SCISSOR_TEST);
-	drawCopiedFrameTexture(m_event_animation.newFrame, m_selection.damage(), m_selection.damage(), 1.0f, false);
+	drawCopiedFrameTexture(restore.texture, restore.damage, restore.damage, 1.0f, false);
 	glDisable(GL_BLEND);
 }
 
@@ -3930,10 +3970,6 @@ bool gEGLDC::updateSelectionDamageTarget(gSelectionSpec& next, gAnimationToken c
 	GLuint* target = m_event_animation.newFrame == m_animation_frame_texture ? &m_last_frame_texture : &m_animation_frame_texture;
 	if (!copyFrameRectToTexture(*target, m_selection.bounds()) || !selectionDamageGesture())
 		return false;
-	if (target == &m_last_frame_texture) {
-		m_last_frame_valid = true;
-		m_last_frame_presented = false;
-	}
 
 	completeAnimation(m_event_animation.completion);
 	m_event_animation.completion = completion;
@@ -3949,7 +3985,7 @@ bool gEGLDC::updateSelectionDamageTarget(gSelectionSpec& next, gAnimationToken c
 			m_selection.damage().x(), m_selection.damage().y(), m_selection.damage().width(), m_selection.damage().height());
 	m_event_animation.selection->retarget(next, e2eglNowUs());
 	m_animation_deadline = e2eglNowUs();
-	renderAnimationFrame();
+	renderEventFrame();
 	return true;
 }
 
@@ -3963,9 +3999,10 @@ bool gEGLDC::startEventAnimation(GLuint oldFrame, GLuint newFrame, bool scene, c
 		return false;
 	if (!scene && !(effect && effect->isSelection() && selectionDamageAllowed()))
 		return false;
+	// Finishing here could delete the frames passed in; exec() prevents overlap.
 	if (m_animation_deadline) {
-		// Finish, not drop: completes its token and scene state.
-		finishEventAnimation(false);
+		eDebug("[e2egl:event-animation] unexpected overlapping start");
+		return false;
 	}
 	m_event_animation.completion = completion;
 	m_event_animation.frames = 0;
@@ -3988,6 +4025,8 @@ bool gEGLDC::startEventAnimation(GLuint oldFrame, GLuint newFrame, bool scene, c
 		m_event_animation.selection->start(m_event_animation.started);
 	m_selection.resetDamage();
 	if (!scene && m_event_animation.selection) {
+		// The old slot predates this move; force an OSD recapture even on abort.
+		m_last_frame_valid = false;
 		const eRect move = m_event_animation.selection->from() | m_event_animation.selection->to();
 		m_selection.beginDamage(
 			gSelectionGesture::boundsFor(m_event_animation.selection->bounds(), move, eRect(0, 0, m_width, m_height)),
@@ -4006,7 +4045,7 @@ bool gEGLDC::startEventAnimation(GLuint oldFrame, GLuint newFrame, bool scene, c
 			scene, style, show, source.x(), source.y(), source.width(), source.height());
 	else
 		eDebug("[e2egl:event-animation] start selection=%d duration_ms=%d scene=%d style=%d show=%d rect=%d,%d %dx%d", m_event_animation.is_selection, durationMs, scene, style, show, source.x(), source.y(), source.width(), source.height());
-	renderAnimationFrame();
+	renderEventFrame();
 	return true;
 #endif
 }
@@ -4049,14 +4088,15 @@ void gEGLDC::abortEventAnimation()
 	m_event_animation.completion.reset();
 	m_event_animation.effect.reset();
 	m_event_animation.selection = nullptr;
+	// No context: defer the GL restore, release gesture and token now.
+	if (!animation.scene && animation.selection)
+		m_deferred_restore = m_selection.takeErase(animation.newFrame);
+	m_discard_compact = animation.compact;
 	m_selection.reset();
-	if (animation.compact && eglGetCurrentContext() == m_egl_context && m_egl_context != EGL_NO_CONTEXT)
-		deleteCompactTextures();
-	// No frame composed: drop the scene snapshot; the next paint restores.
 	m_scene_animation_old_texture = 0;
 	m_scene_animation_old_valid = false;
 	m_last_frame_presented = false;
-	m_frame_restore_pending = true;
+	m_frame_restore_pending = !m_preserved_swap && !animation.scene;
 	const unsigned long long elapsed_us = e2eglNowUs() - animation.started;
 	if (e2eglTraceGlEnabled())
 		eDebug("[e2egl:event-animation] aborted selection=%d frames=%d elapsed_us=%llu queued_opcodes=%d queued_draws=%d first_seen_us=%llu",
@@ -4069,6 +4109,23 @@ void gEGLDC::abortEventAnimation()
 }
 
 void gEGLDC::renderAnimationFrame()
+{
+	std::lock_guard<std::recursive_mutex> lock(m_egl_mutex);
+	const unsigned long long retry_us = m_osd_retry_us.load();
+	if (retry_us) {
+		// Restore under the old viewport before the next frame. gRC may wake for
+		// the retry alone, so keep the gesture's deadline and repaint pause.
+		const unsigned long long now = e2eglNowUs();
+		if (retry_us <= now)
+			applyPendingOSDPosition();
+		const unsigned long long due = m_animation_deadline.load();
+		if (!due || due > now || !eventAnimationCanStep())
+			return;
+	}
+	renderEventFrame();
+}
+
+void gEGLDC::renderEventFrame()
 {
 	std::lock_guard<std::recursive_mutex> lock(m_egl_mutex);
 	if (!m_animation_deadline)
@@ -4610,8 +4667,7 @@ void gEGLDC::exec(const gOpcode* opcode) {
 		refresh();
 	}
 
-	const bool already_current = eglGetCurrentContext() == m_egl_context;
-	if (!already_current && !makeCurrent()) {
+	if (!makeCurrent()) {
 		discardOpcode(opcode);
 		return;
 	}
@@ -4638,18 +4694,20 @@ void gEGLDC::exec(const gOpcode* opcode) {
 	const bool animation_start = opcode->opcode == gOpcode::startAnimation;
 	const bool selection_spec = animation_start && opcode->parm.animationSpec &&
 		opcode->parm.animationSpec->kind == gAnimationKind::Selection;
-	if (m_animation_deadline && ((draws_to_surface && !liveWindowAnimation) || animation_start)) {
-		if (m_event_animation.is_selection && m_event_animation.scene && m_event_animation.selection &&
-			(!animation_start || selection_spec)) {
+	if (m_animation_deadline && animation_start && !selection_spec) {
+		// Before queueWindowAnimation captures, live windows included.
+		finishEventAnimation(false);
+	} else if (m_animation_deadline && ((draws_to_surface && !liveWindowAnimation) || selection_spec)) {
+		if (m_event_animation.is_selection && m_event_animation.scene && m_event_animation.selection) {
 			// Never read a half-painted scene. A before-frame the last flush missed
 			// is captured here, at the first draw.
 			if (draws_to_surface) {
-				if (!m_selection.beforeReady())
+				if (m_selection.needsBeforeCapture())
 					captureSelectionBefore("first-draw-fallback", false);
 				if (m_animation_deadline)
 					m_selection.markRepaint();
 			}
-		} else if (selectionDamageGesture() && (!animation_start || selection_spec)) {
+		} else if (selectionDamageGesture()) {
 			if (draws_to_surface) {
 				eraseSelectionBar();
 				const bool spinner = opcode->opcode == gOpcode::enableSpinner ||
@@ -4785,7 +4843,7 @@ void gEGLDC::exec(const gOpcode* opcode) {
 					else
 						m_event_animation.newFrame = m_compactNew;
 				}
-				renderAnimationFrame();
+				renderEventFrame();
 				gDC::exec(opcode);
 				break;
 			}
@@ -4793,12 +4851,12 @@ void gEGLDC::exec(const gOpcode* opcode) {
 			if (m_pending_window_animation.active && selectionDamageGesture())
 				finishEventAnimation(false);
 			if (!runPendingWindowAnimation() && !runPendingSelectionTransition()) {
-				if (m_selection.repaintPending() && m_event_animation.selection && m_event_animation.scene) {
-					// A spec-less repaint keeps the gesture; only the after-frame changes.
+				if (m_animation_deadline && m_event_animation.selection && m_event_animation.scene) {
+					// Present even an empty flush through the effect; a plain flip shows the final row.
 					m_event_animation.newFrame = m_scene_frame_texture;
 					m_selection.clearRepaint();
 					m_animation_deadline = e2eglNowUs();
-					renderAnimationFrame();
+					renderEventFrame();
 				} else if (m_selection.repaintPending() && selectionDamageGesture()) {
 					// Fold the repainted part of the list into the after-frame.
 					GLuint* after = frameTextureSlot(m_event_animation.newFrame);
@@ -4812,7 +4870,7 @@ void gEGLDC::exec(const gOpcode* opcode) {
 								dirty.x(), dirty.y(), dirty.width(), dirty.height());
 						m_selection.clearRepaint();
 						m_animation_deadline = e2eglNowUs();
-						renderAnimationFrame();
+						renderEventFrame();
 					}
 				} else {
 					if (m_selection.repaintPending())
@@ -4956,6 +5014,8 @@ bool gEGLDC::releaseGraphics(bool releaseClient)
 			eDebug("[gEGLDC] graphics suspend failed; EGL context could not be made current");
 			return false;
 		}
+		if (selectionDamageGesture())
+			finishEventAnimation(false);
 		flushFillBatch();
 		flushTextBatch();
 		m_texture_manager.releaseGLResources();
@@ -5148,37 +5208,101 @@ bool gEGLDC::setOSDPosition(int left, int top, int width, int height)
 		return result;
 
 	std::lock_guard<std::recursive_mutex> lock(m_egl_mutex);
-	const bool old_osd_fullscreen = m_osd_left == 0 && m_osd_top == 0 && m_osd_width == m_width && m_osd_height == m_height;
-	const bool egl_ready = isInitialized() && m_egl_display != EGL_NO_DISPLAY && m_egl_surface != EGL_NO_SURFACE && m_egl_context != EGL_NO_CONTEXT;
-	bool egl_current = false;
+	// Always true: false makes eAVControl also program the hardware scaler.
+	m_osd_pending = eRect(left, top, width, height);
+	m_osd_pending_attempts = 0;
+	applyPendingOSDPosition();
+	return true;
+}
 
-	if (egl_ready) {
-		egl_current = makeCurrent();
-		if (egl_current) {
-			flushTextBatch();
-			// A running event animation samples m_last_frame_texture as its old frame.
-			if (!m_animation_deadline && !sceneFramebufferActive() && old_osd_fullscreen)
-				captureCurrentFrameAsLast();
-		}
-	}
-
-	m_osd_left = left;
-	m_osd_top = top;
-	m_osd_width = width;
-	m_osd_height = height;
+void gEGLDC::setOSDMapping(const eRect& rect)
+{
+	m_osd_left = rect.left();
+	m_osd_top = rect.top();
+	m_osd_width = rect.width();
+	m_osd_height = rect.height();
 #if defined(HAVE_NXPL_EGL) && defined(E2EGL_NXPL_SYNC_FB_DST)
 	e2eglSyncNxplFramebufferDestination(m_osd_left, m_osd_top, m_osd_width, m_osd_height, m_width, m_height);
 #endif
+}
 
-	if (egl_current) {
-		completeAnimation(m_pending_window_animation.completion);
-		m_pending_window_animation.active = false;
-		m_selection.dropPending();
-		invalidateSpinnerBackground();
-		m_frame_restore_pending = false;
+// Remaps once the frame can be carried over (context current, bar restored,
+// complete frame); gRC retries, bounded.
+bool gEGLDC::applyPendingOSDPosition()
+{
+	if (m_osd_pending.empty())
+		return true;
+	static const int max_attempts = 30;
+	const eRect requested = m_osd_pending;
+	const bool egl_ready = isInitialized() && m_egl_display != EGL_NO_DISPLAY && m_egl_surface != EGL_NO_SURFACE && m_egl_context != EGL_NO_CONTEXT;
+	const bool last_attempt = ++m_osd_pending_attempts >= max_attempts;
+	auto finish = [&](const char* how) {
+		m_osd_pending = eRect();
+		m_osd_pending_attempts = 0;
+		m_osd_retry_us = 0;
+		const eRect surface_rect = osdDestinationSurface();
+		eDebug("[gEGLDC] OSD position set%s logical=%d,%d %dx%d surface=%d,%d %dx%d", how,
+			m_osd_left, m_osd_top, m_osd_width, m_osd_height,
+			surface_rect.x(), surface_rect.y(), surface_rect.width(), surface_rect.height());
+		return true;
+	};
+	auto retry = [&](const char* reason) {
+		m_osd_retry_us = e2eglNowUs() + 16000;
+		eDebug("[gEGLDC] OSD position %d,%d %dx%d waits: %s (attempt %d)", requested.x(), requested.y(),
+			requested.width(), requested.height(), reason, m_osd_pending_attempts);
+		return false;
+	};
 
+	bool already_current = false;
+	if (!egl_ready || !makeCurrent(&already_current)) {
+		// Without a surface the mapping applies to the next frame.
+		if (egl_ready && !last_attempt)
+			return retry("no current context");
+		setOSDMapping(requested);
+		m_last_frame_valid = false;
+		return finish(egl_ready ? " without context" : "");
+	}
+
+	flushFillBatch();
+	flushTextBatch();
+	// Restore under the old viewport before remapping.
+	if (selectionDamageGesture())
+		finishEventAnimation(false);
+	const bool old_osd_fullscreen = m_osd_left == 0 && m_osd_top == 0 && m_osd_width == m_width && m_osd_height == m_height;
+	const bool scene_frame = sceneFramebufferActive() && m_scene_frame_valid;
+	if (!scene_frame && !m_animation_deadline &&
+		(old_osd_fullscreen || (m_preserved_swap && !m_last_frame_valid)))
+		captureCurrentFrameAsLast();
+	const bool carried = scene_frame || (m_last_frame_valid && m_last_frame_texture);
+	if (!carried && !last_attempt) {
+		if (!already_current)
+			releaseCurrent();
+		return retry("frame capture failed");
+	}
+
+	float u0 = 0.0f, v0 = 1.0f, u1 = 1.0f, v1 = 0.0f;
+	if (!scene_frame && carried) {
+		u0 = (float)m_last_frame_osd.left() / m_frame_texture_width;
+		u1 = (float)m_last_frame_osd.right() / m_frame_texture_width;
+		v0 = 1.0f - (float)m_last_frame_osd.top() / m_frame_texture_height;
+		v1 = 1.0f - (float)m_last_frame_osd.bottom() / m_frame_texture_height;
+	}
+	setOSDMapping(requested);
+
+	// An abandoned capture must not become the next old frame.
+	if (!m_animation_deadline && (m_pending_window_animation.active || m_selection.hasPending())) {
+		deleteCompactTextures();
+		finishSceneFramebufferAnimation();
+	}
+	completeAnimation(m_pending_window_animation.completion);
+	m_pending_window_animation.active = false;
+	m_selection.dropPending();
+	invalidateSpinnerBackground();
+	m_frame_restore_pending = false;
+
+	if (carried) {
 		bool frame_presented = false;
-		if (sceneFramebufferActive() && m_scene_frame_valid) {
+		if (scene_frame) {
 			frame_presented = presentSceneFramebuffer();
 		} else {
 			bindWindowFramebuffer();
@@ -5186,28 +5310,24 @@ bool gEGLDC::setOSDPosition(int left, int top, int width, int height)
 			glColorMask(GL_TRUE, GL_TRUE, GL_TRUE, GL_TRUE);
 			glClearColor(0.0f, 0.0f, 0.0f, 0.0f);
 			glClear(GL_COLOR_BUFFER_BIT);
-			if (m_last_frame_valid && m_last_frame_texture) {
-				const eRect full_frame(0, 0, m_width, m_height);
-				glDisable(GL_BLEND);
-				m_texture_shader.drawTexture(full_frame.x(), full_frame.y(), full_frame.width(), full_frame.height(),
-					m_last_frame_texture, 1.0f, 0.0f, 0, 0.0f, 1.0f, 1.0f, 0.0f, false);
-				++m_frame_stats.frame_copy_draws;
-				m_frame_stats.frame_copy_pixels += rectPixels(full_frame);
-				frame_presented = true;
-			}
+			const eRect full_frame(0, 0, m_width, m_height);
+			glDisable(GL_BLEND);
+			m_texture_shader.drawTexture(full_frame.x(), full_frame.y(), full_frame.width(), full_frame.height(),
+				m_last_frame_texture, 1.0f, 0.0f, 0, u0, v0, u1, v1, false);
+			++m_frame_stats.frame_copy_draws;
+			m_frame_stats.frame_copy_pixels += rectPixels(full_frame);
+			frame_presented = true;
 		}
-
 		const bool swapped = swapWindowFramebuffer();
 		if (swapped && frame_presented && sceneFramebufferActive())
 			bindSceneFramebuffer();
-		releaseCurrent();
+	} else {
+		// Out of attempts: keep the old picture rather than a cleared screen.
+		m_last_frame_valid = false;
 	}
-
-	const eRect surface_rect = osdDestinationSurface();
-	eDebug("[gEGLDC] OSD position set logical=%d,%d %dx%d surface=%d,%d %dx%d",
-		m_osd_left, m_osd_top, m_osd_width, m_osd_height,
-		surface_rect.x(), surface_rect.y(), surface_rect.width(), surface_rect.height());
-	return true;
+	if (!already_current)
+		releaseCurrent();
+	return finish(carried ? "" : " without carrying the frame over");
 }
 
 gEGLDC::gEGLDC(INativeWindowProvider* window_provider, int width, int height) : gMainDC(), m_fb(nullptr) {
@@ -5440,6 +5560,9 @@ void gEGLDC::cleanupEGL() {
 	m_frame_texture_surface = false;
 	m_frame_texture_scene_scaled = false;
 	m_graphics_suspended = false;
+	m_deferred_restore = {};
+	m_discard_compact = false;
+	m_compactOld = m_compactNew = 0;
 	m_texture_manager.setDisplay(EGL_NO_DISPLAY);
 	gles::version = 0;
 }
@@ -5528,6 +5651,7 @@ void gEGLDC::setResolution(int xres, int yres, int bpp) {
 	if (egl_ready && eglGetCurrentContext() == m_egl_context)
 		unbindContext();
 	if (egl_ready && (surface_size_changed || native_window_must_recreate) && m_egl_surface != EGL_NO_SURFACE) {
+		m_deferred_restore = {};
 		eglDestroySurface(m_egl_display, m_egl_surface);
 		m_egl_surface = EGL_NO_SURFACE;
 	}
@@ -5739,6 +5863,7 @@ void gEGLDC::refresh() {
 	if (eglGetCurrentContext() == m_egl_context)
 		unbindContext();
 	if (m_egl_surface != EGL_NO_SURFACE) {
+		m_deferred_restore = {};
 		eglDestroySurface(m_egl_display, m_egl_surface);
 		m_egl_surface = EGL_NO_SURFACE;
 	}
@@ -5809,8 +5934,8 @@ void gEGLDC::flip() {
 	std::lock_guard<std::recursive_mutex> lock(m_egl_mutex);
 
 	if (isInitialized() && m_egl_display != EGL_NO_DISPLAY && m_egl_surface != EGL_NO_SURFACE) {
-		const bool already_current = eglGetCurrentContext() == m_egl_context;
-		if (!already_current && !makeCurrent())
+		bool already_current;
+		if (!makeCurrent(&already_current))
 			return;
 		if (sceneFramebufferWanted())
 			bindSceneFramebuffer();
