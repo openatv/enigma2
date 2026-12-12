@@ -143,8 +143,6 @@ class Session:
 		return self.doInstantiateDialog(screen, arguments, kwargs, self.desktop)
 
 	def deleteDialog(self, screen):
-		if screen in self.allDialogs:
-			self.allDialogs.remove(screen)
 		screen.hide()
 		screen.doClose()
 

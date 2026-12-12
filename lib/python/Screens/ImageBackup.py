@@ -532,7 +532,7 @@ class ImageBackup(Screen):
 				cmdLines.append(f"\t{self.copyCmd} {backupRoot}etc/image-version {mainDestination}")
 				cmdLines.append("fi")
 				if not recovery:
-					if model in ("dm7405nand", "dms922x"):
+					if model == "dm7405nand" or BoxInfo.getItem("DreamOneTwo"):
 						cmdLines.append(f"{self.touchCmd} {mainDestination}{kernelFile}")
 					elif MultiBoot.canMultiBoot() or mtdKernel.startswith("mmcblk0") or model in ("h8", "h8se", "hzero"):
 						cmdLines.append(f"{self.moveCmd} {workDir}{kernelFile} {mainDestination}")
@@ -540,7 +540,7 @@ class ImageBackup(Screen):
 						cmdLines.append(f"{self.moveCmd} {workDir}vmlinux.gz {mainDestination}{kernelFile}")
 					rootFile = "rootfs.tar.bz2" if smallBoxBackup else (slotInfo.get("rootfile") or BoxInfo.getItem("rootfile"))
 					if rootFile in ("rootfs.tar.bz2", "rootfs-two.tar.bz2", "rootfs-one.tar.bz2"):
-						if model == "dms922x":
+						if BoxInfo.getItem("DreamOneTwo"):
 							cmdLines.append(f"{self.moveCmd} {workDir}rootfs.tar.bz2 {mainDestination}{rootFile}")
 						else:
 							cmdLines.append(f"{self.moveCmd} {workDir}{rootFile} {mainDestination}")
@@ -608,10 +608,9 @@ class ImageBackup(Screen):
 			cmdLines.append(f"{self.echoCmd} 3 > /proc/sys/vm/drop_caches")  # Clear memory caches.
 			cmdLines.append(f"{self.echoCmd} \"{_("Create backup image zip file.")}\"")
 			cmdLines.append(f"ZipName=$Distro-$ImageVersion-{boxName}-backup-`{self.dateCmd} +\"%Y%m%d_%H%M\"`_{name}.zip")
-			cmdLines.append(f"{self.zipCmd} a -r -bt -bd -bso0 {target}/$ZipName {join(mainDestinationRoot, "*")}")
-			cmdLines.append(self.syncCmd)
-			checkFiles = "\" -a \"".join(checkFiles)
-			cmdLines.append(f"if [ -r \"{checkFiles}\" ]; then")
+			# Only zip a complete backup.
+			cmdLines.append(f"if {" && ".join(f"[ -r {quote(x)} ]" for x in checkFiles)} && {self.zipCmd} a -r -bt -bd -bso0 {target}/$ZipName {join(mainDestinationRoot, "*")}; then")
+			cmdLines.append(f"\t{self.syncCmd}")
 			if MultiBoot.canMultiBoot() and not recovery and rootfsSubDir is None:
 				lines = []
 				lines.append(self.separator)
@@ -631,6 +630,7 @@ class ImageBackup(Screen):
 				lines.append(_("To restore the image check the manual or documentation for the receiver."))
 				cmdLines.append(f"\t{self.echoCmd} \"{"\n".join(lines)}\"")
 			cmdLines.append("else")
+			cmdLines.append(f"\t{self.removeCmd} -f {target}/$ZipName")
 			lines = []
 			lines.append(f"{_("Image creation failed!")}")
 			lines.append(f"{_("Possible causes could be:")}")

@@ -2,6 +2,7 @@
 #include <vector>
 #include <csignal>
 #include <fstream>
+#include <map>
 #include <sstream>
 #include <algorithm>
 #include <execinfo.h>
@@ -31,7 +32,15 @@ static const std::string getConfigString(const char* key, const char* defaultVal
 	if (!value.empty())
 		return value;
 
-	return eSimpleConfig::getString(key, defaultValue);
+	// A fatal signal can interrupt a cached getter while it holds the cache lock.
+	std::map<std::string, std::string> values;
+	if (eSimpleConfig::getValues(values))
+	{
+		auto it = values.find(key);
+		if (it != values.end())
+			return it->second;
+	}
+	return defaultValue;
 }
 
 /* get the kernel log aka dmesg */
@@ -395,6 +404,10 @@ void oops(const mcontext_t &context)
 	}
 #elif defined(__arm__)
 	eLog(lvlFatal, "PC: %08lx", (unsigned long)context.arm_pc);
+	eLog(lvlFatal, "LR: %08lx", (unsigned long)context.arm_lr);
+	eLog(lvlFatal, "R0: %08lx R1: %08lx R2: %08lx R3: %08lx",
+		(unsigned long)context.arm_r0, (unsigned long)context.arm_r1,
+		(unsigned long)context.arm_r2, (unsigned long)context.arm_r3);
 	eLog(lvlFatal, "Fault Address: %08lx", (unsigned long)context.fault_address);
 	eLog(lvlFatal, "Error Code:: %lu", (unsigned long)context.error_code);
 #else

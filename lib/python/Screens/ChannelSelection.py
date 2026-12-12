@@ -1707,7 +1707,7 @@ class ChannelContextMenu(Screen):
 	def getCurrentSelectionName(self):
 		cur = self.csel.getCurrentSelection()
 		if cur and cur.valid():
-			name = eServiceCenter.getInstance().info(cur).getName(cur) or ServiceReference(cur).getServiceName() or ""
+			name = ServiceReference(cur).getServiceName()
 			name = name.replace("\xc2\x86", "").replace("\xc2\x87", "")
 			return name
 		return ""

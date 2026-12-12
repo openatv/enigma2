@@ -199,6 +199,7 @@
 		<item level="0" text="LED Standby" description="LED brightness during Standby." indent="1">config.lcd.ledbrightnessstandby</item>
 		<item level="0" text="LED Deep Standby" description="LED brightness during Deep Standby." indent="1">config.lcd.ledbrightnessdeepstandby</item>
 		<item level="0" text="Turn on the power LED" description="Power LED can be turned on or off here." requires="PowerLed" indent="1">config.usage.lcd_powerled</item>
+		<item level="0" text="Blink the power LED while recording" description="Enable blinking of the power LED during recordings." requires="PowerLedRecordingBlink" indent="1">config.usage.powerLEDRecordingBlink</item>
 		<item level="0" text="Turn on the control LED" description="Control LED can be turned on or off here." requires="PowerLed2" indent="1">config.usage.lcd_powerled2</item>
 		<item level="0" text="Power LED State in Standby" description="Power LED state during Standby." requires="StandbyPowerLed" indent="1">config.usage.lcd_standbypowerled</item>
 		<item level="0" text="Power LED State in Deep Standby" description="Power LED state during Deep Standby." requires="SuspendPowerLed" indent="1">config.usage.lcd_deepstandbypowerled</item>

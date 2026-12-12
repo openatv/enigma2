@@ -1,7 +1,7 @@
 from functools import partial
-from os.path import basename, dirname, join, normpath, splitext
+from os.path import basename, dirname, getmtime, join, normpath, splitext
 from re import sub
-from time import time
+from time import monotonic, time
 from twisted.internet import reactor
 from twisted.internet.threads import deferToThreadPool
 
@@ -27,16 +27,23 @@ from Tools.Notifications import AddNotification
 from Tools.Trashcan import TRASHCAN
 
 
+def runningRecordTimer(session, path):
+	def isRecording(timer):
+		recording = normpath(getattr(timer, "Filename", "") or "")
+		return timer.isRunning() and not timer.justplay and (recording in (base, path) or recording.startswith(join(path, "")))
+
+	path = normpath(path)
+	base = splitext(path)[0]
+	return next((x for x in session.nav.RecordTimer.timer_list if isRecording(x)), None)
+
+
 def movieOperationGuard(session, path):
 	path = normpath(path)
 	playing = session.nav.getCurrentlyPlayingServiceReference()
 	if playing is not None and (normpath(playing.getPath()) == path or normpath(playing.getPath()).startswith(join(path, ""))):
 		return _("Stop playback or preview before changing this movie.")
-	base = splitext(path)[0]
-	for timer in session.nav.RecordTimer.timer_list:
-		recording = normpath(getattr(timer, "Filename", "") or "")
-		if timer.isRunning() and not timer.justplay and (recording in (base, path) or recording.startswith(join(path, ""))):
-			return _("The movie is currently being recorded.")
+	if runningRecordTimer(session, path) is not None:
+		return _("The movie is currently being recorded.")
 	return ""
 
 
@@ -247,7 +254,7 @@ class MovieSelectionActions:
 
 	def toggleMark(self):
 		item = self.screen.getCurrentSelection()
-		if self.isMediaItem(item):
+		if getattr(self.screen, "physical", True) and self.isMediaItem(item):
 			path = item[0].getPath()
 			marks = self.screen.list.markedPaths
 			if path in marks:
@@ -332,6 +339,7 @@ class MovieSelectionActions:
 			if any(splitext(x.getPath())[1].lower() in DVD_EXTENSIONS for x in services):
 				self.screen.session.open(MessageBox, _("Open DVD images individually with the DVD player."), type=MessageBox.TYPE_INFO)
 			else:
+				self.clearMarks()
 				self.screen.playServices(services)
 
 	def markers(self):
@@ -395,6 +403,35 @@ class MovieSelectionActions:
 			self.screen.selectMovieLocation(_("Select destination for %d movies") % len(operations), transferDestination)
 
 	def delete(self):
+		def recordingChoice(choice):
+			def deleteWhenReady():
+				if self.screen is None:
+					return
+				try:
+					waiting = any(runningRecordTimer(self.screen.session, x) is not None or time() - getmtime(x) < 5 for x in timers)
+				except OSError as error:
+					self.screen.session.open(MessageBox, str(error), type=MessageBox.TYPE_ERROR)
+					return
+				if waiting:
+					if monotonic() >= deadline:
+						self.screen.session.open(MessageBox, _("The movie file is still being written. Try again later."), type=MessageBox.TYPE_ERROR)
+					else:
+						reactor.callLater(1, deleteWhenReady)
+				else:
+					self.confirmDelete(operations, ask=False)
+
+			if self.screen is None:
+				return
+			action = choice and choice[1]
+			if action == "stop":
+				for timer in set(timers.values()):
+					self.screen.stopTimer(timer)
+				deadline = monotonic() + 30  # Wait until MovieFileBundle accepts the stopped recording.
+				self.screen.showActionFeedback(_("Waiting for recording to stop..."))
+				deleteWhenReady()
+			elif action == "skip":
+				self.confirmDelete([x for x in operations if x["path"] not in timers], ask=False)
+
 		operations = self.operations("delete")
 		if not operations:
 			return
@@ -402,11 +439,21 @@ class MovieSelectionActions:
 		if any(inTrash) and not all(inTrash):
 			self.screen.session.open(MessageBox, _("Select movies inside or outside the trashcan separately."), type=MessageBox.TYPE_INFO)
 			return
-		trash = config.usage.movielist_trashcan.value and not any(inTrash)
+		timers = {x["path"]: timer for x in operations if (timer := runningRecordTimer(self.screen.session, x["path"])) is not None}
+		if timers:
+			choices = [(_("Cancel"), None), (_("Stop recording and delete"), "stop")]
+			if len(timers) < len(operations):
+				choices.append((_("Delete only movies not being recorded"), "skip"))
+			self.screen.session.openWithCallback(recordingChoice, ChoiceBox, title=f"{_("Recording in progress!")}\n{_("%d of %d selected movies are being recorded.") % (len(timers), len(operations))}", list=choices)
+		else:
+			self.confirmDelete(operations)
+
+	def confirmDelete(self, operations, ask=True):
+		trash = config.usage.movielist_trashcan.value and TRASHCAN not in normpath(operations[0]["path"]).split("/")
 		if trash:
 			for operation in operations:
 				operation["action"] = "trash"
-			if not config.usage.movielistTrashcanConfirm.value:
+			if not ask or not config.usage.movielistTrashcanConfirm.value:
 				self.run(operations)
 				return
 		message = (_("Move %d selected movies and their companion files to the trashcan?") if trash else _("Permanently delete %d selected movies and their companion files?")) % len(operations)
@@ -666,6 +713,7 @@ class MovieSelectionActions:
 			title = self.screen.list.movieMetadata.get(path, {}).get("title") or (info.getName(service) if info is not None else basename(path))
 			items.append({"path": path, "title": title})
 		moviePlayQueue.add(items)
+		self.clearMarks()
 		self.screen.showActionFeedback(_("Play queue: %d movies (maximum 1024)") % len(moviePlayQueue.items))
 
 	def queueEdit(self):
