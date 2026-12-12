@@ -1446,7 +1446,7 @@ void eTextPara::realign(int dir, int markedpos, int scrollpos)	// der code hier 
 	if (markedpos > 0xFFFF)
 		markedpos &= 0xFFFF;
 	glyphString::iterator begin(glyphs.begin()), c(glyphs.begin()), end(glyphs.begin()), last;
-	if ((dir == dirLeft || (dir == dirBidi && !hasRtlParagraph)) && markedpos < 0)
+	if ((dir == dirLeft || dir == dirBidi) && !hasRtlParagraph && markedpos < 0)
 		return;
 	while (c != glyphs.end())
 	{
@@ -1468,6 +1468,28 @@ void eTextPara::realign(int dir, int markedpos, int scrollpos)	// der code hier 
 		} while ((end != glyphs.end()) && (!(end->flags&GS_ISFIRST)));
 			// end zeigt jetzt auf begin der naechsten zeile
 
+		// line_begin includes leading (hanging) spaces, shift_begin is where the block text starts.
+		glyphString::iterator line_begin(begin), shift_begin(begin);
+		const bool rtl_line = last->flags & GS_RTL;
+		if (rtl_line && markedpos < 0)
+		{
+			// A wrapped RTL line keeps the space it was broken at, which is visually its first glyph.
+			// Let it hang outside the area, like trailing spaces of LTR lines, instead of pushing
+			// the text (and its first letter) out at the right side.
+			glyphString::iterator nonspace_begin(begin);
+			while (nonspace_begin != nonspace_end && (nonspace_begin->flags & GS_ISSPACE))
+				++nonspace_begin;
+			if (nonspace_begin != begin && nonspace_begin != nonspace_end)
+			{
+				int lead = nonspace_begin->x - begin->x;
+				for (c = begin; c != end; ++c)
+				{
+					c->x -= lead;
+					c->bbox.moveBy(-lead, 0);
+				}
+				begin = nonspace_begin;
+			}
+		}
 		for (c=begin; c!=nonspace_end; ++c)
 		{
 			if (dir == dirBlock && c->flags&GS_FIXED)
@@ -1477,6 +1499,7 @@ void eTextPara::realign(int dir, int markedpos, int scrollpos)	// der code hier 
 				linespace=area.width()-c->x;
 				linelength=0;
 				begin = c;
+				shift_begin = c;
 			}
 			if (c->flags&GS_ISSPACE)
 				numspaces++;
@@ -1562,31 +1585,28 @@ void eTextPara::realign(int dir, int markedpos, int scrollpos)	// der code hier 
 				if (dir==dirCenter)
 					m_offset/=2;
 			}
-			while (begin != end)
+			for (begin = line_begin; begin != end; ++begin)
 			{
 				begin->bbox.moveBy(m_offset,0);
 				begin->x += m_offset;
-				++begin;
 			}
 			break;
 		}
 		case dirBlock:
 		{
-			if (end == glyphs.end())
+			/* The last line, a line without spaces and a line ending with a linefeed are not
+			 * justified, but aligned at the start of the line: left for LTR, right for RTL. */
+			if (end == glyphs.end() || !numspaces || (last->flags & GS_LF))
 			{
-				/* last line, use left alignment */
-				continue;
-			}
-
-			if (!numspaces)
-			{
-				/* no spaces, use left alignment */
-				continue;
-			}
-
-			if (last->flags & GS_LF)
-			{
-				/* line ends with a linefeed, use left alignment */
+				if (rtl_line)
+				{
+					int off = linespace - linelength;
+					for (begin = shift_begin; begin != end; ++begin)
+					{
+						begin->x += off;
+						begin->bbox.moveBy(off, 0);
+					}
+				}
 				continue;
 			}
 
