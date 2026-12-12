@@ -1,7 +1,7 @@
 from functools import partial
-from os.path import basename, dirname, join, normpath, splitext
+from os.path import basename, dirname, getmtime, join, normpath, splitext
 from re import sub
-from time import time
+from time import monotonic, time
 from twisted.internet import reactor
 from twisted.internet.threads import deferToThreadPool
 
@@ -404,11 +404,31 @@ class MovieSelectionActions:
 
 	def delete(self):
 		def recordingChoice(choice):
+			def deleteWhenReady():
+				if self.screen is None:
+					return
+				try:
+					waiting = any(runningRecordTimer(self.screen.session, x) is not None or time() - getmtime(x) < 5 for x in timers)
+				except OSError as error:
+					self.screen.session.open(MessageBox, str(error), type=MessageBox.TYPE_ERROR)
+					return
+				if waiting:
+					if monotonic() >= deadline:
+						self.screen.session.open(MessageBox, _("The movie file is still being written. Try again later."), type=MessageBox.TYPE_ERROR)
+					else:
+						reactor.callLater(1, deleteWhenReady)
+				else:
+					self.confirmDelete(operations, ask=False)
+
+			if self.screen is None:
+				return
 			action = choice and choice[1]
 			if action == "stop":
 				for timer in set(timers.values()):
 					self.screen.stopTimer(timer)
-				self.confirmDelete(operations, ask=False)
+				deadline = monotonic() + 30  # Wait until MovieFileBundle accepts the stopped recording.
+				self.screen.showActionFeedback(_("Waiting for recording to stop..."))
+				deleteWhenReady()
 			elif action == "skip":
 				self.confirmDelete([x for x in operations if x["path"] not in timers], ask=False)
 
