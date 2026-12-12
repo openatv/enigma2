@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: OpenATV Enigma2\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-11 18:41+0000\n"
+"POT-Creation-Date: 2026-12-12 21:01+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -342,6 +342,10 @@ msgstr ""
 
 #, python-format
 msgid "%d of %d feeds completed"
+msgstr ""
+
+#, python-format
+msgid "%d of %d selected movies are being recorded."
 msgstr ""
 
 #, python-format
@@ -971,6 +975,12 @@ msgstr ""
 
 #, python-format
 msgid "A completed task wants to shut down your %s %s. Shutdown now?"
+msgstr ""
+
+msgid "A control word arrived too late, playback cannot be delayed further"
+msgstr ""
+
+msgid "A control word arrived too late, playback is now delayed further"
 msgstr ""
 
 #, python-format
@@ -1621,9 +1631,6 @@ msgid "Age rating"
 msgstr ""
 
 msgid "Aggregate data only"
-msgstr ""
-
-msgid "Aggressive"
 msgstr ""
 
 msgid "Akan"
@@ -2447,7 +2454,7 @@ msgstr ""
 msgid "BSSID"
 msgstr ""
 
-msgid "Back"
+msgid "Back / Clear movie selection"
 msgstr ""
 
 msgid "Back USB"
@@ -3135,6 +3142,9 @@ msgid "CPU speed/cores"
 msgstr ""
 
 msgid "CPU temperature"
+msgstr ""
+
+msgid "CW delay compensation"
 msgstr ""
 
 msgid "CaID: "
@@ -4181,6 +4191,9 @@ msgid "Companion files are shared by multiple media files. Rename or move the va
 msgstr ""
 
 msgid "Compatibility And Emulation"
+msgstr ""
+
+msgid "Compensates for descrambling keys (CW) that arrive too late by delaying playback. 'Automatic' starts at a tenth of a second and raises the delay when a key came too late, up to five seconds. A fixed value delays every channel switch by that much instead. Takes effect with the next channel switch."
 msgstr ""
 
 msgid "Compiled by"
@@ -5597,13 +5610,7 @@ msgstr ""
 msgid "Debug log time format *"
 msgstr ""
 
-msgid "Decoder release strategy"
-msgstr ""
-
 msgid "Decoder start delay"
-msgstr ""
-
-msgid "Decoder start timeout"
 msgstr ""
 
 msgid "Decryption & Parental Control"
@@ -5914,6 +5921,9 @@ msgid "Delete log"
 msgstr ""
 
 msgid "Delete only highlighted file"
+msgstr ""
+
+msgid "Delete only movies not being recorded"
 msgstr ""
 
 msgid "Delete play list entry"
@@ -7112,9 +7122,6 @@ msgstr ""
 msgid "Enable Quad PiP"
 msgstr ""
 
-msgid "Enable SoftCSA"
-msgstr ""
-
 msgid "Enable Swap at startup"
 msgstr ""
 
@@ -8060,6 +8067,9 @@ msgid "Exit File Commander"
 msgstr ""
 
 msgid "Exit Movie Selection"
+msgstr ""
+
+msgid "Exit Movie Selection / Clear movie selection"
 msgstr ""
 
 msgid "Exit Quad Channel Selection"
@@ -9714,9 +9724,6 @@ msgid "Hours Minutes"
 msgstr ""
 
 msgid "Hours Minutes Seconds"
-msgstr ""
-
-msgid "How to release the hardware decoder when switching to software descrambling. 'Quick' releases immediately (faster zapping). 'Normal' performs a clean shutdown first (more stable on some boxes). 'Aggressive' performs a full descrambler reset between encrypted channels."
 msgstr ""
 
 msgid "Http(s) stream start delay"
@@ -11665,9 +11672,6 @@ msgid "Maximum number of days in EPG"
 msgstr ""
 
 msgid "Maximum space used (MB)"
-msgstr ""
-
-msgid "Maximum time to wait for the first descrambling key (CW) before starting the decoder. 'Disabled' starts the decoder immediately without waiting."
 msgstr ""
 
 msgid "Mayotte"
@@ -13819,6 +13823,9 @@ msgid "Open file sort menu"
 msgstr ""
 
 msgid "Open selected movie or series"
+msgstr ""
+
+msgid "Open selected movie or series / Mark or unmark movie"
 msgstr ""
 
 msgid "Open service list and select next service"
@@ -18095,9 +18102,6 @@ msgstr ""
 msgid "Select how the arrow buttons 'UP', 'DOWN', 'LEFT' or 'RIGHT' will act during seek actions."
 msgstr ""
 
-msgid "Select how the descrambled data stream is processed. 'Automatic' uses asynchronous writes (lower CPU usage) with automatic fallback to synchronous if kernel AIO is not supported. 'Synchronous' forces blocking writes (stable, most compatible)."
-msgstr ""
-
 msgid "Select how the number buttons will act during seek actions."
 msgstr ""
 
@@ -18182,7 +18186,7 @@ msgstr ""
 msgid "Select maintenance candidates"
 msgstr ""
 
-msgid "Select movie"
+msgid "Select movie / Mark or unmark movie"
 msgstr ""
 
 msgid "Select movie information or artwork for the receiver display. Small displays fall back to a text layout."
@@ -19700,6 +19704,9 @@ msgstr ""
 msgid "Show CI messages"
 msgstr ""
 
+msgid "Show CW notifications"
+msgstr ""
+
 msgid "Show Capabilities"
 msgstr ""
 
@@ -20417,6 +20424,9 @@ msgid "Shows Plugins Browser. Here you can setup installed Plugin"
 msgstr ""
 
 msgid "Shows a QR code to open the online manual on your phone or PC"
+msgstr ""
+
+msgid "Shows a short message on screen when a descrambling key (CW) arrives too late or does not open the channel. The details are always written to the debug log."
 msgstr ""
 
 msgid "Shows available plugins. Here you can download and install them"
@@ -21230,6 +21240,9 @@ msgstr ""
 msgid "Start or Stop service"
 msgstr ""
 
+msgid "Start or end multi selection"
+msgstr ""
+
 msgid "Start or stop the selected swap"
 msgstr ""
 
@@ -21871,9 +21884,6 @@ msgstr ""
 msgid "Synchronize system time using transponder or Internet."
 msgstr ""
 
-msgid "Synchronous"
-msgstr ""
-
 msgid "Syrian Arab Republic"
 msgstr ""
 
@@ -22350,6 +22360,9 @@ msgid "The complete movie is at the destination, but some source files could not
 msgstr ""
 
 msgid "The continuation recording could not be identified safely. Both recordings have been kept and will not be merged."
+msgstr ""
+
+msgid "The control word received does not open this channel"
 msgstr ""
 
 msgid "The current time shift buffer is no longer available."
@@ -24993,6 +25006,9 @@ msgstr ""
 msgid "Waiting for partition"
 msgstr ""
 
+msgid "Waiting for recording to stop..."
+msgstr ""
+
 msgid "Wake from Shutdown allowed"
 msgstr ""
 
@@ -25407,9 +25423,6 @@ msgid "When enabled, this setting has more weight than 'Preferred tuner'."
 msgstr ""
 
 msgid "When enabled, time shift starts automatically in background after the selected time."
-msgstr ""
-
-msgid "When enabled, turn on the software descrambling of CSA-ALT services."
 msgstr ""
 
 msgid "When enabled, unused time shift buffers are deleted when changing services. When disabled, the buffers are managed as normal. Keeping temporary buffers does not create permanent recordings. Saved recordings are not affected."
