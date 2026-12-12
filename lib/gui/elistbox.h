@@ -3,6 +3,7 @@
 
 #include <lib/gui/ewidget.h>
 #include <lib/gui/elabel.h>
+#include <lib/gdi/ganimation.h>
 #include <connection.h>
 #include <vector>
 
@@ -150,11 +151,42 @@ struct eListboxStyle
 	std::vector<gRGB> m_scrollbarforegroundgradient_colors;
 	std::vector<gRGB> m_scrollbarbackgroundgradient_colors;
 };
+
+// After a viewport or content change the presented frame shows stale rows:
+// no move animates until the next paint, the bar snaps.
+struct eListboxSelectionPaint
+{
+	bool cancel = false;
+	bool move = false;
+	bool stale = false;
+
+	void invalidateGeometry() { cancel = true; move = false; stale = true; }
+	// Cancel already sent (content reset, hide, delete).
+	void cancelled() { cancel = false; move = false; stale = true; }
+	bool mayAnimate() const { return !stale; }
+	eListboxSelectionPaint take()
+	{
+		const auto pending = *this;
+		*this = {};
+		return pending;
+	}
+};
+
+// Must still match at paint time for a queued move to stay valid.
+struct eListboxSelectionGeometry
+{
+	eRect rect;
+	int top = 0, left = 0;
+	eSize size;
+	bool operator==(const eListboxSelectionGeometry&) const = default;
+};
 #endif
 
 class eListbox : public eWidget
 {
 	void updateScrollBar();
+	eRect itemSelectionRect(int index);
+	eRect selectionRect();
 
 public:
 	eListbox(eWidget *parent);
@@ -252,7 +284,7 @@ public:
 	void enableAutoNavigation(bool allow) { allowNativeKeys(allow); }
 
 	int getCurrentIndex() const;
-	void moveSelection(int how);
+	void moveSelection(int dir, bool key = false);
 	void moveSelectionTo(int index);
 	void moveToEnd(); // Deprecated
 	bool atBegin() const;
@@ -260,12 +292,12 @@ public:
 
 	void goTop() { moveSelection(moveTop); }
 	void goBottom() { moveSelection(moveBottom); }
-	void goLineUp() { moveSelection(moveUp); }
-	void goLineDown() { moveSelection(moveDown); }
+	void goLineUp() { moveSelection(moveUp, true); }
+	void goLineDown() { moveSelection(moveDown, true); }
 	void goPageUp() { moveSelection(movePageUp); }
 	void goPageDown() { moveSelection(movePageDown); }
-	void goLeft() { moveSelection(moveLeft); }
-	void goRight() { moveSelection(moveRight); }
+	void goLeft() { moveSelection(moveLeft, true); }
+	void goRight() { moveSelection(moveRight, true); }
 
 	// for future use
 	void goPageLeft() { moveSelection(movePageLeft); }
@@ -579,7 +611,19 @@ private:
 	uint8_t m_scrollbar_mode = showNever;
 	uint8_t m_scrollbar_scroll = byPage;
 	bool m_content_changed = false;
-	bool m_selection_animation_pending = false;
+	static unsigned long long newSelectionToken();
+	unsigned long long m_selection_animation_token = newSelectionToken();
+	eListboxSelectionPaint m_selection_paint;
+	eListboxSelectionGeometry selectionGeometry() { return {selectionRect(), m_top, m_left, size()}; }
+	void noteSelectionGeometryChange(const eListboxSelectionGeometry& before);
+	// List coordinates; valid while m_selection_paint.move.
+	gSelectionMove m_selection_move;
+	bool m_selection_animation_sent = false;
+	// Hide, delete, reset: end the gesture now.
+	void cancelSelectionAnimation();
+	// Keeps a queued cancel.
+	void dropSelectionMove() { m_selection_paint.move = false; }
+	unsigned long long m_last_press_us = 0;
 	bool m_enabled_wrap_around = false;
 	bool m_itemwidth_set = false;
 	bool m_itemheight_set = false;
@@ -611,8 +655,6 @@ private:
 
 	ePoint m_spacing;
 	ePoint m_defined_spacing;
-	eRect m_selection_animation_from;
-	eRect m_selection_animation_to;
 	bool m_spacing_innerOnly;
 	ePtr<iListboxContent> m_content;
 	eSlider *m_scrollbar = nullptr;

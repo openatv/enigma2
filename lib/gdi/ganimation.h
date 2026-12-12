@@ -1,6 +1,8 @@
 #ifndef __lib_gdi_ganimation_h
 #define __lib_gdi_ganimation_h
 
+#include <lib/gdi/erect.h>
+
 // Progress is wall-clock based so frame timing never changes motion, and the clock stays GL-free so non-EGL builds share it.
 
 enum gAnimationEasing {
@@ -12,6 +14,20 @@ enum gAnimationEasing {
 float gAnimationEase(gAnimationEasing easing, float t);
 
 unsigned long long gAnimationNowUs();
+
+struct gSelectionMove {
+	eRect from, to;
+	// The index wrapped past the list end.
+	bool wrapped = false;
+	// Listbox lifetime token and its latest press times.
+	unsigned long long source = 0;
+	unsigned long long press_us = 0;
+	unsigned long long previous_press_us = 0;
+	// Key moves coalesced into this paint, not rows skipped.
+	unsigned int key_presses = 0;
+	// Listbox rect; without a scene FBO every copy stays inside it.
+	eRect bounds;
+};
 
 struct gAnimationState {
 	float t = 1.0f;
