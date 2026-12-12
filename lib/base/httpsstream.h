@@ -29,7 +29,7 @@ class eHttpsStream: public iTsSource, public sigc::trackable, public eThread
 	std::atomic<bool> reconnecting;
 	bool finiteBody;
 	unsigned int reconnectCount;
-	time_t lastReconnect;
+	time_t stableSince;
 
 	int openUrl(const std::string &url, std::string &newurl);
 	bool startReconnect();

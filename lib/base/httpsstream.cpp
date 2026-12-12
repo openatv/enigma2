@@ -25,7 +25,7 @@ eHttpsStream::eHttpsStream()
 	reconnecting = false;
 	finiteBody = false;
 	reconnectCount = 0;
-	lastReconnect = 0;
+	stableSince = -1;
 	if (eSettings::remote_fallback_enabled)
 		startDelay = 500000;
 	else {
@@ -321,6 +321,7 @@ error:
 int eHttpsStream::open(const char *url)
 {
 	streamUrl = url;
+	stableSince = -1;
 	/*
 	 * We're in gui thread context here, and establishing
 	 * a connection might block for up to 10 seconds.
@@ -391,22 +392,27 @@ bool eHttpsStream::startReconnect()
 {
 	if (finiteBody)
 		return false; // The file ended normally, replaying it would loop forever.
-	struct timespec now = {};
-	clock_gettime(CLOCK_MONOTONIC, &now);
-	if (now.tv_sec - lastReconnect >= 60)
-		reconnectCount = 0; // The stream ran stable since the last drop.
 	if (reconnectCount >= 5)
 	{
 		eDebug("[eHttpsStream] Connection lost, giving up after %u reconnects", reconnectCount);
 		return false;
 	}
-	lastReconnect = now.tv_sec;
-	eDebug("[eHttpsStream] Connection lost, reconnect %u/5", ++reconnectCount);
+	// Join the previous worker: CONNECTED is published before it exits.
+	kill();
 	close();
 	partialPktSz = 0;
+	stableSince = -1;
+	++reconnectCount;
+	eDebug("[eHttpsStream] Connection lost, reconnect %u/5", reconnectCount);
 	reconnecting = true;
 	connectionStatus = BUSY;
-	run();
+	if (run() < 0)
+	{
+		reconnecting = false;
+		connectionStatus = FAILED;
+		errno = EIO;
+		return false;
+	}
 	return true;
 }
 
@@ -553,6 +559,18 @@ ssize_t eHttpsStream::read(off_t offset, void *buf, size_t count)
 	}
 	errno = 0;
 	ssize_t ret = httpChunkedRead(buf, count);
+	if (ret > 0)
+	{
+		// Only time with stream data resets the reconnect budget.
+		struct timespec now = {};
+		if (clock_gettime(CLOCK_MONOTONIC, &now) == 0)
+		{
+			if (stableSince < 0)
+				stableSince = now.tv_sec;
+			else if (now.tv_sec - stableSince >= 60)
+				reconnectCount = 0;
+		}
+	}
 	// A held partial packet is no loss, EINTR means stop/zap.
 	if ((ret < 0 || (ret == 0 && !partialPktSz)) && errno != EINTR && startReconnect())
 	{
