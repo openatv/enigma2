@@ -118,7 +118,8 @@ private:
 		else if (valign == alignBottom)
 			flags |= gPainter::RT_VALIGN_BOTTOM;
 
-		if (halign == alignLeft || halign == alignBidi)
+		// alignBidi sets no flag: the text renderer aligns each line by its direction (RT_HALIGN_BIDI).
+		if (halign == alignLeft)
 			flags |= gPainter::RT_HALIGN_LEFT;
 		else if (halign == alignCenter)
 			flags |= gPainter::RT_HALIGN_CENTER;
