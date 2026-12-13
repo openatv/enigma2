@@ -134,6 +134,7 @@ void gSelectionAnimation::retarget(gSelectionSpec& spec, unsigned long long now_
 	m_target_us = now_us;
 
 	const int row = std::max(1, span(spec.from, spec.to));
+	m_configured_velocity = static_cast<float>(row) / rowDurationMs();
 	m_target_x = spec.to.x();
 	m_target_y = spec.to.y();
 	const float distance = std::max(std::abs(m_target_x - m_x), std::abs(m_target_y - m_y));
