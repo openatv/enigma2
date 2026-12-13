@@ -124,7 +124,7 @@ public:
 	void addServiceType(int type);
 	void removeServiceType(int type);
 	void sendCAPMT();
-	int writeCAPMTObject(eSocket *socket, int list_management = -1);
+	int writeCAPMTObject(eSocket *socket, int list_management = -1, int cmd_id = -1);
 	int buildCAPMT(eTable<ProgramMapSection> *ptr);
 	int buildCAPMT(ePtr<eDVBService> &dvbservice);
 	void connectionLost();
