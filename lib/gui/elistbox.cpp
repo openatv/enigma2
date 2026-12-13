@@ -63,7 +63,8 @@ eRect eListbox::itemSelectionRect(int index)
 
 eRect eListbox::selectionRect()
 {
-	if (!m_content || m_selected < 0 || m_selected >= m_content->size())
+	if (!m_content || m_selected < 0 || m_selected >= m_content->size() ||
+		(m_orientation == orGrid && m_max_columns <= 0))
 		return eRect();
 	return itemSelectionRect(m_selected);
 }
