@@ -358,6 +358,18 @@ int eDVBCAHandler::unregisterService(const eServiceReferenceDVB &ref, int adapte
 			{
 				if (!used_demux_slots)  // no more used.. so we remove it
 				{
+					// listen socket clients keep their connection, so tell them the service is gone
+					if (servicetype != 7 && servicetype != 8 && caservice->getCAPMTVersion() >= 0)
+					{
+						for (ePtrList<ePMTClient>::iterator client_it = clients.begin(); client_it != clients.end(); ++client_it)
+						{
+							if (client_it->state() == eSocket::Connection)
+							{
+								eDebug("[eDVBCAHandler] sending CMD_NOT_SELECTED for service %s", caservice->toString().c_str());
+								caservice->writeCAPMTObject(*client_it, LIST_UPDATE, CMD_NOT_SELECTED);
+							}
+						}
+					}
 					delete it->second;
 					services.erase(it);
 
@@ -952,7 +964,7 @@ void eDVBCAService::sendCAPMT()
 	}
 }
 
-int eDVBCAService::writeCAPMTObject(eSocket *socket, int list_management)
+int eDVBCAService::writeCAPMTObject(eSocket *socket, int list_management, int cmd_id)
 {
 	int wp = 0;
 	if (m_capmt[3] & 0x80)
@@ -972,7 +984,23 @@ int eDVBCAService::writeCAPMTObject(eSocket *socket, int list_management)
 		if (list_management >= 0) m_capmt[4] = (unsigned char)list_management;
 	}
 
-	return socket->writeBlock((const char*)m_capmt, wp);
+	if (cmd_id < 0)
+		return socket->writeBlock((const char*)m_capmt, wp);
+
+	unsigned char capmt[sizeof(m_capmt)];
+	int pos = (m_capmt[3] & 0x80) ? 4 + (m_capmt[3] & ~0x80) : 4;
+	memcpy(capmt, m_capmt, wp);
+	int info_length = ((capmt[pos + 4] & 0x0F) << 8) | capmt[pos + 5];
+	if (info_length)
+		capmt[pos + 6] = (unsigned char)cmd_id;
+	for (int i = pos + 6 + info_length; i + 4 < wp;)
+	{
+		int es_info_length = ((capmt[i + 3] & 0x0F) << 8) | capmt[i + 4];
+		if (es_info_length)
+			capmt[i + 5] = (unsigned char)cmd_id;
+		i += 5 + es_info_length;
+	}
+	return socket->writeBlock((const char*)capmt, wp);
 }
 
 eAutoInitPtr<eDVBCAHandler> init_eDVBCAHandler(eAutoInitNumbers::dvb, "CA handler");
