@@ -1238,6 +1238,13 @@ class InformationReceiver(InformationBase):
 		info.append(self.formatLine("P1", _("Build Model"), MODEL))
 		if platform != MODEL:
 			info.append(self.formatLine("P1", _("Platform"), platform))
+		androidInfo = dict(x.split("=", 1) for x in fileReadLines("/run/enigma2/android.txt", default=[], source=MODULE_NAME) if "=" in x)  # Box running from SD or USB with Android on the eMMC.
+		androidModel = androidInfo.get("model", "")
+		if androidModel:
+			androidBrand = androidInfo.get("brand") or androidInfo.get("manufacturer") or ""
+			if androidBrand and not androidModel.lower().startswith(androidBrand.lower()):
+				androidModel = f"{androidBrand} {androidModel}"
+			info.append(self.formatLine("P1", _("Android model"), androidModel))
 		procModel = getBoxProc()
 		if procModel != MODEL:
 			info.append(self.formatLine("P1", _("Proc model"), procModel))
@@ -1340,10 +1347,13 @@ class InformationReceiver(InformationBase):
 			info.append("")
 		info.append(self.formatLine("P1", _("Drivers version"), formatDate(BoxInfo.getItem("driversdate"))))
 		info.append(self.formatLine("P1", _("Kernel version"), BoxInfo.getItem("KernelVersion")))
+		deviceTree = fileReadLine("/proc/device-tree/model", source=MODULE_NAME)
+		if deviceTree:
+			info.append(self.formatLine("P1", _("Device tree"), deviceTree))
 		deviceId = fileReadLine("/proc/device-tree/amlogic-dt-id", source=MODULE_NAME)
 		if deviceId:
 			info.append(self.formatLine("P1", _("Device id"), deviceId))
-		givenId = fileReadLine("/proc/device-tree/le-dt-id", source=MODULE_NAME)
+		givenId = fileReadLine("/proc/device-tree/le-dt-id", source=MODULE_NAME) or fileReadLine("/proc/device-tree/coreelec-dt-id", source=MODULE_NAME)
 		if givenId:
 			info.append(self.formatLine("P1", _("Given device id"), givenId))
 		if BoxInfo.getItem("HiSilicon"):
