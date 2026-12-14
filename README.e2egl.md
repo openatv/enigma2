@@ -434,8 +434,10 @@ deleting the list cancels its own gesture; a spec from another or a moved
 list starts a new one; a window animation ends it. After such a cancellation
 the list sends no move until its next paint: the before-frame still shows the
 old rows, so the bar snaps for that cycle. A scroll counts even when the
-selection keeps its place on screen. A row changed by a spec-less repaint shows its old
-content until the bar arrives.
+selection keeps its place on screen. A draw that overlaps the list and reaches
+past it (a popup, the repaint behind a closing one) ends the gesture and the
+bar snaps for that cycle; a popup entirely inside the list is not detected. A
+row changed by a spec-less repaint shows its old content until the bar arrives.
 
 ### Settings
 
@@ -516,7 +518,9 @@ mapping applies once the presented frame can be carried over to it: the
 context is current, a running damage gesture has restored its rows under the
 old viewport, and a complete frame is available. Until then the old mapping
 stays on screen and the render thread retries every 16 ms. After 30
-attempts it applies the mapping without carrying the frame over. With
+attempts, or at once when no frame can be captured, it applies the mapping
+without carrying the frame over. A newer rect replaces a waiting one without
+restarting the count. With
 `E2EGL_NXPL_SYNC_FB_DST` (gb7252, vuduo4klite) the rect is also written to
 `/proc/stb/fb/dst_*`, scaled to the 720x576 space the driver expects, and
 applied.

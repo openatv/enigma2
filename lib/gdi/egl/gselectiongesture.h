@@ -12,8 +12,8 @@ public:
 	bool hasPending() const { return m_pending; }
 	bool takePending(gSelectionSpec& spec, gAnimationToken& completion);
 	void dropPending();
+	// Source 0 (a cancel without a source) matches any list.
 	void dropPending(unsigned long long source);
-	// A cancel without a source ends any gesture.
 	static bool cancelEnds(unsigned long long source, const gSelectionAnimation* running) {
 		return !source || (running && running->source() == source);
 	}
@@ -22,6 +22,9 @@ public:
 	void markRepaint() { m_repaint_pending = true; }
 	void clearRepaint() { m_repaint_pending = false; }
 	bool repaintPending() const { return m_repaint_pending; }
+	// Another window drew over the list: no gesture for the rest of the cycle.
+	void interruptCycle() { dropPending(); m_interrupted = true; }
+	bool interrupted() const { return m_interrupted; }
 	void endCycle();
 
 	// Only the first draw sees the complete pre-paint scene.
@@ -65,6 +68,7 @@ private:
 	gAnimationToken m_pending_completion;
 
 	bool m_repaint_pending = false;
+	bool m_interrupted = false;
 	bool m_scene_paint_started = false;
 	bool m_before_ready = false;
 	unsigned int m_before_texture = 0;

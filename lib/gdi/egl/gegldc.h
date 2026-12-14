@@ -141,6 +141,7 @@ private:
 	gSelectionGesture m_selection;
 	bool selectionDamageAllowed() const;
 	bool selectionDamageGesture() const;
+	bool selectionCoveredBy(const eRect& clip) const;
 	GLuint* frameTextureSlot(GLuint texture);
 	bool copyFrameRectToTexture(GLuint& texture, const eRect& rect);
 	void eraseSelectionBar();
@@ -446,9 +447,7 @@ public:
 		return animation && osd ? std::min(animation, osd) : animation ? animation : osd;
 	}
 	void renderAnimationFrame() override;
-	bool canStepAnimationBetweenOpcodes() const override {
-		return eventAnimationCanStep() || m_osd_retry_us.load();
-	}
+	bool canStepAnimationBetweenOpcodes() const override;
 	std::string getGraphicsBackend() const override { return "e2egl"; }
 	std::string getGraphicsWindowProvider() const override;
 	std::string getGraphicsAccelerator() const override;

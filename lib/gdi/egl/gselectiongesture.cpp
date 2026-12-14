@@ -25,12 +25,13 @@ void gSelectionGesture::dropPending() {
 }
 
 void gSelectionGesture::dropPending(unsigned long long source) {
-	if (m_pending && m_pending_spec.source == source)
+	if (m_pending && (!source || m_pending_spec.source == source))
 		dropPending();
 }
 
 void gSelectionGesture::endCycle() {
 	m_repaint_pending = false;
+	m_interrupted = false;
 	m_scene_paint_started = false;
 	m_bar_erased = false;
 	m_dirty = eRect();

@@ -3572,6 +3572,9 @@ bool gEGLDC::queueSelectionTransition(const gAnimationSpec& spec) {
 		return true;
 	}
 
+	// The surface is half painted: the list's move snaps this cycle.
+	if (m_selection.interrupted())
+		return false;
 	bool retarget = m_animation_deadline && m_event_animation.is_selection && m_event_animation.selection;
 	// Gestures are per list; without a scene FBO also per list position.
 	if (retarget && (info.source != m_event_animation.selection->source() ||
@@ -3699,6 +3702,7 @@ bool gEGLDC::runPendingSelectionTransition() {
 
 	GLuint old_frame = 0;
 	GLuint new_frame = 0;
+	bool partial = false;
 	if (use_scene_frames) {
 		old_frame = m_last_frame_valid && m_last_frame_presented ? m_last_frame_texture : m_scene_animation_old_texture;
 		new_frame = m_scene_frame_texture;
@@ -3706,7 +3710,7 @@ bool gEGLDC::runPendingSelectionTransition() {
 		const unsigned long long capture_start_us = e2eglNowUs();
 		// A damage gesture only composes inside the listbox.
 		const eRect bounds = spec.bounds.empty() ? eRect() : clampToScreen(spec.bounds | from | to);
-		const bool partial = selectionDamageAllowed() && !bounds.empty();
+		partial = selectionDamageAllowed() && !bounds.empty();
 		const bool captured = partial
 			? copyFrameRectToTexture(m_animation_frame_texture, bounds)
 			: copyCurrentFrameToTexture(m_animation_frame_texture);
@@ -3812,7 +3816,12 @@ bool gEGLDC::runPendingSelectionTransition() {
 		}
 		glDisable(GL_BLEND);
 		std::swap(m_last_frame_texture, m_animation_frame_texture);
-		markFullFrame();
+		// A list-only capture cannot serve full-frame restores.
+		if (partial) {
+			m_last_frame_valid = false;
+			m_last_frame_presented = false;
+		} else
+			markFullFrame();
 		m_frame_stats.draw_us += e2eglNowUs() - final_draw_start_us;
 		flip();
 	}
@@ -3883,6 +3892,16 @@ bool gEGLDC::selectionDamageAllowed() const {
 
 bool gEGLDC::selectionDamageGesture() const {
 	return m_animation_deadline && m_event_animation.selection && !m_event_animation.scene;
+}
+
+// The list clips its own draws to its rect. A draw that overlaps the list and
+// reaches past it is another window (popup, repaint behind a closing one):
+// the before-frame and the bar would cover it.
+bool gEGLDC::selectionCoveredBy(const eRect& clip) const {
+	if (!m_event_animation.selection)
+		return false;
+	const eRect list = clampToScreen(m_event_animation.selection->bounds());
+	return !list.empty() && clip.intersects(list) && (clip & list) != clip;
 }
 
 GLuint* gEGLDC::frameTextureSlot(GLuint texture) {
@@ -4106,6 +4125,15 @@ void gEGLDC::abortEventAnimation()
 	else
 		eDebug("[e2egl:event-animation] aborted selection=%d frames=%d elapsed_us=%llu",
 			animation.is_selection, animation.frames, elapsed_us);
+}
+
+bool gEGLDC::canStepAnimationBetweenOpcodes() const
+{
+	if (eventAnimationCanStep())
+		return true;
+	// Not before the retry is due: gRC would spin on a paused gesture.
+	const unsigned long long retry_us = m_osd_retry_us.load();
+	return retry_us && retry_us <= e2eglNowUs();
 }
 
 void gEGLDC::renderAnimationFrame()
@@ -4698,7 +4726,15 @@ void gEGLDC::exec(const gOpcode* opcode) {
 		// Before queueWindowAnimation captures, live windows included.
 		finishEventAnimation(false);
 	} else if (m_animation_deadline && ((draws_to_surface && !liveWindowAnimation) || selection_spec)) {
-		if (m_event_animation.is_selection && m_event_animation.scene && m_event_animation.selection) {
+		const bool spinner = opcode->opcode == gOpcode::enableSpinner ||
+			opcode->opcode == gOpcode::disableSpinner || opcode->opcode == gOpcode::incrementSpinner;
+		if (draws_to_surface && !spinner && m_event_animation.is_selection &&
+			selectionCoveredBy(m_current_clip.extends)) {
+			if (e2eglTraceGlEnabled())
+				eDebug("[e2egl:listbox] cancel by draw over the list");
+			finishEventAnimation(false);
+			m_selection.interruptCycle();
+		} else if (m_event_animation.is_selection && m_event_animation.scene && m_event_animation.selection) {
 			// Never read a half-painted scene. A before-frame the last flush missed
 			// is captured here, at the first draw.
 			if (draws_to_surface) {
@@ -4710,8 +4746,6 @@ void gEGLDC::exec(const gOpcode* opcode) {
 		} else if (selectionDamageGesture()) {
 			if (draws_to_surface) {
 				eraseSelectionBar();
-				const bool spinner = opcode->opcode == gOpcode::enableSpinner ||
-					opcode->opcode == gOpcode::disableSpinner || opcode->opcode == gOpcode::incrementSpinner;
 				m_selection.noteDirty(spinner ? currentSpinnerRect() : m_current_clip.extends);
 				m_selection.markRepaint();
 			}
@@ -5209,8 +5243,8 @@ bool gEGLDC::setOSDPosition(int left, int top, int width, int height)
 
 	std::lock_guard<std::recursive_mutex> lock(m_egl_mutex);
 	// Always true: false makes eAVControl also program the hardware scaler.
+	// A newer rect replaces a waiting one but keeps its attempt count.
 	m_osd_pending = eRect(left, top, width, height);
-	m_osd_pending_attempts = 0;
 	applyPendingOSDPosition();
 	return true;
 }
@@ -5270,11 +5304,12 @@ bool gEGLDC::applyPendingOSDPosition()
 		finishEventAnimation(false);
 	const bool old_osd_fullscreen = m_osd_left == 0 && m_osd_top == 0 && m_osd_width == m_width && m_osd_height == m_height;
 	const bool scene_frame = sceneFramebufferActive() && m_scene_frame_valid;
-	if (!scene_frame && !m_animation_deadline &&
-		(old_osd_fullscreen || (m_preserved_swap && !m_last_frame_valid)))
+	const bool capturable = !scene_frame && (old_osd_fullscreen || (m_preserved_swap && !m_last_frame_valid));
+	if (capturable && !m_animation_deadline)
 		captureCurrentFrameAsLast();
 	const bool carried = scene_frame || (m_last_frame_valid && m_last_frame_texture);
-	if (!carried && !last_attempt) {
+	// Retry only if a later attempt can capture; otherwise apply now.
+	if (!carried && capturable && !last_attempt) {
 		if (!already_current)
 			releaseCurrent();
 		return retry("frame capture failed");
