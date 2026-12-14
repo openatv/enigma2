@@ -23,6 +23,7 @@
 #include <lib/base/elock.h>
 #include <lib/base/message.h>
 #include <lib/gdi/erect.h>
+#include <lib/gdi/ganimation.h>
 #include <lib/gdi/gpixmap.h>
 #include <lib/gdi/region.h>
 #include <lib/gdi/gfont.h>
@@ -65,8 +66,9 @@ struct gAnimationWindowSpec {
 	int durationMs = 0;
 };
 
-struct gAnimationSelectionSpec {
-	eRect from, to;
+struct gAnimationSelectionSpec : gSelectionMove {
+	// Ends the sender's gesture.
+	bool cancel = false;
 	gRGB backgroundColor;
 	std::vector<gRGB> gradientColors;
 	uint8_t gradientOrientation = 0;
@@ -439,9 +441,8 @@ public:
 	void sendShow(ePoint point, eSize size, int animation = -1, int durationMs = 0);
 	void sendHide(ePoint point, eSize size, int animation = -1, int durationMs = 0);
 	void sendWindowAnimation(bool show, ePoint point, eSize size, int animation, int durationMs, gAnimationToken completion);
-	void sendListboxAnimation(const eRect &from, const eRect &to, const gRGB &backgroundColor,
-		const std::vector<gRGB> &gradientColors, uint8_t gradientOrientation, bool gradientAlphaBlend,
-		int radius, uint8_t radiusEdges, gPixmap *selectionPixmap);
+	void sendListboxAnimation(gAnimationSelectionSpec selection);
+	void sendListboxAnimationCancel(unsigned long long source = 0);
 
 	/* Returns the underlying DC so widgets can query e.g. isHardwareAccelerated()
 	 * at paint time without reaching into private members. */

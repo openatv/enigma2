@@ -34,17 +34,6 @@ public:
 	virtual void compose(gEGLDC& dc, const gAnimationFrame& frame) const = 0;
 };
 
-// Listbox focus move: the bar travels between two rows while the row pixels
-// come from the frame that shows that row selected.
-class SelectionBarEffect : public gAnimationEffect {
-public:
-	eRect from, to;
-	gBarStyle bar;
-	bool isSelection() const override { return true; }
-	gAnimationEasing easing() const override { return gAnimationEasingSmoothStep; }
-	eRect damage() const override { return from | to; }
-	void compose(gEGLDC& dc, const gAnimationFrame& frame) const override;
-};
 
 // Window show/hide from a scene or a captured full frame.
 class WindowEffect : public gAnimationEffect {
