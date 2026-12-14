@@ -500,6 +500,7 @@ class FlashImage(Screen, ProtectedScreen):
 		self.getImageList = None
 		self.downloader = None
 		self.downloadOnly = downloadOnly
+		self.slotCode = None
 		self["header"] = Label(_("Backup Settings"))
 		self["info"] = Label(_("Save settings and EPG data."))
 		self["summary_header"] = StaticText(self["header"].getText())
@@ -536,13 +537,33 @@ class FlashImage(Screen, ProtectedScreen):
 			return 0
 
 	def confirmation(self):
+		def selectFlashSlot(imageDictionary):
+			bootSlots = MultiBoot.getBootSlots()
+			self.getImageListCallback({x: imageDictionary[x] for x in imageDictionary if self.getFlashSlotDevices(bootSlots.get(x, {}))})
+
 		if MultiBoot.canMultiBoot() and not self.downloadOnly:
-			self.getImageList = MultiBoot.getSlotImageList(self.getImageListCallback)
+			self.getImageList = MultiBoot.getSlotImageList(selectFlashSlot)
 		else:
 			self.checkMedia(True)
 
+	def getFlashSlotDevices(self, slotData):
+		# Boot commands such as Android and recovery can have no flash devices.
+		kernel = slotData.get("kernel")
+		device = slotData.get("device")
+		if not isinstance(kernel, str) or not isinstance(device, str):
+			return None
+		try:
+			mtdKernel = kernel if BoxInfo.getItem("HasKexecMultiboot") else kernel.split(sep)[2]
+			mtdRootFS = device if slotData.get("ubi") else device.split(sep)[2]
+		except IndexError:
+			return None
+		return (mtdKernel, mtdRootFS) if mtdKernel and mtdRootFS else None
+
 	def getImageListCallback(self, imageDictionary):
 		self.getImageList = None
+		if not imageDictionary:
+			self.session.openWithCallback(self.keyCancel, MessageBox, _("No suitable MultiBoot slots are available for flashing."), type=MessageBox.TYPE_ERROR, windowTitle=self.getTitle())
+			return
 		currentSlotCode = MultiBoot.getCurrentSlotCode()
 		print("[FlashManager] Current image slot is '%s'." % currentSlotCode)
 		choices = []
@@ -594,7 +615,7 @@ class FlashImage(Screen, ProtectedScreen):
 				return ((devices[0][1] > 500 and (devices[0][0], True)) if devices else mounts and mounts[0][1] > 500 and (mounts[0][0], False)) or (None, None)
 
 			if "backup" not in str(choice) and not self.downloadOnly:
-				if MultiBoot.canMultiBoot():
+				if isinstance(choice, (tuple, list)):
 					self.slotCode = choice[0]
 				if BoxInfo.getItem("distro") in self.imageName:
 					self.session.openWithCallback(self.backupQuestionCallback, MessageBox, _("Do you want to backup settings?"), default=True, timeout=10, windowTitle=self.getTitle())
@@ -843,13 +864,17 @@ class FlashImage(Screen, ProtectedScreen):
 		imageFiles = findImageFiles(self.unzippedImage)
 		if imageFiles:
 			rootSubDir = None
-			bootSlots = MultiBoot.canMultiBoot() and MultiBoot.getBootSlots()
-			if bootSlots:
-				mtdKernel = bootSlots[self.slotCode]["kernel"] if BoxInfo.getItem("HasKexecMultiboot") else bootSlots[self.slotCode]["kernel"].split(sep)[2]
-				mtdRootFS = bootSlots[self.slotCode]["device"] if bootSlots[self.slotCode].get("ubi") else bootSlots[self.slotCode]["device"].split(sep)[2]
-				if MultiBoot.hasRootSubdir(self.slotCode):
-					rootSubDir = bootSlots[self.slotCode]["rootsubdir"]
-					currentSlot = MultiBoot.getCurrentSlotCode()
+			bootSlots = MultiBoot.getBootSlots() if MultiBoot.canMultiBoot() else {}
+			if bootSlots or self.slotCode is not None:
+				# Never fall back to the running image if the selected slot disappeared.
+				slotData = bootSlots.get(self.slotCode, {})
+				devices = self.getFlashSlotDevices(slotData)
+				if not devices:
+					self.session.openWithCallback(self.keyCancel, MessageBox, _("The selected MultiBoot slot is unavailable. Nothing was flashed."), type=MessageBox.TYPE_ERROR, windowTitle=self.getTitle())
+					return
+				mtdKernel, mtdRootFS = devices
+				rootSubDir = slotData.get("rootsubdir")
+				currentSlot = MultiBoot.getCurrentSlotCode()
 			else:
 				mtdKernel = BoxInfo.getItem("mtdkernel")
 				mtdRootFS = BoxInfo.getItem("mtdrootfs")
