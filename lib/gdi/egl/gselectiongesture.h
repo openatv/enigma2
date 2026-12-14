@@ -10,6 +10,7 @@ public:
 	// Newest spec of the cycle, run at flush; a superseded spec completes its token.
 	void queue(gSelectionSpec spec, gAnimationToken completion);
 	bool hasPending() const { return m_pending; }
+	const eRect& pendingBounds() const { return m_pending_spec.bounds; }
 	bool takePending(gSelectionSpec& spec, gAnimationToken& completion);
 	void dropPending();
 	// Source 0 (a cancel without a source) matches any list.

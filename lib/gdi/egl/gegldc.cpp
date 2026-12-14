@@ -3897,10 +3897,8 @@ bool gEGLDC::selectionDamageGesture() const {
 // The list clips its own draws to its rect. A draw that overlaps the list and
 // reaches past it is another window (popup, repaint behind a closing one):
 // the before-frame and the bar would cover it.
-bool gEGLDC::selectionCoveredBy(const eRect& clip) const {
-	if (!m_event_animation.selection)
-		return false;
-	const eRect list = clampToScreen(m_event_animation.selection->bounds());
+bool gEGLDC::selectionCoveredBy(const eRect& bounds, const eRect& clip) const {
+	const eRect list = clampToScreen(bounds);
 	return !list.empty() && clip.intersects(list) && (clip & list) != clip;
 }
 
@@ -4722,14 +4720,22 @@ void gEGLDC::exec(const gOpcode* opcode) {
 	const bool animation_start = opcode->opcode == gOpcode::startAnimation;
 	const bool selection_spec = animation_start && opcode->parm.animationSpec &&
 		opcode->parm.animationSpec->kind == gAnimationKind::Selection;
+	const bool spinner = opcode->opcode == gOpcode::enableSpinner ||
+		opcode->opcode == gOpcode::disableSpinner || opcode->opcode == gOpcode::incrementSpinner;
+	if (!m_animation_deadline && draws_to_surface && !spinner && m_selection.hasPending() &&
+		selectionCoveredBy(m_selection.pendingBounds(), m_current_clip.extends)) {
+		if (e2eglTraceGlEnabled())
+			eDebug("[e2egl:listbox] cancel pending selection by draw over the list");
+		m_selection.interruptCycle();
+		if (m_scene_animation_old_valid && !m_pending_window_animation.active)
+			finishSceneFramebufferAnimation();
+	}
 	if (m_animation_deadline && animation_start && !selection_spec) {
 		// Before queueWindowAnimation captures, live windows included.
 		finishEventAnimation(false);
 	} else if (m_animation_deadline && ((draws_to_surface && !liveWindowAnimation) || selection_spec)) {
-		const bool spinner = opcode->opcode == gOpcode::enableSpinner ||
-			opcode->opcode == gOpcode::disableSpinner || opcode->opcode == gOpcode::incrementSpinner;
-		if (draws_to_surface && !spinner && m_event_animation.is_selection &&
-			selectionCoveredBy(m_current_clip.extends)) {
+		if (draws_to_surface && !spinner && m_event_animation.is_selection && m_event_animation.selection &&
+			selectionCoveredBy(m_event_animation.selection->bounds(), m_current_clip.extends)) {
 			if (e2eglTraceGlEnabled())
 				eDebug("[e2egl:listbox] cancel by draw over the list");
 			finishEventAnimation(false);
