@@ -43,7 +43,7 @@ class QuadPipChannelEntry:
 	def __init__(self, name, idx, ch1, ch2, ch3, ch4):
 		self.name = name
 		self.idx = idx
-		if not BoxInfo.getItem("GTMediaCombo"):
+		if not BoxInfo.getItem("AmlogicSM1"):
 			ch3 = ch4 = ch1
 		self.channel = {"1": ch1, "2": ch2, "3": ch3, "4": ch4}
 
@@ -842,7 +842,7 @@ class QuadPipScreen(Screen, FocusShowHide):
 		self.labelPositionMap["ch4"] = (w / 8 + w / 2, h / 4 - h / 36 + h / 2, w / 4, h18)
 
 		# These Amlogic drivers expose mosaic decoders after the main and PiP devices.
-		self.decoderIdxMap = [None, 2, 3, 4, 5] if BoxInfo.getItem("GTMediaCombo") or BoxInfo.getItem("DreamOneTwo") else [None, 0, 1, 2, 3]
+		self.decoderIdxMap = [None, 2, 3, 4, 5] if BoxInfo.getItem("AmlogicSM1") or BoxInfo.getItem("DreamOneTwo") else [None, 0, 1, 2, 3]
 
 		self.fontSize = {1080: 40, 720: 28, 576: 18}.get(h, 40)
 		# The buttons in one row at the bottom, on a bar inside the focus frame

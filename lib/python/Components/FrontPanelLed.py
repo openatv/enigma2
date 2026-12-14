@@ -4,7 +4,7 @@ from enigma import iRecordableService
 
 from Components.config import ConfigSelection, ConfigSlider, ConfigSubsection, config
 from Components.SystemInfo import BoxInfo
-from Tools.Directories import fileWriteLine
+from Tools.Directories import fileReadLine, fileWriteLine
 
 MODULE_NAME = __name__.split(".")[-1]
 BLINK_DEFAULT = 0x0710FF
@@ -39,17 +39,26 @@ class FrontPanelLed:
 				(0xFFFFFF, _("White")),
 				(0xDD9900, _("Yellow"))
 			]
+			supportedColors = [int(x, 16) for x in fileReadLine("/proc/stb/fp/led_colors", default="", source=MODULE_NAME).split()]
+			if supportedColors:  # The driver lists the only colors the LED can show, e.g. a red and a blue LED.
+				colorNames = dict(ledColors)
+				colorNames[0xFF00FF] = _("Magenta")
+				ledColors = [(x, colorNames[x]) for x in supportedColors if x in colorNames] or ledColors
+			colors = [x[0] for x in ledColors]
 			config.fp = ConfigSubsection()
 			config.fp.led = ConfigSubsection()
 			config.fp.led.default_brightness = ConfigSlider(default=0xFF, increment=25, limits=(0, 0xFF))
-			config.fp.led.default_color = ConfigSelection(default=0xFFFFFF, choices=ledColors)
-			config.fp.led.shutdown_color = ConfigSelection(default=0xFF5500, choices=ledColors)
+			config.fp.led.default_color = ConfigSelection(default=self.selectColor(colors, 0xFFFFFF, 0x0000FF), choices=ledColors)
+			config.fp.led.shutdown_color = ConfigSelection(default=self.selectColor(colors, 0xFF5500, 0xFF0000), choices=ledColors)
 			config.fp.led.standby_brightness = ConfigSlider(default=0x08, increment=8, limits=(0, 0xFF))
-			config.fp.led.standby_color = ConfigSelection(default=0xFFFFFF, choices=ledColors)
+			config.fp.led.standby_color = ConfigSelection(default=self.selectColor(colors, 0xFFFFFF, 0xFF0000), choices=ledColors)
 			config.fp.led.default_brightness.addNotifier(self.onDefaultChanged, initial_call=False)
 			config.fp.led.default_color.addNotifier(self.onDefaultChanged, initial_call=False)
 			config.misc.standbyCounter.addNotifier(self.onStandby, initial_call=False)
 			self.session = None
+
+	def selectColor(self, colors, *preferredColors):  # The first preferred color the LED can show.
+		return next((x for x in preferredColors if x in colors), colors[0])
 
 	def setSession(self, session):
 		if BoxInfo.getItem("LEDColorControl"):

@@ -12,8 +12,8 @@ from Tools.Directories import fileReadLine, fileWriteLine
 MODULE_NAME = __name__.split(".")[-1]
 AMLOGIC = BoxInfo.getItem("AmlogicFamily")
 MACHINEBUILD = BoxInfo.getItem("machinebuild")
-GTMEDIA_COMBO = BoxInfo.getItem("GTMediaCombo")
-DREAM_GTMEDIA = GTMEDIA_COMBO or BoxInfo.getItem("DreamOneTwo")
+AMLOGIC_SM1 = BoxInfo.getItem("AmlogicSM1")
+DREAM_AMLOGIC_SM1 = AMLOGIC_SM1 or BoxInfo.getItem("DreamOneTwo")
 
 config.av = ConfigSubsection()
 config.av.edid_override = ConfigYesNo(default=False)
@@ -324,11 +324,11 @@ def InitAVSwitch():
 	else:
 		config.av.bypass_edid_checking = ConfigNothing()
 	colorspace = fileReadLine("/proc/stb/video/hdmi_colorspace", default=None, source=MODULE_NAME)
-	colorspace = colorspace.split() if colorspace else GTMEDIA_COMBO
+	colorspace = colorspace.split() if colorspace else AMLOGIC_SM1
 	BoxInfo.setItem("havecolorspace", colorspace)
 	if colorspace:
 		def setHDMIColorspace(configElement):
-			if GTMEDIA_COMBO:
+			if AMLOGIC_SM1:
 				eAVControl.getInstance().setHDMIColorspace(configElement.value)
 			else:
 				fileWriteLine("/proc/stb/video/hdmi_colorspace", configElement.value, source=MODULE_NAME)
@@ -409,11 +409,11 @@ def InitAVSwitch():
 	else:
 		config.av.boxmode = ConfigNothing()
 	colorDepth = fileReadLine("/proc/stb/video/hdmi_colordepth", default=None, source=MODULE_NAME)
-	colorDepth = colorDepth.split() if colorDepth else DREAM_GTMEDIA
+	colorDepth = colorDepth.split() if colorDepth else DREAM_AMLOGIC_SM1
 	BoxInfo.setItem("havehdmicolordepth", colorDepth)
 	if colorDepth:
 		def setColorDepth(configElement):
-			if DREAM_GTMEDIA:
+			if DREAM_AMLOGIC_SM1:
 				eAVControl.getInstance().setHDMIColordepth(configElement.value)
 			else:
 				fileWriteLine("/proc/stb/video/hdmi_colordepth", configElement.value, source=MODULE_NAME)
@@ -628,10 +628,10 @@ def InitAVSwitch():
 	else:
 		config.av.autovolume = ConfigNothing()
 	def setAudioMode(mode, value):
-		path = join("/var/run", f"gtx-audio-{mode}") if GTMEDIA_COMBO else join("/proc/stb/audio", mode)
+		path = join("/var/run", f"gtx-audio-{mode}") if AMLOGIC_SM1 else join("/proc/stb/audio", mode)
 		fileWriteLine(path, value, source=MODULE_NAME)
 
-	if GTMEDIA_COMBO:
+	if AMLOGIC_SM1:
 		def setHdmiAudioEnabled(configElement):
 			eAVControl.getInstance().setHdmiAudioEnabled(configElement.value)
 
@@ -661,7 +661,7 @@ def InitAVSwitch():
 	BoxInfo.setItem("CanDownmixAC3", downmixAC3)
 	if downmixAC3:
 		def setAC3Downmix(configElement):
-			if GTMEDIA_COMBO:
+			if AMLOGIC_SM1:
 				setAudioMode("ac3", "downmix" if configElement.value else "passthrough")
 			elif AMLOGIC:
 				fileWriteLine("/sys/class/audiodsp/digital_raw", configElement.value, source=MODULE_NAME)
@@ -698,7 +698,7 @@ def InitAVSwitch():
 		config.av.downmix_ac3 = ConfigNothing()
 	AC3plusTranscode = fileReadLine("/proc/stb/audio/ac3plus_choices", default=None, source=MODULE_NAME)
 	AC3plusTranscode = AC3plusTranscode.split() if AC3plusTranscode else False
-	if not AC3plusTranscode and DREAM_GTMEDIA:
+	if not AC3plusTranscode and DREAM_AMLOGIC_SM1:
 		AC3plusTranscode = ["downmix", "passthrough", "hdmi_best", "force_ac3"]
 	BoxInfo.setItem("CanAC3plusTranscode", AC3plusTranscode)
 	if AC3plusTranscode:
@@ -721,7 +721,7 @@ def InitAVSwitch():
 					("multichannel", _("Convert to multi-channel PCM")),
 					("force_dts", _("Convert to DTS"))
 				]
-		elif DREAM_GTMEDIA:
+		elif DREAM_AMLOGIC_SM1:
 			choiceList = [
 					("hdmi_best", _("Use best / Controlled by HDMI")),
 					("passthrough", _("Pass-through")),
@@ -737,7 +737,7 @@ def InitAVSwitch():
 		default = "force_ac3" if "force_ac3" in [x[0] for x in choiceList] else choiceList[0][0]
 		config.av.transcodeac3plus = ConfigSelection(default=default, choices=choiceList)
 		config.av.transcodeac3plus.addNotifier(setAC3plusTranscode)
-	AC4 = DREAM_GTMEDIA
+	AC4 = DREAM_AMLOGIC_SM1
 	BoxInfo.setItem("CanAC4", AC4)
 	if AC4:
 		def setAC4(configElement):
@@ -753,9 +753,9 @@ def InitAVSwitch():
 		config.av.ac4 = ConfigNothing()
 	dtsHD = fileReadLine("/proc/stb/audio/dtshd_choices", default=None, source=MODULE_NAME)
 	dtsHD = dtsHD.split() if dtsHD else False
-	if not dtsHD and DREAM_GTMEDIA:
+	if not dtsHD and DREAM_AMLOGIC_SM1:
 		dtsHD = ["downmix", "passthrough", "hdmi_best"]
-	if GTMEDIA_COMBO and "dts_core" not in dtsHD:
+	if AMLOGIC_SM1 and "dts_core" not in dtsHD:
 		dtsHD.append("dts_core")
 	BoxInfo.setItem("CanDTSHD", dtsHD)
 	if dtsHD:
@@ -768,7 +768,7 @@ def InitAVSwitch():
 				("use_hdmi_caps", _("Controlled by HDMI")),
 				("force_dts", _("Convert to DTS"))
 			]
-		elif DREAM_GTMEDIA:
+		elif DREAM_AMLOGIC_SM1:
 			default = "downmix"
 			choiceList = [
 				("hdmi_best", _("Use best / Controlled by HDMI")),
@@ -785,14 +785,14 @@ def InitAVSwitch():
 				("multichannel", _("Convert to multi-channel PCM")),
 				("hdmi_best", _("Use best / Controlled by HDMI"))
 			]
-		if GTMEDIA_COMBO:
+		if AMLOGIC_SM1:
 			choiceList.insert(2, ("dts_core", _("DTS Digital Surround (DTS Core)")))
 		choiceList = [x for x in choiceList if x[0] in dtsHD] or choiceList  # Only offer modes the driver reports.
 		if default not in [x[0] for x in choiceList]:
 			default = choiceList[0][0]
 		config.av.dtshd = ConfigSelection(default=default, choices=choiceList)
 		config.av.dtshd.addNotifier(setDTSHD)
-	if DREAM_GTMEDIA:
+	if DREAM_AMLOGIC_SM1:
 		def setTrueHD(configElement):
 			setAudioMode("truehd", configElement.value)
 
@@ -885,7 +885,7 @@ def InitAVSwitch():
 		print(f"[AVSwitch] aactranscodeChoices choices={aactranscodeChoices}, default={default}.")
 	else:
 		aacTranscode = False
-	if not aacTranscode and DREAM_GTMEDIA:
+	if not aacTranscode and DREAM_AMLOGIC_SM1:
 		aacTranscode = [("off", _("Off")), ("force_ac3", _("Convert to AC3"))]
 		default = "off"
 	BoxInfo.setItem("CanAACTranscode", aacTranscode)
@@ -1296,7 +1296,7 @@ class AVSwitchBase:
 			mode24 = mode60
 			if force == 50:
 				mode24 = mode50
-		if not (GTMEDIA_COMBO and force is None and config.av.autores.value == "disabled" and self.matchFrameRate(port, mode, rate, eAVControl.getInstance().getFrameRate(0))):
+		if not (AMLOGIC_SM1 and force is None and config.av.autores.value == "disabled" and self.matchFrameRate(port, mode, rate, eAVControl.getInstance().getFrameRate(0))):
 			eAVControl.getInstance().setVideoModeMulti(mode50, mode60, mode24, 1)
 		if eAVControl.getInstance().hasVideoAxis():
 			limits = [int(x) for x in eAVControl.getInstance().getVideoAxis(mode).split()]
