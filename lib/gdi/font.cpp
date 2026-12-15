@@ -1172,9 +1172,12 @@ void eTextPara::blit(gDC &dc, const ePoint &offset, const gRGB &cbackground, con
 	__u16 *lookup16;
 	gColor *lookup8;
 
-	gRegion sarea(eRect(0, 0, surface->x, surface->y));
-	gRegion clip = dc.getClip() & sarea;
-	clip &= eRect(area.left() + offset.x(), area.top() + offset.y(), area.width(), area.height()+(current_face->size->metrics.ascender>>6));
+	const eRect textBounds(area.left() + offset.x(), area.top() + offset.y(),
+		area.width(), area.height() + (current_face->size->metrics.ascender >> 6));
+	gRegion& clip = dc.m_text_clip;
+	clip.intersect(dc.getClip(), eRect(0, 0, surface->x, surface->y) & textBounds);
+	if (clip.rects.empty())
+		return;
 
 	int buffer_stride=surface->stride;
 

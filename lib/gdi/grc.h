@@ -452,6 +452,10 @@ public:
 class gDC : public iObject
 {
 	DECLARE_REF(gDC);
+	friend class eTextPara;
+
+	// Glyph rendering consumes this clip synchronously during a text blit.
+	gRegion m_text_clip;
 
 protected:
 	ePtr<gPixmap> m_pixmap;
