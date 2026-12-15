@@ -238,6 +238,20 @@ AS_CASE(["$MACHINEBUILD"],
 	[pulse4kmini|ustym4kpro],
 		[AC_DEFINE(LCD_DETECTED_YES, 1, [Define to force display detection])])
 
+# Display brightness defaults per machine build: standby, maximum and default brightness.
+AS_CASE(["$MACHINEBUILD"],
+	[dm900|dm920],
+		[AC_DEFINE(LCD_STANDBY_BRIGHTNESS, 4, [Default display brightness in standby])
+		AC_DEFINE(LCD_DEFAULT_BRIGHTNESS, 8, [Default display brightness])],
+	[e4hdultra|protek4k],
+		[AC_DEFINE(LCD_STANDBY_BRIGHTNESS, 4, [Default display brightness in standby])],
+	[spycat4kmini|osmega],
+		[AC_DEFINE(LCD_STANDBY_BRIGHTNESS, 10, [Default display brightness in standby])
+		AC_DEFINE(LCD_DEFAULT_BRIGHTNESS, 10, [Default display brightness])],
+	[novatwin|novacombo|zgemmas2s|zgemmash1|zgemmash2|zgemmass|zgemmahs|zgemmah2s|zgemmah2h|spycat],
+		[AC_DEFINE(LCD_MAX_BRIGHTNESS, 4, [Maximum display brightness])
+		AC_DEFINE(LCD_DEFAULT_BRIGHTNESS, 4, [Default display brightness])])
+
 AS_IF([test "$BOXTYPE" == "dreamone"],[AC_DEFINE(HWDREAMONE, 1,[dreamone])])
 AS_IF([test "$BOXTYPE" == "dreamtwo"],[AC_DEFINE(HWDREAMTWO, 1,[dreamtwo])])
 AS_IF([test "$BOXTYPE" == "dm8000"],[AC_DEFINE(HWDM8000, 1,[dm8000])])
