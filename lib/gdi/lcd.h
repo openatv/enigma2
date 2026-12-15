@@ -44,7 +44,13 @@ public:
 	virtual int lock();
 	virtual void unlock();
 	virtual int islocked() { return locked; };
+#if defined(LCD_DETECTED_NO)
+	virtual bool detected() { return false; };
+#elif defined(LCD_DETECTED_YES)
+	virtual bool detected() { return true; };
+#else
 	virtual bool detected() { return lcdfd >= 0; };
+#endif
 	virtual int setLCDContrast(int contrast) = 0;
 	virtual int setLCDBrightness(int brightness) = 0;
 	virtual int setLED(int value, int option) = 0;
