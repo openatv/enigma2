@@ -1246,13 +1246,6 @@ class InformationReceiver(InformationBase):
 		info.append(self.formatLine("P1", _("Build Model"), MODEL))
 		if platform != MODEL:
 			info.append(self.formatLine("P1", _("Platform"), platform))
-		androidInfo = dict(x.split("=", 1) for x in fileReadLines("/run/enigma2/android.txt", default=[], source=MODULE_NAME) if "=" in x)  # Box running from SD or USB with Android on the eMMC.
-		androidModel = androidInfo.get("model", "")
-		if androidModel:
-			androidBrand = androidInfo.get("brand") or androidInfo.get("manufacturer") or ""
-			if androidBrand and not androidModel.lower().startswith(androidBrand.lower()):
-				androidModel = f"{androidBrand} {androidModel}"
-			info.append(self.formatLine("P1", _("Android model"), androidModel))
 		procModel = getBoxProc()
 		if procModel != MODEL:
 			info.append(self.formatLine("P1", _("Proc model"), procModel))
