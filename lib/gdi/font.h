@@ -3,6 +3,7 @@
 
 #ifndef SWIG
 
+#include <array>
 #include <cstdint>
 #include <ft2build.h>
 #include FT_FREETYPE_H
@@ -40,12 +41,21 @@ class fontRenderClass
 	friend class Font;
 	friend class eTextPara;
 	fbClass *fb = nullptr;
+	enum class FontRole { Primary, Replacement, Fallback };
+	struct CachedFont
+	{
+		ePtr<Font> font;
+		FontRole role = FontRole::Primary;
+	};
 	struct fontListEntry
 	{
 		std::string filename, face;
 		int scale; // 100 is 1:1
 		int renderflags;
 		hb_font_t *shapingFont = nullptr;
+		// Limit retained wrappers and discard them with this registration.
+		std::array<CachedFont, 8> fonts;
+		size_t nextFont = 0;
 		~fontListEntry();
 	};
 
@@ -56,7 +66,7 @@ class fontRenderClass
 	FT_Stroker stroker;
 	int strokerRadius;
 
-	int getFaceProperties(const std::string &face, FTC_FaceID &id, int &renderflags);
+	int getFontLocked(ePtr<Font> &result, std::string_view face, int size, int tabwidth, int pointWidth, FontRole role);
 	FT_Error getGlyphBitmap(FTC_Image_Desc *font, FT_UInt glyph_index, FTC_SBit *sbit);
 	FT_Error getGlyphImage(FTC_Image_Desc *font, FT_UInt glyph_index, FT_Glyph *glyph, FT_Glyph *borderglyph, int bordersize);
 	static fontRenderClass *instance;
@@ -85,7 +95,7 @@ public:
 	std::string AddFont(const std::string &filename, const std::string &name, int scale, int renderflags = 0);
 	void ClearFonts();
 	FT_Error FTC_Face_Requester(FTC_FaceID face_id, FT_Face *aface);
-	int getFont(ePtr<Font> &font, const std::string &face, int size, int tabwidth = -1);
+	int getFont(ePtr<Font> &result, std::string_view face, int size, int tabwidth = -1, int pointWidth = 0);
 	std::vector<std::string> getFontFaces();
 	fontRenderClass();
 	~fontRenderClass();
@@ -174,6 +184,7 @@ class eTextPara : public iObject
 	int appendGlyph(Font *current_font, FT_Face current_face, FT_UInt glyphIndex, int flags, int rflags, int border, bool last,
 					bool activate_newcolor, unsigned long newcolor, const PositionedGlyph *position = nullptr);
 	void newLine(int flags);
+	// The caller holds ftlock.
 	void setFont(Font *font, Font *replacement_font, Font *fallback_font);
 	void calc_bbox();
 
@@ -188,6 +199,7 @@ public:
 
 	static void setReplacementFont(std::string font) { replacement_facename = font; }
 	static void forceReplacementGlyph(int unicode) { forced_replaces.insert(unicode); }
+	static void clearForcedReplacementGlyphs() { forced_replaces.clear(); }
 
 	static void setFallbackFont(std::string font) { fallback_facename = font; }
 
@@ -266,20 +278,17 @@ class Font : public iObject
 	DECLARE_REF(Font);
 
 public:
-	FTC_ScalerRec scaler;
-	FTC_Image_Desc font;
+	// The dimensions and render flags are fixed when the wrapper is created.
+	FTC_ScalerRec scaler{};
+	FTC_Image_Desc font{};
 	fontRenderClass *renderer;
 	hb_font_t *getShapingFont(FT_Face face);
 	FT_UInt getCharIndex(unsigned int codepoint);
 	int getGlyphAdvance(FT_Face face, FT_UInt glyphIndex);
 	FT_Error getGlyphBitmap(FT_UInt glyph_index, FTC_SBit *sbit);
 	FT_Error getGlyphImage(FT_UInt glyph_index, FT_Glyph *glyph, FT_Glyph *borderglyph, int bordersize);
-	FT_Face face;
-	FT_Size size;
-
 	int tabwidth;
-	int height;
-	Font(fontRenderClass *render, FTC_FaceID faceid, int isize, int tabwidth, int renderflags);
+	Font(fontRenderClass *render, FTC_FaceID faceid, int width, int height, int tabwidth, int renderflags);
 	virtual ~Font();
 };
 
