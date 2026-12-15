@@ -230,6 +230,14 @@ AM_CONDITIONAL(HAVE_GRAUTEC70X0, test "$BOXTYPE" == dm7020hd -o "$BOXTYPE" == dm
 AM_CONDITIONAL(LCD_FRAMEBUFFER_MODE, test "$BOXTYPE" == et8500 -o "$BOXTYPE" == et8500s -o "$BOXTYPE" == 8100s)
 
 AS_IF([test "$MACHINEBUILD" == "beyonwizt2"],[AC_DEFINE(HWBEYONWIZT2, 1,[beyonwizt2])])
+
+# Display detection override per machine build: LCD_DETECTED_NO forces no display, LCD_DETECTED_YES forces a display.
+AS_CASE(["$MACHINEBUILD"],
+	[gbx34k|force4|viperslim|lunix|lunix4k|purehdse|vipert2c|evoslimse|evoslimt2c|valalinux|tmtwin4k|tmnanom3|mbmicrov2|revo4k|force3uhd|force2nano|evoslim|ultrabox|novaip|dm520|dm525|purehd|mutant11|xpeedlxpro|zgemmai55|sf98|et7x00mini|xpeedlxcs2|xpeedlxcc|e4hd|e4hdhybrid|mbmicro|beyonwizt2|dynaspark|gb800se|gb800solo|gb800seplus|gbultrase|gbipbox|tmsingle|tmnano2super|iqonios300hd|iqonios300hdv2|optimussos1plus|optimussos1|vusolo|et4x00|et5x00|et6x00|et7000|et7100|gbx1|gbx2|gbx3|gbx3h],
+		[AC_DEFINE(LCD_DETECTED_NO, 1, [Define to force no display detection])],
+	[pulse4kmini|ustym4kpro],
+		[AC_DEFINE(LCD_DETECTED_YES, 1, [Define to force display detection])])
+
 AS_IF([test "$BOXTYPE" == "dreamone"],[AC_DEFINE(HWDREAMONE, 1,[dreamone])])
 AS_IF([test "$BOXTYPE" == "dreamtwo"],[AC_DEFINE(HWDREAMTWO, 1,[dreamtwo])])
 AS_IF([test "$BOXTYPE" == "dm8000"],[AC_DEFINE(HWDM8000, 1,[dm8000])])
