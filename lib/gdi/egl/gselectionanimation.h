@@ -2,12 +2,22 @@
 #define __lib_gdi_egl_gselectionanimation_h
 
 #include <lib/gdi/egl/ganimationeffects.h>
+#include <utility>
 
 class gEGLDC;
 struct gAnimationFrame;
 
 struct gSelectionSpec : gSelectionMove {
 	gBarStyle bar;
+
+	// ePtr has copy-only assignment. Transfer the vector separately so the
+	// generated copy assignment only handles the fixed-size fields and pixmap.
+	void takeFrom(gSelectionSpec& other) {
+		std::vector<gRGB> gradient;
+		gradient.swap(other.bar.gradient);
+		*this = other;
+		bar.gradient.swap(gradient);
+	}
 };
 
 // Event mode: start(), retarget(), advance() per frame. Sync mode: compose() with eased progress.
@@ -19,7 +29,7 @@ public:
 	};
 
 	gSelectionAnimation() = default;
-	explicit gSelectionAnimation(const gSelectionSpec& spec) : m_spec(spec) {}
+	explicit gSelectionAnimation(gSelectionSpec spec) : m_spec(std::move(spec)) {}
 
 	static void setSpeed(int speed);
 	static int rowDurationMs();
