@@ -393,6 +393,8 @@ BoxInfo.setItem("GTMediaCombo", MACHINEBUILD in {"gtcombo", "gtxcombo"})
 BoxInfo.setItem("TVButtonMode", 5 if MACHINEBUILD.startswith("gb") or MACHINEBUILD in ("classm", "genius", "evo", "galaxym6") else 1 if MACHINEBUILD in ("gtcombo", "gtxcombo", "amlx3sd", "amlx4sd", "sf8008", "sf8008m", "sx988", "ip8", "og2ott4k", "og2s4k", "sfx6008") else 6 if MACHINEBUILD in ("uniboxhd1", "uniboxhd2", "uniboxhd3", "sezam5000hd", "mbtwin") else 4 if MACHINEBUILD == "beyonwizt3" else 0)
 # Boxes that open the BoxPortal instead of the movie list.
 BoxInfo.setItem("BoxPortal", DISPLAYBRAND == "GI" or MACHINEBUILD.startswith(("ini", "venton")))
+# Boxes that use the extended remote control type list in RemoteControlType setup.
+BoxInfo.setItem("RCTypeExtended", BRAND in ("broadmedia", "octagon", "odin", "protek", "ultramini") or MACHINEBUILD in ("et7000", "et7100", "et7200", "et7500", "et7x00", "et8500", "et1x000", "et13000"))
 # Amlogic linux-gtx driver stack: SM1 (S905X3) and SC2 (S905X4) share kernel, decoder and demux drivers.
 BoxInfo.setItem("AmlogicSM1", SOC_FAMILY in ("amlogic-sm1", "amlogic-sc2"))
 
