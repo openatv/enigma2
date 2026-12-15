@@ -154,10 +154,7 @@ std::string fontRenderClass::AddFont(const std::string &filename, const std::str
 
 	auto it = fontMap.find(name);
 	if (it != fontMap.end())
-	{
-		FTC_Manager_RemoveFaceID(cacheManager, (FTC_FaceID)it->second);
-		delete it->second;
-	}
+		retireLocked(it->second);
 
 	fontListEntry *n = new fontListEntry;
 	n->filename = filename;
@@ -176,14 +173,35 @@ void fontRenderClass::ClearFonts()
 {
 	singleLock s(ftlock);
 	for (auto &entry : fontMap)
-	{
-		FTC_Manager_RemoveFaceID(cacheManager, (FTC_FaceID)entry.second);
-		delete entry.second;
-	}
+		retireLocked(entry.second);
 	fontMap.clear();
 	fontFacesCacheValid = false;
 	eTextPara::setReplacementFont("");
 	eTextPara::setFallbackFont("");
+}
+
+// Paragraphs and glyphs keep wrappers past a skin change, and FreeType reads
+// the registration through their face id. Keep it until the last one is gone.
+void fontRenderClass::retireLocked(fontListEntry *entry)
+{
+	// Cached wrappers would otherwise keep their own registration alive.
+	for (auto &cached : entry->fonts)
+		cached.font = nullptr;
+	retiredFonts.push_back(entry);
+	releaseRetiredLocked();
+}
+
+// Wrappers are only created from registered fonts, so a retired count can
+// only fall. Drop the cached face before the face id can be reused.
+void fontRenderClass::releaseRetiredLocked()
+{
+	std::erase_if(retiredFonts, [this](fontListEntry *entry) {
+		if (entry->wrappers.load())
+			return false;
+		FTC_Manager_RemoveFaceID(cacheManager, (FTC_FaceID)entry);
+		delete entry;
+		return true;
+	});
 }
 
 void clearFonts()
@@ -275,8 +293,9 @@ fontRenderClass::~fontRenderClass()
 {
 	singleLock s(ftlock);
 	// Cached shaping fonts release their FT_Face while the FreeType library is alive.
+	// Registrations that wrappers still use are left allocated for them.
 	for (auto &entry : fontMap)
-		delete entry.second;
+		retireLocked(entry.second);
 	fontMap.clear();
 
 //	auskommentiert weil freetype und enigma die kritische masse des suckens ueberschreiten.
@@ -292,6 +311,8 @@ int fontRenderClass::getFont(ePtr<Font> &result, std::string_view face, int size
 
 int fontRenderClass::getFontLocked(ePtr<Font> &result, std::string_view face, int size, int tabwidth, int pointWidth, FontRole role)
 {
+	if (!retiredFonts.empty())
+		releaseRetiredLocked();
 	auto it = fontMap.find(face);
 	if (it == fontMap.end())
 	{
@@ -317,7 +338,7 @@ int fontRenderClass::getFontLocked(ePtr<Font> &result, std::string_view face, in
 	}
 
 	auto &slot = entry.fonts[entry.nextFont];
-	slot.font = new Font(this, &entry, width, height, tabwidth, entry.renderflags);
+	slot.font = new Font(this, &entry, width, height, tabwidth);
 	slot.role = role;
 	entry.nextFont = (entry.nextFont + 1) % entry.fonts.size();
 	result = slot.font;
@@ -366,7 +387,6 @@ DEFINE_REF(Font);
 // sharing its OpenType tables across labels without retaining rendered text.
 hb_font_t *Font::getShapingFont(FT_Face face)
 {
-	auto *entry = static_cast<fontRenderClass::fontListEntry *>(scaler.face_id);
 	if (!entry->shapingFont)
 	{
 		hb_face_t *hbFace = hb_ft_face_create_referenced(face);
@@ -384,14 +404,16 @@ hb_font_t *Font::getShapingFont(FT_Face face)
 	return entry->shapingFont;
 }
 
-Font::Font(fontRenderClass *render, FTC_FaceID faceid, int width, int height, int tw, int renderflags): tabwidth(tw)
+Font::Font(fontRenderClass *render, fontRenderClass::fontListEntry *registration, int width, int height, int tw)
+	: renderer(render), entry(registration), tabwidth(tw)
 {
-	renderer = render;
-	font.face_id = faceid;
+	// Created under ftlock from a registered font; see releaseRetiredLocked().
+	entry->wrappers.fetch_add(1);
+	font.face_id = entry;
 	font.width = width;
 	font.height = height;
-	font.flags = renderflags;
-	scaler.face_id = faceid;
+	font.flags = entry->renderflags;
+	scaler.face_id = entry;
 	scaler.width = width;
 	scaler.height = height;
 	scaler.pixel = 1;
@@ -417,8 +439,10 @@ inline FT_Error Font::getGlyphImage(FT_UInt glyph_index, FT_Glyph *glyph, FT_Gly
 	return renderer->getGlyphImage(&font, glyph_index, glyph, borderglyph, bordersize);
 }
 
+// Needs no lock: a retired registration is released at the next font call.
 Font::~Font()
 {
+	entry->wrappers.fetch_sub(1);
 }
 
 DEFINE_REF(eTextPara);

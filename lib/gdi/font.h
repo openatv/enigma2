@@ -4,6 +4,7 @@
 #ifndef SWIG
 
 #include <array>
+#include <atomic>
 #include <cstdint>
 #include <ft2build.h>
 #include FT_FREETYPE_H
@@ -53,6 +54,9 @@ class fontRenderClass
 		int scale; // 100 is 1:1
 		int renderflags;
 		hb_font_t *shapingFont = nullptr;
+		// Font wrappers created from this registration, cached ones included.
+		// A replaced registration stays alive, retired, until this drops to 0.
+		std::atomic<int> wrappers{0};
 		// Limit retained wrappers and discard them with this registration.
 		std::array<CachedFont, 8> fonts;
 		size_t nextFont = 0;
@@ -66,6 +70,8 @@ class fontRenderClass
 	FT_Stroker stroker;
 	int strokerRadius;
 
+	void retireLocked(fontListEntry *entry);
+	void releaseRetiredLocked();
 	int getFontLocked(ePtr<Font> &result, std::string_view face, int size, int tabwidth, int pointWidth, FontRole role);
 	FT_Error getGlyphBitmap(FTC_Image_Desc *font, FT_UInt glyph_index, FTC_SBit *sbit);
 	FT_Error getGlyphImage(FTC_Image_Desc *font, FT_UInt glyph_index, FT_Glyph *glyph, FT_Glyph *borderglyph, int bordersize);
@@ -79,6 +85,8 @@ class fontRenderClass
 		{ return std::hash<std::string_view>{}(sv); }
 	};
 	std::unordered_map<std::string, fontListEntry*, StringHash, std::equal_to<>> fontMap;
+	// Replaced or cleared registrations that wrappers still use.
+	std::vector<fontListEntry*> retiredFonts;
 	std::vector<std::string> fontFacesCache;
 	bool fontFacesCacheValid  = false;
 
@@ -282,13 +290,15 @@ public:
 	FTC_ScalerRec scaler{};
 	FTC_Image_Desc font{};
 	fontRenderClass *renderer;
+	// The registration behind scaler.face_id, kept alive while this wrapper exists.
+	fontRenderClass::fontListEntry *const entry;
 	hb_font_t *getShapingFont(FT_Face face);
 	FT_UInt getCharIndex(unsigned int codepoint);
 	int getGlyphAdvance(FT_Face face, FT_UInt glyphIndex);
 	FT_Error getGlyphBitmap(FT_UInt glyph_index, FTC_SBit *sbit);
 	FT_Error getGlyphImage(FT_UInt glyph_index, FT_Glyph *glyph, FT_Glyph *borderglyph, int bordersize);
 	int tabwidth;
-	Font(fontRenderClass *render, FTC_FaceID faceid, int width, int height, int tabwidth, int renderflags);
+	Font(fontRenderClass *render, fontRenderClass::fontListEntry *entry, int width, int height, int tabwidth);
 	virtual ~Font();
 };
 
