@@ -278,7 +278,8 @@ def standbyCounterChanged(configElement):
 
 
 def InitLcd():
-	BoxInfo.setItem("Display", eDBoxLCD.getInstance().detected())
+	detected = eDBoxLCD.getInstance().detected()
+	BoxInfo.setItem("Display", detected)
 	config.lcd = ConfigSubsection()
 
 	if exists("/proc/stb/lcd/mode"):
@@ -432,26 +433,15 @@ def InitLcd():
 		if exists("/proc/stb/fp/power4x7suspend"):
 			config.usage.lcd_power4x7suspend.addNotifier(setPower4x7Suspend)
 
-		if MACHINEBUILD in ('dm900', 'dm920', 'e4hdultra', 'protek4k'):
-			standby_default = 4
-		elif MACHINEBUILD in ("spycat4kmini", "osmega"):
-			standby_default = 10
-		else:
-			standby_default = 1
+		lcd = eDBoxLCD.getInstance()
+		standby_default = lcd.getStandbyBrightness()
+		max_limit = lcd.getMaxBrightness()
+		default_bright = lcd.getDefaultBrightness()
 		if not ilcd.isOled():
 			config.lcd.contrast = ConfigSlider(default=5, limits=(0, 20))
 			config.lcd.contrast.addNotifier(setLCDcontrast)
 		else:
 			config.lcd.contrast = ConfigNothing()
-
-		max_limit = 10
-		default_bright = 10
-
-		if MACHINEBUILD in ('novatwin', 'novacombo', 'zgemmas2s', 'zgemmash1', 'zgemmash2', 'zgemmass', 'zgemmahs', 'zgemmah2s', 'zgemmah2h', 'spycat'):
-			max_limit = 4
-			default_bright = 4
-		elif MACHINEBUILD not in ("spycat4kmini", "osmega"):
-			default_bright = BoxInfo.getItem("DefaultDisplayBrightness")
 
 		config.lcd.standby = ConfigSlider(default=standby_default, limits=(0, max_limit))
 		config.lcd.dimbright = ConfigSlider(default=standby_default, limits=(0, max_limit))
