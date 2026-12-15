@@ -394,6 +394,8 @@ BoxInfo.setItem("DreamOneTwo", MODEL in {"dreamone", "dreamtwo"})
 BoxInfo.setItem("GTMediaCombo", MACHINEBUILD in {"gtcombo", "gtxcombo"})
 # Boxes that open the BoxPortal instead of the movie list.
 BoxInfo.setItem("BoxPortal", DISPLAYBRAND == "GI" or MACHINEBUILD.startswith(("ini", "venton")))
+# Boxes that use the extended remote control type list in RemoteControlType setup.
+BoxInfo.setItem("RCTypeExtended", BRAND in ("broadmedia", "octagon", "odin", "protek", "ultramini") or MACHINEBUILD in ("et7000", "et7100", "et7200", "et7500", "et7x00", "et8500", "et1x000", "et13000"))
 # Amlogic linux-gtx driver stack: SM1 (S905X3) and SC2 (S905X4) share kernel, decoder and demux drivers.
 BoxInfo.setItem("AmlogicSM1", SOC_FAMILY in ("amlogic-sm1", "amlogic-sc2"))
 
