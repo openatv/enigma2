@@ -1271,7 +1271,8 @@
 			<item level="0" text="Scan region" description="Limit a DAB+ USB scan to the frequency blocks defined for this region in the 'dab.xml' file." indent="1">config.dab.rtlsdr.region</item>
 			<item level="0" text="Automatic gain" description="Let the tuner select its RF gain automatically." indent="1">config.dab.rtlsdr.automaticGain</item>
 			<item level="0" text="RF gain" description="Position in the tuner's supported gain range. The back end selects the closest gain step." conditional="not config.dab.rtlsdr.automaticGain.value" indent="1">config.dab.rtlsdr.gain</item>
-			<item level="0" text="Frequency correction offset" description="Adjust the tuner oscillator offset to refine the DAB+ signal reception." indent="1">config.dab.rtlsdr.ppm</item>
+			<item level="0" text="Automatic frequency correction" description="Learn the USB tuner's frequency offset from a stable DAB+ signal and apply it the next time the tuner starts. Disable this to use a manual offset." indent="1">config.dab.rtlsdr.automaticPPM</item>
+			<item level="0" text="Frequency correction offset" description="Adjust the tuner oscillator offset to refine the DAB+ signal reception." conditional="not config.dab.rtlsdr.automaticPPM.value" indent="1">config.dab.rtlsdr.ppm</item>
 		</if>
 	</setup>
 	<setup key="Satellite" title="Satellite Dish Settings">
