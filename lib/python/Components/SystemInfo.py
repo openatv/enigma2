@@ -389,7 +389,8 @@ MACHINEBUILD = BoxInfo.getItem("machinebuild")
 
 BoxInfo.setItem("DreamOneTwo", MODEL in {"dreamone", "dreamtwo"})
 BoxInfo.setItem("GTMediaCombo", MACHINEBUILD in {"gtcombo", "gtxcombo"})
-BoxInfo.setItem("AmlogicSM1", SOC_FAMILY == "amlogic-sm1")
+# Amlogic linux-gtx driver stack: SM1 (S905X3) and SC2 (S905X4) share kernel, decoder and demux drivers.
+BoxInfo.setItem("AmlogicSM1", SOC_FAMILY in ("amlogic-sm1", "amlogic-sc2"))
 
 
 def getBoxDisplayName():  # This function returns a tuple like ("BRANDNAME", "BOXNAME")
