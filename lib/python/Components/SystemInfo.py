@@ -389,8 +389,6 @@ MACHINEBUILD = BoxInfo.getItem("machinebuild")
 
 BoxInfo.setItem("DreamOneTwo", MODEL in {"dreamone", "dreamtwo"})
 BoxInfo.setItem("GTMediaCombo", MACHINEBUILD in {"gtcombo", "gtxcombo"})
-# TV/RADIO button bitmask: 1 = TV toggles TV/Radio, 2 = TV opens movie list, 4 = RADIO toggles TV/Radio.
-BoxInfo.setItem("TVButtonMode", 5 if MACHINEBUILD.startswith("gb") or MACHINEBUILD in ("classm", "genius", "evo", "galaxym6") else 1 if MACHINEBUILD in ("gtcombo", "gtxcombo", "amlx3sd", "amlx4sd", "sf8008", "sf8008m", "sx988", "ip8", "og2ott4k", "og2s4k", "sfx6008") else 6 if MACHINEBUILD in ("uniboxhd1", "uniboxhd2", "uniboxhd3", "sezam5000hd", "mbtwin") else 4 if MACHINEBUILD == "beyonwizt3" else 0)
 # Boxes that open the BoxPortal instead of the movie list.
 BoxInfo.setItem("BoxPortal", DISPLAYBRAND == "GI" or MACHINEBUILD.startswith(("ini", "venton")))
 # Boxes that use the extended remote control type list in RemoteControlType setup.
@@ -588,7 +586,22 @@ class VideoCodec:  # Stream type to codec name mapping.
 		return VideoCodec.NAMES[videoType] if 0 <= videoType < len(VideoCodec.NAMES) else VideoCodec.EXTRA_NAMES.get(videoType, default)
 
 
+def getTVButtonMode():  # TV/RADIO button bitmask: 1 = TV toggles TV/Radio, 2 = TV opens movie list, 4 = RADIO toggles TV/Radio.
+	if MACHINEBUILD.startswith("gb") or MACHINEBUILD in ("classm", "genius", "evo", "galaxym6"):
+		mode = 5
+	elif MACHINEBUILD in ("gtcombo", "gtxcombo", "amlx3sd", "amlx4sd", "sf8008", "sf8008m", "sx988", "ip8", "og2ott4k", "og2s4k", "sfx6008"):
+		mode = 1
+	elif MACHINEBUILD in ("uniboxhd1", "uniboxhd2", "uniboxhd3", "sezam5000hd", "mbtwin"):
+		mode = 6
+	elif MACHINEBUILD == "beyonwizt3":
+		mode = 4
+	else:
+		mode = 0
+	return mode
+
+
 BoxInfo.setItem("DebugLevel", eGetEnigmaDebugLvl())
+BoxInfo.setItem("TVButtonMode", getTVButtonMode())
 BoxInfo.setItem("InDebugMode", eGetEnigmaDebugLvl() >= 4)
 BoxInfo.setItem("KernelVersion", getKernelVersion())
 

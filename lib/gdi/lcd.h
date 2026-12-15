@@ -62,9 +62,9 @@ public:
 #else
 	virtual bool detected() { return lcdfd >= 0; };
 #endif
-	int getStandbyBrightness() { return LCD_STANDBY_BRIGHTNESS; };
-	int getMaxBrightness() { return LCD_MAX_BRIGHTNESS; };
-	int getDefaultBrightness() { return LCD_DEFAULT_BRIGHTNESS; };
+	int getStandbyBrightness() const { return LCD_STANDBY_BRIGHTNESS; };
+	int getMaxBrightness() const { return LCD_MAX_BRIGHTNESS; };
+	int getDefaultBrightness() const { return LCD_DEFAULT_BRIGHTNESS; };
 	virtual int setLCDContrast(int contrast) = 0;
 	virtual int setLCDBrightness(int brightness) = 0;
 	virtual int setLED(int value, int option) = 0;
