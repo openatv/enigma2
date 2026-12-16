@@ -153,6 +153,8 @@ struct pGlyph
 	FT_Glyph image, borderimage;
 	// Border width in pixels the images were made for; 0 uses the bitmap cache.
 	int border = 0;
+	// The images belong to the glyph's Font wrapper, not to this glyph.
+	bool sharedImages = false;
 	pGlyph()
 	{
 		image = NULL;
@@ -302,6 +304,15 @@ public:
 	FT_Error getGlyphBitmap(FT_UInt glyph_index, FTC_SBit *sbit);
 	FT_Error getGlyphImage(FT_UInt glyph_index, FT_Glyph *glyph, FT_Glyph *borderglyph, int bordersize);
 	int tabwidth;
+	// Rasterized fill and stroked border bitmaps of bordered glyphs, by
+	// border width and glyph index. Only used under the font lock; freed with
+	// the wrapper, which glyphs using them keep alive.
+	struct BorderedGlyph
+	{
+		FT_Glyph fill, border;
+	};
+	static constexpr size_t maxBorderedGlyphs = 512;
+	std::unordered_map<uint64_t, BorderedGlyph> borderedGlyphs;
 	Font(fontRenderClass *render, fontRenderClass::fontListEntry *entry, int width, int height, int tabwidth);
 	virtual ~Font();
 };

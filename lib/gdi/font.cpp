@@ -444,6 +444,14 @@ inline FT_Error Font::getGlyphImage(FT_UInt glyph_index, FT_Glyph *glyph, FT_Gly
 // Needs no lock: a retired registration is released at the next font call.
 Font::~Font()
 {
+	// Bitmap glyphs need only the library's allocator, so no lock is taken.
+	for (const auto &[key, cached] : borderedGlyphs)
+	{
+		if (cached.fill)
+			FT_Done_Glyph(cached.fill);
+		if (cached.border)
+			FT_Done_Glyph(cached.border);
+	}
 	entry->wrappers.fetch_sub(1);
 }
 
@@ -458,18 +466,42 @@ int eTextPara::appendGlyph(Font *current_font, FT_Face current_face, FT_UInt gly
 	if (border)
 	{
 		ng.border = border;
-		/* TODO: scale border radius with current_font scaling */
-		if (current_font->getGlyphImage(glyphIndex, &ng.image, &ng.borderimage, 64 * border))
-			return 1;
-		if (ng.image && ng.image->format != FT_GLYPH_FORMAT_BITMAP)
+		// Stroking is expensive and FreeType caches no strokes: keep the
+		// bitmaps per wrapper. Over the limit, glyphs own their copies.
+		const uint64_t key = (uint64_t(unsigned(border)) << 32) | glyphIndex;
+		if (auto cached = current_font->borderedGlyphs.find(key); cached != current_font->borderedGlyphs.end())
 		{
-			FT_Glyph_To_Bitmap(&ng.image, FT_RENDER_MODE_NORMAL, NULL, 1);
-			if (ng.image->format != FT_GLYPH_FORMAT_BITMAP) return 1;
+			ng.image = cached->second.fill;
+			ng.borderimage = cached->second.border;
+			ng.sharedImages = true;
 		}
-		if (ng.borderimage && ng.borderimage->format != FT_GLYPH_FORMAT_BITMAP)
+		else
 		{
-			FT_Glyph_To_Bitmap(&ng.borderimage, FT_RENDER_MODE_NORMAL, NULL, 1);
-			if (ng.borderimage->format != FT_GLYPH_FORMAT_BITMAP) return 1;
+			auto discard = [&ng]() {
+				if (ng.image)
+					FT_Done_Glyph(ng.image);
+				if (ng.borderimage)
+					FT_Done_Glyph(ng.borderimage);
+				return 1;
+			};
+			/* TODO: scale border radius with current_font scaling */
+			if (current_font->getGlyphImage(glyphIndex, &ng.image, &ng.borderimage, 64 * border))
+				return discard();
+			if (ng.image && ng.image->format != FT_GLYPH_FORMAT_BITMAP)
+			{
+				FT_Glyph_To_Bitmap(&ng.image, FT_RENDER_MODE_NORMAL, NULL, 1);
+				if (ng.image->format != FT_GLYPH_FORMAT_BITMAP) return discard();
+			}
+			if (ng.borderimage && ng.borderimage->format != FT_GLYPH_FORMAT_BITMAP)
+			{
+				FT_Glyph_To_Bitmap(&ng.borderimage, FT_RENDER_MODE_NORMAL, NULL, 1);
+				if (ng.borderimage->format != FT_GLYPH_FORMAT_BITMAP) return discard();
+			}
+			if (current_font->borderedGlyphs.size() < Font::maxBorderedGlyphs)
+			{
+				current_font->borderedGlyphs.try_emplace(key, Font::BorderedGlyph{ng.image, ng.borderimage});
+				ng.sharedImages = true;
+			}
 		}
 		FT_BitmapGlyph glyph = NULL;
 		if (ng.borderimage)
@@ -1837,6 +1869,7 @@ void eTextPara::clear()
 
 	for (unsigned int i = 0; i < glyphs.size(); i++)
 	{
+		if (glyphs[i].sharedImages) continue;
 		if (glyphs[i].image) FT_Done_Glyph(glyphs[i].image);
 		if (glyphs[i].borderimage) FT_Done_Glyph(glyphs[i].borderimage);
 	}
