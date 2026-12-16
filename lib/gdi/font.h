@@ -53,6 +53,8 @@ class fontRenderClass
 		std::string filename, face;
 		int scale; // 100 is 1:1
 		int renderflags;
+		// Unique per registration, never reused: identifies its glyph bitmaps.
+		uint32_t serial = 0;
 		hb_font_t *shapingFont = nullptr;
 		// Font wrappers created from this registration, cached ones included.
 		// A replaced registration stays alive, retired, until this drops to 0.
@@ -149,6 +151,8 @@ struct pGlyph
 	int flags;
 	eRect bbox;
 	FT_Glyph image, borderimage;
+	// Border width in pixels the images were made for; 0 uses the bitmap cache.
+	int border = 0;
 	pGlyph()
 	{
 		image = NULL;

@@ -156,7 +156,9 @@ std::string fontRenderClass::AddFont(const std::string &filename, const std::str
 	if (it != fontMap.end())
 		retireLocked(it->second);
 
+	static uint32_t registrations = 0;
 	fontListEntry *n = new fontListEntry;
+	n->serial = ++registrations;
 	n->filename = filename;
 	n->face = name;
 	n->scale = scale;
@@ -455,6 +457,7 @@ int eTextPara::appendGlyph(Font *current_font, FT_Face current_face, FT_UInt gly
 
 	if (border)
 	{
+		ng.border = border;
 		/* TODO: scale border radius with current_font scaling */
 		if (current_font->getGlyphImage(glyphIndex, &ng.image, &ng.borderimage, 64 * border))
 			return 1;
@@ -1153,6 +1156,33 @@ int eTextPara::renderString(const char *string, int rflags, int border, int mark
 	return 0;
 }
 
+// An atlas key from what determines a glyph's bitmap: registration (with its
+// render flags), pixel size, glyph index, its source and the border width. Bit 63 marks these keys; 0
+// (values that do not fit) makes the renderer hash the pixels instead.
+// The key assumes the font file stays unchanged while its registration is live.
+static uint64_t glyphAtlasKey(const pGlyph &glyph, bool borderPass)
+{
+	const Font *wrapper = glyph.font;
+	if (!wrapper || !wrapper->entry)
+		return 0;
+	const uint64_t serial = wrapper->entry->serial, width = wrapper->scaler.width, height = wrapper->scaler.height;
+	// Sources: 0 bitmap cache, 1 fill of a bordered glyph, 2 its border,
+	// 3 rendered directly from the face (large glyphs the bitmap cache rejects).
+	uint64_t source = 3;
+	if (borderPass)
+		source = 2;
+	else if (!glyph.image)
+		source = 0;
+	else if (glyph.border)
+		source = 1;
+	const uint64_t borderWidth = borderPass ? glyph.border : 0;
+	if (serial >= (1u << 19) || width >= (1u << 11) || height >= (1u << 11) || borderWidth >= (1u << 4) ||
+		glyph.glyph_index >= (1u << 16))
+		return 0;
+	return (1ULL << 63) | (serial << 44) | (width << 33) | (height << 22) | (source << 20) | (borderWidth << 16) |
+		glyph.glyph_index;
+}
+
 void eTextPara::blit(gDC &dc, const ePoint &offset, const gRGB &cbackground, const gRGB &foreground, bool border, bool marked)
 {
 	if (glyphs.empty()) return;
@@ -1379,7 +1409,7 @@ void eTextPara::blit(gDC &dc, const ePoint &offset, const gRGB &cbackground, con
 
 			gPixmap pm(&s);
 			gRGB hardwareColor = (i->flags & GS_INVERT) ? background : currentforeground;
-			dc.renderGlyph(ePoint(rxbase, rybase), &pm, hardwareColor, &clip);
+			dc.renderGlyph(ePoint(rxbase, rybase), &pm, hardwareColor, &clip, glyphAtlasKey(*i, border));
 			continue;
 		}
 

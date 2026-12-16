@@ -525,7 +525,9 @@ public:
 	// Render thread only.
 	virtual bool canStepAnimationBetweenOpcodes() const { return false; }
 
-	virtual void renderGlyph(const ePoint &pos, gPixmap *glyph_mask, const gRGB &color, const gRegion *textClip = nullptr);
+	// atlasKey identifies the glyph's bitmap (see glyphAtlasKey in font.cpp); 0 if unknown.
+	virtual void renderGlyph(const ePoint &pos, gPixmap *glyph_mask, const gRGB &color, const gRegion *textClip = nullptr,
+		uint64_t atlasKey = 0);
 
 	virtual void enableSpinner();
 	virtual void disableSpinner();

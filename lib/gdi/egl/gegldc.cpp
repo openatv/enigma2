@@ -801,7 +801,8 @@ static glyph_key_t hashGlyphMask(gPixmap* glyph_mask) {
 		}
 	}
 
-	return hash;
+	// Bit 63 marks keys from glyph identity (glyphAtlasKey in font.cpp).
+	return hash & ~(1ULL << 63);
 }
 
 // Initialization is now managed by gEGLDCAutoInit in egl_init.cpp
@@ -4400,7 +4401,7 @@ void gEGLDC::incrementSpinner() {
 	m_spinner_i %= m_spinner_num;
 }
 
-void gEGLDC::renderGlyph(const ePoint& pos, gPixmap* glyph_mask, const gRGB& color, const gRegion* textClip) {
+void gEGLDC::renderGlyph(const ePoint& pos, gPixmap* glyph_mask, const gRGB& color, const gRegion* textClip, uint64_t atlasKey) {
 	if (!glyph_mask || !glyph_mask->surface || glyph_mask->surface->bpp != 8)
 		return;
 
@@ -4412,7 +4413,8 @@ void gEGLDC::renderGlyph(const ePoint& pos, gPixmap* glyph_mask, const gRGB& col
 	recoverFontAtlas();
 
 	glyph_uv uv;
-	glyph_key_t key = hashGlyphMask(glyph_mask);
+	// Glyph identity from the text layout; hash the pixels only without one.
+	glyph_key_t key = atlasKey ? atlasKey : hashGlyphMask(glyph_mask);
 
 	if (!m_font_atlas.getGlyph(key, uv)) {
 		int w = glyph_mask->size().width();

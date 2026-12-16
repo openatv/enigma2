@@ -1456,7 +1456,7 @@ void gDC::fillTextBackground(const gRegion &clip)
 }
 
 // Base implementation for software fallback
-void gDC::renderGlyph(const ePoint &pos, gPixmap *glyph_mask, const gRGB &color, const gRegion *textClip)
+void gDC::renderGlyph(const ePoint &pos, gPixmap *glyph_mask, const gRGB &color, const gRegion *textClip, uint64_t atlasKey)
 {
 }
 
