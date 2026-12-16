@@ -639,7 +639,11 @@ class TimeshiftRegistry:
 		name = f"{basename(entry.path)}.eit"
 		with directory.open(name, "wb" if directory.exists(name) else "xb") as eventFile:
 			# The native EIT writer reopens this pinned inode, not a NAS pathname.
-			return saveEvent(join("/proc/self/fd", str(eventFile.fileno())), *arguments)
+			result = saveEvent(join("/proc/self/fd", str(eventFile.fileno())), *arguments)
+		if result:
+			# The event is optional, e.g. now/next is known but not in the EPG cache.
+			print(f"[TimeshiftStorage] No event information saved for '{entry.path}'.")
+			directory.unlink(name)
 
 	def register(self, identifier, path, metadata):
 		with self.lock:

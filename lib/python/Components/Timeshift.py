@@ -1268,8 +1268,6 @@ class InfoBarTimeshift:
 		self.timeshiftRegistry.writeMetadata(entry, content)
 
 	def timeshiftMetadataWritten(self, result, entry):
-		if isinstance(result, int) and result != 0:
-			result = Failure(OSError(_("Unable to write the time shift event information.")))
 		failed = isinstance(result, Failure)
 		entry.pendingWrites -= 1
 		if not entry.pendingWrites:
@@ -1393,7 +1391,7 @@ class InfoBarTimeshift:
 					self.timeshiftRegistry.acquire(entry)
 					entry.pendingWrites += 1
 					entry.sidecarsReady.clear()
-					deferToThread(self.timeshiftRegistry.writeEvent, entry, eEPGCache.getInstance().saveEventToFile, serviceref, self.pts_curevent_eventid, -1, -1).addBoth(self.timeshiftMetadataWritten, entry)
+					deferToThread(self.timeshiftRegistry.writeEvent, entry, eEPGCache.getInstance().saveEventToFile, serviceref, self.pts_curevent_eventid, self.pts_curevent_begin or -1, self.pts_curevent_end or -1).addBoth(self.timeshiftMetadataWritten, entry)
 			except Exception as err:
 				print(f"[Timeshift] Error: {str(err)}")
 
