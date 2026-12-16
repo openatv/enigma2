@@ -1900,7 +1900,7 @@ def InitUsageConfig():
 	config.softcsa.enabled.addNotifier(setSoftCSAEnabled)
 	config.softcsa.playbackDelay = ConfigSelection(
 		default=-1,
-		choices=[(0, _("Disabled")), (-1, _("Automatic"))] + [(x, _("%d ms") % x) for x in list(range(250, 2001, 250)) + list(range(2500, 5001, 500))]
+		choices=[(0, _("Disabled")), (-1, _("Automatic"))] + [(x, _("%d ms") % x) for x in list(range(250, 2001, 250)) + list(range(2500, 6001, 500))]
 	)
 	config.softcsa.playbackDelay.addNotifier(setSoftCSAPlaybackDelay)
 
