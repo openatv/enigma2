@@ -2282,6 +2282,24 @@ void eDVBChannel::cueSheetEvent(int event)
 	case eCueSheet::evtSeek:
 		eDebug("[eDVBChannel] seek.");
 		flushPVR(m_cue->m_decoding_demux);
+#ifdef GTX_DVB_AV
+		if (m_cue->filePaused)
+		{
+			// The stopped reader resolves this only at resume. The end of a time
+			// shift file has moved on by then, so fix seeks relative to it now:
+			// otherwise playback continues near live and the pause is lost.
+			pts_t length = 0;
+			if (getLength(length))
+				length = 0;
+			m_cue->m_lock.WrLock();
+			for (auto &request : m_cue->m_seek_requests)
+			{
+				if (!request.first && request.second < 0)
+					request.second = length + request.second > 0 ? length + request.second : 0;
+			}
+			m_cue->m_lock.Unlock();
+		}
+#endif
 		break;
 	case eCueSheet::evtSkipmode:
 	{
