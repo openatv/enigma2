@@ -449,6 +449,12 @@ public:
 	const gDC *getDC() const { return m_dc; }
 };
 
+#ifndef SWIG
+// Longest prefix of text that fits into area with an ellipsis, or text if it
+// fits. laidOut receives the result as one line without border or marking.
+std::string shortenWithEllipsis(const std::string &text, const gFont *font, int tabwidth, const eRect &area, ePtr<eTextPara> *laidOut = nullptr);
+#endif
+
 class gDC : public iObject
 {
 	DECLARE_REF(gDC);

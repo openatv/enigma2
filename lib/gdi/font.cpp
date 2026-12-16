@@ -2,6 +2,7 @@
 
 #include <stdio.h>
 #include <stdlib.h>
+#include <climits>
 #include <ctype.h>
 #include <pthread.h>
 #include <sys/types.h>
@@ -1772,6 +1773,80 @@ void eTextPara::realign(int dir, int markedpos, int scrollpos)	// der code hier 
 	}
 	bboxValid=false;
 	calc_bbox();
+}
+
+std::vector<int> eTextPara::prefixWidths() const
+{
+	const int count = characterCount;
+	std::vector lo(count, INT_MAX), hi(count, INT_MIN);
+	for (size_t i = 0; i < glyphs.size(); ++i)
+	{
+		int c = int(i);
+		if (!glyphClusters.empty())
+			c = i < glyphClusters.size() ? glyphClusters[i].start : count;
+		if (c < 0 || c >= count)
+			continue;
+		const pGlyph &g = glyphs[i];
+		lo[c] = std::min(lo[c], std::min(g.x, g.bbox.left()));
+		hi[c] = std::max(hi[c], std::max(g.bbox.right(), g.x + g.w));
+	}
+	std::vector widths(count + 1, 0);
+	int minX = INT_MAX, maxX = INT_MIN;
+	for (int c = 0; c < count; ++c)
+	{
+		minX = std::min(minX, lo[c]);
+		maxX = std::max(maxX, hi[c]);
+		widths[c + 1] = maxX > minX ? maxX - minX : 0;
+	}
+	return widths;
+}
+
+bool eTextPara::hasMixedDirections() const
+{
+	bool ltr = false, rtl = false;
+	for (const auto &cluster : glyphClusters)
+		(cluster.rtl ? rtl : ltr) = true;
+	return ltr && rtl;
+}
+
+// Continuation bytes renderString consumes after a UTF-8 lead byte.
+static int utf8Continuation(unsigned int lead)
+{
+	if ((lead & 0xE0) == 0xC0)
+		return 1;
+	if ((lead & 0xF0) == 0xE0)
+		return 2;
+	if ((lead & 0xF8) == 0xF0)
+		return 3;
+	return 0;
+}
+
+// Must count characters exactly as renderString decodes them (without RS_DIRECT).
+std::vector<size_t> eTextPara::characterBoundaries(const char *string)
+{
+	std::vector<size_t> offsets{0};
+	const char *start = string ? string : "", *p = start;
+	while (*p)
+	{
+		unsigned int unicode = (unsigned char)*p++;
+		int continuation = utf8Continuation(unicode);
+		while (continuation-- > 0 && *p)
+			++p;
+		if (unicode == '\\')
+		{
+			if (*p == 'C' || (*p == 'c' && strspn(p + 1, "0123456789abcdefABCDEF:;<=>?") >= 8))
+			{
+				p += *p == 'C' ? 1 : 9;
+				continue;
+			}
+			if (*p == 't' || *p == 'r' || *p == 'n')
+				unicode = *p++ == 'r' ? '\r' : '\n';
+		}
+		if (unicode == '\r')
+			continue;
+		offsets.push_back(p - start);
+	}
+	return offsets;
 }
 
 bool eTextPara::getCharacterBBox(int position, eRect &box) const

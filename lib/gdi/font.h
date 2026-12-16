@@ -267,6 +267,15 @@ public:
 		return glyphs[num].bbox;
 	}
 
+	int getCharacterCount() const { return characterCount; }
+	// Some characters run left-to-right and some right-to-left.
+	bool hasMixedDirections() const;
+	// Width of the first k characters in logical order, k = 0..characterCount:
+	// from their leftmost glyph edge to their furthest pen position.
+	std::vector<int> prefixWidths() const;
+	// Byte offset in string after each character renderString counts, after 0.
+	static std::vector<size_t> characterBoundaries(const char *string);
+
 	bool getCharacterBBox(int position, eRect &box) const;
 	bool getCaretBBox(int position, eRect &box) const;
 	std::vector<eRect> getSelectionBoxes(int position, int length) const;

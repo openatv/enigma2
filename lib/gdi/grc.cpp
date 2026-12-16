@@ -1054,30 +1054,135 @@ static size_t utf8CharStart(const std::string &str, size_t pos)
 	return pos;
 }
 
-static int measureTextWidth(const std::string &str, const gFont *textFont, const eRect &area)
+// One unwrapped line, laid out as renderText draws text without border or marking.
+static ePtr<eTextPara> layoutLine(const std::string &str, const gFont *textFont, int tabwidth, const eRect &area)
 {
-	eTextPara para(area);
-	para.setFont(textFont);
-	para.renderString(str.c_str(), 0);
-	return para.getBoundBox().width();
+	ePtr<eTextPara> para = new eTextPara(area);
+	para->setFont(textFont, tabwidth);
+	para->renderString(str.c_str(), 0);
+	return para;
 }
 
-// Shorten the text until it fits into the area with the ellipsis.
-static std::string shortenWithEllipsis(const std::string &text, const gFont *textFont, const eRect &area)
+std::string shortenWithEllipsis(const std::string &text, const gFont *textFont, int tabwidth, const eRect &area, ePtr<eTextPara> *laidOut)
 {
-	const char *ellipsis = reinterpret_cast<const char *>(u8"…");
-	int w = area.width();
-	int bw = measureTextWidth(text, textFont, area);
-	if (bw <= w)
-		return text;
-	size_t len = utf8CharStart(text, text.size() * w / bw); // Estimate, then shorten one character at a time.
-	std::string shortened = text.substr(0, len) + ellipsis;
-	while (len > 0 && measureTextWidth(shortened, textFont, area) > w)
+	const std::string ellipsis = reinterpret_cast<const char *>(u8"…");
+	const int w = area.width();
+	ePtr<eTextPara> para = layoutLine(text, textFont, tabwidth, area);
+	auto result = [&](std::string shortened) {
+		if (laidOut)
+			*laidOut = para;
+		return shortened;
+	};
+	const int textWidth = para->getBoundBox().width();
+	if (textWidth <= w)
+		return result(text);
+
+	const std::vector<size_t> offsets = eTextPara::characterBoundaries(text.c_str());
+	const std::vector<int> widths = para->prefixWidths();
+	auto measure = [&](size_t length) {
+		para = layoutLine(text.substr(0, length) + ellipsis, textFont, tabwidth, area);
+		return para->getBoundBox().width();
+	};
+	if (offsets.size() != widths.size() || offsets.size() < 2)
 	{
-		len = utf8CharStart(text, len - 1);
-		shortened = text.substr(0, len) + ellipsis;
+		// Characters do not match the layout: shorten one character at a time.
+		size_t len = utf8CharStart(text, text.size() * w / textWidth);
+		while (len > 0 && measure(len) > w)
+			len = utf8CharStart(text, len - 1);
+		if (len == 0)
+			measure(0);
+		return result(text.substr(0, len) + ellipsis);
 	}
-	return shortened;
+
+	const int last = int(widths.size()) - 2; // the whole text does not fit
+	const eRect ellipsisBox = layoutLine(ellipsis, textFont, tabwidth, area)->getBoundBox();
+	const int ellipsisWidth = ellipsisBox.width();
+	if (text.find_first_of("\t\n") != std::string::npos ||
+		text.find("\\t") != std::string::npos ||
+		text.find("\\n") != std::string::npos ||
+		text.find("\xC2\x85") != std::string::npos ||
+		text.find("\xC2\x8A") != std::string::npos ||
+		text.find("\xE2\x80\xA9") != std::string::npos ||
+		text.find("\xEE\x82\x8A") != std::string::npos)
+	{
+		// Tabs advance the pen without contributing a glyph to prefixWidths.
+		// Line breaks reset the pen, so the ellipsis can fit again on a
+		// longer prefix. Check actual layouts from longest to shortest,
+		// after skipping prefixes whose glyphs alone are too wide (the
+		// ellipsis' width covers kerning and partly drawn ligatures).
+		int k = last;
+		if (!para->hasMixedDirections())
+		{
+			while (k > 0 && widths[k] > w + ellipsisWidth)
+				--k;
+		}
+		while (measure(offsets[k]) > w && k > 0)
+			--k;
+		return result(text.substr(0, offsets[k]) + ellipsis);
+	}
+	if (para->hasMixedDirections())
+	{
+		// Logical prefixes of mixed runs are not contiguous in the full
+		// layout, so search by laying them out.
+		int lo = 0, hi = last, found = -1;
+		ePtr<eTextPara> best;
+		while (lo < hi)
+		{
+			const int mid = (lo + hi + 1) / 2;
+			if (measure(offsets[mid]) <= w)
+			{
+				lo = mid;
+				found = mid;
+				best = para;
+			}
+			else
+				hi = mid - 1;
+		}
+		if (found == lo)
+			para = best;
+		else
+			measure(offsets[lo]);
+		return result(text.substr(0, offsets[lo]) + ellipsis);
+	}
+
+	// Longest prefix that fits with the ellipsis. Estimate each prefix from
+	// the full layout plus the ellipsis' share of the last measured layout,
+	// then confirm by laying it out.
+	int error = ellipsisBox.right() - area.left(); // from the pen position
+	auto fits = [&](int k) {
+		const int actual = measure(offsets[k]);
+		// A prefix that does not fit may end in a tab or line break: keep
+		// the error of fitting ones only.
+		if (actual <= w)
+			error = actual - widths[k];
+		return actual <= w;
+	};
+	auto estimate = [&](int below) {
+		int k = below;
+		while (k > 0 && widths[k] + error > w)
+			--k;
+		return k;
+	};
+	int k = estimate(last);
+	if (fits(k))
+	{
+		ePtr<eTextPara> best = para;
+		// Kerning or shaping against the ellipsis can let one more character fit.
+		while (k < last && widths[k + 1] + error <= w + ellipsisWidth && fits(k + 1))
+		{
+			best = para;
+			++k;
+		}
+		para = best;
+		return result(text.substr(0, offsets[k]) + ellipsis);
+	}
+	while (k > 0)
+	{
+		k = estimate(k - 1);
+		if (fits(k))
+			break;
+	}
+	return result(text.substr(0, offsets[k]) + ellipsis);
 }
 
 void gDC::exec(const gOpcode *o)
@@ -1130,7 +1235,8 @@ void gDC::exec(const gOpcode *o)
 		break;
 	case gOpcode::renderText:
 	{
-		ePtr<eTextPara> para = new eTextPara(o->parm.renderText->area);
+		ePtr<eTextPara> para;
+		bool laidOutText = false;
 		int flags = o->parm.renderText->flags;
 		int border = o->parm.renderText->border;
 		int markedpos = o->parm.renderText->markedpos;
@@ -1138,21 +1244,32 @@ void gDC::exec(const gOpcode *o)
 		if (markedpos != -1)
 			border = 0;
 		ASSERT(m_current_font);
-		para->setFont(m_current_font, o->parm.renderText->tabwidth);
 
 		if (flags & gPainter::RT_ELLIPSIS)
 		{
 			if (flags & gPainter::RT_WRAP) // Remove wrap
 				flags -= gPainter::RT_WRAP;
 			std::string text = o->parm.renderText->text;
-			std::string shortened = shortenWithEllipsis(text, m_current_font, o->parm.renderText->area);
-			if (shortened != text)
+			ePtr<eTextPara> laidOut;
+			if (std::string shortened = shortenWithEllipsis(text, m_current_font, o->parm.renderText->tabwidth, o->parm.renderText->area, &laidOut);
+				shortened != text)
 			{
 				free(o->parm.renderText->text);
 				o->parm.renderText->text = strdup(shortened.c_str());
 			}
+			// The measured line is what renderString would lay out again.
+			if (!border && markedpos == -1)
+			{
+				para = laidOut;
+				laidOutText = true;
+			}
 		}
-		para->renderString(o->parm.renderText->text, (flags & gPainter::RT_WRAP) ? RS_WRAP : 0, border, markedpos);
+		if (!laidOutText)
+		{
+			para = new eTextPara(o->parm.renderText->area);
+			para->setFont(m_current_font, o->parm.renderText->tabwidth);
+			para->renderString(o->parm.renderText->text, (flags & gPainter::RT_WRAP) ? RS_WRAP : 0, border, markedpos);
+		}
 
 		if (o->parm.renderText->text)
 			free(o->parm.renderText->text);
