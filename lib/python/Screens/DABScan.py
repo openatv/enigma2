@@ -52,6 +52,7 @@ class DABScan(ServiceScan):
 		self.currentServices = []
 		self.usbServices = []
 		self.usbScanChannels = set()
+		self.knownUSBChannels = set()
 		self.completedUSBChannels = set()
 		self.clearBeforeScan = config.dab.clearBeforeScan.value
 		self.writtenBouquets = set()
@@ -161,6 +162,7 @@ class DABScan(ServiceScan):
 			return
 		region = config.dab.rtlsdr.region.value
 		channels = getRTLSDRChannels(region)
+		self.knownUSBChannels = {x[0][-1].removeprefix("dab://rtlsdr/") for x in self.readBouquetEntries("userbouquet.dab_usb.radio") if x[0][-1].startswith("dab://rtlsdr/")}
 		channelCount = 0
 		for channel in channels:
 			self.usbScanChannels.add(channel)
@@ -352,11 +354,12 @@ class DABScan(ServiceScan):
 		print(f"[DABScan] Registered DVB parent '{parent.toString()}' at {frontend['frequency']} kHz, SR {frontend['symbolRate']}.")
 		return True
 
-	def startFeed(self):
+	def startFeed(self, retry=False):
 		if self.feedIndex >= len(self.feeds):
 			self.finishScan()
 			return
 		feed = self.feeds[self.feedIndex]
+		self.retrying = retry
 		self.FEED_TIMEOUT = self.RTLSDR_FEED_TIMEOUT if feed["decoder"] == "rtlsdr" else self.DVB_FEED_TIMEOUT
 		self.currentServices = []
 		self.feedListOffset = len(self.serviceList)
@@ -370,7 +373,7 @@ class DABScan(ServiceScan):
 		self.feedTuned = feed["decoder"] == "rtlsdr"
 		self.feedTuneFailed = False
 		self["pass"].setText(_("Pass %d/%d") % (self.feedIndex + 1, len(self.feeds)))
-		self["network"].setText(feed["name"])
+		self["network"].setText(_("%s (second attempt)") % feed["name"] if retry else feed["name"])
 		source = "%s:%d" % (feed["address"], feed["port"]) if feed["decoder"] == "fedi2eti" else feed["transport"]
 		if feed["decoder"] == "rtlsdr":
 			self["transponder"].setText("%s - %s" % (feed["satellite"], source))
@@ -383,7 +386,7 @@ class DABScan(ServiceScan):
 			return
 		seed = self.buildReference(feed, 0, feed["name"])
 		print(f"[DABScan] Starting feed '{feed['name']}' with reference '{seed.toString()}'.")
-		if self.session.nav.playService(seed, checkParentalControl=False, adjust=False):
+		if self.session.nav.playService(seed, checkParentalControl=False, adjust=False, forceRestart=retry):
 			self.feedFailed(_("Unable to start the DAB+ feed"))
 			return
 		self.pollTimer.start(self.POLL_INTERVAL, False)
@@ -470,7 +473,19 @@ class DABScan(ServiceScan):
 			self.lastSignature = None
 			self.stablePolls = 0
 		if elapsed >= self.FEED_TIMEOUT:
-			self.feedFailed(_("Timeout waiting for FIC service data"))
+			feed = self.feeds[self.feedIndex]
+			if feed["decoder"] == "rtlsdr" and not self.retrying and (self.feedSignalDetected or self.currentServices or feed["transport"] in self.knownUSBChannels):
+				# Reopen this block once. Keep the pass number and discard partial
+				# services from the failed attempt before collecting fresh FIC data.
+				self.pollTimer.stop()
+				del self.serviceList[self.feedListOffset:]
+				self["servicelist"].setList(self.serviceList)
+				self.foundServices = self.committedServices
+				feed["ensembleId"] = 0
+				print(f"[DABScan] Retrying USB channel {feed['transport']} after FIC timeout.")
+				self.startFeed(retry=True)
+			else:
+				self.feedFailed(_("Timeout waiting for FIC service data"))
 
 	def parseServiceList(self, raw):
 		services = []
@@ -642,7 +657,7 @@ class DABScan(ServiceScan):
 		total = len(self.feeds)
 		if not total:
 			return
-		feedProgress = min(float(elapsed) / self.FEED_TIMEOUT, 0.95)
+		feedProgress = 0.95 if self.retrying else min(float(elapsed) / self.FEED_TIMEOUT, 0.95)
 		progress = int(100 * (self.feedIndex + feedProgress) / total)
 		self["scan_progress"].setValue(progress)
 		for callback in self.onProgressChanged:

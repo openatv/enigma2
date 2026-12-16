@@ -330,15 +330,20 @@ class InformationCommit(InformationBase):
 				log = []
 				with urlopen(url, timeout=10) as fd:
 					log = loads(fd.read())
+				if isinstance(log, dict):  # The GitHub search API returns the commits in "items".
+					log = log.get("items", [])
 				info = []
 				for data in log:
-					commit = datetime.strptime(data["commit"]["committer"]["date"], "%Y-%m-%dT%H:%M:%SZ").timetuple()
+					commit = datetime.fromisoformat(data["commit"]["committer"]["date"].replace("Z", "+00:00")).astimezone().timetuple()
 					date = f"{dateTimes.getDateShortDayShortMonth(commit)} {dateTimes.getTime(commit)}"
 					author = data["commit"]["author"]["name"]
 					committer = data["commit"]["committer"]["name"]
 					message = [x.rstrip() for x in data["commit"]["message"].split("\n")]
 					if info:
 						info.append("")
+					repository = data.get("repository", {}).get("name")
+					if repository:
+						info.append(_("Repository: %s") % repository)
 					if author == committer:
 						info.append(_("Date: %s   Author & Commit: %s") % (date, author))
 					elif committer:
@@ -1344,10 +1349,13 @@ class InformationReceiver(InformationBase):
 			info.append("")
 		info.append(self.formatLine("P1", _("Drivers version"), formatDate(BoxInfo.getItem("driversdate"))))
 		info.append(self.formatLine("P1", _("Kernel version"), BoxInfo.getItem("KernelVersion")))
+		deviceTree = fileReadLine("/proc/device-tree/model", source=MODULE_NAME)
+		if deviceTree:
+			info.append(self.formatLine("P1", _("Device tree"), deviceTree))
 		deviceId = fileReadLine("/proc/device-tree/amlogic-dt-id", source=MODULE_NAME)
 		if deviceId:
 			info.append(self.formatLine("P1", _("Device id"), deviceId))
-		givenId = fileReadLine("/proc/device-tree/le-dt-id", source=MODULE_NAME)
+		givenId = fileReadLine("/proc/device-tree/le-dt-id", source=MODULE_NAME) or fileReadLine("/proc/device-tree/coreelec-dt-id", source=MODULE_NAME)
 		if givenId:
 			info.append(self.formatLine("P1", _("Given device id"), givenId))
 		graphicsInfo = getGraphicsInfo()

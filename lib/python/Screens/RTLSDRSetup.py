@@ -2,7 +2,7 @@ from enigma import iServiceInformation
 
 from Components.ActionMap import HelpableActionMap
 from Components.config import ConfigText, ConfigYesNo, NoSave, ReadOnly, config
-from Components.RTLSDR import cacheRTLSDRTuner, ensureDABSatelliteConfig, enumerateRTLSDRSysfsDevices, getDABSatelliteDefinitions, hasAvailableSatelliteDAB, hasRTLSDRBackend, hasRTLSDRDVBKernelDriver, hasRTLSDRUSBHardware, isRTLSDRDVBKernelDriverBlacklisted, isRTLSDRInUse, setRTLSDRDVBKernelDriverBlacklist, updateDABBoxInfo
+from Components.RTLSDR import RTLSDRCalibration, cacheRTLSDRTuner, ensureDABSatelliteConfig, enumerateRTLSDRSysfsDevices, getDABSatelliteDefinitions, hasAvailableSatelliteDAB, hasRTLSDRBackend, hasRTLSDRDVBKernelDriver, hasRTLSDRUSBHardware, isRTLSDRDVBKernelDriverBlacklisted, isRTLSDRInUse, setRTLSDRDVBKernelDriverBlacklist, updateDABBoxInfo
 from Components.SystemInfo import BoxInfo
 from Components.Sources.StaticText import StaticText
 from Screens.MessageBox import MessageBox
@@ -133,6 +133,8 @@ class RTLSDRSetup(Setup):
 				((_("Tuner"), 1), readOnly(tuner)),
 				((_("Gain steps"), 1), readOnly(len(device.get("gains", []))))
 			])
+			if config.dab.rtlsdr.enabled.value and config.dab.rtlsdr.automaticPPM.value:
+				items.append(((_("Learned frequency correction"), 1), readOnly(RTLSDRCalibration.getCorrection(device))))
 		return items
 
 	def keySave(self):  # This modified the keySave() method in 'ConfigList.py'.

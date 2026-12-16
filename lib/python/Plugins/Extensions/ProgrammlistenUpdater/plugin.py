@@ -1,7 +1,7 @@
 from errno import ENOSPC
 from glob import glob
-from os import chdir, makedirs, remove
-from os.path import dirname, exists, getsize, isfile, join
+from os import makedirs, remove, replace
+from os.path import basename, dirname, exists, getsize, isfile, join
 from re import S, compile
 from shutil import copy2, disk_usage, rmtree
 from sys import modules
@@ -109,11 +109,18 @@ def installPUSettings(name, link, date):
 	if not exists(settingsDir):
 		makedirs(settingsDir, 0o755, exist_ok=True)
 	tt = strftime("%y%m%d_%H%M%S", localtime(time()))
-	with taropen(f"{settingsDir}/{tt}_enigma2settingsbackup.tar.gz", "w:gz") as tar:
-		for file in glob("/etc/enigma2/*.tv") + glob("/etc/enigma2/*.radio") + ["/etc/enigma2/lamedb"]:
-			if isfile(file):
-				tar.add(file)
-#	system("tar -czvf %s/%s_enigma2settingsbackup.tar.gz -C / /etc/enigma2/*.tv /etc/enigma2/*.radio /etc/enigma2/lamedb" % (settingsDir, tt))
+	backupName = f"{tt}_enigma2settingsbackup.tar.gz"
+	tempBackup = join(tempDir, backupName)
+	try:
+		with taropen(tempBackup, "w:gz") as tar:
+			for file in glob("/etc/enigma2/*.tv") + glob("/etc/enigma2/*.radio") + ["/etc/enigma2/lamedb"]:
+				if isfile(file):
+					tar.add(file)
+		# Only offer the backup for restore once the archive has closed successfully.
+		replace(tempBackup, join(settingsDir, backupName))
+	finally:
+		if isfile(tempBackup):
+			remove(tempBackup)
 	if downloadPUSetting(link):
 		def getRemoveList():
 			removeList = []
@@ -320,9 +327,10 @@ class PURestoreScreen(Screen):
 			if req:
 				path = join(self.settingsDir, self.filename)
 				try:
-					rmtree(path)
+					remove(path)
 				except OSError as err:
-					print(f"Error {err.errno}: Unable to remove directory tree '{path}'!  ({err.strerror})")
+					print(f"[Programmlisten-Updater] Failed to delete '{path}': {err}")
+					self.session.open(MessageBox, _("Cannot delete file"), MessageBox.TYPE_ERROR, timeout=15)
 				self.List = self.searchSettings()
 				self.settingsMenu()
 		self.filename = self["ListSetting"].getCurrent()
@@ -330,11 +338,7 @@ class PURestoreScreen(Screen):
 			self.session.openWithCallback(keyYellowCallback, MessageBox, _("Selected settings list: %s\n\nDo you want to delete this settinglist?") % (self.filename), MessageBox.TYPE_YESNO)
 
 	def searchSettings(self):
-		liste = []
-		chdir(self.settingsDir)
-		for file in glob("*backup.tar.gz"):
-			liste.append(file)
-		return liste
+		return [basename(x) for x in glob(join(self.settingsDir, "*backup.tar.gz")) if isfile(x)]
 
 	def settingsMenu(self):
 		self["ListSetting"].setList(self.List)

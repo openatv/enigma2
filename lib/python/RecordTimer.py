@@ -1,6 +1,7 @@
 from bisect import insort
 from copy import copy
 from datetime import datetime
+from errno import ENOSPC
 from os import W_OK, access, fsync, makedirs, remove, rename, statvfs
 from os.path import exists, isdir, isfile, ismount, join, realpath
 from threading import Thread, Timer as ThreadTimer
@@ -959,6 +960,26 @@ class RecordTimerEntry(TimerEntry):
 		disabled = ", Disabled" if self.disabled else ""
 		return f"RecordTimerEntry(name={self.name}, begin={ctime(self.begin)}, end={ctime(self.end)}, serviceref={self.service_ref}, justplay={self.justplay}, isAutoTimer={self.isAutoTimer}{iceTV}{disabled})"
 
+	def handleRecordingStorageError(self):
+		now = int(time())
+		if self.mountPathErrorNumber < 3 and self.mountPathRetryCounter < 3 and now + 5 < self.end:
+			self.mountPathRetryCounter += 1
+			self.start_prepare = now + 5
+			self.log(0, f"Next try in 5 seconds.  ({self.mountPathRetryCounter}/3)")
+			return False
+		message = _("Write error at start of recording. %s\n%s") % ((_("Storage device not found!"), _("Storage device not writable!"), _("Storage device full!"))[self.mountPathErrorNumber - 1], self.name)
+		if InfoBar and InfoBar.instance:
+			InfoBar.instance.openInfoBarMessage(message, MessageBox.TYPE_ERROR, timeout=20)
+		else:
+			AddPopup(message, MessageBox.TYPE_ERROR, timeout=20, id="DiskFullMessage")
+		self.mountPathRetryCounter = 0
+		self.failed = True
+		self.next_activation = now
+		self.lastend = self.end
+		self.end = now + 5
+		self.backoff = 0
+		return True
+
 	def activate(self):
 		global InfoBar, wasRecTimerWakeup
 		if not InfoBar:
@@ -991,22 +1012,7 @@ class RecordTimerEntry(TimerEntry):
 				self.justTriedFreeingTuner = False
 				return False
 			if not self.justplay and not self.freespace():
-				if self.mountPathErrorNumber < 3 and self.mountPathRetryCounter < 3:
-					self.mountPathRetryCounter += 1
-					self.start_prepare = int(time()) + 5  # tryPrepare in 5 seconds.
-					self.log(0, f"Next try in 5 seconds.  ({self.mountPathRetryCounter}/3)")
-					return False
-				message = _("Write error at start of recording. %s\n%s") % ((_("Storage device not found!"), _("Storage device not writable!"), _("Storage device full!"))[self.mountPathErrorNumber - 1], self.name)
-				if InfoBar and InfoBar.instance:
-					InfoBar.instance.openInfoBarMessage(message, MessageBox.TYPE_ERROR, timeout=20)
-				else:
-					AddPopup(message, MessageBox.TYPE_ERROR, timeout=20, id="DiskFullMessage")
-				self.failed = True
-				self.next_activation = int(time())
-				self.lastend = self.end
-				self.end = int(time()) + 5  # DEBUG: Check that this is the bug for 0Byte recordings!
-				self.backoff = 0
-				return True
+				return self.handleRecordingStorageError()
 			if self.always_zap:
 				Screens.Standby.TVinStandby.skipHdmiCecNow("zapandrecordtimer")
 				if Screens.Standby.inStandby:
@@ -1024,6 +1030,22 @@ class RecordTimerEntry(TimerEntry):
 						self.failureCB(True)
 						self.log(5, "Zap to recording service.")
 			if self.tryPrepare():
+				if not self.justplay:
+					# Reserve the filename before another timer can select it.
+					filename = f"{self.Filename}{self.record_service.getFilenameExtension()}"
+					try:
+						open(filename, "w").close()
+					except OSError as err:
+						self.log(16, f"Failed to reserve recording file '{filename}': {err}")
+						self.mountPathErrorNumber = 3 if err.errno == ENOSPC else 2
+						if self.isPVRDescramble:
+							self.PVRFilename = self.Filename
+						advance = self.handleRecordingStorageError()
+						NavigationInstance.instance.stopRecordService(self.record_service)
+						self.record_service = None
+						self.setRecordingPreferredTuner(setdefault=True)
+						return advance
+					self.mountPathRetryCounter = 0
 				if DEBUG:
 					self.log(6, "Prepare okay, waiting for begin.")
 				if self.messageStringShow:
@@ -1032,11 +1054,7 @@ class RecordTimerEntry(TimerEntry):
 						InfoBar.instance.openInfoBarMessage(message, MessageBox.TYPE_INFO, timeout=20)
 					else:
 						AddNotification(MessageBox, message, MessageBox.TYPE_INFO, timeout=20)
-				# Create the recording file to "reserve" the filename as another recording at the same time on another
-				# service can try to record the same event (i.e. cable / satellite) then the second recording needs
-				# its own extension. When we create the file here that calculateFilename is happy.
 				if not self.justplay:
-					open(self.Filename + self.record_service.getFilenameExtension(), "w").close()
 					# Give the Trashcan a chance to clean up. Need try/except as Trashcan.instance may not exist
 					# for a missed recording started at boot-time.
 					try:
@@ -1465,7 +1483,6 @@ class RecordTimerEntry(TimerEntry):
 		else:
 			if DEBUG:
 				self.log(0, "Found enough free space to record.")
-			self.mountPathRetryCounter = 0
 			self.mountPathErrorNumber = 0
 			self.mountPath = dirname
 			return True
