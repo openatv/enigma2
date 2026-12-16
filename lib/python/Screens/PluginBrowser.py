@@ -671,10 +671,16 @@ class PiconStorage:
 				subsystem = basename(readlink(join(devicePath, "subsystem")))
 			except OSError:
 				subsystem = ""
-			if subsystem in ("usb", "ata_port", "ide", "nvme"):
+			if subsystem == "mmc":
+				with open(join(devicePath, "type"), encoding="ascii") as typeFile:
+					if typeFile.read().strip() in ("SD", "SDcombo"):
+						return
+				break
+			# libata exposes the port class below ataN, outside the disk's ancestor chain.
+			if subsystem in ("usb", "ata_port", "ide", "nvme") or isdir(join(devicePath, "ata_port")):
 				return
 			devicePath = dirname(devicePath)
-		raise ValueError(_("Select a connected HDD or USB device for the picons."))
+		raise ValueError(_("Select a connected disk or SD card for the picons."))
 
 	def checkLocation(self, location):
 		self.checkDevice(location)
@@ -735,6 +741,11 @@ piconStorage = PiconStorage()
 
 class PluginBrowserSetup(Setup):
 	def __init__(self, session):
+		try:
+			piconStorage.checkDevice("/")
+			self.internalFlash = False
+		except (OSError, ValueError):
+			self.internalFlash = True
 		Setup.__init__(self, session, "PluginBrowser")
 		self["key_yellow"] = StaticText(_("Reset Feeds"))
 		self["actions"] = HelpableActionMap(self, ["ColorActions"], {
@@ -744,10 +755,10 @@ class PluginBrowserSetup(Setup):
 			"cancel": (self.keyResetFeedsCancel, _("Cancel the Reset Feeds command currently being processed"))
 		}, prio=0, description=_("Plugin Browser Actions"))
 		self["resetFeedsAction"].setEnabled(False)
-		choiceList = [("/", _("Internal flash"))]
+		choiceList = [("/", _("Internal flash") if self.internalFlash else _("Current image (/)"))]
 		oldLocation = config.usage.piconInstallLocation.savedValue
 		for partition in harddiskmanager.getMountedPartitions():
-			if partition.device and partition.fileSystem() in ("ext3", "ext4"):
+			if partition.device and partition.mountpoint != "/" and partition.fileSystem() in ("ext2", "ext3", "ext4"):
 				try:
 					piconStorage.checkLocation(partition.mountpoint)
 				except (OSError, ValueError):
@@ -774,7 +785,7 @@ class PluginBrowserSetup(Setup):
 
 	def updatePiconFootnote(self):
 		current = self["config"].getCurrent()
-		if current and current[1] is config.usage.piconInstallLocation and config.usage.piconInstallLocation.value == "/" and not islink("/picon"):
+		if self.internalFlash and current and current[1] is config.usage.piconInstallLocation and config.usage.piconInstallLocation.value == "/" and not islink("/picon"):
 			self.setFootnote(_("Internal flash only allows small picon packages."))
 
 	def keyResetFeeds(self):
@@ -1460,7 +1471,8 @@ class PackageAction(Screen, NumericalTextInput, ProtectedScreen):
 			case self.opkgComponent.EVENT_LIST_INSTALLED_DONE | self.opkgComponent.EVENT_LIST_INSTALLABLE_DONE | self.opkgComponent.EVENT_LIST_UPDATES_DONE | self.opkgComponent.EVENT_INFO_DONE:
 				# print(f"[PluginBrowser] PackageAction DEBUG: '{self.opkgComponent.getCommandText(self.opkgComponent.command)}' returned event '{self.opkgComponent.getEventText(event)}' with {len(eventData)} parameters.")
 				self.processListCallback(eventData)  # The eventData is a list of dictionary items for each package processed.
-			case self.opkgComponent.EVENT_PICON_STORAGE:
+			# An online update can leave the previous OpkgComponent loaded until the GUI restarts.
+			case _ if hasattr(self.opkgComponent, "EVENT_PICON_STORAGE") and event == self.opkgComponent.EVENT_PICON_STORAGE:
 				self.session.open(MessageBox, eventData, type=MessageBox.TYPE_ERROR)
 			case self.opkgComponent.EVENT_LOG:
 				print("[PluginBrowser] PackageAction: Command log data added to log screen.")

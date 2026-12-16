@@ -16,7 +16,7 @@
 #include <dvbsi++/frequency_list_descriptor.h>
 #include <dvbsi++/default_authority_descriptor.h>
 #include <dvbsi++/private_data_specifier_descriptor.h>
-#include <lib/base/nconfig.h> // access to python config
+#include <lib/base/esimpleconfig.h>
 #include <lib/dvb/specs.h>
 #include <lib/dvb/esection.h>
 #include <lib/dvb/scan.h>
@@ -68,20 +68,26 @@ int eDVBScan::isValidONIDTSID(int orbital_position, eOriginalNetworkID onid, eTr
 	return 1;
 }
 
+static bool isSatelliteHash(unsigned long hash)
+{
+	int orb_pos = (hash >> 16) & 0xFFFF;
+	return orb_pos != 0xEEEE && orb_pos != 0xFFFF;
+}
+
 eDVBNamespace eDVBScan::buildNamespace(eOriginalNetworkID onid, eTransportStreamID tsid, unsigned long hash)
 {
 	int orb_pos = (hash >> 16) & 0xFFFF;
 	if (orb_pos == 0xFFFF) // cable
 	{
-		if (eConfigManager::getConfigBoolValue("config.usage.subnetwork_cable", true))
+		if (eSimpleConfig::getBool("config.usage.subnetwork_cable", true))
 			hash &= ~0xFFFF;
 	}
 	else if (orb_pos == 0xEEEE) // terrestrial
 	{
-		if (eConfigManager::getConfigBoolValue("config.usage.subnetwork_terrestrial", true))
+		if (eSimpleConfig::getBool("config.usage.subnetwork_terrestrial", true))
 			hash &= ~0xFFFF;
 	}
-	else if (eConfigManager::getConfigBoolValue("config.usage.subnetwork", true)
+	else if (eSimpleConfig::getBool("config.usage.subnetwork", true)
 		&& isValidONIDTSID(orb_pos, onid, tsid)) // on valid ONIDs, ignore frequency ("sub network") part
 		hash &= ~0xFFFF;
 	return eDVBNamespace(hash);
@@ -866,10 +872,12 @@ void eDVBScan::channelDone()
 		 * from overwriting each other during manual scan.
 		 * Use the same threshold as sameChannel() (2000 for DVB-S) to distinguish genuinely
 		 * different transponders from the same transponder with slightly different parameters
-		 * (e.g. from an installed channel list with minor frequency deviations). */
+		 * (e.g. from an installed channel list with minor frequency deviations).
+		 * Satellite only: on terrestrial and cable the same TSID+ONID on several frequencies
+		 * is normal (multiple transmitters) and the namespace must match the NIT/LCN namespace. */
 		eDVBChannelID chid_check(dvbnamespace, tsid, onid);
 		if (ePtr<iDVBFrontendParameters> existing_ch;
-			!eDVBDB::getInstance()->getChannelFrontendData(chid_check, existing_ch))
+			isSatelliteHash(hash) && !eDVBDB::getInstance()->getChannelFrontendData(chid_check, existing_ch))
 		{
 			int diff = 0;
 			if (!m_ch_current->calculateDifference(&*existing_ch, diff, false) && diff >= 2000)
@@ -902,7 +910,7 @@ void eDVBScan::channelDone()
 		/* Detect namespace collision (same as SDT block above) */
 		eDVBChannelID chid_check(dvbnamespace, tsid, eOriginalNetworkID(onid));
 		if (ePtr<iDVBFrontendParameters> existing_ch;
-			!eDVBDB::getInstance()->getChannelFrontendData(chid_check, existing_ch))
+			isSatelliteHash(hash) && !eDVBDB::getInstance()->getChannelFrontendData(chid_check, existing_ch))
 		{
 			int diff = 0;
 			if (!m_ch_current->calculateDifference(&*existing_ch, diff, false) && diff >= 2000)
@@ -1142,6 +1150,12 @@ void eDVBScan::channelDone()
 									t2transponder.frequency = (*freq) * 10;
 									ePtr<eDVBFrontendParameters> feparm = new eDVBFrontendParameters;
 									feparm->setDVBT(t2transponder);
+									if (ns.get() == 0) // T2-only NIT entries have no terrestrial delivery descriptor
+									{
+										unsigned long hash = 0;
+										feparm->getHash(hash);
+										ns = buildNamespace(onid, tsid, hash);
+									}
 									addChannelToScan(feparm);
 								}
 							}
@@ -1158,6 +1172,17 @@ void eDVBScan::channelDone()
 						SCAN_eDebug("[eDVBScan] descr<%x>", (*desc)->getTag());
 						break;
 					}
+				}
+				// The LCNs must use the same namespace as the services, which get it from the tuned mux.
+				// The NIT frequency can differ slightly from the tuned one or be missing (short T2 descriptor).
+				if (system == iDVBFrontend::feTerrestrial || system == iDVBFrontend::feCable)
+				{
+					unsigned long curhash = 0;
+					m_ch_current->getHash(curhash);
+					if (tsid == m_pat_tsid)
+						ns = buildNamespace(onid, tsid, curhash);
+					else if (ns.get() == 0 && eSimpleConfig::getBool(system == iDVBFrontend::feCable ? "config.usage.subnetwork_cable" : "config.usage.subnetwork_terrestrial", true))
+						ns = buildNamespace(onid, tsid, curhash & 0xFFFF0000); // frequency is not part of the namespace
 				}
 				// we do this after the main loop because we absolutely need the namespace
 				eDVBChannelID chid = eDVBChannelID(ns, tsid, onid);

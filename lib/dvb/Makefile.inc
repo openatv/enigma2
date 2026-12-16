@@ -4,9 +4,6 @@ dvb_libenigma_dvb_a_SOURCES = \
 	dvb/cablescan.cpp \
 	dvb/cahandler.cpp \
 	dvb/crc32.cpp \
-	dvb/csaengine.cpp \
-	dvb/csasession.cpp \
-	dvb/cwhandler.cpp \
 	dvb/db.cpp \
 	dvb/decoder.cpp \
 	dvb/demux.cpp \
@@ -22,7 +19,6 @@ dvb_libenigma_dvb_a_SOURCES = \
 	dvb/filepush.cpp \
 	dvb/frontend.cpp \
 	dvb/frontendparms.cpp \
-	dvb/hevc_hdr_detector.cpp \
 	dvb/metaparser.cpp \
 	dvb/opentv.cpp \
 	dvb/pesparse.cpp \
@@ -46,7 +42,8 @@ dvb_libenigma_dvb_a_SOURCES = \
 	dvb/atsc.cpp \
 	dvb/fcc.cpp \
 	dvb/fccdecoder.cpp \
-	dvb/eramtimeshift.cpp
+	dvb/eramtimeshift.cpp \
+	dvb/dmxcsastatus.cpp
 
 if AML_DVB_AV
 dvb_libenigma_dvb_a_SOURCES += 	\
@@ -59,9 +56,6 @@ dvbinclude_HEADERS = \
 	dvb/cablescan.h \
 	dvb/cahandler.h \
 	dvb/crc32.h \
-	dvb/csaengine.h \
-	dvb/csasession.h \
-	dvb/cwhandler.h \
 	dvb/db.h \
 	dvb/decoder.h \
 	dvb/demux.h \
@@ -77,8 +71,6 @@ dvbinclude_HEADERS = \
 	dvb/filepush.h \
 	dvb/frontend.h \
 	dvb/frontendparms.h \
-	dvb/hevc_hdr_detector.h \
-	dvb/hevc_hdr_parser.h \
 	dvb/idemux.h \
 	dvb/idvb.h \
 	dvb/isection.h \
@@ -107,7 +99,8 @@ dvbinclude_HEADERS = \
 	dvb/atsc.h \
 	dvb/fcc.h \
 	dvb/fccdecoder.h \
-	dvb/eramtimeshift.h
+	dvb/eramtimeshift.h \
+	dvb/dmxcsastatus.h
 
 if AML_DVB_AV
 dvbinclude_HEADERS += \

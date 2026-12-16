@@ -143,8 +143,6 @@ class Session:
 		return self.doInstantiateDialog(screen, arguments, kwargs, self.desktop)
 
 	def deleteDialog(self, screen):
-		if screen in self.allDialogs:
-			self.allDialogs.remove(screen)
 		screen.hide()
 		screen.doClose()
 
@@ -453,6 +451,8 @@ def runScreenTest():
 	CiHandler.setSession(session)
 	from Components.RTLSDR import initRTLSDR
 	initRTLSDR(session)
+	from Components.SoftCSANotify import initSoftCSANotify
+	initSoftCSANotify(session)
 	from Screens.SwapManager import SwapAutostart
 	SwapAutostart()
 	enigma.eProfileWrite("Processing Screen")

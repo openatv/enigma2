@@ -517,8 +517,8 @@ class NimSetup(Screen, ConfigListScreen, ServiceStopScreen, ProtectedScreen):
 		# DAB+ satellite choices are derived from the live tuner topology. Keep
 		# their menu gating and position list in sync when a tuner is changed
 		# without requiring an Enigma2 restart.
-		from Components.RTLSDR import updateDABBoxInfo
-		updateDABBoxInfo()
+		from Components.RTLSDR import updateDABBoxInfo  # Avoid importing DAB during tuner setup initialization.
+		updateDABBoxInfo(refreshUSB=False)
 
 	def cancelConfirm(self, result):
 		if not result:
@@ -1514,10 +1514,12 @@ class NimSelection(Screen, ProtectedScreen):
 		if not nim.empty and nim.isSupported():
 			self.session.openWithCallback(boundFunction(self.NimSetupCB, self["nimlist"].getIndex()), self.resultclass, nim.slot)
 
-	def NimSetupCB(self, index=None):
+	def NimSetupCB(self, index=None, recursive=False):
 		self.checkFBCLinks()
 		self.loadFBCLinks()
 		self.updateList(index)
+		if recursive:
+			self.close(True)
 
 	def showNim(self, nim):
 		# DM7080 can report six demodulators but only provides five frontend inputs.

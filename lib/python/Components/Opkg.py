@@ -695,7 +695,15 @@ class OpkgComponent:
 	def checkPiconStorageError(self, line):
 		if line and "PICON_STORAGE:" in line and not self.piconStorageFailed:
 			self.piconStorageFailed = True
-			self.callCallbacks(self.EVENT_PICON_STORAGE, _("The picon package could not be installed. Connect an HDD or USB device and select it as the picon install location in Plugin Browser settings. Check that the device is mounted and writable.\n\nInternal flash only allows small packages with up to 1,000 files and 10 MiB, with enough free space and file entries remaining."))
+			if "PICON_STORAGE: INODES:" in line:
+				message = _("The picon destination has too few free file entries (inodes). Select a smaller picon package or another storage device.")
+			elif "PICON_STORAGE: SPACE:" in line:
+				message = _("The picon destination is read-only or does not have enough free space.")
+			elif "PICON_STORAGE: FLASH:" in line:
+				message = _("Internal flash allows up to 8,000 files and 10 MiB per picon package. Select a disk or SD card in Plugin Browser settings for larger packages.")
+			else:
+				message = _("The picon package could not be installed. Check the install location, free space and available file entries (inodes) on the image and the destination.")
+			self.callCallbacks(self.EVENT_PICON_STORAGE, message)
 
 	def isExcluded(self, item):  # NOTE: These filters are for SoftwareUpdate.
 		if item.find("busybox") > -1:

@@ -672,6 +672,10 @@ class InfoBarButtonSetup():
 				else:
 					return 0
 			elif selected[0] == "Module":
+				# A deep standby hotkey behaves like the power key.
+				if selected[1:] == ["Screens.Standby", "TryQuitMainloop", "1"] and "deepstandby" in globalActionMap.actions:
+					globalActionMap.actions["deepstandby"]()
+					return
 				try:
 					exec(f"from {selected[1]} import {selected[2]}\nself.session.open({','.join(selected[2:])})")
 				except Exception as err:

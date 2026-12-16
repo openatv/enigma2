@@ -8,7 +8,7 @@ from re import search
 from subprocess import PIPE, Popen
 from urllib.request import urlopen
 
-from enigma import eAVControl, eDVBCSAEngine, eDVBFrontendParametersSatellite, eDVBResourceManager, eGetEnigmaDebugLvl, eInputDeviceManager, eRTSPStreamServer, eServiceCenter, eServiceReference, eStreamServer, eTimer, getDesktop, getE2Rev, getGStreamerVersionString, iFrontendInformation, iPlayableService, iServiceInformation
+from enigma import eAVControl, eDVBFrontendParametersSatellite, eDVBResourceManager, eGetEnigmaDebugLvl, eInputDeviceManager, eRTSPStreamServer, eServiceCenter, eServiceReference, eStreamServer, eTimer, getDesktop, getE2Rev, getGStreamerVersionString, iFrontendInformation, iPlayableService, iServiceInformation
 
 from ServiceReference import ServiceReference
 from Components.About import about
@@ -670,8 +670,9 @@ class InformationDistribution(InformationBase):
 		mediaService = BoxInfo.getItem("mediaservice")
 		if mediaService:
 			info.append(self.formatLine("P1", _("Media service"), mediaService.replace("enigma2-plugin-systemplugins-", "")))
-		if eDVBCSAEngine.isAvailable():
-			info.append(self.formatLine("P1", _("Software descrambling"), _("Available")))
+		if fileReadLine("/sys/module/dmxcsa/initstate", source=MODULE_NAME) == "live":
+			dmxcsaVersion = fileReadLine("/sys/module/dmxcsa/version", source=MODULE_NAME)
+			info.append(self.formatLine("P1", _("Software descrambling"), f"{_("Available")}{f"  (dmxcsa {dmxcsaVersion})" if dmxcsaVersion else ""}"))
 		info.append("")
 		info.append(self.formatLine("S", _("Build information")))
 		if self.extraSpacing:
@@ -702,12 +703,6 @@ class InformationDistribution(InformationBase):
 			("GStreamer", getGStreamerVersionString().replace("GStreamer ", "")),
 			("FFmpeg", about.getVersionFromOpkg("ffmpeg"))
 		]
-		if eDVBCSAEngine.isAvailable():
-			libName = eDVBCSAEngine.getLibraryName()
-			libVersion = eDVBCSAEngine.getLibraryVersion()
-			if libName and libVersion:
-				libName = libName.capitalize()
-				versions.append((libName, libVersion))
 		for version in versions:
 			info.append(self.formatLine("P1", _("%s version") % version[0], version[1]))
 		bootId = fileReadLine("/proc/sys/kernel/random/boot_id", source=MODULE_NAME)
@@ -1345,10 +1340,13 @@ class InformationReceiver(InformationBase):
 			info.append("")
 		info.append(self.formatLine("P1", _("Drivers version"), formatDate(BoxInfo.getItem("driversdate"))))
 		info.append(self.formatLine("P1", _("Kernel version"), BoxInfo.getItem("KernelVersion")))
+		deviceTree = fileReadLine("/proc/device-tree/model", source=MODULE_NAME)
+		if deviceTree:
+			info.append(self.formatLine("P1", _("Device tree"), deviceTree))
 		deviceId = fileReadLine("/proc/device-tree/amlogic-dt-id", source=MODULE_NAME)
 		if deviceId:
 			info.append(self.formatLine("P1", _("Device id"), deviceId))
-		givenId = fileReadLine("/proc/device-tree/le-dt-id", source=MODULE_NAME)
+		givenId = fileReadLine("/proc/device-tree/le-dt-id", source=MODULE_NAME) or fileReadLine("/proc/device-tree/coreelec-dt-id", source=MODULE_NAME)
 		if givenId:
 			info.append(self.formatLine("P1", _("Given device id"), givenId))
 		if BoxInfo.getItem("HiSilicon"):

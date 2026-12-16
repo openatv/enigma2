@@ -7,6 +7,7 @@
 #include <string>
 #include <sstream>
 #include <map>
+#include <mutex>
 #include <strings.h>
 #include <sys/stat.h>
 #include <lib/base/eenv.h>
@@ -18,6 +19,13 @@ namespace eSimpleConfig
 {
 	static std::map<std::string, std::string>* configValues = nullptr; // NOSONAR
 	static time_t lastModified = 0; // NOSONAR
+
+	static std::mutex& getConfigMutex()
+	{
+		// Like the cache, the lock must survive calls from static destructors.
+		static std::mutex *mutex = new std::mutex;
+		return *mutex;
+	}
 
 	static std::map<std::string, std::string>& getConfigValues()
 	{
@@ -66,6 +74,7 @@ namespace eSimpleConfig
 
 	std::string getString(const char *key, const char* defaultvalue)
 	{
+		std::lock_guard<std::mutex> lock(getConfigMutex());
 		load();
 		auto it = getConfigValues().find(key);
 		return it == getConfigValues().end() ? std::string(defaultvalue) : it->second;
@@ -73,6 +82,7 @@ namespace eSimpleConfig
 
 	int getInt(const char *key, int defaultvalue)
 	{
+		std::lock_guard<std::mutex> lock(getConfigMutex());
 		load();
 		auto it = getConfigValues().find(key);
 		return it == getConfigValues().end() ? defaultvalue : atoi(it->second.c_str());
@@ -80,6 +90,7 @@ namespace eSimpleConfig
 
 	bool getBool(const char *key, bool defaultvalue)
 	{
+		std::lock_guard<std::mutex> lock(getConfigMutex());
 		load();
 		auto it = getConfigValues().find(key);
 		if (it == getConfigValues().end())
