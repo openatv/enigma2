@@ -30,6 +30,7 @@ public:
 private:
 	GLuint m_program_id;
 	GLuint m_vbo;
+	bool m_samplersSet = false;
 
 	GLint m_projection_location;
 	GLint m_texture_location;

@@ -517,6 +517,7 @@ void gAdvancedShader::drawAdvancedRect(float x, float y, float width, float heig
 	float vertices[6][2] = {{x, y}, {x, y + height}, {x + width, y}, {x + width, y}, {x, y + height}, {x + width, y + height}};
 
 	bindVAO();
+	// Keep this bind: Mali-G52 drivers draw slower without it.
 	glBindBuffer(GL_ARRAY_BUFFER, m_vbo);
 	glBufferSubData(GL_ARRAY_BUFFER, 0, sizeof(vertices), vertices);
 	if (replaceCoverage) {

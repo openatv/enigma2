@@ -259,6 +259,7 @@ bool gTextureShader::init()
     }
 
     m_program_id = glCreateProgram();
+    m_samplersSet = false;
 
     if (!gles::isGLES3()) {
         glBindAttribLocation(m_program_id, 0, "pos_uv");
@@ -404,14 +405,19 @@ void gTextureShader::drawTexture(float x, float y, float width, float height, GL
     
     glActiveTexture(GL_TEXTURE0);
     glBindTexture(GL_TEXTURE_2D, texture_id);
-    glUniform1i(m_texture_location, 0);
+    // Sampler uniforms belong to the linked program. Other shader binds
+    // and changes to the texture objects leave these unit indices intact.
+    if (!m_samplersSet) {
+        glUniform1i(m_texture_location, 0);
+        glUniform1i(previousTextureLocation, 1);
+        m_samplersSet = true;
+    }
     glUniform1f(m_alpha_location, global_alpha);
     glUniform1i(m_alpha_test_location, alpha_test);
     glUniform1i(m_luma_texture_location, luma_texture ? 1 : 0);
     glUniform1i(m_output_bgra_location, output_bgra ? 1 : 0);
     GLint previousBinding = 0;
     glUniform1f(transitionLocation, previousTexture ? transition : 1.0f);
-    glUniform1i(previousTextureLocation, 1);
     glUniform1i(currentPremultipliedLocation, currentPremultiplied ? 1 : 0);
     glUniform1i(previousPremultipliedLocation, previousPremultiplied ? 1 : 0);
     if (previousTexture) {
@@ -451,6 +457,7 @@ void gTextureShader::drawTexture(float x, float y, float width, float height, GL
     };
 
     bindVAO();
+    // Keep this bind: Mali-G52 drivers draw slower without it.
     glBindBuffer(GL_ARRAY_BUFFER, m_vbo);
     glBufferSubData(GL_ARRAY_BUFFER, 0, sizeof(vertices), vertices);
     glDrawArrays(GL_TRIANGLES, 0, 6);
