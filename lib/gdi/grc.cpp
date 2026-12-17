@@ -1095,6 +1095,10 @@ std::string shortenWithEllipsis(const std::string &text, const gFont *textFont, 
 	}
 
 	const int last = int(widths.size()) - 2; // the whole text does not fit
+	// Joining can make a letter narrower once another follows it, or two for
+	// a lam-alef ligature, so in joining scripts (U+0600 to U+07FF: Arabic,
+	// Syriac, N'Ko) the two candidates past one too wide can fit again.
+	const int joiningReach = text.find_first_of("\xD8\xD9\xDA\xDB\xDC\xDD\xDE\xDF") != std::string::npos ? 2 : 0;
 	bool tabs = false;
 	std::vector<int> lineBreaks;
 	for (int k = 0; k <= last; ++k)
@@ -1111,9 +1115,10 @@ std::string shortenWithEllipsis(const std::string &text, const gFont *textFont, 
 	{
 		// Tabs advance the pen without a glyph in prefixWidths, line breaks
 		// reset it, and logical prefixes of mixed runs are not contiguous in
-		// the full layout. Lines before the first one too wide stay whole and
-		// the ellipsis fits on a new line, so search that line by layout.
+		// the full layout. Lines before the first one too wide stay whole, so
+		// search that line by layout.
 		int begin = 0, end = last;
+		size_t keptLines = 0;
 		eRect kept; // lines start at different bearings
 		for (int lineBreak : lineBreaks)
 		{
@@ -1123,27 +1128,53 @@ std::string shortenWithEllipsis(const std::string &text, const gFont *textFont, 
 				end = lineBreak - 1;
 				break;
 			}
+			++keptLines;
 			begin = lineBreak + 1;
 		}
-		int lo = begin, hi = std::max(begin, end), found = -1;
-		ePtr<eTextPara> best;
-		while (lo < hi)
-		{
-			const int mid = (lo + hi + 1) / 2;
-			if (measure(offsets[mid]) <= w)
-			{
-				lo = mid;
-				found = mid;
+		// Longest candidate in [lo, hi] that fits, or -1 if none does.
+		auto longestFit = [&](int lo, int hi) {
+			int found = -1;
+			ePtr<eTextPara> best;
+			auto fitsAt = [&](int k) {
+				if (measure(offsets[k]) > w)
+					return false;
+				found = k;
 				best = para;
+				return true;
+			};
+			for (const int top = hi;;)
+			{
+				while (lo < hi)
+				{
+					const int mid = (lo + hi + 1) / 2;
+					if (fitsAt(mid))
+						lo = mid;
+					else
+						hi = mid - 1;
+				}
+				const int reach = std::min(top, lo + 1 + joiningReach);
+				int next = lo + 2;
+				while (next <= reach && !fitsAt(next))
+					++next;
+				if (next > reach)
+					break;
+				lo = next;
+				hi = top;
 			}
-			else
-				hi = mid - 1;
-		}
-		if (found == lo)
+			if (found != lo && !fitsAt(lo))
+				return -1;
 			para = best;
-		else
-			measure(offsets[lo]);
-		return result(text.substr(0, offsets[lo]) + ellipsis);
+			return lo;
+		};
+		// The ellipsis can overflow even right after the kept lines (their
+		// bearings, or an ellipsis wider than a line): end an earlier line.
+		int k;
+		while ((k = longestFit(begin, std::max(begin, end))) < 0 && keptLines > 0)
+		{
+			end = begin - 1;
+			begin = --keptLines > 0 ? lineBreaks[keptLines - 1] + 1 : 0;
+		}
+		return result(text.substr(0, offsets[std::max(k, 0)]) + ellipsis);
 	}
 
 	const eRect ellipsisBox = layoutLine(ellipsis, textFont, tabwidth, area)->getBoundBox();
@@ -1166,15 +1197,28 @@ std::string shortenWithEllipsis(const std::string &text, const gFont *textFont, 
 			--k;
 		return k;
 	};
+	auto extends = [&](int next) { return next <= last && widths[next] + error <= w + ellipsisWidth && fits(next); };
+	auto firstExtending = [&](int from, int to) {
+		for (int next = from; next <= to; ++next)
+			if (extends(next))
+				return next;
+		return -1;
+	};
 	int k = estimate(last);
-	if (fits(k))
+	bool fit = fits(k);
+	if (const int next = fit ? -1 : firstExtending(k + 1, k + joiningReach); next >= 0)
+	{
+		k = next;
+		fit = true;
+	}
+	if (fit)
 	{
 		ePtr<eTextPara> best = para;
 		// Kerning or shaping against the ellipsis can let one more character fit.
-		while (k < last && widths[k + 1] + error <= w + ellipsisWidth && fits(k + 1))
+		for (int next; (next = firstExtending(k + 1, k + 1 + joiningReach)) >= 0;)
 		{
 			best = para;
-			++k;
+			k = next;
 		}
 		para = best;
 		return result(text.substr(0, offsets[k]) + ellipsis);
