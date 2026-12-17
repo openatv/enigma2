@@ -282,6 +282,9 @@ private:
 	bool m_text_batch_bounds_valid;
 	gRegion m_draw_clip;
 	std::vector<float> m_fill_batch_buffer;
+	// Scratch vertices of drawRoundedSolidRect(), kept to avoid an allocation per shape.
+	std::vector<float> m_rounded_band_vertices;
+	std::vector<float> m_rounded_corner_vertices;
 	eRect m_fill_batch_bounds;
 	gRGB m_fill_batch_color;
 	bool m_fill_batch_blend;

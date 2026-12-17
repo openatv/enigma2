@@ -1824,8 +1824,12 @@ void gEGLDC::drawRoundedSolidRect(const gRegion& clip, const eRect& area, int ra
 		eRect(left, top + corner, area.width(), area.height() - corner - corner_bottom),
 		eRect(bottom_left, bottom - corner_bottom, bottom_right - bottom_left, corner_bottom)};
 
-	std::vector<float> vertices;
-	vertices.reserve(clip.rects.size() * 3 * 12);
+	std::vector<float>& bands_out = m_rounded_band_vertices;
+	std::vector<float>& corners_out = m_rounded_corner_vertices;
+	bands_out.clear();
+	corners_out.clear();
+	// The pieces are disjoint and cut to visible pixels, so no draw needs a scissor.
+	glDisable(GL_SCISSOR_TEST);
 	for (const eRect& clip_rect : clip.rects) {
 		const eRect visible = clip_rect & area & eRect(0, 0, m_width, m_height);
 		if (visible.empty())
@@ -1833,22 +1837,21 @@ void gEGLDC::drawRoundedSolidRect(const gRegion& clip, const eRect& area, int ra
 		for (const eRect& band : bands) {
 			const eRect draw = band & visible;
 			if (!draw.empty())
-				appendRectVertices(vertices, draw);
+				appendRectVertices(bands_out, draw);
 		}
 		for (const eRect& corner_rect : corners) {
 			const eRect draw = corner_rect & visible;
-			if (draw.empty())
-				continue;
-			glEnable(GL_SCISSOR_TEST);
-			setGlScissor(draw);
-			m_advanced_shader.drawAdvancedRect(area.x(), area.y(), area.width(), area.height(), radius, edges, std::vector<gRGB>(), 0, false, 0, colorAlpha(color), color, 0, gRGB(), replaceCoverage);
+			if (!draw.empty())
+				appendRectVertices(corners_out, draw);
 		}
 	}
-	glDisable(GL_SCISSOR_TEST);
-	if (!vertices.empty()) {
-		m_basic_shader.drawRectBatch(vertices.data(), vertices.size() / 2, colorComponent(color.r), colorComponent(color.g), colorComponent(color.b), colorAlpha(color));
+	if (!corners_out.empty())
+		m_advanced_shader.drawAdvancedRect(area.x(), area.y(), area.width(), area.height(), radius, edges, std::vector<gRGB>(), 0, false, 0, colorAlpha(color), color, 0, gRGB(),
+			replaceCoverage, corners_out.data(), corners_out.size() / 2);
+	if (!bands_out.empty()) {
+		m_basic_shader.drawRectBatch(bands_out.data(), bands_out.size() / 2, colorComponent(color.r), colorComponent(color.g), colorComponent(color.b), colorAlpha(color));
 		++m_frame_stats.solid_batches;
-		m_frame_stats.solid_vertices += vertices.size() / 2;
+		m_frame_stats.solid_vertices += bands_out.size() / 2;
 	}
 }
 
