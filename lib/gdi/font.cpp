@@ -452,11 +452,21 @@ Font::~Font()
 			FT_Done_Glyph(cached.fill);
 		if (cached.border)
 			FT_Done_Glyph(cached.border);
+		borderedGlyphBytes -= cached.bytes;
 	}
 	entry->wrappers.fetch_sub(1);
 }
 
 DEFINE_REF(eTextPara);
+
+static size_t bitmapBytes(FT_Glyph glyph)
+{
+	if (!glyph)
+		return 0;
+	const FT_Bitmap &bitmap = reinterpret_cast<FT_BitmapGlyph>(glyph)->bitmap;
+	return size_t(std::abs(bitmap.pitch)) * bitmap.rows;
+}
+
 int eTextPara::appendGlyph(Font *current_font, FT_Face current_face, FT_UInt glyphIndex, int flags, int rflags, int border, bool last,
 		bool activate_newcolor, unsigned long newcolor, const PositionedGlyph *position)
 {
@@ -498,9 +508,12 @@ int eTextPara::appendGlyph(Font *current_font, FT_Face current_face, FT_UInt gly
 				FT_Glyph_To_Bitmap(&ng.borderimage, FT_RENDER_MODE_NORMAL, NULL, 1);
 				if (ng.borderimage->format != FT_GLYPH_FORMAT_BITMAP) return discard();
 			}
-			if (current_font->borderedGlyphs.size() < Font::maxBorderedGlyphs)
+			const size_t bytes = bitmapBytes(ng.image) + bitmapBytes(ng.borderimage);
+			if (current_font->borderedGlyphs.size() < Font::maxBorderedGlyphs &&
+				Font::borderedGlyphBytes + bytes <= Font::maxBorderedGlyphBytes)
 			{
-				current_font->borderedGlyphs.try_emplace(key, Font::BorderedGlyph{ng.image, ng.borderimage});
+				current_font->borderedGlyphs.try_emplace(key, Font::BorderedGlyph{ng.image, ng.borderimage, bytes});
+				Font::borderedGlyphBytes += bytes;
 				ng.sharedImages = true;
 			}
 		}

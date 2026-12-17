@@ -319,8 +319,12 @@ public:
 	struct BorderedGlyph
 	{
 		FT_Glyph fill, border;
+		size_t bytes;
 	};
 	static constexpr size_t maxBorderedGlyphs = 512;
+	// Bitmap bytes cached by all wrappers together. Freed without the font lock.
+	static constexpr size_t maxBorderedGlyphBytes = 4 << 20;
+	static inline std::atomic<size_t> borderedGlyphBytes{0};
 	std::unordered_map<uint64_t, BorderedGlyph> borderedGlyphs;
 	Font(fontRenderClass *render, fontRenderClass::fontListEntry *entry, int width, int height, int tabwidth);
 	virtual ~Font();
