@@ -650,6 +650,7 @@ GLuint gTextureManager::createTextureFromSurface(gUnmanagedSurface* surface) {
 	// opcode. Release it before allocating its replacement, also with an empty cache.
 	processDeletions();
 
+	gles::takeErrors("before texture upload");
 	GLuint texture_id = createSharedNativeTarget(surface);
 	if (texture_id != 0)
 		return texture_id;
