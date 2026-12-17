@@ -404,7 +404,6 @@ private:
 	bool textBatchIntersects(const gRegion& region);
 	eRect lineDrawBounds(const gOpcode::para::pline* op) const;
 	void setGlScissor(const eRect& rect);
-	void setTextureFiltering(GLuint texture, bool linear);
 	bool currentFramebufferUsesSurface() const;
 	int surfaceWidth() const;
 	int surfaceHeight() const;

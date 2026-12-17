@@ -1388,16 +1388,6 @@ void gEGLDC::setGlScissor(const eRect& rect) {
 	glScissor(surface_rect.x(), surfaceHeight() - surface_rect.bottom(), surface_rect.width(), surface_rect.height());
 }
 
-void gEGLDC::setTextureFiltering(GLuint texture, bool linear) {
-	if (!texture)
-		return;
-
-	const GLint filter = linear ? GL_LINEAR : GL_NEAREST;
-	glBindTexture(GL_TEXTURE_2D, texture);
-	glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, filter);
-	glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, filter);
-}
-
 void gEGLDC::resetFrameStats(unsigned long long now_us) {
 	if (!now_us)
 		now_us = e2eglNowUs();
@@ -2031,7 +2021,7 @@ void gEGLDC::executeBlit(const gOpcode* opcode) {
 	}
 
 	const bool alpha_texture = flags & (gPixmap::blitAlphaTest | gPixmap::blitAlphaBlend);
-	setTextureFiltering(tex_id, !alpha_texture);
+	m_texture_manager.setTextureFiltering(tex_id, !alpha_texture);
 	const int alpha_test = gTextureShader::alphaTestMode(flags & gPixmap::blitAlphaTest, flags & gPixmap::blitScale, op->pixmap->surface->bpp == 8);
 
 	glEnable(GL_SCISSOR_TEST);
@@ -2130,7 +2120,7 @@ void gEGLDC::drawPixmap(gPixmap* pixmap, const eRect& pos, int flags) {
 	}
 
 	const bool alpha_texture = flags & (gPixmap::blitAlphaTest | gPixmap::blitAlphaBlend);
-	setTextureFiltering(tex_id, !alpha_texture);
+	m_texture_manager.setTextureFiltering(tex_id, !alpha_texture);
 
 	glEnable(GL_SCISSOR_TEST);
 	setGlScissor(area);
@@ -3607,7 +3597,7 @@ void gEGLDC::drawBar(const eRect& area, const gBarStyle& bar) {
 			const int width = std::min(area.width(), pixmap_size.width());
 			const int height = std::min(area.height(), pixmap_size.height());
 			const eRect dest(area.x() + (area.width() - width) / 2, area.y() + (area.height() - height) / 2, width, height);
-			setTextureFiltering(texture, false);
+			m_texture_manager.setTextureFiltering(texture, false);
 			m_texture_shader.drawTexture(dest.x(), dest.y(), dest.width(), dest.height(), texture, gBarStyle::animationAlpha,
 				0.0f, 0, 0.0f, 0.0f, (float)width / (float)pixmap_size.width(), (float)height / (float)pixmap_size.height(), false);
 		}
@@ -4612,7 +4602,10 @@ void gEGLDC::exec(const gOpcode* opcode) {
 	if (opcode->opcode == gOpcode::invoke) {
 		if (isInitialized() && m_egl_display != EGL_NO_DISPLAY && m_egl_surface != EGL_NO_SURFACE)
 			makeCurrent();
+		// The callback can change a managed texture and re-enter the renderer.
+		m_texture_manager.invalidateTextureFilters();
 		(*opcode->parm.invoke)();
+		m_texture_manager.invalidateTextureFilters();
 		return;
 	}
 

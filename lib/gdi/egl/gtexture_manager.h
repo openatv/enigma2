@@ -12,6 +12,7 @@
 #include <lib/gdi/egl/shader/gadvanced_shader.h>
 #include <lib/gdi/egl/shader/gtexture_shader.h>
 #include <lib/gdi/gpixmap.h>
+#include <array>
 #include <mutex>
 #include <stdint.h>
 #include <unordered_map>
@@ -52,6 +53,16 @@ private:
 	std::vector<GLuint> m_pending_framebuffer_deletions;
 	std::mutex m_deletion_mutex;
 	EGLDisplay m_egl_display;
+	// Recent filters for managed texture names on the current GL context.
+	// Collisions only cause a miss. No allocation is needed in the paint path.
+	// Valid only while managed textures are deleted through processDeletions
+	// and only setTextureFiltering changes their filters after creation: GL
+	// reuses deleted names, so a stale entry would skip a needed update.
+	struct TextureFilter {
+		GLuint texture = 0;
+		GLint filter = 0;
+	};
+	std::array<TextureFilter, 64> m_textureFilters{};
 	std::unordered_map<GLuint, EGLImageKHR> m_texture_to_image_map;
 	struct NativeTarget {
 		int fd = -1;
@@ -108,6 +119,8 @@ public:
 
 	// returns the gl texture id, creating it on the fly if not cached
 	GLuint getTexture(gPixmap* pixmap);
+	void setTextureFiltering(GLuint texture, bool linear);
+	void invalidateTextureFilters();
 
 	// called by enigma2 main thread when a pixmap dies
 	void queueForDeletion(GLuint texture_id, unsigned int context_generation = 0);
