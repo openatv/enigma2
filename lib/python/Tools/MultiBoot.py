@@ -282,7 +282,7 @@ class MultiBootClass():
 		bootDeviceList = BOOT_DEVICE_LIST
 		if fileHas("/proc/cmdline", "kexec=1"):
 			bootDeviceList = BOOT_DEVICE_LIST_VUPLUS
-		elif (model := fileReadLine("/proc/stb/info/model", default="", source=MODULE_NAME)) in ("gtcombo", "gtxcombo", "amlx3sd", "amlx4sd"):
+		elif (model := fileReadLine("/proc/stb/info/model", default="", source=MODULE_NAME)) in ("gtcombo", "gtxcombo", "amlx3sd", "amlx4sd", "amlgxlsd"):
 			if model == "gtcombo" and not fileHas("/proc/cmdline", "gtx.emmc=1"):
 				return None, None  # The standalone C20 SD image has no internal slots.
 			bootOptions = "/dev/block/by-name/bootoptions"
