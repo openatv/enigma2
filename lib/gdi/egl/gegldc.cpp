@@ -2673,6 +2673,15 @@ bool gEGLDC::ensureSceneFramebufferObject(GLuint& texture, GLuint& framebuffer, 
 	if (width <= 0 || height <= 0)
 		return false;
 
+	if (texture && framebuffer) {
+		// Called for every drawing opcode. Nothing is created, so there is no
+		// state to save and restore. Keep clearing earlier errors, as callers'
+		// later glGetError checks expect.
+		while (glGetError() != GL_NO_ERROR) {
+		}
+		return true;
+	}
+
 	GLint previous_framebuffer = 0;
 	GLint previous_texture = 0;
 	GLint previous_viewport[4] = {0, 0, 0, 0};
@@ -2697,9 +2706,6 @@ bool gEGLDC::ensureSceneFramebufferObject(GLuint& texture, GLuint& framebuffer, 
 		framebuffer = 0;
 		valid = false;
 	}
-
-	if (texture && framebuffer)
-		return true;
 
 	GLuint new_texture = 0;
 	GLuint new_framebuffer = 0;
