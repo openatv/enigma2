@@ -16,6 +16,18 @@
 #include <map>
 #include <mutex>
 
+/* The dvbmediasink of these boxes winds and pauses in place: it scales the PTS
+ * by the rate. Files wind by rate, everything else by key frame seeks. */
+#if defined(DREAMNEXTGEN) || defined(GTX_DVB_AV)
+#define HAVE_SERVICEMP3_WIND
+/* key frames can be ten seconds apart in HEVC, give the decoder all it takes */
+#ifdef GTX_DVB_AV
+#define TRICK_FPS_MAX 125.0
+#else
+#define TRICK_FPS_MAX 60.0
+#endif
+#endif
+
 class eStaticServiceMP3Info;
 
 class eServiceFactoryMP3 : public iServiceHandler {
@@ -412,7 +424,7 @@ private:
 	// "&e2subtitletrack=" given, ignore pango_autoturnon
 	bool m_subtitle_requested;
 	int64_t m_last_trickseek_ms;   /* CLOCK_MONOTONIC, throttle 500ms */
-#ifdef DREAMNEXTGEN
+#ifdef HAVE_SERVICEMP3_WIND
 	/* winding by key frame seeks at the target position, the decoder has
 	 * no usable trick mode */
 	ePtr<eTimer> m_wind_timer;

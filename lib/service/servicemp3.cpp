@@ -1095,7 +1095,7 @@ eServiceMP3::eServiceMP3(eServiceReference ref)
 	m_last_seek_count = -10;
 	m_seeking_or_paused = false;
 	m_last_trickseek_ms = 0;
-#ifdef DREAMNEXTGEN
+#ifdef HAVE_SERVICEMP3_WIND
 	m_wind_timer = eTimer::create(eApp);
 	CONNECT(m_wind_timer->timeout, eServiceMP3::windTick);
 	m_wind_ratio = 0;
@@ -1810,7 +1810,7 @@ RESULT eServiceMP3::stop() {
 
 	eDebug("[eServiceMP3] stop %s", m_ref.path.c_str());
 	m_state = stStopped;
-#ifdef DREAMNEXTGEN
+#ifdef HAVE_SERVICEMP3_WIND
 	windStop();
 #endif
 
@@ -1909,7 +1909,7 @@ RESULT eServiceMP3::setSlowMotion(int ratio) {
  */
 RESULT eServiceMP3::setFastForward(int ratio) {
 	eDebug("[eServiceMP3] setFastForward ratio=%.1f", (gdouble)ratio);
-#ifdef DREAMNEXTGEN
+#ifdef HAVE_SERVICEMP3_WIND
 	if (m_state != stRunning || !ratio || !canWind())
 		return -1;
 	/* files wind forward by rate, dvbvideosink scales the PTS; a rate seek
@@ -1943,7 +1943,7 @@ RESULT eServiceMP3::setFastForward(int ratio) {
 #endif
 }
 
-#ifdef DREAMNEXTGEN
+#ifdef HAVE_SERVICEMP3_WIND
 bool eServiceMP3::canWind() {
 	if (!m_gst_playbin || m_is_live)
 		return false;
@@ -2040,7 +2040,7 @@ RESULT eServiceMP3::pause() {
 	}
 	m_subtitle_sync_timer->start(1, true);
 	eDebug("[eServiceMP3] pause");
-#ifdef DREAMNEXTGEN
+#ifdef HAVE_SERVICEMP3_WIND
 	windStop();
 #endif
 	if (!m_paused)
@@ -2069,7 +2069,7 @@ RESULT eServiceMP3::unpause() {
 		m_cc_sync_timer->start(100, true);
 	m_decoder_time_valid_state = 0;
 	m_subtitle_sync_timer->start(1, true);
-#ifdef DREAMNEXTGEN
+#ifdef HAVE_SERVICEMP3_WIND
 	windStop();
 #endif
 	/* no need to unpase if we are not paused already */
@@ -2283,7 +2283,7 @@ RESULT eServiceMP3::trickSeek(gdouble ratio) {
 		m_to_paused = true;
 		gst_element_set_state(m_gst_playbin, GST_STATE_PAUSED);
 		// m_paused = true;
-#ifdef DREAMNEXTGEN
+#ifdef HAVE_SERVICEMP3_WIND
 		/* the sinks pause in place at once; the state completes with the
 		 * next buffer the unsynced video sink gets, a seek would jump */
 		return 0;
@@ -2371,7 +2371,7 @@ RESULT eServiceMP3::trickSeek(gdouble ratio) {
 
 	bool validposition = false;
 	gint64 pos = 0;
-#ifdef DREAMNEXTGEN
+#ifdef HAVE_SERVICEMP3_WIND
 	/* wind on from the picture on screen, the last seek may be long ago */
 	if (getPlayPosition(pts) >= 0) {
 		validposition = true;
@@ -2399,15 +2399,15 @@ RESULT eServiceMP3::trickSeek(gdouble ratio) {
 
 	if (validposition) {
 		GstSeekFlags flags = (GstSeekFlags)(GST_SEEK_FLAG_FLUSH | GST_SEEK_FLAG_TRICKMODE | GST_SEEK_FLAG_TRICKMODE_NO_AUDIO);
-#ifdef DREAMNEXTGEN
+#ifdef HAVE_SERVICEMP3_WIND
 		if (ratio == 1.0) {
 			/* back to normal play with sound */
 			flags = (GstSeekFlags)(GST_SEEK_FLAG_FLUSH | GST_SEEK_FLAG_KEY_UNIT);
 		} else {
-			/* the decoder takes every frame up to about 60 per second, beyond
-			 * and backwards it gets the key frames only */
+			/* the decoder takes every frame up to about TRICK_FPS_MAX per
+			 * second, beyond and backwards it gets the key frames only */
 			int fps = m_framerate > 1000 ? m_framerate / 1000 : 25;
-			if (ratio < 0.0 || ratio * fps > 60.0)
+			if (ratio < 0.0 || ratio * fps > TRICK_FPS_MAX)
 				flags = (GstSeekFlags)(flags | GST_SEEK_FLAG_TRICKMODE_KEY_UNITS);
 		}
 #endif
@@ -2551,6 +2551,15 @@ RESULT eServiceMP3::getPlayPosition(pts_t& pts) {
 		}
 	}
 
+#ifdef HAVE_SERVICEMP3_WIND
+	/* no picture since the last wind step, playbin would answer with zero */
+	if (!got_decoder_time && m_currentTrickRatio != 1.0 && m_last_seek_pos > 0) {
+		pts = m_last_seek_pos;
+		m_last_seek_count = 0;
+		return 0;
+	}
+#endif
+
 	if (!got_decoder_time) {
 		/* Fallback: query playbin position directly. This is needed when dvb sinks
 		* exist but get-decoder-time returns invalid values (e.g. MP4 playback on
@@ -2627,7 +2636,7 @@ RESULT eServiceMP3::isCurrentlySeekable() {
 
 	if (m_is_live) // Assume to be not seekable if we are live
 		return 0;
-#ifdef DREAMNEXTGEN
+#ifdef HAVE_SERVICEMP3_WIND
 	/* 4: winds at every speed and backwards itself, InfoBarSeek needs no jumps; with jumps on, it jumps from 8x and backwards */
 	if (m_state == stRunning && m_prerolled)
 		return canWind() ? (eConfigManager::getConfigBoolValue("config.seek.withjumps", true) ? 3 : 7) : 0;
