@@ -1819,8 +1819,22 @@ void gEGLDC::drawRoundedSolidRect(const gRegion& clip, const eRect& area, int ra
 		eRect(left, top + corner, area.width(), area.height() - 2 * corner),
 		eRect(bottom_left, bottom - corner, bottom_right - bottom_left, corner)};
 
-	std::vector<float> vertices;
-	vertices.reserve(clip.rects.size() * 3 * 12);
+	std::vector<float>& bands_out = m_rounded_band_vertices;
+	std::vector<float>& corners_out = m_rounded_corner_vertices;
+	bands_out.clear();
+	corners_out.clear();
+	const auto drawCorners = [&]() {
+		if (!corners_out.empty())
+			m_advanced_shader.drawAdvancedRect(area.x(), area.y(), area.width(), area.height(), radius, edges, std::vector<gRGB>(), 0, false, 0, colorAlpha(color), color, 0, gRGB(),
+				replaceCoverage, corners_out.data(), corners_out.size() / 2);
+		corners_out.clear();
+	};
+	// On an odd side with the radius at least half of it, corner squares share a row
+	// or column. One coverage draw would add a shared pixel twice, so each corner
+	// then gets its own draw.
+	const bool cornersOverlap = 2 * corner > std::min(area.width(), area.height());
+	// Every piece is cut to visible pixels, so no draw needs a scissor.
+	glDisable(GL_SCISSOR_TEST);
 	for (const eRect& clip_rect : clip.rects) {
 		const eRect visible = clip_rect & area & eRect(0, 0, m_width, m_height);
 		if (visible.empty())
@@ -1828,22 +1842,22 @@ void gEGLDC::drawRoundedSolidRect(const gRegion& clip, const eRect& area, int ra
 		for (const eRect& band : bands) {
 			const eRect draw = band & visible;
 			if (!draw.empty())
-				appendRectVertices(vertices, draw);
+				appendRectVertices(bands_out, draw);
 		}
 		for (const eRect& corner_rect : corners) {
 			const eRect draw = corner_rect & visible;
 			if (draw.empty())
 				continue;
-			glEnable(GL_SCISSOR_TEST);
-			setGlScissor(draw);
-			m_advanced_shader.drawAdvancedRect(area.x(), area.y(), area.width(), area.height(), radius, edges, std::vector<gRGB>(), 0, false, 0, colorAlpha(color), color, 0, gRGB(), replaceCoverage);
+			appendRectVertices(corners_out, draw);
+			if (cornersOverlap)
+				drawCorners();
 		}
 	}
-	glDisable(GL_SCISSOR_TEST);
-	if (!vertices.empty()) {
-		m_basic_shader.drawRectBatch(vertices.data(), vertices.size() / 2, colorComponent(color.r), colorComponent(color.g), colorComponent(color.b), colorAlpha(color));
+	drawCorners();
+	if (!bands_out.empty()) {
+		m_basic_shader.drawRectBatch(bands_out.data(), bands_out.size() / 2, colorComponent(color.r), colorComponent(color.g), colorComponent(color.b), colorAlpha(color));
 		++m_frame_stats.solid_batches;
-		m_frame_stats.solid_vertices += vertices.size() / 2;
+		m_frame_stats.solid_vertices += bands_out.size() / 2;
 	}
 }
 
