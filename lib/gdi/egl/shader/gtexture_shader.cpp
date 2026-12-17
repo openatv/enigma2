@@ -216,6 +216,7 @@ void gTextureShader::release(bool contextCurrent)
     m_vbo = 0;
     m_program_id = 0;
     m_copy_program_id = 0;
+    m_uniforms.reset();
 }
 
 GLuint gTextureShader::compileShader(GLenum type, const char *source)
@@ -259,7 +260,7 @@ bool gTextureShader::init()
     }
 
     m_program_id = glCreateProgram();
-    m_samplersSet = false;
+    m_uniforms.reset();
 
     if (!gles::isGLES3()) {
         glBindAttribLocation(m_program_id, 0, "pos_uv");
@@ -405,21 +406,16 @@ void gTextureShader::drawTexture(float x, float y, float width, float height, GL
     
     glActiveTexture(GL_TEXTURE0);
     glBindTexture(GL_TEXTURE_2D, texture_id);
-    // Sampler uniforms belong to the linked program. Other shader binds
-    // and changes to the texture objects leave these unit indices intact.
-    if (!m_samplersSet) {
-        glUniform1i(m_texture_location, 0);
-        glUniform1i(previousTextureLocation, 1);
-        m_samplersSet = true;
-    }
-    glUniform1f(m_alpha_location, global_alpha);
-    glUniform1i(m_alpha_test_location, alpha_test);
-    glUniform1i(m_luma_texture_location, luma_texture ? 1 : 0);
-    glUniform1i(m_output_bgra_location, output_bgra ? 1 : 0);
+    m_uniforms.uniform1i(m_texture_location, 0);
+    m_uniforms.uniform1i(previousTextureLocation, 1);
+    m_uniforms.uniform1f(m_alpha_location, global_alpha);
+    m_uniforms.uniform1i(m_alpha_test_location, alpha_test);
+    m_uniforms.uniform1i(m_luma_texture_location, luma_texture ? 1 : 0);
+    m_uniforms.uniform1i(m_output_bgra_location, output_bgra ? 1 : 0);
     GLint previousBinding = 0;
-    glUniform1f(transitionLocation, previousTexture ? transition : 1.0f);
-    glUniform1i(currentPremultipliedLocation, currentPremultiplied ? 1 : 0);
-    glUniform1i(previousPremultipliedLocation, previousPremultiplied ? 1 : 0);
+    m_uniforms.uniform1f(transitionLocation, previousTexture ? transition : 1.0f);
+    m_uniforms.uniform1i(currentPremultipliedLocation, currentPremultiplied ? 1 : 0);
+    m_uniforms.uniform1i(previousPremultipliedLocation, previousPremultiplied ? 1 : 0);
     if (previousTexture) {
         glActiveTexture(GL_TEXTURE1);
         glGetIntegerv(GL_TEXTURE_BINDING_2D, &previousBinding);
@@ -434,16 +430,16 @@ void gTextureShader::drawTexture(float x, float y, float width, float height, GL
 		mask_height = height;
 	}
 
-    glUniform4f(m_rect_size_location, mask_x, mask_y, mask_width, mask_height);
-    glUniform1f(m_radius_location, radius);
+    m_uniforms.uniform4f(m_rect_size_location, mask_x, mask_y, mask_width, mask_height);
+    m_uniforms.uniform1f(m_radius_location, radius);
 
     if (gles::isGLES3()) {
-        glUniform1i(m_edges_location, (int)edges);
+        m_uniforms.uniform1i(m_edges_location, (int)edges);
     } else {
-        glUniform1f(m_edges_tl_location, (edges & 1) ? radius : 0.0f);
-        glUniform1f(m_edges_tr_location, (edges & 2) ? radius : 0.0f);
-        glUniform1f(m_edges_bl_location, (edges & 4) ? radius : 0.0f);
-        glUniform1f(m_edges_br_location, (edges & 8) ? radius : 0.0f);
+        m_uniforms.uniform1f(m_edges_tl_location, (edges & 1) ? radius : 0.0f);
+        m_uniforms.uniform1f(m_edges_tr_location, (edges & 2) ? radius : 0.0f);
+        m_uniforms.uniform1f(m_edges_bl_location, (edges & 4) ? radius : 0.0f);
+        m_uniforms.uniform1f(m_edges_br_location, (edges & 8) ? radius : 0.0f);
     }
 
     // x, y, u, v

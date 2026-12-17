@@ -6,12 +6,14 @@
 #include <GLES2/gl2.h>
 #include <GLES2/gl2ext.h>
 #endif
+#include <lib/gdi/egl/shader/guniform_cache.h>
 #include <lib/gdi/gpixmap.h>
 #include <vector>
 
 class gAdvancedShader {
 private:
 	GLuint m_program_id;
+	gUniformCache m_uniforms;
 	GLuint m_vbo;
 
 	GLint m_projection_location;

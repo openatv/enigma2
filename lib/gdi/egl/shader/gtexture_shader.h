@@ -6,6 +6,7 @@
 #include <GLES2/gl2.h>
 #include <GLES2/gl2ext.h>
 #endif
+#include <lib/gdi/egl/shader/guniform_cache.h>
 
 class gTextureShader {
 public:
@@ -30,7 +31,7 @@ public:
 private:
 	GLuint m_program_id;
 	GLuint m_vbo;
-	bool m_samplersSet = false;
+	gUniformCache m_uniforms;
 
 	GLint m_projection_location;
 	GLint m_texture_location;
