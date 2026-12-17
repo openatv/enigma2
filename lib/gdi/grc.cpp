@@ -1095,36 +1095,37 @@ std::string shortenWithEllipsis(const std::string &text, const gFont *textFont, 
 	}
 
 	const int last = int(widths.size()) - 2; // the whole text does not fit
-	const eRect ellipsisBox = layoutLine(ellipsis, textFont, tabwidth, area)->getBoundBox();
-	const int ellipsisWidth = ellipsisBox.width();
-	if (text.find_first_of("\t\n") != std::string::npos ||
-		text.find("\\t") != std::string::npos ||
-		text.find("\\n") != std::string::npos ||
-		text.find("\xC2\x85") != std::string::npos ||
-		text.find("\xC2\x8A") != std::string::npos ||
-		text.find("\xE2\x80\xA9") != std::string::npos ||
-		text.find("\xEE\x82\x8A") != std::string::npos)
+	bool tabs = false;
+	std::vector<int> lineBreaks;
+	for (int k = 0; k <= last; ++k)
 	{
-		// Tabs advance the pen without contributing a glyph to prefixWidths.
-		// Line breaks reset the pen, so the ellipsis can fit again on a
-		// longer prefix. Check actual layouts from longest to shortest,
-		// after skipping prefixes whose glyphs alone are too wide (the
-		// ellipsis' width covers kerning and partly drawn ligatures).
-		int k = last;
-		if (!para->hasMixedDirections())
-		{
-			while (k > 0 && widths[k] > w + ellipsisWidth)
-				--k;
-		}
-		while (measure(offsets[k]) > w && k > 0)
-			--k;
-		return result(text.substr(0, offsets[k]) + ellipsis);
+		// Ends with the character: skipped \r and color codes come before it.
+		const std::string_view c(text.data() + offsets[k], offsets[k + 1] - offsets[k]);
+		if (c.ends_with("\t") || c.ends_with("\\t"))
+			tabs = true;
+		else if (c.ends_with("\n") || c.ends_with("\\n") || c.ends_with("\xC2\x85") || c.ends_with("\xC2\x8A") ||
+				 c.ends_with("\xE2\x80\xA9") || c.ends_with("\xEE\x82\x8A"))
+			lineBreaks.push_back(k);
 	}
-	if (para->hasMixedDirections())
+	if (tabs || !lineBreaks.empty() || para->hasMixedDirections())
 	{
-		// Logical prefixes of mixed runs are not contiguous in the full
-		// layout, so search by laying them out.
-		int lo = 0, hi = last, found = -1;
+		// Tabs advance the pen without a glyph in prefixWidths, line breaks
+		// reset it, and logical prefixes of mixed runs are not contiguous in
+		// the full layout. Lines before the first one too wide stay whole and
+		// the ellipsis fits on a new line, so search that line by layout.
+		int begin = 0, end = last;
+		eRect kept; // lines start at different bearings
+		for (int lineBreak : lineBreaks)
+		{
+			kept |= layoutLine(text.substr(offsets[begin], offsets[lineBreak] - offsets[begin]), textFont, tabwidth, area)->getBoundBox();
+			if (kept.width() > w)
+			{
+				end = lineBreak - 1;
+				break;
+			}
+			begin = lineBreak + 1;
+		}
+		int lo = begin, hi = std::max(begin, end), found = -1;
 		ePtr<eTextPara> best;
 		while (lo < hi)
 		{
@@ -1145,6 +1146,8 @@ std::string shortenWithEllipsis(const std::string &text, const gFont *textFont, 
 		return result(text.substr(0, offsets[lo]) + ellipsis);
 	}
 
+	const eRect ellipsisBox = layoutLine(ellipsis, textFont, tabwidth, area)->getBoundBox();
+	const int ellipsisWidth = ellipsisBox.width();
 	// Longest prefix that fits with the ellipsis. Estimate each prefix from
 	// the full layout plus the ellipsis' share of the last measured layout,
 	// then confirm by laying it out.
