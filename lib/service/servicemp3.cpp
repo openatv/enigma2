@@ -2151,11 +2151,13 @@ RESULT eServiceMP3::seekToImpl(pts_t to) {
 		return 0;
 	}
 
-	/* 200ms gate against seek-spam: stacked FLUSH seeks deadlock the
-	 * main thread. UI position is updated before the gate. */
+	/* gate against seek-spam: stacked FLUSH seeks deadlock the main thread.
+	 * UI position is updated before the gate. Shorter than the 200ms of
+	 * config.seek.withjumps_repeat_ms, a timer 1ms early must not lose the
+	 * jump, the wind stands still then. */
 	struct timespec tsk; clock_gettime(CLOCK_MONOTONIC, &tsk);
 	int64_t now_ms_k = (int64_t)tsk.tv_sec * 1000 + tsk.tv_nsec / 1000000;
-	if (now_ms_k - m_last_trickseek_ms < 200) {
+	if (now_ms_k - m_last_trickseek_ms < 150) {
 		eDebug("[eServiceMP3] seekToImpl throttled (%dms since last gst seek)",
 		       (int)(now_ms_k - m_last_trickseek_ms));
 		return 0;
