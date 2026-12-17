@@ -348,7 +348,8 @@ eDVBUsbAdapter::eDVBUsbAdapter(int nr)
 	char* buf_pos;
 	ssize_t rd;
 	int fd;
-	int num_fe = 0;
+	/* the highest frontend of adapter0 so far, -1 for a box without tuners */
+	int num_fe = -1;
 #endif
 
 	pumpThread = 0;
