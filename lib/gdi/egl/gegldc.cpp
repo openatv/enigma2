@@ -1705,72 +1705,6 @@ eRect gEGLDC::lineDrawBounds(const gOpcode::para::pline* op) const {
 	return eRect(x1, y1, x2 - x1 + 1, y2 - y1 + 1);
 }
 
-eRect gEGLDC::blitDrawBounds(const gOpcode::para::pblit* op) const {
-	if (!op || !op->pixmap)
-		return eRect::emptyRect();
-
-	const eSize src_size = op->pixmap->size();
-	if (src_size.isEmpty())
-		return eRect::emptyRect();
-
-	int flags = op->flags;
-	eRect pos = op->position;
-	pos.moveBy(m_current_offset);
-
-	if (!(flags & gPixmap::blitScale)) {
-		if (op->position.size().isValid()) {
-			if (flags & gPixmap::blitHAlignCenter)
-				pos.setLeft(pos.left() + (op->position.width() - src_size.width()) / 2);
-			else if (flags & gPixmap::blitHAlignRight)
-				pos.setLeft(pos.right() - src_size.width());
-
-			if (flags & gPixmap::blitVAlignCenter)
-				pos.setTop(pos.top() + (op->position.height() - src_size.height()) / 2);
-			else if (flags & gPixmap::blitVAlignBottom)
-				pos.setTop(pos.bottom() - src_size.height());
-		}
-		pos.setWidth(src_size.width());
-		pos.setHeight(src_size.height());
-	} else if (pos.size() == src_size) {
-		flags &= ~gPixmap::blitScale;
-	} else if (!pos.size().isEmpty()) {
-		if (flags & gPixmap::blitKeepAspectRatio) {
-			const int scaled_width_by_height = src_size.width() * pos.height() / src_size.height();
-			const int scaled_height_by_width = src_size.height() * pos.width() / src_size.width();
-			if (scaled_width_by_height <= pos.width()) {
-				int old_width = pos.width();
-				pos.setWidth(scaled_width_by_height);
-				if (flags & gPixmap::blitHAlignCenter)
-					pos.moveBy((old_width - pos.width()) / 2, 0);
-				else if (flags & gPixmap::blitHAlignRight)
-					pos.moveBy(old_width - pos.width(), 0);
-			} else {
-				int old_height = pos.height();
-				pos.setHeight(scaled_height_by_width);
-				if (flags & gPixmap::blitVAlignCenter)
-					pos.moveBy(0, (old_height - pos.height()) / 2);
-				else if (flags & gPixmap::blitVAlignBottom)
-					pos.moveBy(0, old_height - pos.height());
-			}
-		}
-	}
-
-	if (op->clip.valid()) {
-		eRect c = op->clip;
-		c.moveBy(m_current_offset);
-		return pos & c & m_current_clip.extends;
-	}
-	return pos & m_current_clip.extends;
-}
-
-void gEGLDC::executeFill(const gOpcode* op) {
-	eRect area = op->parm.fill->area;
-	area.moveBy(m_current_offset);
-	gRegion clip = m_current_clip & area;
-
-	drawRegion(clip, m_foreground_color_rgb);
-}
-
 void gEGLDC::executeFillRegion(const gOpcode* op) {
 	gRegion region = op->parm.fillRegion->region;
 	region.moveBy(m_current_offset);
@@ -1779,11 +1713,8 @@ void gEGLDC::executeFillRegion(const gOpcode* op) {
 	drawRegion(clip, m_foreground_color_rgb);
 }
 
-void gEGLDC::executeRectangle(const gOpcode* op) {
+void gEGLDC::executeRectangle(const gOpcode* op, const eRect& area, const gRegion& clip) {
 	e2eglScopedTimer timer(m_frame_stats.rect_us);
-	eRect area = op->parm.rectangle->area;
-	area.moveBy(m_current_offset);
-	gRegion clip = m_current_clip & area;
 	if (clip.rects.empty())
 		return;
 
@@ -2005,13 +1936,8 @@ void gEGLDC::executeLine(const gOpcode* op) {
 }
 
 void gEGLDC::executeBlit(const gOpcode* opcode) {
-	e2eglScopedTimer timer(m_frame_stats.blit_us);
 	const gOpcode::para::pblit* op = opcode->parm.blit;
-	if (!op->pixmap)
-		return;
-
-	GLuint tex_id = m_texture_manager.getTexture(op->pixmap);
-	if (tex_id == 0)
+	if (!op->pixmap || !op->pixmap->surface)
 		return;
 
 	const eSize src_size = op->pixmap->size();
@@ -2063,19 +1989,35 @@ void gEGLDC::executeBlit(const gOpcode* opcode) {
 		}
 	}
 
-	if (pos.empty())
-		return;
-
-	gRegion clip;
 	if (op->clip.valid()) {
-		eRect c = op->clip;
-		c.moveBy(m_current_offset);
-		clip = gRegion(c) & m_current_clip;
+		eRect clip = op->clip;
+		clip.moveBy(m_current_offset);
+		m_draw_clip.intersect(m_current_clip, clip);
 	} else {
-		clip = m_current_clip;
+		m_draw_clip = m_current_clip;
 	}
 
-	if (clip.rects.empty())
+	const bool has_clip = !m_draw_clip.rects.empty();
+	const eRect visible = pos & eRect(ePoint(0, 0), size());
+	// Keep the clip rectangles separate. Scaled blits round source
+	// coordinates for each rectangle independently.
+	auto out = m_draw_clip.rects.begin();
+	eRect bounds;
+	for (const eRect& rect : m_draw_clip.rects) {
+		const eRect clipped = rect & visible;
+		if (!clipped.empty()) {
+			*out++ = clipped;
+			bounds |= clipped;
+		}
+	}
+	m_draw_clip.rects.erase(out, m_draw_clip.rects.end());
+	m_draw_clip.extends = bounds.valid() ? bounds : eRect::emptyRect();
+	flushTextBatchIfOverlaps(m_draw_clip, textFlushBlit);
+	flushFillBatchIfOverlaps(m_draw_clip);
+
+	e2eglScopedTimer timer(m_frame_stats.blit_us);
+	const GLuint tex_id = m_texture_manager.getTexture(op->pixmap);
+	if (!tex_id || pos.empty() || !has_clip)
 		return;
 
 	++m_frame_stats.blit_ops;
@@ -2093,13 +2035,7 @@ void gEGLDC::executeBlit(const gOpcode* opcode) {
 	const int alpha_test = gTextureShader::alphaTestMode(flags & gPixmap::blitAlphaTest, flags & gPixmap::blitScale, op->pixmap->surface->bpp == 8);
 
 	glEnable(GL_SCISSOR_TEST);
-	for (unsigned int i = 0; i < clip.rects.size(); ++i) {
-		eRect area = pos;
-		area &= clip.rects[i];
-		area &= eRect(ePoint(0, 0), size());
-		if (area.empty())
-			continue;
-
+	for (const eRect& area : m_draw_clip.rects) {
 		eRect srcarea = area;
 		srcarea.moveBy(-pos.x(), -pos.y());
 
@@ -4791,14 +4727,15 @@ void gEGLDC::exec(const gOpcode* opcode) {
 
 	switch (opcode->opcode) {
 		case gOpcode::fill:
-			{
-				eRect area = opcode->parm.fill->area;
-				area.moveBy(m_current_offset);
-				flushTextBatchIfOverlaps(m_current_clip & area, textFlushFill);
-			}
-			executeFill(opcode);
+		{
+			eRect area = opcode->parm.fill->area;
+			area.moveBy(m_current_offset);
+			m_draw_clip.intersect(m_current_clip, area);
+			flushTextBatchIfOverlaps(m_draw_clip, textFlushFill);
+			drawRegion(m_draw_clip, m_foreground_color_rgb);
 			delete opcode->parm.fill;
 			break;
+		}
 
 		case gOpcode::fillRegion:
 			{
@@ -4811,17 +4748,17 @@ void gEGLDC::exec(const gOpcode* opcode) {
 			break;
 
 		case gOpcode::rectangle:
-			{
-				eRect area = opcode->parm.rectangle->area;
-				area.moveBy(m_current_offset);
-				gRegion draw_region = m_current_clip & area;
-				flushTextBatchIfOverlaps(draw_region, textFlushRectangle);
-				flushFillBatchIfOverlaps(draw_region);
-			}
-			executeRectangle(opcode);
+		{
+			eRect area = opcode->parm.rectangle->area;
+			area.moveBy(m_current_offset);
+			m_draw_clip.intersect(m_current_clip, area);
+			flushTextBatchIfOverlaps(m_draw_clip, textFlushRectangle);
+			flushFillBatchIfOverlaps(m_draw_clip);
+			executeRectangle(opcode, area, m_draw_clip);
 			resetRectangleState();
 			delete opcode->parm.rectangle;
 			break;
+		}
 
 		case gOpcode::line:
 			{
@@ -4868,14 +4805,6 @@ void gEGLDC::exec(const gOpcode* opcode) {
 			break;
 		}
 		case gOpcode::blit:
-			{
-				eRect area = blitDrawBounds(opcode->parm.blit);
-				if (!area.empty()) {
-					gRegion draw_region = m_current_clip & area;
-					flushTextBatchIfOverlaps(draw_region, textFlushBlit);
-					flushFillBatchIfOverlaps(draw_region);
-				}
-			}
 			executeBlit(opcode);
 			resetBlitState();
 			if (opcode->parm.blit->pixmap)
