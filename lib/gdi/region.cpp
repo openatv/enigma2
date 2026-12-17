@@ -353,6 +353,51 @@ void gRegion::intersect(const gRegion &r1, const gRegion &r2)
 	regionOp(r1, r2, OP_INTERSECT, overlap);
 }
 
+void gRegion::intersect(const gRegion &region, const eRect &clip)
+{
+	// Match the general intersection's extents for empty and invalid inputs.
+	if (region.rects.empty())
+	{
+		*this = region;
+		return;
+	}
+	if (clip.empty())
+	{
+		extends = clip;
+		rects.clear();
+		return;
+	}
+	if (region.rects.size() == 1 && !region.rects.front().empty())
+	{
+		if (region.rects.front() == clip)
+		{
+			*this = region;
+			return;
+		}
+		const eRect result = region.rects.front() & clip;
+		if (result.empty())
+		{
+			extends = eRect::emptyRect();
+			rects.clear();
+		}
+		else
+		{
+			rects.resize(1);
+			extends = rects.front() = result;
+		}
+		return;
+	}
+
+	const gRegion clip_region(clip);
+	if (this == &region)
+	{
+		*this &= clip_region;
+		return;
+	}
+	rects.clear();
+	intersect(region, clip_region);
+}
+
 static void removeEmptyRects(gRegion &region)
 {
 	auto &rects = region.rects;
@@ -432,14 +477,9 @@ gRegion gRegion::operator&(const gRegion &r2) const
 
 gRegion gRegion::operator&(const eRect &clip) const
 {
-	// Avoid building a temporary one-element region for the common paint clip.
-	// Empty inputs have distinct extents (including invalid rectangles).
-	if (rects.size() != 1 || rects.front().empty() || clip.empty())
-		return *this & gRegion(clip);
-	if (rects.front() == clip)
-		return *this;
-	const eRect result = rects.front() & clip;
-	return result.empty() ? gRegion() : gRegion(result);
+	gRegion res;
+	res.intersect(*this, clip);
+	return res;
 }
 
 gRegion gRegion::operator-(const gRegion &r2) const

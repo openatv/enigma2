@@ -1405,7 +1405,7 @@ void gDC::exec(const gOpcode *o)
 		break;
 	case gOpcode::setClip:
 		o->parm.clip->region.moveBy(m_current_offset);
-		m_current_clip = o->parm.clip->region & eRect(ePoint(0, 0), m_pixmap->size());
+		m_current_clip.intersect(o->parm.clip->region, eRect(ePoint(0, 0), m_pixmap->size()));
 		delete o->parm.clip;
 		break;
 	case gOpcode::popClip:
