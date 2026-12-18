@@ -115,6 +115,7 @@ GLuint gShader::compileShader(GLenum type, const char* source) {
 		GLchar info_log[512];
 		glGetShaderInfoLog(shader, 512, nullptr, info_log);
 		eDebug("[gShader] shader compilation failed: %s", info_log);
+		glDeleteShader(shader);
 		return 0;
 	}
 	return shader;
@@ -127,8 +128,11 @@ GLuint gShader::linkProgram(const char* vertex_source, const char* fragment_sour
 	GLuint vertex_shader = compileShader(GL_VERTEX_SHADER, vertex_source);
 	GLuint fragment_shader = compileShader(GL_FRAGMENT_SHADER, fragment_source);
 
-	if (!vertex_shader || !fragment_shader)
+	if (!vertex_shader || !fragment_shader) {
+		glDeleteShader(vertex_shader);
+		glDeleteShader(fragment_shader);
 		return 0;
+	}
 
 	GLuint program = glCreateProgram();
 

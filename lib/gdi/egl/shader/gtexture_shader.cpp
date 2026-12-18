@@ -207,6 +207,7 @@ GLuint gTextureShader::compileShader(GLenum type, const char *source)
         GLchar info_log[512];
         glGetShaderInfoLog(shader, 512, nullptr, info_log);
         eDebug("[gTextureShader] compilation failed: %s", info_log);
+        glDeleteShader(shader);
         return 0;
     }
     return shader;
@@ -228,7 +229,11 @@ bool gTextureShader::init()
     GLuint vertex_shader   = compileShader(GL_VERTEX_SHADER,   vs_src);
     GLuint fragment_shader = compileShader(GL_FRAGMENT_SHADER, fs_src);
 
-    if (!vertex_shader || !fragment_shader) return false;
+    if (!vertex_shader || !fragment_shader) {
+        glDeleteShader(vertex_shader);
+        glDeleteShader(fragment_shader);
+        return false;
+    }
 
     m_program_id = glCreateProgram();
 
