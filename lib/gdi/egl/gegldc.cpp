@@ -2912,8 +2912,14 @@ bool gEGLDC::presentSceneFramebuffer() {
 	}
 	glDisable(GL_BLEND);
 #ifdef HAVE_DREAMBCM_EGL
+#ifdef HWDM7252S
+	// VC5 displays a buffer only after its render fence, so submitting is enough;
+	// waiting here would keep the CPU from preparing the next frame.
+	glFlush();
+#else
 	// The old Broadcom driver can expose an unfinished render-to-texture frame.
 	glFinish();
+#endif
 #endif
 	return true;
 #endif
