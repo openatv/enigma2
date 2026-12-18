@@ -1015,7 +1015,7 @@ class ChannelSelectionEdit:
 				mutableList.removeService(current, False)
 				mutableList.addService(current)
 				mutableList.moveService(current, index)
-				mutableList.flushChanges()
+				self.saveBouquet(mutableList)
 				self.servicelist.addService(current, True)
 				self.servicelist.removeCurrent()
 				if not self.servicelist.atEnd():
@@ -1029,7 +1029,7 @@ class ChannelSelectionEdit:
 		if mutableList and current and current.valid():
 			if not mutableList.addService(ref, current):
 				self.servicelist.addService(ref, True)
-				mutableList.flushChanges()
+				self.saveBouquet(mutableList)
 
 	def addMarker(self, name):
 		current = self.servicelist.getCurrent()
@@ -1041,11 +1041,11 @@ class ChannelSelectionEdit:
 			if current and current.valid():
 				if not mutableList.addService(ref, current):
 					self.servicelist.addService(ref, True)
-					mutableList.flushChanges()
+					self.saveBouquet(mutableList)
 					break
 			elif not mutableList.addService(ref):
 				self.servicelist.addService(ref, True)
-				mutableList.flushChanges()
+				self.saveBouquet(mutableList)
 				break
 			cnt += 1
 
@@ -1066,14 +1066,16 @@ class ChannelSelectionEdit:
 			new_ref = ServiceReference(ref)
 			if not mutableBouquet.addService(new_ref.ref, cur_service.ref):
 				mutableBouquet.removeService(cur_service.ref)
-				mutableBouquet.flushChanges()
+				if not self.saveBouquet(mutableBouquet):
+					eDVBDB.getInstance().reloadBouquets()  # Drop the change that was not saved.
+					return
 				eDVBDB.getInstance().reloadBouquets()
 				mutableAlternatives = new_ref.list().startEdit()
 				if mutableAlternatives:
 					mutableAlternatives.setListName(name)
 					if mutableAlternatives.addService(cur_service.ref):
 						print(f"[ChannelSelection] Add '{cur_service.ref.toString()}' to new alternatives failed!")
-					mutableAlternatives.flushChanges()
+					self.saveBouquet(mutableAlternatives)
 					self.servicelist.addService(new_ref.ref, True)
 					self.servicelist.removeCurrent()
 					if not self.atEnd():
@@ -1102,7 +1104,9 @@ class ChannelSelectionEdit:
 				new_bouquet_ref = eServiceReference(service_types_radio_ref)
 				new_bouquet_ref.setPath(f"FROM BOUQUET \"userbouquet.{self.buildBouquetID(bName)}.radio\" ORDER BY bouquet")
 			if not mutableBouquetList.addService(new_bouquet_ref):
-				mutableBouquetList.flushChanges()
+				if not self.saveBouquet(mutableBouquetList):
+					eDVBDB.getInstance().reloadBouquets()  # Drop the change that was not saved.
+					return
 				eDVBDB.getInstance().reloadBouquets()
 				mutableBouquet = serviceHandler.list(new_bouquet_ref).startEdit()
 				if mutableBouquet:
@@ -1111,7 +1115,7 @@ class ChannelSelectionEdit:
 						for service in services:
 							if mutableBouquet.addService(service):
 								print(f"[ChannelSelection] Add '{service.toString()}' to new bouquet failed!")
-					mutableBouquet.flushChanges()
+					self.saveBouquet(mutableBouquet)
 				else:
 					print("[ChannelSelection] Get mutable list for new created bouquet failed!")
 				# Do some voodoo to check if current_root is equal to bouquet_root.
@@ -1126,6 +1130,14 @@ class ChannelSelectionEdit:
 				print(f"[ChannelSelection] Add '{new_bouquet_ref.toString()}' to bouquets failed!")
 		else:
 			print("[ChannelSelection] The bouquet list is not editable.")
+
+	def saveBouquet(self, mutableList):
+		# A change that is not saved only lives in memory until the next reload of the bouquets, so tell the user.
+		if mutableList.flushChanges():
+			print("[ChannelSelection] Error: Saving the bouquet failed!")
+			self.session.showError(_("Saving the bouquet failed!"))  # A toast, it can be shown while dialogs close.
+			return False
+		return True
 
 	def getFreeBouquetFilename(self, prefix, bouquetID, extension):
 		try:
@@ -1156,13 +1168,15 @@ class ChannelSelectionEdit:
 		if (mutableList.addService(ref, current) if current and current.valid() else mutableList.addService(ref)):
 			print(f"[ChannelSelection] Add '{ref.toString()}' to the current bouquet failed!")
 			return
-		mutableList.flushChanges()
+		if not self.saveBouquet(mutableList):
+			mutableList.removeService(ref, False)
+			return
 		eDVBDB.getInstance().reloadBouquets()  # This creates the (still empty) bouquet in the database.
 		serviceList = eServiceCenter.getInstance().list(ref)
 		mutableBouquet = serviceList and serviceList.startEdit()
 		if mutableBouquet:
 			mutableBouquet.setListName(name)
-			mutableBouquet.flushChanges()  # This writes the bouquet file.
+			self.saveBouquet(mutableBouquet)  # This writes the bouquet file.
 		else:
 			print(f"[ChannelSelection] Get mutable list for new created sub-bouquet '{filename}' failed!")
 		self.servicelist.resetRoot()
@@ -1412,7 +1426,7 @@ class ChannelSelectionEdit:
 			if changed:
 				if self.bouquet_mark_edit == EDIT_ALTERNATIVES and not new_marked and self.__marked:
 					self.mutableList.addService(eServiceReference(self.__marked[0]))
-				self.mutableList.flushChanges()
+				self.saveBouquet(self.mutableList)
 		self.__marked = []
 		self.clearMarks()
 		self.bouquet_mark_edit = EDIT_OFF
@@ -1481,7 +1495,7 @@ class ChannelSelectionEdit:
 						return
 					self.removeOrphanSubBouquets(subBouquets)
 				else:
-					mutableList.flushChanges()  # FIXME: Don't flush on each single removed service.
+					self.saveBouquet(mutableList)  # FIXME: Don't flush on each single removed service.
 				self.servicelist.removeCurrent()
 				self.servicelist.resetRoot()
 				playingref = self.session.nav.getCurrentlyPlayingServiceOrGroup()
@@ -1514,7 +1528,7 @@ class ChannelSelectionEdit:
 			if service is None:  # Use current selected service.
 				service = self.servicelist.getCurrent()
 			if not mutableList.addService(service):
-				mutableList.flushChanges()
+				self.saveBouquet(mutableList)
 				# Do some voodoo to check if current_root is equal to dest.
 				cur_root = self.getRoot()
 				str1 = cur_root and cur_root.toString() or -1
@@ -1531,7 +1545,7 @@ class ChannelSelectionEdit:
 			if self.entry_marked:
 				self.toggleMoveMarked()  # Unmark current entry.
 			self.movemode = False
-			self.mutableList.flushChanges()  # FIXME: Add check if changes was made.
+			self.saveBouquet(self.mutableList)  # FIXME: Add check if changes was made.
 			self.mutableList = None
 			self.function = EDIT_OFF
 			self.buildTitle()
