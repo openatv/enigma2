@@ -85,6 +85,26 @@ static const char *fragment_shader_es3 = R"(#version 300 es
         frag_color = vec4(u_output_bgra == 1 ? tex_color.bgr : tex_color.rgb, tex_color.a * u_global_alpha * coverage);
     }
 )";
+
+// Copies a texture of the viewport's size texel for texel: one triangle covers
+// the viewport, and integer fetches avoid the rounding of interpolated mediump
+// coordinates. Kept apart from the general shader, whose branches cost several
+// milliseconds per full-screen pass on VC5.
+static const char *copy_vertex_shader_es3 = R"(#version 300 es
+    void main() {
+        gl_Position = vec4(float((gl_VertexID & 1) << 2) - 1.0, float((gl_VertexID & 2) << 1) - 1.0, 0.0, 1.0);
+    }
+)";
+
+static const char *copy_fragment_shader_es3 = R"(#version 300 es
+    precision mediump float;
+    uniform mediump sampler2D u_texture; // samplers default to lowp
+    uniform ivec2 u_origin;
+    out vec4 frag_color;
+    void main() {
+        frag_color = texelFetch(u_texture, ivec2(gl_FragCoord.xy) - u_origin, 0);
+    }
+)";
 #endif
 
 // ---------------------------------------------------------------------------
@@ -179,7 +199,7 @@ static const char *fragment_shader_es2 = R"(#version 100
 
 // ---------------------------------------------------------------------------
 
-gTextureShader::gTextureShader() : m_program_id(0), m_vbo(0)
+gTextureShader::gTextureShader() : m_program_id(0), m_vbo(0), m_copy_program_id(0), m_copy_origin_location(-1)
 {
 }
 
@@ -191,8 +211,11 @@ void gTextureShader::release(bool contextCurrent)
         glDeleteBuffers(1, &m_vbo);
     if (contextCurrent && m_program_id)
         glDeleteProgram(m_program_id);
+    if (contextCurrent && m_copy_program_id)
+        glDeleteProgram(m_copy_program_id);
     m_vbo = 0;
     m_program_id = 0;
+    m_copy_program_id = 0;
 }
 
 GLuint gTextureShader::compileShader(GLenum type, const char *source)
@@ -207,6 +230,7 @@ GLuint gTextureShader::compileShader(GLenum type, const char *source)
         GLchar info_log[512];
         glGetShaderInfoLog(shader, 512, nullptr, info_log);
         eDebug("[gTextureShader] compilation failed: %s", info_log);
+        glDeleteShader(shader);
         return 0;
     }
     return shader;
@@ -228,7 +252,11 @@ bool gTextureShader::init()
     GLuint vertex_shader   = compileShader(GL_VERTEX_SHADER,   vs_src);
     GLuint fragment_shader = compileShader(GL_FRAGMENT_SHADER, fs_src);
 
-    if (!vertex_shader || !fragment_shader) return false;
+    if (!vertex_shader || !fragment_shader) {
+        glDeleteShader(vertex_shader);
+        glDeleteShader(fragment_shader);
+        return false;
+    }
 
     m_program_id = glCreateProgram();
 
@@ -274,7 +302,58 @@ bool gTextureShader::init()
     
     glBindBuffer(GL_ARRAY_BUFFER, 0);
 
+    initCopyProgram();
     return true;
+}
+
+void gTextureShader::initCopyProgram()
+{
+#if defined(HAVE_GLES3)
+    if (!gles::isGLES3())
+        return;
+    GLuint vertex_shader = compileShader(GL_VERTEX_SHADER, copy_vertex_shader_es3);
+    GLuint fragment_shader = compileShader(GL_FRAGMENT_SHADER, copy_fragment_shader_es3);
+    if (vertex_shader && fragment_shader) {
+        GLuint program = glCreateProgram();
+        glAttachShader(program, vertex_shader);
+        glAttachShader(program, fragment_shader);
+        glLinkProgram(program);
+        GLint linked = 0;
+        glGetProgramiv(program, GL_LINK_STATUS, &linked);
+        if (linked) {
+            m_copy_program_id = program;
+            m_copy_origin_location = glGetUniformLocation(program, "u_origin");
+            glUseProgram(program);
+            glUniform1i(glGetUniformLocation(program, "u_texture"), 0);
+        } else
+            glDeleteProgram(program);
+    }
+    if (vertex_shader)
+        glDeleteShader(vertex_shader);
+    if (fragment_shader)
+        glDeleteShader(fragment_shader);
+    if (!m_copy_program_id)
+        eDebug("[gTextureShader] frame copy program unavailable");
+#endif
+}
+
+bool gTextureShader::drawFrameCopy(GLuint texture_id, int origin_x, int origin_y)
+{
+#if defined(HAVE_GLES3)
+    if (!m_copy_program_id)
+        return false;
+    glUseProgram(m_copy_program_id);
+    glUniform2i(m_copy_origin_location, origin_x, origin_y);
+    glActiveTexture(GL_TEXTURE0);
+    glBindTexture(GL_TEXTURE_2D, texture_id);
+    glDrawArrays(GL_TRIANGLES, 0, 3);
+    return true;
+#else
+    (void)texture_id;
+    (void)origin_x;
+    (void)origin_y;
+    return false;
+#endif
 }
 
 void gTextureShader::bind()

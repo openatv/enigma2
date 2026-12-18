@@ -361,6 +361,7 @@ private:
 	void applyWindowViewport();
 	void clearSceneFramebuffer();
 	bool presentSceneFramebuffer();
+	void drawSceneCopy(const eRect& full_frame);
 	bool beginSceneFramebufferAnimation();
 	void finishSceneFramebufferAnimation();
 	bool swapWindowFramebuffer();

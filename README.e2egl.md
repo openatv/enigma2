@@ -142,9 +142,16 @@ captured into a texture before each flip and restored before the next draw.
 ### Present via window surface
 
 On all platforms except DreamNextGen, `flip()` clears the default framebuffer,
-draws the scene texture with the texture shader into the OSD destination
-viewport and calls `eglSwapBuffers()`. Dreambox BCM adds a `glFinish()`
-because its driver can otherwise expose an unfinished render-to-texture frame.
+draws the scene texture into the OSD destination viewport and calls
+`eglSwapBuffers()`. With GLES3 and a destination of the scene's size, a
+dedicated copy shader draws one triangle over the viewport and copies the scene
+texel for texel with `texelFetch`. Scaled destinations, GLES2 and a copy
+program that failed to build use the general texture shader. Dreambox BCM adds
+a `glFinish()` because its driver can otherwise expose an unfinished
+render-to-texture frame.
+dm900 and dm920 (BCM7252S, VC5) call `glFlush()` instead: their driver shows a
+buffer only after its render fence, and waiting would keep the CPU from
+preparing the next frame.
 
 If the native window or the window surface cannot be recreated during
 `setResolution()` or `refresh()`, the surface is marked lost and `exec()`

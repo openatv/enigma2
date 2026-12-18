@@ -2908,15 +2908,35 @@ bool gEGLDC::presentSceneFramebuffer() {
 	glClear(GL_COLOR_BUFFER_BIT);
 	if (m_scene_frame_valid) {
 		const eRect full_frame(0, 0, m_width, m_height);
-		drawCopiedFrameTexture(m_scene_frame_texture, full_frame, full_frame, 1.0f, false);
+		drawSceneCopy(full_frame);
 	}
 	glDisable(GL_BLEND);
 #ifdef HAVE_DREAMBCM_EGL
+#ifdef HWDM7252S
+	// VC5 displays a buffer only after its render fence, so submitting is enough;
+	// waiting here would keep the CPU from preparing the next frame.
+	glFlush();
+#else
 	// The old Broadcom driver can expose an unfinished render-to-texture frame.
 	glFinish();
 #endif
+#endif
 	return true;
 #endif
+}
+
+void gEGLDC::drawSceneCopy(const eRect& full_frame) {
+	const eRect dst = osdDestinationSurface();
+	if (dst.width() == m_scene_frame_width && dst.height() == m_scene_frame_height) {
+		e2eglScopedTimer timer(m_frame_stats.copy_us);
+		glDisable(GL_BLEND);
+		if (m_texture_shader.drawFrameCopy(m_scene_frame_texture, dst.x(), surfaceHeight() - (dst.y() + dst.height()))) {
+			++m_frame_stats.frame_copy_draws;
+			m_frame_stats.frame_copy_pixels += rectPixels(dst);
+			return;
+		}
+	}
+	drawCopiedFrameTexture(m_scene_frame_texture, full_frame, full_frame, 1.0f, false);
 }
 
 bool gEGLDC::beginSceneFramebufferAnimation() {
