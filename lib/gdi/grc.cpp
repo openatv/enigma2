@@ -1233,6 +1233,7 @@ std::string shortenWithEllipsis(const std::string &text, const gFont *textFont, 
 	};
 	int k = estimate(last);
 	bool fit = fits(k);
+	const ePtr<eTextPara> measured = para; // the probes below lay out longer candidates
 	if (const int next = fit ? -1 : firstExtending(k + 1, k + joiningReach); next >= 0)
 	{
 		k = next;
@@ -1250,6 +1251,8 @@ std::string shortenWithEllipsis(const std::string &text, const gFont *textFont, 
 		para = best;
 		return result(text.substr(0, offsets[k]) + ellipsis);
 	}
+	if (k == 0)
+		para = measured;
 	while (k > 0)
 	{
 		k = estimate(k - 1);
