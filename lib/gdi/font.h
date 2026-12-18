@@ -3,6 +3,8 @@
 
 #ifndef SWIG
 
+#include <array>
+#include <atomic>
 #include <cstdint>
 #include <ft2build.h>
 #include FT_FREETYPE_H
@@ -40,12 +42,26 @@ class fontRenderClass
 	friend class Font;
 	friend class eTextPara;
 	fbClass *fb = nullptr;
+	enum class FontRole { Primary, Replacement, Fallback };
+	struct CachedFont
+	{
+		ePtr<Font> font;
+		FontRole role = FontRole::Primary;
+	};
 	struct fontListEntry
 	{
 		std::string filename, face;
 		int scale; // 100 is 1:1
 		int renderflags;
+		// Unique per registration, never reused: identifies its glyph bitmaps.
+		uint32_t serial = 0;
 		hb_font_t *shapingFont = nullptr;
+		// Font wrappers created from this registration, cached ones included.
+		// A replaced registration stays alive, retired, until this drops to 0.
+		std::atomic<int> wrappers{0};
+		// Limit retained wrappers and discard them with this registration.
+		std::array<CachedFont, 8> fonts;
+		size_t nextFont = 0;
 		~fontListEntry();
 	};
 
@@ -56,7 +72,9 @@ class fontRenderClass
 	FT_Stroker stroker;
 	int strokerRadius;
 
-	int getFaceProperties(const std::string &face, FTC_FaceID &id, int &renderflags);
+	void retireLocked(fontListEntry *entry);
+	void releaseRetiredLocked();
+	int getFontLocked(ePtr<Font> &result, std::string_view face, int size, int tabwidth, int pointWidth, FontRole role);
 	FT_Error getGlyphBitmap(FTC_Image_Desc *font, FT_UInt glyph_index, FTC_SBit *sbit);
 	FT_Error getGlyphImage(FTC_Image_Desc *font, FT_UInt glyph_index, FT_Glyph *glyph, FT_Glyph *borderglyph, int bordersize);
 	static fontRenderClass *instance;
@@ -69,6 +87,8 @@ class fontRenderClass
 		{ return std::hash<std::string_view>{}(sv); }
 	};
 	std::unordered_map<std::string, fontListEntry*, StringHash, std::equal_to<>> fontMap;
+	// Replaced or cleared registrations that wrappers still use.
+	std::vector<fontListEntry*> retiredFonts;
 	std::vector<std::string> fontFacesCache;
 	bool fontFacesCacheValid  = false;
 
@@ -85,7 +105,7 @@ public:
 	std::string AddFont(const std::string &filename, const std::string &name, int scale, int renderflags = 0);
 	void ClearFonts();
 	FT_Error FTC_Face_Requester(FTC_FaceID face_id, FT_Face *aface);
-	int getFont(ePtr<Font> &font, const std::string &face, int size, int tabwidth = -1);
+	int getFont(ePtr<Font> &result, std::string_view face, int size, int tabwidth = -1, int pointWidth = 0);
 	std::vector<std::string> getFontFaces();
 	fontRenderClass();
 	~fontRenderClass();
@@ -131,6 +151,10 @@ struct pGlyph
 	int flags;
 	eRect bbox;
 	FT_Glyph image, borderimage;
+	// Border width in pixels the images were made for; 0 uses the bitmap cache.
+	int border = 0;
+	// The images belong to the glyph's Font wrapper, not to this glyph.
+	bool sharedImages = false;
 	pGlyph()
 	{
 		image = NULL;
@@ -174,6 +198,7 @@ class eTextPara : public iObject
 	int appendGlyph(Font *current_font, FT_Face current_face, FT_UInt glyphIndex, int flags, int rflags, int border, bool last,
 					bool activate_newcolor, unsigned long newcolor, const PositionedGlyph *position = nullptr);
 	void newLine(int flags);
+	// The caller holds ftlock.
 	void setFont(Font *font, Font *replacement_font, Font *fallback_font);
 	void calc_bbox();
 
@@ -188,6 +213,7 @@ public:
 
 	static void setReplacementFont(std::string font) { replacement_facename = font; }
 	static void forceReplacementGlyph(int unicode) { forced_replaces.insert(unicode); }
+	static void clearForcedReplacementGlyphs() { forced_replaces.clear(); }
 
 	static void setFallbackFont(std::string font) { fallback_facename = font; }
 
@@ -241,6 +267,15 @@ public:
 		return glyphs[num].bbox;
 	}
 
+	int getCharacterCount() const { return characterCount; }
+	// Some characters run left-to-right and some right-to-left.
+	bool hasMixedDirections() const;
+	// Width of the first k characters in logical order, k = 0..characterCount:
+	// from their leftmost glyph edge to their furthest pen position.
+	std::vector<int> prefixWidths() const;
+	// Byte offset in string after each character renderString counts, after 0.
+	static std::vector<size_t> characterBoundaries(const char *string);
+
 	bool getCharacterBBox(int position, eRect &box) const;
 	bool getCaretBBox(int position, eRect &box) const;
 	std::vector<eRect> getSelectionBoxes(int position, int length) const;
@@ -266,20 +301,32 @@ class Font : public iObject
 	DECLARE_REF(Font);
 
 public:
-	FTC_ScalerRec scaler;
-	FTC_Image_Desc font;
+	// The dimensions and render flags are fixed when the wrapper is created.
+	FTC_ScalerRec scaler{};
+	FTC_Image_Desc font{};
 	fontRenderClass *renderer;
+	// The registration behind scaler.face_id, kept alive while this wrapper exists.
+	fontRenderClass::fontListEntry *const entry;
 	hb_font_t *getShapingFont(FT_Face face);
 	FT_UInt getCharIndex(unsigned int codepoint);
 	int getGlyphAdvance(FT_Face face, FT_UInt glyphIndex);
 	FT_Error getGlyphBitmap(FT_UInt glyph_index, FTC_SBit *sbit);
 	FT_Error getGlyphImage(FT_UInt glyph_index, FT_Glyph *glyph, FT_Glyph *borderglyph, int bordersize);
-	FT_Face face;
-	FT_Size size;
-
 	int tabwidth;
-	int height;
-	Font(fontRenderClass *render, FTC_FaceID faceid, int isize, int tabwidth, int renderflags);
+	// Rasterized fill and stroked border bitmaps of bordered glyphs, by
+	// border width and glyph index. Only used under the font lock; freed with
+	// the wrapper, which glyphs using them keep alive.
+	struct BorderedGlyph
+	{
+		FT_Glyph fill, border;
+		size_t bytes;
+	};
+	static constexpr size_t maxBorderedGlyphs = 512;
+	// Bitmap bytes cached by all wrappers together. Freed without the font lock.
+	static constexpr size_t maxBorderedGlyphBytes = 4 << 20;
+	static inline std::atomic<size_t> borderedGlyphBytes{0};
+	std::unordered_map<uint64_t, BorderedGlyph> borderedGlyphs;
+	Font(fontRenderClass *render, fontRenderClass::fontListEntry *entry, int width, int height, int tabwidth);
 	virtual ~Font();
 };
 

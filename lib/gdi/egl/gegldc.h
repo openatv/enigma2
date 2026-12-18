@@ -422,7 +422,8 @@ private:
 	bool supportsContentAnimations() const override { return true; }
 	bool supportsListboxAnimations() const override;
 	void fillTextBackground(const gRegion& clip) override;
-	void renderGlyph(const ePoint& pos, gPixmap* glyph_mask, const gRGB& color, const gRegion* textClip = nullptr) override;
+	void renderGlyph(const ePoint& pos, gPixmap* glyph_mask, const gRGB& color, const gRegion* textClip = nullptr,
+		uint64_t atlasKey = 0) override;
 	void enableSpinner() override;
 	void disableSpinner() override;
 	void incrementSpinner() override;

@@ -449,9 +449,19 @@ public:
 	const gDC *getDC() const { return m_dc; }
 };
 
+#ifndef SWIG
+// Longest prefix of text that fits into area with an ellipsis, or text if it
+// fits. laidOut receives the result as one line without border or marking.
+std::string shortenWithEllipsis(const std::string &text, const gFont *font, int tabwidth, const eRect &area, ePtr<eTextPara> *laidOut = nullptr);
+#endif
+
 class gDC : public iObject
 {
 	DECLARE_REF(gDC);
+	friend class eTextPara;
+
+	// Glyph rendering consumes this clip synchronously during a text blit.
+	gRegion m_text_clip;
 
 protected:
 	ePtr<gPixmap> m_pixmap;
@@ -521,7 +531,9 @@ public:
 	// Render thread only.
 	virtual bool canStepAnimationBetweenOpcodes() const { return false; }
 
-	virtual void renderGlyph(const ePoint &pos, gPixmap *glyph_mask, const gRGB &color, const gRegion *textClip = nullptr);
+	// atlasKey identifies the glyph's bitmap (see glyphAtlasKey in font.cpp); 0 if unknown.
+	virtual void renderGlyph(const ePoint &pos, gPixmap *glyph_mask, const gRGB &color, const gRegion *textClip = nullptr,
+		uint64_t atlasKey = 0);
 
 	virtual void enableSpinner();
 	virtual void disableSpinner();

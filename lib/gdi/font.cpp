@@ -2,6 +2,7 @@
 
 #include <stdio.h>
 #include <stdlib.h>
+#include <climits>
 #include <ctype.h>
 #include <pthread.h>
 #include <sys/types.h>
@@ -106,16 +107,6 @@ FT_Error fontRenderClass::FTC_Face_Requester(FTC_FaceID	face_id, FT_Face* aface)
 	return 0;
 }
 
-int fontRenderClass::getFaceProperties(const std::string &face, FTC_FaceID &id, int &renderflags)
-{
-	auto it = fontMap.find(face);
-	if (it == fontMap.end())
-		return -1;
-	id          = (FTC_FaceID)it->second;
-	renderflags = it->second->renderflags;
-	return 0;
-}
-
 inline FT_Error fontRenderClass::getGlyphBitmap(FTC_Image_Desc *font, FT_UInt glyph_index, FTC_SBit *sbit)
 {
 	return FTC_SBit_Cache_Lookup(sbitsCache, font, glyph_index, sbit);
@@ -164,12 +155,11 @@ std::string fontRenderClass::AddFont(const std::string &filename, const std::str
 
 	auto it = fontMap.find(name);
 	if (it != fontMap.end())
-	{
-		FTC_Manager_RemoveFaceID(cacheManager, (FTC_FaceID)it->second);
-		delete it->second;
-	}
+		retireLocked(it->second);
 
+	static uint32_t registrations = 0;
 	fontListEntry *n = new fontListEntry;
+	n->serial = ++registrations;
 	n->filename = filename;
 	n->face = name;
 	n->scale = scale;
@@ -186,14 +176,35 @@ void fontRenderClass::ClearFonts()
 {
 	singleLock s(ftlock);
 	for (auto &entry : fontMap)
-	{
-		FTC_Manager_RemoveFaceID(cacheManager, (FTC_FaceID)entry.second);
-		delete entry.second;
-	}
+		retireLocked(entry.second);
 	fontMap.clear();
 	fontFacesCacheValid = false;
 	eTextPara::setReplacementFont("");
 	eTextPara::setFallbackFont("");
+}
+
+// Paragraphs and glyphs keep wrappers past a skin change, and FreeType reads
+// the registration through their face id. Keep it until the last one is gone.
+void fontRenderClass::retireLocked(fontListEntry *entry)
+{
+	// Cached wrappers would otherwise keep their own registration alive.
+	for (auto &cached : entry->fonts)
+		cached.font = nullptr;
+	retiredFonts.push_back(entry);
+	releaseRetiredLocked();
+}
+
+// Wrappers are only created from registered fonts, so a retired count can
+// only fall. Drop the cached face before the face id can be reused.
+void fontRenderClass::releaseRetiredLocked()
+{
+	std::erase_if(retiredFonts, [this](fontListEntry *entry) {
+		if (entry->wrappers.load())
+			return false;
+		FTC_Manager_RemoveFaceID(cacheManager, (FTC_FaceID)entry);
+		delete entry;
+		return true;
+	});
 }
 
 void clearFonts()
@@ -259,14 +270,14 @@ float fontRenderClass::getLineHeight(const gFont& font)
 {
 	if (!instance)
 		return 0;
+	singleLock s(ftlock);
 	ePtr<Font> fnt;
-	getFont(fnt, font.family.c_str(), font.pointSize);
+	getFontLocked(fnt, font.family, font.pointSize, -1, 0, FontRole::Primary);
 	if (!fnt)
 		return 0;
-	singleLock s(ftlock);
 	FT_Face current_face;
-	if ((FTC_Manager_LookupFace(cacheManager, fnt->scaler.face_id, &current_face) < 0) ||
-	    (FTC_Manager_LookupSize(cacheManager, &fnt->scaler, &fnt->size) < 0))
+	if (FT_Size size; (FTC_Manager_LookupFace(cacheManager, fnt->scaler.face_id, &current_face) < 0) ||
+	    (FTC_Manager_LookupSize(cacheManager, &fnt->scaler, &size) < 0))
 	{
 		eDebug("[Font] FTC_Manager_Lookup_Size failed!");
 		return 0;
@@ -285,8 +296,9 @@ fontRenderClass::~fontRenderClass()
 {
 	singleLock s(ftlock);
 	// Cached shaping fonts release their FT_Face while the FreeType library is alive.
+	// Registrations that wrappers still use are left allocated for them.
 	for (auto &entry : fontMap)
-		delete entry.second;
+		retireLocked(entry.second);
 	fontMap.clear();
 
 //	auskommentiert weil freetype und enigma die kritische masse des suckens ueberschreiten.
@@ -294,16 +306,45 @@ fontRenderClass::~fontRenderClass()
 //	FT_Done_FreeType(library);
 }
 
-int fontRenderClass::getFont(ePtr<Font> &font, const std::string &face, int size, int tabwidth)
+int fontRenderClass::getFont(ePtr<Font> &result, std::string_view face, int size, int tabwidth, int pointWidth)
 {
-	FTC_FaceID id;
-	int renderflags;
-	if (getFaceProperties(face, id, renderflags) < 0)
+	singleLock s(ftlock);
+	return getFontLocked(result, face, size, tabwidth, pointWidth, FontRole::Primary);
+}
+
+int fontRenderClass::getFontLocked(ePtr<Font> &result, std::string_view face, int size, int tabwidth, int pointWidth, FontRole role)
+{
+	if (!retiredFonts.empty())
+		releaseRetiredLocked();
+	auto it = fontMap.find(face);
+	if (it == fontMap.end())
 	{
-		font = 0;
+		result = nullptr;
 		return -1;
 	}
-	font = new Font(this, id, size * ((fontListEntry*)id)->scale / 100, tabwidth, renderflags);
+	auto &entry = *it->second;
+	const int height = size * entry.scale / 100;
+	const int width = pointWidth > 0 && pointWidth < size ? pointWidth : height;
+	if (tabwidth == -1)
+		tabwidth = 8 * height;
+
+	// Kerning uses wrapper identity to detect font changes within a paragraph.
+	// Keep the roles distinct even when they select the same face and size.
+	for (auto &cached : entry.fonts)
+	{
+		if (cached.font && cached.role == role && cached.font->font.width == FT_UInt(width) &&
+			cached.font->font.height == FT_UInt(height) && cached.font->tabwidth == tabwidth)
+		{
+			result = cached.font;
+			return 0;
+		}
+	}
+
+	auto &slot = entry.fonts[entry.nextFont];
+	slot.font = new Font(this, &entry, width, height, tabwidth);
+	slot.role = role;
+	entry.nextFont = (entry.nextFont + 1) % entry.fonts.size();
+	result = slot.font;
 	return 0;
 }
 
@@ -335,6 +376,7 @@ FT_UInt Font::getCharIndex(unsigned int codepoint)
 void addFont(const char *filename, const char *alias, int scale_factor, int is_replacement, int renderflags)
 {
 	fontRenderClass::getInstance()->AddFont(filename, alias, scale_factor, renderflags);
+	singleLock s(ftlock);
 	if (is_replacement == 1)
 		eTextPara::setReplacementFont(alias);
 	else if (is_replacement == -1)
@@ -348,7 +390,6 @@ DEFINE_REF(Font);
 // sharing its OpenType tables across labels without retaining rendered text.
 hb_font_t *Font::getShapingFont(FT_Face face)
 {
-	auto *entry = static_cast<fontRenderClass::fontListEntry *>(scaler.face_id);
 	if (!entry->shapingFont)
 	{
 		hb_face_t *hbFace = hb_ft_face_create_referenced(face);
@@ -366,21 +407,19 @@ hb_font_t *Font::getShapingFont(FT_Face face)
 	return entry->shapingFont;
 }
 
-Font::Font(fontRenderClass *render, FTC_FaceID faceid, int isize, int tw, int renderflags): tabwidth(tw)
+Font::Font(fontRenderClass *render, fontRenderClass::fontListEntry *registration, int width, int height, int tw)
+	: renderer(render), entry(registration), tabwidth(tw)
 {
-	renderer=render;
-	font.face_id = faceid;
-	font.width = isize;
-	font.height = isize;
-	font.flags = renderflags;
-	scaler.face_id = faceid;
-	scaler.width = isize;
-	scaler.height = isize;
+	// Created under ftlock from a registered font; see releaseRetiredLocked().
+	entry->wrappers.fetch_add(1);
+	font.face_id = entry;
+	font.width = width;
+	font.height = height;
+	font.flags = entry->renderflags;
+	scaler.face_id = entry;
+	scaler.width = width;
+	scaler.height = height;
 	scaler.pixel = 1;
-	height=isize;
-	if (tabwidth==-1)
-		tabwidth=8*isize;
-//	font.image_type |= ftc_image_flag_autohinted;
 }
 
 inline FT_Error Font::getGlyphBitmap(FT_UInt glyph_index, FTC_SBit *sbit)
@@ -403,11 +442,31 @@ inline FT_Error Font::getGlyphImage(FT_UInt glyph_index, FT_Glyph *glyph, FT_Gly
 	return renderer->getGlyphImage(&font, glyph_index, glyph, borderglyph, bordersize);
 }
 
+// Needs no lock: a retired registration is released at the next font call.
 Font::~Font()
 {
+	// Bitmap glyphs need only the library's allocator, so no lock is taken.
+	for (const auto &[key, cached] : borderedGlyphs)
+	{
+		if (cached.fill)
+			FT_Done_Glyph(cached.fill);
+		if (cached.border)
+			FT_Done_Glyph(cached.border);
+		borderedGlyphBytes -= cached.bytes;
+	}
+	entry->wrappers.fetch_sub(1);
 }
 
 DEFINE_REF(eTextPara);
+
+static size_t bitmapBytes(FT_Glyph glyph)
+{
+	if (!glyph)
+		return 0;
+	const FT_Bitmap &bitmap = reinterpret_cast<FT_BitmapGlyph>(glyph)->bitmap;
+	return size_t(std::abs(bitmap.pitch)) * bitmap.rows;
+}
+
 int eTextPara::appendGlyph(Font *current_font, FT_Face current_face, FT_UInt glyphIndex, int flags, int rflags, int border, bool last,
 		bool activate_newcolor, unsigned long newcolor, const PositionedGlyph *position)
 {
@@ -417,18 +476,46 @@ int eTextPara::appendGlyph(Font *current_font, FT_Face current_face, FT_UInt gly
 
 	if (border)
 	{
-		/* TODO: scale border radius with current_font scaling */
-		if (current_font->getGlyphImage(glyphIndex, &ng.image, &ng.borderimage, 64 * border))
-			return 1;
-		if (ng.image && ng.image->format != FT_GLYPH_FORMAT_BITMAP)
+		ng.border = border;
+		// Stroking is expensive and FreeType caches no strokes: keep the
+		// bitmaps per wrapper. Over the limit, glyphs own their copies.
+		const uint64_t key = (uint64_t(unsigned(border)) << 32) | glyphIndex;
+		if (auto cached = current_font->borderedGlyphs.find(key); cached != current_font->borderedGlyphs.end())
 		{
-			FT_Glyph_To_Bitmap(&ng.image, FT_RENDER_MODE_NORMAL, NULL, 1);
-			if (ng.image->format != FT_GLYPH_FORMAT_BITMAP) return 1;
+			ng.image = cached->second.fill;
+			ng.borderimage = cached->second.border;
+			ng.sharedImages = true;
 		}
-		if (ng.borderimage && ng.borderimage->format != FT_GLYPH_FORMAT_BITMAP)
+		else
 		{
-			FT_Glyph_To_Bitmap(&ng.borderimage, FT_RENDER_MODE_NORMAL, NULL, 1);
-			if (ng.borderimage->format != FT_GLYPH_FORMAT_BITMAP) return 1;
+			auto discard = [&ng]() {
+				if (ng.image)
+					FT_Done_Glyph(ng.image);
+				if (ng.borderimage)
+					FT_Done_Glyph(ng.borderimage);
+				return 1;
+			};
+			/* TODO: scale border radius with current_font scaling */
+			if (current_font->getGlyphImage(glyphIndex, &ng.image, &ng.borderimage, 64 * border))
+				return discard();
+			if (ng.image && ng.image->format != FT_GLYPH_FORMAT_BITMAP)
+			{
+				FT_Glyph_To_Bitmap(&ng.image, FT_RENDER_MODE_NORMAL, NULL, 1);
+				if (ng.image->format != FT_GLYPH_FORMAT_BITMAP) return discard();
+			}
+			if (ng.borderimage && ng.borderimage->format != FT_GLYPH_FORMAT_BITMAP)
+			{
+				FT_Glyph_To_Bitmap(&ng.borderimage, FT_RENDER_MODE_NORMAL, NULL, 1);
+				if (ng.borderimage->format != FT_GLYPH_FORMAT_BITMAP) return discard();
+			}
+			const size_t bytes = bitmapBytes(ng.image) + bitmapBytes(ng.borderimage);
+			if (current_font->borderedGlyphs.size() < Font::maxBorderedGlyphs &&
+				Font::borderedGlyphBytes + bytes <= Font::maxBorderedGlyphBytes)
+			{
+				current_font->borderedGlyphs.try_emplace(key, Font::BorderedGlyph{ng.image, ng.borderimage, bytes});
+				Font::borderedGlyphBytes += bytes;
+				ng.sharedImages = true;
+			}
 		}
 		FT_BitmapGlyph glyph = NULL;
 		if (ng.borderimage)
@@ -693,23 +780,17 @@ void eTextPara::setFont(const gFont *font, int tabwidth)
 		return;
 	}
 
+	singleLock s(ftlock);
 	ePtr<Font> fnt, replacement, fallback;
-	fontRenderer->getFont(fnt, font->family.c_str(), font->pointSize, tabwidth);
+	using FontRole = fontRenderClass::FontRole;
+	fontRenderer->getFontLocked(fnt, font->family, font->pointSize, tabwidth, font->pointWidth, FontRole::Primary);
 	if (!fnt)
 		eWarning("[eTextPara] Font '%s' is missing!", font->family.c_str());
-	else if (font->pointWidth > 0 && font->pointWidth < font->pointSize)
-	{
-		fnt->scaler.width = font->pointWidth;
-		fnt->font.width   = font->pointWidth;
-	}
-	fontRenderer->getFont(replacement, replacement_facename.c_str(), font->pointSize, tabwidth);
-	fontRenderer->getFont(fallback, fallback_facename.c_str(), font->pointSize, tabwidth);
+	fontRenderer->getFontLocked(replacement, replacement_facename, font->pointSize, tabwidth, 0, FontRole::Replacement);
+	fontRenderer->getFontLocked(fallback, fallback_facename, font->pointSize, tabwidth, 0, FontRole::Fallback);
 	setFont(fnt, replacement, fallback);
 
-	/* Cache line height for newLine() ─────────────────
-	 * Compute once here, inside the lock that setFont(Font*,...) already
-	 * holds via FTC_Manager_LookupSize, so current_face and its size
-	 * metrics are guaranteed to be valid when we read them.              */
+	// Capture newLine() metrics while the FreeType cache is still locked.
 	cachedLineHeight = 0;
 	if (current_face && current_face->size)
 	{
@@ -719,7 +800,6 @@ void eTextPara::setFont(const gFont *font, int tabwidth)
 			               current_face->size->metrics.y_scale);
 		cachedLineHeight = h >> 6;
 	}
-	/* ─────────────────────────────────────────────────────────────────── */
 }
 
 std::string eTextPara::replacement_facename;
@@ -739,7 +819,7 @@ void eTextPara::setFont(Font *fnt, Font *replacement, Font *fallback)
 	current_font=fnt;
 	replacement_font=replacement;
 	fallback_font=fallback;
-	singleLock s(ftlock);
+	FT_Size size;
 
 			// we ask for replacment_font first becauseof the cache
 	if (replacement_font)
@@ -749,7 +829,7 @@ void eTextPara::setFont(Font *fnt, Font *replacement, Font *fallback)
 					    &replacement_face) < 0) ||
 		    (FTC_Manager_LookupSize(fontRenderer->cacheManager,
 					    &replacement_font->scaler,
-					    &replacement_font->size) < 0))
+					    &size) < 0))
 		{
 			eDebug("[eTextPara] setFont: FTC_Manager_Lookup_Size replacement_font failed!");
 			return;
@@ -762,7 +842,7 @@ void eTextPara::setFont(Font *fnt, Font *replacement, Font *fallback)
 					    &current_face) < 0) ||
 		    (FTC_Manager_LookupSize(fontRenderer->cacheManager,
 					    &current_font->scaler,
-					    &current_font->size) < 0))
+					    &size) < 0))
 		{
 			eDebug("[eTextPara] setFont: FTC_Manager_Lookup_Size current_font failed!");
 			return;
@@ -775,7 +855,7 @@ void eTextPara::setFont(Font *fnt, Font *replacement, Font *fallback)
 					    &fallback_face) < 0) ||
 		    (FTC_Manager_LookupSize(fontRenderer->cacheManager,
 					    &fallback_font->scaler,
-					    &fallback_font->size) < 0))
+					    &size) < 0))
 		{
 			eDebug("[eTextPara] FTC_Manager_Lookup_Size failed!");
 			return;
@@ -799,12 +879,12 @@ int eTextPara::renderString(const char *string, int rflags, int border, int mark
 		return -1;
 	}
 
-	if ((FTC_Manager_LookupFace(fontRenderer->cacheManager,
+	if (FT_Size size; (FTC_Manager_LookupFace(fontRenderer->cacheManager,
 				current_font->scaler.face_id,
 				&current_face) < 0) ||
 	    (FTC_Manager_LookupSize(fontRenderer->cacheManager,
 				&current_font->scaler,
-				&current_font->size) < 0))
+				&size) < 0))
 	{
 		eDebug("[eTextPara] renderString: FTC_Manager_Lookup_Size current_font failed!");
 		return -1;
@@ -1122,6 +1202,33 @@ int eTextPara::renderString(const char *string, int rflags, int border, int mark
 	return 0;
 }
 
+// An atlas key from what determines a glyph's bitmap: registration (with its
+// render flags), pixel size, glyph index, its source and the border width. Bit 63 marks these keys; 0
+// (values that do not fit) makes the renderer hash the pixels instead.
+// The key assumes the font file stays unchanged while its registration is live.
+static uint64_t glyphAtlasKey(const pGlyph &glyph, bool borderPass)
+{
+	const Font *wrapper = glyph.font;
+	if (!wrapper || !wrapper->entry)
+		return 0;
+	const uint64_t serial = wrapper->entry->serial, width = wrapper->scaler.width, height = wrapper->scaler.height;
+	// Sources: 0 bitmap cache, 1 fill of a bordered glyph, 2 its border,
+	// 3 rendered directly from the face (large glyphs the bitmap cache rejects).
+	uint64_t source = 3;
+	if (borderPass)
+		source = 2;
+	else if (!glyph.image)
+		source = 0;
+	else if (glyph.border)
+		source = 1;
+	const uint64_t borderWidth = borderPass ? glyph.border : 0;
+	if (serial >= (1u << 19) || width >= (1u << 11) || height >= (1u << 11) || borderWidth >= (1u << 4) ||
+		glyph.glyph_index >= (1u << 16))
+		return 0;
+	return (1ULL << 63) | (serial << 44) | (width << 33) | (height << 22) | (source << 20) | (borderWidth << 16) |
+		glyph.glyph_index;
+}
+
 void eTextPara::blit(gDC &dc, const ePoint &offset, const gRGB &cbackground, const gRGB &foreground, bool border, bool marked)
 {
 	if (glyphs.empty()) return;
@@ -1138,12 +1245,12 @@ void eTextPara::blit(gDC &dc, const ePoint &offset, const gRGB &cbackground, con
 		return;
 	}
 
-	if ((FTC_Manager_LookupFace(fontRenderer->cacheManager,
+	if (FT_Size size; (FTC_Manager_LookupFace(fontRenderer->cacheManager,
  				    current_font->scaler.face_id,
  				    &current_face) < 0) ||
 	    (FTC_Manager_LookupSize(fontRenderer->cacheManager,
 				    &current_font->scaler,
-				    &current_font->size) < 0))
+				    &size) < 0))
 	{
 		eDebug("[eTextPara] FTC_Manager_Lookup_Size failed!");
 		return;
@@ -1172,9 +1279,12 @@ void eTextPara::blit(gDC &dc, const ePoint &offset, const gRGB &cbackground, con
 	__u16 *lookup16;
 	gColor *lookup8;
 
-	gRegion sarea(eRect(0, 0, surface->x, surface->y));
-	gRegion clip = dc.getClip() & sarea;
-	clip &= eRect(area.left() + offset.x(), area.top() + offset.y(), area.width(), area.height()+(current_face->size->metrics.ascender>>6));
+	const eRect textBounds(area.left() + offset.x(), area.top() + offset.y(),
+		area.width(), area.height() + (current_face->size->metrics.ascender >> 6));
+	gRegion& clip = dc.m_text_clip;
+	clip.intersect(dc.getClip(), eRect(0, 0, surface->x, surface->y) & textBounds);
+	if (clip.rects.empty())
+		return;
 
 	int buffer_stride=surface->stride;
 
@@ -1345,7 +1455,7 @@ void eTextPara::blit(gDC &dc, const ePoint &offset, const gRGB &cbackground, con
 
 			gPixmap pm(&s);
 			gRGB hardwareColor = (i->flags & GS_INVERT) ? background : currentforeground;
-			dc.renderGlyph(ePoint(rxbase, rybase), &pm, hardwareColor, &clip);
+			dc.renderGlyph(ePoint(rxbase, rybase), &pm, hardwareColor, &clip, glyphAtlasKey(*i, border));
 			continue;
 		}
 
@@ -1678,6 +1788,80 @@ void eTextPara::realign(int dir, int markedpos, int scrollpos)	// der code hier 
 	calc_bbox();
 }
 
+std::vector<int> eTextPara::prefixWidths() const
+{
+	const int count = characterCount;
+	std::vector lo(count, INT_MAX), hi(count, INT_MIN);
+	for (size_t i = 0; i < glyphs.size(); ++i)
+	{
+		int c = int(i);
+		if (!glyphClusters.empty())
+			c = i < glyphClusters.size() ? glyphClusters[i].start : count;
+		if (c < 0 || c >= count)
+			continue;
+		const pGlyph &g = glyphs[i];
+		lo[c] = std::min(lo[c], std::min(g.x, g.bbox.left()));
+		hi[c] = std::max(hi[c], std::max(g.bbox.right(), g.x + g.w));
+	}
+	std::vector widths(count + 1, 0);
+	int minX = INT_MAX, maxX = INT_MIN;
+	for (int c = 0; c < count; ++c)
+	{
+		minX = std::min(minX, lo[c]);
+		maxX = std::max(maxX, hi[c]);
+		widths[c + 1] = maxX > minX ? maxX - minX : 0;
+	}
+	return widths;
+}
+
+bool eTextPara::hasMixedDirections() const
+{
+	bool ltr = false, rtl = false;
+	for (const auto &cluster : glyphClusters)
+		(cluster.rtl ? rtl : ltr) = true;
+	return ltr && rtl;
+}
+
+// Continuation bytes renderString consumes after a UTF-8 lead byte.
+static int utf8Continuation(unsigned int lead)
+{
+	if ((lead & 0xE0) == 0xC0)
+		return 1;
+	if ((lead & 0xF0) == 0xE0)
+		return 2;
+	if ((lead & 0xF8) == 0xF0)
+		return 3;
+	return 0;
+}
+
+// Must count characters exactly as renderString decodes them (without RS_DIRECT).
+std::vector<size_t> eTextPara::characterBoundaries(const char *string)
+{
+	std::vector<size_t> offsets{0};
+	const char *start = string ? string : "", *p = start;
+	while (*p)
+	{
+		unsigned int unicode = (unsigned char)*p++;
+		int continuation = utf8Continuation(unicode);
+		while (continuation-- > 0 && *p)
+			++p;
+		if (unicode == '\\')
+		{
+			if (*p == 'C' || (*p == 'c' && strspn(p + 1, "0123456789abcdefABCDEF:;<=>?") >= 8))
+			{
+				p += *p == 'C' ? 1 : 9;
+				continue;
+			}
+			if (*p == 't' || *p == 'r' || *p == 'n')
+				unicode = *p++ == 'r' ? '\r' : '\n';
+		}
+		if (unicode == '\r')
+			continue;
+		offsets.push_back(p - start);
+	}
+	return offsets;
+}
+
 bool eTextPara::getCharacterBBox(int position, eRect &box) const
 {
 	if (position < 0)
@@ -1773,6 +1957,7 @@ void eTextPara::clear()
 
 	for (unsigned int i = 0; i < glyphs.size(); i++)
 	{
+		if (glyphs[i].sharedImages) continue;
 		if (glyphs[i].image) FT_Done_Glyph(glyphs[i].image);
 		if (glyphs[i].borderimage) FT_Done_Glyph(glyphs[i].borderimage);
 	}
