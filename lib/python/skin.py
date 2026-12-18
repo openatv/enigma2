@@ -1703,6 +1703,15 @@ def loadSingleSkinData(desktop, screenID, domSkin, pathSkin, scope=SCOPE_GUISKIN
 						style.setPixmap(eWindowStyleSkinned.__dict__[bsName], eWindowStyleSkinned.__dict__[bpName], png)
 					except Exception as err:
 						skinError(f"Unknown style borderset name '{bpName}' ({err})")
+			for borderColor in borderset.findall("color"):  # A solid color border wins over a pixmap at the same position.
+				bpName = borderColor.attrib.get("pos")
+				thickness = parseInteger(borderColor.attrib.get("thickness", "0"))
+				color = parseColor(borderColor.attrib.get("color", "#00000000"), 0x00000000)
+				if bpName and thickness > 0 and not isinstance(color, str):
+					try:
+						style.setBorderColor(eWindowStyleSkinned.__dict__[bsName], eWindowStyleSkinned.__dict__[bpName], color, thickness)
+					except Exception as err:
+						skinError(f"Unknown style borderset name '{bpName}' ({err})")
 		for color in tag.findall("color"):
 			name = color.attrib.get("name")
 			name = colorNameConversions.get(name, name)
