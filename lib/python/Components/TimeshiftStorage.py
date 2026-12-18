@@ -580,6 +580,7 @@ class TimeshiftBuffer:
 		self.deletionParts = None
 		self.directory = None
 		self.pendingWrites = 0
+		self.eventWrite = None
 		self.sidecarsReady = Event()
 		self.sidecarsReady.set()
 
@@ -641,8 +642,8 @@ class TimeshiftRegistry:
 			# The native EIT writer reopens this pinned inode, not a NAS pathname.
 			result = saveEvent(join("/proc/self/fd", str(eventFile.fileno())), *arguments)
 		if result:
-			# The event is optional, e.g. now/next is known but not in the EPG cache.
-			print(f"[TimeshiftStorage] No event information saved for '{entry.path}'.")
+			# The event is optional. A cache miss and a native write error both return -1, see the EPG cache log.
+			print(f"[TimeshiftStorage] No event information saved for '{entry.path}', the event is not cached or could not be written.")
 			directory.unlink(name)
 
 	def register(self, identifier, path, metadata):
