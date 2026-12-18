@@ -174,6 +174,7 @@ private:
 		int strength = 0;
 		int missing = 0; // consecutive replies without DTV_STAT data, reset on tune
 	} m_signalStats;
+	bool m_signalStatsSeparate = false; // the driver rejects the combined DTV_STAT request, kept across tunes
 	bool readSignalStats();
 
 	static int PriorityOrder;

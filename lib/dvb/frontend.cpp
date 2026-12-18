@@ -1679,6 +1679,7 @@ void eDVBFrontend::calculateSignalQuality(int snr, int &signalquality, int &sign
 	Read DTV_STAT_CNR and DTV_STAT_SIGNAL_STRENGTH with a single FE_GET_PROPERTY call.
 	Some drivers spend ~30 ms per FE_GET_PROPERTY regardless of the property count, so the result
 	is kept for a short time and shared by signalQuality, signalQualitydB and signalPower.
+	A driver that rejects the combined request is asked for each property separately from then on.
 	A driver that keeps answering without any statistics is switched to the legacy API until the next tune.
 	Returns false when the legacy API has to be used.
 */
@@ -1692,52 +1693,76 @@ bool eDVBFrontend::readSignalStats()
 	snprintf(configKey, sizeof(configKey), "config.Nims.%d.force_legacy_signal_stats", m_slotid);
 	if (eSimpleConfig::getBool(configKey, false))
 		return false;
-	auto now = std::chrono::steady_clock::now();
-	if (m_signalStats.valid && now - m_signalStats.time < std::chrono::milliseconds(100))
+	if (m_signalStats.valid && std::chrono::steady_clock::now() - m_signalStats.time < std::chrono::milliseconds(100))
 		return true;
+
+	// Returns 0 on a successful reply, otherwise the errno. Rejected properties are cleared.
+	auto getProperties = [this](dtv_property *prop, unsigned int count)
+	{
+		dtv_properties props = {};
+		props.props = prop;
+		props.num = count;
+		ioctlMeasureStart;
+		int error = ::ioctl(m_fd, FE_GET_PROPERTY, &props) < 0 ? errno : 0;
+		ioctlMeasureEval("FE_GET_PROPERTY(DTV_STAT_*)");
+		if (error && error != ERANGE)
+		{
+			eDebug("[eDVBFrontend%d] FE_GET_PROPERTY(DTV_STAT_*) failed: %s", m_dvbid, strerror(error));
+			for (unsigned int i = 0; i < count; i++)
+				prop[i].u.st.len = 0;
+		}
+		return error;
+	};
 
 	dtv_property prop[2] = {};
 	prop[0].cmd = DTV_STAT_CNR;
 	prop[1].cmd = DTV_STAT_SIGNAL_STRENGTH;
-	dtv_properties props = {};
-	props.props = prop;
-	props.num = 2;
+	bool replied = false;
+	if (!m_signalStatsSeparate)
+	{
+		int error = getProperties(prop, 2);
+		replied = !error;
+		if (error == EINVAL || error == EOPNOTSUPP)
+		{
+			eDebug("[eDVBFrontend%d] combined DTV_STAT request rejected, reading the statistics separately", m_dvbid);
+			m_signalStatsSeparate = true;
+		}
+	}
+	if (m_signalStatsSeparate)
+	{
+		bool cnrReplied = !getProperties(&prop[0], 1);
+		bool strengthReplied = !getProperties(&prop[1], 1);
+		replied = cnrReplied && strengthReplied;
+	}
 
 	int signalqualitydb = 0;
 	int signalquality = 0;
 	int strength = 0;
-	bool hasStats = false;
-	ioctlMeasureStart;
-	if (::ioctl(m_fd, FE_GET_PROPERTY, &props) < 0 && errno != ERANGE)
-		eDebug("[eDVBFrontend] DTV_STAT_CNR/DTV_STAT_SIGNAL_STRENGTH failed: %m");
-	else
+	for (unsigned int i = 0; i < prop[0].u.st.len && i < MAX_DTV_STATS; i++)
 	{
-		ioctlMeasureEval("FE_GET_PROPERTY(DTV_STAT_CNR, DTV_STAT_SIGNAL_STRENGTH)");
-		hasStats = prop[0].u.st.len || prop[1].u.st.len;
-		for (unsigned int i = 0; i < prop[0].u.st.len && i < MAX_DTV_STATS; i++)
-		{
-			if (prop[0].u.st.stat[i].scale == FE_SCALE_DECIBEL)
-				signalqualitydb = prop[0].u.st.stat[i].svalue / 10;
-			else if (prop[0].u.st.stat[i].scale == FE_SCALE_RELATIVE)
-				signalquality = prop[0].u.st.stat[i].svalue;
-		}
-		if (!strcmp(m_description, "Si2169") && signalqualitydb == 0)	// Fix for Si2169 problem on Xtrend models where dB figure is returned in the % slot and the dB slot is empty
-		{
-			signalqualitydb = signalquality / 10;
-			signalquality = 0;
-		}
-		for (unsigned int i = 0; i < prop[1].u.st.len && i < MAX_DTV_STATS; i++)
-		{
-			if (prop[1].u.st.stat[i].scale == FE_SCALE_RELATIVE)
-				strength = prop[1].u.st.stat[i].uvalue;
-		}
+		if (prop[0].u.st.stat[i].scale == FE_SCALE_DECIBEL)
+			signalqualitydb = prop[0].u.st.stat[i].svalue / 10;
+		else if (prop[0].u.st.stat[i].scale == FE_SCALE_RELATIVE)
+			signalquality = prop[0].u.st.stat[i].svalue;
 	}
-	m_signalStats.time = now;
+	if (!strcmp(m_description, "Si2169") && signalqualitydb == 0)	// Fix for Si2169 problem on Xtrend models where dB figure is returned in the % slot and the dB slot is empty
+	{
+		signalqualitydb = signalquality / 10;
+		signalquality = 0;
+	}
+	for (unsigned int i = 0; i < prop[1].u.st.len && i < MAX_DTV_STATS; i++)
+	{
+		if (prop[1].u.st.stat[i].scale == FE_SCALE_RELATIVE)
+			strength = prop[1].u.st.stat[i].uvalue;
+	}
+	// The lifetime starts after the read, a slow driver must not expire the result within one poll.
+	m_signalStats.time = std::chrono::steady_clock::now();
 	m_signalStats.valid = true;
 	m_signalStats.qualityDb = signalqualitydb;
 	m_signalStats.quality = signalquality;
 	m_signalStats.strength = strength;
-	if (hasStats)
+	// Only successful replies without any data count, errors break the streak and are retried on the next poll.
+	if (!replied || prop[0].u.st.len || prop[1].u.st.len)
 		m_signalStats.missing = 0;
 	else if (++m_signalStats.missing >= maxMissing)
 		eDebug("[eDVBFrontend%d] driver returns no DTV_STAT data, using legacy signal stats until next tune", m_dvbid);
