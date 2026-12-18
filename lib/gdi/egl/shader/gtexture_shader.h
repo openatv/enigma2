@@ -50,6 +50,10 @@ private:
 	GLint m_edges_bl_location;
 	GLint m_edges_br_location;
 
+	GLuint m_copy_program_id;
+	GLint m_copy_origin_location;
+	void initCopyProgram();
+
 	GLuint compileShader(GLenum type, const char* source);
 	void bindVAO();
 	void unbindVAO();
@@ -65,6 +69,9 @@ public:
 	bool isInitialized() const { return m_program_id != 0; }
 	void setResolution(float width, float height);
 	void setFramebufferResolution(float width, float height);
+	// Copies a texture exactly the viewport's size, opaque, with no scaling.
+	// Returns false where the copy program is unavailable (GLES2).
+	bool drawFrameCopy(GLuint texture_id, int origin_x, int origin_y);
 	void drawTexture(float x, float y, float width, float height, GLuint texture_id, float global_alpha = 1.0f, float radius = 0.0f, uint8_t edges = 0, float u0 = 0.0f, float v0 = 0.0f,
 					 float u1 = 1.0f, float v1 = 1.0f, int alpha_test = alphaTestOff, bool luma_texture = false, float mask_x = 0.0f, float mask_y = 0.0f, float mask_width = -1.0f,
 					 float mask_height = -1.0f, bool output_bgra = false, GLuint previousTexture = 0, float transition = 1.0f, bool currentPremultiplied = false, bool previousPremultiplied = false);
