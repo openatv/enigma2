@@ -307,7 +307,11 @@ case $ret in
 	1)
 		check_busybox_update
 		touch /etc/enigma2/.deep
-		/sbin/halt
+		# A receiver whose firmware cannot sleep as Enigma2 expects brings its own
+		# deep standby. When it ends without error, init starts Enigma2 again.
+		if [ ! -x /usr/bin/enigma2-deepstandby ] || ! /usr/bin/enigma2-deepstandby; then
+			/sbin/halt
+		fi
 		;;
 	2)
 		check_busybox_update
