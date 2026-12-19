@@ -401,7 +401,7 @@ class MovieSelectionActions:
 
 		operations = self.operations(action)
 		if operations:
-			self.screen.selectMovieLocation(_("Select destination for %d movies") % len(operations), transferDestination)
+			self.screen.selectMovieLocation(_("Select destination for %d movies") % len(operations), transferDestination, autoAdd=False)
 
 	def delete(self):
 		def recordingChoice(choice):
@@ -557,7 +557,7 @@ class MovieSelectionActions:
 					self.screen.showActionFeedback(_("Scanning movie folders in the background"))
 
 				root = config.movielist.last_videodir.value if self.screen.libraryActive else self.screen.current_ref.getPath()
-				self.screen.session.openWithCallback(startMaintenance, MovieLocationBox, _("Select the movie folder to scan, including subfolders"), root)
+				self.screen.session.openWithCallback(startMaintenance, MovieLocationBox, _("Select the movie folder to scan, including subfolders"), root, autoAdd=False)
 
 		choices = [(_("Update folder movie counts and sizes"), "statistics"), (_("Find orphaned movie companion files"), "orphans"), (_("Find old watched movies"), "watched")]
 		choices.insert(0, (_("Update movie folder snapshot / latest recordings"), "catalogue"))
