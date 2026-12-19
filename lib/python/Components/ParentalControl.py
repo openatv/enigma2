@@ -244,8 +244,9 @@ class ParentalControl:
 		serviceHandler = eServiceCenter.getInstance()
 		root = eServiceReference(sBouquetSelection)
 		path = root.getPath()
-		if path.startswith("FROM BOUQUET"):  # A bouquet query skips hidden services unless a filter rejects them, and "bouquet" never matches, so all members are returned.
-			root.setPath(f"(bouquet == all) {path}")
+		bouquetStart = path.find("FROM BOUQUET")
+		if bouquetStart >= 0:  # A bouquet query skips hidden services unless a filter rejects them, and "bouquet" never matches, so all members are returned. This also replaces a service type filter.
+			root.setPath(f"(bouquet == all) {path[bouquetStart:]}")
 		serviceList = serviceHandler.list(root)
 		if serviceList is not None:
 			return serviceList.getContent("CN", True)  # (ServiceCompareString, Name)
