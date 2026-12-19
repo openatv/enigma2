@@ -458,7 +458,6 @@ class CCcamInfoMain(Screen):
 
 		self["menu"] = CCcamMenuList([])
 
-		self.working = False
 		self.Console = Console()
 		if not isfile(CFG):
 			print("[CCcamInfo] %s not found" % CFG)
@@ -498,8 +497,6 @@ class CCcamInfoMain(Screen):
 		self.onLayoutFinish.append(self.updateMenuList)
 
 	def updateMenuList(self):
-		self.working = True
-
 		self.menu_list = []
 		for x in self.menu_list:
 			del self.menu_list[0]
@@ -513,7 +510,12 @@ class CCcamInfoMain(Screen):
 				idx += 1
 
 		self["menu"].setList(items)
-		self.working = False
+		self.setWorking(False)
+
+	def setWorking(self, working):
+		for action in self["actions"].actions:
+			if action != "cancel":
+				self["actions"].setEnabledAction(action, not working)
 
 	def readConfig(self):
 		self.url = "http://127.0.0.1:16001"
@@ -556,8 +558,8 @@ class CCcamInfoMain(Screen):
 			self.showInfo(_("Using old profile: ") + self.url, _("Profile"))
 
 	def keyNumberGlobal(self, idx):
-		if self.working is False and (idx < len(self.menu_list)):
-			self.working = True
+		if idx < len(self.menu_list):
+			self.setWorking(True)
 			sel = self.menu_list[idx]
 
 			if sel == _("General"):
@@ -603,7 +605,6 @@ class CCcamInfoMain(Screen):
 			elif sel == _("Free memory"):
 				if not self.Console:
 					self.Console = Console()
-				self.working = True
 				self.Console.ePopen("free", self.showFreeMemory)
 
 			elif sel == _("Switch config"):
@@ -662,20 +663,16 @@ class CCcamInfoMain(Screen):
 		self.keyNumberGlobal(self["menu"].getSelectedIndex())
 
 	def up(self):
-		if not self.working:
-			self["menu"].up()
+		self["menu"].up()
 
 	def down(self):
-		if not self.working:
-			self["menu"].down()
+		self["menu"].down()
 
 	def left(self):
-		if not self.working:
-			self["menu"].pageUp()
+		self["menu"].pageUp()
 
 	def right(self):
-		if not self.working:
-			self["menu"].pageDown()
+		self["menu"].pageDown()
 
 	def getWebpageError(self, error=""):
 		print("CCcamInfo] WEB page error=%s" % error)
@@ -872,7 +869,7 @@ class CCcamInfoMain(Screen):
 		self.session.openWithCallback(self.workingFinished, CCcamInfoSubMenu, list, infoList, set_title)
 
 	def workingFinished(self, callback=None):
-		self.working = False
+		self.setWorking(False)
 
 	def showFreeMemory(self, result, retval, extra_args):
 		if retval == 0:
