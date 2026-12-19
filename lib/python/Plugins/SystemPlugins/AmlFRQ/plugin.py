@@ -23,6 +23,10 @@ class CpuControl:
 	FALLBACK_FREQUENCIES = ("500000", "667000", "1000000", "1200000", "1398000", "1512000", "1608000", "1704000")
 	FALLBACK_GOVERNORS = ("interactive", "performance", "schedutil")
 	DEFAULT_GOVERNOR = "performance"
+	FAN_DRIVERS = ("gtx_fan",)  # Fans that switch on at temp1_max and off below temp1_max_hyst (millidegrees).
+	FAN_TEMPERATURES = range(40, 75, 5)
+	FAN_DEFAULT = 50
+	FAN_HYSTERESIS = 5
 
 	def __init__(self):
 		self.governors = {
@@ -40,6 +44,7 @@ class CpuControl:
 		self.ramMonitorStarted = False
 		self.regulators = {}
 		self.thermalZones = {self.readValue(join(x, "type")): x for x in glob("/sys/class/thermal/thermal_zone*")}
+		self.fanPath = next((x for x in sorted(glob("/sys/class/hwmon/hwmon*")) if self.readValue(join(x, "name")) in self.FAN_DRIVERS), None)
 		for policy in self.POLICIES:
 			frequencies = tuple(self.readValue(join(self.CPUFREQ_PATH, policy, "scaling_available_frequencies")).split())
 			if not frequencies and BoxInfo.getItem("AmlogicSM1"):
@@ -87,6 +92,20 @@ class CpuControl:
 			for fileName in order:
 				self.writeValue(join(path, fileName), str(minimum if fileName == "scaling_min_freq" else maximum))
 			self.writeValue(join(path, "scaling_governor"), config.plugins.aml.governor.value)
+		self.applyFanSettings()
+
+	def applyFanSettings(self):
+		if self.fanPath:
+			start = int(config.plugins.aml.fanstart.value) * 1000
+			stop = start - self.FAN_HYSTERESIS * 1000
+			currentStop = int(self.readValue(join(self.fanPath, "temp1_max_hyst")) or 0)
+			order = ("temp1_max", "temp1_max_hyst") if start > currentStop else ("temp1_max_hyst", "temp1_max")  # The driver keeps the start above the stop temperature.
+			for fileName in order:
+				self.writeValue(join(self.fanPath, fileName), str(start if fileName == "temp1_max" else stop))
+
+	def getFanStatus(self):
+		state = self.readValue(join(self.fanPath, "pwm1"))
+		return (_("On") if int(state) else _("Off")) if state.isdigit() else _("N/A")
 
 	def getStatus(self, policy, text):
 		frequency = self.readValue(join(self.CPUFREQ_PATH, policy, "scaling_cur_freq"))
@@ -160,6 +179,8 @@ if "policy0" in cpuControl.policies:
 if "policy2" in cpuControl.policies:
 	config.plugins.aml.minfrq2 = ConfigSelection(default=cpuControl.frequencies["policy2"][0], choices=cpuControl.getFrequencyChoices("policy2"))
 	config.plugins.aml.maxfrq2 = ConfigSelection(default=cpuControl.frequencies["policy2"][-1], choices=cpuControl.getFrequencyChoices("policy2"))
+if cpuControl.fanPath:
+	config.plugins.aml.fanstart = ConfigSelection(default=str(CpuControl.FAN_DEFAULT), choices=[(str(x), f"{x} °C") for x in CpuControl.FAN_TEMPERATURES])
 
 
 class AmlFRQ(Setup):
@@ -225,6 +246,8 @@ class AmlFRQ(Setup):
 				(_("Minimum CPU frequency"), config.plugins.aml.minfrq, _("Select the lowest frequency these CPU cores may run at."))
 			]
 		items.append((_("Set Scaling governor"), governor, cpuControl.getGovernorDescription(governor.value)))
+		if cpuControl.fanPath:
+			items.append((_("Switch the fan on at"), config.plugins.aml.fanstart, _("The fan switches on when the SoC or the RAM reaches this temperature and off again %d °C below it.") % CpuControl.FAN_HYSTERESIS))
 		Setup.createSetup(self, appendItems=[(x[0], x[1], self.formatItemDescription(x[1], x[2])) for x in items])
 		self.setTitle(_("CPU Control"))
 
@@ -233,7 +256,8 @@ class AmlFRQ(Setup):
 		self.selectionChanged()  # Update the governor description.
 
 	def updateStatus(self):
-		self["tempc"].setText(_("Current Temperature (SoC): %s °C") % cpuControl.getTemperature("soc_thermal"))
+		text = _("Current Temperature (SoC): %s °C") % cpuControl.getTemperature("soc_thermal")
+		self["tempc"].setText(f"{text}, {_('Fan: %s') % cpuControl.getFanStatus()}" if cpuControl.fanPath else text)
 		self["ramtempc"].setText(_("Current Temperature (RAM): %s °C") % cpuControl.getTemperature("ddr_thermal"))
 		if "policy2" in cpuControl.policies:
 			self["frqc"].setText(cpuControl.getStatus("policy0", _("Current CPU Frequency cores 0 and 1: %s MHz")))
