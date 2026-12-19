@@ -452,7 +452,8 @@ class MovieLibraryView:
 		if result.get("error"):
 			self.screen["status"].text = _("Movie database unavailable. Select files and folders from View in the menu.")
 		elif not rows:
-			self.screen["status"].text = _("No movies found. Select files and folders from View to see unscanned recordings.")
+			unfiltered = movieLibrary.getProvider() is not None and self.parameters.get("type", "all") == "all" and not any(value for key, value in self.parameters.items() if key not in ("page", "type"))
+			self.screen["status"].text = _("No movies found. Scan them in the movie database plugin.") if unfiltered else _("No movies found.")
 		else:
 			self.screen["status"].text = _("Page %(page)d · %(count)d entries") % {"page": self.parameters["page"], "count": len(rows)}
 		if result.get("indexing"):
@@ -615,7 +616,7 @@ class MovieLibraryView:
 			self.load()
 
 	def getMenu(self):
-		choices = [(_("View") + "...", self.screen.selectMovieView), (_("Temporary layout and sorting"), self.movieActions.temporaryView), (_("Virtual collections"), self.screen.folderView.collections), (_("Play queue / playlists"), self.movieActions.queueMenu), (_("Hidden folders"), self.movieActions.hiddenFolders), (_("Refresh library"), self.load)]
+		choices = [(_("View") + "...", self.screen.selectMovieView), (_("Temporary layout and sorting"), self.movieActions.temporaryView), (_("Virtual collections"), self.screen.folderView.collections), (_("Play queue / playlists"), self.movieActions.queueMenu), (_("Hidden folders"), self.movieActions.hiddenFolders), (_("Reload view"), self.load)]
 		choices.append((_("Movie maintenance"), self.movieActions.maintenance))
 		if movieLibrary.getProvider() is None and self.parameters.get("view") == "latest":
 			choices.append((_("Update movie folder snapshot"), self.movieActions.scanCatalogue))
