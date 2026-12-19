@@ -186,7 +186,7 @@ class ActionMap:
 	def __init__(self, contexts=None, actions=None, prio=0, parentScreen=None):
 		self.contexts = contexts or []
 		self.actions = actions or {}
-		self.disbledActions = []
+		self.disabledActions = []
 		self.prio = prio
 		self.parentScreen = parentScreen.__class__.__name__ if parentScreen else "N/A"  # and [x for x in parentScreen.__class__.__mro__ if x.__name__ == "Screen"] else "N/A"
 		self.actionMapInstance = eActionMap.getInstance()
@@ -265,13 +265,13 @@ class ActionMap:
 
 	def setEnabledAction(self, action, enabled):
 		if action in self.actions:
-			if enabled and action in self.disbledActions:
-				self.disbledActions.remove(action)
-			if not enabled and action not in self.disbledActions:
-				self.disbledActions.append(action)
+			if enabled and action in self.disabledActions:
+				self.disabledActions.remove(action)
+			if not enabled and action not in self.disabledActions:
+				self.disabledActions.append(action)
 
 	def action(self, context, action):
-		if action in self.actions and action not in self.disbledActions:
+		if action in self.actions and action not in self.disabledActions:
 			if config.crash.debugActionMaps.value:
 				print(f"[ActionMap] Map screen '{self.parentScreen}' context '{context}' -> Action '{action}'.")
 			response = self.actions[action]()
