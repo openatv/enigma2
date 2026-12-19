@@ -115,7 +115,7 @@ class ParentalControl:
 			if self.sessionPinCached:  # Check if the session PIN is cached.
 				return True
 			self.callback = callback
-			title = "FROM BOUQUET \"userbouquet." in service and _("This bouquet is protected by a parental control PIN!") or _("This service is protected by a parental control PIN!")
+			title = ("FROM BOUQUET \"userbouquet." in service or "FROM BOUQUET \"subbouquet." in service) and _("This bouquet is protected by a parental control PIN!") or _("This service is protected by a parental control PIN!")
 			if session:
 				RemovePopup("Parental control")
 				if self.PinDlg:

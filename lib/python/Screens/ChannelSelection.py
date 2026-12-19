@@ -1,5 +1,6 @@
-from os import listdir, remove, rename
-from os.path import join
+from os import listdir, remove, rename, replace, stat
+from os.path import isfile, join
+from re import search
 from time import localtime, strftime, time
 from weakref import ref as weakrefRef
 
@@ -126,6 +127,91 @@ config.servicelist.startupservice_standby = ConfigText()
 config.servicelist.startupservice_onstandby = ConfigYesNo(default=False)
 config.servicelist.startuproot = ConfigText()
 config.servicelist.startupmode = ConfigText(default="tv")
+
+BOUQUET_DIR = "/etc/enigma2"
+# Nested bouquets must not be named "userbouquet.*": eDVBDB treats every "userbouquet.*" file that is not listed
+# in bouquets.tv / bouquets.radio as unlinked and renames it to "*.del" (or adds it to the top level).
+SUB_BOUQUET_PREFIX = "subbouquet."
+USER_BOUQUET_PREFIX = "userbouquet."
+FIXED_USER_BOUQUETS = ("favourites", "LastScanned")  # Managed by enigma2 itself, they must stay on the top level.
+
+
+def getBouquetFilename(ref):
+	match = search(r"FROM BOUQUET \"([^\"]+)\"", ref.getPath()) if ref else None
+	return match.group(1) if match else None
+
+
+def isUserBouquetRef(ref):
+	filename = getBouquetFilename(ref)
+	return bool(filename and filename.startswith((USER_BOUQUET_PREFIX, SUB_BOUQUET_PREFIX)))
+
+
+def isSubBouquetRef(ref):
+	return bool(ref and ref.flags & eServiceReference.isDirectory and (getBouquetFilename(ref) or "").startswith(SUB_BOUQUET_PREFIX))
+
+
+def isFixedUserBouquetRef(ref):
+	filename = getBouquetFilename(ref) or ""
+	return any(filename.startswith(f"{USER_BOUQUET_PREFIX}{name}.") for name in FIXED_USER_BOUQUETS)
+
+
+def getFollowingRef(bouquet, ref):
+	"""Return the entry after ref in this bouquet, or an invalid reference for the end of the list."""
+	serviceList = eServiceCenter.getInstance().list(bouquet)
+	content = list((serviceList and serviceList.getContent("R")) or [])
+	for index, entry in enumerate(content):
+		if entry == ref:
+			return content[index + 1] if index + 1 < len(content) else eServiceReference()
+	return eServiceReference()
+
+
+BOUQUET_SEARCH_DIRS = ("alternatives", "bouquets", "")  # Same search order as eDVBDB::loadBouquet().
+
+
+def getBouquetFilePath(filename):
+	for directory in BOUQUET_SEARCH_DIRS:
+		path = join(BOUQUET_DIR, directory, filename)
+		if isfile(path):
+			return path
+	return None
+
+
+def getSubBouquetFilenames(bouquet, visited=None):
+	"""Return the file names of all bouquets below this bouquet (all levels)."""
+	visited = set() if visited is None else visited
+	serviceList = eServiceCenter.getInstance().list(bouquet)
+	for ref in (serviceList and serviceList.getContent("R")) or []:
+		if ref.flags & eServiceReference.isDirectory and not ref.flags & eServiceReference.isGroup:
+			filename = getBouquetFilename(ref)
+			if filename and filename not in visited:
+				visited.add(filename)
+				getSubBouquetFilenames(ref, visited)
+	return visited
+
+
+def getLinkedBouquetFilenames():
+	"""Return the file names of all bouquets that can be reached from bouquets.tv and bouquets.radio."""
+	linked = set()
+	for root in (multibouquet_tv_ref, multibouquet_radio_ref):
+		getSubBouquetFilenames(root, linked)
+	return linked
+
+
+def getBouquetPath(root, filename, visited=None):
+	"""Return the references from below root down to the bouquet with this file name, or None if it is not found."""
+	visited = set() if visited is None else visited
+	serviceList = eServiceCenter.getInstance().list(root)
+	for ref in (serviceList and serviceList.getContent("R")) or []:
+		if ref.flags & eServiceReference.isDirectory and not ref.flags & eServiceReference.isGroup:
+			refFilename = getBouquetFilename(ref)
+			if refFilename == filename:
+				return [ref]
+			if refFilename and refFilename not in visited:
+				visited.add(refFilename)
+				path = getBouquetPath(ref, filename, visited)
+				if path is not None:
+					return [ref] + path
+	return None
 
 
 def parseCurentEvent(items, isZapTimer=False):  # IanSav: This is only used once in here, why is it a global method?
@@ -616,10 +702,18 @@ class ChannelSelectionBase(Screen):
 					self.showSatellites()
 				else:
 					self.pathUp()
-				if direction < 0:
-					self.servicelist.goLineUp()
+				# Inside a bouquet the neighbours of a sub-bouquet are mostly services, so skip to the next sub-bouquet.
+				start = self.getCurrentSelection()
+				for index in range(len(self.servicelist.getRootServices()) or 1):
+					if direction < 0:
+						self.servicelist.goLineUp()
+					else:
+						self.servicelist.goLineDown()
+					ref = self.getCurrentSelection()
+					if ref and ref.flags & eServiceReference.isDirectory and not ref.flags & eServiceReference.isGroup:
+						break
 				else:
-					self.servicelist.goLineDown()
+					self.setCurrentSelection(start)
 				ref = self.getCurrentSelection()
 				self.enterPath(ref)
 				prev = None
@@ -723,14 +817,21 @@ class ChannelSelectionBase(Screen):
 					return
 		self.setCurrentSelection(ref)
 
-	def getBouquetList(self):
+	def getBouquetList(self, recursive=False, includeRoot=False):
+		# The default (top level only) is used by the EPG and the info bar, recursive=True adds the
+		# sub-bouquets as "Parent > Child" entries for the bouquet selectors of the context menu.
 		bouquets = []
 		if self.isSubservices():
 			bouquets.append((self.getServiceName(subservices_tv_ref), subservices_tv_ref))
 		serviceHandler = eServiceCenter.getInstance()
 		if config.usage.multibouquet.value:
+			if includeRoot:
+				info = serviceHandler.info(self.bouquet_root)
+				if info:
+					bouquets.append((info.getName(self.bouquet_root).strip() or _("Bouquets"), self.bouquet_root))  # bouquets.tv often has an empty #NAME.
 			list = serviceHandler.list(self.bouquet_root)
 			if list:
+				visited = set()
 				while True:
 					s = list.getNext()
 					if not s.valid():
@@ -739,6 +840,9 @@ class ChannelSelectionBase(Screen):
 						info = serviceHandler.info(s)
 						if info:
 							bouquets.append((info.getName(s), s))
+							if recursive:
+								visited.add(getBouquetFilename(s))
+								bouquets.extend(self.getSubBouquetList(s, info.getName(s), visited))
 				return bouquets
 		else:
 			info = serviceHandler.info(self.bouquet_root)
@@ -746,6 +850,21 @@ class ChannelSelectionBase(Screen):
 				bouquets.append((info.getName(self.bouquet_root), self.bouquet_root))
 			return bouquets
 		return None
+
+	def getSubBouquetList(self, bouquet, prefix, visited):
+		bouquets = []
+		serviceHandler = eServiceCenter.getInstance()
+		serviceList = serviceHandler.list(bouquet)
+		for ref in (serviceList and serviceList.getContent("R")) or []:
+			if ref.flags & eServiceReference.isDirectory and not ref.flags & (eServiceReference.isInvisible | eServiceReference.isGroup) and isUserBouquetRef(ref):
+				filename = getBouquetFilename(ref)
+				info = serviceHandler.info(ref)
+				if info and filename not in visited:  # The visited check also protects against bouquets that contain each other.
+					visited.add(filename)
+					name = f"{prefix} > {info.getName(ref)}"
+					bouquets.append((name, ref))
+					bouquets.extend(self.getSubBouquetList(ref, name, visited))
+		return bouquets
 
 	def keyGoUp(self):
 		if len(self.servicePath) > 1:
@@ -899,7 +1018,7 @@ class ChannelSelectionEdit:
 				mutableList.removeService(current, False)
 				mutableList.addService(current)
 				mutableList.moveService(current, index)
-				mutableList.flushChanges()
+				self.saveBouquet(mutableList, self.getRoot())
 				self.servicelist.addService(current, True)
 				self.servicelist.removeCurrent()
 				if not self.servicelist.atEnd():
@@ -913,7 +1032,7 @@ class ChannelSelectionEdit:
 		if mutableList and current and current.valid():
 			if not mutableList.addService(ref, current):
 				self.servicelist.addService(ref, True)
-				mutableList.flushChanges()
+				self.saveBouquet(mutableList, self.getRoot())
 
 	def addMarker(self, name):
 		current = self.servicelist.getCurrent()
@@ -925,11 +1044,11 @@ class ChannelSelectionEdit:
 			if current and current.valid():
 				if not mutableList.addService(ref, current):
 					self.servicelist.addService(ref, True)
-					mutableList.flushChanges()
+					self.saveBouquet(mutableList, self.getRoot())
 					break
 			elif not mutableList.addService(ref):
 				self.servicelist.addService(ref, True)
-				mutableList.flushChanges()
+				self.saveBouquet(mutableList, self.getRoot())
 				break
 			cnt += 1
 
@@ -950,14 +1069,16 @@ class ChannelSelectionEdit:
 			new_ref = ServiceReference(ref)
 			if not mutableBouquet.addService(new_ref.ref, cur_service.ref):
 				mutableBouquet.removeService(cur_service.ref)
-				mutableBouquet.flushChanges()
+				if not self.saveBouquet(mutableBouquet, root):
+					eDVBDB.getInstance().reloadBouquets()  # Drop the change that was not saved.
+					return
 				eDVBDB.getInstance().reloadBouquets()
 				mutableAlternatives = new_ref.list().startEdit()
 				if mutableAlternatives:
 					mutableAlternatives.setListName(name)
 					if mutableAlternatives.addService(cur_service.ref):
 						print(f"[ChannelSelection] Add '{cur_service.ref.toString()}' to new alternatives failed!")
-					mutableAlternatives.flushChanges()
+					self.saveBouquet(mutableAlternatives, new_ref.ref)
 					self.servicelist.addService(new_ref.ref, True)
 					self.servicelist.removeCurrent()
 					if not self.atEnd():
@@ -986,7 +1107,9 @@ class ChannelSelectionEdit:
 				new_bouquet_ref = eServiceReference(service_types_radio_ref)
 				new_bouquet_ref.setPath(f"FROM BOUQUET \"userbouquet.{self.buildBouquetID(bName)}.radio\" ORDER BY bouquet")
 			if not mutableBouquetList.addService(new_bouquet_ref):
-				mutableBouquetList.flushChanges()
+				if not self.saveBouquet(mutableBouquetList, self.bouquet_root):
+					eDVBDB.getInstance().reloadBouquets()  # Drop the change that was not saved.
+					return
 				eDVBDB.getInstance().reloadBouquets()
 				mutableBouquet = serviceHandler.list(new_bouquet_ref).startEdit()
 				if mutableBouquet:
@@ -995,7 +1118,7 @@ class ChannelSelectionEdit:
 						for service in services:
 							if mutableBouquet.addService(service):
 								print(f"[ChannelSelection] Add '{service.toString()}' to new bouquet failed!")
-					mutableBouquet.flushChanges()
+					self.saveBouquet(mutableBouquet, new_bouquet_ref)
 				else:
 					print("[ChannelSelection] Get mutable list for new created bouquet failed!")
 				# Do some voodoo to check if current_root is equal to bouquet_root.
@@ -1010,6 +1133,212 @@ class ChannelSelectionEdit:
 				print(f"[ChannelSelection] Add '{new_bouquet_ref.toString()}' to bouquets failed!")
 		else:
 			print("[ChannelSelection] The bouquet list is not editable.")
+
+	def flushBouquet(self, mutableList, bouquet):
+		# eDVBDB::loadBouquet() reads a bouquet from "alternatives" or "bouquets" first, but eBouquet::flushChanges()
+		# always writes it to BOUQUET_DIR. Move the saved file over the one that is loaded, or the next reload of the
+		# bouquets would read the old file again and the change would be lost.
+		started = int(time()) - 2  # Some file systems store the modification time in whole or even two seconds.
+		if mutableList.flushChanges():
+			return False
+		filename = getBouquetFilename(bouquet)
+		if filename:
+			saved = join(BOUQUET_DIR, filename)
+			for directory in BOUQUET_SEARCH_DIRS[:-1]:
+				path = join(BOUQUET_DIR, directory, filename)
+				if isfile(path):
+					try:
+						if stat(saved).st_mtime >= started:  # Only a file that was written just now.
+							replace(saved, path)
+						else:
+							print(f"[ChannelSelection] Error: The saved bouquet '{saved}' was not found!")
+							return False
+					except OSError as err:
+						print(f"[ChannelSelection] Error: Move '{saved}' to '{path}' failed! ({err})")
+						return False
+					break
+		return True
+
+	def saveBouquet(self, mutableList, bouquet=None):
+		# A change that is not saved only lives in memory until the next reload of the bouquets, so tell the user.
+		if not self.flushBouquet(mutableList, bouquet):
+			print("[ChannelSelection] Error: Saving the bouquet failed!")
+			self.session.showError(_("Saving the bouquet failed!"))  # A toast, it can be shown while dialogs close.
+			return False
+		return True
+
+	def getFreeBouquetFilename(self, prefix, bouquetID, extension):
+		existing = getLinkedBouquetFilenames()  # A link to a missing file must not be reused for a new bouquet.
+		for directory in BOUQUET_SEARCH_DIRS:
+			try:
+				existing |= set(listdir(join(BOUQUET_DIR, directory)))
+			except OSError:
+				pass
+		filename = f"{prefix}{bouquetID}{extension}"
+		count = 1
+		while filename in existing or f"{filename}.del" in existing:
+			filename = f"{prefix}{bouquetID}_{count}{extension}"
+			count += 1
+		return filename
+
+	def addSubBouquet(self, name):  # Add a new bouquet into the current bouquet, before the selected entry.
+		mutableList = self.getMutableList()
+		if mutableList is None:
+			print("[ChannelSelection] The bouquet is not editable.")
+			return
+		if self.mode == MODE_TV:
+			ref = eServiceReference(service_types_tv_ref)
+			extension = ".tv"
+		else:
+			ref = eServiceReference(service_types_radio_ref)
+			extension = ".radio"
+		filename = self.getFreeBouquetFilename(SUB_BOUQUET_PREFIX, self.buildBouquetID(name), extension)
+		ref.setPath(f"FROM BOUQUET \"{filename}\" ORDER BY bouquet")
+		current = self.servicelist.getCurrent()
+		if (mutableList.addService(ref, current) if current and current.valid() else mutableList.addService(ref)):
+			print(f"[ChannelSelection] Add '{ref.toString()}' to the current bouquet failed!")
+			return
+		root = self.getRoot()
+		if not self.saveBouquet(mutableList, root):
+			mutableList.removeService(ref, False)
+			return
+		eDVBDB.getInstance().reloadBouquets()  # This creates the (still empty) bouquet in the database.
+		serviceList = eServiceCenter.getInstance().list(ref)
+		mutableBouquet = serviceList and serviceList.startEdit()
+		if mutableBouquet:
+			mutableBouquet.setListName(name)
+			created = self.saveBouquet(mutableBouquet, ref)  # This writes the bouquet file.
+		else:
+			print(f"[ChannelSelection] Get mutable list for new created sub-bouquet '{filename}' failed!")
+			self.session.showError(_("Saving the bouquet failed!"))
+			created = False
+		if not created:  # Without its file the link in the parent is broken, so remove it again.
+			serviceList = eServiceCenter.getInstance().list(root)  # The reload invalidated the old mutable list.
+			parentEdit = serviceList and serviceList.startEdit()
+			if not parentEdit or parentEdit.removeService(ref, False) or not self.flushBouquet(parentEdit, root):
+				print(f"[ChannelSelection] Error: Remove the link to the missing sub-bouquet '{filename}' failed!")
+			eDVBDB.getInstance().reloadBouquets()
+			self.servicelist.resetRoot()
+			return
+		self.servicelist.resetRoot()
+		self.servicelist.setCurrent(ref)
+
+	def moveBouquet(self, ref, destination):  # Move a bouquet from the current list into another bouquet or to the top level.
+		source = self.getRoot()
+		filename = getBouquetFilename(ref)
+		destinationFilename = getBouquetFilename(destination)
+		if not source or not filename or not destinationFilename or destinationFilename == getBouquetFilename(source):
+			return False
+		if destinationFilename == filename or destinationFilename in getSubBouquetFilenames(ref):
+			print(f"[ChannelSelection] The bouquet '{filename}' can't be moved into itself or into one of its sub-bouquets!")
+			return False
+		toTopLevel = destination == self.bouquet_root
+		newFilename = filename
+		if not toTopLevel and filename.startswith(USER_BOUQUET_PREFIX):  # See SUB_BOUQUET_PREFIX.
+			if isFixedUserBouquetRef(ref):
+				return False
+			bouquetID, extension = filename[len(USER_BOUQUET_PREFIX):].rsplit(".", 1)
+			newFilename = self.getFreeBouquetFilename(SUB_BOUQUET_PREFIX, bouquetID, f".{extension}")
+		oldPath = getBouquetFilePath(filename)
+		if newFilename != filename and not oldPath:
+			print(f"[ChannelSelection] The bouquet file '{filename}' was not found!")
+			return False
+		newRef = eServiceReference(ref)
+		if newFilename != filename:
+			newRef.setPath(ref.getPath().replace(f"\"{filename}\"", f"\"{newFilename}\""))
+		serviceHandler = eServiceCenter.getInstance()
+		destinationList = serviceHandler.list(destination)
+		destinationEdit = destinationList and destinationList.startEdit()
+		sourceEdit = self.getMutableList()
+		if not destinationEdit or sourceEdit is None:
+			print("[ChannelSelection] The bouquets are not editable.")
+			return False
+		sourceFilename = getBouquetFilename(source)
+		following = getFollowingRef(source, ref)
+		newPath = join(BOUQUET_DIR, newFilename)
+		if newFilename != filename:
+			try:
+				rename(oldPath, newPath)
+			except OSError as err:
+				return self.moveBouquetFailed(f"Rename '{oldPath}' to '{newPath}' failed! ({err})")
+
+		def rollback(message, added=True, destinationSaved=False):
+			if added:  # An add fails if the destination already links the bouquet, that link has to stay.
+				destinationEdit.removeService(newRef, False)
+			if destinationSaved and not self.flushBouquet(destinationEdit, destination):
+				print(f"[ChannelSelection] Restore '{destinationFilename}' failed!")
+			if newFilename != filename:
+				try:
+					rename(newPath, oldPath)
+				except OSError as err:
+					print(f"[ChannelSelection] Rename '{newPath}' back to '{oldPath}' failed! ({err})")
+			return self.moveBouquetFailed(message)
+
+		# Save the destination first, so a failure never loses the bouquet.
+		if destinationEdit.addService(newRef):
+			return rollback(f"Add '{newRef.toString()}' to '{destinationFilename}' failed!", added=False)
+		if not self.flushBouquet(destinationEdit, destination):
+			return rollback(f"Save '{destinationFilename}' failed!")
+		if sourceEdit.removeService(ref, False):  # False = keep the bouquet file, removeService() renames it to "*.del" by default.
+			return rollback(f"Remove '{ref.toString()}' from '{sourceFilename}' failed!", destinationSaved=True)
+		if not self.flushBouquet(sourceEdit, source):
+			if sourceEdit.addService(ref, following):
+				print(f"[ChannelSelection] Restore '{ref.toString()}' in '{sourceFilename}' failed!")
+			return rollback(f"Save '{sourceFilename}' failed!", destinationSaved=True)
+		oldCompare = ref.toCompareString()
+		protected = newFilename != filename and parentalControl.getProtectionLevel(oldCompare) != -1
+		if protected:  # Remove the protection while the old bouquet is still loaded, so its services lose the inherited protection too.
+			parentalControl.unProtectService(oldCompare)
+		eDVBDB.getInstance().reloadBouquets()
+		if protected:  # Protect the new bouquet after the reload, so its services inherit the protection again.
+			parentalControl.protectService(newRef.toCompareString())
+			parentalControl.save()
+		self.updateSavedRoots(filename, newRef, destination)
+		self.servicelist.resetRoot()
+		return True
+
+	def moveBouquetFailed(self, message):
+		print(f"[ChannelSelection] {message}")
+		self.session.showError(_("Moving the bouquet failed!"))  # A toast, a modal MessageBox can't be opened while the menus close.
+		return False
+
+	def updateSavedRoots(self, filename, newRef, destination):
+		# A saved root is a list of references from the top level down to a bouquet ("root;bouquet;sub-bouquet;").
+		# Entries from the moved bouquet on get the path of its new parent, the entries below it stay unchanged.
+		destinationPath = [] if destination == self.bouquet_root else getBouquetPath(self.bouquet_root, getBouquetFilename(destination))
+		if destinationPath is None:
+			print(f"[ChannelSelection] The path to '{getBouquetFilename(destination)}' was not found!")
+			return
+		for item in (config.tv.lastroot, config.radio.lastroot, config.servicelist.startuproot):
+			entries = [x for x in item.value.split(";") if x]
+			for index, entry in enumerate(entries):
+				match = search(r"FROM BOUQUET \"([^\"]+)\"", entry)
+				if index and match and match.group(1) == filename:
+					entries = [entries[0]] + [x.toString() for x in destinationPath] + [newRef.toString()] + entries[index + 1:]
+					item.value = f"{';'.join(entries)};"
+					item.save()
+					break
+
+	def removeOrphanSubBouquets(self, candidates):
+		# eBouquet::removeService() only renames the removed bouquet itself to "*.del", its own sub-bouquets stay as
+		# unreachable files, and a "subbouquet.*.del" file can't be restored like a user bouquet (it is not linked
+		# from bouquets.tv / bouquets.radio). So delete the removed sub-bouquet and all its sub-bouquets as soon as
+		# they can't be reached any more.
+		# No reloadBouquets() here: it would invalidate a mutable list that move mode still holds.
+		# The parent is already saved at this point, so a file that can't be deleted only stays as an unreachable file.
+		failed = []
+		for filename in sorted({x for x in candidates if x.startswith(SUB_BOUQUET_PREFIX)} - getLinkedBouquetFilenames()):
+			for path in [join(BOUQUET_DIR, x, filename) for x in BOUQUET_SEARCH_DIRS] + [join(BOUQUET_DIR, f"{filename}.del")]:
+				if isfile(path):
+					print(f"[ChannelSelection] Remove sub-bouquet file '{path}'.")
+					try:
+						remove(path)
+					except OSError as err:
+						print(f"[ChannelSelection] Error: Remove '{path}' failed! ({err})")
+						failed.append(path)
+		if failed:
+			self.session.showError(_("Removing the bouquet files failed!"))  # The caller refreshes the service list.
+		return not failed
 
 	def copyCurrentToBouquetList(self):
 		provider = ServiceReference(self.getCurrentSelection())
@@ -1147,7 +1476,7 @@ class ChannelSelectionEdit:
 			if changed:
 				if self.bouquet_mark_edit == EDIT_ALTERNATIVES and not new_marked and self.__marked:
 					self.mutableList.addService(eServiceReference(self.__marked[0]))
-				self.mutableList.flushChanges()
+				self.saveBouquet(self.mutableList, self.getRoot())
 		self.__marked = []
 		self.clearMarks()
 		self.bouquet_mark_edit = EDIT_OFF
@@ -1174,7 +1503,10 @@ class ChannelSelectionEdit:
 			self.servicelist.addMarked(ref)
 
 	def removeCurrentEntry(self, bouquet=False):
-		if self.confirmRemove:
+		ref = self.servicelist.getCurrent()
+		if isSubBouquetRef(ref):  # A sub-bouquet can't be restored like a deleted user bouquet, so always ask.
+			self.session.openWithCallback(boundFunction(self.removeCurrentEntryCallback, bouquet), MessageBox, f"{_('Are you sure to remove this bouquet and all its sub-bouquets?')}\n{ServiceReference(ref).getServiceName()}", default=False)
+		elif self.confirmRemove:
 			choiceList = [
 				(_("Yes"), True),
 				(_("No"), False),
@@ -1198,8 +1530,22 @@ class ChannelSelectionEdit:
 		ref = self.servicelist.getCurrent()
 		mutableList = self.getMutableList()
 		if ref.valid() and mutableList is not None:
-			if not mutableList.removeService(ref):
-				mutableList.flushChanges()  # FIXME: Don't flush on each single removed service.
+			subBouquets = None
+			if isSubBouquetRef(ref):
+				subBouquets = getSubBouquetFilenames(ref) | {getBouquetFilename(ref)}
+				following = getFollowingRef(self.getRoot(), ref)
+			# A sub-bouquet can be linked from more than one bouquet, so removeService() must not rename its file to
+			# "*.del". removeOrphanSubBouquets() deletes the files once nothing links them any more.
+			if not mutableList.removeService(ref, subBouquets is None):
+				if subBouquets:
+					if not self.flushBouquet(mutableList, self.getRoot()):
+						print(f"[ChannelSelection] Save the bouquet after removing '{ref.toString()}' failed!")
+						mutableList.addService(ref, following)
+						self.session.showError(_("Removing the bouquet failed!"))
+						return
+					self.removeOrphanSubBouquets(subBouquets)
+				else:
+					self.saveBouquet(mutableList, self.getRoot())  # FIXME: Don't flush on each single removed service.
 				self.servicelist.removeCurrent()
 				self.servicelist.resetRoot()
 				playingref = self.session.nav.getCurrentlyPlayingServiceOrGroup()
@@ -1211,7 +1557,7 @@ class ChannelSelectionEdit:
 					if self.startServiceRef is None and not doClose:
 						self.startServiceRef = self.session.nav.getCurrentlyPlayingServiceOrGroup()
 					ref = self.getCurrentSelection()
-					if self.movemode and (self.isBasePathEqual(self.bouquet_root) or "userbouquet." in ref.toString()):
+					if self.movemode and (self.isBasePathEqual(self.bouquet_root) or isUserBouquetRef(ref)):
 						self.toggleMoveMarked()
 					elif (ref.flags & eServiceReference.flagDirectory) == eServiceReference.flagDirectory:
 						if parentalControl.isServicePlayable(ref, boundFunction(self.bouquetParentalControlCallback, self.servicePath[:]), self.session):
@@ -1232,7 +1578,7 @@ class ChannelSelectionEdit:
 			if service is None:  # Use current selected service.
 				service = self.servicelist.getCurrent()
 			if not mutableList.addService(service):
-				mutableList.flushChanges()
+				self.saveBouquet(mutableList, dest if dest.valid() else self.getRoot())
 				# Do some voodoo to check if current_root is equal to dest.
 				cur_root = self.getRoot()
 				str1 = cur_root and cur_root.toString() or -1
@@ -1249,7 +1595,7 @@ class ChannelSelectionEdit:
 			if self.entry_marked:
 				self.toggleMoveMarked()  # Unmark current entry.
 			self.movemode = False
-			self.mutableList.flushChanges()  # FIXME: Add check if changes was made.
+			self.saveBouquet(self.mutableList, self.getRoot())  # FIXME: Add check if changes was made.
 			self.mutableList = None
 			self.function = EDIT_OFF
 			self.buildTitle()
@@ -1326,7 +1672,7 @@ class ChannelContextMenu(Screen):
 			"select": (self.keySelect, _("Select the currently highlighted action")),
 			"menu": (self.keySetup, _("Open the Channel Selection Settings screen")),
 			"0": (self.reloadServices, _("Reload all services from disk")),
-			"1": (self.showBouquetInputBox, _("Add a new bouquet")),
+			"1": (self.keyAddBouquet, _("Add a new bouquet")),
 			"2": (self.renameEntry, _("Rename the selected service")),
 			"3": (self.findCurrentlyPlayed, _("Find the service currently playing")),
 			"4": (self.showSubservices, _("Show subservices of the active service")),
@@ -1354,6 +1700,7 @@ class ChannelContextMenu(Screen):
 		}, prio=0, description=_("Channel Selection Context Menu Navigation Actions"))
 		self.removeFunction = False
 		self.addFunction = False
+		self.bouquetInputFunction = self.showBouquetInputBox  # Inside a bouquet the key 1 adds a sub-bouquet.
 		self.pipAvailable = False
 		current = csel.getCurrentSelection()
 		current_root = csel.getRoot()
@@ -1423,7 +1770,7 @@ class ChannelContextMenu(Screen):
 
 					if not csel.isSubservices():
 						if haveBouquets:
-							bouquets = self.csel.getBouquetList()
+							bouquets = self.csel.getBouquetList(recursive=True)
 							if bouquets is None:
 								bouquetCnt = 0
 							else:
@@ -1499,11 +1846,16 @@ class ChannelContextMenu(Screen):
 					appendWhenValid(current, menu, (_("Disable Move Mode"), self.toggleMoveMode), key="6")
 				else:
 					appendWhenValid(current, menu, (_("Enable Move Mode"), self.toggleMoveMode), level=1, key="6")
+				if haveBouquets and not csel.entry_marked and not csel.movemode and current_root and not (current_root.flags & eServiceReference.isGroup) and current_sel_flags & eServiceReference.isDirectory and isUserBouquetRef(current) and not isFixedUserBouquetRef(current):
+					appendWhenValid(current, menu, (_("Move To Bouquet"), self.moveBouquetSelected))
 				if not csel.entry_marked and not inBouquetRootList and current_root and not (current_root.flags & eServiceReference.isGroup):
 					if current.type != -1:
 						menu.append(ChoiceEntryComponent(key="7", text=(_("Add Marker To Bouquet"), self.showMarkerInputBox)))
 					if BoxInfo.getItem("HDMIin"):
 						appendWhenValid(current, menu, (_("Add HDMI-IN To Bouquet"), self.showHDMIInInputBox))
+					if haveBouquets and not csel.movemode:
+						menu.append(ChoiceEntryComponent(key="1", text=(_("Add Sub-Bouquet"), self.showSubBouquetInputBox)))
+						self.bouquetInputFunction = self.showSubBouquetInputBox
 					if not csel.movemode:
 						if haveBouquets:
 							appendWhenValid(current, menu, (_("Enable Bouquet Edit"), self.bouquetMarkStart))
@@ -1513,7 +1865,7 @@ class ChannelContextMenu(Screen):
 						appendWhenValid(current, menu, (_("Edit Alternatives"), self.editAlternativeServices), level=2)
 						appendWhenValid(current, menu, (_("Show Alternatives"), self.showAlternativeServices), level=2)
 						appendWhenValid(current, menu, (_("Remove All Alternatives"), self.removeAlternativeServices), level=2)
-					elif not current_sel_flags & eServiceReference.isMarker:
+					elif not current_sel_flags & (eServiceReference.isMarker | eServiceReference.isDirectory):  # No alternatives for a sub-bouquet.
 						appendWhenValid(current, menu, (_("Add Alternatives"), self.addAlternativeServices), level=2)
 			else:
 				if csel.bouquet_mark_edit == EDIT_BOUQUET:
@@ -1715,7 +2067,10 @@ class ChannelContextMenu(Screen):
 	def removeEntry(self):
 		ref = self.csel.servicelist.getCurrent()
 		if self.removeFunction and ref and ref.valid():
-			if self.csel.confirmRemove:
+			if isSubBouquetRef(ref):
+				# A sub-bouquet can't be restored like a deleted user bouquet, so always ask.
+				self.session.openWithCallback(self.removeFunction, MessageBox, f"{_('Are you sure to remove this bouquet and all its sub-bouquets?')}\n{self.getCurrentSelectionName()}", default=False)
+			elif self.csel.confirmRemove:
 				choiceList = [
 					(_("Yes"), True),
 					(_("No"), False),
@@ -1836,6 +2191,34 @@ class ChannelContextMenu(Screen):
 			self.csel.addBouquet(bouquet, None)
 		self.close()
 
+	def keyAddBouquet(self):
+		self.bouquetInputFunction()
+
+	def showSubBouquetInputBox(self):
+		self.session.openWithCallback(self.subBouquetInputCallback, VirtualKeyboard, title=_("Please enter a name for the new sub-bouquet"), text="bouquetname", maxSize=False, visibleWidth=56, type=Input.TEXT)
+
+	def subBouquetInputCallback(self, bouquet):
+		if bouquet:
+			self.csel.addSubBouquet(bouquet)
+		self.close()
+
+	def moveBouquetSelected(self):
+		current = self.csel.getCurrentSelection()
+		blocked = getSubBouquetFilenames(current) | {getBouquetFilename(current), getBouquetFilename(self.csel.getRoot())}
+		bouquets = [x for x in (self.csel.getBouquetList(recursive=True, includeRoot=True) or []) if getBouquetFilename(x[1]) not in blocked]
+		if bouquets:
+			self.bsel = self.session.openWithCallback(self.bouquetSelClosed, BouquetSelector, bouquets, self.moveBouquetCallback)
+		else:
+			self.close()
+
+	def moveBouquetCallback(self, destination):
+		if destination:
+			self.csel.moveBouquet(self.csel.getCurrentSelection(), destination)
+		if self.bsel is not None:
+			self.bsel.close(True)
+		else:
+			self.close()
+
 	def addParentalProtection(self, service):
 		parentalControl.protectService(service.toCompareString())
 		if config.ParentalControl.hideBlacklist.value and not parentalControl.sessionPinCached:
@@ -1910,7 +2293,7 @@ class ChannelContextMenu(Screen):
 			self.session.open(MessageBox, _("Your %s %s does not support PiP HD") % getBoxDisplayName(), type=MessageBox.TYPE_INFO, timeout=5)
 
 	def addServiceToBouquetSelected(self):
-		bouquets = self.csel.getBouquetList()
+		bouquets = self.csel.getBouquetList(recursive=True)
 		if bouquets is None:
 			cnt = 0
 		else:
@@ -2645,7 +3028,7 @@ class ChannelSelection(ChannelSelectionBase, ChannelSelectionEdit, ChannelSelect
 		if self.startServiceRef is None and not doClose:
 			self.startServiceRef = self.session.nav.getCurrentlyPlayingServiceOrGroup()
 		ref = self.getCurrentSelection()
-		if self.movemode and (self.isBasePathEqual(self.bouquet_root) or "userbouquet." in ref.toString()):
+		if self.movemode and (self.isBasePathEqual(self.bouquet_root) or isUserBouquetRef(ref)):
 			self.toggleMoveMarked()
 		elif (ref.flags & eServiceReference.flagDirectory) == eServiceReference.flagDirectory:
 			if self.isSubservices(ref):
