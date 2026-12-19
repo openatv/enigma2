@@ -34,10 +34,15 @@ controlled by DAB settings. Disable the automatic technical line if your
 skin provides its own ServiceInfo/DABTechnical widget.
 
 Additional ServiceInfo converters for session.CurrentService:
-  DABCodec       - transmitted AAC-LC, HE-AAC, HE-AAC v2 or MPEG Layer II
-  DABSampleRate  - audio rate after SBR, e.g. "48 kHz" (value: Hz, -1 unknown)
-  DABChannelMode - translated Mono/Stereo/Joint stereo/Dual channel/Surround
-  DABStereo      - boolean for a stereo icon; text is the same channel mode
+  DABSource       - USB-SDR block or satellite orbital position
+  DABFrequency    - block frequency in MHz or satellite frequency and polarization
+  DABServiceName  - current station name from the DAB stream, independent of the bouquet
+  DABServiceCount - number of services in this ensemble (text and numeric value)
+  DABCodecShort   - compact codec for narrow labels (DABCodecMod is an alias)
+  DABCodec        - transmitted AAC-LC, HE-AAC, HE-AAC v2 or MPEG Layer II
+  DABSampleRate   - audio rate after SBR, e.g. "48 kHz" (value: Hz, -1 unknown)
+  DABChannelMode  - translated Mono/Stereo/Joint stereo/Dual channel/Surround
+  DABStereo       - boolean for a stereo icon with the channel mode as text
 Rate and mode stay empty until detected. PS reconstructs stereo from a mono
 AAC core; forcing PCM output does not change the displayed source format.
 DABStereo is false for mono, dual channel, surround and unknown formats.
@@ -50,7 +55,7 @@ Broadcast RASS, DVB radio and audio decoding are not changed by this skin.
 <skin>
 	<screen name="DabRdsDisplay" position="0,0" size="1280,720" resolution="1280,720" zPosition="-2" backgroundColor="#FF000000" flags="wfNoBorder">
 		<widget source="session.CurrentService" render="Label" position="60,25" size="1160,45" font="Regular;32" foregroundColor="#00ffffff" backgroundColor="#00121922" transparent="1" halign="center" noWrap="1">
-			<convert type="ServiceName">Name</convert>
+			<convert type="ServiceInfo">DABServiceName</convert>
 		</widget>
 		<widget name="DabImage" position="320,90" size="640,480" alphatest="blend" scaleFlags="centerScaled" />
 		<widget name="RadioText" position="60,590" size="1160,45" font="Regular;30" foregroundColor="#00ffffff" backgroundColor="#00121922" transparent="1" halign="center" valign="center" noWrap="1" />

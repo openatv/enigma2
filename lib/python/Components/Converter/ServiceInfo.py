@@ -74,16 +74,27 @@ class ServiceInfo(Converter):
 	DAB_SUBCH_ID = 60
 	DAB_CU_SIZE = 61
 	DAB_CU_RANGE = 62
+	DAB_SERVICE_COUNT = 63
 	DAB_TEXT_FIELDS = {
 		"DABArtist": iServiceInformation.sTagArtist,
 		"DABBitrate": iServiceInformation.sTagBitrate,
 		"DABChannel": iServiceInformation.sDABChannel,
 		"DABCodec": iServiceInformation.sTagCodec,
+		"DABCodecMod": iServiceInformation.sTagCodec,
+		"DABCodecShort": iServiceInformation.sTagCodec,
 		"DABDynamicLabel": iServiceInformation.sDABDynamicLabel,
 		"DABEnsemble": iServiceInformation.sDABEnsembleLabel,
+		"DABFrequency": iServiceInformation.sDABChannel,
 		"DABGenre": iServiceInformation.sTagGenre,
 		"DABReceiver": iServiceInformation.sDABReceiverName,
+		"DABServiceName": iServiceInformation.sDABServiceLabel,
+		"DABSource": iServiceInformation.sDABChannel,
 		"DABTitle": iServiceInformation.sTagTitle
+	}
+	DAB_NUMBER_FIELDS = {
+		DAB_CU_SIZE: iServiceInformation.sDABCuSize,
+		DAB_SERVICE_COUNT: iServiceInformation.sDABServiceCount,
+		DAB_SUBCH_ID: iServiceInformation.sDABSubChId
 	}
 	DAB_QUALITY_FIELDS = {
 		"DABFICQuality": iServiceInformation.sDABFICQuality,
@@ -114,6 +125,7 @@ class ServiceInfo(Converter):
 			"DABPTY": (self.DAB_PTY, (iPlayableService.evStart, iPlayableService.evEnd, iPlayableService.evUpdatedInfo)),
 			"DABProtection": (self.DAB_PROTECTION, (iPlayableService.evStart, iPlayableService.evEnd, iPlayableService.evUpdatedInfo)),
 			"DABSampleRate": (self.DAB_SAMPLE_RATE, (iPlayableService.evStart, iPlayableService.evEnd, iPlayableService.evUpdatedInfo)),
+			"DABServiceCount": (self.DAB_SERVICE_COUNT, (iPlayableService.evStart, iPlayableService.evEnd, iPlayableService.evUpdatedInfo)),
 			"DABStereo": (self.DAB_STEREO, (iPlayableService.evStart, iPlayableService.evEnd, iPlayableService.evUpdatedInfo)),
 			"DABSubChId": (self.DAB_SUBCH_ID, (iPlayableService.evStart, iPlayableService.evEnd, iPlayableService.evUpdatedInfo)),
 			"DABTechnical": (self.DAB_TECHNICAL, (iPlayableService.evStart, iPlayableService.evEnd, iPlayableService.evUpdatedInfo)),
@@ -175,10 +187,37 @@ class ServiceInfo(Converter):
 		tokens.update(dict.fromkeys(self.DAB_QUALITY_FIELDS, (self.DAB_QUALITY, (iPlayableService.evStart, iPlayableService.evEnd, iPlayableService.evUpdatedInfo))))
 		self.token, self.interestingEvents = tokens.get(token)
 		self.instanceInfoBarSubserviceSelection = None
+		if token == "DABFrequency":
+			self.dabChannel = ""
 
 	def changed(self, what):
 		if what[0] != self.CHANGED_SPECIFIC or what[1] in self.interestingEvents:
+			if self.argument == "DABFrequency" and (what[0] != self.CHANGED_SPECIFIC or what[1] != iPlayableService.evUpdatedInfo):
+				self.dabChannel = ""
 			Converter.changed(self, what)
+
+	def getDABReception(self, service, channel):
+		channel = channel.strip().upper()
+		if channel:
+			if self.argument == "DABSource":
+				return f"USB-SDR [{channel}]"
+			if channel != self.dabChannel:
+				# RTLSDR initializes tuner settings on import. Read dab.xml only once per tuned block.
+				from Components.RTLSDR import getRTLSDRChannelFrequency
+				frequency = getRTLSDRChannelFrequency(channel)
+				self.dabFrequency = f"{frequency / 1000:.3f} MHz" if frequency > 0 else ""
+				self.dabChannel = channel
+			return self.dabFrequency
+		frontend = service.frontendInfo()
+		data = frontend and frontend.getAll(False)
+		if not data or data.get("tuner_type") != "DVB-S" or data.get("orbital_position") is None:
+			return ""
+		transponder = ConvertToHumanReadable(data)
+		if self.argument == "DABSource":
+			return f"SAT - {transponder['orb_pos']}"
+		frequency = data.get("frequency", 0) // 1000
+		polarization = transponder.get("polarization_abbreviation")
+		return f"{frequency} MHz {polarization}." if frequency and polarization else ""
 
 	@cached
 	def getBoolean(self):
@@ -205,7 +244,7 @@ class ServiceInfo(Converter):
 		if self.token == self.DAB_STEREO:
 			serviceRef = info.getInfoString(iServiceInformation.sServiceref) if info else ""
 			return bool(serviceRef and eServiceReference(serviceRef).type == eServiceReference.idServiceDAB and info.getInfoString(iServiceInformation.sTagChannelMode) in ("stereo", "joint-stereo"))
-		if self.token in (self.DAB_LANGUAGE, self.DAB_PROTECTION, self.DAB_METADATA, self.DAB_ENSEMBLE_ID, self.DAB_TECHNICAL, self.DAB_PTY, self.DAB_SAMPLE_RATE, self.DAB_CHANNEL_MODE, self.DAB_SUBCH_ID, self.DAB_CU_SIZE, self.DAB_CU_RANGE):
+		if self.token in self.DAB_NUMBER_FIELDS or self.token in (self.DAB_LANGUAGE, self.DAB_PROTECTION, self.DAB_METADATA, self.DAB_ENSEMBLE_ID, self.DAB_TECHNICAL, self.DAB_PTY, self.DAB_SAMPLE_RATE, self.DAB_CHANNEL_MODE, self.DAB_CU_RANGE):
 			return bool(self.text)
 		if self.token == self.IS_DVBI:
 			result = bool(service and getattr(self.source, "isDVBI", False))
@@ -298,7 +337,7 @@ class ServiceInfo(Converter):
 		result = ""
 		service = self.source.service
 		info = service and service.info()
-		if self.token in (self.DAB_LANGUAGE, self.DAB_PROTECTION, self.DAB_METADATA, self.DAB_QUALITY, self.DAB_ENSEMBLE_ID, self.DAB_TECHNICAL, self.DAB_PTY, self.DAB_SAMPLE_RATE, self.DAB_CHANNEL_MODE, self.DAB_STEREO, self.DAB_SUBCH_ID, self.DAB_CU_SIZE, self.DAB_CU_RANGE):
+		if self.token in self.DAB_NUMBER_FIELDS or self.token in (self.DAB_LANGUAGE, self.DAB_PROTECTION, self.DAB_METADATA, self.DAB_QUALITY, self.DAB_ENSEMBLE_ID, self.DAB_TECHNICAL, self.DAB_PTY, self.DAB_SAMPLE_RATE, self.DAB_CHANNEL_MODE, self.DAB_STEREO, self.DAB_CU_RANGE):
 			if info:
 				serviceRef = info.getInfoString(iServiceInformation.sServiceref)
 				if serviceRef and eServiceReference(serviceRef).type == eServiceReference.idServiceDAB:
@@ -308,7 +347,7 @@ class ServiceInfo(Converter):
 						result = dabMetadata.programmeTypeName(info.getInfo(iServiceInformation.sDABPTY), info.getInfo(iServiceInformation.sDABPTYTable))
 					elif self.token == self.DAB_PROTECTION:
 						result = info.getInfoString(iServiceInformation.sDABProtection)
-					elif self.token in (self.DAB_SUBCH_ID, self.DAB_CU_SIZE):
+					elif self.token in self.DAB_NUMBER_FIELDS:
 						value = self.value
 						result = str(value) if value >= 0 else ""
 					elif self.token == self.DAB_CU_RANGE:
@@ -343,6 +382,10 @@ class ServiceInfo(Converter):
 						result = " | ".join(parts)
 					else:
 						result = info.getInfoString(self.DAB_TEXT_FIELDS[self.argument])
+						if self.argument in ("DABSource", "DABFrequency"):
+							result = self.getDABReception(service, result)
+						elif self.argument in ("DABCodecShort", "DABCodecMod"):
+							result = {"DAB MPEG Audio Layer II": "DAB MPEG L-II", "DAB (probing)": _("Please wait...")}.get(result, result)
 			return result
 		if info:
 			videoData = info.getInfoString(iServiceInformation.sVideoInfo) or "-1|-1|-1|-1|-1|-1"
@@ -412,12 +455,11 @@ class ServiceInfo(Converter):
 		result = -1
 		service = self.source.service
 		info = service and service.info()
-		if self.token in (self.DAB_SUBCH_ID, self.DAB_CU_SIZE):
+		if self.token in self.DAB_NUMBER_FIELDS:
 			serviceRef = info.getInfoString(iServiceInformation.sServiceref) if info else ""
 			if serviceRef and eServiceReference(serviceRef).type == eServiceReference.idServiceDAB:
-				field = iServiceInformation.sDABSubChId if self.token == self.DAB_SUBCH_ID else iServiceInformation.sDABCuSize
-				value = info.getInfo(field)
-				if value >= 0 and (self.token == self.DAB_SUBCH_ID or value > 0):
+				value = info.getInfo(self.DAB_NUMBER_FIELDS[self.token])
+				if value >= 0 and (self.token != self.DAB_CU_SIZE or value > 0):
 					result = value
 			return result
 		if self.token == self.DAB_SAMPLE_RATE:
