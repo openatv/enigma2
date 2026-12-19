@@ -142,9 +142,10 @@ class CpuControl:
 		return text
 
 	def getRamStatus(self, text):
-		frequency = self.readValue(join(self.DDR_PATH, "freq")).split()
+		value = self.readValue(join(self.DDR_PATH, "freq"))  # For example "DMC_FREQ 600 MHz, DDR_FREQ 1200 MHz".
+		frequency = search(r"DDR_FREQ\s+(\d+)", value) or search(r"(\d+)", value)
 		usage = search(r"usage:\s*([\d.]+)%", self.readValue(join(self.DDR_PATH, "bandwidth")))
-		return self.addLoad(text % (frequency[0] if frequency else _("N/A")), round(float(usage.group(1))) if usage else None)
+		return self.addLoad(text % (frequency.group(1) if frequency else _("N/A")), round(float(usage.group(1))) if usage else None)
 
 	def startRamMonitor(self):  # The DDR bandwidth is only measured while the monitor is enabled.
 		self.ramMonitorStarted = self.readValue(join(self.DDR_PATH, "mode")).startswith("0")
