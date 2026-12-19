@@ -358,7 +358,8 @@ class MovieSelectionActions:
 		for service, info, *data in self.selectedItems():
 			metadata = dict(self.screen.list.movieMetadata.get(service.getPath(), {}))
 			if info is not None:
-				metadata.setdefault("title", info.getName(service))
+				name = info.getName(service)
+				metadata.setdefault("title", splitext(name)[0] if name == basename(service.getPath()) else name)  # Files without metadata return their filename.
 				event = info.getEvent(service)
 				if not metadata.get("description"):
 					metadata["description"] = event.getExtendedDescription() if event else info.getInfoString(service, iServiceInformation.sDescription)
