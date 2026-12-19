@@ -136,6 +136,8 @@ class ParentalControl:
 	def unProtectService(self, service):
 		if service in self.blacklist:
 			self.serviceMethodWrapper(service, self.removeServiceFromList, self.blacklist)
+			for bouquet in [ref for ref, types in self.blacklist.items() if TYPE_BOUQUET in types]:  # A service can be in more than one protected bouquet.
+				self.serviceMethodWrapper(bouquet, self.addServiceToList, self.blacklist)
 			self.serviceMethodWrapper(service, self.unhideService)
 			refreshServiceList()
 
@@ -241,9 +243,13 @@ class ParentalControl:
 	def readServicesFromBouquet(self, sBouquetSelection, formatstring):  # This method gives back a list of services for a given bouquet.
 		serviceHandler = eServiceCenter.getInstance()
 		root = eServiceReference(sBouquetSelection)
+		path = root.getPath()
+		if path.startswith("FROM BOUQUET"):  # A bouquet query skips hidden services unless a filter rejects them, and "bouquet" never matches, so all members are returned.
+			root.setPath(f"(bouquet == all) {path}")
 		serviceList = serviceHandler.list(root)
 		if serviceList is not None:
 			return serviceList.getContent("CN", True)  # (ServiceCompareString, Name)
+		return []
 
 	def save(self):
 		if self.filesOpened:
