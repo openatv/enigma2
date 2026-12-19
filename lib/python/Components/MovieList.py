@@ -11,7 +11,7 @@ import NavigationInstance
 from ServiceReference import ServiceReference
 from skin import fonts, getSkinFactor, parameters, parseFont
 from Components.config import config
-from Components.FileList import AUDIO_EXTENSIONS, DVD_EXTENSIONS, IMAGE_EXTENSIONS, KNOWN_EXTENSIONS, MOVIE_EXTENSIONS
+from Components.FileList import AUDIO_EXTENSIONS, DVD_EXTENSIONS, IMAGE_EXTENSIONS, KNOWN_EXTENSIONS, MOVIE_EXTENSIONS, PLAYLIST_EXTENSIONS
 from Components.GUIComponent import GUIComponent
 from Components.MovieListSettings import movieListSettings
 from Components.MovieListStyle import movieListStyles
@@ -611,7 +611,8 @@ class MovieList(GUIComponent):
 			if title == TRASHCAN:
 				title = _("Deleted items")
 				kind = _("Trashcan")
-			date = kind
+			if "Kind" not in fields:
+				date = kind
 		else:
 			recordingTitle = info.item.get("recordingTitle", "") if isinstance(info, MovieListServiceInfo) else info.getName(serviceRef) if info is not None else ""
 			title = movieListSettings.title(path, recordingTitle, metadata)
@@ -847,6 +848,8 @@ class MovieList(GUIComponent):
 					numberOfDirs += 1
 				continue
 			if serviceref.getPath().endswith(".jpg"):  # Ignore all JPEG files as they are often added as movie posters but should not be listed as extra media.
+				continue
+			if splitext(serviceref.getPath())[1].lower() in PLAYLIST_EXTENSIONS:  # Saved play queues are no movies.
 				continue
 			# Convert space-separated list of tags into a set.
 			this_tags = info.getInfoString(serviceref, iServiceInformation.sTags).split(" ")

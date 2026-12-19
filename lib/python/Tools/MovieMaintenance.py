@@ -131,12 +131,12 @@ class MovieCatalogueScan(PythonTask):
 		for root in sorted(self.job.roots, key=lambda path: (len(path), path)):
 			if isabs(root) and normpath(root) != "/":
 				try:
-					self.walk(normpath(root), 0)
+					self.walk(normpath(root), 0, bool(MovieStructure.detect(normpath(root))))
 				except FileNotFoundError:
 					continue  # Disconnected bookmarks must not discard available roots.
 		self.pos = self.end
 
-	def walk(self, folder, depth):
+	def walk(self, folder, depth, structure=False):
 		if self.aborted:
 			raise InterruptedError(_("Operation cancelled."))
 		if depth > 64 or self.entries > 100000 or len(self.job.items) > 20000:
@@ -158,11 +158,15 @@ class MovieCatalogueScan(PythonTask):
 					continue
 				try:
 					if entry.is_dir():
-						childCount, childSize = self.walk(entry.path, depth + 1)
+						childCount, childSize = self.walk(entry.path, depth + 1, structure or bool(MovieStructure.detect(entry.path)))
 						count += childCount
 						size += childSize
 					elif splitext(entry.name)[1].lower() in MOVIE_EXTENSIONS and entry.is_file():
 						status = entry.stat()
+						if structure:  # DVD and Blu-ray files are not separate movies.
+							count += 1
+							size += status.st_size
+							continue
 						item = {"path": entry.path, "title": entry.name, "recordedAt": int(status.st_mtime), "fileSize": status.st_size}
 						try:
 							with open(f"{entry.path}.meta", encoding="utf-8", errors="replace") as stream:

@@ -14,6 +14,21 @@ from Tools.Directories import SCOPE_PLUGINS, resolveFilename
 
 
 class MovieListStyles:
+	def __init__(self):
+		self.screenLinks = {}
+
+	def updateScreenLinks(self):
+		# The window does not know these attributes, so move them from the skin DOM into this cache.
+		for name, (element, path) in domScreens.items():
+			links = {x: element.attrib.pop(x) for x in ("libraryScreen", "simpleScreen") if x in element.attrib}
+			if links:
+				self.screenLinks[name] = (element, links)
+
+	def getScreenLink(self, name, attribute):
+		screen = domScreens.get(name)
+		element, links = self.screenLinks.get(name, (None, {}))
+		return links.get(attribute) if screen and screen[0] is element else None
+
 	def refreshChoices(self):
 		movieLibrary.refreshChoices()
 		displayChoices = [("legacy", _("Default skin layout")), ("information", _("Movie information"))]
@@ -60,14 +75,15 @@ class MovieListStyles:
 				setting.setChoices(choices, default="")
 
 	def getScreenNames(self, library=False, screenStyle=None):
+		self.updateScreenLinks()
 		screenStyle = config.movielist.screenStyle.value if screenStyle is None else screenStyle
 		if library and movieLibrary.getProvider() is None:
 			return self.getScreenNames(library=False, screenStyle=screenStyle)
 		if library:
 			names = ["MovieLibrarySelection"]
-			screen = domScreens.get(screenStyle)
-			if screen and screen[0].get("libraryScreen"):
-				names.insert(0, screen[0].get("libraryScreen"))
+			libraryScreen = self.getScreenLink(screenStyle, "libraryScreen")
+			if libraryScreen:
+				names.insert(0, libraryScreen)
 			return self.getProviderScreenNames(names)
 		names = ["MovieSelectionSlim", "MovieSelection"] if config.movielist.useslim.value else ["MovieSelection"]
 		if screenStyle:
@@ -75,11 +91,13 @@ class MovieListStyles:
 		return self.getProviderScreenNames(names)
 
 	def getProviderScreenNames(self, names):
+		self.updateScreenLinks()
 		if movieLibrary.getProvider() is None:
 			for name in names:
-				screen = domScreens.get(name)
-				if screen and screen[0].get("simpleScreen"):
-					return [screen[0].get("simpleScreen"), *names]
+				simpleScreen = self.getScreenLink(name, "simpleScreen")
+				if simpleScreen:
+					names = [simpleScreen, *names]
+					break
 		return names
 
 	def createTemplate(self, name, width, height, scale, mode="default"):
