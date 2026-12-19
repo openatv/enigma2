@@ -22,6 +22,10 @@ eHttpsStream::eHttpsStream()
 	tmpBufSize = 32;
 	tmpBuf = (char*)malloc(tmpBufSize);
 	startDelay = 0;
+	reconnecting = false;
+	finiteBody = false;
+	reconnectCount = 0;
+	stableSince = -1;
 	if (eSettings::remote_fallback_enabled)
 		startDelay = 500000;
 	else {
@@ -62,6 +66,9 @@ int eHttpsStream::openUrl(const std::string &url, std::string &newurl)
 	const char *errstr = NULL;
 
 	close();
+	isChunked = false;
+	currentChunkSize = 0;
+	finiteBody = false;
 
 	std::string user_agent = "HbbTV/1.1.1 (+PVR+RTSP+DL; Sonic; TV44; 1.32.455; 2.002) Bee/3.5";
 	std::string extra_headers = "";
@@ -249,6 +256,8 @@ int eHttpsStream::openUrl(const std::string &url, std::string &newurl)
 		eDebug("[eHttpsStream] %s: wrong http response code: %d", __func__, statuscode);
 		goto error;
 	}
+	if (statuscode == 206)
+		finiteBody = true; // A range is never a live stream.
 
 	while (1)
 	{
@@ -290,6 +299,10 @@ int eHttpsStream::openUrl(const std::string &url, std::string &newurl)
 		{
 			isChunked = true;
 		}
+		if (statuscode == 200 && !strncasecmp(linebuf, "content-length:", 15))
+		{
+			finiteBody = true; // A known length means a file, its end is real.
+		}
 		if (!playlist && result == 0)
 			break;
 		if (result < 0)
@@ -308,6 +321,7 @@ error:
 int eHttpsStream::open(const char *url)
 {
 	streamUrl = url;
+	stableSince = -1;
 	/*
 	 * We're in gui thread context here, and establishing
 	 * a connection might block for up to 10 seconds.
@@ -322,10 +336,20 @@ int eHttpsStream::open(const char *url)
 void eHttpsStream::thread()
 {
 	hasStarted();
-	usleep(startDelay); // wait up to half a second
+	if (reconnecting)
+	{
+		// Give the server a moment, the pause grows with each reconnect.
+		struct timespec remaining = { (time_t)reconnectCount, 0 };
+		// Destruction cancels this wait on zap/stop.
+		while (nanosleep(&remaining, &remaining) < 0 && errno == EINTR)
+			;
+	}
+	else
+		usleep(startDelay); // wait up to half a second
 	std::string currenturl, newurl;
 	currenturl = streamUrl;
 	unsigned int retries = 0;
+	ConnectionStatus status = FAILED;
 	for (unsigned int redirects = 0; redirects < 5;)
 	{
 		int result = openUrl(currenturl, newurl);
@@ -344,16 +368,13 @@ void eHttpsStream::thread()
 				continue;
 			}
 			/* connection failed */
-			eDebug("[eHttpsStream] Thread end NO connection");
-			connectionStatus = FAILED;
-			return;
+			break;
 		}
 		if (newurl == "")
 		{
 			/* we have a valid stream connection */
-			eDebug("[eHttpsStream] Thread end connection");
-			connectionStatus = CONNECTED;
-			return;
+			status = CONNECTED;
+			break;
 		}
 		/* switch to new url */
 		close();
@@ -361,10 +382,38 @@ void eHttpsStream::thread()
 		newurl = "";
 		++redirects;
 	}
-	/* too many redirect / playlist levels */
-	eDebug("[eHttpsStream] thread end NO connection");
-	connectionStatus = FAILED;
-	return;
+	eDebug("[eHttpsStream] Thread end %s", status == CONNECTED ? "connection" : "NO connection");
+	connectionStatus = status;
+	reconnecting = false;
+}
+
+/* Called from the push thread when a live stream drops: reopen it in the worker. */
+bool eHttpsStream::startReconnect()
+{
+	if (finiteBody)
+		return false; // The file ended normally, replaying it would loop forever.
+	if (reconnectCount >= 5)
+	{
+		eDebug("[eHttpsStream] Connection lost, giving up after %u reconnects", reconnectCount);
+		return false;
+	}
+	// Join the previous worker: CONNECTED is published before it exits.
+	kill();
+	close();
+	partialPktSz = 0;
+	stableSince = -1;
+	++reconnectCount;
+	eDebug("[eHttpsStream] Connection lost, reconnect %u/5", reconnectCount);
+	reconnecting = true;
+	connectionStatus = BUSY;
+	if (run() < 0)
+	{
+		reconnecting = false;
+		connectionStatus = FAILED;
+		errno = EIO;
+		return false;
+	}
+	return true;
 }
 
 int eHttpsStream::close()
@@ -467,7 +516,11 @@ ssize_t eHttpsStream::httpChunkedRead(void *buf, size_t count)
 				if (ret == 0)
 					break;
 				currentChunkSize = strtol(tmpBuf, NULL, 16);
-				if (currentChunkSize == 0) return -1;
+				if (currentChunkSize == 0)
+				{
+					finiteBody = true; // The last chunk ends the body.
+					return -1;
+				}
 			}
 
 			size_t to_read = count - total_read;
@@ -492,13 +545,39 @@ ssize_t eHttpsStream::httpChunkedRead(void *buf, size_t count)
 ssize_t eHttpsStream::read(off_t offset, void *buf, size_t count)
 {
 	if (connectionStatus == BUSY)
-		return 0;
+	{
+		if (!reconnecting)
+			return 0;
+		usleep(100000); // Keep the push thread from spinning while the worker reconnects.
+		errno = EAGAIN;
+		return -1;
+	}
 	else if (connectionStatus == FAILED)
 	{
 		errno = EIO; // Do not reuse a previous EAGAIN in the reader thread.
 		return -1;
 	}
-	return httpChunkedRead(buf, count);
+	errno = 0;
+	ssize_t ret = httpChunkedRead(buf, count);
+	if (ret > 0)
+	{
+		// Only time with stream data resets the reconnect budget.
+		struct timespec now = {};
+		if (clock_gettime(CLOCK_MONOTONIC, &now) == 0)
+		{
+			if (stableSince < 0)
+				stableSince = now.tv_sec;
+			else if (now.tv_sec - stableSince >= 60)
+				reconnectCount = 0;
+		}
+	}
+	// A held partial packet is no loss, EINTR means stop/zap.
+	if ((ret < 0 || (ret == 0 && !partialPktSz)) && errno != EINTR && startReconnect())
+	{
+		errno = EAGAIN;
+		return -1;
+	}
+	return ret;
 }
 
 int eHttpsStream::valid()
