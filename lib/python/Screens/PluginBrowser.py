@@ -1231,13 +1231,12 @@ class PackageAction(Screen, NumericalTextInput, ProtectedScreen):
 		self.close()
 
 	def keySearch(self):
-		if not self.processing:
-			self.quickSelectTimeout(force=True)
-			self["quickselect"].hide()
-			choices = [(_("Search in the current view"), False), (_("Search all packages"), True)]
-			if self.searchText:
-				choices.append((_("Clear search"), None))
-			self.session.openWithCallback(self.keySearchScopeCallback, ChoiceBox, windowTitle=_("Search"), choiceList=choices, selection=int(self.searchAll))
+		self.quickSelectTimeout(force=True)
+		self["quickselect"].hide()
+		choices = [(_("Search in the current view"), False), (_("Search all packages"), True)]
+		if self.searchText:
+			choices.append((_("Clear search"), None))
+		self.session.openWithCallback(self.keySearchScopeCallback, ChoiceBox, windowTitle=_("Search"), choiceList=choices, selection=int(self.searchAll))
 
 	def keySearchScopeCallback(self, choice):
 		if choice and not self.processing:
