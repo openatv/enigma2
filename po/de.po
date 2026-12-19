@@ -8837,6 +8837,10 @@ msgstr "Familie"
 msgid "Fan %d"
 msgstr "Lüfter %d"
 
+#, python-format
+msgid "Fan: %s"
+msgstr "Lüfter: %s"
+
 msgid "Fantasy"
 msgstr "Fantasie"
 
@@ -23032,6 +23036,9 @@ msgstr "Film- und Dateiinformationen tauschen"
 msgid "Switch off the TV to correct input"
 msgstr "TV ausschalten, um den Eingang zu korrigieren"
 
+msgid "Switch the fan on at"
+msgstr "Lüfter einschalten ab"
+
 msgid "Switch to 720p video"
 msgstr "Zu 720p wechseln"
 
@@ -23700,6 +23707,14 @@ msgstr ""
 "Die Energiesparfunktion will %s %s auf %s setzen.\n"
 "\n"
 "OK drücken, um mit %s %s fortzufahren."
+
+#, python-format
+msgid ""
+"The fan switches on when the SoC or the RAM reaches this temperature and off "
+"again %d °C below it."
+msgstr ""
+"Der Lüfter schaltet ein, wenn SoC oder RAM diese Temperatur erreichen, und %d "
+"°C darunter wieder aus."
 
 #, python-format
 msgid "The file '%s' has been changed. Do you want to discard the changes?"
