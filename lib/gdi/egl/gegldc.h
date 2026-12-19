@@ -280,7 +280,11 @@ private:
 	std::vector<eRect> m_text_batch_rects;
 	eRect m_text_batch_bounds;
 	bool m_text_batch_bounds_valid;
+	gRegion m_draw_clip;
 	std::vector<float> m_fill_batch_buffer;
+	// Scratch vertices of drawRoundedSolidRect(), kept to avoid an allocation per shape.
+	std::vector<float> m_rounded_band_vertices;
+	std::vector<float> m_rounded_corner_vertices;
 	eRect m_fill_batch_bounds;
 	gRGB m_fill_batch_color;
 	bool m_fill_batch_blend;
@@ -314,9 +318,8 @@ private:
 	bool releaseGraphics(bool releaseClient);
 
 	// dedicated opcode handlers
-	void executeFill(const gOpcode* op);
 	void executeFillRegion(const gOpcode* op);
-	void executeRectangle(const gOpcode* op);
+	void executeRectangle(const gOpcode* op, const eRect& area, const gRegion& clip);
 	void drawRoundedSolidRect(const gRegion& clip, const eRect& area, int radius, int edges, const gRGB& color, bool replaceCoverage);
 	void executeLine(const gOpcode* op);
 	void executeBlit(const gOpcode* op);
@@ -403,9 +406,7 @@ private:
 	bool textBatchIntersects(const eRect& area);
 	bool textBatchIntersects(const gRegion& region);
 	eRect lineDrawBounds(const gOpcode::para::pline* op) const;
-	eRect blitDrawBounds(const gOpcode::para::pblit* op) const;
 	void setGlScissor(const eRect& rect);
-	void setTextureFiltering(GLuint texture, bool linear);
 	bool currentFramebufferUsesSurface() const;
 	int surfaceWidth() const;
 	int surfaceHeight() const;

@@ -6,13 +6,16 @@
 #include <GLES2/gl2.h>
 #include <GLES2/gl2ext.h>
 #endif
+#include <lib/gdi/egl/shader/guniform_cache.h>
 #include <lib/gdi/gpixmap.h>
 #include <vector>
 
 class gAdvancedShader {
 private:
 	GLuint m_program_id;
+	gUniformCache m_uniforms;
 	GLuint m_vbo;
+	int m_vbo_vertices; // size of m_vbo in vertices
 
 	GLint m_projection_location;
 	GLint m_rect_size_location;
@@ -55,6 +58,8 @@ public:
 	void setFramebufferResolution(float width, float height);
 
 	// Coverage replacement starts and ends with blending disabled; other draws use the caller's blend state.
+	// Covers the rectangle, or only the given triangles (x, y pairs) inside it, in one draw.
 	void drawAdvancedRect(float x, float y, float width, float height, int radius, uint8_t edges, const std::vector<gRGB>& gradient_colors, uint8_t orientation, bool alphablend,
-						  int gradient_full_size, float alpha, const gRGB& solid_color, int border_width = 0, const gRGB& border_color = gRGB(), bool replaceCoverage = false);
+						  int gradient_full_size, float alpha, const gRGB& solid_color, int border_width = 0, const gRGB& border_color = gRGB(), bool replaceCoverage = false,
+						  const float* vertices = nullptr, int vertex_count = 0);
 };

@@ -328,7 +328,7 @@ static const char* fragment_shader_es2 = R"(#version 100
 
 // ---------------------------------------------------------------------------
 
-gAdvancedShader::gAdvancedShader() : m_program_id(0), m_vbo(0) {}
+gAdvancedShader::gAdvancedShader() : m_program_id(0), m_vbo(0), m_vbo_vertices(0) {}
 
 gAdvancedShader::~gAdvancedShader() = default;
 
@@ -338,7 +338,9 @@ void gAdvancedShader::release(bool contextCurrent) {
 	if (contextCurrent && m_program_id)
 		glDeleteProgram(m_program_id);
 	m_vbo = 0;
+	m_vbo_vertices = 0;
 	m_program_id = 0;
+	m_uniforms.reset();
 }
 
 static int channelDistance(unsigned char a, unsigned char b) {
@@ -388,6 +390,7 @@ bool gAdvancedShader::init() {
 	}
 
 	m_program_id = glCreateProgram();
+	m_uniforms.reset();
 
 	if (!gles::isGLES3()) {
 		glBindAttribLocation(m_program_id, 0, "position");
@@ -428,6 +431,7 @@ bool gAdvancedShader::init() {
 	glBufferData(GL_ARRAY_BUFFER, sizeof(float) * 6 * 2, nullptr, GL_DYNAMIC_DRAW);
 	glVertexAttribPointer(0, 2, GL_FLOAT, GL_FALSE, 2 * sizeof(float), (void*)0);
 	glEnableVertexAttribArray(0);
+	m_vbo_vertices = 6;
 
 	glBindBuffer(GL_ARRAY_BUFFER, 0);
 
@@ -461,26 +465,27 @@ void gAdvancedShader::setFramebufferResolution(float width, float height) {
 }
 
 void gAdvancedShader::drawAdvancedRect(float x, float y, float width, float height, int radius, uint8_t edges, const std::vector<gRGB>& gradient_colors, uint8_t orientation, bool alphablend,
-									   int gradient_full_size, float alpha, const gRGB& solid_color, int border_width, const gRGB& border_color, bool replaceCoverage) {
+									   int gradient_full_size, float alpha, const gRGB& solid_color, int border_width, const gRGB& border_color, bool replaceCoverage,
+									   const float* vertices, int vertex_count) {
 	bind();
 	(void)alpha;
 
-	glUniform4f(m_rect_size_location, x, y, width, height);
-	glUniform1f(m_radius_location, (float)radius);
-	glUniform4f(m_solid_color_location, solid_color.r / 255.0f, solid_color.g / 255.0f, solid_color.b / 255.0f, 1.0f - (solid_color.a / 255.0f));
-	glUniform1f(m_border_width_location, std::max(0.0f, std::min((float)border_width, std::min(width, height) * 0.5f)));
-	glUniform4f(m_border_color_location, border_color.r / 255.0f, border_color.g / 255.0f, border_color.b / 255.0f, 1.0f - (border_color.a / 255.0f));
+	m_uniforms.uniform4f(m_rect_size_location, x, y, width, height);
+	m_uniforms.uniform1f(m_radius_location, (float)radius);
+	m_uniforms.uniform4f(m_solid_color_location, solid_color.r / 255.0f, solid_color.g / 255.0f, solid_color.b / 255.0f, 1.0f - (solid_color.a / 255.0f));
+	m_uniforms.uniform1f(m_border_width_location, std::max(0.0f, std::min((float)border_width, std::min(width, height) * 0.5f)));
+	m_uniforms.uniform4f(m_border_color_location, border_color.r / 255.0f, border_color.g / 255.0f, border_color.b / 255.0f, 1.0f - (border_color.a / 255.0f));
 
 	if (gles::isGLES3()) {
 		// ES3: pass as integer bitmask
-		glUniform1i(m_edges_location, (int)edges);
+		m_uniforms.uniform1i(m_edges_location, (int)edges);
 	} else {
 		// ES2: expand bitmask to four per-corner float uniforms (0.0 = sharp, radius = rounded)
 		float r = (float)radius;
-		glUniform1f(m_edges_tl_location, (edges & 1) ? r : 0.0f);
-		glUniform1f(m_edges_tr_location, (edges & 2) ? r : 0.0f);
-		glUniform1f(m_edges_bl_location, (edges & 4) ? r : 0.0f);
-		glUniform1f(m_edges_br_location, (edges & 8) ? r : 0.0f);
+		m_uniforms.uniform1f(m_edges_tl_location, (edges & 1) ? r : 0.0f);
+		m_uniforms.uniform1f(m_edges_tr_location, (edges & 2) ? r : 0.0f);
+		m_uniforms.uniform1f(m_edges_bl_location, (edges & 4) ? r : 0.0f);
+		m_uniforms.uniform1f(m_edges_br_location, (edges & 8) ? r : 0.0f);
 	}
 
 	if (gradient_colors.size() > 0) {
@@ -488,12 +493,12 @@ void gAdvancedShader::drawAdvancedRect(float x, float y, float width, float heig
 		const bool collapse_tail_stop = stops_count > 2 && nearlySameGradientStop(gradient_colors[1], gradient_colors[2]);
 		if (collapse_tail_stop)
 			stops_count = 2;
-		glUniform1i(m_num_stops_location, stops_count);
-		glUniform1i(m_gradient_orientation_location, orientation);
-		glUniform1i(m_alphablend_location, alphablend ? 1 : 0);
+		m_uniforms.uniform1i(m_num_stops_location, stops_count);
+		m_uniforms.uniform1i(m_gradient_orientation_location, orientation);
+		m_uniforms.uniform1i(m_alphablend_location, alphablend ? 1 : 0);
 		const float default_extent = orientation == 1 ? height : width;
 		const float gradient_extent = gradient_full_size > 0 ? std::max((float)gradient_full_size, default_extent) : default_extent;
-		glUniform1f(m_gradient_extent_location, gradient_extent);
+		m_uniforms.uniform1f(m_gradient_extent_location, gradient_extent);
 
 		float colors[16 * 4];
 		float stops[16];
@@ -510,15 +515,27 @@ void gAdvancedShader::drawAdvancedRect(float x, float y, float width, float heig
 		glUniform4fv(m_gradient_colors_location, stops_count, colors);
 		glUniform1fv(m_gradient_stops_location, stops_count, stops);
 	} else {
-		glUniform1i(m_num_stops_location, 0);
-		glUniform1f(m_gradient_extent_location, 0.0f);
+		m_uniforms.uniform1i(m_num_stops_location, 0);
+		m_uniforms.uniform1f(m_gradient_extent_location, 0.0f);
 	}
 
-	float vertices[6][2] = {{x, y}, {x, y + height}, {x + width, y}, {x + width, y}, {x, y + height}, {x + width, y + height}};
+	const float quad[6][2] = {{x, y}, {x, y + height}, {x + width, y}, {x + width, y}, {x, y + height}, {x + width, y + height}};
+	if (!vertices || vertex_count <= 0) {
+		vertices = &quad[0][0];
+		vertex_count = 6;
+	}
 
 	bindVAO();
+	// Keep this bind: Mali-G52 drivers draw slower without it.
 	glBindBuffer(GL_ARRAY_BUFFER, m_vbo);
-	glBufferSubData(GL_ARRAY_BUFFER, 0, sizeof(vertices), vertices);
+	// Re-specify the buffer when the vertex count changes; otherwise overwrite all of it.
+	const GLsizeiptr bytes = sizeof(float) * 2 * vertex_count;
+	if (vertex_count != m_vbo_vertices) {
+		m_vbo_vertices = vertex_count;
+		glBufferData(GL_ARRAY_BUFFER, bytes, vertices, GL_DYNAMIC_DRAW);
+	} else {
+		glBufferSubData(GL_ARRAY_BUFFER, 0, bytes, vertices);
+	}
 	if (replaceCoverage) {
 		// Legacy rounded fills replace RGBA, interpolating with the destination
 		// only at the antialiased edge. Source-over would make stacked panels opaque.
@@ -526,16 +543,16 @@ void gAdvancedShader::drawAdvancedRect(float x, float y, float width, float heig
 		glEnable(GL_BLEND);
 		glBlendEquationSeparate(GL_FUNC_ADD, GL_FUNC_ADD);
 		glBlendFunc(GL_ZERO, GL_ONE_MINUS_SRC_ALPHA);
-		glUniform1i(m_coveragePassLocation, 1);
-		glDrawArrays(GL_TRIANGLES, 0, 6);
+		m_uniforms.uniform1i(m_coveragePassLocation, 1);
+		glDrawArrays(GL_TRIANGLES, 0, vertex_count);
 		glBlendFunc(GL_ONE, GL_ONE);
-		glUniform1i(m_coveragePassLocation, 2);
-		glDrawArrays(GL_TRIANGLES, 0, 6);
+		m_uniforms.uniform1i(m_coveragePassLocation, 2);
+		glDrawArrays(GL_TRIANGLES, 0, vertex_count);
 		glBlendFuncSeparate(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA, GL_ONE, GL_ONE_MINUS_SRC_ALPHA);
 		glDisable(GL_BLEND);
 	} else {
-		glUniform1i(m_coveragePassLocation, 0);
-		glDrawArrays(GL_TRIANGLES, 0, 6);
+		m_uniforms.uniform1i(m_coveragePassLocation, 0);
+		glDrawArrays(GL_TRIANGLES, 0, vertex_count);
 	}
 	unbindVAO();
 }

@@ -6,11 +6,13 @@
 #include <GLES2/gl2.h>
 #include <GLES2/gl2ext.h>
 #endif
+#include <lib/gdi/egl/shader/guniform_cache.h>
 #include <stddef.h>
 
 class gShader {
 private:
 	GLuint m_program_id;
+	gUniformCache m_uniforms;
 	GLuint m_colored_program_id;
 	GLuint m_vbo;
 	size_t m_vbo_capacity_bytes;

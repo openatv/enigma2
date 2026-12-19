@@ -92,6 +92,7 @@ void gTextShader::release(bool contextCurrent)
 	m_vbo = 0;
 	m_program_id = 0;
 	m_vbo_capacity_bytes = 0;
+	m_uniforms.reset();
 }
 
 GLuint gTextShader::compileShader(GLenum type, const char *source)
@@ -146,6 +147,7 @@ bool gTextShader::init()
     }
 
     m_program_id = glCreateProgram();
+    m_uniforms.reset();
 
     if (!gles::isGLES3()) {
         glBindAttribLocation(m_program_id, 0, "pos_uv");
@@ -320,7 +322,7 @@ bool gTextShader::drawBatchChecked(const float* vertices, size_t float_count)
 
     checkError("before text batch");
     bind();
-    glUniform1i(m_texture_location, 0);
+    m_uniforms.uniform1i(m_texture_location, 0);
     if (checkError("bind text program") != GL_NO_ERROR)
         return false;
 

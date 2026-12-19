@@ -5,12 +5,14 @@
 #include <GLES2/gl2.h>
 #include <GLES2/gl2ext.h>
 #endif
+#include <lib/gdi/egl/shader/guniform_cache.h>
 #include <lib/gdi/gfont_atlas.h>
 #include <stddef.h>
 
 class gTextShader {
 private:
 	GLuint m_program_id;
+	gUniformCache m_uniforms;
 	GLuint m_vbo;
 	size_t m_vbo_capacity_bytes;
 	unsigned int m_glErrorCount = 0;
