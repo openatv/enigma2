@@ -11,6 +11,17 @@
 #define LCD_BRIGHTNESS_MIN 0
 #define LCD_BRIGHTNESS_MAX 255
 
+// Display brightness defaults for the setup, can be set per machine build by configure.
+#ifndef LCD_STANDBY_BRIGHTNESS
+#define LCD_STANDBY_BRIGHTNESS 1
+#endif
+#ifndef LCD_MAX_BRIGHTNESS
+#define LCD_MAX_BRIGHTNESS 10
+#endif
+#ifndef LCD_DEFAULT_BRIGHTNESS
+#define LCD_DEFAULT_BRIGHTNESS 5
+#endif
+
 enum op
 {
 	LED_BRIGHTNESS = 0,
@@ -44,7 +55,16 @@ public:
 	virtual int lock();
 	virtual void unlock();
 	virtual int islocked() { return locked; };
+#if defined(LCD_DETECTED_NO)
+	virtual bool detected() { return false; };
+#elif defined(LCD_DETECTED_YES)
+	virtual bool detected() { return true; };
+#else
 	virtual bool detected() { return lcdfd >= 0; };
+#endif
+	int getStandbyBrightness() const { return LCD_STANDBY_BRIGHTNESS; };
+	int getMaxBrightness() const { return LCD_MAX_BRIGHTNESS; };
+	int getDefaultBrightness() const { return LCD_DEFAULT_BRIGHTNESS; };
 	virtual int setLCDContrast(int contrast) = 0;
 	virtual int setLCDBrightness(int brightness) = 0;
 	virtual int setLED(int value, int option) = 0;
