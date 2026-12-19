@@ -9,8 +9,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: OpenATV Italian translation\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-27 22:08+0000\n"
-"PO-Revision-Date: 2026-11-28 06:08+0000\n"
+"POT-Creation-Date: 2026-12-19 20:45+0000\n"
+"PO-Revision-Date: 2026-12-16 10:55+0000\n"
 "Last-Translator: Massimo Pissarello <mapi68@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Italian <https://hosted.weblate.org/projects/openatv/enigma2-7-0-po/it/>\n"
 "Language: it\n"
@@ -18,7 +18,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 2026.12.dev0\n"
+"X-Generator: Weblate 2027.1.0.dev0\n"
 "X-Poedit-SourceCharset: iso-8859-1\n"
 
 msgid ""
@@ -321,12 +321,14 @@ msgid "%d min recorded"
 msgstr "%d min registrati"
 
 #, python-format
-msgid "%d movies"
-msgstr "%d registrazioni"
+msgid "%d movie selected"
+msgid_plural "%d movies selected"
+msgstr[0] ""
+msgstr[1] ""
 
 #, python-format
-msgid "%d movies selected"
-msgstr "%d registrazioni selezionate"
+msgid "%d movies"
+msgstr "%d registrazioni"
 
 #, python-format
 msgid "%d ms"
@@ -353,6 +355,10 @@ msgstr "%d di %d canali contenevano un ensemble DAB+"
 #, python-format
 msgid "%d of %d feeds completed"
 msgstr "%d di %d feed completati"
+
+#, python-format
+msgid "%d of %d selected movies are being recorded."
+msgstr "%d registrazioni selezionate su %d sono in corso di registrazione."
 
 #, python-format
 msgid "%d package found."
@@ -513,6 +519,10 @@ msgstr "%s (in cache)"
 #, python-format
 msgid "%s (motor)"
 msgstr "%s (motore)"
+
+#, python-format
+msgid "%s (second attempt)"
+msgstr "%s (secondo tentativo)"
 
 #, python-format
 msgid "%s - Setup"
@@ -985,6 +995,12 @@ msgstr "Un'attività completata vuole mettere il %s %s in standby. Farlo adesso?
 #, python-format
 msgid "A completed task wants to shut down your %s %s. Shutdown now?"
 msgstr "Un'attività completata vuole spegnere il %s %s. Spengo ora?"
+
+msgid "A control word arrived too late, playback cannot be delayed further"
+msgstr "Una control word è arrivata troppo tardi, la riproduzione non può essere ritardata ulteriormente"
+
+msgid "A control word arrived too late, playback is now delayed further"
+msgstr "Una control word è arrivata troppo tardi, la riproduzione è ora ritardata ulteriormente"
 
 #, python-format
 msgid "A crash log was %s created in '%s'"
@@ -1658,9 +1674,6 @@ msgstr "Classificazione età"
 
 msgid "Aggregate data only"
 msgstr "Solo dati aggregati"
-
-msgid "Aggressive"
-msgstr "Aggressivo"
 
 msgid "Akan"
 msgstr "Akan"
@@ -2387,6 +2400,9 @@ msgstr "Scansione automatica"
 msgid "Automatic Service Searching"
 msgstr "Ricerca automatica dei servizi"
 
+msgid "Automatic frequency correction"
+msgstr "Correzione automatica della frequenza"
+
 msgid "Automatic gain"
 msgstr "Guadagno automatico"
 
@@ -2493,8 +2509,8 @@ msgstr "Interruttore BLU: BLU/BLU lungo"
 msgid "BSSID"
 msgstr "BSSID"
 
-msgid "Back"
-msgstr "Indietro"
+msgid "Back / Clear movie selection"
+msgstr "Indietro / Cancella selezione registrazioni"
 
 msgid "Back USB"
 msgstr "USB posteriore"
@@ -2741,6 +2757,9 @@ msgstr "Lista nera"
 
 msgid "Blank screen"
 msgstr "Schermo vuoto"
+
+msgid "Blink the power LED while recording"
+msgstr "Fai lampeggiare il LED di alimentazione durante la registrazione"
 
 msgid "Blinking REC"
 msgstr "REC lampeggiante"
@@ -3186,6 +3205,9 @@ msgstr "Velocità CPU e numero core"
 msgid "CPU temperature"
 msgstr "Temperatura della CPU"
 
+msgid "CW delay compensation"
+msgstr "Compensazione ritardo CW"
+
 msgid "CaID: "
 msgstr "CaID: "
 
@@ -3607,6 +3629,10 @@ msgstr "Cambiato"
 
 msgid "Channel"
 msgstr "Canale"
+
+#, python-format
+msgid "Channel %d is not a valid channel!"
+msgstr "Il canale %d non è valido!"
 
 msgid "Channel +/- button mode"
 msgstr "Modalità tasto canale +/-"
@@ -4985,6 +5011,9 @@ msgstr "Impossibile registrare a causa di un servizio non valido %s"
 msgid "Could not save configuration file %s!"
 msgstr "Impossibile salvare il file di configurazione %s!"
 
+msgid "Could not save the channel list. Check the free space in internal storage."
+msgstr "Impossibile salvare l'elenco canali. Controlla lo spazio libero nella memoria interna."
+
 msgid ""
 "Could not verify the saved Wi-Fi network.\n"
 "\n"
@@ -5227,6 +5256,10 @@ msgstr "Frequenza attuale CPU core 0 e 1: %s MHz"
 msgid "Current CPU Frequency other cores: %s MHz"
 msgstr "Frequenza attuale CPU altri core: %s MHz"
 
+#, python-format
+msgid "Current CPU frequency: %s MHz"
+msgstr "Frequenza CPU attuale: %s MHz"
+
 msgid "Current CPU speed"
 msgstr "Velocità attuale CPU"
 
@@ -5270,6 +5303,9 @@ msgstr "Cartella attuale (%s)"
 
 msgid "Current folder and subfolders"
 msgstr "Cartella attuale e sottocartelle"
+
+msgid "Current image (/)"
+msgstr "Immagine attuale (/)"
 
 msgid "Current installed"
 msgstr "Attualmente installato"
@@ -5477,6 +5513,9 @@ msgstr ""
 "NON SPEGNERE IL DISPOSITIVO DURANTE L'AGGIORNAMENTO!\n"
 "Aggiornare adesso?"
 
+msgid "DTS Digital Surround (DTS Core)"
+msgstr "DTS Digital Surround (DTS Core)"
+
 msgid "DTS HD downmix"
 msgstr "Downmix DTS HD"
 
@@ -5604,8 +5643,16 @@ msgid "Date/time input"
 msgstr "Inserimento data/ora"
 
 #, python-format
+msgid "Date: %s   Author & Commit: %s"
+msgstr "Data: %s Autore e commit: %s"
+
+#, python-format
 msgid "Date: %s   Author: %s"
 msgstr "Data: %s Autore: %s"
+
+#, python-format
+msgid "Date: %s   Author: %s   Commit by: %s"
+msgstr "Data: %s Autore: %s Commit di: %s"
 
 msgid "Day Date Month Year"
 msgstr "Giorno Data Mese Anno"
@@ -5665,14 +5712,8 @@ msgstr "Registro di debug"
 msgid "Debug log time format *"
 msgstr "Formato dell'ora del registro debug *"
 
-msgid "Decoder release strategy"
-msgstr "Strategia di rilascio del decoder"
-
 msgid "Decoder start delay"
 msgstr "Ritardo di avvio del decoder"
-
-msgid "Decoder start timeout"
-msgstr "Timeout di avvio del decoder"
 
 msgid "Decryption & Parental Control"
 msgstr "Decrittografia e controllo genitori"
@@ -5881,6 +5922,9 @@ msgstr "Ritardo:"
 msgid "Delay: %s"
 msgstr "Ritardo: %s"
 
+msgid "Delays playback so that late descrambling keys (CWs) do not cause dropouts. 'Automatic' increases the delay when needed; a fixed value sets the starting point. Applies from the next channel change."
+msgstr ""
+
 msgid "Delete"
 msgstr "Elimina"
 
@@ -5983,6 +6027,9 @@ msgstr "Elimina registro"
 
 msgid "Delete only highlighted file"
 msgstr "Elimina solo file evidenziati"
+
+msgid "Delete only movies not being recorded"
+msgstr "Elimina solo registrazioni non in corso"
 
 msgid "Delete play list entry"
 msgstr "Elimina voce dalla playlist"
@@ -6170,6 +6217,9 @@ msgstr "Nome dispositivo:"
 
 msgid "Device number"
 msgstr "Numero dispositivo"
+
+msgid "Device tree"
+msgstr "Device tree"
 
 #, python-format
 msgid "Device: %s"
@@ -7255,6 +7305,9 @@ msgstr "Abilita condivisioni automatiche"
 msgid "Enable autorefresh templates."
 msgstr "Abilita modelli di aggiornamento automatico."
 
+msgid "Enable blinking of the power LED during recordings."
+msgstr "Abilita il lampeggio del LED di alimentazione durante le registrazioni."
+
 msgid "Enable blinking rec symbol on the LCD Display in Standby."
 msgstr "Abilita simbolo lampeggiante registrazione su display LCD in Standby."
 
@@ -7290,6 +7343,9 @@ msgstr "Abilita registro debug *"
 
 msgid "Enable digital downmix"
 msgstr "Abilita downmix digitale"
+
+msgid "Enable dmxcsa"
+msgstr "Abilita dmxcsa"
 
 msgid "Enable extended cut file support"
 msgstr "Abilita supporto esteso file di taglio"
@@ -8166,6 +8222,9 @@ msgstr "Esci da File Commander"
 msgid "Exit Movie Selection"
 msgstr "Esci da Selezione registrazione"
 
+msgid "Exit Movie Selection / Clear movie selection"
+msgstr "Esci da Selezione registrazione / Cancella selezione registrazioni"
+
 msgid "Exit Quad Channel Selection"
 msgstr "Esci dalla selezione di Quad Channel"
 
@@ -8447,6 +8506,10 @@ msgstr "Famiglia"
 #, python-format
 msgid "Fan %d"
 msgstr "Ventola %d"
+
+#, python-format
+msgid "Fan: %s"
+msgstr ""
 
 msgid "Fantasy"
 msgstr "Fantasia"
@@ -9439,6 +9502,9 @@ msgstr "Tipo HDMI HDR"
 msgid "HDMI Recording Settings"
 msgstr "Impostazioni registrazione HDMI"
 
+msgid "HDMI audio output"
+msgstr "Uscita audio HDMI"
+
 msgid "HDMI color depth"
 msgstr "Profondità colore HDMI"
 
@@ -9816,9 +9882,6 @@ msgstr "Ore Minuti"
 
 msgid "Hours Minutes Seconds"
 msgstr "Ore Minuti Secondi"
-
-msgid "How to release the hardware decoder when switching to software descrambling. 'Quick' releases immediately (faster zapping). 'Normal' performs a clean shutdown first (more stable on some boxes). 'Aggressive' performs a full descrambler reset between encrypted channels."
-msgstr "Come rilasciare il decodificatore hardware quando si passa alla decodifica software. 'Rapido' esegue il rilascio immediato (zapping più veloce). 'Normale' esegue prima una chiusura pulita (più stabile su alcuni decoder). 'Aggressivo' esegue un ripristino completo del sistema di decodifica tra i canali criptati."
 
 msgid "Http(s) stream start delay"
 msgstr "Ritardo di avvio del flusso HTTP(s)"
@@ -10518,6 +10581,9 @@ msgstr "Solo HDD interno"
 msgid "Internal flash"
 msgstr "Flash interna"
 
+msgid "Internal flash allows up to 8,000 files and 10 MiB per picon package. Select a disk or SD card in Plugin Browser settings for larger packages."
+msgstr "La flash interna consente fino a 8.000 file e 10 MiB per pacchetto picon. Per pacchetti più grandi, seleziona un disco o una scheda SD nelle impostazioni di Gestione plugin."
+
 msgid "Internal flash only allows small picon packages."
 msgstr "La flash interna consente solo piccoli pacchetti picon."
 
@@ -11065,6 +11131,12 @@ msgstr "Lituano"
 
 msgid "Layout And Fonts"
 msgstr "Layout e caratteri"
+
+msgid "Learn the USB tuner's frequency offset from a stable DAB+ signal and apply it the next time the tuner starts. Disable this to use a manual offset."
+msgstr "Rileva l'offset di frequenza del tuner USB da un segnale DAB+ stabile e lo applica al prossimo avvio del tuner. Disabilita per usare un offset manuale."
+
+msgid "Learned frequency correction"
+msgstr "Correzione di frequenza rilevata"
 
 msgid "Leave"
 msgstr "Lascia"
@@ -11763,6 +11835,9 @@ msgstr "Maxdown -"
 msgid "Maxdown: "
 msgstr "Maxdown: "
 
+msgid "Maximum CPU frequency"
+msgstr "Frequenza massima CPU"
+
 #, python-format
 msgid "Maximum minutes to jump %d!"
 msgstr "Minuti massimi di un salto %d!"
@@ -11775,9 +11850,6 @@ msgstr "Numero massimo di giorni in EPG"
 
 msgid "Maximum space used (MB)"
 msgstr "Spazio massimo usato (MB)"
-
-msgid "Maximum time to wait for the first descrambling key (CW) before starting the decoder. 'Disabled' starts the decoder immediately without waiting."
-msgstr "Tempo massimo di attesa per la prima chiave di decodifica (CW) prima di avviare il decoder. 'Disabilitato' avvia il decoder immediatamente senza attendere."
 
 msgid "Mayotte"
 msgstr "Mayotte"
@@ -11938,6 +12010,9 @@ msgstr "MiniTV e PiP"
 
 msgid "MiniTV with OSD"
 msgstr "MiniTV con OSD"
+
+msgid "Minimum CPU frequency"
+msgstr "Frequenza minima CPU"
 
 #, python-format
 msgid "Minimum age %d years"
@@ -12583,6 +12658,9 @@ msgstr "Pacchetti multimediali"
 msgid "Multiple service support"
 msgstr "Supporto per più servizi"
 
+msgid "Multiple transponders"
+msgstr "Transponder multipli"
+
 msgid "Multisat"
 msgstr "Multisat"
 
@@ -13202,8 +13280,11 @@ msgstr "Non è stato trovato nessun nome di luogo"
 msgid "No movie description is available to create an EIT file."
 msgstr "Nessuna descrizione disponibile per creare un file EIT."
 
-msgid "No movies found. Select files and folders from View to see unscanned recordings."
-msgstr "Nessuna registrazione trovata. Seleziona file e cartelle da Vista per vedere le registrazioni non scansionate."
+msgid "No movies found."
+msgstr ""
+
+msgid "No movies found. Scan them in the movie database plugin."
+msgstr ""
 
 msgid "No network adapters enabled/available!"
 msgstr "Nessun adattatore di rete abilitato/disponibile!"
@@ -13255,6 +13336,9 @@ msgstr "Sempre attivo"
 
 msgid "No storage or hard disks detected."
 msgstr "Nessuna memoria o disco rigido rilevato."
+
+msgid "No suitable MultiBoot slots are available for flashing."
+msgstr "Nessuno slot MultiBoot adatto disponibile per il flash."
 
 msgid "No suitable backup locations found!"
 msgstr "Nessuna posizione trovata adatta al backup!"
@@ -13468,6 +13552,9 @@ msgstr "Non c'è abbastanza spazio sul disco. Libera dello spazio su disco e rip
 msgid "Not enough free space for this swap file."
 msgstr "Spazio libero insufficiente per questo file di swap."
 
+msgid "Not enough free space to install the channel list. Please free up space and try again."
+msgstr "Spazio libero insufficiente per installare l'elenco canali. Libera spazio e riprova."
+
 msgid "Not found"
 msgstr "Non trovato"
 
@@ -13488,6 +13575,9 @@ msgstr "Non impostato"
 
 msgid "Not tested:"
 msgstr "Non testato:"
+
+msgid "Not yet measured"
+msgstr "Non ancora misurato"
 
 msgid "Nothing"
 msgstr "Non fare nulla"
@@ -13942,6 +14032,9 @@ msgstr "Apri menu di ordinamento file"
 
 msgid "Open selected movie or series"
 msgstr "Apri registrazione o serie selezionata"
+
+msgid "Open selected movie or series / Mark or unmark movie"
+msgstr "Apri registrazione o serie selezionata / Segna o deseleziona registrazione"
 
 msgid "Open service list and select next service"
 msgstr "Apri elenco dei servizi e seleziona canale successivo"
@@ -15476,7 +15569,7 @@ msgstr "Profilo: Ricevitore locale"
 msgid "Program '%s' needs to be installed to perform this action. Do you want to install the '%s' package to install the program?"
 msgstr "Il programma '%s' deve essere installato per eseguire questa azione. Vuoi installare il pacchetto '%s' per installare il programma?"
 
-msgid "Programme type (PTY)"
+msgid "Program type (PTY)"
 msgstr "Tipo di programma (PTY)"
 
 msgid "Programmlisten History"
@@ -16169,9 +16262,6 @@ msgstr "Aggiorna informazioni sullo stato di ZeroTier"
 msgid "Refresh every"
 msgstr "Aggiorna ogni (in ore)"
 
-msgid "Refresh library"
-msgstr "Aggiorna libreria"
-
 msgid "Refresh list of RTL-SDR USB tuners"
 msgstr "Aggiorna elenco tuner USB RTL-SDR"
 
@@ -16252,6 +16342,9 @@ msgstr "Ricarica blacklists"
 
 msgid "Reload the skin without restarting the GUI when switching skins."
 msgstr "Ricarica skin senza riavviare l'interfaccia grafica quando cambi skin."
+
+msgid "Reload view"
+msgstr ""
 
 msgid "Reloading EPG Cache..."
 msgstr "Ricarico EPG Cache..."
@@ -16579,6 +16672,10 @@ msgstr ""
 
 msgid "Replace the static radio background with pictures transmitted by the current DAB+ station."
 msgstr "Sostituisce lo sfondo statico della radio con immagini trasmesse dalla stazione DAB+ corrente."
+
+#, python-format
+msgid "Repository: %s"
+msgstr "Repository: %s"
 
 msgid "Require a PIN code before resetting the receiver configuration."
 msgstr "Richiedi un codice PIN prima di ripristinare la configurazione del ricevitore."
@@ -18024,8 +18121,8 @@ msgstr "Seleziona una softcam tra quelle disponibili."
 msgid "Select a bouquet"
 msgstr "Seleziona un bouquet"
 
-msgid "Select a connected HDD or USB device for the picons."
-msgstr "Seleziona un HDD o dispositivo USB collegato per i picon."
+msgid "Select a connected disk or SD card for the picons."
+msgstr "Seleziona un disco o una scheda SD collegati per i picon."
 
 msgid "Select a debug log file to view:"
 msgstr "Seleziona un file di registro di debug da visualizzare:"
@@ -18234,9 +18331,6 @@ msgstr "Seleziona velocità con cui la parabola deve spostarsi tra i satelliti."
 msgid "Select how the arrow buttons 'UP', 'DOWN', 'LEFT' or 'RIGHT' will act during seek actions."
 msgstr "Seleziona comportamento dei tasti freccia ('SU', 'GIÙ', 'SINISTRA' e 'DESTRA') durante le azioni di ricerca."
 
-msgid "Select how the descrambled data stream is processed. 'Automatic' uses asynchronous writes (lower CPU usage) with automatic fallback to synchronous if kernel AIO is not supported. 'Synchronous' forces blocking writes (stable, most compatible)."
-msgstr "Seleziona modalità di elaborazione del flusso di dati decodificato. 'Automatico' usa scritture asincrone (minore utilizzo della CPU) con fallback automatico alla scrittura sincrona se l'AIO del kernel non è supportato. 'Sincrono' forza scritture bloccanti (stabile, massima compatibilità)."
-
 msgid "Select how the number buttons will act during seek actions."
 msgstr "Seleziona comportamento dei pulsanti numerici durante le azioni di ricerca."
 
@@ -18321,8 +18415,8 @@ msgstr "Seleziona ultimo servizio sfogliato"
 msgid "Select maintenance candidates"
 msgstr "Seleziona candidati per la manutenzione"
 
-msgid "Select movie"
-msgstr "Seleziona registrazione"
+msgid "Select movie / Mark or unmark movie"
+msgstr "Seleziona registrazione / Segna o deseleziona registrazione"
 
 msgid "Select movie information or artwork for the receiver display. Small displays fall back to a text layout."
 msgstr "Seleziona informazioni o copertine delle registrazioni per il display del ricevitore. I display piccoli usano un layout testuale."
@@ -18685,6 +18779,9 @@ msgstr "Seleziona posizione in cui archiviare la registrazione:"
 
 msgid "Select the location where the picon files will be installed."
 msgstr "Selezionare posizione di installazione dei picon."
+
+msgid "Select the lowest frequency these CPU cores may run at."
+msgstr "Seleziona frequenza minima di funzionamento di questi core CPU."
 
 msgid "Select the lowest frequency these CPU cores may run at. This frequency is also used in standby."
 msgstr "Seleziona frequenza minima a cui possono funzionare questi core della CPU. Questa frequenza viene usata anche in standby."
@@ -19863,6 +19960,9 @@ msgstr "Mostra informazioni CCcam"
 msgid "Show CI messages"
 msgstr "Mostra messaggi CI"
 
+msgid "Show CW notifications"
+msgstr "Mostra notifiche CW"
+
 msgid "Show Capabilities"
 msgstr "Mostra funzionalità"
 
@@ -20582,6 +20682,9 @@ msgstr "Mostra elenco plugin. Qui puoi impostare i plugin installati"
 msgid "Shows a QR code to open the online manual on your phone or PC"
 msgstr "Mostra un codice QR per aprire il manuale online sul tuo telefono o PC"
 
+msgid "Shows a short message on screen when a descrambling key (CW) arrives too late or does not open the channel. The details are always written to the debug log."
+msgstr "Mostra un breve messaggio a schermo quando una chiave di decodifica (CW) arriva troppo tardi o non apre il canale. I dettagli vengono sempre scritti nel log di debug."
+
 msgid "Shows available plugins. Here you can download and install them"
 msgstr "Mostra plugin disponibili. Qui è possibile scaricarli e installarli"
 
@@ -21016,9 +21119,6 @@ msgstr "Soft rock"
 msgid "Soft mount"
 msgstr "Montaggio soft"
 
-msgid "SoftCSA"
-msgstr "SoftCSA"
-
 msgid "SoftCSA Settings"
 msgstr "Impostazioni SoftCSA"
 
@@ -21399,6 +21499,9 @@ msgstr "Avvio decodifica offline"
 
 msgid "Start or Stop service"
 msgstr "Avvia o arresta servizio"
+
+msgid "Start or end multi selection"
+msgstr "Avvia o termina selezione multipla"
 
 msgid "Start or stop the selected swap"
 msgstr "Avvia o ferma lo swap selezionato"
@@ -21951,8 +22054,14 @@ msgstr "Cambia configurazione"
 msgid "Switch movie and file information"
 msgstr "Alterna informazioni registrazione e file"
 
+msgid "Switch off HDMI sound when listening through an optical receiver."
+msgstr "Disattiva l'audio HDMI quando si ascolta tramite un ricevitore ottico."
+
 msgid "Switch off the TV to correct input"
 msgstr "Spegni la TV per correggere l'ingresso"
+
+msgid "Switch the fan on at"
+msgstr ""
 
 msgid "Switch to 720p video"
 msgstr "Passa a video 720p"
@@ -22037,9 +22146,6 @@ msgstr "Sincronizzazione orario"
 
 msgid "Synchronize system time using transponder or Internet."
 msgstr "Sincronizza ora di sistema usando il transponder o Internet."
-
-msgid "Synchronous"
-msgstr "Sincrono"
 
 msgid "Syrian Arab Republic"
 msgstr "Siria (Repubblica Araba)"
@@ -22555,6 +22661,9 @@ msgstr "La registrazione completa è nella destinazione, ma alcuni file di origi
 msgid "The continuation recording could not be identified safely. Both recordings have been kept and will not be merged."
 msgstr "Impossibile identificare in modo sicuro la registrazione di continuazione. Entrambe le registrazioni sono state mantenute e non verranno unite."
 
+msgid "The control word received does not open this channel"
+msgstr "La control word ricevuta non apre questo canale"
+
 msgid "The current time shift buffer is no longer available."
 msgstr "Il buffer timeshift attuale non è più disponibile."
 
@@ -22600,6 +22709,10 @@ msgstr ""
 "Il timer di energia vuole impostare %s %s a %s.\n"
 "\n"
 "Premi OK per continuare a usare %s %s."
+
+#, python-format
+msgid "The fan switches on when the SoC or the RAM reaches this temperature and off again %d °C below it."
+msgstr ""
 
 #, python-format
 msgid "The file '%s' has been changed. Do you want to discard the changes?"
@@ -22689,17 +22802,17 @@ msgstr "Posizione originale sconosciuta. Usa Sposta per selezionare una destinaz
 msgid "The panic channel was not found. Please select it again in Channel Selection Settings."
 msgstr "Canale del panico non trovato. Selezionalo di nuovo nelle impostazioni di selezione canale."
 
+msgid "The picon destination has too few free file entries (inodes). Select a smaller picon package or another storage device."
+msgstr "La destinazione dei picon ha troppe poche voci di file libere (inode). Seleziona un pacchetto picon più piccolo o un altro dispositivo di archiviazione."
+
+msgid "The picon destination is read-only or does not have enough free space."
+msgstr "La destinazione dei picon è di sola lettura o non ha spazio libero sufficiente."
+
 msgid "The picon destination must be outside the existing picon directory."
 msgstr "La destinazione dei picon deve essere fuori dalla cartella picon esistente."
 
-msgid ""
-"The picon package could not be installed. Connect an HDD or USB device and select it as the picon install location in Plugin Browser settings. Check that the device is mounted and writable.\n"
-"\n"
-"Internal flash only allows small packages with up to 1,000 files and 10 MiB, with enough free space and file entries remaining."
-msgstr ""
-"Impossibile installare il pacchetto picon. Collega un HDD o dispositivo USB e selezionalo come posizione di installazione dei picon nelle impostazioni dell'elenco plugin. Controlla che il dispositivo sia montato e scrivibile.\n"
-"\n"
-"La flash interna consente solo piccoli pacchetti fino a 1.000 file e 10 MiB, con spazio libero e voci di file sufficienti."
+msgid "The picon package could not be installed. Check the install location, free space and available file entries (inodes) on the image and the destination."
+msgstr "Impossibile installare il pacchetto picon. Controlla il percorso di installazione, lo spazio libero e le voci di file (inode) disponibili sull'immagine e sulla destinazione."
 
 #, python-format
 msgid "The picon path '%s' is not a directory."
@@ -22764,11 +22877,17 @@ msgstr "La sottocartella radice nel file STARTUP del produttore non può essere 
 msgid "The running Enigma2 version cannot safely save an active time shift buffer."
 msgstr "La versione di Enigma2 in esecuzione non può salvare in sicurezza un buffer timeshift attivo."
 
+msgid "The running image slot could not be identified. Nothing was flashed."
+msgstr "Impossibile identificare lo slot dell'immagine in esecuzione. Non è stato flashato nulla."
+
 msgid "The running system's file system cannot be checked."
 msgstr "Il file system del sistema in esecuzione non può essere controllato."
 
 msgid "The saved PIN was cleared."
 msgstr "Il codice PIN salvato è stato cancellato."
+
+msgid "The selected MultiBoot slot is unavailable. Nothing was flashed."
+msgstr "Lo slot MultiBoot selezionato non è disponibile. Non è stato flashato nulla."
 
 msgid ""
 "The selected channel doesn't support VPS for manually programmed timers!\n"
@@ -23914,9 +24033,6 @@ msgstr "Accendere il LED di controllo"
 msgid "Turn on the power LED"
 msgstr "Accendi il LED di alimentazione"
 
-msgid "Turn the software descrambling of CSA-ALT services on or off."
-msgstr "Attiva o disattiva la decodifica software dei servizi CSA-ALT."
-
 msgid "Turning step size"
 msgstr "Ampiezza incremento"
 
@@ -24052,6 +24168,10 @@ msgstr "Ucraina"
 msgid "Ukrainian"
 msgstr "Ucraino"
 
+#, python-format
+msgid "Unable to access '%s'."
+msgstr "Impossibile accedere a '%s'."
+
 msgid "Unable to access the script directory."
 msgstr "Impossibile accedere alla cartella degli script."
 
@@ -24149,9 +24269,6 @@ msgstr "Impossibile aggiornare il buffer timeshift."
 #, python-format
 msgid "Unable to validate the Unicable position for LNB %d: %s!"
 msgstr "Impossibile convalidare la posizione Unicable per LNB %d: %s!"
-
-msgid "Unable to write the time shift event information."
-msgstr "Impossibile scrivere le informazioni sull'evento del timeshift."
 
 msgid "Unassigned / pending recordings"
 msgstr "Non assegnate / registrazioni in sospeso"
@@ -25256,6 +25373,9 @@ msgstr "In attesa di indirizzo IP..."
 msgid "Waiting for partition"
 msgstr "Attendi il partizionamento"
 
+msgid "Waiting for recording to stop..."
+msgstr "Attesa dell'arresto della registrazione..."
+
 msgid "Wake from Shutdown allowed"
 msgstr "Abilita riattivazione se spento"
 
@@ -25679,6 +25799,9 @@ msgstr "Se abilitata, questa impostazione ha più importanza rispetto a 'Tuner p
 
 msgid "When enabled, time shift starts automatically in background after the selected time."
 msgstr "Se abilitato, il timeshift si avvia automaticamente in background dopo il tempo selezionato."
+
+msgid "When enabled, turn on the software descrambling of CSA-ALT services. Takes effect with the next channel switch."
+msgstr "Se abilitato, attiva la decodifica software dei servizi CSA-ALT. Ha effetto dal prossimo cambio canale."
 
 msgid "When enabled, unused time shift buffers are deleted when changing services. When disabled, the buffers are managed as normal. Keeping temporary buffers does not create permanent recordings. Saved recordings are not affected."
 msgstr "Se abilitato, i buffer timeshift inutilizzati vengono eliminati al cambio di servizio. Se disabilitato, i buffer vengono gestiti normalmente. Conservare i buffer temporanei non crea registrazioni permanenti. Le registrazioni salvate non sono interessate."
@@ -26895,6 +27018,73 @@ msgstr "sì (mantieni feed)"
 
 msgid "®"
 msgstr "®"
+
+#, python-format
+#~ msgid "%d movies selected"
+#~ msgstr "%d registrazioni selezionate"
+
+#~ msgid "Compensates for descrambling keys (CW) that arrive too late by delaying playback. 'Automatic' starts at a tenth of a second and raises the delay when a key came too late, up to five seconds. A fixed value delays every channel switch by that much instead. Takes effect with the next channel switch."
+#~ msgstr "Compensa le chiavi di decodifica (CW) che arrivano troppo tardi ritardando la riproduzione. 'Automatico' parte da un decimo di secondo e aumenta il ritardo quando una chiave è arrivata in ritardo, fino a cinque secondi. Un valore fisso ritarda invece ogni cambio canale di tale valore. Ha effetto dal prossimo cambio canale."
+
+#~ msgid "No movies found. Select files and folders from View to see unscanned recordings."
+#~ msgstr "Nessuna registrazione trovata. Seleziona file e cartelle da Vista per vedere le registrazioni non scansionate."
+
+#~ msgid "Refresh library"
+#~ msgstr "Aggiorna libreria"
+
+#~ msgid "Unable to write the time shift event information."
+#~ msgstr "Impossibile scrivere le informazioni sull'evento del timeshift."
+
+#~ msgid "Aggressive"
+#~ msgstr "Aggressivo"
+
+#~ msgid "Back"
+#~ msgstr "Indietro"
+
+#~ msgid "Decoder release strategy"
+#~ msgstr "Strategia di rilascio del decoder"
+
+#~ msgid "Decoder start timeout"
+#~ msgstr "Timeout di avvio del decoder"
+
+#~ msgid "Enable SoftCSA"
+#~ msgstr "Abilita SoftCSA"
+
+#~ msgid "How to release the hardware decoder when switching to software descrambling. 'Quick' releases immediately (faster zapping). 'Normal' performs a clean shutdown first (more stable on some boxes). 'Aggressive' performs a full descrambler reset between encrypted channels."
+#~ msgstr "Come rilasciare il decodificatore hardware quando si passa alla decodifica software. 'Rapido' esegue il rilascio immediato (zapping più veloce). 'Normale' esegue prima una chiusura pulita (più stabile su alcuni decoder). 'Aggressivo' esegue un ripristino completo del sistema di decodifica tra i canali criptati."
+
+#~ msgid "Maximum time to wait for the first descrambling key (CW) before starting the decoder. 'Disabled' starts the decoder immediately without waiting."
+#~ msgstr "Tempo massimo di attesa per la prima chiave di decodifica (CW) prima di avviare il decoder. 'Disabilitato' avvia il decoder immediatamente senza attendere."
+
+#~ msgid "Select how the descrambled data stream is processed. 'Automatic' uses asynchronous writes (lower CPU usage) with automatic fallback to synchronous if kernel AIO is not supported. 'Synchronous' forces blocking writes (stable, most compatible)."
+#~ msgstr "Seleziona modalità di elaborazione del flusso di dati decodificato. 'Automatico' usa scritture asincrone (minore utilizzo della CPU) con fallback automatico alla scrittura sincrona se l'AIO del kernel non è supportato. 'Sincrono' forza scritture bloccanti (stabile, massima compatibilità)."
+
+#~ msgid "Select movie"
+#~ msgstr "Seleziona registrazione"
+
+#~ msgid "Synchronous"
+#~ msgstr "Sincrono"
+
+#~ msgid "When enabled, turn on the software descrambling of CSA-ALT services."
+#~ msgstr "Se abilitato, attiva la decodifica software dei servizi CSA-ALT."
+
+#~ msgid "Select a connected HDD or USB device for the picons."
+#~ msgstr "Seleziona un HDD o dispositivo USB collegato per i picon."
+
+#~ msgid "SoftCSA"
+#~ msgstr "SoftCSA"
+
+#~ msgid ""
+#~ "The picon package could not be installed. Connect an HDD or USB device and select it as the picon install location in Plugin Browser settings. Check that the device is mounted and writable.\n"
+#~ "\n"
+#~ "Internal flash only allows small packages with up to 1,000 files and 10 MiB, with enough free space and file entries remaining."
+#~ msgstr ""
+#~ "Impossibile installare il pacchetto picon. Collega un HDD o dispositivo USB e selezionalo come posizione di installazione dei picon nelle impostazioni dell'elenco plugin. Controlla che il dispositivo sia montato e scrivibile.\n"
+#~ "\n"
+#~ "La flash interna consente solo piccoli pacchetti fino a 1.000 file e 10 MiB, con spazio libero e voci di file sufficienti."
+
+#~ msgid "Turn the software descrambling of CSA-ALT services on or off."
+#~ msgstr "Attiva o disattiva la decodifica software dei servizi CSA-ALT."
 
 #, python-format
 #~ msgid "%d minutes"

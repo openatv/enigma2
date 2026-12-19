@@ -12,8 +12,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: OpenATV Enigma2\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-27 22:08+0000\n"
-"PO-Revision-Date: 2026-11-28 17:21+0000\n"
+"POT-Creation-Date: 2026-12-19 20:45+0000\n"
+"PO-Revision-Date: 2026-12-17 11:51+0000\n"
 "Last-Translator: Marián Hikaník <marian-sk@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Slovak <https://hosted.weblate.org/projects/openatv/enigma2-7-0-po/sk/>\n"
 "Language: sk\n"
@@ -21,7 +21,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=3; plural=((n==1) ? 0 : (n>=2 && n<=4) ? 1 : 2);\n"
-"X-Generator: Weblate 2026.12.dev0\n"
+"X-Generator: Weblate 2027.1.0.dev0\n"
 
 msgid ""
 "\n"
@@ -340,12 +340,15 @@ msgid "%d min recorded"
 msgstr "Počet nahratých minút: %d"
 
 #, python-format
-msgid "%d movies"
-msgstr "Počet filmov: %d"
+msgid "%d movie selected"
+msgid_plural "%d movies selected"
+msgstr[0] ""
+msgstr[1] ""
+msgstr[2] ""
 
 #, python-format
-msgid "%d movies selected"
-msgstr "Počet vybraných filmov: %d"
+msgid "%d movies"
+msgstr "Počet filmov: %d"
 
 #, python-format
 msgid "%d ms"
@@ -373,6 +376,10 @@ msgstr "%d z %d kanálov obsiahnutých v DAB+ multiplexe"
 #, python-format
 msgid "%d of %d feeds completed"
 msgstr "Dokončené zdroje: %d z %d"
+
+#, python-format
+msgid "%d of %d selected movies are being recorded."
+msgstr "%d z %d vybraných filmov sa práve nahráva."
 
 #, python-format
 msgid "%d package found."
@@ -550,6 +557,10 @@ msgstr "%s (uložené do vyrov. pamäti)"
 #, python-format
 msgid "%s (motor)"
 msgstr "%s (motor)"
+
+#, python-format
+msgid "%s (second attempt)"
+msgstr "%s (druhý pokus)"
 
 #, python-format
 msgid "%s - Setup"
@@ -1022,6 +1033,12 @@ msgstr "Dokončená úloha chce prepnúť zariadenie %s %s do pohotovostného re
 #, python-format
 msgid "A completed task wants to shut down your %s %s. Shutdown now?"
 msgstr "Dokončená úloha chce vypnúť zariadenie %s %s. Chcete ho vypnúť hneď?"
+
+msgid "A control word arrived too late, playback cannot be delayed further"
+msgstr "Kontrolné slovo bolo prijaté neskoro, prehrávanie už nemožno oddialiť"
+
+msgid "A control word arrived too late, playback is now delayed further"
+msgstr "Kontrolné slovo bolo prijaté neskoro, prehrávanie je teraz oddialené"
 
 #, python-format
 msgid "A crash log was %s created in '%s'"
@@ -1695,9 +1712,6 @@ msgstr "Vekové hodnotenie"
 
 msgid "Aggregate data only"
 msgstr "Len zoskupiť údaje"
-
-msgid "Aggressive"
-msgstr "Agresívne"
 
 msgid "Akan"
 msgstr "akančina"
@@ -2424,6 +2438,9 @@ msgstr "Automatické vyhľadávanie"
 msgid "Automatic Service Searching"
 msgstr "Automatické vyhľadávanie staníc"
 
+msgid "Automatic frequency correction"
+msgstr "Automatická frekvencia korekcie"
+
 msgid "Automatic gain"
 msgstr "Automatické zosilnenie"
 
@@ -2530,8 +2547,8 @@ msgstr "Modré tlačidlo: krátke/dlhé stlačenie"
 msgid "BSSID"
 msgstr "BSSID"
 
-msgid "Back"
-msgstr "Späť"
+msgid "Back / Clear movie selection"
+msgstr "Späť / vyčistiť výber filmu"
 
 msgid "Back USB"
 msgstr "USB vzadu"
@@ -2778,6 +2795,9 @@ msgstr "Čierna listina"
 
 msgid "Blank screen"
 msgstr "Prázdna obrazovka"
+
+msgid "Blink the power LED while recording"
+msgstr "Blikanie LED diódy napájania počas nahrávania"
 
 msgid "Blinking REC"
 msgstr "Blikajúce REC"
@@ -3223,6 +3243,9 @@ msgstr "Rýchlosť/jadrá CPU"
 msgid "CPU temperature"
 msgstr "Teplota CPU"
 
+msgid "CW delay compensation"
+msgstr "Kompenzácia oneskorenia CW"
+
 msgid "CaID: "
 msgstr "CaID: "
 
@@ -3644,6 +3667,10 @@ msgstr "Zmenené"
 
 msgid "Channel"
 msgstr "Kanál"
+
+#, python-format
+msgid "Channel %d is not a valid channel!"
+msgstr "Kanál %d nie je platným kanálom!"
 
 msgid "Channel +/- button mode"
 msgstr "Režim tlačidiel +/- pre kanál"
@@ -5024,6 +5051,9 @@ msgstr "Nie je možné nahrávať kvôli neplatnej stanici %s"
 msgid "Could not save configuration file %s!"
 msgstr "Nie je možné uložiť konfiguračný súbor %s!"
 
+msgid "Could not save the channel list. Check the free space in internal storage."
+msgstr "Nemožno uložiť zoznam kanálov. Skontrolujte voľné miesto na internom úložisku."
+
 msgid ""
 "Could not verify the saved Wi-Fi network.\n"
 "\n"
@@ -5266,6 +5296,10 @@ msgstr "Aktuálna frekvencia jadier 0 a 1 procesora je: %s MHz"
 msgid "Current CPU Frequency other cores: %s MHz"
 msgstr "Aktuálna frekvencia ostatných jadier procesora %s MHz"
 
+#, python-format
+msgid "Current CPU frequency: %s MHz"
+msgstr "Aktuálna frekvencia CPU: %s MHz"
+
 msgid "Current CPU speed"
 msgstr "Aktuálna rýchlosť CPU"
 
@@ -5309,6 +5343,9 @@ msgstr "Aktuálny priečinok (%s)"
 
 msgid "Current folder and subfolders"
 msgstr "Aktuálny priečinok a podpriečinky"
+
+msgid "Current image (/)"
+msgstr "Aktuálny image (/)"
 
 msgid "Current installed"
 msgstr "Práve nainštalované"
@@ -5516,6 +5553,9 @@ msgstr ""
 "NEVYPÍNAJTE ZARIADENIE POČAS AKTUALIZOVANIA!\n"
 "Aktualizovať hneď?"
 
+msgid "DTS Digital Surround (DTS Core)"
+msgstr "DTS Digital Surround (jadro DTS)"
+
 msgid "DTS HD downmix"
 msgstr "DTS HD downmix"
 
@@ -5643,8 +5683,16 @@ msgid "Date/time input"
 msgstr "Zadanie dátumu/času"
 
 #, python-format
+msgid "Date: %s   Author & Commit: %s"
+msgstr "Dátum: %s   Autor a zápis: %s"
+
+#, python-format
 msgid "Date: %s   Author: %s"
 msgstr "Dátum %s Autor: %s"
+
+#, python-format
+msgid "Date: %s   Author: %s   Commit by: %s"
+msgstr "Dátum: %s   Autor: %s   Zápis do repozitára: %s"
 
 msgid "Day Date Month Year"
 msgstr "Deň Dátum Mesiac Rok"
@@ -5704,14 +5752,8 @@ msgstr "Denníky o ladení"
 msgid "Debug log time format *"
 msgstr "Formát času v denníku pre ladenie *"
 
-msgid "Decoder release strategy"
-msgstr "Stratégia uvoľnenia dekodéra"
-
 msgid "Decoder start delay"
 msgstr "Oneskorenie spustenia dekodéra"
-
-msgid "Decoder start timeout"
-msgstr "Časový limit pre spustenie dekodéra"
 
 msgid "Decryption & Parental Control"
 msgstr "Dekódovanie a rodičovská kontrola"
@@ -5920,6 +5962,9 @@ msgstr "Oneskorenie:"
 msgid "Delay: %s"
 msgstr "Oneskorenie: %s"
 
+msgid "Delays playback so that late descrambling keys (CWs) do not cause dropouts. 'Automatic' increases the delay when needed; a fixed value sets the starting point. Applies from the next channel change."
+msgstr ""
+
 msgid "Delete"
 msgstr "Vymazať"
 
@@ -6022,6 +6067,9 @@ msgstr "Vymazať denník"
 
 msgid "Delete only highlighted file"
 msgstr "Vymazať len zvýraznený súbor"
+
+msgid "Delete only movies not being recorded"
+msgstr "Vymazať iba filmy, ktoré nie sú nahrávané"
 
 msgid "Delete play list entry"
 msgstr "Vymazať položku playlistu"
@@ -6209,6 +6257,9 @@ msgstr "Názov zariadenia:"
 
 msgid "Device number"
 msgstr "Číslo zariadenia"
+
+msgid "Device tree"
+msgstr "Stromová štruktúra zariadenia"
 
 #, python-format
 msgid "Device: %s"
@@ -7295,6 +7346,9 @@ msgstr "Povoliť automatické zdieľania"
 msgid "Enable autorefresh templates."
 msgstr "Povoliť automatické obnovovanie šablón."
 
+msgid "Enable blinking of the power LED during recordings."
+msgstr "Povoliť blikanie LED-diódy napájania počas nahrávania."
+
 msgid "Enable blinking rec symbol on the LCD Display in Standby."
 msgstr "Povoliť blikajúci symbol nahrávania na displeji v pohotovostnom režime."
 
@@ -7330,6 +7384,9 @@ msgstr "Povoliť denník pre ladenie *"
 
 msgid "Enable digital downmix"
 msgstr "Povoliť digitálny downmix"
+
+msgid "Enable dmxcsa"
+msgstr "Povoliť dmxcsa"
 
 msgid "Enable extended cut file support"
 msgstr "Povoliť rozšírenú podporu strihania súborov"
@@ -8208,6 +8265,9 @@ msgstr "Ukončiť Správcu súborov"
 msgid "Exit Movie Selection"
 msgstr "Zatvoriť zoznam filmov"
 
+msgid "Exit Movie Selection / Clear movie selection"
+msgstr "Opustiť výber filmu/vyčistiť výber filmu"
+
 msgid "Exit Quad Channel Selection"
 msgstr "Ukončiť výber Quad-kanála"
 
@@ -8489,6 +8549,10 @@ msgstr "Rodina"
 #, python-format
 msgid "Fan %d"
 msgstr "Ventilátor %d"
+
+#, python-format
+msgid "Fan: %s"
+msgstr ""
 
 msgid "Fantasy"
 msgstr "Fantasy"
@@ -9482,6 +9546,9 @@ msgstr "Typ HDMI HDR"
 msgid "HDMI Recording Settings"
 msgstr "Nastavenie nahrávania cez HDMI"
 
+msgid "HDMI audio output"
+msgstr "HDMI výstup zvuku"
+
 msgid "HDMI color depth"
 msgstr "Farebná hĺbka HDMI"
 
@@ -9859,9 +9926,6 @@ msgstr "Hodiny Minúty"
 
 msgid "Hours Minutes Seconds"
 msgstr "Hodiny Minúty Sekundy"
-
-msgid "How to release the hardware decoder when switching to software descrambling. 'Quick' releases immediately (faster zapping). 'Normal' performs a clean shutdown first (more stable on some boxes). 'Aggressive' performs a full descrambler reset between encrypted channels."
-msgstr "Spôsob uvoľnenia hardvérového dekodéra pri prepnutí na softvérové dekódovanie. Voľbou 'Rýchlo' dôjde k okamžitému uvoľneniu (rýchlejšie prepínanie). Voľba 'Normálne' vykoná najskôr čisté vypnutie (stabilnejšie pri niektorých prijímačoch). Voľba 'Agresívne' vykoná úplný reset súčasti na dekódovanie medzi kódovanými kanálmi."
 
 msgid "Http(s) stream start delay"
 msgstr "Oneskorenie spustenia http(s) streamu"
@@ -10561,6 +10625,9 @@ msgstr "Len interný disk"
 msgid "Internal flash"
 msgstr "Vnútorná flash"
 
+msgid "Internal flash allows up to 8,000 files and 10 MiB per picon package. Select a disk or SD card in Plugin Browser settings for larger packages."
+msgstr "Interná pamäť flash povoľuje do 8000 súborov a 10 MiB na jeden balíček pikon. Pre väčšie balíčky vyberte disk alebo kartu SD v prehliadači pluginov."
+
 msgid "Internal flash only allows small picon packages."
 msgstr "Malé balíčky s pikonami umožňuje iba interná pamäť flash."
 
@@ -11109,6 +11176,12 @@ msgstr "lotyština"
 
 msgid "Layout And Fonts"
 msgstr "Rozloženie a písma"
+
+msgid "Learn the USB tuner's frequency offset from a stable DAB+ signal and apply it the next time the tuner starts. Disable this to use a manual offset."
+msgstr "Zistiť frekvenčný posun USB tunera zo stabilného signálu DAB+ a použiť ho pri budúcom spúšťaní tunera. Túto voľbu vypnite, ak chcete použiť manuálny posun."
+
+msgid "Learned frequency correction"
+msgstr "Zistená korekcia frekvencie"
 
 msgid "Leave"
 msgstr "Opustiť"
@@ -11807,6 +11880,9 @@ msgstr "Max. dolu -"
 msgid "Maxdown: "
 msgstr "Max. dolu: "
 
+msgid "Maximum CPU frequency"
+msgstr "Maximálna frekvencia CPU"
+
 #, python-format
 msgid "Maximum minutes to jump %d!"
 msgstr "Maximálny počet minút na preskočenie: %d!"
@@ -11819,9 +11895,6 @@ msgstr "Maximálny počet dní v EPG"
 
 msgid "Maximum space used (MB)"
 msgstr "Maximálna použitá veľkosť (MB):"
-
-msgid "Maximum time to wait for the first descrambling key (CW) before starting the decoder. 'Disabled' starts the decoder immediately without waiting."
-msgstr "Max. čas čakania na prvý dekódovací kľúč (CW) pred spustením dekodéra. Voľbou 'Vypnuté' spustíte dekodér ihneď, bez čakania."
 
 msgid "Mayotte"
 msgstr "Mayotte"
@@ -11982,6 +12055,9 @@ msgstr "MiniTV a PiP"
 
 msgid "MiniTV with OSD"
 msgstr "MiniTV s OSD"
+
+msgid "Minimum CPU frequency"
+msgstr "Minimálna frekvencia CPU"
 
 #, python-format
 msgid "Minimum age %d years"
@@ -12627,6 +12703,9 @@ msgstr "Multimediálne balíčky"
 msgid "Multiple service support"
 msgstr "Podpora viacerých staníc"
 
+msgid "Multiple transponders"
+msgstr "Viaceré transpondéry"
+
 msgid "Multisat"
 msgstr "Viac družíc"
 
@@ -13246,8 +13325,11 @@ msgstr "Nenašlo sa žiadne zodpovedajúce umiestnenie"
 msgid "No movie description is available to create an EIT file."
 msgstr "Na vytvorenie súboru EIT nie je dostupný žiadny opis filmu."
 
-msgid "No movies found. Select files and folders from View to see unscanned recordings."
-msgstr "Nenašli sa žiadne filmy. Vyberte súbory a priečinky zo zobrazenia, ak chcete vidieť neskenované nahrávky."
+msgid "No movies found."
+msgstr ""
+
+msgid "No movies found. Scan them in the movie database plugin."
+msgstr ""
 
 msgid "No network adapters enabled/available!"
 msgstr "Nie je dostupný alebo aktivovaný žiadny sieťový adaptér!"
@@ -13299,6 +13381,9 @@ msgstr "Žiadny pohotovostný režim"
 
 msgid "No storage or hard disks detected."
 msgstr "Nebolo zistené žiadne úložisko alebo pevné disky."
+
+msgid "No suitable MultiBoot slots are available for flashing."
+msgstr "Pre flashovanie nie sú dostupné žiadne vhodné sloty Multiboot."
 
 msgid "No suitable backup locations found!"
 msgstr "Nenašli sa žiadne vhodné umiestnenia pre zálohu!"
@@ -13512,6 +13597,9 @@ msgstr "Nedostatok miesta na disku. Uvoľnite priestor na disku a skúste to zno
 msgid "Not enough free space for this swap file."
 msgstr "Nedostatok voľného miesta na tento súbor pre swap."
 
+msgid "Not enough free space to install the channel list. Please free up space and try again."
+msgstr "Na nainštalovanie zoznamu kanálov nie je dostatok voľného miesta. Prosím uvoľnite miesto a skúste to znovu."
+
 msgid "Not found"
 msgstr "Nenájdené"
 
@@ -13532,6 +13620,9 @@ msgstr "Nenastavené"
 
 msgid "Not tested:"
 msgstr "Netestované:"
+
+msgid "Not yet measured"
+msgstr "Ešte nemerané"
 
 msgid "Nothing"
 msgstr "Nič"
@@ -13986,6 +14077,9 @@ msgstr "Otvoriť menu pre zoraďovanie súborov"
 
 msgid "Open selected movie or series"
 msgstr "Otvoriť vybraný film alebo seriál"
+
+msgid "Open selected movie or series / Mark or unmark movie"
+msgstr "Otvoriť vybraný film alebo seriál/označiť alebo odznačiť film"
 
 msgid "Open service list and select next service"
 msgstr "Otvoriť zoznam staníc a vybrať ďalší kanál"
@@ -15185,7 +15279,7 @@ msgid "Power LED State in Standby"
 msgstr "Stav LED pri pohotovostnom režime"
 
 msgid "Power LED can be turned on or off here."
-msgstr "Zapnutie alebo vypnutie LED kontrolky napájania."
+msgstr "Zapnutie alebo vypnutie LED napájania."
 
 msgid "Power LED state during Deep Standby."
 msgstr "Stav LED počas vypnutia."
@@ -15522,7 +15616,7 @@ msgstr "Profil: Lokálny prijímač"
 msgid "Program '%s' needs to be installed to perform this action. Do you want to install the '%s' package to install the program?"
 msgstr "Na vykonanie tejto akcie je potrebné nainštalovať program'%s'. Chcete nainštalovať balíček '%s' na inštaláciu programu?"
 
-msgid "Programme type (PTY)"
+msgid "Program type (PTY)"
 msgstr "Typ programu (PTY)"
 
 msgid "Programmlisten History"
@@ -16215,9 +16309,6 @@ msgstr "Obnoviť informáciu o stave ZeroTier"
 msgid "Refresh every"
 msgstr "Obnoviť každých"
 
-msgid "Refresh library"
-msgstr "Obnoviť knižnicu"
-
 msgid "Refresh list of RTL-SDR USB tuners"
 msgstr "Obnoviť zoznam RTL-SDR USB tunerov"
 
@@ -16298,6 +16389,9 @@ msgstr "Znovu načítať čierne listiny"
 
 msgid "Reload the skin without restarting the GUI when switching skins."
 msgstr "Znovu načítať vzhľad, bez reštartovania grafického rozhrania pri prepínaní vzhľadu."
+
+msgid "Reload view"
+msgstr ""
 
 msgid "Reloading EPG Cache..."
 msgstr "Znovu načítať EPG Cache..."
@@ -16625,6 +16719,10 @@ msgstr ""
 
 msgid "Replace the static radio background with pictures transmitted by the current DAB+ station."
 msgstr "Nahradiť statické pozadie pre rádio obrázkami prenášanými aktuálnou stanicou DAB+."
+
+#, python-format
+msgid "Repository: %s"
+msgstr "Repozitár: %s"
 
 msgid "Require a PIN code before resetting the receiver configuration."
 msgstr "Vyžadovať PIN kód pred resetom konfigurácie prijímača."
@@ -18073,8 +18171,8 @@ msgstr "Vyberte softcam zo zoznamu dostupných."
 msgid "Select a bouquet"
 msgstr "Vyberte prehľad"
 
-msgid "Select a connected HDD or USB device for the picons."
-msgstr "Vyberte pripojený HDD alebo USB pre pikony."
+msgid "Select a connected disk or SD card for the picons."
+msgstr "Vyberte pripojený disk alebo kartu SD pre pikony."
 
 msgid "Select a debug log file to view:"
 msgstr "Vyberte súbor denníka ladenia, ktorý sa má zobraziť:"
@@ -18283,9 +18381,6 @@ msgstr "Vyberte, ako rýchlo sa má parabola presúvať medzi družicami."
 msgid "Select how the arrow buttons 'UP', 'DOWN', 'LEFT' or 'RIGHT' will act during seek actions."
 msgstr "Vyberte, ako sa budú tlačidlá so šípkami („NAHOR“, „NADOL“, „DOĽAVA“ a „DOPRAVA“) správať počas vyhľadávania."
 
-msgid "Select how the descrambled data stream is processed. 'Automatic' uses asynchronous writes (lower CPU usage) with automatic fallback to synchronous if kernel AIO is not supported. 'Synchronous' forces blocking writes (stable, most compatible)."
-msgstr "Vyberte, ako sa spracuje tok dekódovaných údajov. Pri voľbe 'Automaticky' sú zápisy asynchrónne (menšie vyťaženie CPU) s automatickým návratom na synchrónne, ak nie je podporovaný kernel AIO. Pri voľbe 'Synchrónne' sa vynútia blokové zápisy (stabilné, najlepšia kompatibilita)."
-
 msgid "Select how the number buttons will act during seek actions."
 msgstr "Vyberte, ako sa budú počas vyhľadávania správať číselné tlačidlá."
 
@@ -18370,8 +18465,8 @@ msgstr "Vybrať poslednú prehliadanú stanicu"
 msgid "Select maintenance candidates"
 msgstr "Vybrať kandidátov na údržbu"
 
-msgid "Select movie"
-msgstr "Vyberte film"
+msgid "Select movie / Mark or unmark movie"
+msgstr "Vybrať film/označiť alebo odznačiť film"
 
 msgid "Select movie information or artwork for the receiver display. Small displays fall back to a text layout."
 msgstr "Vyberte informáciu o filme alebo obale/grafike pre displej prijímača. Menšie displeje zobrazia text."
@@ -18734,6 +18829,9 @@ msgstr "Vyberte umiestnenie, do ktorého na má uložiť nahrávka:"
 
 msgid "Select the location where the picon files will be installed."
 msgstr "Vyberte cieľové umiestnenie, kam sa nainštalujú súbory pikon."
+
+msgid "Select the lowest frequency these CPU cores may run at."
+msgstr "Vyberte najnižšiu frekvenciu jadier CPU, na ktorej môžu bežať."
 
 msgid "Select the lowest frequency these CPU cores may run at. This frequency is also used in standby."
 msgstr "Vyberte najnižšiu povolenú frekvenciu pre jadrá CPU. Tá sa použije aj pri pohotovostnom režime."
@@ -19912,6 +20010,9 @@ msgstr "Zobraziť informácie o CCcam"
 msgid "Show CI messages"
 msgstr "Zobraziť správy CI"
 
+msgid "Show CW notifications"
+msgstr "Zobraziť notifikácie pre CW"
+
 msgid "Show Capabilities"
 msgstr "Zobraziť schopnosti"
 
@@ -20631,6 +20732,9 @@ msgstr "Zobrazenie prehliadača pluginov. Tu môžete nastaviť nainštalované 
 msgid "Shows a QR code to open the online manual on your phone or PC"
 msgstr "Zobrazí sa QR kód na otvorenie online manuálu na vašom telefóne alebo PC"
 
+msgid "Shows a short message on screen when a descrambling key (CW) arrives too late or does not open the channel. The details are always written to the debug log."
+msgstr "Zobrazí krátku správu pri oneskorenom doručení dekódovacieho kľúča (CW), alebo ak sa kanál neotvorí. Podrobnosti sa zapíšu do záznamu pre ladenie."
+
 msgid "Shows available plugins. Here you can download and install them"
 msgstr "Zobrazenie dostupných pluginov. Tu ich môžete stiahnuť a nainštalovať"
 
@@ -21069,9 +21173,6 @@ msgstr "Jemný rock"
 msgid "Soft mount"
 msgstr "Mäkké pripojenie"
 
-msgid "SoftCSA"
-msgstr "SoftCSA"
-
 msgid "SoftCSA Settings"
 msgstr "Nastavenia SoftCSA"
 
@@ -21452,6 +21553,9 @@ msgstr "Spustiť offline dekódovanie"
 
 msgid "Start or Stop service"
 msgstr "Spustiť alebo zastaviť službu"
+
+msgid "Start or end multi selection"
+msgstr "Spustiť alebo ukončiť viacnásobný výber"
 
 msgid "Start or stop the selected swap"
 msgstr "Spustiť alebo zastaviť vybraný swap"
@@ -22004,8 +22108,14 @@ msgstr "Nastavenie prepínania"
 msgid "Switch movie and file information"
 msgstr "Prepnúť informáciu o filme a súbore"
 
+msgid "Switch off HDMI sound when listening through an optical receiver."
+msgstr "Vypnúť zvuk HDMI počas počúvania cez optický prijímač."
+
 msgid "Switch off the TV to correct input"
 msgstr "Vypnúť TV kvôli korekcii vstupu"
+
+msgid "Switch the fan on at"
+msgstr ""
 
 msgid "Switch to 720p video"
 msgstr "Prepnúť na 720p video"
@@ -22090,9 +22200,6 @@ msgstr "Synchronizovať čas pomocou"
 
 msgid "Synchronize system time using transponder or Internet."
 msgstr "Synchronizácia systémového času pomocou transpondéra alebo internetu."
-
-msgid "Synchronous"
-msgstr "Synchrónne"
 
 msgid "Syrian Arab Republic"
 msgstr "Sýrska arabská republika"
@@ -22608,6 +22715,9 @@ msgstr "Celý film je v cieľovom umiestnení, ale niektoré zdrojové súbory s
 msgid "The continuation recording could not be identified safely. Both recordings have been kept and will not be merged."
 msgstr "Pokračovanie nahrávania nebolo možné bezpečne identifikovať. Obidve nahrávky boli zachované a nezlúčia sa."
 
+msgid "The control word received does not open this channel"
+msgstr "Prijatým kontrolným slovom sa neotvára tento kanál"
+
 msgid "The current time shift buffer is no longer available."
 msgstr "Aktuálna vyrovnávacia pamäť pre timeshift už nie je dostupná."
 
@@ -22653,6 +22763,10 @@ msgstr ""
 "Energetický časovač chce nastaviť %s %s na %s.\n"
 "\n"
 "Ak chcete pokračovať v používaní %s %s, stlačte OK."
+
+#, python-format
+msgid "The fan switches on when the SoC or the RAM reaches this temperature and off again %d °C below it."
+msgstr ""
 
 #, python-format
 msgid "The file '%s' has been changed. Do you want to discard the changes?"
@@ -22742,17 +22856,17 @@ msgstr "Pôvodné umiestnenie je neznáme. Použite voľbu Presunúť na výber 
 msgid "The panic channel was not found. Please select it again in Channel Selection Settings."
 msgstr "Nenašiel sa kanál pre prípad paniky. Vyberte ho ešte raz v nastaveniach pre výber kanála."
 
+msgid "The picon destination has too few free file entries (inodes). Select a smaller picon package or another storage device."
+msgstr "Cieľ pre pikony má príliš málo voľných dátových štruktúr pre súbory (inodes). Vyberte menší balík pikon alebo iné úložné zariadenie."
+
+msgid "The picon destination is read-only or does not have enough free space."
+msgstr "Cieľ pre pikonu je nastavený len na čítanie alebo nemá dostatok voľného miesta."
+
 msgid "The picon destination must be outside the existing picon directory."
 msgstr "Cieľové umiestnenie pikon musí byť mimo existujúceho priečinka pre pikony."
 
-msgid ""
-"The picon package could not be installed. Connect an HDD or USB device and select it as the picon install location in Plugin Browser settings. Check that the device is mounted and writable.\n"
-"\n"
-"Internal flash only allows small packages with up to 1,000 files and 10 MiB, with enough free space and file entries remaining."
-msgstr ""
-"Balíček pikon sa nepodarilo nainštalovať. Pripojte HDD alebo USB a vyberte ho ako miesto pre inštaláciu pikon, v nastaveniach prehliadača pluginov. Skontrolujte, že zariadenie je pripojené a je možné naň zapisovať.\n"
-"\n"
-"Interná pamäť flash umožňuje iba malé balíčky do 1000 súborov a 10 MiB, so zachovaním dostatočného voľného miesta a súborových položiek."
+msgid "The picon package could not be installed. Check the install location, free space and available file entries (inodes) on the image and the destination."
+msgstr "Balík pikon sa nedal nainštalovať. Skontrolujte umiestnenie, voľné miesto a dostupné dátové štruktúry pre súbory (inodes) v image a v cieli."
 
 #, python-format
 msgid "The picon path '%s' is not a directory."
@@ -22817,11 +22931,17 @@ msgstr "Kmeňový podradený priečinok v SPÚŠŤACOM súbore výrobcu nemožno
 msgid "The running Enigma2 version cannot safely save an active time shift buffer."
 msgstr "Spustená verzia systému Enigma2 nedokáže bezpečne ukladať vyrov. pamäť pre aktívny timeshift."
 
+msgid "The running image slot could not be identified. Nothing was flashed."
+msgstr "Nepodarilo sa identifikovať slot spusteného image. Flashovanie neprebehlo."
+
 msgid "The running system's file system cannot be checked."
 msgstr "Systém súborov spusteného systému nie je možné skontrolovať."
 
 msgid "The saved PIN was cleared."
 msgstr "Uložený PIN kód bol vymazaný."
+
+msgid "The selected MultiBoot slot is unavailable. Nothing was flashed."
+msgstr "Vybraný slot MultiBoot nie je dostupný. Flashovanie neprebehlo."
 
 msgid ""
 "The selected channel doesn't support VPS for manually programmed timers!\n"
@@ -23968,9 +24088,6 @@ msgstr "Zapnúť kontrolnú LED"
 msgid "Turn on the power LED"
 msgstr "Zapnúť LED napájania"
 
-msgid "Turn the software descrambling of CSA-ALT services on or off."
-msgstr "Zapnúť alebo vypnúť softvérové dešifrovanie služieb CSA-ALT."
-
 msgid "Turning step size"
 msgstr "Veľkosť kroku otáčania"
 
@@ -24106,6 +24223,10 @@ msgstr "Ukrajina"
 msgid "Ukrainian"
 msgstr "ukrajinčina"
 
+#, python-format
+msgid "Unable to access '%s'."
+msgstr "Nemožno pristupovať k '%s'."
+
 msgid "Unable to access the script directory."
 msgstr "Nie je možný prístup k priečinka pre skripty."
 
@@ -24203,9 +24324,6 @@ msgstr "Nemožno aktualizovať vyrovnávaciu pamäť pre timeshift."
 #, python-format
 msgid "Unable to validate the Unicable position for LNB %d: %s!"
 msgstr "Nemožno overiť pozíciu Unicable pre LNB %d: %s!"
-
-msgid "Unable to write the time shift event information."
-msgstr "Nemožno zapísať informáciu o udalosti timeshiftu."
 
 msgid "Unassigned / pending recordings"
 msgstr "Nepridelené/čakajúce nahrávky"
@@ -25310,6 +25428,9 @@ msgstr "Čaká sa na IP adresu..."
 msgid "Waiting for partition"
 msgstr "Čaká sa na partíciu"
 
+msgid "Waiting for recording to stop..."
+msgstr "Čaká sa na zastavenie nahrávky..."
+
 msgid "Wake from Shutdown allowed"
 msgstr "Prebudenie zo stavu vypnutia je povolené"
 
@@ -25733,6 +25854,9 @@ msgstr "Ak povolené, toto nastavenie má väčšiu váhu ako 'Preferovaný tune
 
 msgid "When enabled, time shift starts automatically in background after the selected time."
 msgstr "Ak je povolené, timeshift sa automaticky spustí na pozadí po vybranom čase."
+
+msgid "When enabled, turn on the software descrambling of CSA-ALT services. Takes effect with the next channel switch."
+msgstr "Ak je povolené, zapne sa SW dešifrovanie služieb CSA-ALT. Prejaví sa to pri ďalšom prepnutí kanála."
 
 msgid "When enabled, unused time shift buffers are deleted when changing services. When disabled, the buffers are managed as normal. Keeping temporary buffers does not create permanent recordings. Saved recordings are not affected."
 msgstr "Ak je povolené, tak sa pri zmene stanice/služby vymažú nepoužité vyrov. pamäte pre timeshift. Ak je vypnuté, budú sa pamäte spravovať bežným spôsobom. Zachovaním dočasných vyrovnávacích pamätí nevznikajú trvalé nahrávky. Uložené nahrávky zostanú neporušené."
@@ -26950,6 +27074,73 @@ msgstr "áno (zachovať zdroje)"
 
 msgid "®"
 msgstr "®"
+
+#, python-format
+#~ msgid "%d movies selected"
+#~ msgstr "Počet vybraných filmov: %d"
+
+#~ msgid "Compensates for descrambling keys (CW) that arrive too late by delaying playback. 'Automatic' starts at a tenth of a second and raises the delay when a key came too late, up to five seconds. A fixed value delays every channel switch by that much instead. Takes effect with the next channel switch."
+#~ msgstr "Oddialením prehrávania sa vykompenzujú neskoro doručené dekódovacie kľúče (CW). Voľba 'Automaticky' začína na desatine sekundy a oneskorenie sa zvyšuje, ak kľúč dorazil neskoro, až na päť sekúnd. Fixnou hodnotou sa každé prepnutie kanála oneskorí o daný čas. Prejaví sa to pri ďalšom prepnutí."
+
+#~ msgid "No movies found. Select files and folders from View to see unscanned recordings."
+#~ msgstr "Nenašli sa žiadne filmy. Vyberte súbory a priečinky zo zobrazenia, ak chcete vidieť neskenované nahrávky."
+
+#~ msgid "Refresh library"
+#~ msgstr "Obnoviť knižnicu"
+
+#~ msgid "Unable to write the time shift event information."
+#~ msgstr "Nemožno zapísať informáciu o udalosti timeshiftu."
+
+#~ msgid "Aggressive"
+#~ msgstr "Agresívne"
+
+#~ msgid "Back"
+#~ msgstr "Späť"
+
+#~ msgid "Decoder release strategy"
+#~ msgstr "Stratégia uvoľnenia dekodéra"
+
+#~ msgid "Decoder start timeout"
+#~ msgstr "Časový limit pre spustenie dekodéra"
+
+#~ msgid "Enable SoftCSA"
+#~ msgstr "Povoliť SoftCSA"
+
+#~ msgid "How to release the hardware decoder when switching to software descrambling. 'Quick' releases immediately (faster zapping). 'Normal' performs a clean shutdown first (more stable on some boxes). 'Aggressive' performs a full descrambler reset between encrypted channels."
+#~ msgstr "Spôsob uvoľnenia hardvérového dekodéra pri prepnutí na softvérové dekódovanie. Voľbou 'Rýchlo' dôjde k okamžitému uvoľneniu (rýchlejšie prepínanie). Voľba 'Normálne' vykoná najskôr čisté vypnutie (stabilnejšie pri niektorých prijímačoch). Voľba 'Agresívne' vykoná úplný reset súčasti na dekódovanie medzi kódovanými kanálmi."
+
+#~ msgid "Maximum time to wait for the first descrambling key (CW) before starting the decoder. 'Disabled' starts the decoder immediately without waiting."
+#~ msgstr "Max. čas čakania na prvý dekódovací kľúč (CW) pred spustením dekodéra. Voľbou 'Vypnuté' spustíte dekodér ihneď, bez čakania."
+
+#~ msgid "Select how the descrambled data stream is processed. 'Automatic' uses asynchronous writes (lower CPU usage) with automatic fallback to synchronous if kernel AIO is not supported. 'Synchronous' forces blocking writes (stable, most compatible)."
+#~ msgstr "Vyberte, ako sa spracuje tok dekódovaných údajov. Pri voľbe 'Automaticky' sú zápisy asynchrónne (menšie vyťaženie CPU) s automatickým návratom na synchrónne, ak nie je podporovaný kernel AIO. Pri voľbe 'Synchrónne' sa vynútia blokové zápisy (stabilné, najlepšia kompatibilita)."
+
+#~ msgid "Select movie"
+#~ msgstr "Vyberte film"
+
+#~ msgid "Synchronous"
+#~ msgstr "Synchrónne"
+
+#~ msgid "When enabled, turn on the software descrambling of CSA-ALT services."
+#~ msgstr "Ak je povolené, zapne sa softvérové dešifrovanie služieb CSA-ALT."
+
+#~ msgid "Select a connected HDD or USB device for the picons."
+#~ msgstr "Vyberte pripojený HDD alebo USB pre pikony."
+
+#~ msgid "SoftCSA"
+#~ msgstr "SoftCSA"
+
+#~ msgid ""
+#~ "The picon package could not be installed. Connect an HDD or USB device and select it as the picon install location in Plugin Browser settings. Check that the device is mounted and writable.\n"
+#~ "\n"
+#~ "Internal flash only allows small packages with up to 1,000 files and 10 MiB, with enough free space and file entries remaining."
+#~ msgstr ""
+#~ "Balíček pikon sa nepodarilo nainštalovať. Pripojte HDD alebo USB a vyberte ho ako miesto pre inštaláciu pikon, v nastaveniach prehliadača pluginov. Skontrolujte, že zariadenie je pripojené a je možné naň zapisovať.\n"
+#~ "\n"
+#~ "Interná pamäť flash umožňuje iba malé balíčky do 1000 súborov a 10 MiB, so zachovaním dostatočného voľného miesta a súborových položiek."
+
+#~ msgid "Turn the software descrambling of CSA-ALT services on or off."
+#~ msgstr "Zapnúť alebo vypnúť softvérové dešifrovanie služieb CSA-ALT."
 
 #, python-format
 #~ msgid "%d minutes"

@@ -9,8 +9,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: OpenATV Enigma2\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-27 22:08+0000\n"
-"PO-Revision-Date: 2026-11-28 06:08+0000\n"
+"POT-Creation-Date: 2026-12-19 20:45+0000\n"
+"PO-Revision-Date: 2026-12-16 10:55+0000\n"
 "Last-Translator: Milan Koljanin <milan58@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Croatian <https://hosted.weblate.org/projects/openatv/enigma2-7-0-po/hr/>\n"
 "Language: hr\n"
@@ -18,7 +18,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
-"X-Generator: Weblate 2026.12.dev0\n"
+"X-Generator: Weblate 2027.1.0.dev0\n"
 
 msgid ""
 "\n"
@@ -337,12 +337,15 @@ msgid "%d min recorded"
 msgstr "%d min snimljeno"
 
 #, python-format
-msgid "%d movies"
-msgstr "%d filmova"
+msgid "%d movie selected"
+msgid_plural "%d movies selected"
+msgstr[0] ""
+msgstr[1] ""
+msgstr[2] ""
 
 #, python-format
-msgid "%d movies selected"
-msgstr "%d odabrano filmova"
+msgid "%d movies"
+msgstr "%d filmova"
 
 #, python-format
 msgid "%d ms"
@@ -370,6 +373,10 @@ msgstr "%d od %d kanala sadržavalo je DAB+ zajedno"
 #, python-format
 msgid "%d of %d feeds completed"
 msgstr "%d od %d feedova dovršeno"
+
+#, python-format
+msgid "%d of %d selected movies are being recorded."
+msgstr "%d od %d odabranih filmova se snima."
 
 #, python-format
 msgid "%d package found."
@@ -547,6 +554,10 @@ msgstr "%s (pohranjeno u predmemoriji)"
 #, python-format
 msgid "%s (motor)"
 msgstr "%s (motor)"
+
+#, python-format
+msgid "%s (second attempt)"
+msgstr "%s (drugi pokušaj)"
 
 #, python-format
 msgid "%s - Setup"
@@ -1019,6 +1030,12 @@ msgstr "Dovršeni zadatak će postaviti vaš %s %s u stanje pripravnosti. Učini
 #, python-format
 msgid "A completed task wants to shut down your %s %s. Shutdown now?"
 msgstr "Dovršeni zadatak će isključiti vaš %s %s. Isključuje se sada?"
+
+msgid "A control word arrived too late, playback cannot be delayed further"
+msgstr "Kontrolna riječ je stigla prekasno, reprodukciju se više ne može odgoditi"
+
+msgid "A control word arrived too late, playback is now delayed further"
+msgstr "Kontrolna riječ je stigla prekasno, reprodukcija je sada dodatno odgođena"
 
 #, python-format
 msgid "A crash log was %s created in '%s'"
@@ -1692,9 +1709,6 @@ msgstr "Dobna granica"
 
 msgid "Aggregate data only"
 msgstr "Samo zbirni podaci"
-
-msgid "Aggressive"
-msgstr "Agresivan"
 
 msgid "Akan"
 msgstr "Akan"
@@ -2421,6 +2435,9 @@ msgstr "Automatsko Skeniranje"
 msgid "Automatic Service Searching"
 msgstr "Automatska Pretraga Kanala"
 
+msgid "Automatic frequency correction"
+msgstr "Automatska ispravka frekvencije"
+
 msgid "Automatic gain"
 msgstr "Automatsko pojačanje"
 
@@ -2527,8 +2544,8 @@ msgstr "PLAVI prekidač: PLAVI/PLAVI(dugo)"
 msgid "BSSID"
 msgstr "BSSID"
 
-msgid "Back"
-msgstr "Nazad"
+msgid "Back / Clear movie selection"
+msgstr "Natrag / Očisti odabir filma"
 
 msgid "Back USB"
 msgstr "Zadnji USB"
@@ -2775,6 +2792,9 @@ msgstr "Crna Lista"
 
 msgid "Blank screen"
 msgstr "Prazan ekran"
+
+msgid "Blink the power LED while recording"
+msgstr "Treperenje LED lampica za napajanje dok snima"
 
 msgid "Blinking REC"
 msgstr "Trepčući SNIM"
@@ -3220,6 +3240,9 @@ msgstr "CPU brzina/jezgre"
 msgid "CPU temperature"
 msgstr "CPU temperatura"
 
+msgid "CW delay compensation"
+msgstr "CW kompenzacija kašnjenja"
+
 msgid "CaID: "
 msgstr "CaID: "
 
@@ -3641,6 +3664,10 @@ msgstr "Promjenjeno"
 
 msgid "Channel"
 msgstr "Kanal"
+
+#, python-format
+msgid "Channel %d is not a valid channel!"
+msgstr "Kanal %d nije validan kanal!"
 
 msgid "Channel +/- button mode"
 msgstr "Način dugmeta Kanal+/-"
@@ -5021,6 +5048,9 @@ msgstr "Nije moguće snimiti zbog nevažeće usluge:%s"
 msgid "Could not save configuration file %s!"
 msgstr "Nije moguće spremiti konfiguracijsku datoteku %s!"
 
+msgid "Could not save the channel list. Check the free space in internal storage."
+msgstr "Nije moguće spremiti popis kanala. Provjeri slobodan prostor u internom spremištu."
+
 msgid ""
 "Could not verify the saved Wi-Fi network.\n"
 "\n"
@@ -5263,6 +5293,10 @@ msgstr "Trenutna CPU Frekvencija jezgre 0 i 1: %s MHz"
 msgid "Current CPU Frequency other cores: %s MHz"
 msgstr "Trenutna CPU frekvencija ostalih jezgri: %s MHz"
 
+#, python-format
+msgid "Current CPU frequency: %s MHz"
+msgstr "Trenutna brzina procesora: %s MHz"
+
 msgid "Current CPU speed"
 msgstr "Trenutna brzina CPU"
 
@@ -5306,6 +5340,9 @@ msgstr "Trenutni direktorij (%s)"
 
 msgid "Current folder and subfolders"
 msgstr "Trenutna mapa i podmape"
+
+msgid "Current image (/)"
+msgstr "Trenutna slika (/)"
 
 msgid "Current installed"
 msgstr "Trenutno instalirano"
@@ -5513,6 +5550,9 @@ msgstr ""
 "NE ISKLJUČUJ UREĐAJ TOKOM AŽURIRANJA!\n"
 "Ažuriraj sad?"
 
+msgid "DTS Digital Surround (DTS Core)"
+msgstr "DTS digitalni surround (DTS jezgra)"
+
 msgid "DTS HD downmix"
 msgstr "DTS HD downmix"
 
@@ -5640,8 +5680,16 @@ msgid "Date/time input"
 msgstr "Datum/vrijeme ulaz"
 
 #, python-format
+msgid "Date: %s   Author & Commit: %s"
+msgstr "Datum: %s   Autor & Objavio: %s"
+
+#, python-format
 msgid "Date: %s   Author: %s"
 msgstr "Datum: %s   Autor: %s"
+
+#, python-format
+msgid "Date: %s   Author: %s   Commit by: %s"
+msgstr "Datum: %s Autor: %s Objava od: %s"
 
 msgid "Day Date Month Year"
 msgstr "Dan Datum Mjesec Godina"
@@ -5701,14 +5749,8 @@ msgstr "Evidencija otklanjanja grešaka"
 msgid "Debug log time format *"
 msgstr "Format vremena otklanjanja grešaka *"
 
-msgid "Decoder release strategy"
-msgstr "Strategija izlaska dekodera"
-
 msgid "Decoder start delay"
 msgstr "Kašnjenje pokretanja dekodera"
-
-msgid "Decoder start timeout"
-msgstr "Isteklo vrijeme pokretanja dekodera"
 
 msgid "Decryption & Parental Control"
 msgstr "Emu & Roditeljska Kontrola"
@@ -5917,6 +5959,9 @@ msgstr "Kašnjenje:"
 msgid "Delay: %s"
 msgstr "Kašnjenje: %s"
 
+msgid "Delays playback so that late descrambling keys (CWs) do not cause dropouts. 'Automatic' increases the delay when needed; a fixed value sets the starting point. Applies from the next channel change."
+msgstr ""
+
 msgid "Delete"
 msgstr "Obriši"
 
@@ -6019,6 +6064,9 @@ msgstr "Izbriši log"
 
 msgid "Delete only highlighted file"
 msgstr "Brisanje samo istaknute datoteke"
+
+msgid "Delete only movies not being recorded"
+msgstr "Obriši samo filmove koji se ne snimaju"
 
 msgid "Delete play list entry"
 msgstr "Brisanje unosa popisa za reprodukciju"
@@ -6206,6 +6254,9 @@ msgstr "Ime uređaja:"
 
 msgid "Device number"
 msgstr "Broj uređaja"
+
+msgid "Device tree"
+msgstr "Stablo uređaja"
 
 #, python-format
 msgid "Device: %s"
@@ -7292,6 +7343,9 @@ msgstr "Omogući automatski shares"
 msgid "Enable autorefresh templates."
 msgstr "Omogućite predloške automatskog osvežavanja."
 
+msgid "Enable blinking of the power LED during recordings."
+msgstr "Omogući treptanje LED lampice za napajanje tijekom snimanja."
+
 msgid "Enable blinking rec symbol on the LCD Display in Standby."
 msgstr "Omogućite trepćući simbol za snimanje na LCD zaslonu u stanju pripravnosti."
 
@@ -7327,6 +7381,9 @@ msgstr "Omogući dnevnik otklanjanja pogrešaka *"
 
 msgid "Enable digital downmix"
 msgstr "Omogući digital downmix"
+
+msgid "Enable dmxcsa"
+msgstr "Omogući dmxcsa"
 
 msgid "Enable extended cut file support"
 msgstr "Omogući podršku za proširene datoteke rezanja"
@@ -8205,6 +8262,9 @@ msgstr "Izlaz iz Zapovjednika Datoteka"
 msgid "Exit Movie Selection"
 msgstr "Izlaz iz Izbora Filmova"
 
+msgid "Exit Movie Selection / Clear movie selection"
+msgstr "Izađi iz odabira filma / Očisti odabir filma"
+
 msgid "Exit Quad Channel Selection"
 msgstr "Izlaz iz odabira četverokanalnih kanala"
 
@@ -8486,6 +8546,10 @@ msgstr "Obitelj"
 #, python-format
 msgid "Fan %d"
 msgstr "Ventilator %d"
+
+#, python-format
+msgid "Fan: %s"
+msgstr ""
 
 msgid "Fantasy"
 msgstr "Fantazija"
@@ -9479,6 +9543,9 @@ msgstr "HDMI HDR Vrsta"
 msgid "HDMI Recording Settings"
 msgstr "HDMI Postavke Snimanja"
 
+msgid "HDMI audio output"
+msgstr "HDMI audio izlaz"
+
 msgid "HDMI color depth"
 msgstr "HDMI dubina boje"
 
@@ -9856,9 +9923,6 @@ msgstr "Sat Minute"
 
 msgid "Hours Minutes Seconds"
 msgstr "Sat Minute Sekunde"
-
-msgid "How to release the hardware decoder when switching to software descrambling. 'Quick' releases immediately (faster zapping). 'Normal' performs a clean shutdown first (more stable on some boxes). 'Aggressive' performs a full descrambler reset between encrypted channels."
-msgstr "Kako osloboditi hardverski dekoder prilikom prelaska na softversko dešifriranje. 'Brzo' oslobađa odmah (brže prebacivanje kanala). 'Normalno' prvo izvodi uredno gašenje (stabilnije na nekim uređajima). 'Agresivno' izvršava potpuno resetiranje dešifratora između šifriranih kanala."
 
 msgid "Http(s) stream start delay"
 msgstr "Kašnjenje početka http strima"
@@ -10558,6 +10622,9 @@ msgstr "Samo unutrašnji disk"
 msgid "Internal flash"
 msgstr "Unutarnji Flash"
 
+msgid "Internal flash allows up to 8,000 files and 10 MiB per picon package. Select a disk or SD card in Plugin Browser settings for larger packages."
+msgstr "Interna flash memorija omogućuje do 8.000 datoteka i 10 MiB po picon paketu. Za veće pakete odaberite disk ili SD karticu u postavkama Plugin Browser-a."
+
 msgid "Internal flash only allows small picon packages."
 msgstr "Interna memorija flash dopušta samo male pikon pakete."
 
@@ -11106,6 +11173,12 @@ msgstr "Latvian"
 
 msgid "Layout And Fonts"
 msgstr "Raspored i fontovi"
+
+msgid "Learn the USB tuner's frequency offset from a stable DAB+ signal and apply it the next time the tuner starts. Disable this to use a manual offset."
+msgstr "Nauči pomak frekvencije USB tunera iz stabilnog DAB+ signala i primijeni ga sljedeći put kad se tuner pokrene. Isključi ovo da bi koristio ručni pomak."
+
+msgid "Learned frequency correction"
+msgstr "Naučena korekcija frekvencije"
 
 msgid "Leave"
 msgstr "Napuštate"
@@ -11804,6 +11877,9 @@ msgstr "Maks. dole -"
 msgid "Maxdown: "
 msgstr "Maks. dole: "
 
+msgid "Maximum CPU frequency"
+msgstr "Maksimalna frekvencija CPU-a"
+
 #, python-format
 msgid "Maximum minutes to jump %d!"
 msgstr "Maksimim minuta za preskakanje %d!"
@@ -11816,9 +11892,6 @@ msgstr "Maksimalni broj dana u EPG"
 
 msgid "Maximum space used (MB)"
 msgstr "Maksimalno iskorišćen prostor (MB)"
-
-msgid "Maximum time to wait for the first descrambling key (CW) before starting the decoder. 'Disabled' starts the decoder immediately without waiting."
-msgstr "Maksimalno vrijeme čekanja na prvi ključ za dešifriranje (CW) prije pokretanja dekodera. 'Onemogućeno' pokreće dekoder odmah bez čekanja."
 
 msgid "Mayotte"
 msgstr "Mayotte"
@@ -11979,6 +12052,9 @@ msgstr "MiniTV i PiP"
 
 msgid "MiniTV with OSD"
 msgstr "MiniTV sa OSD"
+
+msgid "Minimum CPU frequency"
+msgstr "Minimalna frekvencija CPU-a"
 
 #, python-format
 msgid "Minimum age %d years"
@@ -12624,6 +12700,9 @@ msgstr "Multimedijalni Paketi"
 msgid "Multiple service support"
 msgstr "Podrška za više kanala"
 
+msgid "Multiple transponders"
+msgstr "Više transpondera"
+
 msgid "Multisat"
 msgstr "Više satelita"
 
@@ -13243,8 +13322,11 @@ msgstr "Nisu pronađeni odgovarajući nazivi mjesta"
 msgid "No movie description is available to create an EIT file."
 msgstr "Nema dostupnog opisa filma za kreiranje EIT datoteke."
 
-msgid "No movies found. Select files and folders from View to see unscanned recordings."
-msgstr "Nema pronađenih filmova. Odaberi datoteke i mape iz Prikaza da vidiš ne-skenirane snimke."
+msgid "No movies found."
+msgstr ""
+
+msgid "No movies found. Scan them in the movie database plugin."
+msgstr ""
 
 msgid "No network adapters enabled/available!"
 msgstr "Mrežna veza nije dostupna!"
@@ -13296,6 +13378,9 @@ msgstr "Nema stanja pripravnosti"
 
 msgid "No storage or hard disks detected."
 msgstr "Nije otkriven prostor za pohranu ili tvrdi diskovi."
+
+msgid "No suitable MultiBoot slots are available for flashing."
+msgstr "Nema dostupnih MultiBoot utora za flashanje."
 
 msgid "No suitable backup locations found!"
 msgstr "Nije pronađena lokacija rezervne kopije!"
@@ -13509,6 +13594,9 @@ msgstr "Nema dovoljno prostora na disku. Oslobodite malo prostora na disku i pok
 msgid "Not enough free space for this swap file."
 msgstr "Nema dovoljno slobodnog prostora za ovu zamjensku datoteku."
 
+msgid "Not enough free space to install the channel list. Please free up space and try again."
+msgstr "Nema dovoljno slobodnog prostora za instalaciju popisa kanala. Molimo oslobodi prostor i pokušaj ponovo."
+
 msgid "Not found"
 msgstr "Nije pronađeno"
 
@@ -13529,6 +13617,9 @@ msgstr "Nije postavljeno"
 
 msgid "Not tested:"
 msgstr "Nije testirano:"
+
+msgid "Not yet measured"
+msgstr "Još nije izmjereno"
 
 msgid "Nothing"
 msgstr "Ništa"
@@ -13983,6 +14074,9 @@ msgstr "Otvorite menu za sortiranje datoteka"
 
 msgid "Open selected movie or series"
 msgstr "Otvori odabrani film ili seriju"
+
+msgid "Open selected movie or series / Mark or unmark movie"
+msgstr "Otvori odabrani film ili seriju / Označi ili ukloni oznaku filma"
 
 msgid "Open service list and select next service"
 msgstr "Otvorite listu servisa i izaberite sljedeći servis"
@@ -15519,7 +15613,7 @@ msgstr "Profil: Lokalni prijemnik"
 msgid "Program '%s' needs to be installed to perform this action. Do you want to install the '%s' package to install the program?"
 msgstr "Potrebno je instalirati program '%s' da bi se izvršila ova radnja. Želite li da instalirate '%s' peket da bi instalirali program?"
 
-msgid "Programme type (PTY)"
+msgid "Program type (PTY)"
 msgstr "Vrsta programa (PTY)"
 
 msgid "Programmlisten History"
@@ -16212,9 +16306,6 @@ msgstr "Osvježi informacije o statusu ZeroTier-a"
 msgid "Refresh every"
 msgstr "Osvježi svakih"
 
-msgid "Refresh library"
-msgstr "Osvježi biblioteku"
-
 msgid "Refresh list of RTL-SDR USB tuners"
 msgstr "Osvježi popis RTL-SDR USB tuner-a"
 
@@ -16295,6 +16386,9 @@ msgstr "Ponovno učitavanje crnih lista"
 
 msgid "Reload the skin without restarting the GUI when switching skins."
 msgstr "Ponovo učitaj skin bez ponovnog pokretanja sučelja prilikom promjene skina."
+
+msgid "Reload view"
+msgstr ""
 
 msgid "Reloading EPG Cache..."
 msgstr "Ponovno učitavanje EPG keša..."
@@ -16622,6 +16716,10 @@ msgstr ""
 
 msgid "Replace the static radio background with pictures transmitted by the current DAB+ station."
 msgstr "Zamijeni statičnu radio pozadinu slikama koje prenosi trenutna DAB+ stanica."
+
+#, python-format
+msgid "Repository: %s"
+msgstr "Spremište: %s"
 
 msgid "Require a PIN code before resetting the receiver configuration."
 msgstr "Za resetiranje postavki prijemnika potrebno je unijeti PIN kod."
@@ -18070,8 +18168,8 @@ msgstr "Odaberi Softcam sa dostupnog spiska."
 msgid "Select a bouquet"
 msgstr "Odaberi buket"
 
-msgid "Select a connected HDD or USB device for the picons."
-msgstr "Odaberi povezani HDD ili USB uređaj za pikone."
+msgid "Select a connected disk or SD card for the picons."
+msgstr "Odaberi povezani disk ili SD karticu za pikone."
 
 msgid "Select a debug log file to view:"
 msgstr "Odaberi datoteku log otklanjanja grešaka za pregled:"
@@ -18280,9 +18378,6 @@ msgstr "Odaberi koliko brzo bi antena trebala da se kreće između satelita."
 msgid "Select how the arrow buttons 'UP', 'DOWN', 'LEFT' or 'RIGHT' will act during seek actions."
 msgstr "Odaberite kako će tipke sa strelicama 'GORE', 'DOLJE', 'LIJEVO' ili 'DESNO' djelovati tijekom traženja."
 
-msgid "Select how the descrambled data stream is processed. 'Automatic' uses asynchronous writes (lower CPU usage) with automatic fallback to synchronous if kernel AIO is not supported. 'Synchronous' forces blocking writes (stable, most compatible)."
-msgstr "Odaberite kako se procesira dešifrirani podatkovni stream. 'Automatski' koristi asinhrone zapise (manja upotreba CPU-a) s automatskim prelaskom na sinhrone ako kernel AIO nije podržan. 'Sinhroni' prisiljava blokirajuće zapise (stabilno, najkompatibilnije)."
-
 msgid "Select how the number buttons will act during seek actions."
 msgstr "Odaberi kako će se numerička dugmad ponašati tokom pretraživanja."
 
@@ -18367,8 +18462,8 @@ msgstr "Odaberi posljednju pregledanu uslugu"
 msgid "Select maintenance candidates"
 msgstr "Odaberi kandidate za održavanje"
 
-msgid "Select movie"
-msgstr "Odaberi film"
+msgid "Select movie / Mark or unmark movie"
+msgstr "Odaberi film / Označi ili opozovi označavanje filma"
 
 msgid "Select movie information or artwork for the receiver display. Small displays fall back to a text layout."
 msgstr "Odaberite informacije o filmu ili umjetnički materijal za prikaz primatelja. Mali zasloni prelaze na tekstualni izgled."
@@ -18731,6 +18826,9 @@ msgstr "Odaberi lokaciju na kojoj će biti spremljen snimak:"
 
 msgid "Select the location where the picon files will be installed."
 msgstr "Odaberi lokaciju na kojoj će biti instalirane pikonske datoteke."
+
+msgid "Select the lowest frequency these CPU cores may run at."
+msgstr "Odaberi najnižu frekvenciju na kojoj ove CPU jezgre mogu raditi."
 
 msgid "Select the lowest frequency these CPU cores may run at. This frequency is also used in standby."
 msgstr "Odaberi najnižu frekvenciju na kojoj ovi CPU jezgre mogu raditi. Ova se frekvencija također koristi u stanju mirovanja."
@@ -19909,6 +20007,9 @@ msgstr "Pokaži info o CCcam"
 msgid "Show CI messages"
 msgstr "Pokaži CI poruku"
 
+msgid "Show CW notifications"
+msgstr "Prikaži CW obavijesti"
+
 msgid "Show Capabilities"
 msgstr "Prikaži mogućnosti"
 
@@ -20628,6 +20729,9 @@ msgstr "Pokaži Plugin Pregledač. Ovdje možete podesiti instalirani Plugin"
 msgid "Shows a QR code to open the online manual on your phone or PC"
 msgstr "Prikazuje QR kod za otvaranje online uputa na tvom telefonu ili računalu"
 
+msgid "Shows a short message on screen when a descrambling key (CW) arrives too late or does not open the channel. The details are always written to the debug log."
+msgstr "Prikazuje kratku poruku na ekranu kada ključ za dešifriranje (CW) stigne prekasno ili ne otvori kanal. Detalji se uvijek zapisuju u debug zapis."
+
 msgid "Shows available plugins. Here you can download and install them"
 msgstr "Pokaži dostupne plugine. Ovdje ih možete preuzeti i instalirati"
 
@@ -21066,9 +21170,6 @@ msgstr "Mekani Rok"
 msgid "Soft mount"
 msgstr "Meka montaža"
 
-msgid "SoftCSA"
-msgstr "SoftCSA"
-
 msgid "SoftCSA Settings"
 msgstr "Postavke SoftCSA"
 
@@ -21449,6 +21550,9 @@ msgstr "Započni dešifrovanje van mreže"
 
 msgid "Start or Stop service"
 msgstr "Pokreni ili Zaustavi servis"
+
+msgid "Start or end multi selection"
+msgstr "Započni ili završi višestruki odabir"
 
 msgid "Start or stop the selected swap"
 msgstr "Pokreni ili zaustavi odabranu razmjenu"
@@ -22001,8 +22105,14 @@ msgstr "Konfig zamjene"
 msgid "Switch movie and file information"
 msgstr "Promijeni informacije o filmu i datoteci"
 
+msgid "Switch off HDMI sound when listening through an optical receiver."
+msgstr "Isključi HDMI zvuk kad slušaš preko optičkog prijemnika."
+
 msgid "Switch off the TV to correct input"
 msgstr "Isključi TV radi ispravljanja ulaza"
+
+msgid "Switch the fan on at"
+msgstr ""
 
 msgid "Switch to 720p video"
 msgstr "Prebaci na 720p video"
@@ -22087,9 +22197,6 @@ msgstr "Vreme sinhronizacije koristi se"
 
 msgid "Synchronize system time using transponder or Internet."
 msgstr "Sinhronizujte sistemsko vrijeme koristeći transponder ili Internet."
-
-msgid "Synchronous"
-msgstr "Istovremeno"
 
 msgid "Syrian Arab Republic"
 msgstr "Syrian Arab Republic"
@@ -22605,6 +22712,9 @@ msgstr "Cijeli film je na odredištu, ali neke izvorne datoteke nisu se mogle uk
 msgid "The continuation recording could not be identified safely. Both recordings have been kept and will not be merged."
 msgstr "Nije se moglo sigurno identificirati nastavak snimke. Obje snimke su sačuvane i neće se spajati."
 
+msgid "The control word received does not open this channel"
+msgstr "Primljena kontrolna riječ ne otvara ovaj kanal"
+
 msgid "The current time shift buffer is no longer available."
 msgstr "Trenutni međuspremnik za pomak vremena više nije dostupan."
 
@@ -22650,6 +22760,10 @@ msgstr ""
 "Mjerač vremena energije želi postaviti %s %s na %s.\n"
 "\n"
 "Pritisnite OK za nastavak korištenja %s %s."
+
+#, python-format
+msgid "The fan switches on when the SoC or the RAM reaches this temperature and off again %d °C below it."
+msgstr ""
 
 #, python-format
 msgid "The file '%s' has been changed. Do you want to discard the changes?"
@@ -22739,17 +22853,17 @@ msgstr "Izvorna lokacija nije poznata. Upotrijebi Premjesti da odabereš odredi�
 msgid "The panic channel was not found. Please select it again in Channel Selection Settings."
 msgstr "Kanal za paniku nije pronađen. Molimo te odaberi ga ponovno u postavkama odabira kanala."
 
+msgid "The picon destination has too few free file entries (inodes). Select a smaller picon package or another storage device."
+msgstr "Odredište pikon-a ima premalo slobodnih unosa datoteka (inode). Odaberite manji pikon paket ili drugi uređaj za pohranu."
+
+msgid "The picon destination is read-only or does not have enough free space."
+msgstr "Odredište pikona je samo za čitanje ili nema dovoljno slobodnog prostora."
+
 msgid "The picon destination must be outside the existing picon directory."
 msgstr "Odredište picona mora biti izvan postojeće picon mape."
 
-msgid ""
-"The picon package could not be installed. Connect an HDD or USB device and select it as the picon install location in Plugin Browser settings. Check that the device is mounted and writable.\n"
-"\n"
-"Internal flash only allows small packages with up to 1,000 files and 10 MiB, with enough free space and file entries remaining."
-msgstr ""
-"Paket picon nije se mogao instalirati. Poveži HDD ili USB uređaj i odaberi ga kao lokaciju za instalaciju picona u postavkama Plugin Browsera. Provjeri je li uređaj montiran i može li se pisati na njega.\n"
-"\n"
-"Interna flash memorija dopušta samo male pakete s do 1.000 datoteka i 10 MiB, s dovoljno slobodnog prostora i preostalih unosa datoteka."
+msgid "The picon package could not be installed. Check the install location, free space and available file entries (inodes) on the image and the destination."
+msgstr "Paket pikona se nije mogao instalirati. Provjeri lokaciju instalacije, slobodan prostor i dostupne datotečne unose (inode) na slici i odredištu."
 
 #, python-format
 msgid "The picon path '%s' is not a directory."
@@ -22814,11 +22928,17 @@ msgstr "Glavni poddirektorij u STARTUP datoteci proizvođača ne može se sigurn
 msgid "The running Enigma2 version cannot safely save an active time shift buffer."
 msgstr "Trenutna verzija Enigma2 ne može sigurno spremiti aktivni buffer vremenskog pomaka."
 
+msgid "The running image slot could not be identified. Nothing was flashed."
+msgstr "Trenutni prozor slike nije se mogao identificirati. Ništa nije prikazano."
+
 msgid "The running system's file system cannot be checked."
 msgstr "Datotečni sustav pokrenutog sustava ne može se provjeriti."
 
 msgid "The saved PIN was cleared."
 msgstr "Spremljeni PIN je izbrisan."
+
+msgid "The selected MultiBoot slot is unavailable. Nothing was flashed."
+msgstr "Odabrani MultiBoot utor nije dostupan. Ništa nije flashano."
 
 msgid ""
 "The selected channel doesn't support VPS for manually programmed timers!\n"
@@ -23965,9 +24085,6 @@ msgstr "Uključivanje kontrolnog LED"
 msgid "Turn on the power LED"
 msgstr "Uključivanje LED napajanja"
 
-msgid "Turn the software descrambling of CSA-ALT services on or off."
-msgstr "Uključi ili isključi softversko dešifriranje CSA-ALT usluga."
-
 msgid "Turning step size"
 msgstr "Uključivanje veličine koraka"
 
@@ -24103,6 +24220,10 @@ msgstr "Ukraine"
 msgid "Ukrainian"
 msgstr "Ukrainian"
 
+#, python-format
+msgid "Unable to access '%s'."
+msgstr "Ne mogu pristupiti '%s'."
+
 msgid "Unable to access the script directory."
 msgstr "Ne mogu pristupiti direktoriju skripte."
 
@@ -24200,9 +24321,6 @@ msgstr "Ne mogu ažurirati međuspremnik vremenske pomake."
 #, python-format
 msgid "Unable to validate the Unicable position for LNB %d: %s!"
 msgstr "Nije moguće potvrditi Unicable poziciju za LNB %d: %s!"
-
-msgid "Unable to write the time shift event information."
-msgstr "Ne mogu zapisati informacije o događaju pomaka vremena."
 
 msgid "Unassigned / pending recordings"
 msgstr "Ne dodijeljeni / čekajući snimci"
@@ -25307,6 +25425,9 @@ msgstr "Čekanje IP adrese..."
 msgid "Waiting for partition"
 msgstr "Čekanje na particiju"
 
+msgid "Waiting for recording to stop..."
+msgstr "Čekam da snimanje završi..."
+
 msgid "Wake from Shutdown allowed"
 msgstr "Buđenje iz duboke pripravnosti je dozvoljeno"
 
@@ -25730,6 +25851,9 @@ msgstr "Kada je omogućena, ova postavka ima veću težinu od 'Preferirani tuner
 
 msgid "When enabled, time shift starts automatically in background after the selected time."
 msgstr "Kad je omogućeno, pomak vremena automatski počinje u pozadini nakon odabranog vremena."
+
+msgid "When enabled, turn on the software descrambling of CSA-ALT services. Takes effect with the next channel switch."
+msgstr "Kad je omogućeno, uključi softversko dešifriranje CSA-ALT usluga. Stupa na snagu prilikom sljedeće promjene kanala."
 
 msgid "When enabled, unused time shift buffers are deleted when changing services. When disabled, the buffers are managed as normal. Keeping temporary buffers does not create permanent recordings. Saved recordings are not affected."
 msgstr "Kada je uključeno, neiskorišteni međuspremnici za pomak vremena brišu se pri promjeni usluga. Kada je isključeno, međuspremnici se upravljaju normalno. Zadržavanje privremenih međuspremnika ne stvara trajne snimke. Spremljeni snimci nisu pogođeni."
@@ -26947,6 +27071,73 @@ msgstr "da (zadrži fidove)"
 
 msgid "®"
 msgstr "®"
+
+#, python-format
+#~ msgid "%d movies selected"
+#~ msgstr "%d odabrano filmova"
+
+#~ msgid "Compensates for descrambling keys (CW) that arrive too late by delaying playback. 'Automatic' starts at a tenth of a second and raises the delay when a key came too late, up to five seconds. A fixed value delays every channel switch by that much instead. Takes effect with the next channel switch."
+#~ msgstr "Kompenzira ključeve za dešifriranje (CW) koji stižu prekasno tako što odgađa reprodukciju. 'Automatski' počinje s desetinom sekunde i povećava kašnjenje kada ključ stigne prekasno, do pet sekundi. Fiksna vrijednost umjesto toga odgađa svaku promjenu kanala za taj vremenski period. Stupa na snagu prilikom sljedeće promjene kanala."
+
+#~ msgid "No movies found. Select files and folders from View to see unscanned recordings."
+#~ msgstr "Nema pronađenih filmova. Odaberi datoteke i mape iz Prikaza da vidiš ne-skenirane snimke."
+
+#~ msgid "Refresh library"
+#~ msgstr "Osvježi biblioteku"
+
+#~ msgid "Unable to write the time shift event information."
+#~ msgstr "Ne mogu zapisati informacije o događaju pomaka vremena."
+
+#~ msgid "Aggressive"
+#~ msgstr "Agresivan"
+
+#~ msgid "Back"
+#~ msgstr "Nazad"
+
+#~ msgid "Decoder release strategy"
+#~ msgstr "Strategija izlaska dekodera"
+
+#~ msgid "Decoder start timeout"
+#~ msgstr "Isteklo vrijeme pokretanja dekodera"
+
+#~ msgid "Enable SoftCSA"
+#~ msgstr "Omogući SoftCSA"
+
+#~ msgid "How to release the hardware decoder when switching to software descrambling. 'Quick' releases immediately (faster zapping). 'Normal' performs a clean shutdown first (more stable on some boxes). 'Aggressive' performs a full descrambler reset between encrypted channels."
+#~ msgstr "Kako osloboditi hardverski dekoder prilikom prelaska na softversko dešifriranje. 'Brzo' oslobađa odmah (brže prebacivanje kanala). 'Normalno' prvo izvodi uredno gašenje (stabilnije na nekim uređajima). 'Agresivno' izvršava potpuno resetiranje dešifratora između šifriranih kanala."
+
+#~ msgid "Maximum time to wait for the first descrambling key (CW) before starting the decoder. 'Disabled' starts the decoder immediately without waiting."
+#~ msgstr "Maksimalno vrijeme čekanja na prvi ključ za dešifriranje (CW) prije pokretanja dekodera. 'Onemogućeno' pokreće dekoder odmah bez čekanja."
+
+#~ msgid "Select how the descrambled data stream is processed. 'Automatic' uses asynchronous writes (lower CPU usage) with automatic fallback to synchronous if kernel AIO is not supported. 'Synchronous' forces blocking writes (stable, most compatible)."
+#~ msgstr "Odaberite kako se procesira dešifrirani podatkovni stream. 'Automatski' koristi asinhrone zapise (manja upotreba CPU-a) s automatskim prelaskom na sinhrone ako kernel AIO nije podržan. 'Sinhroni' prisiljava blokirajuće zapise (stabilno, najkompatibilnije)."
+
+#~ msgid "Select movie"
+#~ msgstr "Odaberi film"
+
+#~ msgid "Synchronous"
+#~ msgstr "Istovremeno"
+
+#~ msgid "When enabled, turn on the software descrambling of CSA-ALT services."
+#~ msgstr "Kad je uključeno, uključi softversko dešifriranje CSA-ALT usluga."
+
+#~ msgid "Select a connected HDD or USB device for the picons."
+#~ msgstr "Odaberi povezani HDD ili USB uređaj za pikone."
+
+#~ msgid "SoftCSA"
+#~ msgstr "SoftCSA"
+
+#~ msgid ""
+#~ "The picon package could not be installed. Connect an HDD or USB device and select it as the picon install location in Plugin Browser settings. Check that the device is mounted and writable.\n"
+#~ "\n"
+#~ "Internal flash only allows small packages with up to 1,000 files and 10 MiB, with enough free space and file entries remaining."
+#~ msgstr ""
+#~ "Paket picon nije se mogao instalirati. Poveži HDD ili USB uređaj i odaberi ga kao lokaciju za instalaciju picona u postavkama Plugin Browsera. Provjeri je li uređaj montiran i može li se pisati na njega.\n"
+#~ "\n"
+#~ "Interna flash memorija dopušta samo male pakete s do 1.000 datoteka i 10 MiB, s dovoljno slobodnog prostora i preostalih unosa datoteka."
+
+#~ msgid "Turn the software descrambling of CSA-ALT services on or off."
+#~ msgstr "Uključi ili isključi softversko dešifriranje CSA-ALT usluga."
 
 #, python-format
 #~ msgid "%d minutes"

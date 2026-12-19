@@ -18,8 +18,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: OpenATV Enigma2\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-27 22:08+0000\n"
-"PO-Revision-Date: 2026-11-28 17:21+0000\n"
+"POT-Creation-Date: 2026-12-19 20:45+0000\n"
+"PO-Revision-Date: 2026-12-18 13:51+0000\n"
 "Last-Translator: pololoko111 <pololoko111@o2.pl>\n"
 "Language-Team: Polish <https://hosted.weblate.org/projects/openatv/enigma2-7-0-po/pl/>\n"
 "Language: pl\n"
@@ -27,7 +27,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=3; plural=(n==1 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
-"X-Generator: Weblate 2026.12.dev0\n"
+"X-Generator: Weblate 2027.1.0.dev0\n"
 "X-Poedit-SourceCharset: UTF-8\n"
 
 msgid ""
@@ -347,12 +347,15 @@ msgid "%d min recorded"
 msgstr "Nagrano %d min"
 
 #, python-format
-msgid "%d movies"
-msgstr "%d filmów"
+msgid "%d movie selected"
+msgid_plural "%d movies selected"
+msgstr[0] ""
+msgstr[1] ""
+msgstr[2] ""
 
 #, python-format
-msgid "%d movies selected"
-msgstr "Wybrano %d filmów"
+msgid "%d movies"
+msgstr "%d filmów"
 
 #, python-format
 msgid "%d ms"
@@ -380,6 +383,10 @@ msgstr "%d z %d kanałów zawierało multipleks DAB+"
 #, python-format
 msgid "%d of %d feeds completed"
 msgstr "%d z %d źródeł ukończono"
+
+#, python-format
+msgid "%d of %d selected movies are being recorded."
+msgstr "Zaznaczone filmy w trakcie nagrywania: %d z %d."
 
 #, python-format
 msgid "%d package found."
@@ -557,6 +564,10 @@ msgstr "%s (w pamięci podręcznej)"
 #, python-format
 msgid "%s (motor)"
 msgstr "%s (silnik)"
+
+#, python-format
+msgid "%s (second attempt)"
+msgstr "%s (druga próba)"
 
 #, python-format
 msgid "%s - Setup"
@@ -1033,6 +1044,12 @@ msgstr "Ukończone zadanie chce przełączyć %s %s w stan gotowości. Zrób to 
 msgid "A completed task wants to shut down your %s %s. Shutdown now?"
 msgstr "Ukończone zadanie chce wyłączyć %s %s. Wyłącz teraz?"
 
+msgid "A control word arrived too late, playback cannot be delayed further"
+msgstr "Słowo kontrolne dotarło za późno, nie można bardziej opóźnić odtwarzania"
+
+msgid "A control word arrived too late, playback is now delayed further"
+msgstr "Słowo kontrolne dotarło za późno, odtwarzanie zostało dodatkowo opóźnione"
+
 #, python-format
 msgid "A crash log was %s created in '%s'"
 msgstr "Log awarii %s został utworzony w ‘%s’"
@@ -1226,7 +1243,7 @@ msgid "ARM64"
 msgstr "ARM64"
 
 msgid "ASS file"
-msgstr "plik ASS"
+msgstr "Plik ASS"
 
 msgid "ATSC"
 msgstr "ATSC"
@@ -1617,13 +1634,13 @@ msgid "Adjust the color settings so that all the color shades are distinguishabl
 msgstr "Dostosuj ustawienia koloru, tak aby wszystkie odcienie były rozpoznawalne, ale jak najbardziej nasycone. Jeśli jesteś zadowolony z rezultatu wciśnij 'OK', aby wyjść z tego menu lub użyj przycisków numerycznych aby zobaczyć inne ekrany testowe."
 
 msgid "Adjust the horizontal position of the letters used for teletext."
-msgstr "Dostosuj poziomą pozycję liter używanych w telegazecie."
+msgstr "Dostosuj poziome położenie znaków teletekstu."
 
 msgid "Adjust the tuner oscillator offset to refine the DAB+ signal reception."
 msgstr "Dostosuj przesunięcie oscylatora tunera, aby poprawić odbiór sygnału DAB+."
 
 msgid "Adjust the vertical position of the letters used for teletext."
-msgstr "Skonfiguruj pionowe położenie liter używanych do telegazety."
+msgstr "Dostosuj pionowe położenie znaków teletekstu."
 
 msgid "Adjust times to EPG"
 msgstr "Dostosuj czasy do EPG"
@@ -1705,9 +1722,6 @@ msgstr "Kategoria wiekowa"
 
 msgid "Aggregate data only"
 msgstr "Tylko dane zbiorcze"
-
-msgid "Aggressive"
-msgstr "Agresywny"
 
 msgid "Akan"
 msgstr "Akan"
@@ -2434,6 +2448,9 @@ msgstr "Skanowanie automatyczne"
 msgid "Automatic Service Searching"
 msgstr "Automatyczne wyszukiwanie kanałów"
 
+msgid "Automatic frequency correction"
+msgstr "Automatyczna korekcja częstotliwości"
+
 msgid "Automatic gain"
 msgstr "Automatyczne wzmocnienie"
 
@@ -2540,8 +2557,8 @@ msgstr "Akcja dla przycisku NIEBIESKI (Krótko/Długo)"
 msgid "BSSID"
 msgstr "BSSID"
 
-msgid "Back"
-msgstr "Powrót"
+msgid "Back / Clear movie selection"
+msgstr "Wstecz / wyczyść zaznaczenie filmów"
 
 msgid "Back USB"
 msgstr "Tylny port USB"
@@ -2681,7 +2698,7 @@ msgid "Base transparency for OpenOpera web browser."
 msgstr "Podstawowa przezroczystość dla przeglądarki internetowej OpenOpera."
 
 msgid "Base transparency for teletext, more options are available within teletext screen."
-msgstr "Podstawowa przezroczystość teletekstu, więcej opcji jest dostępnych na ekranie teletekstu."
+msgstr "Podstawowa przezroczystość teletekstu. Więcej opcji jest dostępnych na ekranie teletekstu."
 
 msgid "Baseball"
 msgstr "Baseball"
@@ -2788,6 +2805,9 @@ msgstr "Czarna lista"
 
 msgid "Blank screen"
 msgstr "Pusty ekran"
+
+msgid "Blink the power LED while recording"
+msgstr "Migaj diodą zasilania podczas nagrywania"
 
 msgid "Blinking REC"
 msgstr "Migający REC"
@@ -3233,6 +3253,9 @@ msgstr "Częstotliwość/Rdzenie CPU"
 msgid "CPU temperature"
 msgstr "Temperatura CPU"
 
+msgid "CW delay compensation"
+msgstr "Kompensacja opóźnienia CW"
+
 msgid "CaID: "
 msgstr "CaID: "
 
@@ -3654,6 +3677,10 @@ msgstr "Zmieniono"
 
 msgid "Channel"
 msgstr "Kanał"
+
+#, python-format
+msgid "Channel %d is not a valid channel!"
+msgstr "Kanał %d nie jest prawidłowym kanałem!"
 
 msgid "Channel +/- button mode"
 msgstr "Tryb przycisku kanału +/-"
@@ -4478,7 +4505,7 @@ msgid "Configure the color of the external subtitles, alternative (normal in whi
 msgstr "Skonfiguruj kolor napisów zewnętrznych: alternatywny (zwykły w kolorze białym, kursywa w kolorze żółtym, pogrubiony w kolorze cyjanowym, podkreślenie w kolorze zielonym), biały lub żółty."
 
 msgid "Configure the color of the teletext subtitles."
-msgstr "Skonfiguruj kolor napisów w telegazecie."
+msgstr "Ustaw kolor napisów teletekstu."
 
 msgid "Configure the contrast level of the front panel display."
 msgstr "Skonfiguruj poziom kontrastu przedniego wyświetlacza."
@@ -4490,7 +4517,7 @@ msgid "Configure the cursor behavior in the channel selection list. When opening
 msgstr "Skonfiguruj zachowanie kursora na liście wyboru kanałów. Po otwarciu listy wyboru kanałów możesz pozostać w bieżącej usłudze lub już wybrać górę / dół i możesz cofnąć przyciski B + / B-."
 
 msgid "Configure the display resolution and the font used for teletext."
-msgstr "Skonfiguruj rozdzielczość wyświetlania i czcionkę używaną do telegazety."
+msgstr "Ustaw rozdzielczość wyświetlania i czcionkę teletekstu."
 
 msgid "Configure the duration, in minutes, before the EnergySaver timer activates."
 msgstr "Skonfiguruj czas trwania (w minutach) przed aktywacją licznika czasu oszczędzania energii."
@@ -4499,10 +4526,10 @@ msgid "Configure the duration, in minutes, before the SleepTimer activates."
 msgstr "Skonfiguruj czas trwania (w minutach) przed aktywacją wyłącznika czasowego."
 
 msgid "Configure the end coordinate in x of the teletext display area."
-msgstr "Skonfiguruj współrzędną końcową w x obszaru wyświetlania telegazety."
+msgstr "Ustaw końcową współrzędną x obszaru wyświetlania teletekstu."
 
 msgid "Configure the end coordinate in y of the teletext display area."
-msgstr "Skonfiguruj współrzędną końcową w y obszarze wyświetlania telegazety."
+msgstr "Ustaw końcową współrzędną y obszaru wyświetlania teletekstu."
 
 msgid "Configure the existing movie player resume behavior."
 msgstr "Skonfiguruj sposób wznawiania odtwarzania w obecnym odtwarzaczu filmów."
@@ -4547,7 +4574,7 @@ msgid "Configure the hard disk drive to go to Standby after the specified idle t
 msgstr "Skonfiguruj dysk twardy tak, aby po upływie określonego czasu bezczynności przeszedł w tryb czuwania."
 
 msgid "Configure the height of the TrueType font letters used for teletext."
-msgstr "Skonfiguruj wysokość liter czcionki TrueType używanych do telegazety."
+msgstr "Ustaw wysokość znaków czcionki TrueType używanej w teletekście."
 
 msgid "Configure the horizontal alignment of the subtitles."
 msgstr "Skonfiguruj poziome wyrównanie napisów."
@@ -4622,16 +4649,16 @@ msgid "Configure the speed of the background deletion process. Lower speed will 
 msgstr "Skonfiguruj szybkość procesu usuwania w tle. Niższa prędkość będzie zmniejszać zużycie dysku twardego."
 
 msgid "Configure the start coordinate in x of the teletext display area."
-msgstr "Skonfiguruj współrzędną początkową 'x' obszaru wyświetlania telegazety."
+msgstr "Ustaw początkową współrzędną x obszaru wyświetlania teletekstu."
 
 msgid "Configure the start coordinate in y of the teletext display area."
-msgstr "Skonfiguruj współrzędną początkową 'y' obszaru wyświetlania telegazety."
+msgstr "Ustaw początkową współrzędną y obszaru wyświetlania teletekstu."
 
 msgid "Configure the subtitle delay when timing information is not available."
 msgstr "Skonfiguruj opóźnienie napisów, gdy informacje o czasie są niedostępne."
 
 msgid "Configure the teletext screen resolution. Note: Full-HD teletext is not supported by all skins."
-msgstr "Skonfiguruj rozdzielczość ekranu telegazety. Uwaga: telegazeta Full HD nie jest obsługiwana przez wszystkie skórki."
+msgstr "Ustaw rozdzielczość ekranu teletekstu. Uwaga: nie wszystkie skórki obsługują teletekst w Full HD."
 
 msgid "Configure the third audio language."
 msgstr "Skonfiguruj trzeci język ścieżki audio."
@@ -4661,7 +4688,7 @@ msgid "Configure the width allocated to the service name."
 msgstr "Skonfiguruj szerokość przydzieloną dla nazwy kanału."
 
 msgid "Configure the width of the TrueType font letters used for teletext."
-msgstr "Skonfiguruj szerokość liter czcionek TrueType używanych do telegazety."
+msgstr "Ustaw szerokość znaków czcionki TrueType używanej w teletekście."
 
 msgid "Configure this tuner using Simple or Advanced options, loop it through to another tuner, copy a configuration from another tuner or disable it."
 msgstr "Skonfiguruj ten tuner za pomocą prostych lub zaawansowanych opcji lub zapętl go przez inny tuner lub skopiuj konfigurację z innego tunera lub wyłącz go."
@@ -4673,10 +4700,10 @@ msgid "Configure to show the channel names, picons, or both in the EPG."
 msgstr "Skonfiguruj, aby w EPG były wyświetlane nazwy kanałów, pikony lub oba te elementy."
 
 msgid "Configure whether a bold TrueType font is used for teletext."
-msgstr "Skonfiguruj użycie pogrubionej czcionki TrueType dla telegazety."
+msgstr "Określ, czy w teletekście ma być używana pogrubiona czcionka TrueType."
 
 msgid "Configure whether a fixed font or a scalable TrueType font is used for teletext."
-msgstr "Skonfiguruj, czy do telegazety używana jest stała czcionka lub skalowalna czcionka TrueType."
+msgstr "Określ, czy w teletekście ma być używana czcionka stała, czy skalowalna czcionka TrueType."
 
 msgid "Configure whether another tuner from the preferred list is allocated for recordings instead of sharing a tuner that is already active receiving the same live TV channel."
 msgstr "Skonfiguruj, czy do nagrań ma zostać przydzielony inny tuner z listy preferowanych, zamiast udostępniać tuner, który jest już aktywny i odbiera ten sam kanał telewizyjny na żywo."
@@ -5035,6 +5062,9 @@ msgstr "Nie można nagrać z powodu nieprawidłowej usługi:%s"
 msgid "Could not save configuration file %s!"
 msgstr "Nie można zapisać pliku konfiguracyjnego %s!"
 
+msgid "Could not save the channel list. Check the free space in internal storage."
+msgstr "Nie można zapisać listy kanałów. Sprawdź ilość wolnego miejsca w pamięci wewnętrznej."
+
 msgid ""
 "Could not verify the saved Wi-Fi network.\n"
 "\n"
@@ -5277,6 +5307,10 @@ msgstr "Aktualna częstotliwość rdzeni CPU 0 oraz 1: %s MHz"
 msgid "Current CPU Frequency other cores: %s MHz"
 msgstr "Aktualna częstotliwość pozostałych rdzeni CPU: %s MHz"
 
+#, python-format
+msgid "Current CPU frequency: %s MHz"
+msgstr "Bieżąca częstotliwość procesora: %s MHz"
+
 msgid "Current CPU speed"
 msgstr "Aktualna częstotliwość procesora"
 
@@ -5320,6 +5354,9 @@ msgstr "Aktualny katalog (%s)"
 
 msgid "Current folder and subfolders"
 msgstr "Bieżący folder i podfoldery"
+
+msgid "Current image (/)"
+msgstr "Bieżący obraz systemu (/)"
 
 msgid "Current installed"
 msgstr "Obecnie zainstalowany"
@@ -5527,6 +5564,9 @@ msgstr ""
 "NIE WYŁĄCZAJ URZĄDZENIA PODCZAS AKTUALIZACJI!\n"
 "Zaktualizować teraz?"
 
+msgid "DTS Digital Surround (DTS Core)"
+msgstr "DTS Digital Surround (DTS Core)"
+
 msgid "DTS HD downmix"
 msgstr "DTS HD downmix"
 
@@ -5654,8 +5694,16 @@ msgid "Date/time input"
 msgstr "Wprowadzanie daty/godziny"
 
 #, python-format
+msgid "Date: %s   Author & Commit: %s"
+msgstr "Data: %s Autor i commit: %s"
+
+#, python-format
 msgid "Date: %s   Author: %s"
 msgstr "Data: %s Autor: %s"
+
+#, python-format
+msgid "Date: %s   Author: %s   Commit by: %s"
+msgstr "Data: %s Autor: %s Commit: %s"
 
 msgid "Day Date Month Year"
 msgstr "Dzień tygodnia, dzień miesiąca, miesiąc, rok"
@@ -5715,14 +5763,8 @@ msgstr "Logi Diagnostyczne"
 msgid "Debug log time format *"
 msgstr "Format czasu w logu debugowania *"
 
-msgid "Decoder release strategy"
-msgstr "Strategia udostępnienia dekodera"
-
 msgid "Decoder start delay"
 msgstr "Opóźnienie startu dekodera"
-
-msgid "Decoder start timeout"
-msgstr "Limit czasu uruchamiania dekodera"
 
 msgid "Decryption & Parental Control"
 msgstr "Deszyfrowanie i kontrola rodzicielska"
@@ -5931,6 +5973,9 @@ msgstr "Opóźnienie:"
 msgid "Delay: %s"
 msgstr "Opóźnienie: %s"
 
+msgid "Delays playback so that late descrambling keys (CWs) do not cause dropouts. 'Automatic' increases the delay when needed; a fixed value sets the starting point. Applies from the next channel change."
+msgstr ""
+
 msgid "Delete"
 msgstr "Usuń"
 
@@ -6033,6 +6078,9 @@ msgstr "Usuń log"
 
 msgid "Delete only highlighted file"
 msgstr "Usuń tylko wybrany plik"
+
+msgid "Delete only movies not being recorded"
+msgstr "Usuń tylko filmy, które nie są nagrywane"
 
 msgid "Delete play list entry"
 msgstr "Usuń pozycję z listy"
@@ -6220,6 +6268,9 @@ msgstr "Nazwa urządzenia:"
 
 msgid "Device number"
 msgstr "Numer urządzenia"
+
+msgid "Device tree"
+msgstr "Drzewo urządzeń"
 
 #, python-format
 msgid "Device: %s"
@@ -7167,7 +7218,7 @@ msgid "Email"
 msgstr "Email"
 
 msgid "Embedded"
-msgstr "Osadzony"
+msgstr "Osadzone"
 
 msgid "Empty"
 msgstr "Pusty"
@@ -7306,6 +7357,9 @@ msgstr "Włącz automatyczne udostępnianie"
 msgid "Enable autorefresh templates."
 msgstr "Włącz automatyczne odświeżanie szablonów."
 
+msgid "Enable blinking of the power LED during recordings."
+msgstr "Włącza miganie diody zasilania podczas nagrywania."
+
 msgid "Enable blinking rec symbol on the LCD Display in Standby."
 msgstr "Włącz migający symbol nagrywania na wyświetlaczu LCD w trybie czuwania."
 
@@ -7341,6 +7395,9 @@ msgstr "Włącz dziennik debugowania *"
 
 msgid "Enable digital downmix"
 msgstr "Włącz cyfrowy downmix"
+
+msgid "Enable dmxcsa"
+msgstr "Włącz dmxcsa"
 
 msgid "Enable extended cut file support"
 msgstr "Włącz rozszerzoną obsługę cięcia plików"
@@ -7391,7 +7448,7 @@ msgid "Enable saved Wi-Fi network"
 msgstr "Włącz zapisaną sieć Wi-Fi"
 
 msgid "Enable teletext caching"
-msgstr "Włącz pamięć telegazety"
+msgstr "Włącz buforowanie teletekstu"
 
 msgid "Enable the advanced HDMI-CEC setting options."
 msgstr "Włącz zaawansowane opcje HDMI CEC."
@@ -8219,6 +8276,9 @@ msgstr "Zakończ File Commander"
 msgid "Exit Movie Selection"
 msgstr "Zamknij listę nagrań"
 
+msgid "Exit Movie Selection / Clear movie selection"
+msgstr "Wyjdź z listy nagrań / wyczyść zaznaczenie filmów"
+
 msgid "Exit Quad Channel Selection"
 msgstr "Wyjdź z wyboru kanału Quad"
 
@@ -8500,6 +8560,10 @@ msgstr "Rodzina"
 #, python-format
 msgid "Fan %d"
 msgstr "Wentylator %d"
+
+#, python-format
+msgid "Fan: %s"
+msgstr ""
 
 msgid "Fantasy"
 msgstr "Fantazja"
@@ -9493,6 +9557,9 @@ msgstr "Rodzaj HDMI HDR"
 msgid "HDMI Recording Settings"
 msgstr "Nagranie HDMI"
 
+msgid "HDMI audio output"
+msgstr "Wyjście dźwięku HDMI"
+
 msgid "HDMI color depth"
 msgstr "Głębia kolorów"
 
@@ -9871,11 +9938,8 @@ msgstr "Godziny Minuty"
 msgid "Hours Minutes Seconds"
 msgstr "Godziny Minuty Sekundy"
 
-msgid "How to release the hardware decoder when switching to software descrambling. 'Quick' releases immediately (faster zapping). 'Normal' performs a clean shutdown first (more stable on some boxes). 'Aggressive' performs a full descrambler reset between encrypted channels."
-msgstr "Jak zwolnić dekodowanie sprzętowe podczas przełączania na dekodowanie programowe. 'Szybki' zwalnia natychmiast (szybsze przełączanie). 'Normalny' najpierw wykonuje czyste wyłączenie (bardziej stabilne na niektórych dekoderach). 'Agresywny' wykonuje pełny reset dekodera między zaszyfrowanymi kanałami."
-
 msgid "Http(s) stream start delay"
-msgstr "Opóźnienie startu strumieniowania Http(s)"
+msgstr "Opóźnienie startu strumienia http(s)"
 
 msgid "Hue"
 msgstr "Barwa"
@@ -10377,7 +10441,7 @@ msgid "InfoBar EPG Settings"
 msgstr "Ustawienia infobara EPG"
 
 msgid "InfoBar EPG mode"
-msgstr "Tryb EPG Infobar'a"
+msgstr "Tryb EPG paska informacyjnego"
 
 msgid "InfoBar Timing And Appearance"
 msgstr "Czas Wyświetlania i Wygląd Paska Informacyjnego"
@@ -10571,6 +10635,9 @@ msgstr "Tylko wewnętrzny hdd"
 
 msgid "Internal flash"
 msgstr "Wewnętrzny flash"
+
+msgid "Internal flash allows up to 8,000 files and 10 MiB per picon package. Select a disk or SD card in Plugin Browser settings for larger packages."
+msgstr "Wewnętrzna pamięć flash pozwala na maksymalnie 8000 plików i 10 MiB na pakiet pikon. Dla większych pakietów wybierz dysk lub kartę SD w ustawieniach przeglądarki wtyczek."
 
 msgid "Internal flash only allows small picon packages."
 msgstr "Pamięć wewnętrzna pozwala na instalację tylko małych pakietów pikon."
@@ -11121,6 +11188,12 @@ msgstr "Łotewski"
 
 msgid "Layout And Fonts"
 msgstr "Układ i Czcionki"
+
+msgid "Learn the USB tuner's frequency offset from a stable DAB+ signal and apply it the next time the tuner starts. Disable this to use a manual offset."
+msgstr "Ustala przesunięcie częstotliwości tunera USB na podstawie stabilnego sygnału DAB+ i stosuje je przy następnym uruchomieniu tunera. Wyłącz tę opcję, aby używać ręcznie ustawionego przesunięcia."
+
+msgid "Learned frequency correction"
+msgstr "Ustalona korekcja częstotliwości"
 
 msgid "Leave"
 msgstr "Opuść"
@@ -11819,6 +11892,9 @@ msgstr "Maks. w dół -"
 msgid "Maxdown: "
 msgstr "Maks. w dół: "
 
+msgid "Maximum CPU frequency"
+msgstr "Maksymalna częstotliwość procesora"
+
 #, python-format
 msgid "Maximum minutes to jump %d!"
 msgstr "Maksymalna liczba minut możliwa do przeskoczenia %d!"
@@ -11831,9 +11907,6 @@ msgstr "Maksymalna liczba dni w EPG"
 
 msgid "Maximum space used (MB)"
 msgstr "Maksymalna ilość wykorzystanego miejsca (MB)"
-
-msgid "Maximum time to wait for the first descrambling key (CW) before starting the decoder. 'Disabled' starts the decoder immediately without waiting."
-msgstr "Maksymalny czas oczekiwania na pierwszy klucz deszyfrujący (CW) przed uruchomieniem dekodera. 'Wyłączone' uruchamia dekoder natychmiast, bez oczekiwania."
 
 msgid "Mayotte"
 msgstr "Majotta"
@@ -11994,6 +12067,9 @@ msgstr "MiniTV i PiP"
 
 msgid "MiniTV with OSD"
 msgstr "MiniTV z OSD"
+
+msgid "Minimum CPU frequency"
+msgstr "Minimalna częstotliwość procesora"
 
 #, python-format
 msgid "Minimum age %d years"
@@ -12639,6 +12715,9 @@ msgstr "Pakiety multimedialne"
 msgid "Multiple service support"
 msgstr "Wsparcie wielu kanałów"
 
+msgid "Multiple transponders"
+msgstr "Wiele transponderów"
+
 msgid "Multisat"
 msgstr "Multisat"
 
@@ -13258,8 +13337,11 @@ msgstr "Nie znaleziono pasujących nazw miejsc"
 msgid "No movie description is available to create an EIT file."
 msgstr "Brak opisu filmu, z którego można utworzyć plik EIT."
 
-msgid "No movies found. Select files and folders from View to see unscanned recordings."
-msgstr "Nie znaleziono filmów. Wybierz Pliki i foldery w opcji Widok, aby zobaczyć niezeskanowane nagrania."
+msgid "No movies found."
+msgstr ""
+
+msgid "No movies found. Scan them in the movie database plugin."
+msgstr ""
 
 msgid "No network adapters enabled/available!"
 msgstr "Brak włączonych/dostępnych adapterów sieciowych!"
@@ -13311,6 +13393,9 @@ msgstr "Brak czuwania"
 
 msgid "No storage or hard disks detected."
 msgstr "Nie wykryto pamięci masowej ani dysków twardych."
+
+msgid "No suitable MultiBoot slots are available for flashing."
+msgstr "Brak odpowiednich slotów MultiBoot do zainstalowania systemu."
 
 msgid "No suitable backup locations found!"
 msgstr "Nie znaleziono odpowiednich lokalizacji kopii zapasowych!"
@@ -13524,6 +13609,9 @@ msgstr "Brak miejsca na dysku. Zwolnij miejsce i spróbuj ponownie. (%d MB wymag
 msgid "Not enough free space for this swap file."
 msgstr "Za mało wolnego miejsca na ten plik swap."
 
+msgid "Not enough free space to install the channel list. Please free up space and try again."
+msgstr "Za mało wolnego miejsca na instalację listy kanałów. Zwolnij miejsce i spróbuj ponownie."
+
 msgid "Not found"
 msgstr "Nie znaleziono"
 
@@ -13544,6 +13632,9 @@ msgstr "Nie ustawiono"
 
 msgid "Not tested:"
 msgstr "Nie testowane:"
+
+msgid "Not yet measured"
+msgstr "Jeszcze nie zmierzono"
 
 msgid "Nothing"
 msgstr "Nic"
@@ -13999,6 +14090,9 @@ msgstr "Otwórz menu sortowania plików"
 msgid "Open selected movie or series"
 msgstr "Otwórz wybrany film lub serial"
 
+msgid "Open selected movie or series / Mark or unmark movie"
+msgstr "Otwórz wybrany film lub serial / zaznacz lub odznacz film"
+
 msgid "Open service list and select next service"
 msgstr "Otwórz listę kanałów i wybierz następny kanał"
 
@@ -14265,7 +14359,7 @@ msgid "PG - Parental Guidance"
 msgstr "PG - Nadzór rodzicielski"
 
 msgid "PGS file"
-msgstr "plik PGS"
+msgstr "Plik PGS"
 
 msgid "PIN"
 msgstr "PIN"
@@ -15534,7 +15628,7 @@ msgstr "Profil: Odbiornik lokalny"
 msgid "Program '%s' needs to be installed to perform this action. Do you want to install the '%s' package to install the program?"
 msgstr "Program '%s' musi być zainstalowany, aby wykonać tę czynność. Czy chcesz zainstalować pakiet '%s', aby zainstalować program?"
 
-msgid "Programme type (PTY)"
+msgid "Program type (PTY)"
 msgstr "Typ programu (PTY)"
 
 msgid "Programmlisten History"
@@ -16227,9 +16321,6 @@ msgstr "Odśwież informacje o statusie ZeroTier"
 msgid "Refresh every"
 msgstr "Odśwież co"
 
-msgid "Refresh library"
-msgstr "Odśwież bibliotekę"
-
 msgid "Refresh list of RTL-SDR USB tuners"
 msgstr "Odśwież listę tunerów USB RTL-SDR"
 
@@ -16310,6 +16401,9 @@ msgstr "Odśwież czarne listy"
 
 msgid "Reload the skin without restarting the GUI when switching skins."
 msgstr "Przeładuj skórkę bez ponownego uruchamiania interfejsu podczas zmiany skórki."
+
+msgid "Reload view"
+msgstr ""
 
 msgid "Reloading EPG Cache..."
 msgstr "Przeładowywanie pamięci podręcznej EPG..."
@@ -16625,7 +16719,7 @@ msgid "Repeats"
 msgstr "Powtórz"
 
 msgid "Replace `- ` in dialogs with colored text per speaker (like teletext subtitles for the hearing impaired)."
-msgstr "Zamień `-` w dialogach z kolorowym tekstem na głośnik (jak napisy telegazety dla osób niedosłyszących)."
+msgstr "Zastępuje `- ` w dialogach kolorowym tekstem dla każdego mówiącego (jak w napisach teletekstowych dla niesłyszących)."
 
 #, python-format
 msgid ""
@@ -16637,6 +16731,10 @@ msgstr ""
 
 msgid "Replace the static radio background with pictures transmitted by the current DAB+ station."
 msgstr "Zastąp statyczne tło radia obrazami przesyłanymi przez bieżącą stację DAB+."
+
+#, python-format
+msgid "Repository: %s"
+msgstr "Repozytorium: %s"
 
 msgid "Require a PIN code before resetting the receiver configuration."
 msgstr "Wymaga kodu PIN przed zresetowaniem konfiguracji odbiornika."
@@ -17174,10 +17272,10 @@ msgid "SPDIF"
 msgstr "SPDIF"
 
 msgid "SRT file"
-msgstr "plik SRT"
+msgstr "Plik SRT"
 
 msgid "SSA file"
-msgstr "plik SSA"
+msgstr "Plik SSA"
 
 msgid "SSID"
 msgstr "SSID"
@@ -18085,8 +18183,8 @@ msgstr "Wybierz Softcam z dostępnej listy."
 msgid "Select a bouquet"
 msgstr "Wybierz listę kanałów"
 
-msgid "Select a connected HDD or USB device for the picons."
-msgstr "Wybierz podłączony dysk HDD lub urządzenie USB do przechowywania pikon."
+msgid "Select a connected disk or SD card for the picons."
+msgstr "Wybierz podłączony dysk lub kartę SD dla pikon."
 
 msgid "Select a debug log file to view:"
 msgstr "Wybierz plik loga debugowania do wyświetlenia:"
@@ -18295,9 +18393,6 @@ msgstr "Wybierz, jak szybko antena ma poruszać się między satelitami."
 msgid "Select how the arrow buttons 'UP', 'DOWN', 'LEFT' or 'RIGHT' will act during seek actions."
 msgstr "Wybierz, w jaki sposób przyciski strzałek ('GÓRA', 'DÓŁ', 'LEWO' i 'PRAWO') będą działać podczas wyszukiwania."
 
-msgid "Select how the descrambled data stream is processed. 'Automatic' uses asynchronous writes (lower CPU usage) with automatic fallback to synchronous if kernel AIO is not supported. 'Synchronous' forces blocking writes (stable, most compatible)."
-msgstr "Wybierz sposób przetwarzania odszyfrowanego strumienia danych. Opcja 'Automatyczny' używa zapisu asynchronicznego (mniejsze obciążenie procesora) z automatycznym powrotem do zapisu synchronicznego, jeśli jądro nie obsługuje AIO. Opcja 'Synchroniczny' wymusza zapisy blokowe (stabilne, najbardziej kompatybilne)."
-
 msgid "Select how the number buttons will act during seek actions."
 msgstr "Wybierz sposób działania przycisków numerycznych podczas akcji wyszukiwania."
 
@@ -18382,8 +18477,8 @@ msgstr "Wybierz ostatnio przeglądany kanał"
 msgid "Select maintenance candidates"
 msgstr "Zaznacz pozycje do konserwacji"
 
-msgid "Select movie"
-msgstr "Wybierz nagranie"
+msgid "Select movie / Mark or unmark movie"
+msgstr "Wybierz film / zaznacz lub odznacz film"
 
 msgid "Select movie information or artwork for the receiver display. Small displays fall back to a text layout."
 msgstr "Wybierz informacje o filmie lub grafikę do wyświetlania na wyświetlaczu odbiornika. Na małych wyświetlaczach używany jest układ tekstowy."
@@ -18747,6 +18842,9 @@ msgstr "Wybierz lokalizację, w której ma być zapisane nagranie:"
 msgid "Select the location where the picon files will be installed."
 msgstr "Wybierz lokalizację, w której zostaną zainstalowane pliki pikon."
 
+msgid "Select the lowest frequency these CPU cores may run at."
+msgstr "Wybierz najniższą częstotliwość, z jaką mogą pracować te rdzenie procesora."
+
 msgid "Select the lowest frequency these CPU cores may run at. This frequency is also used in standby."
 msgstr "Wybierz minimalną częstotliwość pracy tych rdzeni procesora. Ta częstotliwość jest również używana w trybie czuwania."
 
@@ -18754,7 +18852,7 @@ msgid "Select the manufacturer of your SCR device. If the manufacturer is not li
 msgstr "Wybierz producenta urządzenia SCR. Jeśli producent nie znajduje się na liście, ustaw opcję 'SCR' na 'Własne' i wprowadź parametry urządzenia ręcznie zgodnie z jego specyfikacją."
 
 msgid "Select the method of restoring screen resolution and framebuffer when leaving teletext."
-msgstr "Wybierz metodę przywracania rozdzielczości ekranu i bufora ramki po opuszczeniu telegazety."
+msgstr "Wybierz sposób przywracania rozdzielczości ekranu i bufora ramki po wyjściu z teletekstu."
 
 msgid "Select the mode of access, Read/Write or Read-Only, applied to all automatically exported Samba shares."
 msgstr "Wybierz tryb dostępu (Odczyt/Zapis) lub (Tylko do odczytu), który będzie stosowany do wszystkich automatycznie eksportowanych udziałów Samba."
@@ -19924,6 +20022,9 @@ msgstr "Pokaż CCcam Info"
 msgid "Show CI messages"
 msgstr "Pokaż wiadomości CI"
 
+msgid "Show CW notifications"
+msgstr "Pokazuj powiadomienia CW"
+
 msgid "Show Capabilities"
 msgstr "Pokaż możliwości"
 
@@ -20643,6 +20744,9 @@ msgstr "Pokazuje przeglądarkę rozszerzeń. Tutaj można skonfigurować zainsta
 msgid "Shows a QR code to open the online manual on your phone or PC"
 msgstr "Wyświetla kod QR umożliwiający otwarcie instrukcji obsługi online na telefonie lub komputerze"
 
+msgid "Shows a short message on screen when a descrambling key (CW) arrives too late or does not open the channel. The details are always written to the debug log."
+msgstr "Pokazuje na ekranie krótki komunikat, gdy klucz odszyfrowujący (CW) dotrze za późno lub nie odszyfruje kanału. Szczegóły są zawsze zapisywane w logu debugowania."
+
 msgid "Shows available plugins. Here you can download and install them"
 msgstr "Pokazuje dostępne wtyczki. Tutaj możesz je pobrać i zainstalować"
 
@@ -21082,9 +21186,6 @@ msgstr "Łagodny rock"
 msgid "Soft mount"
 msgstr "Miękkie montowanie"
 
-msgid "SoftCSA"
-msgstr "SoftCSA"
-
 msgid "SoftCSA Settings"
 msgstr "Ustawienia SoftCSA"
 
@@ -21209,7 +21310,7 @@ msgid "Sort Bookmarks"
 msgstr "Sortowanie zakładek"
 
 msgid "Sort Extension Menu"
-msgstr "Sortuj Menu rozszerzeń"
+msgstr "Sortuj menu rozszerzeń"
 
 msgid "Sort Plugin Browser entries"
 msgstr "Sortuj pozycje przeglądarki wtyczek"
@@ -21239,7 +21340,7 @@ msgid "Sort folders with movies"
 msgstr "Sortuj foldery razem z filmami"
 
 msgid "Sort list by"
-msgstr "Sortuj listę w/g"
+msgstr "Sortuj listę według"
 
 msgid "Sort list:"
 msgstr "Sortuj listę:"
@@ -21466,6 +21567,9 @@ msgstr "Rozpocznij dekodowanie offline"
 msgid "Start or Stop service"
 msgstr "Uruchom lub zatrzymaj usługę"
 
+msgid "Start or end multi selection"
+msgstr "Rozpocznij lub zakończ zaznaczanie wielu pozycji"
+
 msgid "Start or stop the selected swap"
 msgstr "Uruchom lub zatrzymaj wybrany swap"
 
@@ -21476,7 +21580,7 @@ msgid "Start retry"
 msgstr "Rozpocznij ponowną próbę"
 
 msgid "Start teletext"
-msgstr "Uruchom telegazete"
+msgstr "Uruchom teletekst"
 
 msgid "Start the Chkroot initialization"
 msgstr "Rozpocznij inicjalizację Chkroot"
@@ -22017,8 +22121,14 @@ msgstr "Przełącz konfigurację"
 msgid "Switch movie and file information"
 msgstr "Przełącz informacje o filmie i pliku"
 
+msgid "Switch off HDMI sound when listening through an optical receiver."
+msgstr "Wyłącza dźwięk HDMI podczas słuchania przez amplituner podłączony optycznie."
+
 msgid "Switch off the TV to correct input"
 msgstr "Wyłącz TV, aby poprawić sygnał wejściowy"
+
+msgid "Switch the fan on at"
+msgstr ""
 
 msgid "Switch to 720p video"
 msgstr "Przełącz na wideo 720p"
@@ -22103,9 +22213,6 @@ msgstr "Synchronizuj czas za pomocą"
 
 msgid "Synchronize system time using transponder or Internet."
 msgstr "Synchronizacja czasu systemowego za pomocą internet lub transpondera."
-
-msgid "Synchronous"
-msgstr "Synchroniczny"
 
 msgid "Syrian Arab Republic"
 msgstr "Syria"
@@ -22282,58 +22389,58 @@ msgid "Technology/Natural sciences"
 msgstr "Technologia/Nauki przyrodnicze"
 
 msgid "Teletext"
-msgstr "Telegazeta"
+msgstr "Teletekst"
 
 msgid "Teletext Actions"
-msgstr "Akcje telegazety"
+msgstr "Akcje teletekstu"
 
 msgid "Teletext CleanAlgo (resolution reset algorithm)"
-msgstr "Telegazeta CleanAlgo (algorytm resetowania rozdzielczości)"
+msgstr "Teletekst CleanAlgo (algorytm przywracania rozdzielczości)"
 
 msgid "Teletext EndX (right border)"
-msgstr "Telegazeta EndX (prawa granica)"
+msgstr "Teletekst EndX (prawa krawędź)"
 
 msgid "Teletext EndY (upper border)"
-msgstr "Telegazeta EndY (górna granica)"
+msgstr "Teletekst EndY (górna krawędź)"
 
 msgid "Teletext StartX (left border)"
-msgstr "Telegazeta StartX (lewa granica)"
+msgstr "Teletekst StartX (lewa krawędź)"
 
 msgid "Teletext StartY (lower border)"
-msgstr "Telegazeta StartY (dolna granica)"
+msgstr "Teletekst StartY (dolna krawędź)"
 
 msgid "Teletext Subtitles"
-msgstr "Napisy Teletekstowe"
+msgstr "Napisy Teletekstu"
 
 msgid "Teletext TTFBold (0=normal, 1=bold)"
-msgstr "Telegazeta TTFBold (0=normalny, 1=pogrubiony)"
+msgstr "Teletekst TTFBold (0=normalna, 1=pogrubiona)"
 
 msgid "Teletext TTFHeightFactor16 (TrueType letter height)"
-msgstr "Telegazeta TTFHeightFactor16 (TrueType wysokość litery)"
+msgstr "Teletekst TTFHeightFactor16 (wysokość znaków TrueType)"
 
 msgid "Teletext TTFScreenResX (screen X resolution)"
-msgstr "Telegazeta TTFScreenResX (rozdzielczość ekranu X)"
+msgstr "Teletekst TTFScreenResX (rozdzielczość ekranu X)"
 
 msgid "Teletext TTFShiftX (horizontal letter position)"
-msgstr "Telegazeta TTFShiftX (pozioma pozycja litery)"
+msgstr "Teletekst TTFShiftX (poziome położenie znaków)"
 
 msgid "Teletext TTFShiftY (vertical letter position)"
-msgstr "Telegazeta TTFShiftY (pionowa pozycja litery)"
+msgstr "Teletekst TTFShiftY (pionowe położenie znaków)"
 
 msgid "Teletext TTFWidthFactor16 (TrueType letter width)"
-msgstr "Telegazeta TTFWidthFactor16 (TrueType szerokość liter)"
+msgstr "Teletekst TTFWidthFactor16 (szerokość znaków TrueType)"
 
 msgid "Teletext UseTTF (0=fixed font, 1=TrueType)"
-msgstr "Telegazeta UseTTF (0=czcionka stała, 1=TrueType)"
+msgstr "Teletekst UseTTF (0=czcionka stała, 1=TrueType)"
 
 msgid "Teletext base visibility"
-msgstr "Podstawa widoczności telegazety"
+msgstr "Podstawowa widoczność teletekstu"
 
 msgid "Teletext font and resolution"
-msgstr "Czcionka i rozdzielczość telegazety"
+msgstr "Czcionka i rozdzielczość teletekstu"
 
 msgid "Teletext subtitle color"
-msgstr "Kolor napisów telegazety"
+msgstr "Kolor napisów teletekstu"
 
 msgid "Telnet Interface"
 msgstr "Interfejs Telnetu"
@@ -22621,6 +22728,9 @@ msgstr "Cały film znajduje się w miejscu docelowym, ale nie udało się usuną
 msgid "The continuation recording could not be identified safely. Both recordings have been kept and will not be merged."
 msgstr "Nie udało się jednoznacznie zidentyfikować kontynuacji nagrania. Oba nagrania zostały zachowane i nie zostaną połączone."
 
+msgid "The control word received does not open this channel"
+msgstr "Otrzymane słowo kontrolne nie odszyfrowuje tego kanału"
+
 msgid "The current time shift buffer is no longer available."
 msgstr "Bieżący bufor timeshift nie jest już dostępny."
 
@@ -22666,6 +22776,10 @@ msgstr ""
 "Zegar oszczędzania energii chce ustawić %s %s na %s.\n"
 "\n"
 "Naciśnij przycisk OK, aby kontynuować korzystanie z %s %s."
+
+#, python-format
+msgid "The fan switches on when the SoC or the RAM reaches this temperature and off again %d °C below it."
+msgstr ""
 
 #, python-format
 msgid "The file '%s' has been changed. Do you want to discard the changes?"
@@ -22755,17 +22869,17 @@ msgstr "Pierwotna lokalizacja jest nieznana. Użyj opcji Przenieś, aby wybrać 
 msgid "The panic channel was not found. Please select it again in Channel Selection Settings."
 msgstr "Nie znaleziono kanału awaryjnego. Wybierz go ponownie w 'Ustawieniach listy kanałów'."
 
+msgid "The picon destination has too few free file entries (inodes). Select a smaller picon package or another storage device."
+msgstr "W miejscu docelowym pikon jest za mało wolnych wpisów plików (i-węzłów). Wybierz mniejszy pakiet pikon lub inne urządzenie pamięci masowej."
+
+msgid "The picon destination is read-only or does not have enough free space."
+msgstr "Miejsce docelowe pikon jest tylko do odczytu lub nie ma w nim wystarczająco wolnego miejsca."
+
 msgid "The picon destination must be outside the existing picon directory."
 msgstr "Katalog docelowy pikon musi znajdować się poza obecnym katalogiem pikon."
 
-msgid ""
-"The picon package could not be installed. Connect an HDD or USB device and select it as the picon install location in Plugin Browser settings. Check that the device is mounted and writable.\n"
-"\n"
-"Internal flash only allows small packages with up to 1,000 files and 10 MiB, with enough free space and file entries remaining."
-msgstr ""
-"Nie można zainstalować pakietu pikon. Podłącz dysk HDD lub urządzenie USB i wybierz je jako lokalizację instalacji pikon w ustawieniach przeglądarki wtyczek. Sprawdź, czy urządzenie jest zamontowane i umożliwia zapis.\n"
-"\n"
-"Pamięć wewnętrzna obsługuje tylko małe pakiety zawierające maksymalnie 1000 plików i zajmujące do 10 MiB, pod warunkiem że jest wystarczająco dużo wolnego miejsca i dostępnych wpisów w systemie plików."
+msgid "The picon package could not be installed. Check the install location, free space and available file entries (inodes) on the image and the destination."
+msgstr "Nie udało się zainstalować pakietu pikon. Sprawdź lokalizację instalacji, wolne miejsce i dostępne wpisy plików (i-węzły) w obrazie systemu i w miejscu docelowym."
 
 #, python-format
 msgid "The picon path '%s' is not a directory."
@@ -22830,11 +22944,17 @@ msgstr "Podkatalogu root w pliku STARTUP producenta nie można bezpiecznie rozsz
 msgid "The running Enigma2 version cannot safely save an active time shift buffer."
 msgstr "Aktualna wersja Enigma2 nie pozwala na bezpieczne zapisanie aktywnego bufora timeshift."
 
+msgid "The running image slot could not be identified. Nothing was flashed."
+msgstr "Nie udało się ustalić slotu uruchomionego obrazu systemu. Nic nie zostało zainstalowane."
+
 msgid "The running system's file system cannot be checked."
 msgstr "Nie można sprawdzić systemu plików uruchomionego systemu."
 
 msgid "The saved PIN was cleared."
 msgstr "Zapisany PIN został wyczyszczony."
+
+msgid "The selected MultiBoot slot is unavailable. Nothing was flashed."
+msgstr "Wybrany slot MultiBoot jest niedostępny. Nic nie zostało zainstalowane."
 
 msgid ""
 "The selected channel doesn't support VPS for manually programmed timers!\n"
@@ -23981,9 +24101,6 @@ msgstr "Włącz diodę kontrolną LED"
 msgid "Turn on the power LED"
 msgstr "Włącz diodę LED zasilania"
 
-msgid "Turn the software descrambling of CSA-ALT services on or off."
-msgstr "Włącza lub wyłącza programowe odszyfrowywanie kanałów CSA-ALT."
-
 msgid "Turning step size"
 msgstr "Kąt obrotu pojedynczego kroku"
 
@@ -24119,6 +24236,10 @@ msgstr "Ukraina"
 msgid "Ukrainian"
 msgstr "Ukraiński"
 
+#, python-format
+msgid "Unable to access '%s'."
+msgstr "Brak dostępu do '%s'."
+
 msgid "Unable to access the script directory."
 msgstr "Nie można uzyskać dostępu do katalogu skryptów."
 
@@ -24216,9 +24337,6 @@ msgstr "Nie udało się zaktualizować bufora timeshift."
 #, python-format
 msgid "Unable to validate the Unicable position for LNB %d: %s!"
 msgstr "Nie można zweryfikować pozycji Unicable dla LNB %d: %s!"
-
-msgid "Unable to write the time shift event information."
-msgstr "Nie udało się zapisać informacji o audycji timeshift."
 
 msgid "Unassigned / pending recordings"
 msgstr "Nieprzypisane / oczekujące nagrania"
@@ -24703,7 +24821,7 @@ msgid "Use original DVB subtitle position"
 msgstr "Użyj oryginalnej pozycji napisów DVB"
 
 msgid "Use original teletext position"
-msgstr "Użyj oryginalnej pozycji telegazety"
+msgstr "Użyj oryginalnej pozycji teletekstu"
 
 msgid "Use per directory settings"
 msgstr "Użyj indywidualnych ustawień dla każdego katalogu"
@@ -24900,7 +25018,7 @@ msgid "VMGM (intro trailer)"
 msgstr "VMGM (zwiastun wprowadzający)"
 
 msgid "VOB file"
-msgstr "plik VOB"
+msgstr "Plik VOB"
 
 msgid "VPN"
 msgstr "VPN"
@@ -25161,7 +25279,7 @@ msgid "View Rass interactive"
 msgstr "Wyświetl interaktywny Rass"
 
 msgid "View Teletext"
-msgstr "Wyświetl telegazetę"
+msgstr "Pokaż teletekst"
 
 msgid "View as grid"
 msgstr "Wyświetl jako siatkę"
@@ -25322,6 +25440,9 @@ msgstr "Oczekiwanie na adres IP..."
 
 msgid "Waiting for partition"
 msgstr "Czekaj na utworzenie partycji"
+
+msgid "Waiting for recording to stop..."
+msgstr "Oczekiwanie na zatrzymanie nagrywania..."
 
 msgid "Wake from Shutdown allowed"
 msgstr "Wybudzenie z trybu wyłączenia jest dozwolone"
@@ -25625,7 +25746,7 @@ msgid "When enabled, external subtitles will be always turned on for playback mo
 msgstr "Po włączeniu tej opcji zewnętrzne napisy będą zawsze włączane podczas odtwarzania nagrań."
 
 msgid "When enabled, graphical DVB subtitles are preferred over teletext subtitles, when both types are available."
-msgstr "Po włączeniu tej opcji preferowane są graficzne napisy DVB zamiast napisów teletekstowych, o ile dostępne są oba typy napisów."
+msgstr "Po włączeniu, gdy dostępne są oba rodzaje napisów, graficzne napisy DVB mają pierwszeństwo przed napisami teletekstu."
 
 msgid "When enabled, graphical DVB subtitles will be displayed at their original position."
 msgstr "Po włączeniu tej opcji graficzne napisy DVB będą wyświetlane w ich oryginalnej pozycji."
@@ -25685,10 +25806,10 @@ msgid "When enabled, switch the HDMI HDR type (HDR10, HLG or SDR) to match the H
 msgstr "Po włączeniu automatycznie dostosowuje tryb HDMI (HDR10, HLG lub SDR) do informacji HDR aktualnie odtwarzanego materiału."
 
 msgid "When enabled, teletext pages will be cached, allowing faster access."
-msgstr "Po włączeniu, strony telegazety będą buforowane, co spowoduje ich szybsze ładowanie."
+msgstr "Po włączeniu strony teletekstu są buforowane, co przyspiesza dostęp do nich."
 
 msgid "When enabled, teletext subtitles will be displayed at their original position."
-msgstr "Po włączeniu tej opcji napisy teletekstowe będą wyświetlane w ich oryginalnej pozycji."
+msgstr "Po włączeniu napisy teletekstu są wyświetlane w ich oryginalnym położeniu."
 
 msgid "When enabled, the PiP can be closed by pressing the EXIT button."
 msgstr "Po włączeniu funkcję PiP można zamknąć, naciskając przycisk EXIT."
@@ -25746,6 +25867,9 @@ msgstr "Po włączeniu to ustawienie ma większą wagę niż 'Preferowany tuner'
 
 msgid "When enabled, time shift starts automatically in background after the selected time."
 msgstr "Po włączeniu tej opcji timeshift uruchamia się automatycznie w tle po upływie wybranego czasu."
+
+msgid "When enabled, turn on the software descrambling of CSA-ALT services. Takes effect with the next channel switch."
+msgstr "Po włączeniu uruchamia programowe odszyfrowywanie kanałów CSA-ALT. Zmiana zadziała przy następnym przełączeniu kanału."
 
 msgid "When enabled, unused time shift buffers are deleted when changing services. When disabled, the buffers are managed as normal. Keeping temporary buffers does not create permanent recordings. Saved recordings are not affected."
 msgstr "Po włączeniu tej opcji nieużywane bufory timeshift są usuwane podczas zmiany kanału. Po wyłączeniu bufory są zarządzane w standardowy sposób. Zachowanie buforów tymczasowych nie oznacza ich trwałego zapisania jako nagrań. Zapisane nagrania pozostają nienaruszone."
@@ -26497,7 +26621,7 @@ msgid "ecm.info"
 msgstr "ecm.info"
 
 msgid "embedded"
-msgstr "osadzony"
+msgstr "osadzone"
 
 msgid "empty"
 msgstr "pusty"
@@ -26850,7 +26974,7 @@ msgid "system:"
 msgstr "system:"
 
 msgid "teletext"
-msgstr "telegazeta"
+msgstr "teletekst"
 
 msgid "template file"
 msgstr "plik szablonu"
@@ -26963,6 +27087,73 @@ msgstr "tak (zachować repo)"
 
 msgid "®"
 msgstr "®"
+
+#, python-format
+#~ msgid "%d movies selected"
+#~ msgstr "Wybrano %d filmów"
+
+#~ msgid "Compensates for descrambling keys (CW) that arrive too late by delaying playback. 'Automatic' starts at a tenth of a second and raises the delay when a key came too late, up to five seconds. A fixed value delays every channel switch by that much instead. Takes effect with the next channel switch."
+#~ msgstr "Kompensuje zbyt późno docierające klucze odszyfrowujące (CW), opóźniając odtwarzanie. 'Automatycznie' zaczyna od dziesiątej części sekundy i zwiększa opóźnienie, gdy klucz dotarł za późno, maksymalnie do pięciu sekund. Stała wartość opóźnia zamiast tego każde przełączenie kanału o tyle samo. Zmiana zadziała przy następnym przełączeniu kanału."
+
+#~ msgid "No movies found. Select files and folders from View to see unscanned recordings."
+#~ msgstr "Nie znaleziono filmów. Wybierz Pliki i foldery w opcji Widok, aby zobaczyć niezeskanowane nagrania."
+
+#~ msgid "Refresh library"
+#~ msgstr "Odśwież bibliotekę"
+
+#~ msgid "Unable to write the time shift event information."
+#~ msgstr "Nie udało się zapisać informacji o audycji timeshift."
+
+#~ msgid "Aggressive"
+#~ msgstr "Agresywny"
+
+#~ msgid "Back"
+#~ msgstr "Powrót"
+
+#~ msgid "Decoder release strategy"
+#~ msgstr "Strategia udostępnienia dekodera"
+
+#~ msgid "Decoder start timeout"
+#~ msgstr "Limit czasu uruchamiania dekodera"
+
+#~ msgid "Enable SoftCSA"
+#~ msgstr "Włącz SoftCSA"
+
+#~ msgid "How to release the hardware decoder when switching to software descrambling. 'Quick' releases immediately (faster zapping). 'Normal' performs a clean shutdown first (more stable on some boxes). 'Aggressive' performs a full descrambler reset between encrypted channels."
+#~ msgstr "Jak zwolnić dekodowanie sprzętowe podczas przełączania na dekodowanie programowe. 'Szybki' zwalnia natychmiast (szybsze przełączanie). 'Normalny' najpierw wykonuje czyste wyłączenie (bardziej stabilne na niektórych dekoderach). 'Agresywny' wykonuje pełny reset dekodera między zaszyfrowanymi kanałami."
+
+#~ msgid "Maximum time to wait for the first descrambling key (CW) before starting the decoder. 'Disabled' starts the decoder immediately without waiting."
+#~ msgstr "Maksymalny czas oczekiwania na pierwszy klucz deszyfrujący (CW) przed uruchomieniem dekodera. 'Wyłączone' uruchamia dekoder natychmiast, bez oczekiwania."
+
+#~ msgid "Select how the descrambled data stream is processed. 'Automatic' uses asynchronous writes (lower CPU usage) with automatic fallback to synchronous if kernel AIO is not supported. 'Synchronous' forces blocking writes (stable, most compatible)."
+#~ msgstr "Wybierz sposób przetwarzania odszyfrowanego strumienia danych. Opcja 'Automatyczny' używa zapisu asynchronicznego (mniejsze obciążenie procesora) z automatycznym powrotem do zapisu synchronicznego, jeśli jądro nie obsługuje AIO. Opcja 'Synchroniczny' wymusza zapisy blokowe (stabilne, najbardziej kompatybilne)."
+
+#~ msgid "Select movie"
+#~ msgstr "Wybierz nagranie"
+
+#~ msgid "Synchronous"
+#~ msgstr "Synchroniczny"
+
+#~ msgid "When enabled, turn on the software descrambling of CSA-ALT services."
+#~ msgstr "Po włączeniu uruchamia programowe odszyfrowywanie kanałów CSA-ALT."
+
+#~ msgid "Select a connected HDD or USB device for the picons."
+#~ msgstr "Wybierz podłączony dysk HDD lub urządzenie USB do przechowywania pikon."
+
+#~ msgid "SoftCSA"
+#~ msgstr "SoftCSA"
+
+#~ msgid ""
+#~ "The picon package could not be installed. Connect an HDD or USB device and select it as the picon install location in Plugin Browser settings. Check that the device is mounted and writable.\n"
+#~ "\n"
+#~ "Internal flash only allows small packages with up to 1,000 files and 10 MiB, with enough free space and file entries remaining."
+#~ msgstr ""
+#~ "Nie można zainstalować pakietu pikon. Podłącz dysk HDD lub urządzenie USB i wybierz je jako lokalizację instalacji pikon w ustawieniach przeglądarki wtyczek. Sprawdź, czy urządzenie jest zamontowane i umożliwia zapis.\n"
+#~ "\n"
+#~ "Pamięć wewnętrzna obsługuje tylko małe pakiety zawierające maksymalnie 1000 plików i zajmujące do 10 MiB, pod warunkiem że jest wystarczająco dużo wolnego miejsca i dostępnych wpisów w systemie plików."
+
+#~ msgid "Turn the software descrambling of CSA-ALT services on or off."
+#~ msgstr "Włącza lub wyłącza programowe odszyfrowywanie kanałów CSA-ALT."
 
 #, python-format
 #~ msgid "%d minutes"
