@@ -1622,7 +1622,7 @@ class MovieSelection(Screen, SelectionEventInfo, InfoBarBase, ProtectedScreen):
 		self["list"].reload(self.current_ref, self.selected_tags)
 		self.folderView.load()
 		self.list.markedPaths.intersection_update(item[0].getPath() for item in self.list.list)
-		self["MovieSelectionStatus"].text = _("%d movies selected") % len(self.list.markedPaths) if self.list.markedPaths else ""
+		self["MovieSelectionStatus"].text = ngettext("%d movie selected", "%d movies selected", len(self.list.markedPaths)) % len(self.list.markedPaths) if self.list.markedPaths else ""
 		self.updateTags()
 		self.updateTitle()
 		self.displayMovieOffStatus()

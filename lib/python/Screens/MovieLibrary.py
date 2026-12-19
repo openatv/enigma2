@@ -467,7 +467,7 @@ class MovieLibraryView:
 			rows.append((service, MovieListServiceInfo(item), item.get("recordedAt", 0), None))
 			self.libraryItems[path] = item
 		self.list.markedPaths.intersection_update(self.libraryItems)
-		self.screen["MovieSelectionStatus"].text = _("%d movies selected") % len(self.list.markedPaths) if self.list.markedPaths else ""
+		self.screen["MovieSelectionStatus"].text = ngettext("%d movie selected", "%d movies selected", len(self.list.markedPaths)) % len(self.list.markedPaths) if self.list.markedPaths else ""
 		self.list.list = rows
 		self.list.movieMetadata = dict(self.libraryItems)
 		self.list.moviePosters.clear()

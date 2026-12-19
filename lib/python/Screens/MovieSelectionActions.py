@@ -225,7 +225,7 @@ class MovieSelectionActions:
 	def updateMarks(self):
 		count = len(self.screen.list.markedPaths)
 		selectionStatus = self.screen["MovieSelectionStatus"]
-		selectionStatus.text = _("%d movies selected") % count if count else ""
+		selectionStatus.text = ngettext("%d movie selected", "%d movies selected", count) % count if count else ""
 		self.screen.list.l.invalidate()
 		if not selectionStatus.downstream_elements:
 			self.screen.showActionFeedback(selectionStatus.text)
