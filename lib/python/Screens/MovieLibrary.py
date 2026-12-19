@@ -316,6 +316,7 @@ class MovieLibraryView:
 			"playpauseService": (self.preview, _("Preview")),
 			"leavePlayer": (screen.playbackStop, _("Stop"))
 		}, prio=-1)
+		self.updatePageActions()
 		screen.onClose.append(self.close)
 
 	def close(self):
@@ -323,6 +324,18 @@ class MovieLibraryView:
 		self.filterClient.close()
 		self.refreshTimer.stop()
 		self.screen = None
+
+	def setBusy(self, busy):
+		self.busy = busy
+		self.updatePageActions()
+
+	def updatePageActions(self):
+		if self.screen:
+			actions = self.screen["libraryActions"]
+			nextPage = self.hasMore and not self.busy
+			actions.setEnabledAction("green", nextPage)
+			actions.setEnabledAction("channelDown", nextPage)
+			actions.setEnabledAction("channelUp", self.parameters["page"] > 1 and not self.busy)
 
 	def updateButtons(self):
 		for button, text in (("red", _("Exit")), ("green", _("Next page") if self.hasMore else ""), ("yellow", _("Search")), ("blue", _("Filter"))):
@@ -332,7 +345,7 @@ class MovieLibraryView:
 		if self.screen is None or not self.screen.libraryActive:
 			return
 		self.refreshTimer.stop()
-		self.busy = True
+		self.setBusy(True)
 		self.filterClient.cancel()
 		self.screen["status"].text = _("Loading movie library...")
 		if self.parameters.get("view") == "resume":
@@ -422,12 +435,13 @@ class MovieLibraryView:
 	def loaded(self, result):
 		if self.screen is None or not self.screen.libraryActive:
 			return
-		self.busy = False
+		self.setBusy(False)
 		if self.playSingle:
 			self.playSingle = False
 			items = result.get("items", [])
 			if len(items) == 1 and not result.get("hasMore") and isfile(items[0].get("path") or ""):  # A group with one file plays directly.
 				self.parameters = self.history.pop()[0]
+				self.updatePageActions()
 				self.playServices([self.createService(items[0])])
 				return
 		current = self.list.getCurrent()
@@ -463,6 +477,7 @@ class MovieLibraryView:
 		self.list.l.setList(rows)
 		self.hasMore = bool(result.get("hasMore"))
 		self.screen["key_green"].text = _("Next page") if self.hasMore else ""
+		self.updatePageActions()
 		if result.get("error"):
 			self.screen["status"].text = _("Movie database unavailable. Select files and folders from View in the menu.")
 		elif not rows:
@@ -490,14 +505,12 @@ class MovieLibraryView:
 			self.screen.preview()
 
 	def nextPage(self):
-		if not self.busy and self.hasMore:
-			self.parameters["page"] += 1
-			self.load()
+		self.parameters["page"] += 1
+		self.load()
 
 	def previousPage(self):
-		if not self.busy and self.parameters["page"] > 1:
-			self.parameters["page"] -= 1
-			self.load()
+		self.parameters["page"] -= 1
+		self.load()
 
 	def keyOk(self):
 		# Only act on a release that started here and was not a long press.
@@ -528,7 +541,7 @@ class MovieLibraryView:
 		if not self.physical:
 			provider = movieLibrary.providers.get(movieLibrary.getProvider(), (0, None))[1]
 			if item.get("type") == "series" and "seasons" in getattr(provider, "capabilities", ()):
-				self.busy = True
+				self.setBusy(True)
 				self.client.request("seasons", {"id": item.get("group") or item.get("id")}, partial(self.seasonsLoaded, item))
 				return
 			self.pushHistory()
@@ -541,7 +554,7 @@ class MovieLibraryView:
 			self.playServices([service])
 
 	def seasonsLoaded(self, item, result):
-		self.busy = False
+		self.setBusy(False)
 		if result.get("error"):
 			self.screen.showActionFeedback(_("Movie database unavailable"))
 			return
