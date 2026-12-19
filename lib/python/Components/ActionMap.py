@@ -302,7 +302,7 @@ class ActionMap:
 
 class NumberActionMap(ActionMap):
 	def action(self, contexts, action):
-		if action in ("0", "1", "2", "3", "4", "5", "6", "7", "8", "9") and action in self.actions:
+		if action in ("0", "1", "2", "3", "4", "5", "6", "7", "8", "9") and action in self.actions and action not in self.disabledActions:
 			response = self.actions[action](int(action))
 			if config.crash.debugActionMaps.value:
 				print(f"[ActionMap] Map screen '{self.parentScreen}' context '{contexts}' -> function'{self.actions[action]}'.")
