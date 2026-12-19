@@ -277,6 +277,12 @@ class MovieSelection(Screen, SelectionEventInfo, InfoBarBase, ProtectedScreen):
 		movieLibrary.invalidate()
 		provider = movieLibrary.providers.get(movieLibrary.getProvider(), (0, None))[1]
 		self.libraryActive = config.movielist.startView.value == "library" and "browse" in getattr(provider, "capabilities", ())
+		libraryState = MovieLibraryView.returnState
+		MovieLibraryView.returnState = None
+		if selectedmovie is None or not libraryState or libraryState[2] != selectedmovie.getPath():
+			libraryState = None
+		else:
+			self.libraryActive = True
 		if selectedmovie is None and movieListSettings.useHome():
 			config.movielist.last_videodir.value = config.usage.default_path.value
 			config.movielist.last_videodir.save()
@@ -330,6 +336,8 @@ class MovieSelection(Screen, SelectionEventInfo, InfoBarBase, ProtectedScreen):
 		self.okState = None  # Tracks the OK key: None, "pressed" or "long".
 		self.folderView = MovieFolderView(self)
 		self.libraryView = MovieLibraryView(self)
+		if libraryState:  # Return to the library page that started the playback.
+			self.libraryView.parameters, self.libraryView.history, self.libraryView.restorePath = libraryState
 		self.autoPreviewTimer = eTimer()
 		self.autoPreviewTimer.callback.append(self.autoPreview)
 		self.recordingLengthTimer = eTimer()

@@ -278,6 +278,8 @@ class MovieFolderView:
 
 
 class MovieLibraryView:
+	returnState = None  # Library position for the movie list that opens after playback.
+
 	def __init__(self, screen):
 		self.screen = screen
 		self.session = screen.session
@@ -290,6 +292,7 @@ class MovieLibraryView:
 		self.parameters = {"page": 1, "type": "all", "query": ""}
 		self.history = []
 		self.restorePath = ""
+		self.playSingle = False
 		self.libraryItems = {}
 		self.hasMore = False
 		self.busy = False
@@ -410,10 +413,23 @@ class MovieLibraryView:
 		current = self.list.getCurrent()
 		self.history.append((dict(self.parameters), current.getPath() if current is not None else ""))
 
+	def createService(self, item):
+		path = item["path"]
+		service = eServiceReference(eServiceReference.idDVB if splitext(path)[1].lower() == ".ts" else 4097, 0, path)
+		service.setName(item.get("title") or basename(path))
+		return service
+
 	def loaded(self, result):
 		if self.screen is None or not self.screen.libraryActive:
 			return
 		self.busy = False
+		if self.playSingle:
+			self.playSingle = False
+			items = result.get("items", [])
+			if len(items) == 1 and not result.get("hasMore") and isfile(items[0].get("path") or ""):  # A group with one file plays directly.
+				self.parameters = self.history.pop()[0]
+				self.playServices([self.createService(items[0])])
+				return
 		current = self.list.getCurrent()
 		currentPath = self.restorePath or (current.getPath() if current is not None else "")
 		self.restorePath = ""
@@ -430,9 +446,7 @@ class MovieLibraryView:
 			path = item.get("path")
 			if not path:
 				continue
-			serviceType = eServiceReference.idDVB if splitext(path)[1].lower() == ".ts" else 4097
-			service = eServiceReference(serviceType, 0, path)
-			service.setName(item.get("title") or basename(path))
+			service = self.createService(item)
 			if self.physical and (resume := resumeByPath.get(path)):
 				length = resume[2] or (item.get("duration") or 0) * 90000
 				item["progress"] = min(100, 100 * resume[1] // length) if length else 0
@@ -519,6 +533,7 @@ class MovieLibraryView:
 				return
 			self.pushHistory()
 			self.parameters = {"id": item.get("group") or item.get("id"), "page": 1}
+			self.playSingle = item.get("type") != "series"
 			self.load()
 		elif not isfile(service.getPath()):
 			self.session.open(MessageBox, _("This movie is currently unavailable. Check its storage device or network mount."), type=MessageBox.TYPE_INFO)
@@ -633,6 +648,8 @@ class MovieLibraryView:
 		return choices
 
 	def playServices(self, services, index=0):
+		if 0 <= index < len(services):
+			MovieLibraryView.returnState = (dict(self.parameters), list(self.history), services[index].getPath())
 		self.screen.playServices(services, index)
 
 	def getCurrentSelection(self):
