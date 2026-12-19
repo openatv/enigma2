@@ -136,6 +136,12 @@ class ParentalControl:
 	def unProtectService(self, service):
 		if service in self.blacklist:
 			self.serviceMethodWrapper(service, self.removeServiceFromList, self.blacklist)
+			self.serviceMethodWrapper(service, self.unhideService)
+			refreshServiceList()
+
+	def unhideService(self, service, type):  # A service that is no longer protected must not stay hidden by hideBlacklist.
+		if TYPE_BOUQUET not in service and service not in self.blacklist:
+			eDVBDB.getInstance().removeFlag(eServiceReference(service), 2)
 
 	def getProtectionLevel(self, service):
 		return service not in self.blacklist and -1 or 0
