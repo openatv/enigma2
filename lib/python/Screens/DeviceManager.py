@@ -611,14 +611,25 @@ class DeviceManager(Screen, ProtectedScreen):
 		self.session.open(DeviceManagerSetup)
 
 	def keyCancel(self):
-		if not self.console.appContainers:
-			self.close()
+		self.close()
 
 	def keyClose(self):
 		if self.needReboot:
 			self.session.open(TryQuitMainloop, QUIT_REBOOT)
-		elif not self.console.appContainers:
+		else:
 			self.close((True, ))
+
+	def runCommand(self, cmd, callback):
+		def runCommandCallback(data, retVal, extraArgs):
+			self.setCloseEnabled(not self.console.appContainers)
+			callback(data, retVal, extraArgs)
+
+		self.setCloseEnabled(False)
+		self.console.ePopen(cmd, runCommandCallback)
+
+	def setCloseEnabled(self, enabled):
+		for action in ("cancel", "close", "red"):
+			self["actions"].setEnabledAction(action, enabled)
 
 	def keyMountPoints(self):
 		def keyMountPointsCallback(needsReboot=False):
@@ -647,7 +658,7 @@ class DeviceManager(Screen, ProtectedScreen):
 					return
 				elif storageDevice.get("fsType") == "swap":
 					command = self.SWAPOFF if storageDevice.get("swapState") else self.SWAPON
-					self.console.ePopen([command, command, storageDevice.get("devicePoint")], swapCallback)
+					self.runCommand([command, command, storageDevice.get("devicePoint")], swapCallback)
 				elif storageDevice.get("isPartition"):
 					self.session.openWithCallback(keyMountPointCallback, DeviceManagerMountPoints, index=self["devicelist"].getCurrentIndex(), storageDevices=self.storageDevices)
 
@@ -683,7 +694,7 @@ class DeviceManager(Screen, ProtectedScreen):
 				if storageDevice.get("fsType") == "exfat":
 					cmd += ["-t", "exfat"]
 				cmd += [f"/dev/{storageDevice.get("device")}", f"{answer[1]}/"]
-				self.console.ePopen(cmd, checkMount)
+				self.runCommand(cmd, checkMount)
 
 		current = self["devicelist"].getCurrent()
 		if current:
@@ -691,7 +702,7 @@ class DeviceManager(Screen, ProtectedScreen):
 			knownDevice = storageDevice.get("knownDevice")
 			if storageDevice.get("fsType") == "swap":
 				command = self.SWAPOFF if storageDevice.get("swapState") else self.SWAPON
-				self.console.ePopen([command, command, storageDevice.get("devicePoint")], swapCallback)
+				self.runCommand([command, command, storageDevice.get("devicePoint")], swapCallback)
 			elif storageDevice.get("isPartition") and not (storageDevice.get("fstabMountPoint") or ":None" in knownDevice):
 				devicePoint = storageDevice.get("devicePoint")
 				if storageDevice.get("isMounted"):
@@ -781,7 +792,7 @@ class DeviceManager(Screen, ProtectedScreen):
 					cmd = "/usr/bin/mlabel"
 				else:
 					cmd = "/sbin/e2label"
-				self.console.ePopen([cmd, cmd] + params, callback=renameActionCallback)
+				self.runCommand([cmd, cmd] + params, renameActionCallback)
 
 		def keyActionsSetupCallback(options):
 			if options is not None:
@@ -1058,8 +1069,7 @@ class DeviceManagerMountPoints(Setup):
 			cleanMediaDirs()
 			harddiskmanager.refreshMountPoints()
 			self.close(needReboot)
-		if self.console.appContainers:
-			return
+
 		mountPoints = []
 		for index, device in enumerate(self.devices):
 			if self.mountPoints[index].value:
@@ -1116,17 +1126,16 @@ class DeviceManagerMountPoints(Setup):
 			if saveKnownDevices:
 				fileWriteLines("/etc/udev/known_devices", knownDevices, source=MODULE_NAME)
 			fileWriteLines("/etc/fstab", newFstab, source=MODULE_NAME)
+			self["fullUIActions"].setEnabled(False)  # The screen closes when the mount completes.
 			self.console.ePopen([self.MOUNT, self.MOUNT, "-a"], keySaveCallback)
 		else:
 			self.close(False)
 
 	def closeRecursive(self):
-		if not self.console.appContainers:
-			self.close(False)
+		self.close(False)
 
 	def keyCancel(self):
-		if not self.console.appContainers:
-			self.close(False)
+		self.close(False)
 
 
 class DeviceManagerSetup(Setup):
