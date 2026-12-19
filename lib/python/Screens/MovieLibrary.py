@@ -16,6 +16,7 @@ from Screens.ChoiceBox import ChoiceBox
 from Screens.MessageBox import MessageBox
 from Screens.VirtualKeyBoard import VirtualKeyBoard
 from Tools.MovieMaintenance import movieMaintenanceState
+from Tools.Trashcan import TRASHCAN
 
 
 class MovieFolderView:
@@ -42,10 +43,11 @@ class MovieFolderView:
 		self.rootMetadata = dict(self.screen.list.movieMetadata)
 		groupedPaths = set()
 		virtualRows = []
-		if config.movielist.latestRecordings.value:
+		inTrashcan = TRASHCAN in root.split("/")
+		if config.movielist.latestRecordings.value and not inTrashcan:
 			service = eServiceReference(eServiceReference.idFile, eServiceReference.mustDescent, "aml://latest/")
 			virtualRows.append((service, MovieListServiceInfo({"title": _("Latest recordings")}), 0, None))
-		if config.movielist.showBookmarks.value:
+		if config.movielist.showBookmarks.value and not inTrashcan:
 			for target in dict.fromkeys(config.movielist.videodirs.value):
 				if target.startswith("/") and normpath(target) != normpath(root):
 					path = f"aml://bookmark/{sha256(target.encode('utf-8')).hexdigest()}/"
@@ -159,7 +161,7 @@ class MovieFolderView:
 			self.active = None
 			self.show()
 			self.screen.list.moveToIndex(next((index for index, row in enumerate(self.rootRows) if row[0].getPath() == path), 0))
-			self.screen.setTitle(_("Advance Movie List"))
+			self.screen.updateTitle()
 			self.screen.updateMovieInformation()
 			return True
 		return False
@@ -206,7 +208,7 @@ class MovieFolderView:
 		if choice[1] == "open":
 			if self.screen.libraryActive:
 				view = self.screen.libraryView
-				view.history.append(dict(view.parameters))
+				view.pushHistory()
 				view.parameters = {"collection": identifier, "page": 1}
 				view.load()
 			else:
@@ -287,6 +289,7 @@ class MovieLibraryView:
 		self.filterCursors = {1: ""}
 		self.parameters = {"page": 1, "type": "all", "query": ""}
 		self.history = []
+		self.restorePath = ""
 		self.libraryItems = {}
 		self.hasMore = False
 		self.busy = False
@@ -403,12 +406,17 @@ class MovieLibraryView:
 				items.append(item)
 		self.loaded({"items": items, "hasMore": hasMore, "physical": True})
 
+	def pushHistory(self):
+		current = self.list.getCurrent()
+		self.history.append((dict(self.parameters), current.getPath() if current is not None else ""))
+
 	def loaded(self, result):
 		if self.screen is None or not self.screen.libraryActive:
 			return
 		self.busy = False
 		current = self.list.getCurrent()
-		currentPath = current.getPath() if current is not None else ""
+		currentPath = self.restorePath or (current.getPath() if current is not None else "")
+		self.restorePath = ""
 		self.libraryItems = {}
 		self.physical = bool(self.parameters.get("id") or result.get("physical"))
 		self.screen.physical = self.physical
@@ -489,7 +497,7 @@ class MovieLibraryView:
 		if self.list.markedPaths:
 			self.movieActions.clearMarks()
 		elif self.history:
-			self.parameters = self.history.pop()
+			self.parameters, self.restorePath = self.history.pop()
 			self.load()
 		elif self.parameters.get("returnToFolders"):
 			self.screen.setMovieView(False)
@@ -508,7 +516,7 @@ class MovieLibraryView:
 				self.busy = True
 				self.client.request("seasons", {"id": item.get("group") or item.get("id")}, partial(self.seasonsLoaded, item))
 				return
-			self.history.append(dict(self.parameters))
+			self.pushHistory()
 			self.parameters = {"id": item.get("group") or item.get("id"), "page": 1}
 			self.load()
 		elif not isfile(service.getPath()):
@@ -526,7 +534,7 @@ class MovieLibraryView:
 
 	def seasonSelected(self, item, choice):
 		if choice:
-			self.history.append(dict(self.parameters))
+			self.pushHistory()
 			self.parameters = {"id": item.get("group") or item.get("id"), "page": 1, "season": choice[1]}
 			self.load()
 

@@ -23,7 +23,7 @@ from Screens.VirtualKeyBoard import VirtualKeyBoard
 from Tools.MovieFileOperations import MovieFileJob
 from Tools.MovieMaintenance import MovieCatalogueJob, MovieMaintenanceJob, MovieOrphanJob, movieMaintenanceState
 from Tools.MoviePlaylist import moviePlayQueue, readMoviePlaylist, writeMoviePlaylist
-from Tools.Notifications import AddNotification
+from Tools.Notifications import showError, showInfo
 from Tools.Trashcan import TRASHCAN
 
 
@@ -179,7 +179,7 @@ class MoviePlayerFileActions:
 			else:
 				self.screen.is_closing = False
 		if not result.get("success") or result.get("warning"):
-			AddNotification(MessageBox, result.get("error") or result.get("warning"), type=MessageBox.TYPE_ERROR)
+			showError(result.get("error") or result.get("warning"), timeout=10)
 
 
 class MovieSelectionActions:
@@ -532,7 +532,7 @@ class MovieSelectionActions:
 			self.screen.reloadList()
 			self.screen.showActionFeedback(_("Completed: %(done)d of %(total)d movies") % {"done": sum(bool(result.get("success")) for result in job.results), "total": len(job.results)})
 		if failures:
-			AddNotification(MessageBox, "\n".join(failures), type=MessageBox.TYPE_ERROR)
+			showError("\n".join(failures), timeout=10)
 
 	def maintenance(self):
 		def maintenanceSelected(choice):
@@ -606,7 +606,7 @@ class MovieSelectionActions:
 		if self.screen is not None:
 			self.screen.reloadList()
 		message = _("Folder movie counts and sizes updated.") if job.mode == "statistics" else _("Maintenance scan finished: %d candidates. Review them from Movie maintenance in the context menu.") % len(job.candidates)
-		AddNotification(MessageBox, message, type=MessageBox.TYPE_INFO, timeout=10)
+		showInfo(message, timeout=10)
 
 	def reviewMaintenance(self):
 		def maintenanceReviewed(candidates):
@@ -638,8 +638,10 @@ class MovieSelectionActions:
 
 	def orphansFinished(self, job):
 		failures = [f"{basename(result['path'])}: {result.get('error', '')}" for result in job.results if not result["success"]]
-		message = "\n".join(failures) if failures else _("Orphaned companion files removed.")
-		AddNotification(MessageBox, message, type=MessageBox.TYPE_ERROR if failures else MessageBox.TYPE_INFO)
+		if failures:
+			showError("\n".join(failures), timeout=10)
+		else:
+			showInfo(_("Orphaned companion files removed."))
 
 	def renameMenu(self):
 		choices = [(_("Edit title and description"), self.edit), (_("Rename movie file and companion files"), self.rename)]

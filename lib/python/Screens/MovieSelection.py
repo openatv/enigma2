@@ -1580,6 +1580,16 @@ class MovieSelection(Screen, SelectionEventInfo, InfoBarBase, ProtectedScreen):
 		movieLibrary.invalidate([x[0].getPath() for x in self.list.list])
 		self.reloadList()
 
+	def updateTitle(self):
+		title = ""
+		if config.usage.setup_level.index >= 2:  # Expert+.
+			title += config.movielist.last_videodir.value
+		if self.selected_tags:
+			title += " - {", ".join(self.selected_tags)}"
+		caption = _("Advance Movie List") if movieLibrary.getProvider() is not None else _("Movie Selection")
+		title = f"{caption} · {title}" if title else caption
+		self.setTitle(self.folderView.groups[self.folderView.active]["title"] if self.folderView.active else title)
+
 	def reloadWithDelay(self):
 		if self.libraryActive:
 			return
@@ -1606,14 +1616,7 @@ class MovieSelection(Screen, SelectionEventInfo, InfoBarBase, ProtectedScreen):
 		self.list.markedPaths.intersection_update(item[0].getPath() for item in self.list.list)
 		self["MovieSelectionStatus"].text = _("%d movies selected") % len(self.list.markedPaths) if self.list.markedPaths else ""
 		self.updateTags()
-		title = ""
-		if config.usage.setup_level.index >= 2:  # Expert+.
-			title += config.movielist.last_videodir.value
-		if self.selected_tags:
-			title += " - {", ".join(self.selected_tags)}"
-		caption = _("Advance Movie List") if movieLibrary.getProvider() is not None else _("Movie Selection")
-		title = f"{caption} · {title}" if title else caption
-		self.setTitle(self.folderView.groups[self.folderView.active]["title"] if self.folderView.active else title)
+		self.updateTitle()
 		self.displayMovieOffStatus()
 		self.displaySortStatus()
 		if not (self.reload_sel and self["list"].moveTo(self.reload_sel)) and self.reload_home:
