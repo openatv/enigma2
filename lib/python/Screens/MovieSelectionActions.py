@@ -372,7 +372,7 @@ class MovieSelectionActions:
 				self.screen.reloadList()
 
 		choices = [(path, path) for path in config.movielist.hiddenFolders.value]
-		self.screen.session.openWithCallback(unhideFolder, ChoiceBox, title=_("Select a folder to show again. This does not change database scan paths."), list=choices or [(_("No hidden folders"), None)])
+		self.screen.session.openWithCallback(unhideFolder, ChoiceBox, text=_("Select a folder to show again. This does not change database scan paths."), choiceList=choices or [(_("No hidden folders"), None)], windowTitle=_("Hidden folders"))
 
 	def toggleMark(self):
 		item = self.screen.getCurrentSelection()
