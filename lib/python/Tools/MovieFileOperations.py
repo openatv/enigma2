@@ -2,7 +2,7 @@ from datetime import datetime, timezone
 from errno import EEXIST, EINVAL, ENOTSUP, EXDEV
 from json import dumps, loads
 from os import O_RDONLY, close, fsync, link, listdir, name as osName, open as openDescriptor, replace, stat, unlink
-from os.path import basename, dirname, isdir, isfile, islink, join, lexists, normpath, splitext
+from os.path import basename, dirname, getmtime, isdir, isfile, islink, join, lexists, normpath, splitext
 from re import fullmatch
 from shutil import copystat
 from struct import Struct
@@ -173,8 +173,9 @@ def createMovieEit(path, metadata):
 	description = metadata.get("description") or metadata.get("localDescription") or ""
 	if not description:
 		raise ValueError(_("No movie description is available to create an EIT file."))
-	duration = int(metadata.get("duration") or int(metadata.get("runtime") or 0) * 60)
-	start = datetime.fromtimestamp(metadata.get("recordedAt") or 0, timezone.utc)
+	# Files often have no length or creation time before playback, so use the cuts length and file time.
+	duration = int(metadata.get("duration") or int(metadata.get("runtime") or 0) * 60 or readMovieLength(path))
+	start = datetime.fromtimestamp(metadata.get("recordedAt") or int(getmtime(path)), timezone.utc)
 	event = EITFile(eitPath, "und", 0, start, duration, title, metadata.get("tagline") or "", description)
 	created = False
 	try:
@@ -191,6 +192,18 @@ def createMovieEit(path, metadata):
 			unlink(eitPath)
 		raise
 	return True
+
+
+def readMovieLength(path):
+	length = 0
+	try:
+		with open(f"{path}.cuts", "rb") as stream:
+			data = stream.read(65536)
+		if len(data) % MovieFileBundle.CUTS.size == 0:
+			length = next((value for value, kind in MovieFileBundle.CUTS.iter_unpack(data) if kind == 5), 0)
+	except OSError:
+		pass
+	return length // 90000
 
 
 def readMovieProgress(path, duration=0, resume=None):
