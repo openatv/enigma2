@@ -7,6 +7,8 @@
 #include <fcntl.h>
 
 #include <stdio.h>
+#include <utility>
+#include <vector>
 
 static const int m_maxrange = 256*1024;
 
@@ -599,6 +601,72 @@ int eDVBTSTools::getOffset(off_t &offset, pts_t &pts, int marg)
 int eDVBTSTools::getNextAccessPoint(pts_t &ts, const pts_t &start, int direction)
 {
 	return m_streaminfo.getNextAccessPoint(ts, start, direction);
+}
+
+int eDVBTSTools::getNextAccessPointFromStructure(pts_t &ts, off_t &offset, const pts_t &start, int direction)
+{
+	/* no .ap file (yet): build the access points around 'start' from the .sc file, like the recorder does */
+	if (direction == 0 || m_streaminfo.hasAccessPoints() || !m_streaminfo.hasStructure())
+		return -1;
+
+	pts_t estimate_pts = start;
+	off_t estimate;
+	if (getOffset(estimate, estimate_pts, 0))
+		return -1;
+
+	const int needed_before = (direction < 0) ? 1 - direction : 1;
+	const int needed_after = (direction > 0) ? direction : 1;
+	std::vector<std::pair<off_t, pts_t> > aps;
+
+	/* getOffset() is only an estimate here, so start a few MB before it */
+	for (off_t window = 4 * 1024 * 1024; window <= 64 * 1024 * 1024; window *= 4)
+	{
+		aps.clear();
+		int before = 0;
+		int after = 0;
+		pts_t last_raw = -1;
+		off_t pos = (estimate > window) ? estimate - window : 0;
+		unsigned long long entry;
+		if (m_streaminfo.getStructureEntryFirst(pos, entry) != 0)
+			return -1;
+		for (int n = 0; n < 1000000; ++n)
+		{
+			unsigned int data = (unsigned int)entry;
+			pts_t raw = entry >> 31;
+			/* MPEG-2 sequence header, H.264 I-frame AUD, H.265 I-frame AUD or IRAP, with a PTS */
+			if ((entry & 0x1000000ULL) && raw != 0 && raw != last_raw &&
+			    ((data & 0xFF) == 0xB3 || (data & 0xE0FF) == 0x0009 || (data & 0xE07E) == 0x0046 || isHEVCIrapStructureEntry(data)))
+			{
+				pts_t ap_pts = last_raw = raw;
+				if (fixupPTS(pos, ap_pts) == 0)
+				{
+					aps.push_back(std::make_pair(pos, ap_pts));
+					if (ap_pts <= start)
+						++before;
+					else if (++after >= needed_after)
+						break;
+				}
+			}
+			if (m_streaminfo.getStructureEntryNext(pos, entry, 1) != 0)
+				break;
+		}
+		if (before >= needed_before || estimate <= window)
+			break;
+	}
+
+	int i = -1;
+	for (int n = 0; n < (int)aps.size() && aps[n].second <= start; ++n)
+		i = n;
+	i += direction;
+	if (i < 0 || i >= (int)aps.size())
+	{
+		eTrace("[eDVBTSTools] getNextAccessPointFromStructure: no access point %d from %lld", direction, start);
+		return -1;
+	}
+	offset = aps[i].first;
+	ts = aps[i].second;
+	eTrace("[eDVBTSTools] getNextAccessPointFromStructure: %d from %lld is %lld at %jd", direction, start, ts, (intmax_t)offset);
+	return 0;
 }
 
 void eDVBTSTools::calcBegin()

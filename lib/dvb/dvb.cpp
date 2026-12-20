@@ -2559,25 +2559,33 @@ void eDVBChannel::getNextSourceSpan(off_t current_offset, size_t bytes_read, off
 			if (pts < 0)
 				pts = 0;
 
+		off_t offset = 0;
+		bool have_offset = false;
+
 		if (relative == 2) /* AP relative */
 		{
 			eDebug("[eDVBChannel] AP relative seeking: %lld, at %lld", pts, now);
 			pts_t nextap;
 			eSingleLocker l(m_tstools_lock);
-			if (m_tstools.getNextAccessPoint(nextap, now, pts))
-			{
-				pts = now - 90000; /* approx. 1s */
-				eDebug("[eDVBChannel] AP relative seeking failed!");
-			} else
+			if (m_tstools.getNextAccessPoint(nextap, now, pts) == 0)
 			{
 				pts = nextap;
 				eDebug("[eDVBChannel] next ap is %llu\n", pts);
 			}
+			else if (m_tstools.getNextAccessPointFromStructure(nextap, offset, now, pts) == 0)
+			{
+				pts = nextap;
+				have_offset = true;
+				eTrace("[eDVBChannel] next ap from structure data is %llu", pts);
+			} else
+			{
+				pts = now - 90000; /* approx. 1s */
+				eDebug("[eDVBChannel] AP relative seeking failed!");
+			}
 		}
 
-		off_t offset = 0;
 		m_tstools_lock.lock();
-		int r = m_tstools.getOffset(offset, pts, -1);
+		int r = have_offset ? 0 : m_tstools.getOffset(offset, pts, -1);
 		m_tstools_lock.unlock();
 		if (r)
 		{
