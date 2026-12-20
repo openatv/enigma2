@@ -1,6 +1,7 @@
 from glob import glob
 from os import listdir, unlink
 from os.path import dirname, getmtime, isfile, join as pathjoin, splitext
+from re import fullmatch
 from traceback import print_exc
 from xml.etree.ElementTree import Element, ElementTree, fromstring
 
@@ -1695,6 +1696,19 @@ def loadSingleSkinData(desktop, screenID, domSkin, pathSkin, scope=SCOPE_GUISKIN
 						style.setPixmap(eWindowStyleSkinned.__dict__[bsName], eWindowStyleSkinned.__dict__[bpName], png)
 					except Exception as err:
 						skinError(f"Unknown style borderset name '{bpName}' ({err})")
+			for borderColor in borderset.findall("color"):  # A solid color border wins over a pixmap at the same position.
+				bpName = borderColor.attrib.get("pos")
+				thickness = parseInteger(borderColor.attrib.get("thickness", "0"))
+				if not bpName or thickness <= 0:
+					continue
+				colorValue = borderColor.attrib.get("color", "").strip()
+				if not colorValue or (colorValue not in colors and not fullmatch(r"#(?:[0-9a-fA-F]{2})?[0-9a-fA-F]{6}", colorValue)):
+					skinError(f"Invalid border color '{colorValue}' for '{bpName}', keeping the existing border")
+					continue
+				try:
+					style.setBorderColor(eWindowStyleSkinned.__dict__[bsName], eWindowStyleSkinned.__dict__[bpName], parseColor(colorValue), thickness)
+				except Exception as err:
+					skinError(f"Unknown style borderset name '{bpName}' ({err})")
 		for color in tag.findall("color"):
 			name = color.attrib.get("name")
 			name = colorNameConversions.get(name, name)

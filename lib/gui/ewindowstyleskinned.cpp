@@ -180,7 +180,7 @@ void eWindowStyleSkinned::drawBorder(gPainter &painter, const eRect &pos, struct
 	if (br)
 	{
 		xm -= br->size().width();
-		painter.blit(br, ePoint(xm, pos.bottom()-br->size().height()), eRect(x, pos.bottom()-br->size().height(), pos.width() - x, bl->size().height()), flags);
+		painter.blit(br, ePoint(xm, pos.bottom()-br->size().height()), eRect(x, pos.bottom()-br->size().height(), pos.right() - x, br->size().height()), flags);
 	}
 
 	if (b)
@@ -277,11 +277,46 @@ void eWindowStyleSkinned::setPixmap(int bs, int bp, gPixmap &pixmap)
 	int i = 0;
 	for (int b = 1; b < bpMax; b <<= 1, ++i)
 	{
-		if (bp & b)
+		if ((bp & b) && !(m_border[bs].m_color_set & b))
 			m_border[bs].m_pixmap[i] = &pixmap;
 	}
+	recalcBorder(bs);
+}
 
-		/* recalc border sizes */
+void eWindowStyleSkinned::setBorderColor(int bs, int bp, const gRGB &color, int thickness)
+{
+	if ((bs >= bsMax) || (bs < 0) || (thickness <= 0))
+		return;
+
+	const int tile = 256; // Length along the tiling direction to keep the number of blits low.
+	const uint32_t argb = color.argb() ^ 0xFF000000; // gRGB stores transparency, the surface stores alpha.
+	int i = 0;
+	for (int b = 1; b < bpMax; b <<= 1, ++i)
+	{
+		if (!(bp & b) || b == bpBackground) // drawBorder() only paints the eight frame positions.
+			continue;
+		eSize pixmapSize(thickness, thickness); // Corners.
+		if (b == bpTop || b == bpBottom)
+			pixmapSize = eSize(tile, thickness);
+		else if (b == bpLeft || b == bpRight)
+			pixmapSize = eSize(thickness, tile);
+		ePtr<gPixmap> pixmap = new gPixmap(pixmapSize, 32, gPixmap::accelNever);
+		gUnmanagedSurface *surface = pixmap->surface;
+		for (int y = 0; y < surface->y; ++y)
+		{
+			uint32_t *dst = (uint32_t *)((uint8_t *)surface->data + y * surface->stride);
+			for (int x = 0; x < surface->x; ++x)
+				dst[x] = argb;
+		}
+		surface->transparent = color.a != 0; // Opaque colors use the plain copy blit.
+		m_border[bs].m_pixmap[i] = pixmap;
+		m_border[bs].m_color_set |= b;
+	}
+	recalcBorder(bs);
+}
+
+void eWindowStyleSkinned::recalcBorder(int bs)
+{
 	m_border[bs].m_border_top = 0;
 	m_border[bs].m_border_left = 0;
 	m_border[bs].m_border_bottom = 0;
