@@ -1195,10 +1195,19 @@ class MovieSelection(Screen, SelectionEventInfo, InfoBarBase, ProtectedScreen):
 			self.close(current)
 
 	def doContext(self):
+		def menuSelection():
+			current = self.getCurrent()
+			return self.libraryActive, self.physical, current.getPath() if current is not None else None, frozenset(self.list.markedPaths)
+
 		def menuClosed(callback=None):
 			if callback:
-				callback()
+				# A background job can clear the marks or move the cursor while a submenu is open.
+				if callback != self.configure and menuSelection() != selection:
+					self.showActionFeedback(_("The selection has changed. Please open the menu again."))
+				else:
+					callback()
 
+		selection = menuSelection()
 		self.session.openWithCallback(menuClosed, MovieSelectionContextMenu, self)
 
 	def can_library(self, item):
@@ -1299,6 +1308,9 @@ class MovieSelection(Screen, SelectionEventInfo, InfoBarBase, ProtectedScreen):
 				path = join(config.movielist.last_videodir.value, ".e2settings.pkl")
 				with open(path, "wb") as fd:
 					dump(self.settings, fd, protocol=5)
+				folder = normpath(config.movielist.last_videodir.value)
+				if folder in movieMaintenanceState.directorySettings:
+					movieMaintenanceState.directorySettings[folder] = dict(self.settings)
 			except OSError as err:
 				print(f"[MovieSelection] Error {err.errno}: Failed to save settings to '{path}'!  ({err.strerror})")
 		# Also set config items, in case the user has a read-only disk.
@@ -1531,12 +1543,14 @@ class MovieSelection(Screen, SelectionEventInfo, InfoBarBase, ProtectedScreen):
 			self["TrashcanSize"].update(config.movielist.last_videodir.value)
 		if self.reload_sel is None:
 			self.reload_sel = self.getCurrent()
-		if cached and normpath(self.current_ref.getPath()) in movieMaintenanceState.directorySettings:
-			self.applyConfigSettings(movieMaintenanceState.directorySettings[normpath(self.current_ref.getPath())])
+		folder = normpath(self.current_ref.getPath())
+		perDirectory = config.movielist.settings_per_directory.value
+		if perDirectory and cached and folder in movieMaintenanceState.directorySettings:
+			self.applyConfigSettings(movieMaintenanceState.directorySettings[folder])
 		else:
 			self.loadLocalSettings()
-			if config.movielist.fileListCache.value != "off":
-				movieMaintenanceState.directorySettings[normpath(self.current_ref.getPath())] = dict(self.settings)
+			if perDirectory and config.movielist.fileListCache.value != "off":
+				movieMaintenanceState.directorySettings[folder] = dict(self.settings)
 		self["list"].reload(self.current_ref, self.selected_tags)
 		self.folderView.load()
 		self.list.markedPaths.intersection_update(item[0].getPath() for item in self.list.list)

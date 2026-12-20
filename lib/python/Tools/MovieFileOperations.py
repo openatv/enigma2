@@ -112,15 +112,37 @@ def writeMovieText(path, text):
 
 
 class MovieCutList:
+	MAX_SIZE = 4 * 1024 * 1024
+
+	@staticmethod
+	def readPlaybackInfo(path):
+		position = length = None
+		remaining = MovieCutList.MAX_SIZE
+		record = MovieFileBundle.CUTS
+		try:
+			with open(f"{path}.cuts", "rb") as stream:
+				while data := stream.read(4096 * record.size):
+					remaining -= len(data)
+					if remaining < 0 or len(data) % record.size:
+						return None, None
+					for value, kind in record.iter_unpack(data):
+						if kind == 3:
+							position = value
+						elif kind == 5:
+							length = value
+		except OSError:
+			return None, None
+		return position, length
+
 	@staticmethod
 	def update(path, action="status", position=None):
 		cutsPath = f"{path}.cuts"
 		try:
 			with open(cutsPath, "rb") as stream:
-				data = stream.read(4 * 1024 * 1024 + 1)
+				data = stream.read(MovieCutList.MAX_SIZE + 1)
 		except FileNotFoundError:
 			data = b""
-		if len(data) > 4 * 1024 * 1024 or len(data) % MovieFileBundle.CUTS.size:
+		if len(data) > MovieCutList.MAX_SIZE or len(data) % MovieFileBundle.CUTS.size:
 			raise ValueError(_("The cut list is damaged; it was left unchanged."))
 		entries = list(MovieFileBundle.CUTS.iter_unpack(data))
 		lastPosition = next((x[0] for x in reversed(entries) if x[1] == 3), None)
@@ -195,31 +217,12 @@ def createMovieEit(path, metadata):
 
 
 def readMovieLength(path):
-	length = 0
-	try:
-		with open(f"{path}.cuts", "rb") as stream:
-			data = stream.read(65536)
-		if len(data) % MovieFileBundle.CUTS.size == 0:
-			length = next((value for value, kind in MovieFileBundle.CUTS.iter_unpack(data) if kind == 5), 0)
-	except OSError:
-		pass
-	return length // 90000
+	length = MovieCutList.readPlaybackInfo(path)[1]
+	return (length or 0) // 90000
 
 
 def readMovieProgress(path, duration=0, resume=None):
-	position = None
-	length = None
-	try:
-		with open(f"{path}.cuts", "rb") as stream:
-			data = stream.read(65536)
-		if len(data) % MovieFileBundle.CUTS.size == 0:
-			for value, kind in MovieFileBundle.CUTS.iter_unpack(data):
-				if kind == 3:
-					position = value
-				elif kind == 5:
-					length = value
-	except OSError:
-		pass
+	position, length = MovieCutList.readPlaybackInfo(path)
 	if resume:
 		position = resume[1] if position is None else position
 		length = length or resume[2]

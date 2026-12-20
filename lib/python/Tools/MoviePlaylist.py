@@ -1,5 +1,5 @@
 from json import dumps, loads
-from os import fsync, replace, unlink
+from os import fsync, unlink
 from os.path import dirname, isabs, join, normpath, splitext
 
 from Components.config import config
@@ -95,20 +95,19 @@ def writeMoviePlaylist(path, items, overwrite=False):
 		if any(character in item["path"] for character in ("\n", "\r", "\0")):
 			raise ValueError(_("A movie filename cannot be represented in M3U format."))
 		lines.extend((f"#EXTINF:-1,{item.get('title', '').replace(chr(10), ' ').replace(chr(13), ' ')}", item["path"]))
-	# An existing playlist is only replaced after the user confirmed it.
-	target = f"{path}.tmp" if overwrite else path
+	text = "\n".join(lines) + "\n"
+	if overwrite:
+		return writeMovieText(path, text)
 	created = False
 	try:
-		with open(target, "w" if overwrite else "x", encoding="utf-8") as stream:
+		with open(path, "x", encoding="utf-8") as stream:
 			created = True
-			stream.write("\n".join(lines) + "\n")
+			stream.write(text)
 			stream.flush()
 			fsync(stream.fileno())
-		if overwrite:
-			replace(target, path)
 	except Exception:
 		if created:
-			unlink(target)
+			unlink(path)
 		raise
 	return None
 

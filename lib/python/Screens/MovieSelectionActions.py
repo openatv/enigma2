@@ -260,10 +260,11 @@ class MovieSelectionActions:
 		services = tuple(x[0] for x in targets)
 		count = len(targets)
 		single = count == 1
-		# Folder actions only apply to a real folder under the cursor and never while movies are marked.
-		folder = not library and not marks and current is not None and current[1] is not None and bool(current[0].flags & eServiceReference.mustDescent) and path.startswith("/")
+		# Keep file actions for images without making them markable movies.
+		localItem = not library and not marks and current is not None and current[1] is not None and path.startswith("/")
+		folder = localItem and bool(current[0].flags & eServiceReference.mustDescent)
 		trashcan = config.usage.movielist_trashcan.value
-		inTrash = TRASHCAN in normpath(services[0].getPath() if targets else path).split("/") if targets or folder else False
+		inTrash = TRASHCAN in normpath(services[0].getPath() if targets else path).split("/") if targets or localItem else False
 		trashFolder = folder and trashcan and basename(normpath(path)) == TRASHCAN
 		deleteLabel = _("Move to trashcan") if trashcan and not inTrash else _("Delete permanently")
 		if marks:
@@ -277,7 +278,7 @@ class MovieSelectionActions:
 			menu.append((_("Play selected movies"), "bullet", self.playSelected))
 		if library and not physical and current is not None:
 			menu.append((_("Open selected movie or series"), "bullet", screen.libraryView.openItem))
-		if inTrash and not trashFolder:
+		if inTrash and not trashFolder and (targets or folder):
 			menu.append((_("Restore to original location"), "bullet", self.restore))
 		if targets:
 			edit = [
@@ -300,8 +301,8 @@ class MovieSelectionActions:
 			if single and currentMedia and services[0].getPath() == path:
 				extensions.extend((plugin.description, partial(plugin, screen.session, services[0]), False) for plugin in plugins.getPlugins(PluginDescriptor.WHERE_MOVIELIST))
 			addGroup(_("Extensions"), "bullet", extensions)
-		elif folder and not trashFolder:
-			menu.extend(((_("Rename folder"), "3", screen.do_rename), (f"{_("Move")}...", "5", screen.do_move), (f"{_("Copy")}...", "6", screen.do_copy), (deleteLabel, "bullet", screen.do_delete)))
+		elif localItem and not trashFolder:
+			menu.extend(((_("Rename folder") if folder else _("Rename"), "3", screen.do_rename), (f"{_("Move")}...", "5", screen.do_move), (f"{_("Copy")}...", "6", screen.do_copy), (deleteLabel, "bullet", screen.do_delete)))
 		queued = len(moviePlayQueue.items)
 		addGroup(_("Play queue / playlists"), "7", [
 			(_("Add selected movies to the play queue"), targets and self.queueAdd, False),
