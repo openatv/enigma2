@@ -451,6 +451,7 @@ class MovieLibraryView:
 		# The player updates this live cache; cached browsing must never open .cuts files.
 		from Screens import InfoBarGenerics
 		resumeByPath = {eServiceReference(reference).getPath(): resume for reference, resume in InfoBarGenerics.resumePointCache.items()}
+		catalogue = movieMaintenanceState.catalogue  # The snapshot keeps the progress from its last scan.
 		rows = []
 		for item in result.get("items", []):
 			item = dict(item)
@@ -462,6 +463,8 @@ class MovieLibraryView:
 			if self.physical and (resume := resumeByPath.get(path)):
 				length = resume[2] or (item.get("duration") or 0) * 90000
 				item["progress"] = min(100, 100 * resume[1] // length) if length else 0
+			elif self.physical and "progress" not in item and path in catalogue:
+				item["progress"] = catalogue[path].get("progress")  # None marks an unwatched movie, like in the folder view.
 			rows.append((service, MovieListServiceInfo(item), item.get("recordedAt", 0), None))
 			self.libraryItems[path] = item
 		self.list.markedPaths.intersection_update(self.libraryItems)
