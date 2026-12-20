@@ -517,5 +517,13 @@ def main(session, **kwargs):
 	session.open(GlesTestLabScreen)
 
 
+def shapeCheck(session, **kwargs):
+	from .shaperegression import ShapeCheckScreen
+	session.open(ShapeCheckScreen)
+
+
 def Plugins(**kwargs):
-	return [PluginDescriptor(name="GLES TestLab", description="Bildprüfung und Renderer-Messung", where=[PluginDescriptor.WHERE_PLUGINMENU, PluginDescriptor.WHERE_EXTENSIONSMENU], fnc=main, needsRestart=False)]
+	return [
+		PluginDescriptor(name="GLES TestLab", description="Bildprüfung und Renderer-Messung", where=[PluginDescriptor.WHERE_PLUGINMENU, PluginDescriptor.WHERE_EXTENSIONSMENU], fnc=main, needsRestart=False),
+		PluginDescriptor(name="GLES TestLab · Formen-Prüfung", description="Abgerundete Formen auf doppelt gezeichnete Pixel prüfen", where=[PluginDescriptor.WHERE_PLUGINMENU], fnc=shapeCheck, needsRestart=False)
+	]
