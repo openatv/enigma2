@@ -674,10 +674,13 @@ def parseOrientation(value):
 		"orRightToLeft": 0x01,
 		"orVertical": 0x10,
 		"orTopToBottom": 0x10,
-		"orBottomToTop": 0x11
+		"orBottomToTop": 0x11,
+		"orCircular": 0x20,
+		"orClockwise": 0x20,
+		"orCounterClockwise": 0x21
 	}
 	value = parseOptions(options, "orientation", value, 0x00)
-	return (value & 0x10, value & 0x01)  # (orHorizontal / orVertical, not swapped / swapped).
+	return (value & 0x30, value & 0x01)  # (orHorizontal / orVertical / orCircular, not swapped / swapped).
 
 
 # Convert a parameter string into a value based on string triggers.  The type
@@ -1319,6 +1322,9 @@ class AttributeParser:
 
 	def scrollbarBorderColor(self, value):
 		self.guiObject.setScrollbarBorderColor(parseColor(value, 0x00FFFFFF))
+
+	def ringWidth(self, value):  # Used by eSlider with orientation="orCircular".
+		self.guiObject.setRingWidth(self.applyVerticalScale(value))
 
 	def scrollbarBorderWidth(self, value):
 		self.guiObject.setScrollbarBorderWidth(self.applyHorizontalScale(value))
