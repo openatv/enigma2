@@ -54,6 +54,7 @@ public:
 
 	void setPixmap(int bs, int bp, ePtr<gPixmap> &pixmap);
 	void setPixmap(int bs, int bp, gPixmap &pixmap);
+	void setBorderColor(int bs, int bp, const gRGB &color, int thickness);
 
 	enum {
 		colBackground,
@@ -104,11 +105,14 @@ private:
 	struct borderSet
 	{
 		ePtr<gPixmap> m_pixmap[9];
+		int m_color_set; // Bitmask of positions drawn from a color, these win over skin pixmaps.
 		int m_border_top, m_border_left, m_border_right, m_border_bottom;
-		borderSet() { m_border_top = m_border_left = m_border_right = m_border_bottom = 0; }
+		borderSet() { m_color_set = m_border_top = m_border_left = m_border_right = m_border_bottom = 0; }
 	};
 
 	borderSet m_border[bsMax];
+
+	void recalcBorder(int bs);
 
 	gRGB m_color[colMax];
 
