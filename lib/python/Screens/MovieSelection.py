@@ -1294,12 +1294,13 @@ class MovieSelection(Screen, SelectionEventInfo, InfoBarBase, ProtectedScreen):
 			self.close(service)
 
 	def saveLocalSettings(self):
-		try:
-			path = join(config.movielist.last_videodir.value, ".e2settings.pkl")
-			with open(path, "wb") as fd:
-				dump(self.settings, fd, protocol=5)
-		except OSError as err:
-			print(f"[MovieSelection] Error {err.errno}: Failed to save settings to '{path}'!  ({err.strerror})")
+		if config.movielist.settings_per_directory.value:  # The file is only read with per folder settings.
+			try:
+				path = join(config.movielist.last_videodir.value, ".e2settings.pkl")
+				with open(path, "wb") as fd:
+					dump(self.settings, fd, protocol=5)
+			except OSError as err:
+				print(f"[MovieSelection] Error {err.errno}: Failed to save settings to '{path}'!  ({err.strerror})")
 		# Also set config items, in case the user has a read-only disk.
 		config.movielist.moviesort.value = self.settings["moviesort"]
 		config.movielist.description.value = self.settings["description"]
@@ -2062,7 +2063,7 @@ class MovieSelection(Screen, SelectionEventInfo, InfoBarBase, ProtectedScreen):
 		recordings = self.session.nav.getRecordings(False, pNavigation.isRealRecording)
 		nextRecordingTime = -1 if recordings else self.session.nav.RecordTimer.getNextRecordingTime()
 		msg = f"\n\n{_("Recording(s) are in progress or coming up in few seconds!")}" if recordings or (nextRecordingTime > 0 and (nextRecordingTime - int(time())) < 120) else ""
-		self.session.openWithCallback(self.purgeConfirmed, MessageBox, f"{_("Permanently delete all recordings in the trashcan?")}{msg}", windowTitle=self.getTitle())
+		self.session.openWithCallback(self.purgeConfirmed, MessageBox, f"{_("Permanently delete all recordings in the trashcan?")}{msg}", default=False, windowTitle=self.getTitle())
 
 	def purgeConfirmed(self, confirmed):
 		if not confirmed:
