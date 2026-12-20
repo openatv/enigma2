@@ -2922,6 +2922,8 @@ void gEGLDC::finishSceneFramebufferAnimation() {
 }
 
 bool gEGLDC::swapWindowFramebuffer() {
+	// Errors from calls without their own check, so they do not reach the next frame's checks.
+	gles::takeErrors("frame");
 	const unsigned long long swap_start_us = e2eglNowUs();
 #ifdef DREAMNEXTGEN
 	if (!m_fb_output.present(m_fb))
