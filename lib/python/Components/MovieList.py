@@ -611,7 +611,7 @@ class MovieList(GUIComponent):
 			if title == TRASHCAN:
 				title = _("Deleted items")
 				kind = _("Trashcan")
-			if "Kind" not in fields:
+			if not fields.intersection(("Kind", "FileInfo")):  # Show the kind only once.
 				date = kind
 		else:
 			recordingTitle = info.item.get("recordingTitle", "") if isinstance(info, MovieListServiceInfo) else info.getName(serviceRef) if info is not None else ""
