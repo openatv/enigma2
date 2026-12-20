@@ -61,9 +61,7 @@ def converDate(data):
 
 
 def installPUSettings(name, link, date):
-	def downloadPUSetting(link):
-		req = Request(link)
-		# req.add_header('User-Agent', 'VAS')
+	def downloadPUSetting(req):
 		response = urlopen(req, timeout=10)
 		newlink = response.read()
 		response.close()
@@ -94,6 +92,11 @@ def installPUSettings(name, link, date):
 					return False
 		return isfile(join(tempSettingsDir, "lamedb"))
 
+	try:
+		request = Request(link)
+	except ValueError as err:
+		print(f"[Programmlisten-Updater] Invalid download URL for '{name}': {err}")
+		return False
 	settingsDir = join(Directory, "Settings", "enigma2")
 	tempDir = join(Directory, "Settings", "tmp")
 	tempUnzipDir = join(tempDir, "listE2_unzip")
@@ -121,7 +124,7 @@ def installPUSettings(name, link, date):
 	finally:
 		if isfile(tempBackup):
 			remove(tempBackup)
-	if downloadPUSetting(link):
+	if downloadPUSetting(request):
 		def getRemoveList():
 			removeList = []
 			inhaltfile = join(tempSettingsDir, "inhalt.lst")
@@ -395,7 +398,7 @@ class PUMainScreen(Screen):
 		self["description"] = Label(_("Current installed") + ":\nn/a")
 		self["update"] = Label(_("disabled"))
 		self["key_red"] = StaticText(_("Exit"))
-		self["key_green"] = StaticText(_("Install"))
+		self["key_green"] = StaticText()
 		self["key_yellow"] = StaticText(_("AutoUpdate"))
 		self["ColorActions"] = ActionMap(
 			["OkCancelActions", "MenuActions", "ColorActions", "InfoActions"],
@@ -448,9 +451,11 @@ class PUMainScreen(Screen):
 		def keyOkCallback(req):
 			if req:
 				puTimerClass.startDownload(self.name, self.link, self.date)
-		self.name = self["MenuListSetting"].getCurrent()[0][3]
-		self.date = self["MenuListSetting"].getCurrent()[0][4]
-		self.link = self["MenuListSetting"].getCurrent()[0][2]
+
+		current = self["MenuListSetting"].getCurrent()
+		if not current or not current[0][2]:
+			return
+		self.link, self.name, self.date = current[0][2:]
 		self.session.openWithCallback(keyOkCallback, MessageBox, _("Selected settings list:\n\nSetting: %s\nDate: %s\n\nDo you want to install this settinglist?") % (self.name, self.date), MessageBox.TYPE_YESNO)
 
 	def showInfo(self):
@@ -480,6 +485,7 @@ class PUMainScreen(Screen):
 		self.listB = []
 		for date, name, link in self.List:
 			self.listB.append(self.ListEntryMenuSettings(str(name.title()), str(date), str(link), str(name), converDate(str(date))))
+		self["key_green"].setText(_("Install") if self.listB else "")
 		if not self.listB:
 			self.listB.append(self.ListEntryMenuSettings(_("Server down"), "", "", "", ""))
 		self["MenuListSetting"].setList(self.listB)
