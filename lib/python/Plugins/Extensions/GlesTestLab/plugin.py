@@ -113,12 +113,12 @@ class GlesTestLabScreen(Screen):
 		self["title"] = Label()
 		self["details"] = Label()
 		self["status"] = Label("Bereit. Grün: 2 s Aufwärmen + 6 s Messung. 1: Bild OK / 2: Bildfehler markieren.")
-		self["footer"] = Label("ROT Beenden     GRÜN Messen/Stopp     GELB Alle Tests     BLAU Weiter     ← Zurück")
+		self["footer"] = Label("ROT Beenden     GRÜN Messen/Stopp     GELB Alle Tests     BLAU Weiter     ← Zurück     3 Formen-Prüfung")
 		for labelIndex in range(self.LABEL_COUNT):
 			self[f"label{labelIndex}"] = Label()
 		for pixmapIndex in range(self.PIXMAP_COUNT):
 			self[f"pixmap{pixmapIndex}"] = Pixmap()
-		self["actions"] = ActionMap(["ColorActions", "OkCancelActions", "DirectionActions", "NumberActions"], {"cancel": self.close, "red": self.close, "green": self.toggleRun, "yellow": self.startAll, "blue": self.nextPage, "right": self.nextPage, "left": self.previousPage, "1": self.markGood, "2": self.markBad}, -1)
+		self["actions"] = ActionMap(["ColorActions", "OkCancelActions", "DirectionActions", "NumberActions"], {"cancel": self.close, "red": self.close, "green": self.toggleRun, "yellow": self.startAll, "blue": self.nextPage, "right": self.nextPage, "left": self.previousPage, "1": self.markGood, "2": self.markBad, "3": self.openShapeCheck}, -1)
 		self.onLayoutFinish.append(self.ready)
 		self.onClose.append(self.cleanup)
 
@@ -374,6 +374,12 @@ class GlesTestLabScreen(Screen):
 		else:
 			self.autoRun = False
 			self.startRun()
+
+	def openShapeCheck(self):
+		if self.phase or self.autoRun:
+			return
+		from .shaperegression import ShapeCheckScreen
+		self.session.open(ShapeCheckScreen)
 
 	def startAll(self):
 		if self.phase:

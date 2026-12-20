@@ -77,3 +77,18 @@ Hardware checks: inspect all pages, compare 8/32-bit colors and transparency,
 check each rounded edge and gradient, run all pages twice, abort/restart a run,
 close/reopen, then check FD/RSS return and E2 log. Repeat with PiG/TV and on each
 target platform. A successful build or recorder run does not certify visuals.
+
+Shape check (key 3 in GLES TestLab): draws
+rounded rectangles and pills at exact pixel sizes through MultiContent, which
+passes corner radii unclamped. The left column is translucent (source-over),
+the right one opaque (replace). Odd sides with a radius of at least half of
+them make the corner squares meet; even sides and small radii are controls.
+Each OSD capture from /tmp/e2egl-osd.socket must show every pixel drawn once:
+no pixel may be more than 8 above the most common fill in stored red (red
+times alpha, as the capture divides by alpha). No reference is needed. With
+preserved swap the run repeats at 2/3 and 3/4 OSD size, where shape edges fall
+between surface pixels, then restores the configured OSD position. The scene
+path captures the unscaled scene, so it checks 1:1 only. Results:
+<debug path>/gles-testlab/shapes/<run>/result.json and capture-<scale>.png.
+If the sheet still changes after 8 captures, the run is inconclusive, not
+passed.

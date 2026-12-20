@@ -1388,16 +1388,6 @@ void gEGLDC::setGlScissor(const eRect& rect) {
 	glScissor(surface_rect.x(), surfaceHeight() - surface_rect.bottom(), surface_rect.width(), surface_rect.height());
 }
 
-void gEGLDC::setTextureFiltering(GLuint texture, bool linear) {
-	if (!texture)
-		return;
-
-	const GLint filter = linear ? GL_LINEAR : GL_NEAREST;
-	glBindTexture(GL_TEXTURE_2D, texture);
-	glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, filter);
-	glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, filter);
-}
-
 void gEGLDC::resetFrameStats(unsigned long long now_us) {
 	if (!now_us)
 		now_us = e2eglNowUs();
@@ -1705,72 +1695,6 @@ eRect gEGLDC::lineDrawBounds(const gOpcode::para::pline* op) const {
 	return eRect(x1, y1, x2 - x1 + 1, y2 - y1 + 1);
 }
 
-eRect gEGLDC::blitDrawBounds(const gOpcode::para::pblit* op) const {
-	if (!op || !op->pixmap)
-		return eRect::emptyRect();
-
-	const eSize src_size = op->pixmap->size();
-	if (src_size.isEmpty())
-		return eRect::emptyRect();
-
-	int flags = op->flags;
-	eRect pos = op->position;
-	pos.moveBy(m_current_offset);
-
-	if (!(flags & gPixmap::blitScale)) {
-		if (op->position.size().isValid()) {
-			if (flags & gPixmap::blitHAlignCenter)
-				pos.setLeft(pos.left() + (op->position.width() - src_size.width()) / 2);
-			else if (flags & gPixmap::blitHAlignRight)
-				pos.setLeft(pos.right() - src_size.width());
-
-			if (flags & gPixmap::blitVAlignCenter)
-				pos.setTop(pos.top() + (op->position.height() - src_size.height()) / 2);
-			else if (flags & gPixmap::blitVAlignBottom)
-				pos.setTop(pos.bottom() - src_size.height());
-		}
-		pos.setWidth(src_size.width());
-		pos.setHeight(src_size.height());
-	} else if (pos.size() == src_size) {
-		flags &= ~gPixmap::blitScale;
-	} else if (!pos.size().isEmpty()) {
-		if (flags & gPixmap::blitKeepAspectRatio) {
-			const int scaled_width_by_height = src_size.width() * pos.height() / src_size.height();
-			const int scaled_height_by_width = src_size.height() * pos.width() / src_size.width();
-			if (scaled_width_by_height <= pos.width()) {
-				int old_width = pos.width();
-				pos.setWidth(scaled_width_by_height);
-				if (flags & gPixmap::blitHAlignCenter)
-					pos.moveBy((old_width - pos.width()) / 2, 0);
-				else if (flags & gPixmap::blitHAlignRight)
-					pos.moveBy(old_width - pos.width(), 0);
-			} else {
-				int old_height = pos.height();
-				pos.setHeight(scaled_height_by_width);
-				if (flags & gPixmap::blitVAlignCenter)
-					pos.moveBy(0, (old_height - pos.height()) / 2);
-				else if (flags & gPixmap::blitVAlignBottom)
-					pos.moveBy(0, old_height - pos.height());
-			}
-		}
-	}
-
-	if (op->clip.valid()) {
-		eRect c = op->clip;
-		c.moveBy(m_current_offset);
-		return pos & c & m_current_clip.extends;
-	}
-	return pos & m_current_clip.extends;
-}
-
-void gEGLDC::executeFill(const gOpcode* op) {
-	eRect area = op->parm.fill->area;
-	area.moveBy(m_current_offset);
-	gRegion clip = m_current_clip & area;
-
-	drawRegion(clip, m_foreground_color_rgb);
-}
-
 void gEGLDC::executeFillRegion(const gOpcode* op) {
 	gRegion region = op->parm.fillRegion->region;
 	region.moveBy(m_current_offset);
@@ -1779,11 +1703,8 @@ void gEGLDC::executeFillRegion(const gOpcode* op) {
 	drawRegion(clip, m_foreground_color_rgb);
 }
 
-void gEGLDC::executeRectangle(const gOpcode* op) {
+void gEGLDC::executeRectangle(const gOpcode* op, const eRect& area, const gRegion& clip) {
 	e2eglScopedTimer timer(m_frame_stats.rect_us);
-	eRect area = op->parm.rectangle->area;
-	area.moveBy(m_current_offset);
-	gRegion clip = m_current_clip & area;
 	if (clip.rects.empty())
 		return;
 
@@ -1884,22 +1805,31 @@ void gEGLDC::drawRoundedSolidRect(const gRegion& clip, const eRect& area, int ra
 	const int top = area.top();
 	const int right = area.right();
 	const int bottom = area.bottom();
+	// On an odd side with the radius at least half of it, the corner squares would
+	// share the middle row or column. The bottom and right pieces end one short
+	// there, so every pixel is drawn once; coverage comes from the whole shape.
+	const int corner_right = std::min(corner, area.width() - corner);
+	const int corner_bottom = std::min(corner, area.height() - corner);
 	const eRect corners[4] = {
 		(edges & 1) ? eRect(left, top, corner, corner) : eRect(),
-		(edges & 2) ? eRect(right - corner, top, corner, corner) : eRect(),
-		(edges & 4) ? eRect(left, bottom - corner, corner, corner) : eRect(),
-		(edges & 8) ? eRect(right - corner, bottom - corner, corner, corner) : eRect()};
+		(edges & 2) ? eRect(right - corner_right, top, corner_right, corner) : eRect(),
+		(edges & 4) ? eRect(left, bottom - corner_bottom, corner, corner_bottom) : eRect(),
+		(edges & 8) ? eRect(right - corner_right, bottom - corner_bottom, corner_right, corner_bottom) : eRect()};
 	const int top_left = corners[0].empty() ? left : left + corner;
-	const int top_right = corners[1].empty() ? right : right - corner;
+	const int top_right = corners[1].empty() ? right : right - corner_right;
 	const int bottom_left = corners[2].empty() ? left : left + corner;
-	const int bottom_right = corners[3].empty() ? right : right - corner;
+	const int bottom_right = corners[3].empty() ? right : right - corner_right;
 	const eRect bands[3] = {
 		eRect(top_left, top, top_right - top_left, corner),
-		eRect(left, top + corner, area.width(), area.height() - 2 * corner),
-		eRect(bottom_left, bottom - corner, bottom_right - bottom_left, corner)};
+		eRect(left, top + corner, area.width(), area.height() - corner - corner_bottom),
+		eRect(bottom_left, bottom - corner_bottom, bottom_right - bottom_left, corner_bottom)};
 
-	std::vector<float> vertices;
-	vertices.reserve(clip.rects.size() * 3 * 12);
+	std::vector<float>& bands_out = m_rounded_band_vertices;
+	std::vector<float>& corners_out = m_rounded_corner_vertices;
+	bands_out.clear();
+	corners_out.clear();
+	// The pieces are disjoint and cut to visible pixels, so no draw needs a scissor.
+	glDisable(GL_SCISSOR_TEST);
 	for (const eRect& clip_rect : clip.rects) {
 		const eRect visible = clip_rect & area & eRect(0, 0, m_width, m_height);
 		if (visible.empty())
@@ -1907,22 +1837,21 @@ void gEGLDC::drawRoundedSolidRect(const gRegion& clip, const eRect& area, int ra
 		for (const eRect& band : bands) {
 			const eRect draw = band & visible;
 			if (!draw.empty())
-				appendRectVertices(vertices, draw);
+				appendRectVertices(bands_out, draw);
 		}
 		for (const eRect& corner_rect : corners) {
 			const eRect draw = corner_rect & visible;
-			if (draw.empty())
-				continue;
-			glEnable(GL_SCISSOR_TEST);
-			setGlScissor(draw);
-			m_advanced_shader.drawAdvancedRect(area.x(), area.y(), area.width(), area.height(), radius, edges, std::vector<gRGB>(), 0, false, 0, colorAlpha(color), color, 0, gRGB(), replaceCoverage);
+			if (!draw.empty())
+				appendRectVertices(corners_out, draw);
 		}
 	}
-	glDisable(GL_SCISSOR_TEST);
-	if (!vertices.empty()) {
-		m_basic_shader.drawRectBatch(vertices.data(), vertices.size() / 2, colorComponent(color.r), colorComponent(color.g), colorComponent(color.b), colorAlpha(color));
+	if (!corners_out.empty())
+		m_advanced_shader.drawAdvancedRect(area.x(), area.y(), area.width(), area.height(), radius, edges, std::vector<gRGB>(), 0, false, 0, colorAlpha(color), color, 0, gRGB(),
+			replaceCoverage, corners_out.data(), corners_out.size() / 2);
+	if (!bands_out.empty()) {
+		m_basic_shader.drawRectBatch(bands_out.data(), bands_out.size() / 2, colorComponent(color.r), colorComponent(color.g), colorComponent(color.b), colorAlpha(color));
 		++m_frame_stats.solid_batches;
-		m_frame_stats.solid_vertices += vertices.size() / 2;
+		m_frame_stats.solid_vertices += bands_out.size() / 2;
 	}
 }
 
@@ -2005,13 +1934,8 @@ void gEGLDC::executeLine(const gOpcode* op) {
 }
 
 void gEGLDC::executeBlit(const gOpcode* opcode) {
-	e2eglScopedTimer timer(m_frame_stats.blit_us);
 	const gOpcode::para::pblit* op = opcode->parm.blit;
-	if (!op->pixmap)
-		return;
-
-	GLuint tex_id = m_texture_manager.getTexture(op->pixmap);
-	if (tex_id == 0)
+	if (!op->pixmap || !op->pixmap->surface)
 		return;
 
 	const eSize src_size = op->pixmap->size();
@@ -2063,19 +1987,35 @@ void gEGLDC::executeBlit(const gOpcode* opcode) {
 		}
 	}
 
-	if (pos.empty())
-		return;
-
-	gRegion clip;
 	if (op->clip.valid()) {
-		eRect c = op->clip;
-		c.moveBy(m_current_offset);
-		clip = gRegion(c) & m_current_clip;
+		eRect clip = op->clip;
+		clip.moveBy(m_current_offset);
+		m_draw_clip.intersect(m_current_clip, clip);
 	} else {
-		clip = m_current_clip;
+		m_draw_clip = m_current_clip;
 	}
 
-	if (clip.rects.empty())
+	const bool has_clip = !m_draw_clip.rects.empty();
+	const eRect visible = pos & eRect(ePoint(0, 0), size());
+	// Keep the clip rectangles separate. Scaled blits round source
+	// coordinates for each rectangle independently.
+	auto out = m_draw_clip.rects.begin();
+	eRect bounds;
+	for (const eRect& rect : m_draw_clip.rects) {
+		const eRect clipped = rect & visible;
+		if (!clipped.empty()) {
+			*out++ = clipped;
+			bounds |= clipped;
+		}
+	}
+	m_draw_clip.rects.erase(out, m_draw_clip.rects.end());
+	m_draw_clip.extends = bounds.valid() ? bounds : eRect::emptyRect();
+	flushTextBatchIfOverlaps(m_draw_clip, textFlushBlit);
+	flushFillBatchIfOverlaps(m_draw_clip);
+
+	e2eglScopedTimer timer(m_frame_stats.blit_us);
+	const GLuint tex_id = m_texture_manager.getTexture(op->pixmap);
+	if (!tex_id || pos.empty() || !has_clip)
 		return;
 
 	++m_frame_stats.blit_ops;
@@ -2089,17 +2029,11 @@ void gEGLDC::executeBlit(const gOpcode* opcode) {
 	}
 
 	const bool alpha_texture = flags & (gPixmap::blitAlphaTest | gPixmap::blitAlphaBlend);
-	setTextureFiltering(tex_id, !alpha_texture);
+	m_texture_manager.setTextureFiltering(tex_id, !alpha_texture);
 	const int alpha_test = gTextureShader::alphaTestMode(flags & gPixmap::blitAlphaTest, flags & gPixmap::blitScale, op->pixmap->surface->bpp == 8);
 
 	glEnable(GL_SCISSOR_TEST);
-	for (unsigned int i = 0; i < clip.rects.size(); ++i) {
-		eRect area = pos;
-		area &= clip.rects[i];
-		area &= eRect(ePoint(0, 0), size());
-		if (area.empty())
-			continue;
-
+	for (const eRect& area : m_draw_clip.rects) {
 		eRect srcarea = area;
 		srcarea.moveBy(-pos.x(), -pos.y());
 
@@ -2194,7 +2128,7 @@ void gEGLDC::drawPixmap(gPixmap* pixmap, const eRect& pos, int flags) {
 	}
 
 	const bool alpha_texture = flags & (gPixmap::blitAlphaTest | gPixmap::blitAlphaBlend);
-	setTextureFiltering(tex_id, !alpha_texture);
+	m_texture_manager.setTextureFiltering(tex_id, !alpha_texture);
 
 	glEnable(GL_SCISSOR_TEST);
 	setGlScissor(area);
@@ -2673,6 +2607,15 @@ bool gEGLDC::ensureSceneFramebufferObject(GLuint& texture, GLuint& framebuffer, 
 	if (width <= 0 || height <= 0)
 		return false;
 
+	if (texture && framebuffer) {
+		// Called for every drawing opcode. Nothing is created, so there is no
+		// state to save and restore. Keep clearing earlier errors, as callers'
+		// later glGetError checks expect.
+		while (glGetError() != GL_NO_ERROR) {
+		}
+		return true;
+	}
+
 	GLint previous_framebuffer = 0;
 	GLint previous_texture = 0;
 	GLint previous_viewport[4] = {0, 0, 0, 0};
@@ -2697,9 +2640,6 @@ bool gEGLDC::ensureSceneFramebufferObject(GLuint& texture, GLuint& framebuffer, 
 		framebuffer = 0;
 		valid = false;
 	}
-
-	if (texture && framebuffer)
-		return true;
 
 	GLuint new_texture = 0;
 	GLuint new_framebuffer = 0;
@@ -3665,7 +3605,7 @@ void gEGLDC::drawBar(const eRect& area, const gBarStyle& bar) {
 			const int width = std::min(area.width(), pixmap_size.width());
 			const int height = std::min(area.height(), pixmap_size.height());
 			const eRect dest(area.x() + (area.width() - width) / 2, area.y() + (area.height() - height) / 2, width, height);
-			setTextureFiltering(texture, false);
+			m_texture_manager.setTextureFiltering(texture, false);
 			m_texture_shader.drawTexture(dest.x(), dest.y(), dest.width(), dest.height(), texture, gBarStyle::animationAlpha,
 				0.0f, 0, 0.0f, 0.0f, (float)width / (float)pixmap_size.width(), (float)height / (float)pixmap_size.height(), false);
 		}
@@ -4670,7 +4610,10 @@ void gEGLDC::exec(const gOpcode* opcode) {
 	if (opcode->opcode == gOpcode::invoke) {
 		if (isInitialized() && m_egl_display != EGL_NO_DISPLAY && m_egl_surface != EGL_NO_SURFACE)
 			makeCurrent();
+		// The callback can change a managed texture and re-enter the renderer.
+		m_texture_manager.invalidateTextureFilters();
 		(*opcode->parm.invoke)();
+		m_texture_manager.invalidateTextureFilters();
 		return;
 	}
 
@@ -4785,14 +4728,15 @@ void gEGLDC::exec(const gOpcode* opcode) {
 
 	switch (opcode->opcode) {
 		case gOpcode::fill:
-			{
-				eRect area = opcode->parm.fill->area;
-				area.moveBy(m_current_offset);
-				flushTextBatchIfOverlaps(m_current_clip & area, textFlushFill);
-			}
-			executeFill(opcode);
+		{
+			eRect area = opcode->parm.fill->area;
+			area.moveBy(m_current_offset);
+			m_draw_clip.intersect(m_current_clip, area);
+			flushTextBatchIfOverlaps(m_draw_clip, textFlushFill);
+			drawRegion(m_draw_clip, m_foreground_color_rgb);
 			delete opcode->parm.fill;
 			break;
+		}
 
 		case gOpcode::fillRegion:
 			{
@@ -4805,17 +4749,17 @@ void gEGLDC::exec(const gOpcode* opcode) {
 			break;
 
 		case gOpcode::rectangle:
-			{
-				eRect area = opcode->parm.rectangle->area;
-				area.moveBy(m_current_offset);
-				gRegion draw_region = m_current_clip & area;
-				flushTextBatchIfOverlaps(draw_region, textFlushRectangle);
-				flushFillBatchIfOverlaps(draw_region);
-			}
-			executeRectangle(opcode);
+		{
+			eRect area = opcode->parm.rectangle->area;
+			area.moveBy(m_current_offset);
+			m_draw_clip.intersect(m_current_clip, area);
+			flushTextBatchIfOverlaps(m_draw_clip, textFlushRectangle);
+			flushFillBatchIfOverlaps(m_draw_clip);
+			executeRectangle(opcode, area, m_draw_clip);
 			resetRectangleState();
 			delete opcode->parm.rectangle;
 			break;
+		}
 
 		case gOpcode::line:
 			{
@@ -4862,14 +4806,6 @@ void gEGLDC::exec(const gOpcode* opcode) {
 			break;
 		}
 		case gOpcode::blit:
-			{
-				eRect area = blitDrawBounds(opcode->parm.blit);
-				if (!area.empty()) {
-					gRegion draw_region = m_current_clip & area;
-					flushTextBatchIfOverlaps(draw_region, textFlushBlit);
-					flushFillBatchIfOverlaps(draw_region);
-				}
-			}
 			executeBlit(opcode);
 			resetBlitState();
 			if (opcode->parm.blit->pixmap)

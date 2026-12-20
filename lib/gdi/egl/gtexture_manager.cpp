@@ -854,6 +854,27 @@ GLuint gTextureManager::getTexture(gPixmap* pixmap) {
 	return getSurfaceTexture(pixmap->surface);
 }
 
+void gTextureManager::setTextureFiltering(GLuint texture, bool linear)
+{
+	if (!texture)
+		return;
+
+	glBindTexture(GL_TEXTURE_2D, texture);
+	const GLint filter = linear ? GL_LINEAR : GL_NEAREST;
+	auto& cached = m_textureFilters[texture % m_textureFilters.size()];
+	if (cached.texture == texture && cached.filter == filter)
+		return;
+
+	glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, filter);
+	glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, filter);
+	cached = {texture, filter};
+}
+
+void gTextureManager::invalidateTextureFilters()
+{
+	m_textureFilters.fill({});
+}
+
 GLuint gTextureManager::getSurfaceTexture(gUnmanagedSurface* surface) {
 	if (!surface)
 		return 0;
@@ -1038,6 +1059,7 @@ void gTextureManager::releaseGLResources()
 {
 	clearContentTextureCache();
 	processDeletions();
+	invalidateTextureFilters();
 	m_offscreen_advanced_shader.release();
 	m_offscreen_texture_shader.release();
 	m_offscreen_advanced_shader_initialized = false;
@@ -1055,6 +1077,7 @@ void gTextureManager::releaseNativeTargets()
 void gTextureManager::resetContextGeneration()
 {
 	std::lock_guard<std::mutex> lock(m_deletion_mutex);
+	invalidateTextureFilters();
 	// Also cover a lost context where GL cleanup could no longer run.
 	m_offscreen_advanced_shader.release(false);
 	m_offscreen_texture_shader.release(false);
@@ -1125,6 +1148,10 @@ void gTextureManager::processDeletions() {
 
 		PFNEGLDESTROYIMAGEKHRPROC eglDestroyImageKHR = (PFNEGLDESTROYIMAGEKHRPROC)eglGetProcAddress("eglDestroyImageKHR");
 		for (GLuint texture_id : m_pending_deletions) {
+			// GL can recycle the name for a texture with different filters.
+			auto& cached = m_textureFilters[texture_id % m_textureFilters.size()];
+			if (cached.texture == texture_id)
+				cached = {};
 			auto it = m_texture_to_image_map.find(texture_id);
 			if (it != m_texture_to_image_map.end()) {
 				if (eglDestroyImageKHR && m_egl_display != EGL_NO_DISPLAY) {
