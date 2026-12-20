@@ -180,7 +180,7 @@ void eWindowStyleSkinned::drawBorder(gPainter &painter, const eRect &pos, struct
 	if (br)
 	{
 		xm -= br->size().width();
-		painter.blit(br, ePoint(xm, pos.bottom()-br->size().height()), eRect(x, pos.bottom()-br->size().height(), pos.width() - x, br->size().height()), flags);
+		painter.blit(br, ePoint(xm, pos.bottom()-br->size().height()), eRect(x, pos.bottom()-br->size().height(), pos.right() - x, br->size().height()), flags);
 	}
 
 	if (b)
@@ -293,15 +293,13 @@ void eWindowStyleSkinned::setBorderColor(int bs, int bp, const gRGB &color, int 
 	int i = 0;
 	for (int b = 1; b < bpMax; b <<= 1, ++i)
 	{
-		if (!(bp & b))
+		if (!(bp & b) || b == bpBackground) // drawBorder() only paints the eight frame positions.
 			continue;
 		eSize pixmapSize(thickness, thickness); // Corners.
 		if (b == bpTop || b == bpBottom)
 			pixmapSize = eSize(tile, thickness);
 		else if (b == bpLeft || b == bpRight)
 			pixmapSize = eSize(thickness, tile);
-		else if (b == bpBackground)
-			pixmapSize = eSize(tile, tile);
 		ePtr<gPixmap> pixmap = new gPixmap(pixmapSize, 32, gPixmap::accelNever);
 		gUnmanagedSurface *surface = pixmap->surface;
 		for (int y = 0; y < surface->y; ++y)
