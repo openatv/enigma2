@@ -1805,19 +1805,24 @@ void gEGLDC::drawRoundedSolidRect(const gRegion& clip, const eRect& area, int ra
 	const int top = area.top();
 	const int right = area.right();
 	const int bottom = area.bottom();
+	// On an odd side with the radius at least half of it, the corner squares would
+	// share the middle row or column. The bottom and right pieces end one short
+	// there, so every pixel is drawn once; coverage comes from the whole shape.
+	const int corner_right = std::min(corner, area.width() - corner);
+	const int corner_bottom = std::min(corner, area.height() - corner);
 	const eRect corners[4] = {
 		(edges & 1) ? eRect(left, top, corner, corner) : eRect(),
-		(edges & 2) ? eRect(right - corner, top, corner, corner) : eRect(),
-		(edges & 4) ? eRect(left, bottom - corner, corner, corner) : eRect(),
-		(edges & 8) ? eRect(right - corner, bottom - corner, corner, corner) : eRect()};
+		(edges & 2) ? eRect(right - corner_right, top, corner_right, corner) : eRect(),
+		(edges & 4) ? eRect(left, bottom - corner_bottom, corner, corner_bottom) : eRect(),
+		(edges & 8) ? eRect(right - corner_right, bottom - corner_bottom, corner_right, corner_bottom) : eRect()};
 	const int top_left = corners[0].empty() ? left : left + corner;
-	const int top_right = corners[1].empty() ? right : right - corner;
+	const int top_right = corners[1].empty() ? right : right - corner_right;
 	const int bottom_left = corners[2].empty() ? left : left + corner;
-	const int bottom_right = corners[3].empty() ? right : right - corner;
+	const int bottom_right = corners[3].empty() ? right : right - corner_right;
 	const eRect bands[3] = {
 		eRect(top_left, top, top_right - top_left, corner),
-		eRect(left, top + corner, area.width(), area.height() - 2 * corner),
-		eRect(bottom_left, bottom - corner, bottom_right - bottom_left, corner)};
+		eRect(left, top + corner, area.width(), area.height() - corner - corner_bottom),
+		eRect(bottom_left, bottom - corner_bottom, bottom_right - bottom_left, corner_bottom)};
 
 	std::vector<float> vertices;
 	vertices.reserve(clip.rects.size() * 3 * 12);
