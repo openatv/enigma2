@@ -2759,6 +2759,12 @@ void eDVBFrontend::setFrontend(bool recvEvents)
 			p[cmdseq.num].cmd = DTV_SYMBOL_RATE, p[cmdseq.num].u.data = parm.symbol_rate, cmdseq.num++;
 
 			p[cmdseq.num].cmd = DTV_INNER_FEC;
+#ifdef DREAMNEXTGEN
+			// The DreamNextGen Si216xD demod false-locks DVB-S2 with a fixed FEC hint; the MODCOD is in the PL header.
+			if (system == SYS_DVBS2 && (!strcmp(m_description, "Si2166D") || !strcmp(m_description, "Si2169D")))
+				p[cmdseq.num].u.data = FEC_AUTO;
+			else
+#endif
 			switch (parm.fec)
 			{
 				case eDVBFrontendParametersSatellite::FEC_1_2: p[cmdseq.num].u.data = FEC_1_2; break;
