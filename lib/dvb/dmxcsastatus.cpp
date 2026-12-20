@@ -14,22 +14,19 @@
 #define NETLINK_KOBJECT_UEVENT 15
 #endif
 
+#define ACTIVE_FILE "/sys/module/dmxcsa/active"
+
 eDMXCSAStatus *eDMXCSAStatus::instance = nullptr;
 
 eDMXCSAStatus::eDMXCSAStatus()
-	: m_fd(-1), m_active(0), m_uevent_fd(-1)
 {
 	instance = this;
 
-	m_fd = ::open("/sys/module/dmxcsa/active", O_RDONLY | O_CLOEXEC);
-	if (m_fd < 0)
+	if (!openActive())
 		return;	// No software descrambler on this box.
-
-	readActive();
-	// A sysfs file is always readable; a change shows as POLLPRI.
-	m_sn = eSocketNotifier::create(eApp, m_fd, eSocketNotifier::Priority);
-	CONNECT(m_sn->activated, eDMXCSAStatus::notified);
-	eDebug("[eDMXCSAStatus] watching /sys/module/dmxcsa/active");
+	eDebug("[eDMXCSAStatus] watching " ACTIVE_FILE);
+	m_retry = eTimer::create(eApp);
+	CONNECT(m_retry->timeout, eDMXCSAStatus::retryOpen);
 
 	struct sockaddr_nl sa = {};
 	sa.nl_family = AF_NETLINK;
@@ -51,23 +48,48 @@ eDMXCSAStatus::eDMXCSAStatus()
 
 eDMXCSAStatus::~eDMXCSAStatus()
 {
-	m_sn = nullptr;
+	closeActive();
 	m_uevent_sn = nullptr;
-	if (m_fd >= 0)
-		::close(m_fd);
 	if (m_uevent_fd >= 0)
 		::close(m_uevent_fd);
 	if (instance == this)
 		instance = nullptr;
 }
 
-void eDMXCSAStatus::readActive()
+bool eDMXCSAStatus::openActive()
+{
+	m_fd = ::open(ACTIVE_FILE, O_RDONLY | O_CLOEXEC);
+	if (m_fd < 0)
+		return false;
+	if (!readActive())
+	{
+		closeActive();
+		return false;
+	}
+	// A sysfs file is always readable; a change shows as POLLPRI.
+	m_sn = eSocketNotifier::create(eApp, m_fd, eSocketNotifier::Priority);
+	CONNECT(m_sn->activated, eDMXCSAStatus::notified);
+	return true;
+}
+
+void eDMXCSAStatus::closeActive()
+{
+	m_sn = nullptr;
+	if (m_fd >= 0)
+		::close(m_fd);
+	m_fd = -1;
+}
+
+bool eDMXCSAStatus::readActive()
 {
 	char buf[128];
 	unsigned int active = 0;
 
 	// Reading from the start is what arms the next notification.
-	if (ssize_t n = ::pread(m_fd, buf, sizeof(buf) - 1, 0); n > 0)
+	ssize_t n = ::pread(m_fd, buf, sizeof(buf) - 1, 0);
+	if (n < 0)
+		return false;
+	if (n > 0)
 	{
 		buf[n] = 0;
 		const char *p = buf;
@@ -83,18 +105,53 @@ void eDMXCSAStatus::readActive()
 		}
 	}
 	m_active = active;
+	return true;
+}
+
+void eDMXCSAStatus::changed(unsigned int was) const
+{
+	if (m_active != was)
+	{
+		eDebug("[eDMXCSAStatus] active demuxes %#x -> %#x", was, m_active);
+		activeChanged();
+	}
+}
+
+void eDMXCSAStatus::lost()
+{
+	unsigned int was = m_active;
+
+	closeActive();
+	m_active = 0;
+	m_retry->stop();
+	changed(was);
+}
+
+void eDMXCSAStatus::retryOpen()
+{
+	unsigned int was = m_active;
+
+	if (m_fd >= 0 || openActive())
+		eDebug("[eDMXCSAStatus] watching " ACTIVE_FILE " again");
+	else if (++m_retries < 50)
+		return;
+	m_retry->stop();
+	changed(was);
 }
 
 void eDMXCSAStatus::notified(int)
 {
 	unsigned int was = m_active;
 
-	readActive();
-	if (m_active != was)
+	if (!readActive())
 	{
-		eDebug("[eDMXCSAStatus] active demuxes %#x -> %#x", was, m_active);
-		activeChanged();
+		eDebug("[eDMXCSAStatus] " ACTIVE_FILE " is gone");
+		lost();
+		m_retries = 0;
+		m_retry->start(200, false);
+		return;
 	}
+	changed(was);
 }
 
 void eDMXCSAStatus::readUevent(int)
@@ -105,6 +162,7 @@ void eDMXCSAStatus::readUevent(int)
 	// Every uevent of the box arrives here; only those of the module count.
 	while ((len = ::recv(m_uevent_fd, buf, sizeof(buf) - 1, MSG_DONTWAIT)) > 0)
 	{
+		const char *action = nullptr;
 		const char *what = nullptr;
 		bool ours = false;
 		int demux = -1;
@@ -114,12 +172,32 @@ void eDMXCSAStatus::readUevent(int)
 		{
 			if (!strcmp(p, "DEVPATH=/module/dmxcsa"))
 				ours = true;
+			else if (!strncmp(p, "ACTION=", 7))
+				action = p + 7;
 			else if (!strncmp(p, "DMXCSA_EVENT=", 13))
 				what = p + 13;
 			else if (!strncmp(p, "DMXCSA_DEMUX=", 13))
 				demux = atoi(p + 13);
 		}
-		if (!ours || !what || demux < 0)
+		if (!ours)
+			continue;
+		if (action && !strcmp(action, "remove"))
+		{
+			eDebug("[eDMXCSAStatus] module unloaded");
+			lost();
+			continue;
+		}
+		if (action && !strcmp(action, "add"))
+		{
+			eDebug("[eDMXCSAStatus] module loaded");
+			if (m_fd < 0)
+			{
+				m_retries = 0;
+				m_retry->start(200, false);
+			}
+			continue;
+		}
+		if (!what || demux < 0)
 			continue;
 		eDebug("[eDMXCSAStatus] demux%d: %s", demux, what);
 		if (!strcmp(what, "raised"))
