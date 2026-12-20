@@ -1,4 +1,5 @@
 #include <lib/gdi/egl/shader/gtext_shader.h>
+#include <lib/gdi/egl/gl_errors.h>
 #include <lib/gdi/egl/gles_version.h>
 #include <lib/base/eerror.h>
 
@@ -99,7 +100,7 @@ GLuint gTextShader::compileShader(GLenum type, const char *source)
 {
     GLuint shader = glCreateShader(type);
     if (!shader) {
-        checkError("create shader");
+        gles::takeErrors("create shader");
         eWarning("[gTextShader] failed to create shader type=0x%x", type);
         return 0;
     }
@@ -120,7 +121,7 @@ GLuint gTextShader::compileShader(GLenum type, const char *source)
 
 bool gTextShader::init()
 {
-    checkError("before text shader init");
+    gles::takeErrors("before text shader init");
     gles::ShaderLocale shaderLocale;
     if (!shaderLocale.valid())
         return false;
@@ -163,7 +164,7 @@ bool gTextShader::init()
 
     GLint linked = GL_FALSE;
     glGetProgramiv(m_program_id, GL_LINK_STATUS, &linked);
-    const GLenum linkError = checkError("link program");
+    const GLenum linkError = gles::takeErrors("link program");
     if (!linked || linkError != GL_NO_ERROR) {
         GLchar infoLog[512] = {};
         glGetProgramInfoLog(m_program_id, sizeof(infoLog), nullptr, infoLog);
@@ -196,7 +197,7 @@ bool gTextShader::init()
     glEnableVertexAttribArray(1);
     
     glBindBuffer(GL_ARRAY_BUFFER, 0);
-    if (checkError("initialise text attributes") != GL_NO_ERROR) {
+    if (gles::takeErrors("initialise text attributes") != GL_NO_ERROR) {
         release();
         return false;
     }
@@ -224,20 +225,6 @@ void gTextShader::unbindVAO()
     glDisableVertexAttribArray(1);
 }
 
-GLenum gTextShader::checkError(const char* stage, size_t bytes)
-{
-    GLenum error = glGetError();
-    if (error == GL_NO_ERROR)
-        return error;
-    ++m_glErrorCount;
-    if (m_glErrorCount <= 8 || m_glErrorCount % 64 == 0)
-        eWarning("[gTextShader] GL error stage=%s error=0x%x count=%u program=%u vbo=%u capacity=%zu requested=%zu",
-            stage, error, m_glErrorCount, m_program_id, m_vbo, m_vbo_capacity_bytes, bytes);
-    // Do not attribute other pending flags from this operation to the next one.
-    for (int i = 0; i < 8 && glGetError() != GL_NO_ERROR; ++i) {}
-    return error;
-}
-
 bool gTextShader::ensureVboCapacity(size_t bytes)
 {
     if (bytes <= m_vbo_capacity_bytes)
@@ -248,7 +235,7 @@ bool gTextShader::ensureVboCapacity(size_t bytes)
         new_capacity *= 2;
 
     glBufferData(GL_ARRAY_BUFFER, new_capacity, nullptr, GL_DYNAMIC_DRAW);
-    if (checkError("allocate text VBO", new_capacity) != GL_NO_ERROR)
+    if (gles::takeErrors("allocate text VBO") != GL_NO_ERROR)
         return false;
     m_vbo_capacity_bytes = new_capacity;
     return true;
@@ -258,7 +245,7 @@ bool gTextShader::uploadVertices(const float* vertices, size_t bytes)
 {
     if (ensureVboCapacity(bytes)) {
         glBufferSubData(GL_ARRAY_BUFFER, 0, bytes, vertices);
-        if (checkError("upload text VBO", bytes) == GL_NO_ERROR)
+        if (gles::takeErrors("upload text VBO") == GL_NO_ERROR)
             return true;
     }
 
@@ -270,17 +257,17 @@ bool gTextShader::uploadVertices(const float* vertices, size_t bytes)
     glGenBuffers(1, &m_vbo);
     bindVAO();
     glBufferData(GL_ARRAY_BUFFER, bytes, vertices, GL_DYNAMIC_DRAW);
-    if (checkError("rebuild text VBO", bytes) != GL_NO_ERROR)
+    if (gles::takeErrors("rebuild text VBO") != GL_NO_ERROR)
         return false;
     m_vbo_capacity_bytes = bytes;
-    if (m_glErrorCount <= 8 || m_glErrorCount % 64 == 0)
+    if (++m_vbo_recoveries <= 8 || m_vbo_recoveries % 64 == 0)
         eWarning("[gTextShader] text VBO recovered vbo=%u bytes=%zu", m_vbo, bytes);
     return true;
 }
 
 void gTextShader::setResolution(float width, float height)
 {
-    checkError("before text projection");
+    gles::takeErrors("before text projection");
     bind();
     float ortho[16] = {
         2.0f / width,  0.0f,           0.0f,  0.0f,
@@ -289,7 +276,7 @@ void gTextShader::setResolution(float width, float height)
        -1.0f,          1.0f,           0.0f,  1.0f
     };
     glUniformMatrix4fv(m_projection_location, 1, GL_FALSE, ortho);
-    checkError("set text projection");
+    gles::takeErrors("set text projection");
 }
 
 void gTextShader::drawGlyph(float x, float y, const glyph_uv& uv, float r, float g, float b, float a)
@@ -320,10 +307,10 @@ bool gTextShader::drawBatchChecked(const float* vertices, size_t float_count)
     if (!vertices || !float_count)
         return true;
 
-    checkError("before text batch");
+    gles::takeErrors("before text batch");
     bind();
     m_uniforms.uniform1i(m_texture_location, 0);
-    if (checkError("bind text program") != GL_NO_ERROR)
+    if (gles::takeErrors("bind text program") != GL_NO_ERROR)
         return false;
 
     bindVAO();
@@ -331,7 +318,7 @@ bool gTextShader::drawBatchChecked(const float* vertices, size_t float_count)
     bool success = uploadVertices(vertices, bytes);
     if (success) {
         glDrawArrays(GL_TRIANGLES, 0, static_cast<GLsizei>(float_count / 8));
-        success = checkError("draw text batch", bytes) == GL_NO_ERROR;
+        success = gles::takeErrors("draw text batch") == GL_NO_ERROR;
     }
     unbindVAO();
     return success;

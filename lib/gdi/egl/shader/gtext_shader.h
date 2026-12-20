@@ -15,7 +15,7 @@ private:
 	gUniformCache m_uniforms;
 	GLuint m_vbo;
 	size_t m_vbo_capacity_bytes;
-	unsigned int m_glErrorCount = 0;
+	unsigned int m_vbo_recoveries = 0;
 
 	GLint m_projection_location;
 	GLint m_texture_location;
@@ -24,7 +24,6 @@ private:
 	void bindVAO();
 	void unbindVAO();
 	bool ensureVboCapacity(size_t bytes);
-	GLenum checkError(const char* stage, size_t bytes = 0);
 	bool uploadVertices(const float* vertices, size_t bytes);
 
 public:

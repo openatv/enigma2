@@ -4,6 +4,7 @@
 #include <lib/base/modelinformation.h>
 #include <lib/gdi/egl/ganimationstyles.h>
 #include <lib/gdi/egl/gegldc.h>
+#include <lib/gdi/egl/gl_errors.h>
 #include <lib/gdi/egl/gles_version.h>
 #include <lib/gdi/fb.h>
 #include <lib/gdi/ganimation.h>
@@ -2256,12 +2257,11 @@ bool gEGLDC::readOSDToBGRA(std::vector<unsigned char>& pixels, int& width, int& 
 	}
 
 	std::vector<uint8_t> rgba((size_t)read_width * (size_t)read_height * 4U);
-	while (glGetError() != GL_NO_ERROR) {
-	}
+	gles::takeErrors("before OSD readback");
 	glPixelStorei(GL_PACK_ALIGNMENT, 1);
 	glFinish();
 	glReadPixels(0, 0, read_width, read_height, GL_RGBA, GL_UNSIGNED_BYTE, rgba.data());
-	const GLenum error = glGetError();
+	const GLenum error = gles::takeErrors("OSD readback");
 
 	glBindFramebuffer(GL_FRAMEBUFFER, previous_framebuffer);
 	glPixelStorei(GL_PACK_ALIGNMENT, previous_pack_alignment);
@@ -2269,7 +2269,6 @@ bool gEGLDC::readOSDToBGRA(std::vector<unsigned char>& pixels, int& width, int& 
 		releaseCurrent();
 
 	if (error != GL_NO_ERROR) {
-		eDebug("[gEGLDC] e2egl capture glReadPixels failed: 0x%x", error);
 		width = 0;
 		height = 0;
 		return false;
@@ -2610,9 +2609,8 @@ bool gEGLDC::ensureSceneFramebufferObject(GLuint& texture, GLuint& framebuffer, 
 	if (texture && framebuffer) {
 		// Called for every drawing opcode. Nothing is created, so there is no
 		// state to save and restore. Keep clearing earlier errors, as callers'
-		// later glGetError checks expect.
-		while (glGetError() != GL_NO_ERROR) {
-		}
+		// later error checks expect.
+		gles::takeErrors("scene paint");
 		return true;
 	}
 
@@ -2628,8 +2626,7 @@ bool gEGLDC::ensureSceneFramebufferObject(GLuint& texture, GLuint& framebuffer, 
 	glGetIntegerv(GL_VIEWPORT, previous_viewport);
 	glGetFloatv(GL_COLOR_CLEAR_VALUE, previous_clear_color);
 
-	while (glGetError() != GL_NO_ERROR) {
-	}
+	gles::takeErrors("before scene framebuffer");
 
 	if ((texture && !framebuffer) || (!texture && framebuffer)) {
 		if (framebuffer)
@@ -2655,7 +2652,7 @@ bool gEGLDC::ensureSceneFramebufferObject(GLuint& texture, GLuint& framebuffer, 
 	glBindFramebuffer(GL_FRAMEBUFFER, new_framebuffer);
 	glFramebufferTexture2D(GL_FRAMEBUFFER, GL_COLOR_ATTACHMENT0, GL_TEXTURE_2D, new_texture, 0);
 	const GLenum status = glCheckFramebufferStatus(GL_FRAMEBUFFER);
-	const GLenum error = glGetError();
+	const GLenum error = gles::takeErrors("scene framebuffer");
 
 	if (status != GL_FRAMEBUFFER_COMPLETE || error != GL_NO_ERROR) {
 		eDebug("[gEGLDC] %s framebuffer unavailable status=0x%x error=0x%x", label, status, error);
@@ -2984,8 +2981,7 @@ bool gEGLDC::copyCurrentFrameToTexture(GLuint& texture) {
 		glBindFramebuffer(GL_FRAMEBUFFER, m_scene_framebuffer);
 	}
 
-	while (glGetError() != GL_NO_ERROR) {
-	}
+	gles::takeErrors("before frame copy");
 	glBindTexture(GL_TEXTURE_2D, texture);
 	glCopyTexSubImage2D(GL_TEXTURE_2D, 0, 0, 0, 0, 0, m_frame_texture_width, m_frame_texture_height);
 	glBindTexture(GL_TEXTURE_2D, 0);
@@ -2996,7 +2992,7 @@ bool gEGLDC::copyCurrentFrameToTexture(GLuint& texture) {
 		++frame_capture_log_count;
 		eDebug("[gEGLDC] captured frame texture %dx%d logical=%dx%d", m_frame_texture_width, m_frame_texture_height, m_width, m_height);
 	}
-	return glGetError() == GL_NO_ERROR;
+	return gles::takeErrors("frame copy") == GL_NO_ERROR;
 }
 
 void gEGLDC::markFullFrame() {
@@ -3246,7 +3242,7 @@ bool gEGLDC::captureCompactTexture(GLuint& texture, const eRect& source)
 		glCopyTexImage2D(GL_TEXTURE_2D, 0, GL_RGBA, rect.x(), m_scene_frame_height - rect.bottom(), rect.width(), rect.height(), 0);
 	}
 	glBindTexture(GL_TEXTURE_2D, 0);
-	if (glGetError() != GL_NO_ERROR) {
+	if (gles::takeErrors("compact capture") != GL_NO_ERROR) {
 		glDeleteTextures(1, &texture);
 		texture = 0;
 		return false;
@@ -3895,15 +3891,14 @@ bool gEGLDC::copyFrameRectToTexture(GLuint& texture, const eRect& rect) {
 		glGetIntegerv(GL_FRAMEBUFFER_BINDING, &previous_framebuffer);
 		glBindFramebuffer(GL_FRAMEBUFFER, m_scene_framebuffer);
 	}
-	while (glGetError() != GL_NO_ERROR) {
-	}
+	gles::takeErrors("before frame rect copy");
 	const int y = framebuffer_height - source.bottom();
 	glBindTexture(GL_TEXTURE_2D, texture);
 	glCopyTexSubImage2D(GL_TEXTURE_2D, 0, source.x(), y, source.x(), y, source.width(), source.height());
 	glBindTexture(GL_TEXTURE_2D, 0);
 	if (scene)
 		glBindFramebuffer(GL_FRAMEBUFFER, previous_framebuffer);
-	if (glGetError() != GL_NO_ERROR)
+	if (gles::takeErrors("frame rect copy") != GL_NO_ERROR)
 		return false;
 	++m_frame_stats.frame_captures;
 	return true;
@@ -4446,7 +4441,7 @@ void gEGLDC::recoverFontAtlas()
 	}
 }
 
-void gEGLDC::logTextRenderFailure(const char* stage, GLenum error, const eRect& area)
+void gEGLDC::logTextRenderFailure(const char* stage)
 {
 	++m_textRenderErrorCount;
 	if (m_textRenderErrorCount > 8 && m_textRenderErrorCount % 64 != 0)
@@ -4456,22 +4451,16 @@ void gEGLDC::logTextRenderFailure(const char* stage, GLenum error, const eRect& 
 	GLint viewport[4] = {};
 	glGetIntegerv(GL_FRAMEBUFFER_BINDING, &framebuffer);
 	glGetIntegerv(GL_VIEWPORT, viewport);
-	eWarning("[gEGLDC] text render failure stage=%s error=0x%x count=%u atlas=%dx%d texture=%u dirty=%d rect=%d,%d %dx%d quads=%zu osd=%dx%d framebuffer=%d viewport=%d,%d %dx%d",
-		stage, error, m_textRenderErrorCount, atlas ? atlas->size().width() : 0, atlas ? atlas->size().height() : 0,
-		atlas && atlas->surface ? atlas->surface->gl_texture_id : 0, m_font_atlas.isDirty(),
-		area.x(), area.y(), area.width(), area.height(), m_text_batch_buffer.size() / 48,
+	eWarning("[gEGLDC] text render failure stage=%s count=%u atlas=%dx%d texture=%u dirty=%d quads=%zu osd=%dx%d framebuffer=%d viewport=%d,%d %dx%d",
+		stage, m_textRenderErrorCount, atlas ? atlas->size().width() : 0, atlas ? atlas->size().height() : 0,
+		atlas && atlas->surface ? atlas->surface->gl_texture_id : 0, m_font_atlas.isDirty(), m_text_batch_buffer.size() / 48,
 		m_width, m_height, framebuffer, viewport[0], viewport[1], viewport[2], viewport[3]);
 }
 
 GLuint gEGLDC::prepareFontAtlasTexture()
 {
 	// Keep errors from earlier rendering separate from the atlas operation.
-	for (int i = 0; i < 8; ++i) {
-		const GLenum error = glGetError();
-		if (error == GL_NO_ERROR)
-			break;
-		logTextRenderFailure("before atlas upload", error);
-	}
+	gles::takeErrors("before atlas upload");
 	glActiveTexture(GL_TEXTURE0);
 #ifdef HAVE_GLES3
 	if (gles::isGLES3())
@@ -4484,7 +4473,7 @@ GLuint gEGLDC::prepareFontAtlasTexture()
 	GLuint tex_id = m_texture_manager.getTexture(atlas_pix);
 	if (!tex_id) {
 		// getTexture() reports the GL error; retain the CPU atlas and dirty state.
-		logTextRenderFailure("allocate atlas (see gTextureManager)", GL_NO_ERROR);
+		logTextRenderFailure("allocate atlas (see gTextureManager)");
 		m_fontAtlasRetrySmaller = atlas_pix && atlas_pix->size().width() > 512;
 		return 0;
 	}
@@ -4533,11 +4522,9 @@ GLuint gEGLDC::prepareFontAtlasTexture()
 				}
 #endif
 				glTexSubImage2D(GL_TEXTURE_2D, 0, start_x, start_y, upload_width, height, src_fmt, GL_UNSIGNED_BYTE, data);
-				uploadError = glGetError();
-				if (uploadError != GL_NO_ERROR) {
-					logTextRenderFailure("update atlas", uploadError, eRect(start_x, start_y, upload_width, height));
+				uploadError = gles::takeErrors("atlas update");
+				if (uploadError != GL_NO_ERROR)
 					break;
-				}
 				++m_frame_stats.font_uploads;
 				m_frame_stats.font_upload_pixels += rectPixels(eRect(start_x, start_y, upload_width, height));
 			}
@@ -4548,12 +4535,7 @@ GLuint gEGLDC::prepareFontAtlasTexture()
 #endif
 			glPixelStorei(GL_UNPACK_ALIGNMENT, 4);
 			if (uploadError != GL_NO_ERROR) {
-				for (int i = 0; i < 8; ++i) {
-					const GLenum error = glGetError();
-					if (error == GL_NO_ERROR)
-						break;
-					logTextRenderFailure("update atlas (pending error)", error);
-				}
+				gles::takeErrors("after atlas update failure");
 				// Re-upload the CPU copy once, keeping all glyphs and UVs. Do not
 				// mark a partial/failed update clean or keep using that texture.
 				m_texture_manager.queueForDeletion(tex_id, atlas_pix->surface->gl_context_generation);
@@ -4562,7 +4544,7 @@ GLuint gEGLDC::prepareFontAtlasTexture()
 				m_texture_manager.processDeletions();
 				tex_id = m_texture_manager.getTexture(atlas_pix);
 				if (!tex_id) {
-					logTextRenderFailure("rebuild atlas (see gTextureManager)", GL_NO_ERROR);
+					logTextRenderFailure("rebuild atlas (see gTextureManager)");
 					m_fontAtlasRetrySmaller = atlas_pix->size().width() > 512;
 					return 0;
 				}
@@ -4590,7 +4572,7 @@ void gEGLDC::flushTextBatch() {
 		glBlendFuncSeparate(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA, GL_ONE, GL_ONE_MINUS_SRC_ALPHA);
 		glDisable(GL_SCISSOR_TEST);
 		if (!m_text_shader.drawBatchChecked(m_text_batch_buffer.data(), m_text_batch_buffer.size()))
-			logTextRenderFailure("draw text (see gTextShader)", GL_NO_ERROR);
+			logTextRenderFailure("draw text (see gTextShader)");
 	}
 
 	glDisable(GL_BLEND);
@@ -5322,6 +5304,7 @@ bool gEGLDC::applyPendingOSDPosition()
 
 gEGLDC::gEGLDC(INativeWindowProvider* window_provider, int width, int height) : gMainDC(), m_fb(nullptr) {
 	int xres = width, yres = height, bpp = 32;
+	gles::startErrorReports();
 
 #ifdef DREAMNEXTGEN
 	setenv("DREAM_GE2D_SURFACE_ACCEL", "1", 0);

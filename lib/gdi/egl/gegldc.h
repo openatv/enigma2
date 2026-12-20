@@ -397,7 +397,7 @@ private:
 	void flushTextBatch();
 	GLuint prepareFontAtlasTexture();
 	void recoverFontAtlas();
-	void logTextRenderFailure(const char* stage, GLenum error, const eRect& area = eRect());
+	void logTextRenderFailure(const char* stage);
 	void flushTextBatchForReason(TextFlushReason reason);
 	void flushTextBatchIfOverlaps(const eRect& area, TextFlushReason reason);
 	void flushTextBatchIfOverlaps(const gRegion& region, TextFlushReason reason);
