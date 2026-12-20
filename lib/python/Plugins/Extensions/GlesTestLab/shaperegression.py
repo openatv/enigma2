@@ -73,8 +73,9 @@ class ShapeSheet(Screen):
 
 
 class ShapeCheckScreen(Screen):
-	def __init__(self, session):
+	def __init__(self, session, autoStart=False, onDone=None):
 		Screen.__init__(self, session)
+		self.onDone = onDone
 		size = getDesktop(0).size()
 		self.width, self.height = size.width(), size.height()
 		self.baseDirectory = join(config.crash.debug_path.value, "gles-testlab", "shapes")
@@ -97,6 +98,11 @@ class ShapeCheckScreen(Screen):
 		self.sheet = None
 		self.capture = None
 		self.onLayoutFinish.append(self.showIntro)
+		if autoStart:
+			# The sheet is a screen of its own: open it from the main loop, not inside this open.
+			self.startTimer = eTimer()
+			self.startTimer.callback.append(self.start)
+			self.onFirstExecBegin.append(lambda: self.startTimer.start(0, True))
 		self.onClose.append(self.cleanup)
 
 	def showIntro(self):
@@ -113,14 +119,14 @@ class ShapeCheckScreen(Screen):
 			return
 		info = getGraphicsInfo()
 		if info.get("backend") != "e2egl":
-			self["status"].setText("Nur mit dem GLES-Renderer (e2egl): die Aufnahme kommt aus dessen OSD-Socket.")
+			self.abort("Nur mit dem GLES-Renderer (e2egl): die Aufnahme kommt aus dessen OSD-Socket.")
 			return
 		self.logicalSize = (int(info.get("logical_width") or self.width), int(info.get("logical_height") or self.height))
 		self.preserved = bool(info.get("preserved_swap"))
 		try:
 			self.placed = shapecheck.layout(self.width, self.height, SHEET_TOP)
 		except ValueError as error:
-			self["status"].setText(f"Layout passt nicht: {error}")
+			self.abort(f"Layout passt nicht: {error}")
 			return
 		self.runId = strftime("%Y%m%d-%H%M%S")
 		self.directory = join(self.baseDirectory, self.runId)
@@ -270,6 +276,8 @@ class ShapeCheckScreen(Screen):
 			lines.append(f"Nicht stabil, kein Urteil: {', '.join(self.unstable)}")
 		lines.append(f"Ergebnis: {path}")
 		self["status"].setText("\n".join(lines))
+		if self.onDone:
+			self.onDone({"status": status, "result": path, "failed": len(failed), "shapes": len(self.results)})
 
 	def abort(self, message):
 		self.steps = []
@@ -283,6 +291,8 @@ class ShapeCheckScreen(Screen):
 			self.osdChanged = False
 		self.running = False
 		self["status"].setText(f"Abgebrochen: {message}")
+		if self.onDone:
+			self.onDone({"status": "aborted", "error": message})
 
 	def cleanup(self):
 		self.steps = []

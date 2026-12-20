@@ -78,7 +78,7 @@ check each rounded edge and gradient, run all pages twice, abort/restart a run,
 close/reopen, then check FD/RSS return and E2 log. Repeat with PiG/TV and on each
 target platform. A successful build or recorder run does not certify visuals.
 
-Shape check ("GLES TestLab · Formen-Prüfung" in the plugin list): draws
+Shape check (key 3 in GLES TestLab): draws
 rounded rectangles and pills at exact pixel sizes through MultiContent, which
 passes corner radii unclamped. The left column is translucent (source-over),
 the right one opaque (replace). Odd sides with a radius of at least half of
