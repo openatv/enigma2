@@ -2727,6 +2727,10 @@ void eDVBFrontend::setFrontend(bool recvEvents)
 				case eDVBFrontendParametersSatellite::System_DVB_S: system = SYS_DVBS; break;
 				case eDVBFrontendParametersSatellite::System_DVB_S2: system = SYS_DVBS2; break;
 			}
+			/* Some DVB-S2X demodulators (e.g. Vu+ 45308X FBC) do not lock on 16/32APSK with SYS_DVBS2, only with SYS_DVBS2X */
+			if (system == SYS_DVBS2 && m_delsys.contains(SYS_DVBS2X) &&
+				(parm.modulation == eDVBFrontendParametersSatellite::Modulation_16APSK || parm.modulation == eDVBFrontendParametersSatellite::Modulation_32APSK))
+				system = SYS_DVBS2X;
 			switch (parm.modulation)
 			{
 				case eDVBFrontendParametersSatellite::Modulation_QPSK: modulation = QPSK; break;
@@ -2773,7 +2777,7 @@ void eDVBFrontend::setFrontend(bool recvEvents)
 				case eDVBFrontendParametersSatellite::FEC_Auto: p[cmdseq.num].u.data = FEC_AUTO; break;
 			}
 			cmdseq.num++;
-			if (system == SYS_DVBS2)
+			if (system == SYS_DVBS2 || system == SYS_DVBS2X)
 			{
 				p[cmdseq.num].cmd = DTV_ROLLOFF, p[cmdseq.num].u.data = rolloff, cmdseq.num++;
 				p[cmdseq.num].cmd = DTV_PILOT, p[cmdseq.num].u.data = pilot, cmdseq.num++;

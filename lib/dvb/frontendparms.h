@@ -14,6 +14,13 @@
 
 #include <linux/dvb/frontend.h>
 
+#ifndef SWIG
+#ifndef SYS_DVBS2X
+/* Not in mainline frontend.h: vendor value used by some BSP kernels (e.g. Vu+ DVB-S2X FBC tuners) */
+#define SYS_DVBS2X static_cast<fe_delivery_system_t>(21)
+#endif
+#endif
+
 extern int roundMulti(int value, int m);//round value to multiple of m
 
 class eDVBFrontendParametersSatellite
