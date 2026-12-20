@@ -14,13 +14,20 @@
 class eDMXCSAStatus: public sigc::trackable
 {
 	static eDMXCSAStatus *instance;
-	int m_fd;
-	unsigned int m_active;	/* one bit per demux */
+	int m_fd = -1;
+	unsigned int m_active = 0;	/* one bit per demux */
 	ePtr<eSocketNotifier> m_sn;
-	int m_uevent_fd;
+	int m_uevent_fd = -1;
 	ePtr<eSocketNotifier> m_uevent_sn;
+	ePtr<eTimer> m_retry;
+	int m_retries = 0;
+	bool openActive();
+	void closeActive();
+	bool readActive();
+	void changed(unsigned int was) const;
+	void lost();
+	void retryOpen();
 	void notified(int what);
-	void readActive();
 	void readUevent(int what);
 public:
 	enum { evDelayRaised, evDelayLimit, evBadCw };
