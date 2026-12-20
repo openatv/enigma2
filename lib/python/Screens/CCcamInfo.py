@@ -458,7 +458,6 @@ class CCcamInfoMain(Screen):
 
 		self["menu"] = CCcamMenuList([])
 
-		self.working = False
 		self.Console = Console()
 		if not isfile(CFG):
 			print("[CCcamInfo] %s not found" % CFG)
@@ -498,8 +497,6 @@ class CCcamInfoMain(Screen):
 		self.onLayoutFinish.append(self.updateMenuList)
 
 	def updateMenuList(self):
-		self.working = True
-
 		self.menu_list = []
 		for x in self.menu_list:
 			del self.menu_list[0]
@@ -513,7 +510,12 @@ class CCcamInfoMain(Screen):
 				idx += 1
 
 		self["menu"].setList(items)
-		self.working = False
+		self.setWorking(False)
+
+	def setWorking(self, working):
+		for action in self["actions"].actions:
+			if action != "cancel":
+				self["actions"].setEnabledAction(action, not working)
 
 	def readConfig(self):
 		self.url = "http://127.0.0.1:16001"
@@ -556,8 +558,8 @@ class CCcamInfoMain(Screen):
 			self.showInfo(_("Using old profile: ") + self.url, _("Profile"))
 
 	def keyNumberGlobal(self, idx):
-		if self.working is False and (idx < len(self.menu_list)):
-			self.working = True
+		if idx < len(self.menu_list):
+			self.setWorking(True)
 			sel = self.menu_list[idx]
 
 			if sel == _("General"):
@@ -603,7 +605,6 @@ class CCcamInfoMain(Screen):
 			elif sel == _("Free memory"):
 				if not self.Console:
 					self.Console = Console()
-				self.working = True
 				self.Console.ePopen("free", self.showFreeMemory)
 
 			elif sel == _("Switch config"):
@@ -662,20 +663,16 @@ class CCcamInfoMain(Screen):
 		self.keyNumberGlobal(self["menu"].getSelectedIndex())
 
 	def up(self):
-		if not self.working:
-			self["menu"].up()
+		self["menu"].up()
 
 	def down(self):
-		if not self.working:
-			self["menu"].down()
+		self["menu"].down()
 
 	def left(self):
-		if not self.working:
-			self["menu"].pageUp()
+		self["menu"].pageUp()
 
 	def right(self):
-		if not self.working:
-			self["menu"].pageDown()
+		self["menu"].pageDown()
 
 	def getWebpageError(self, error=""):
 		print("CCcamInfo] WEB page error=%s" % error)
@@ -872,7 +869,7 @@ class CCcamInfoMain(Screen):
 		self.session.openWithCallback(self.workingFinished, CCcamInfoSubMenu, list, infoList, set_title)
 
 	def workingFinished(self, callback=None):
-		self.working = False
+		self.setWorking(False)
 
 	def showFreeMemory(self, result, retval, extra_args):
 		if retval == 0:
@@ -940,7 +937,6 @@ class CCcamShareViewMenu(Screen):
 		self.list = []
 		self.providers = {}
 		self.uphop = -1
-		self.working = True
 
 		self["list"] = CCcamMenuList([])
 		self["uphops"] = Label()
@@ -954,7 +950,7 @@ class CCcamShareViewMenu(Screen):
 
 		self["actions"] = HelpableNumberActionMap(self, "CCcamInfoActions",
 			{
-				"cancel": (self.exit, _("close share view")),
+				"cancel": (self.close, _("close share view")),
 				"0": (self.getUphop, buttonHelp(0)),
 				"1": (self.getUphop, buttonHelp(1)),
 				"2": (self.getUphop, buttonHelp(2)),
@@ -970,19 +966,16 @@ class CCcamShareViewMenu(Screen):
 				"decUphop": (self.decUphop, _("decrease uphop by 1")),
 				"ok": (self.getServer, _("get the cards' server")),
 			}, -1)
+		self["actions"].setEnabledAction("cancel", False)  # Enabled when the shares are loaded.
 
 		self.onLayoutFinish.append(self.getProviders)
-
-	def exit(self):
-		if not self.working:
-			self.close()
 
 	def getProviders(self):
 		getPage(self.url + "/providers", self.readProvidersCallback, self.readError)
 
 	def readError(self, error=None):
 		self.session.open(MessageBox, _("Error reading webpage!"), MessageBox.TYPE_ERROR)
-		self.working = False
+		self["actions"].setEnabledAction("cancel", True)
 
 	def readSharesCallback(self, html):
 		firstLine = True
@@ -1085,7 +1078,7 @@ class CCcamShareViewMenu(Screen):
 		self["cards"].setText("%s %s" % (_("Total cards:"), totalcards))
 		self["providers"].setText("%s %s" % (_("Providers:"), totalproviders))
 		self["reshare"].setText("%s %d" % (_("Reshare:"), resharecards))
-		self.working = False
+		self["actions"].setEnabledAction("cancel", True)
 
 	def readProvidersCallback(self, html):
 		firstLine = True
@@ -1423,7 +1416,6 @@ class CCcamInfoShareInfo(Screen):
 		self.list = []
 		self.uphops = -1
 		self.maxdown = -1
-		self.working = True
 
 		self["key_red"] = Label(_("Uphops +"))
 		self["key_green"] = Label(_("Uphops -"))
@@ -1433,25 +1425,22 @@ class CCcamInfoShareInfo(Screen):
 
 		self["actions"] = ActionMap(["CCcamInfoActions"],
 			{
-				"cancel": self.exit,
+				"cancel": self.close,
 				"red": self.uhopsPlus,
 				"green": self.uhopsMinus,
 				"yellow": self.maxdownPlus,
 				"blue": self.maxdownMinus
 			}, -1)
+		self["actions"].setEnabled(False)  # Enabled when the shares are loaded.
 
 		self.onLayoutFinish.append(self.readShares)
-
-	def exit(self):
-		if not self.working:
-			self.close()
 
 	def readShares(self):
 		getPage(self.url + "/shares", self.readSharesCallback, self.readSharesError)
 
 	def readSharesError(self, error=None):
 		self.session.open(MessageBox, _("Error reading webpage!"), MessageBox.TYPE_ERROR)
-		self.working = False
+		self["actions"].setEnabled(True)
 
 	def readSharesCallback(self, html):
 		firstLine = True
@@ -1503,40 +1492,35 @@ class CCcamInfoShareInfo(Screen):
 
 		self.instance.setTitle("%s %d (%s%s / %s%s)" % (_("Available shares:"), count, _("Uphops: "), textUhops, _("Maxdown: "), textMaxdown))
 		self["list"].setList(shareList)
-		self.working = False
+		self["actions"].setEnabled(True)
 
 	def uhopsPlus(self):
-		if not self.working:
-			self.uphops += 1
-			if self.uphops > 9:
-				self.uphops = -1
-			self.refreshList()
+		self.uphops += 1
+		if self.uphops > 9:
+			self.uphops = -1
+		self.refreshList()
 
 	def uhopsMinus(self):
-		if not self.working:
-			self.uphops -= 1
-			if self.uphops < -1:
-				self.uphops = 9
-			self.refreshList()
+		self.uphops -= 1
+		if self.uphops < -1:
+			self.uphops = 9
+		self.refreshList()
 
 	def maxdownPlus(self):
-		if not self.working:
-			self.maxdown += 1
-			if self.maxdown > 9:
-				self.maxdown = -1
-			self.refreshList()
+		self.maxdown += 1
+		if self.maxdown > 9:
+			self.maxdown = -1
+		self.refreshList()
 
 	def maxdownMinus(self):
-		if not self.working:
-			self.maxdown -= 1
-			if self.maxdown < -1:
-				self.maxdown = 9
-			self.refreshList()
+		self.maxdown -= 1
+		if self.maxdown < -1:
+			self.maxdown = 9
+		self.refreshList()
 
 	def refreshList(self):
 		shareList = []
 		count = 0
-		self.working = True
 
 		for x in self.list:
 			(hostname, type, caid, system, uphops, maxdown) = x
@@ -1556,7 +1540,6 @@ class CCcamInfoShareInfo(Screen):
 
 		self.instance.setTitle("%s %d (%s%s / %s%s)" % (_("Available shares:"), count, _("Uphops: "), textUhops, _("Maxdown: "), textMaxdown))
 		self["list"].setList(shareList)
-		self.working = False
 
 #############################################################
 

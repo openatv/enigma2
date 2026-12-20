@@ -23,7 +23,7 @@ from Screens.VirtualKeyBoard import VirtualKeyBoard
 from Tools.MovieFileOperations import MovieFileJob
 from Tools.MovieMaintenance import MovieCatalogueJob, MovieMaintenanceJob, MovieOrphanJob, movieMaintenanceState
 from Tools.MoviePlaylist import moviePlayQueue, readMoviePlaylist, writeMoviePlaylist
-from Tools.Notifications import AddNotification
+from Tools.Notifications import showError, showInfo
 from Tools.Trashcan import TRASHCAN
 
 
@@ -179,7 +179,7 @@ class MoviePlayerFileActions:
 			else:
 				self.screen.is_closing = False
 		if not result.get("success") or result.get("warning"):
-			AddNotification(MessageBox, result.get("error") or result.get("warning"), type=MessageBox.TYPE_ERROR)
+			showError(result.get("error") or result.get("warning"), timeout=10)
 
 
 class MovieSelectionActions:
@@ -225,7 +225,7 @@ class MovieSelectionActions:
 	def updateMarks(self):
 		count = len(self.screen.list.markedPaths)
 		selectionStatus = self.screen["MovieSelectionStatus"]
-		selectionStatus.text = _("%d movies selected") % count if count else ""
+		selectionStatus.text = ngettext("%d movie selected", "%d movies selected", count) % count if count else ""
 		self.screen.list.l.invalidate()
 		if not selectionStatus.downstream_elements:
 			self.screen.showActionFeedback(selectionStatus.text)
@@ -358,7 +358,8 @@ class MovieSelectionActions:
 		for service, info, *data in self.selectedItems():
 			metadata = dict(self.screen.list.movieMetadata.get(service.getPath(), {}))
 			if info is not None:
-				metadata.setdefault("title", info.getName(service))
+				name = info.getName(service)
+				metadata.setdefault("title", splitext(name)[0] if name == basename(service.getPath()) else name)  # Files without metadata return their filename.
 				event = info.getEvent(service)
 				if not metadata.get("description"):
 					metadata["description"] = event.getExtendedDescription() if event else info.getInfoString(service, iServiceInformation.sDescription)
@@ -400,7 +401,7 @@ class MovieSelectionActions:
 
 		operations = self.operations(action)
 		if operations:
-			self.screen.selectMovieLocation(_("Select destination for %d movies") % len(operations), transferDestination)
+			self.screen.selectMovieLocation(_("Select destination for %d movies") % len(operations), transferDestination, autoAdd=False)
 
 	def delete(self):
 		def recordingChoice(choice):
@@ -531,7 +532,7 @@ class MovieSelectionActions:
 			self.screen.reloadList()
 			self.screen.showActionFeedback(_("Completed: %(done)d of %(total)d movies") % {"done": sum(bool(result.get("success")) for result in job.results), "total": len(job.results)})
 		if failures:
-			AddNotification(MessageBox, "\n".join(failures), type=MessageBox.TYPE_ERROR)
+			showError("\n".join(failures), timeout=10)
 
 	def maintenance(self):
 		def maintenanceSelected(choice):
@@ -556,7 +557,7 @@ class MovieSelectionActions:
 					self.screen.showActionFeedback(_("Scanning movie folders in the background"))
 
 				root = config.movielist.last_videodir.value if self.screen.libraryActive else self.screen.current_ref.getPath()
-				self.screen.session.openWithCallback(startMaintenance, MovieLocationBox, _("Select the movie folder to scan, including subfolders"), root)
+				self.screen.session.openWithCallback(startMaintenance, MovieLocationBox, _("Select the movie folder to scan, including subfolders"), root, autoAdd=False)
 
 		choices = [(_("Update folder movie counts and sizes"), "statistics"), (_("Find orphaned movie companion files"), "orphans"), (_("Find old watched movies"), "watched")]
 		choices.insert(0, (_("Update movie folder snapshot / latest recordings"), "catalogue"))
@@ -605,7 +606,7 @@ class MovieSelectionActions:
 		if self.screen is not None:
 			self.screen.reloadList()
 		message = _("Folder movie counts and sizes updated.") if job.mode == "statistics" else _("Maintenance scan finished: %d candidates. Review them from Movie maintenance in the context menu.") % len(job.candidates)
-		AddNotification(MessageBox, message, type=MessageBox.TYPE_INFO, timeout=10)
+		showInfo(message, timeout=10)
 
 	def reviewMaintenance(self):
 		def maintenanceReviewed(candidates):
@@ -637,8 +638,10 @@ class MovieSelectionActions:
 
 	def orphansFinished(self, job):
 		failures = [f"{basename(result['path'])}: {result.get('error', '')}" for result in job.results if not result["success"]]
-		message = "\n".join(failures) if failures else _("Orphaned companion files removed.")
-		AddNotification(MessageBox, message, type=MessageBox.TYPE_ERROR if failures else MessageBox.TYPE_INFO)
+		if failures:
+			showError("\n".join(failures), timeout=10)
+		else:
+			showInfo(_("Orphaned companion files removed."))
 
 	def renameMenu(self):
 		choices = [(_("Edit title and description"), self.edit), (_("Rename movie file and companion files"), self.rename)]

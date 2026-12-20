@@ -16,6 +16,7 @@ from Screens.ChoiceBox import ChoiceBox
 from Screens.MessageBox import MessageBox
 from Screens.VirtualKeyBoard import VirtualKeyBoard
 from Tools.MovieMaintenance import movieMaintenanceState
+from Tools.Trashcan import TRASHCAN
 
 
 class MovieFolderView:
@@ -42,10 +43,11 @@ class MovieFolderView:
 		self.rootMetadata = dict(self.screen.list.movieMetadata)
 		groupedPaths = set()
 		virtualRows = []
-		if config.movielist.latestRecordings.value:
+		inTrashcan = TRASHCAN in root.split("/")
+		if config.movielist.latestRecordings.value and not inTrashcan:
 			service = eServiceReference(eServiceReference.idFile, eServiceReference.mustDescent, "aml://latest/")
 			virtualRows.append((service, MovieListServiceInfo({"title": _("Latest recordings")}), 0, None))
-		if config.movielist.showBookmarks.value:
+		if config.movielist.showBookmarks.value and not inTrashcan:
 			for target in dict.fromkeys(config.movielist.videodirs.value):
 				if target.startswith("/") and normpath(target) != normpath(root):
 					path = f"aml://bookmark/{sha256(target.encode('utf-8')).hexdigest()}/"
@@ -159,7 +161,7 @@ class MovieFolderView:
 			self.active = None
 			self.show()
 			self.screen.list.moveToIndex(next((index for index, row in enumerate(self.rootRows) if row[0].getPath() == path), 0))
-			self.screen.setTitle(_("Advance Movie List"))
+			self.screen.updateTitle()
 			self.screen.updateMovieInformation()
 			return True
 		return False
@@ -206,7 +208,7 @@ class MovieFolderView:
 		if choice[1] == "open":
 			if self.screen.libraryActive:
 				view = self.screen.libraryView
-				view.history.append(dict(view.parameters))
+				view.pushHistory()
 				view.parameters = {"collection": identifier, "page": 1}
 				view.load()
 			else:
@@ -276,6 +278,8 @@ class MovieFolderView:
 
 
 class MovieLibraryView:
+	returnState = None  # Library position for the movie list that opens after playback.
+
 	def __init__(self, screen):
 		self.screen = screen
 		self.session = screen.session
@@ -287,6 +291,8 @@ class MovieLibraryView:
 		self.filterCursors = {1: ""}
 		self.parameters = {"page": 1, "type": "all", "query": ""}
 		self.history = []
+		self.restorePath = ""
+		self.playSingle = False
 		self.libraryItems = {}
 		self.hasMore = False
 		self.busy = False
@@ -310,6 +316,7 @@ class MovieLibraryView:
 			"playpauseService": (self.preview, _("Preview")),
 			"leavePlayer": (screen.playbackStop, _("Stop"))
 		}, prio=-1)
+		self.updatePageActions()
 		screen.onClose.append(self.close)
 
 	def close(self):
@@ -317,6 +324,18 @@ class MovieLibraryView:
 		self.filterClient.close()
 		self.refreshTimer.stop()
 		self.screen = None
+
+	def setBusy(self, busy):
+		self.busy = busy
+		self.updatePageActions()
+
+	def updatePageActions(self):
+		if self.screen:
+			actions = self.screen["libraryActions"]
+			nextPage = self.hasMore and not self.busy
+			actions.setEnabledAction("green", nextPage)
+			actions.setEnabledAction("channelDown", nextPage)
+			actions.setEnabledAction("channelUp", self.parameters["page"] > 1 and not self.busy)
 
 	def updateButtons(self):
 		for button, text in (("red", _("Exit")), ("green", _("Next page") if self.hasMore else ""), ("yellow", _("Search")), ("blue", _("Filter"))):
@@ -326,7 +345,7 @@ class MovieLibraryView:
 		if self.screen is None or not self.screen.libraryActive:
 			return
 		self.refreshTimer.stop()
-		self.busy = True
+		self.setBusy(True)
 		self.filterClient.cancel()
 		self.screen["status"].text = _("Loading movie library...")
 		if self.parameters.get("view") == "resume":
@@ -403,12 +422,31 @@ class MovieLibraryView:
 				items.append(item)
 		self.loaded({"items": items, "hasMore": hasMore, "physical": True})
 
+	def pushHistory(self):
+		current = self.list.getCurrent()
+		self.history.append((dict(self.parameters), current.getPath() if current is not None else ""))
+
+	def createService(self, item):
+		path = item["path"]
+		service = eServiceReference(eServiceReference.idDVB if splitext(path)[1].lower() == ".ts" else 4097, 0, path)
+		service.setName(item.get("title") or basename(path))
+		return service
+
 	def loaded(self, result):
 		if self.screen is None or not self.screen.libraryActive:
 			return
-		self.busy = False
+		self.setBusy(False)
+		if self.playSingle:
+			self.playSingle = False
+			items = result.get("items", [])
+			if len(items) == 1 and not result.get("hasMore") and isfile(items[0].get("path") or ""):  # A group with one file plays directly.
+				self.parameters = self.history.pop()[0]
+				self.updatePageActions()
+				self.playServices([self.createService(items[0])])
+				return
 		current = self.list.getCurrent()
-		currentPath = current.getPath() if current is not None else ""
+		currentPath = self.restorePath or (current.getPath() if current is not None else "")
+		self.restorePath = ""
 		self.libraryItems = {}
 		self.physical = bool(self.parameters.get("id") or result.get("physical"))
 		self.screen.physical = self.physical
@@ -422,16 +460,14 @@ class MovieLibraryView:
 			path = item.get("path")
 			if not path:
 				continue
-			serviceType = eServiceReference.idDVB if splitext(path)[1].lower() == ".ts" else 4097
-			service = eServiceReference(serviceType, 0, path)
-			service.setName(item.get("title") or basename(path))
+			service = self.createService(item)
 			if self.physical and (resume := resumeByPath.get(path)):
 				length = resume[2] or (item.get("duration") or 0) * 90000
 				item["progress"] = min(100, 100 * resume[1] // length) if length else 0
 			rows.append((service, MovieListServiceInfo(item), item.get("recordedAt", 0), None))
 			self.libraryItems[path] = item
 		self.list.markedPaths.intersection_update(self.libraryItems)
-		self.screen["MovieSelectionStatus"].text = _("%d movies selected") % len(self.list.markedPaths) if self.list.markedPaths else ""
+		self.screen["MovieSelectionStatus"].text = ngettext("%d movie selected", "%d movies selected", len(self.list.markedPaths)) % len(self.list.markedPaths) if self.list.markedPaths else ""
 		self.list.list = rows
 		self.list.movieMetadata = dict(self.libraryItems)
 		self.list.moviePosters.clear()
@@ -441,10 +477,12 @@ class MovieLibraryView:
 		self.list.l.setList(rows)
 		self.hasMore = bool(result.get("hasMore"))
 		self.screen["key_green"].text = _("Next page") if self.hasMore else ""
+		self.updatePageActions()
 		if result.get("error"):
 			self.screen["status"].text = _("Movie database unavailable. Select files and folders from View in the menu.")
 		elif not rows:
-			self.screen["status"].text = _("No movies found. Select files and folders from View to see unscanned recordings.")
+			unfiltered = movieLibrary.getProvider() is not None and self.parameters.get("type", "all") == "all" and not any(value for key, value in self.parameters.items() if key not in ("page", "type"))
+			self.screen["status"].text = _("No movies found. Scan them in the movie database plugin.") if unfiltered else _("No movies found.")
 		else:
 			self.screen["status"].text = _("Page %(page)d · %(count)d entries") % {"page": self.parameters["page"], "count": len(rows)}
 		if result.get("indexing"):
@@ -467,14 +505,12 @@ class MovieLibraryView:
 			self.screen.preview()
 
 	def nextPage(self):
-		if not self.busy and self.hasMore:
-			self.parameters["page"] += 1
-			self.load()
+		self.parameters["page"] += 1
+		self.load()
 
 	def previousPage(self):
-		if not self.busy and self.parameters["page"] > 1:
-			self.parameters["page"] -= 1
-			self.load()
+		self.parameters["page"] -= 1
+		self.load()
 
 	def keyOk(self):
 		# Only act on a release that started here and was not a long press.
@@ -489,7 +525,7 @@ class MovieLibraryView:
 		if self.list.markedPaths:
 			self.movieActions.clearMarks()
 		elif self.history:
-			self.parameters = self.history.pop()
+			self.parameters, self.restorePath = self.history.pop()
 			self.load()
 		elif self.parameters.get("returnToFolders"):
 			self.screen.setMovieView(False)
@@ -505,11 +541,12 @@ class MovieLibraryView:
 		if not self.physical:
 			provider = movieLibrary.providers.get(movieLibrary.getProvider(), (0, None))[1]
 			if item.get("type") == "series" and "seasons" in getattr(provider, "capabilities", ()):
-				self.busy = True
+				self.setBusy(True)
 				self.client.request("seasons", {"id": item.get("group") or item.get("id")}, partial(self.seasonsLoaded, item))
 				return
-			self.history.append(dict(self.parameters))
+			self.pushHistory()
 			self.parameters = {"id": item.get("group") or item.get("id"), "page": 1}
+			self.playSingle = item.get("type") != "series"
 			self.load()
 		elif not isfile(service.getPath()):
 			self.session.open(MessageBox, _("This movie is currently unavailable. Check its storage device or network mount."), type=MessageBox.TYPE_INFO)
@@ -517,7 +554,7 @@ class MovieLibraryView:
 			self.playServices([service])
 
 	def seasonsLoaded(self, item, result):
-		self.busy = False
+		self.setBusy(False)
 		if result.get("error"):
 			self.screen.showActionFeedback(_("Movie database unavailable"))
 			return
@@ -526,7 +563,7 @@ class MovieLibraryView:
 
 	def seasonSelected(self, item, choice):
 		if choice:
-			self.history.append(dict(self.parameters))
+			self.pushHistory()
 			self.parameters = {"id": item.get("group") or item.get("id"), "page": 1, "season": choice[1]}
 			self.load()
 
@@ -607,7 +644,7 @@ class MovieLibraryView:
 			self.load()
 
 	def getMenu(self):
-		choices = [(_("View") + "...", self.screen.selectMovieView), (_("Temporary layout and sorting"), self.movieActions.temporaryView), (_("Virtual collections"), self.screen.folderView.collections), (_("Play queue / playlists"), self.movieActions.queueMenu), (_("Hidden folders"), self.movieActions.hiddenFolders), (_("Refresh library"), self.load)]
+		choices = [(_("View") + "...", self.screen.selectMovieView), (_("Temporary layout and sorting"), self.movieActions.temporaryView), (_("Virtual collections"), self.screen.folderView.collections), (_("Play queue / playlists"), self.movieActions.queueMenu), (_("Hidden folders"), self.movieActions.hiddenFolders), (_("Reload view"), self.load)]
 		choices.append((_("Movie maintenance"), self.movieActions.maintenance))
 		if movieLibrary.getProvider() is None and self.parameters.get("view") == "latest":
 			choices.append((_("Update movie folder snapshot"), self.movieActions.scanCatalogue))
@@ -624,6 +661,8 @@ class MovieLibraryView:
 		return choices
 
 	def playServices(self, services, index=0):
+		if 0 <= index < len(services):
+			MovieLibraryView.returnState = (dict(self.parameters), list(self.history), services[index].getPath())
 		self.screen.playServices(services, index)
 
 	def getCurrentSelection(self):

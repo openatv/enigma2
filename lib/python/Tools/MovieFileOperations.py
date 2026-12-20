@@ -140,6 +140,9 @@ class MovieCutList:
 				entries = [x for x in entries if x[1] != 4] + [(lastPosition, 4)]
 			if position is not None:
 				entries.append((position, 3))
+				if action == "status" and length is None:  # Keep the watched end position as length.
+					entries.append((position, 5))
+					length = position
 		else:
 			raise ValueError("Unknown cut list operation")
 		temporary = f"{cutsPath}.{uuid4().hex}.tmp"

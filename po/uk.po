@@ -11,8 +11,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: OpenATV Enigma2\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-27 22:08+0000\n"
-"PO-Revision-Date: 2026-11-25 17:51+0000\n"
+"POT-Creation-Date: 2026-12-19 20:45+0000\n"
+"PO-Revision-Date: 2026-12-03 12:51+0000\n"
 "Last-Translator: igorrrrr <igorrrrr@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Ukrainian <https://hosted.weblate.org/projects/openatv/enigma2-7-0-po/uk/>\n"
 "Language: uk\n"
@@ -20,7 +20,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
-"X-Generator: Weblate 2026.12.dev0\n"
+"X-Generator: Weblate 2026.12.1.dev0\n"
 "X-Poedit-SourceCharset: UTF-8\n"
 
 msgid ""
@@ -340,12 +340,15 @@ msgid "%d min recorded"
 msgstr "Записано %d хв"
 
 #, python-format
-msgid "%d movies"
-msgstr "%d фільмів"
+msgid "%d movie selected"
+msgid_plural "%d movies selected"
+msgstr[0] ""
+msgstr[1] ""
+msgstr[2] ""
 
 #, python-format
-msgid "%d movies selected"
-msgstr "Вибрано %d фільмів"
+msgid "%d movies"
+msgstr "%d фільмів"
 
 #, python-format
 msgid "%d ms"
@@ -373,6 +376,10 @@ msgstr "%d із %d каналів містили мультиплекс DAB+"
 #, python-format
 msgid "%d of %d feeds completed"
 msgstr "Завершено обробку %d із %d стрічок"
+
+#, python-format
+msgid "%d of %d selected movies are being recorded."
+msgstr ""
 
 #, python-format
 msgid "%d package found."
@@ -550,6 +557,10 @@ msgstr "%s (з кешу)"
 #, python-format
 msgid "%s (motor)"
 msgstr "%s (двигун)"
+
+#, python-format
+msgid "%s (second attempt)"
+msgstr ""
 
 #, python-format
 msgid "%s - Setup"
@@ -1022,6 +1033,12 @@ msgstr "Виконане завдання хоче перевести Ваш %s 
 #, python-format
 msgid "A completed task wants to shut down your %s %s. Shutdown now?"
 msgstr "Виконане завдання хоче вимкнути Ваш %s %s. Вимкнути зараз?"
+
+msgid "A control word arrived too late, playback cannot be delayed further"
+msgstr ""
+
+msgid "A control word arrived too late, playback is now delayed further"
+msgstr ""
 
 #, python-format
 msgid "A crash log was %s created in '%s'"
@@ -1695,9 +1712,6 @@ msgstr "Віковий рейтинг"
 
 msgid "Aggregate data only"
 msgstr "Тільки агреговані дані"
-
-msgid "Aggressive"
-msgstr "Агресивний"
 
 msgid "Akan"
 msgstr "Акан"
@@ -2424,6 +2438,9 @@ msgstr "Автоматичний пошук"
 msgid "Automatic Service Searching"
 msgstr "Автоматичний пошук каналів"
 
+msgid "Automatic frequency correction"
+msgstr ""
+
 msgid "Automatic gain"
 msgstr "Автоматичне підсилення"
 
@@ -2530,8 +2547,8 @@ msgstr "Синя-Заміна дії: Синя-коротке/Синя-довг�
 msgid "BSSID"
 msgstr "BSSID"
 
-msgid "Back"
-msgstr "Назад"
+msgid "Back / Clear movie selection"
+msgstr ""
 
 msgid "Back USB"
 msgstr "USB Видалити"
@@ -2778,6 +2795,9 @@ msgstr "Чорний список"
 
 msgid "Blank screen"
 msgstr "Blank screen"
+
+msgid "Blink the power LED while recording"
+msgstr ""
 
 msgid "Blinking REC"
 msgstr "Мигаючий значок Запис"
@@ -3223,6 +3243,9 @@ msgstr "Швидкість/к-сть ядер ЦПУ"
 msgid "CPU temperature"
 msgstr "Температура ЦПУ"
 
+msgid "CW delay compensation"
+msgstr ""
+
 msgid "CaID: "
 msgstr "CAID: "
 
@@ -3644,6 +3667,10 @@ msgstr "Змінено"
 
 msgid "Channel"
 msgstr "Канал"
+
+#, python-format
+msgid "Channel %d is not a valid channel!"
+msgstr ""
 
 msgid "Channel +/- button mode"
 msgstr "Режим кнопок Channel +/-"
@@ -5024,6 +5051,9 @@ msgstr "Запис неможливий, канал %s невірний"
 msgid "Could not save configuration file %s!"
 msgstr "Не вдалося зберегти файл конфігурації %s!"
 
+msgid "Could not save the channel list. Check the free space in internal storage."
+msgstr ""
+
 msgid ""
 "Could not verify the saved Wi-Fi network.\n"
 "\n"
@@ -5266,6 +5296,10 @@ msgstr "Поточна частота ЦП ядер 0 і 1: %s МГц"
 msgid "Current CPU Frequency other cores: %s MHz"
 msgstr "Поточна частота ЦП інших ядер: %s МГц"
 
+#, python-format
+msgid "Current CPU frequency: %s MHz"
+msgstr ""
+
 msgid "Current CPU speed"
 msgstr "Поточна швидкість процесора"
 
@@ -5309,6 +5343,9 @@ msgstr "Поточний каталог (%s)"
 
 msgid "Current folder and subfolders"
 msgstr "Поточна папка та підпапки"
+
+msgid "Current image (/)"
+msgstr ""
 
 msgid "Current installed"
 msgstr "Встановлено поточний"
@@ -5516,6 +5553,9 @@ msgstr ""
 "НЕ ВИКЛЮЧАЙТЕ ВАШ ПРИСТРІЙ ПІД ЧАС ОНОВЛЕННЯ!\n"
 "Оновити зараз?"
 
+msgid "DTS Digital Surround (DTS Core)"
+msgstr ""
+
 msgid "DTS HD downmix"
 msgstr "DTS HD мікшування"
 
@@ -5643,8 +5683,16 @@ msgid "Date/time input"
 msgstr "Ввести дата/час"
 
 #, python-format
+msgid "Date: %s   Author & Commit: %s"
+msgstr ""
+
+#, python-format
 msgid "Date: %s   Author: %s"
 msgstr "Дата: %s   Автор: %s"
+
+#, python-format
+msgid "Date: %s   Author: %s   Commit by: %s"
+msgstr ""
 
 msgid "Day Date Month Year"
 msgstr "День Дата Місяць Рік"
@@ -5704,14 +5752,8 @@ msgstr "Логи налагодження"
 msgid "Debug log time format *"
 msgstr "Формат часу журналу логу *"
 
-msgid "Decoder release strategy"
-msgstr "Стратегія випуску декодера"
-
 msgid "Decoder start delay"
 msgstr "Затримка запуску декодера"
-
-msgid "Decoder start timeout"
-msgstr "Тайм-аут запуску декодера"
 
 msgid "Decryption & Parental Control"
 msgstr "Декодування і батьківський контроль"
@@ -5920,6 +5962,9 @@ msgstr "Затримка:"
 msgid "Delay: %s"
 msgstr "Затримка: %s"
 
+msgid "Delays playback so that late descrambling keys (CWs) do not cause dropouts. 'Automatic' increases the delay when needed; a fixed value sets the starting point. Applies from the next channel change."
+msgstr ""
+
 msgid "Delete"
 msgstr "Видалити"
 
@@ -6022,6 +6067,9 @@ msgstr "Видалити лог"
 
 msgid "Delete only highlighted file"
 msgstr "Видалити лише виділений файл"
+
+msgid "Delete only movies not being recorded"
+msgstr ""
 
 msgid "Delete play list entry"
 msgstr "Видалити запис з списку відтворення"
@@ -6209,6 +6257,9 @@ msgstr "Назва пристрою:"
 
 msgid "Device number"
 msgstr "Номер пристрою"
+
+msgid "Device tree"
+msgstr ""
 
 #, python-format
 msgid "Device: %s"
@@ -7295,6 +7346,9 @@ msgstr "Увімкнути автоматичний спільний досту�
 msgid "Enable autorefresh templates."
 msgstr "Увімкнути автооновлення шаблонів."
 
+msgid "Enable blinking of the power LED during recordings."
+msgstr ""
+
 msgid "Enable blinking rec symbol on the LCD Display in Standby."
 msgstr "Показати у режимі очікування значок Запис на LCD дисплеї."
 
@@ -7330,6 +7384,9 @@ msgstr "Включити лог налагодження *"
 
 msgid "Enable digital downmix"
 msgstr "Включити цифрове мікшування"
+
+msgid "Enable dmxcsa"
+msgstr ""
 
 msgid "Enable extended cut file support"
 msgstr "Увімкнути розширену підтримку файлів для вирізання"
@@ -8208,6 +8265,9 @@ msgstr "Вийти з File Commander"
 msgid "Exit Movie Selection"
 msgstr "Закрити список фільмів"
 
+msgid "Exit Movie Selection / Clear movie selection"
+msgstr ""
+
 msgid "Exit Quad Channel Selection"
 msgstr "Вихід з вибору Чотири-екранного Вікна"
 
@@ -8489,6 +8549,10 @@ msgstr "Сімейний"
 #, python-format
 msgid "Fan %d"
 msgstr "Вентилятор %d"
+
+#, python-format
+msgid "Fan: %s"
+msgstr ""
 
 msgid "Fantasy"
 msgstr "Фантазія"
@@ -9482,6 +9546,9 @@ msgstr "HDMI HDR Тип"
 msgid "HDMI Recording Settings"
 msgstr "Запис по HDMI"
 
+msgid "HDMI audio output"
+msgstr ""
+
 msgid "HDMI color depth"
 msgstr "Глибина кольору HDMI"
 
@@ -9859,9 +9926,6 @@ msgstr "Години Хвилини"
 
 msgid "Hours Minutes Seconds"
 msgstr "Години Хвилини Секунди"
-
-msgid "How to release the hardware decoder when switching to software descrambling. 'Quick' releases immediately (faster zapping). 'Normal' performs a clean shutdown first (more stable on some boxes). 'Aggressive' performs a full descrambler reset between encrypted channels."
-msgstr "Як розблокувати апаратний декодер під час перемикання на програмне дескремблювання. 'Швидкий' режим негайно розблоковує (швидше перемикання). 'Звичайний' режим спочатку виконує чисте вимкнення (стабільніший на деяких приставках). 'Агресивний' виконує повне скидання дескремблера між зашифрованими каналами."
 
 msgid "Http(s) stream start delay"
 msgstr "Затримка початку Http потоку"
@@ -10561,6 +10625,9 @@ msgstr "Тільки внутрішній жорсткий диск"
 msgid "Internal flash"
 msgstr "Внутрішня пам’ять"
 
+msgid "Internal flash allows up to 8,000 files and 10 MiB per picon package. Select a disk or SD card in Plugin Browser settings for larger packages."
+msgstr ""
+
 msgid "Internal flash only allows small picon packages."
 msgstr "Внутрішня флеш-пам'ять дозволяє розміщувати лише невеликі пакети піконів."
 
@@ -11109,6 +11176,12 @@ msgstr "Латвійська"
 
 msgid "Layout And Fonts"
 msgstr "Макет і шрифти"
+
+msgid "Learn the USB tuner's frequency offset from a stable DAB+ signal and apply it the next time the tuner starts. Disable this to use a manual offset."
+msgstr ""
+
+msgid "Learned frequency correction"
+msgstr ""
 
 msgid "Leave"
 msgstr "Залишити"
@@ -11807,6 +11880,9 @@ msgstr "Макс. вниз -"
 msgid "Maxdown: "
 msgstr "Макс. вниз: "
 
+msgid "Maximum CPU frequency"
+msgstr ""
+
 #, python-format
 msgid "Maximum minutes to jump %d!"
 msgstr "Максимум хвилин для переходу %d !"
@@ -11819,9 +11895,6 @@ msgstr "Максимальна кількість днів у ЕПГ"
 
 msgid "Maximum space used (MB)"
 msgstr "Максимальне використання простору диска (MБ):"
-
-msgid "Maximum time to wait for the first descrambling key (CW) before starting the decoder. 'Disabled' starts the decoder immediately without waiting."
-msgstr "Максимальний час очікування першого ключа дескремблування (CW) перед запуском декодера. 'Вимкнено' запускає декодер негайно без очікування."
 
 msgid "Mayotte"
 msgstr "Майотта"
@@ -11982,6 +12055,9 @@ msgstr "MiniTV та PiP"
 
 msgid "MiniTV with OSD"
 msgstr "Міні-ТВ з OSD"
+
+msgid "Minimum CPU frequency"
+msgstr ""
 
 #, python-format
 msgid "Minimum age %d years"
@@ -12279,7 +12355,7 @@ msgid "Move job queued."
 msgstr "Перемістити завдання в чергу."
 
 msgid "Move left / Move up a screen"
-msgstr ""
+msgstr "Переміститися вліво / Перейти на екран вище"
 
 msgid "Move left a item"
 msgstr "Перемістити елемент ліворуч"
@@ -12288,7 +12364,7 @@ msgid "Move only highlighted file"
 msgstr "Перемістити лише виділений файл"
 
 msgid "Move right / Move down a screen"
-msgstr ""
+msgstr "Переміститися праворуч / Переміститися на екран униз"
 
 msgid "Move right a item"
 msgstr "Перемістити елемент праворуч"
@@ -12517,37 +12593,37 @@ msgid "Movie date format"
 msgstr "Формат дати виходу фільму"
 
 msgid "Movie file operations"
-msgstr ""
+msgstr "Операції з відеофайлами"
 
 msgid "Movie front display"
-msgstr ""
+msgstr "Передній дисплей для фільмів"
 
 msgid "Movie information"
-msgstr ""
+msgstr "Інформація про фільм"
 
 msgid "Movie library"
-msgstr ""
+msgstr "Бібліотека фільмів"
 
 msgid "Movie maintenance"
-msgstr ""
+msgstr "Обслуговування фільмів"
 
 msgid "Movie play queue"
-msgstr ""
+msgstr "Черга відтворення фільмів"
 
 msgid "Movie playback may not use an invalid/inappropriate directory."
 msgstr "Відтворення відео не може використовувати недійсний/невідповідний каталог."
 
 msgid "Movie player style"
-msgstr ""
+msgstr "Стиль відеоплеєра"
 
 msgid "Movie playlists support local files and mounted storage only."
-msgstr ""
+msgstr "Списки відтворення фільмів підтримують лише локальні файли та підключені носії."
 
 msgid "Movie preview"
-msgstr ""
+msgstr "Анонс фільму"
 
 msgid "Movie size"
-msgstr ""
+msgstr "Розмір фільму"
 
 msgid "Movie/Drama"
 msgstr "Кіно/Драма"
@@ -12559,7 +12635,7 @@ msgid "Movies"
 msgstr "Фільми"
 
 msgid "Movies and series"
-msgstr ""
+msgstr "Фільми та серіали"
 
 msgid "Moving"
 msgstr "Переміщення"
@@ -12626,6 +12702,9 @@ msgstr "Мультимедійні пакети"
 
 msgid "Multiple service support"
 msgstr "Підтримка багатоканальності"
+
+msgid "Multiple transponders"
+msgstr ""
 
 msgid "Multisat"
 msgstr "Декілька супутників"
@@ -12742,7 +12821,7 @@ msgid "Narration"
 msgstr "Переказ"
 
 msgid "National Music"
-msgstr ""
+msgstr "Національна музика"
 
 msgid "Native"
 msgstr "Власний"
@@ -13005,13 +13084,13 @@ msgid "New media"
 msgstr "нові медіа"
 
 msgid "New movie filename (without extension)"
-msgstr ""
+msgstr "Назва файлу нового фільму (без розширення)"
 
 msgid "New movies"
-msgstr ""
+msgstr "Нові фільми"
 
 msgid "New movies: update folder statistics"
-msgstr ""
+msgstr "Нові фільми: оновити статистику папки"
 
 msgid "New password"
 msgstr "Новий пароль"
@@ -13035,7 +13114,7 @@ msgid "NewDirectory"
 msgstr "Новий каталог"
 
 msgid "Newest recordings first"
-msgstr ""
+msgstr "Спочатку найновіші записи"
 
 msgid "News"
 msgstr "Новини"
@@ -13075,10 +13154,10 @@ msgid "Next higher resolution"
 msgstr "наступна вища роздільна здатність"
 
 msgid "Next movie"
-msgstr ""
+msgstr "Наступний фільм"
 
 msgid "Next page"
-msgstr ""
+msgstr "Наступна сторінка"
 
 msgid "Next quad PiP channel"
 msgstr "Наступний 4-ч какнальний PiP"
@@ -13108,7 +13187,7 @@ msgid "No (supported) DVDROM found!"
 msgstr "Ніякого (сумісного) DVDROM привода не знайдено!"
 
 msgid "No AM/PM display"
-msgstr ""
+msgstr "Немає індикації AM/PM"
 
 msgid "No ECM PIDs available"
 msgstr "ECM PIDи відсутні"
@@ -13187,7 +13266,7 @@ msgstr ""
 "(Кінець часу читання PAT)"
 
 msgid "No day name"
-msgstr ""
+msgstr "Назва дня відсутня"
 
 msgid "No delay"
 msgstr "Без затримки"
@@ -13196,7 +13275,7 @@ msgid "No demux available"
 msgstr "Немає демуксиплексу"
 
 msgid "No description available."
-msgstr ""
+msgstr "Опис відсутній."
 
 msgid "No displayable files on this medium found!"
 msgstr "Потрібних файлів на цьому носії не знайдено!"
@@ -13226,7 +13305,7 @@ msgid "No hard disks detected."
 msgstr "Жорстких дисків не виявлено."
 
 msgid "No hidden folders"
-msgstr ""
+msgstr "Без прихованих папок"
 
 msgid "No hosts found yet - still scanning..."
 msgstr "Хостів ще не знайдено — сканування триває..."
@@ -13238,15 +13317,18 @@ msgid "No log files found so debug logs are unavailable!"
 msgstr "Файлів журналу не знайдено, тому журнали налагодження недоступні!"
 
 msgid "No maintenance candidates found."
-msgstr ""
+msgstr "Кандидатів на технічне обслуговування не знайдено."
 
 msgid "No matching place names found"
 msgstr "Не знайдено відповідних назв"
 
 msgid "No movie description is available to create an EIT file."
+msgstr "Для створення файлу EIT немає доступного опису фільму."
+
+msgid "No movies found."
 msgstr ""
 
-msgid "No movies found. Select files and folders from View to see unscanned recordings."
+msgid "No movies found. Scan them in the movie database plugin."
 msgstr ""
 
 msgid "No network adapters enabled/available!"
@@ -13280,7 +13362,7 @@ msgid "No satellite, terrestrial or cable tuner is configured. Please check your
 msgstr "Жодного супутникового, наземного або кабельного тюнера не налаштовано. Будь ласка, перевірте налаштування тюнера."
 
 msgid "No saved playback position is available."
-msgstr ""
+msgstr "Збережена позиція відтворення відсутня."
 
 msgid "No service"
 msgstr "Каналів немає"
@@ -13299,6 +13381,9 @@ msgstr "Не переходити в режим очікування"
 
 msgid "No storage or hard disks detected."
 msgstr "Карт пам’яті, або жорсткі диски не виявлено."
+
+msgid "No suitable MultiBoot slots are available for flashing."
+msgstr ""
 
 msgid "No suitable backup locations found!"
 msgstr "Не знайдено відповідних резервних місць!"
@@ -13358,7 +13443,7 @@ msgid "No tuners are currently streaming."
 msgstr "Наразі тюнери не ведуть трансляцію."
 
 msgid "No unambiguous series filenames are available. A series name, season and episode are required."
-msgstr ""
+msgstr "Немає однозначних назв файлів серіалу. Необхідно вказати назву серіалу, сезон та епізод."
 
 msgid "No unused swap file name is available."
 msgstr "Немає доступного імені для файлу підкачки, яке ще не використовується."
@@ -13512,6 +13597,9 @@ msgstr "Недостатньо місця на диску. Будь ласка, 
 msgid "Not enough free space for this swap file."
 msgstr "Недостатньо вільного місця для цього файлу підкачки."
 
+msgid "Not enough free space to install the channel list. Please free up space and try again."
+msgstr ""
+
 msgid "Not found"
 msgstr "Не знайдено"
 
@@ -13532,6 +13620,9 @@ msgstr "Не встановлено"
 
 msgid "Not tested:"
 msgstr "Не протестовано:"
+
+msgid "Not yet measured"
+msgstr ""
 
 msgid "Nothing"
 msgstr "Нічого"
@@ -13721,7 +13812,7 @@ msgid "Ojibwa"
 msgstr "Ojibwa"
 
 msgid "Oldest recordings first"
-msgstr ""
+msgstr "Спочатку — найстаріші записи"
 
 msgid "Oldies"
 msgstr "Старі хіти"
@@ -13751,28 +13842,28 @@ msgid "Once"
 msgstr "один раз"
 
 msgid "One digit"
-msgstr ""
+msgstr "Одна цифра"
 
 msgid "One digit (12 hour time)"
-msgstr ""
+msgstr "Одна цифра (12-годинний формат часу)"
 
 msgid "One digit (24 hour time)"
-msgstr ""
+msgstr "Одна цифра (24-годинний формат часу)"
 
 msgid "One digit, space padded"
-msgstr ""
+msgstr "Одна цифра, доповнена пробілом"
 
 msgid "One digit, space padded (12 hour time)"
-msgstr ""
+msgstr "Одна цифра, доповнена пробілом (12-годинний формат часу)"
 
 msgid "One digit, space padded (24 hour time)"
-msgstr ""
+msgstr "Одна цифра, доповнена пробілом (24-годинний формат часу)"
 
 msgid "One line"
 msgstr "Один рядок"
 
 msgid "One space ' '"
-msgstr ""
+msgstr "Один пробіл ' '"
 
 msgid "Online manual"
 msgstr "Онлайн-посібник"
@@ -13790,7 +13881,7 @@ msgid "Only HD"
 msgstr "тільки HD"
 
 msgid "Only create a group when at least this many matching recordings are present."
-msgstr ""
+msgstr "Створюйте групу лише тоді, коли є принаймні така кількість відповідних записів."
 
 msgid "Only free scan"
 msgstr "Сканувати тільки відкриті"
@@ -13799,7 +13890,7 @@ msgid "Only in Standby"
 msgstr "лише в режимі очікування"
 
 msgid "Only include recordings made during this period."
-msgstr ""
+msgstr "Включайте лише записи, зроблені протягом цього періоду."
 
 msgid "Only log debug information of GStreamer category. * means all categories."
 msgstr "Записувати лише інформацію про налагодження категорії GStreamer. * означає всі категорії."
@@ -13844,7 +13935,7 @@ msgid "Open AutoTimer Overview"
 msgstr "Відкрити список автотаймера"
 
 msgid "Open BDMV and BRD folder structures with the native Blu-ray service."
-msgstr ""
+msgstr "Відкривайте структури папок BDMV та BRD за допомогою вбудованого сервісу Blu-ray."
 
 msgid "Open Bouquet selection"
 msgstr "Відкрити фаворитний список"
@@ -13856,10 +13947,10 @@ msgid "Open Capability"
 msgstr "Відкриті можливості"
 
 msgid "Open DVD images individually with the DVD player."
-msgstr ""
+msgstr "Відкривайте образи DVD окремо за допомогою DVD-програвача."
 
 msgid "Open DVD images individually with the DVD player. Play queues support video and audio files."
-msgstr ""
+msgstr "Відкривайте образи DVD окремо за допомогою DVD-програвача. Черги відтворення підтримують відео- та аудіофайли."
 
 msgid "Open EPG"
 msgstr "Відкрити ЕПГ"
@@ -13958,16 +14049,16 @@ msgid "Open Usage and GUI Settings"
 msgstr "Відкрийте Налаштування GUI"
 
 msgid "Open VIDEO_TS and DVD folder structures directly with the DVD player."
-msgstr ""
+msgstr "Відкривайте структури папок VIDEO_TS і DVD безпосередньо за допомогою DVD-програвача."
 
 msgid "Open VideoMode"
 msgstr "Показати формат налаштувань"
 
 msgid "Open a movie directly when its filename matches its containing folder. File operations still treat the containing folder as a folder."
-msgstr ""
+msgstr "Відкривайте фільм безпосередньо, якщо назва файлу збігається з назвою папки, в якій він міститься. При виконанні файлових операцій ця папка, як і раніше, розглядається як папка."
 
 msgid "Open collection"
-msgstr ""
+msgstr "Відкрити колекцію"
 
 msgid "Open context menu"
 msgstr "Відкрити контекстне меню"
@@ -13985,6 +14076,9 @@ msgid "Open file sort menu"
 msgstr "Відкрити меню сортування файлів"
 
 msgid "Open selected movie or series"
+msgstr "Відкрити вибраний фільм або серіал"
+
+msgid "Open selected movie or series / Mark or unmark movie"
 msgstr ""
 
 msgid "Open service list and select next service"
@@ -14039,7 +14133,7 @@ msgid "Open the context menu"
 msgstr "Відкрити контекстне меню"
 
 msgid "Open the last folder, the default movie location, or return to the default location after standby. Returning from playback keeps the selected movie."
-msgstr ""
+msgstr "Відкривайте останню папку — стандартне місце розташування фільмів — або повертайтеся до цього стандартного місця після виходу з режиму очікування. Після завершення відтворення вибраний фільм залишається вибраним."
 
 msgid "Open the multi service EPG view"
 msgstr "Відкрити багатоканальний перегляд ЕПГ"
@@ -14069,7 +14163,7 @@ msgid "OpenWebif picon path"
 msgstr "Шлях піконів OpenWebif"
 
 msgid "Opening movie folder"
-msgstr ""
+msgstr "Відкриття папки з фільмами"
 
 msgid "Opening network adapter configuration..."
 msgstr "Відкриття конфігурації мережевого адаптера..."
@@ -14087,7 +14181,7 @@ msgid "Operating LED status while running"
 msgstr "LED статус під час роботи"
 
 msgid "Operation cancelled."
-msgstr ""
+msgstr "Операцію скасовано."
 
 msgid "Opkg Actions"
 msgstr "Дії оpkg"
@@ -14135,7 +14229,7 @@ msgid "Original language"
 msgstr "Мова оригіналу"
 
 msgid "Original title"
-msgstr ""
+msgstr "Оригінальна назва"
 
 msgid "Oriya"
 msgstr "Oriya"
@@ -14144,7 +14238,7 @@ msgid "Oromo"
 msgstr "Oromo"
 
 msgid "Orphaned companion files removed."
-msgstr ""
+msgstr "Видалено 'сирітські' супутні файли."
 
 msgid "Oscam Information"
 msgstr "Інформація про Oscam"
@@ -14262,7 +14356,7 @@ msgid "PIN code needed"
 msgstr "Необхідний Пін-код"
 
 msgid "PLAY"
-msgstr ""
+msgstr "ГРАТИ"
 
 msgid "PLP ID"
 msgstr "PLP ID"
@@ -14320,7 +14414,7 @@ msgstr "Пакети та пов’язані локалі"
 
 #, python-format
 msgid "Page %(page)d · %(count)d entries"
-msgstr ""
+msgstr "Сторінка %(page)d · %(count)d записів"
 
 msgid "Page down"
 msgstr "Сторінка вниз"
@@ -14483,22 +14577,22 @@ msgid "Performing arts"
 msgstr "виконавські види мистецтва"
 
 msgid "Period '.'"
-msgstr ""
+msgstr "Крапка '.'"
 
 msgid "Period and space '. '"
-msgstr ""
+msgstr "Крапка та пробіл '. '"
 
 #, python-format
 msgid "Permanently delete %d selected movies and their companion files?"
-msgstr ""
+msgstr "Безповоротно видалити %d вибраних фільмів і пов’язані з ними файли?"
 
 #, python-format
 msgid "Permanently delete %d selected orphaned companion files?"
-msgstr ""
+msgstr "Остаточно видалити %d вибраних 'сирітських' супутніх файлів?"
 
 #, python-format
 msgid "Permanently delete '%s' and its companion files?"
-msgstr ""
+msgstr "Остаточно видалити '%s' і пов’язані з ним файли?"
 
 msgid "Permanently delete all recordings in the trashcan?"
 msgstr "Остаточно видалити всі записи в кошик для сміття?"
@@ -14646,7 +14740,7 @@ msgid "Pixel Test"
 msgstr "Піксельний тест"
 
 msgid "Pixel format"
-msgstr ""
+msgstr "Формат пікселів"
 
 msgid "Pixels\n"
 msgstr "Пікселі\n"
@@ -14697,7 +14791,7 @@ msgid "Play entry"
 msgstr "Відтворити запис"
 
 msgid "Play from here"
-msgstr ""
+msgstr "Відтворити звідси"
 
 msgid "Play from next mark or play list entry"
 msgstr "Відтворення з наступної мітки або списку записів"
@@ -14727,20 +14821,20 @@ msgid "Play previous"
 msgstr "Відтворити попередній"
 
 msgid "Play queue"
-msgstr ""
+msgstr "Черга відтворення"
 
 msgid "Play queue / playlists"
-msgstr ""
+msgstr "Черга відтворення / плейлисти"
 
 msgid "Play queue cleared"
-msgstr ""
+msgstr "Чергу відтворення очищено"
 
 #, python-format
 msgid "Play queue: %d movies (maximum 1024)"
-msgstr ""
+msgstr "Черга відтворення: %d фільмів (максимум 1024)"
 
 msgid "Play selected movies"
-msgstr ""
+msgstr "Відтворити вибрані фільми"
 
 msgid "Play selected service in a PiP window"
 msgstr "Відтворити вибраний канал у вікні PiP"
@@ -14773,25 +14867,25 @@ msgid "Playback Time:"
 msgstr "Час відтворення:"
 
 msgid "Playback changed. Select the movie again before deleting it."
-msgstr ""
+msgstr "Параметри відтворення змінено. Виберіть фільм знову, перш ніж видаляти його."
 
 msgid "Playback, Recording & Time Shift"
 msgstr "Запис і таймшифт"
 
 msgid "Playing"
-msgstr ""
+msgstr "Гра"
 
 msgid "Playlist"
 msgstr "Список відтворення"
 
 msgid "Playlist filename (.m3u or .m3u8)"
-msgstr ""
+msgstr "Ім’я файлу списку відтворення (.m3u або .m3u8)"
 
 msgid "Playlist loaded"
-msgstr ""
+msgstr "Плейлист завантажено"
 
 msgid "Playlist saved"
-msgstr ""
+msgstr "Плейлист збережено"
 
 msgid "Playpause"
 msgstr "Пауза"
@@ -14885,7 +14979,7 @@ msgid "Please select a resolution..."
 msgstr "Будь ласка, виберіть роздільчу здатність зображення..."
 
 msgid "Please select a target directory."
-msgstr ""
+msgstr "Будь ласка, виберіть цільовий каталог."
 
 msgid "Please select an aspect ratio..."
 msgstr "Будь ласка, виберіть співвідношення сторін..."
@@ -15170,10 +15264,10 @@ msgid "Possible causes could be:"
 msgstr "Можливі причини:"
 
 msgid "Poster grid"
-msgstr ""
+msgstr "Сітка для плакатів"
 
 msgid "Poster list"
-msgstr ""
+msgstr "Список плакатів"
 
 msgid "Power"
 msgstr "Живлення"
@@ -15272,19 +15366,19 @@ msgid "Preparation time for recording"
 msgstr "Час підготовки до запису (у секундах)"
 
 msgid "Preparing latest recordings. Progress is shown in Tasks."
-msgstr ""
+msgstr "Підготовка останніх записів. Хід виконання відображається в розділі 'Завдання'."
 
 msgid "Preparing picon storage. Existing picons will be preserved. Please wait..."
-msgstr ""
+msgstr "Підготовка сховища для піконів. Наявні пікони буде збережено. Будь ласка, зачекайте..."
 
 msgid "Preparing picon storage. Please wait..."
-msgstr ""
+msgstr "Підготовка сховища піконів. Будь ласка, зачекайте..."
 
 msgid "Preparing recording, please wait..."
 msgstr "Підготовка запису, зачекайте, будь ласка..."
 
 msgid "Preparing series filenames..."
-msgstr ""
+msgstr "Підготовка імен файлів серій..."
 
 msgid "Preparing... Please wait"
 msgstr "Приготування... Зачекайте, будь ласка"
@@ -15418,13 +15512,13 @@ msgid "Preview menu"
 msgstr "Меню попереднього перегляду"
 
 msgid "Preview offset (seconds)"
-msgstr ""
+msgstr "Зсув попереднього перегляду (секунди)"
 
 msgid "Preview series filenames from the movie database"
-msgstr ""
+msgstr "Попередній перегляд назв файлів серіалів із бази даних фільмів"
 
 msgid "Preview starting point"
-msgstr ""
+msgstr "Початкова точка попереднього перегляду"
 
 msgid "Previous"
 msgstr "Попередній"
@@ -15439,7 +15533,7 @@ msgid "Previous channel page"
 msgstr "попередня сторінка каналів"
 
 msgid "Previous page"
-msgstr ""
+msgstr "Попередня сторінка"
 
 msgid "Previous/Next page"
 msgstr "попередня/наступна сторінка"
@@ -15464,7 +15558,7 @@ msgstr "Пріоритет"
 
 #, python-format
 msgid "Priority: %d"
-msgstr ""
+msgstr "Пріоритет: %d"
 
 msgid "Privacy level"
 msgstr "Рівень конфіденційності"
@@ -15504,7 +15598,7 @@ msgstr "Обробка"
 
 #, python-format
 msgid "Processing %d movies in the background"
-msgstr ""
+msgstr "Обробка %d фільмів у фоновому режимі"
 
 msgid "Processor information"
 msgstr "Інформація про прцесор"
@@ -15522,8 +15616,8 @@ msgstr "Профіль: Локальний приймач"
 msgid "Program '%s' needs to be installed to perform this action. Do you want to install the '%s' package to install the program?"
 msgstr "Для виконання цієї дії необхідно встановити програму '%s'. Бажаєте встановити пакет '%s', щоб інсталювати програму?"
 
-msgid "Programme type (PTY)"
-msgstr ""
+msgid "Program type (PTY)"
+msgstr "Тип програми (PTY)"
 
 msgid "Programmlisten History"
 msgstr "Історія програми"
@@ -15805,10 +15899,10 @@ msgid "REC symbol"
 msgstr "Значок запису"
 
 msgid "RECORD"
-msgstr ""
+msgstr "ЗАПИС"
 
 msgid "RECORD (Long press)"
-msgstr ""
+msgstr "ЗАПИС (Тривале натискання)"
 
 msgid "RED"
 msgstr "Червона кнопка"
@@ -15871,7 +15965,7 @@ msgid "Random Password"
 msgstr "Випадковий пароль"
 
 msgid "Rating"
-msgstr ""
+msgstr "Рейтинг"
 
 #, python-format
 msgid "Rating defined by broadcaster - %d"
@@ -15882,7 +15976,7 @@ msgstr "Рейтинг не визначений"
 
 #, python-format
 msgid "Rating: %s"
-msgstr ""
+msgstr "Рейтинг: %s"
 
 msgid "Re-enter new PIN"
 msgstr "Повторно введіть новий ПІН"
@@ -15897,7 +15991,7 @@ msgid "Read block size"
 msgstr "Розмір блоку читання"
 
 msgid "Read movie folders"
-msgstr ""
+msgstr "Зчитувати папки з фільмами"
 
 msgid "Read-Only"
 msgstr "Тільки для читання"
@@ -15909,10 +16003,10 @@ msgid "Reader"
 msgstr "Рідер"
 
 msgid "Reading media information timed out."
-msgstr ""
+msgstr "Час очікування під час зчитування медіаінформації вичерпано."
 
 msgid "Reading media information..."
-msgstr ""
+msgstr "Зчитування інформації про медіа..."
 
 msgid "Ready"
 msgstr "Готово"
@@ -16026,13 +16120,13 @@ msgid "Reception sources to scan"
 msgstr "Джерела для сканування на етапі приймання"
 
 msgid "Recognize Blu-ray folders"
-msgstr ""
+msgstr "Розпізнавати папки Blu-ray"
 
 msgid "Recognize DVD folders"
-msgstr ""
+msgstr "Розпізнавати папки DVD"
 
 msgid "Recognize movie folders"
-msgstr ""
+msgstr "Розпізнавати папки з фільмами"
 
 msgid "Record"
 msgstr "Запис"
@@ -16068,7 +16162,7 @@ msgid "Recordable media toolbox"
 msgstr "Панель інструментів для запису"
 
 msgid "Recorded"
-msgstr ""
+msgstr "Записано"
 
 msgid "Recording"
 msgstr "Запис"
@@ -16102,6 +16196,8 @@ msgid ""
 "Recording failed because the channel's programme information could not be received.\n"
 "%s"
 msgstr ""
+"Запис не вдалося виконати, оскільки не вдалося отримати інформацію про програму каналу.\n"
+"%s"
 
 msgid "Recording finished"
 msgstr "Запис завершено"
@@ -16125,13 +16221,13 @@ msgid "Recording stopped"
 msgstr "Запис зупинено"
 
 msgid "Recording title"
-msgstr ""
+msgstr "Назва запису"
 
 msgid "Recording title and separator"
-msgstr ""
+msgstr "Назва запису та роздільник"
 
 msgid "Recording title separator"
-msgstr ""
+msgstr "Роздільник назви запису"
 
 msgid "Recording tuning failed"
 msgstr "Налаштування запису невдале"
@@ -16213,14 +16309,11 @@ msgstr "Оновити інформацію про стан ZeroTier"
 msgid "Refresh every"
 msgstr "Інтервал оновлення (в годинах)"
 
-msgid "Refresh library"
-msgstr ""
-
 msgid "Refresh list of RTL-SDR USB tuners"
 msgstr "Оновити список USB-тюнерів RTL-SDR"
 
 msgid "Refresh movie folder"
-msgstr ""
+msgstr "Оновити папку з фільмами"
 
 msgid "Refresh rate"
 msgstr "Частота оновлення"
@@ -16253,16 +16346,16 @@ msgid "Relative"
 msgstr "Відносний"
 
 msgid "Relative date"
-msgstr ""
+msgstr "Відносна дата"
 
 msgid "Release Notes"
 msgstr "Примітки до випуску"
 
 msgid "Release date"
-msgstr ""
+msgstr "Дата випуску"
 
 msgid "Release year"
-msgstr ""
+msgstr "Рік випуску"
 
 msgid "Relevant PIDs Routing"
 msgstr "Релевантні PIDи маршрутизатора"
@@ -16297,6 +16390,9 @@ msgstr "Перезавантажити чорні списки"
 msgid "Reload the skin without restarting the GUI when switching skins."
 msgstr "Перезавантажте скін без перезапуску графічного інтерфейсу під час перемикання скінів."
 
+msgid "Reload view"
+msgstr ""
+
 msgid "Reloading EPG Cache..."
 msgstr "Перезавантаження кешу ЕПГ..."
 
@@ -16328,7 +16424,7 @@ msgid "Remember last service in PiP"
 msgstr "Запам’ятати останній канал в PiP"
 
 msgid "Remember play queue"
-msgstr ""
+msgstr "Запам’ятати чергу відтворення"
 
 msgid "Remember service PIN"
 msgstr "Запам’ятати ПІН-код каналу"
@@ -16455,7 +16551,7 @@ msgid "Remove all user interface data"
 msgstr "Видалити усі дані інтерфейсу користувача"
 
 msgid "Remove chapter markers (keep cuts and resume position)"
-msgstr ""
+msgstr "Видалити маркери розділів (зберегти монтажні склейки та позицію відновлення відтворення)"
 
 msgid "Remove completed timers after"
 msgstr "Видалення завершених таймерів через (в днях)"
@@ -16623,6 +16719,10 @@ msgstr ""
 
 msgid "Replace the static radio background with pictures transmitted by the current DAB+ station."
 msgstr "Замініть статичний фон радіо на зображення, що передаються поточною станцією DAB+."
+
+#, python-format
+msgid "Repository: %s"
+msgstr ""
 
 msgid "Require a PIN code before resetting the receiver configuration."
 msgstr "Вимагати PIN-код перед скиданням конфігурації приймача."
@@ -18071,7 +18171,7 @@ msgstr "Виберіть softcam зі списку доступних."
 msgid "Select a bouquet"
 msgstr "Вибрати фаворит"
 
-msgid "Select a connected HDD or USB device for the picons."
+msgid "Select a connected disk or SD card for the picons."
 msgstr ""
 
 msgid "Select a debug log file to view:"
@@ -18281,9 +18381,6 @@ msgstr "Виберіть швидкість переміщення антени 
 msgid "Select how the arrow buttons 'UP', 'DOWN', 'LEFT' or 'RIGHT' will act during seek actions."
 msgstr "Виберіть, як кнопки зі стрілками ('ВГОРУ', 'ВНИЗ', 'ЛІВОРУЧ' та 'ПРАВОРУЧ') працюватимуть під час пошуку."
 
-msgid "Select how the descrambled data stream is processed. 'Automatic' uses asynchronous writes (lower CPU usage) with automatic fallback to synchronous if kernel AIO is not supported. 'Synchronous' forces blocking writes (stable, most compatible)."
-msgstr "Виберіть спосіб обробки потоку дешифрованих даних. 'Автоматично' використовує асинхронний запис (нижче використання процесора) з автоматичним поверненням до синхронного режиму, якщо ядро AIO не підтримується. 'Синхронно' примусово блокує запис (стабільний, найбільш сумісний)."
-
 msgid "Select how the number buttons will act during seek actions."
 msgstr "Виберіть, як цифрові кнопки працюватимуть під час пошуку."
 
@@ -18368,8 +18465,8 @@ msgstr "Вибрати останній переглянутий канал"
 msgid "Select maintenance candidates"
 msgstr ""
 
-msgid "Select movie"
-msgstr "Виберіть фільм"
+msgid "Select movie / Mark or unmark movie"
+msgstr ""
 
 msgid "Select movie information or artwork for the receiver display. Small displays fall back to a text layout."
 msgstr ""
@@ -18732,6 +18829,9 @@ msgstr "Виберіть місце для збереження запису:"
 
 msgid "Select the location where the picon files will be installed."
 msgstr "Виберіть цільове розташування, куди буде встановлено файли піконів."
+
+msgid "Select the lowest frequency these CPU cores may run at."
+msgstr ""
 
 msgid "Select the lowest frequency these CPU cores may run at. This frequency is also used in standby."
 msgstr "Виберіть найнижчу частоту, на якій можуть працювати ці ядра процесора. Ця частота також використовується в режимі очікування."
@@ -19910,6 +20010,9 @@ msgstr "Показати CCcam Інфо"
 msgid "Show CI messages"
 msgstr "Показати повідомлення СІ"
 
+msgid "Show CW notifications"
+msgstr ""
+
 msgid "Show Capabilities"
 msgstr "Показати можливості"
 
@@ -20629,6 +20732,9 @@ msgstr "Показати провідник плагінів. Тут можна 
 msgid "Shows a QR code to open the online manual on your phone or PC"
 msgstr "Відображає QR-код для відкриття онлайн-посібника на телефоні або комп’ютері"
 
+msgid "Shows a short message on screen when a descrambling key (CW) arrives too late or does not open the channel. The details are always written to the debug log."
+msgstr ""
+
 msgid "Shows available plugins. Here you can download and install them"
 msgstr "Показати доступні плагіни. Ви можете завантажити та встановити їх"
 
@@ -21067,9 +21173,6 @@ msgstr "Софт-рок"
 msgid "Soft mount"
 msgstr "М'яке монтування"
 
-msgid "SoftCSA"
-msgstr ""
-
 msgid "SoftCSA Settings"
 msgstr "Налаштування SoftCSA"
 
@@ -21450,6 +21553,9 @@ msgstr "Запуск декодування оффлайн"
 
 msgid "Start or Stop service"
 msgstr "Запуск або зупинка каналу"
+
+msgid "Start or end multi selection"
+msgstr ""
 
 msgid "Start or stop the selected swap"
 msgstr "Запустити або зупинити вибраний своп"
@@ -22002,8 +22108,14 @@ msgstr "Конфігурація перемикань"
 msgid "Switch movie and file information"
 msgstr ""
 
+msgid "Switch off HDMI sound when listening through an optical receiver."
+msgstr ""
+
 msgid "Switch off the TV to correct input"
 msgstr "Виключити ТВ для виправлення входу"
+
+msgid "Switch the fan on at"
+msgstr ""
 
 msgid "Switch to 720p video"
 msgstr "Переключитися на відео 720p"
@@ -22089,9 +22201,6 @@ msgstr "Синхронізувати час використовуючи"
 msgid "Synchronize system time using transponder or Internet."
 msgstr "Синхронізація часу з транспондера або з інтернету."
 
-msgid "Synchronous"
-msgstr "Синхронний"
-
 msgid "Syrian Arab Republic"
 msgstr "Сирія, Арабська Республіка"
 
@@ -22153,7 +22262,7 @@ msgid "TMDB Search"
 msgstr "TMDB Пошук"
 
 msgid "TRANSLATOR_INFO"
-msgstr "Переклад: kvinto - Monja 24.11.2026"
+msgstr "Переклад: kvinto - Monja 02.12.2026"
 
 msgid "TS file is too large for ISO9660 level 1!"
 msgstr "TS файл занадто великий для ISO9660 рівень 1!"
@@ -22606,6 +22715,9 @@ msgstr ""
 msgid "The continuation recording could not be identified safely. Both recordings have been kept and will not be merged."
 msgstr "Не вдалося однозначно ідентифікувати запис-продовження. Обидва записи збережено; їх не буде об’єднано."
 
+msgid "The control word received does not open this channel"
+msgstr ""
+
 msgid "The current time shift buffer is no longer available."
 msgstr "Поточний буфер зсуву в часі більше недоступний."
 
@@ -22651,6 +22763,10 @@ msgstr ""
 "Таймер енергії хоче встановити %s %s на %s.\n"
 "\n"
 "Натисніть OK, щоб продовжити використання %s %s."
+
+#, python-format
+msgid "The fan switches on when the SoC or the RAM reaches this temperature and off again %d °C below it."
+msgstr ""
 
 #, python-format
 msgid "The file '%s' has been changed. Do you want to discard the changes?"
@@ -22740,13 +22856,16 @@ msgstr ""
 msgid "The panic channel was not found. Please select it again in Channel Selection Settings."
 msgstr "Канал паніки не знайдено. Будь ласка, виберіть його знову в налаштуваннях вибору каналів."
 
+msgid "The picon destination has too few free file entries (inodes). Select a smaller picon package or another storage device."
+msgstr ""
+
+msgid "The picon destination is read-only or does not have enough free space."
+msgstr ""
+
 msgid "The picon destination must be outside the existing picon directory."
 msgstr ""
 
-msgid ""
-"The picon package could not be installed. Connect an HDD or USB device and select it as the picon install location in Plugin Browser settings. Check that the device is mounted and writable.\n"
-"\n"
-"Internal flash only allows small packages with up to 1,000 files and 10 MiB, with enough free space and file entries remaining."
+msgid "The picon package could not be installed. Check the install location, free space and available file entries (inodes) on the image and the destination."
 msgstr ""
 
 #, python-format
@@ -22812,11 +22931,17 @@ msgstr "Кореневу піддиректорію у файлі STARTUP вир
 msgid "The running Enigma2 version cannot safely save an active time shift buffer."
 msgstr "Поточна версія Enigma2 не може безпечно зберегти активний буфер зсуву в часі (time shift)."
 
+msgid "The running image slot could not be identified. Nothing was flashed."
+msgstr ""
+
 msgid "The running system's file system cannot be checked."
 msgstr "Файлову систему запущеної системи перевірити неможливо."
 
 msgid "The saved PIN was cleared."
 msgstr "Збережений Пін-код очищено."
+
+msgid "The selected MultiBoot slot is unavailable. Nothing was flashed."
+msgstr ""
 
 msgid ""
 "The selected channel doesn't support VPS for manually programmed timers!\n"
@@ -23963,9 +24088,6 @@ msgstr "Увімкнути LED контроль"
 msgid "Turn on the power LED"
 msgstr "Увімкнути LED живлення"
 
-msgid "Turn the software descrambling of CSA-ALT services on or off."
-msgstr ""
-
 msgid "Turning step size"
 msgstr "Величина кроку"
 
@@ -24101,6 +24223,10 @@ msgstr "Україна"
 msgid "Ukrainian"
 msgstr "Українська"
 
+#, python-format
+msgid "Unable to access '%s'."
+msgstr ""
+
 msgid "Unable to access the script directory."
 msgstr ""
 
@@ -24198,9 +24324,6 @@ msgstr "Не вдалося оновити буфер зсуву в часі."
 #, python-format
 msgid "Unable to validate the Unicable position for LNB %d: %s!"
 msgstr "Не вдалося перевірити положення Unicable для LNB %d: %s!"
-
-msgid "Unable to write the time shift event information."
-msgstr "Не вдалося записати інформацію про подію зсуву в часі."
 
 msgid "Unassigned / pending recordings"
 msgstr ""
@@ -25305,6 +25428,9 @@ msgstr "Очікування IP-адреси..."
 msgid "Waiting for partition"
 msgstr "Очікування розділу"
 
+msgid "Waiting for recording to stop..."
+msgstr ""
+
 msgid "Wake from Shutdown allowed"
 msgstr "Вихід із режиму глибокого очікування дозволено"
 
@@ -25728,6 +25854,9 @@ msgstr "Якщо цей параметр увімкнено, він має бі�
 
 msgid "When enabled, time shift starts automatically in background after the selected time."
 msgstr "Якщо цю функцію ввімкнено, зсув у часі (time shift) запускається автоматично у фоновому режимі після закінчення вибраного часу."
+
+msgid "When enabled, turn on the software descrambling of CSA-ALT services. Takes effect with the next channel switch."
+msgstr ""
 
 msgid "When enabled, unused time shift buffers are deleted when changing services. When disabled, the buffers are managed as normal. Keeping temporary buffers does not create permanent recordings. Saved recordings are not affected."
 msgstr "Якщо цю функцію ввімкнено, невикористані буфери зсуву часу видаляються під час зміни каналів. Якщо її вимкнено, керування буферами відбувається у звичайному режимі. Зберігання тимчасових буферів не створює постійних записів. Збережені записи залишаються в силі."
@@ -26945,6 +27074,46 @@ msgstr "так (зберігати фіди)"
 
 msgid "®"
 msgstr "®"
+
+#, python-format
+#~ msgid "%d movies selected"
+#~ msgstr "Вибрано %d фільмів"
+
+#~ msgid "No movies found. Select files and folders from View to see unscanned recordings."
+#~ msgstr "Фільмів не знайдено. Виберіть файли та папки в розділі 'Перегляд', щоб побачити нескановані записи."
+
+#~ msgid "Refresh library"
+#~ msgstr "Оновити бібліотеку"
+
+#~ msgid "Unable to write the time shift event information."
+#~ msgstr "Не вдалося записати інформацію про подію зсуву в часі."
+
+#~ msgid "Aggressive"
+#~ msgstr "Агресивний"
+
+#~ msgid "Back"
+#~ msgstr "Назад"
+
+#~ msgid "Decoder release strategy"
+#~ msgstr "Стратегія випуску декодера"
+
+#~ msgid "Decoder start timeout"
+#~ msgstr "Тайм-аут запуску декодера"
+
+#~ msgid "How to release the hardware decoder when switching to software descrambling. 'Quick' releases immediately (faster zapping). 'Normal' performs a clean shutdown first (more stable on some boxes). 'Aggressive' performs a full descrambler reset between encrypted channels."
+#~ msgstr "Як розблокувати апаратний декодер під час перемикання на програмне дескремблювання. 'Швидкий' режим негайно розблоковує (швидше перемикання). 'Звичайний' режим спочатку виконує чисте вимкнення (стабільніший на деяких приставках). 'Агресивний' виконує повне скидання дескремблера між зашифрованими каналами."
+
+#~ msgid "Maximum time to wait for the first descrambling key (CW) before starting the decoder. 'Disabled' starts the decoder immediately without waiting."
+#~ msgstr "Максимальний час очікування першого ключа дескремблування (CW) перед запуском декодера. 'Вимкнено' запускає декодер негайно без очікування."
+
+#~ msgid "Select how the descrambled data stream is processed. 'Automatic' uses asynchronous writes (lower CPU usage) with automatic fallback to synchronous if kernel AIO is not supported. 'Synchronous' forces blocking writes (stable, most compatible)."
+#~ msgstr "Виберіть спосіб обробки потоку дешифрованих даних. 'Автоматично' використовує асинхронний запис (нижче використання процесора) з автоматичним поверненням до синхронного режиму, якщо ядро AIO не підтримується. 'Синхронно' примусово блокує запис (стабільний, найбільш сумісний)."
+
+#~ msgid "Select movie"
+#~ msgstr "Виберіть фільм"
+
+#~ msgid "Synchronous"
+#~ msgstr "Синхронний"
 
 #, python-format
 #~ msgid "%d minutes"

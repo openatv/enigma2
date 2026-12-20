@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: OpenATV Enigma2\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-27 22:08+0000\n"
+"POT-Creation-Date: 2026-12-19 20:45+0000\n"
 "PO-Revision-Date: 2026-08-16 18:17+0000\n"
 "Last-Translator: \n"
 "Language-Team: Vietnamese <https://hosted.weblate.org/projects/openatv/enigma2-7-0-po/vi/>\n"
@@ -301,11 +301,12 @@ msgid "%d min recorded"
 msgstr ""
 
 #, python-format
-msgid "%d movies"
-msgstr ""
+msgid "%d movie selected"
+msgid_plural "%d movies selected"
+msgstr[0] ""
 
 #, python-format
-msgid "%d movies selected"
+msgid "%d movies"
 msgstr ""
 
 #, python-format
@@ -331,6 +332,10 @@ msgstr ""
 
 #, python-format
 msgid "%d of %d feeds completed"
+msgstr ""
+
+#, python-format
+msgid "%d of %d selected movies are being recorded."
 msgstr ""
 
 #, python-format
@@ -474,6 +479,10 @@ msgstr ""
 
 #, python-format
 msgid "%s (motor)"
+msgstr ""
+
+#, python-format
+msgid "%s (second attempt)"
 msgstr ""
 
 #, python-format
@@ -945,6 +954,12 @@ msgstr ""
 
 #, python-format
 msgid "A completed task wants to shut down your %s %s. Shutdown now?"
+msgstr ""
+
+msgid "A control word arrived too late, playback cannot be delayed further"
+msgstr ""
+
+msgid "A control word arrived too late, playback is now delayed further"
 msgstr ""
 
 #, python-format
@@ -1621,9 +1636,6 @@ msgid "Age rating"
 msgstr ""
 
 msgid "Aggregate data only"
-msgstr ""
-
-msgid "Aggressive"
 msgstr ""
 
 msgid "Akan"
@@ -2362,6 +2374,9 @@ msgstr "Quét tự động"
 msgid "Automatic Service Searching"
 msgstr "Tìm kiếm dịch vụ tự động"
 
+msgid "Automatic frequency correction"
+msgstr ""
+
 msgid "Automatic gain"
 msgstr ""
 
@@ -2469,8 +2484,8 @@ msgstr "BlueSwitch: Blue-Short / Blue-Long"
 msgid "BSSID"
 msgstr ""
 
-msgid "Back"
-msgstr "Trở lại"
+msgid "Back / Clear movie selection"
+msgstr ""
 
 msgid "Back USB"
 msgstr "Quay lại USB"
@@ -2719,6 +2734,9 @@ msgid "Blacklist"
 msgstr ""
 
 msgid "Blank screen"
+msgstr ""
+
+msgid "Blink the power LED while recording"
 msgstr ""
 
 msgid "Blinking REC"
@@ -3163,6 +3181,9 @@ msgstr ""
 msgid "CPU temperature"
 msgstr ""
 
+msgid "CW delay compensation"
+msgstr ""
+
 msgid "CaID: "
 msgstr "CaID: "
 
@@ -3585,6 +3606,10 @@ msgstr ""
 
 msgid "Channel"
 msgstr "Kênh"
+
+#, python-format
+msgid "Channel %d is not a valid channel!"
+msgstr ""
 
 msgid "Channel +/- button mode"
 msgstr "Chế độ nút +/-kênh"
@@ -4964,6 +4989,9 @@ msgstr "Không thể ghi do dịch vụ không hợp lệ%s"
 msgid "Could not save configuration file %s!"
 msgstr "Không thể lưu cấu hình%s!"
 
+msgid "Could not save the channel list. Check the free space in internal storage."
+msgstr ""
+
 msgid ""
 "Could not verify the saved Wi-Fi network.\n"
 "\n"
@@ -5201,6 +5229,10 @@ msgstr ""
 msgid "Current CPU Frequency other cores: %s MHz"
 msgstr ""
 
+#, python-format
+msgid "Current CPU frequency: %s MHz"
+msgstr ""
+
 msgid "Current CPU speed"
 msgstr ""
 
@@ -5244,6 +5276,9 @@ msgid "Current directory (%s)"
 msgstr ""
 
 msgid "Current folder and subfolders"
+msgstr ""
+
+msgid "Current image (/)"
 msgstr ""
 
 msgid "Current installed"
@@ -5452,6 +5487,9 @@ msgstr ""
 "KHÔNG TẮT ĐIỆN THIẾT BỊ CỦA BẠN KHI CẬP NHẬT!\n"
 "Cập nhật bây giờ?"
 
+msgid "DTS Digital Surround (DTS Core)"
+msgstr ""
+
 msgid "DTS HD downmix"
 msgstr "DTS HD downmix"
 
@@ -5581,7 +5619,15 @@ msgid "Date/time input"
 msgstr "Ngày / thời gian đầu vào"
 
 #, python-format
+msgid "Date: %s   Author & Commit: %s"
+msgstr ""
+
+#, python-format
 msgid "Date: %s   Author: %s"
+msgstr ""
+
+#, python-format
+msgid "Date: %s   Author: %s   Commit by: %s"
 msgstr ""
 
 msgid "Day Date Month Year"
@@ -5642,13 +5688,7 @@ msgstr "Gỡ lỗi để tập tin"
 msgid "Debug log time format *"
 msgstr ""
 
-msgid "Decoder release strategy"
-msgstr ""
-
 msgid "Decoder start delay"
-msgstr ""
-
-msgid "Decoder start timeout"
 msgstr ""
 
 msgid "Decryption & Parental Control"
@@ -5858,6 +5898,9 @@ msgstr "Chậm trễ:"
 msgid "Delay: %s"
 msgstr ""
 
+msgid "Delays playback so that late descrambling keys (CWs) do not cause dropouts. 'Automatic' increases the delay when needed; a fixed value sets the starting point. Applies from the next channel change."
+msgstr ""
+
 msgid "Delete"
 msgstr "Xóa bỏ"
 
@@ -5959,6 +6002,9 @@ msgid "Delete log"
 msgstr ""
 
 msgid "Delete only highlighted file"
+msgstr ""
+
+msgid "Delete only movies not being recorded"
 msgstr ""
 
 msgid "Delete play list entry"
@@ -6147,6 +6193,9 @@ msgid "Device name:"
 msgstr "Tên thiết bị:"
 
 msgid "Device number"
+msgstr ""
+
+msgid "Device tree"
 msgstr ""
 
 #, python-format
@@ -7237,6 +7286,9 @@ msgstr ""
 msgid "Enable autorefresh templates."
 msgstr ""
 
+msgid "Enable blinking of the power LED during recordings."
+msgstr ""
+
 msgid "Enable blinking rec symbol on the LCD Display in Standby."
 msgstr "Trong Bản ghi chờ trên màn hình LCD"
 
@@ -7273,6 +7325,9 @@ msgstr "Bật nhật ký gỡ lỗi *"
 
 msgid "Enable digital downmix"
 msgstr "Kích hoạt tính năng kỹ thuật số"
+
+msgid "Enable dmxcsa"
+msgstr ""
 
 msgid "Enable extended cut file support"
 msgstr ""
@@ -8141,6 +8196,9 @@ msgstr ""
 msgid "Exit Movie Selection"
 msgstr "Thoát khỏi danh sách phim"
 
+msgid "Exit Movie Selection / Clear movie selection"
+msgstr ""
+
 msgid "Exit Quad Channel Selection"
 msgstr "Thoát lựa chọn kênh Quad"
 
@@ -8425,6 +8483,10 @@ msgstr ""
 #, python-format
 msgid "Fan %d"
 msgstr "Quạt %d"
+
+#, python-format
+msgid "Fan: %s"
+msgstr ""
 
 msgid "Fantasy"
 msgstr ""
@@ -9433,6 +9495,9 @@ msgstr "Loại HDMI HDR"
 msgid "HDMI Recording Settings"
 msgstr "Ghi âm HDMI"
 
+msgid "HDMI audio output"
+msgstr ""
+
 msgid "HDMI color depth"
 msgstr "Cổng thông tin HDMI"
 
@@ -9818,9 +9883,6 @@ msgstr "Giờ tối thiểu"
 
 msgid "Hours Minutes Seconds"
 msgstr "Giờ phút giây"
-
-msgid "How to release the hardware decoder when switching to software descrambling. 'Quick' releases immediately (faster zapping). 'Normal' performs a clean shutdown first (more stable on some boxes). 'Aggressive' performs a full descrambler reset between encrypted channels."
-msgstr ""
 
 msgid "Http(s) stream start delay"
 msgstr ""
@@ -10526,6 +10588,9 @@ msgstr "Chỉ hdd nội bộ"
 msgid "Internal flash"
 msgstr "Đèn flash bên trong"
 
+msgid "Internal flash allows up to 8,000 files and 10 MiB per picon package. Select a disk or SD card in Plugin Browser settings for larger packages."
+msgstr ""
+
 msgid "Internal flash only allows small picon packages."
 msgstr ""
 
@@ -11081,6 +11146,12 @@ msgid "Latvian"
 msgstr "Tiếng Latvia"
 
 msgid "Layout And Fonts"
+msgstr ""
+
+msgid "Learn the USB tuner's frequency offset from a stable DAB+ signal and apply it the next time the tuner starts. Disable this to use a manual offset."
+msgstr ""
+
+msgid "Learned frequency correction"
 msgstr ""
 
 msgid "Leave"
@@ -11798,6 +11869,9 @@ msgstr "Tối đa -"
 msgid "Maxdown: "
 msgstr "Tối đa: "
 
+msgid "Maximum CPU frequency"
+msgstr ""
+
 #, python-format
 msgid "Maximum minutes to jump %d!"
 msgstr "Số phút tối đa để nhảy %d!"
@@ -11810,9 +11884,6 @@ msgstr "Đa số không có ngày EPG"
 
 msgid "Maximum space used (MB)"
 msgstr "Dung lượng tối đa được sử dụng (MB):"
-
-msgid "Maximum time to wait for the first descrambling key (CW) before starting the decoder. 'Disabled' starts the decoder immediately without waiting."
-msgstr ""
 
 msgid "Mayotte"
 msgstr "Mayotte"
@@ -11978,6 +12049,9 @@ msgstr ""
 
 msgid "MiniTV with OSD"
 msgstr "MiniTV với OSD"
+
+msgid "Minimum CPU frequency"
+msgstr ""
 
 #, python-format
 msgid "Minimum age %d years"
@@ -12646,6 +12720,9 @@ msgstr ""
 msgid "Multiple service support"
 msgstr "Hỗ trợ nhiều dịch vụ"
 
+msgid "Multiple transponders"
+msgstr ""
+
 msgid "Multisat"
 msgstr "Nhiều trang"
 
@@ -13274,7 +13351,10 @@ msgstr "Không tìm thấy tên địa điểm phù hợp"
 msgid "No movie description is available to create an EIT file."
 msgstr ""
 
-msgid "No movies found. Select files and folders from View to see unscanned recordings."
+msgid "No movies found."
+msgstr ""
+
+msgid "No movies found. Scan them in the movie database plugin."
 msgstr ""
 
 msgid "No network adapters enabled/available!"
@@ -13326,6 +13406,9 @@ msgid "No standby"
 msgstr "Không có chế độ chờ"
 
 msgid "No storage or hard disks detected."
+msgstr ""
+
+msgid "No suitable MultiBoot slots are available for flashing."
 msgstr ""
 
 msgid "No suitable backup locations found!"
@@ -13544,6 +13627,9 @@ msgstr "Không đủ dung lượng đĩa. Vui lòng giải phóng không gian đ
 msgid "Not enough free space for this swap file."
 msgstr ""
 
+msgid "Not enough free space to install the channel list. Please free up space and try again."
+msgstr ""
+
 msgid "Not found"
 msgstr ""
 
@@ -13565,6 +13651,9 @@ msgstr ""
 
 msgid "Not tested:"
 msgstr "Không được kiểm tra:"
+
+msgid "Not yet measured"
+msgstr ""
 
 msgid "Nothing"
 msgstr "Không làm gì cả"
@@ -14034,6 +14123,9 @@ msgid "Open file sort menu"
 msgstr ""
 
 msgid "Open selected movie or series"
+msgstr ""
+
+msgid "Open selected movie or series / Mark or unmark movie"
 msgstr ""
 
 msgid "Open service list and select next service"
@@ -15575,7 +15667,7 @@ msgstr "Hồ sơ: Hộp người dùng"
 msgid "Program '%s' needs to be installed to perform this action. Do you want to install the '%s' package to install the program?"
 msgstr ""
 
-msgid "Programme type (PTY)"
+msgid "Program type (PTY)"
 msgstr ""
 
 msgid "Programmlisten History"
@@ -16280,9 +16372,6 @@ msgstr ""
 msgid "Refresh every"
 msgstr "Làm mới mỗi (tính theo giờ)"
 
-msgid "Refresh library"
-msgstr ""
-
 msgid "Refresh list of RTL-SDR USB tuners"
 msgstr ""
 
@@ -16363,6 +16452,9 @@ msgid "Reload blacklists"
 msgstr "Tải lại danh sách đen"
 
 msgid "Reload the skin without restarting the GUI when switching skins."
+msgstr ""
+
+msgid "Reload view"
 msgstr ""
 
 msgid "Reloading EPG Cache..."
@@ -16692,6 +16784,10 @@ msgid ""
 msgstr ""
 
 msgid "Replace the static radio background with pictures transmitted by the current DAB+ station."
+msgstr ""
+
+#, python-format
+msgid "Repository: %s"
 msgstr ""
 
 msgid "Require a PIN code before resetting the receiver configuration."
@@ -18145,7 +18241,7 @@ msgstr ""
 msgid "Select a bouquet"
 msgstr "Chọn một gói kênh"
 
-msgid "Select a connected HDD or USB device for the picons."
+msgid "Select a connected disk or SD card for the picons."
 msgstr ""
 
 msgid "Select a debug log file to view:"
@@ -18355,9 +18451,6 @@ msgstr "Chọn cách nhanh chóng các chảo nên di chuyển giữa các vệ 
 msgid "Select how the arrow buttons 'UP', 'DOWN', 'LEFT' or 'RIGHT' will act during seek actions."
 msgstr ""
 
-msgid "Select how the descrambled data stream is processed. 'Automatic' uses asynchronous writes (lower CPU usage) with automatic fallback to synchronous if kernel AIO is not supported. 'Synchronous' forces blocking writes (stable, most compatible)."
-msgstr ""
-
 msgid "Select how the number buttons will act during seek actions."
 msgstr ""
 
@@ -18442,8 +18535,8 @@ msgstr ""
 msgid "Select maintenance candidates"
 msgstr ""
 
-msgid "Select movie"
-msgstr "Chọn phim"
+msgid "Select movie / Mark or unmark movie"
+msgstr ""
 
 msgid "Select movie information or artwork for the receiver display. Small displays fall back to a text layout."
 msgstr ""
@@ -18807,6 +18900,9 @@ msgid "Select the location in which to store the recording:"
 msgstr ""
 
 msgid "Select the location where the picon files will be installed."
+msgstr ""
+
+msgid "Select the lowest frequency these CPU cores may run at."
 msgstr ""
 
 msgid "Select the lowest frequency these CPU cores may run at. This frequency is also used in standby."
@@ -19988,6 +20084,9 @@ msgstr ""
 msgid "Show CI messages"
 msgstr "Hiển thị tin nhắn CI"
 
+msgid "Show CW notifications"
+msgstr ""
+
 msgid "Show Capabilities"
 msgstr ""
 
@@ -20713,6 +20812,9 @@ msgstr "Hiển thị trình duyệt Plugins. Tại đây bạn có thể thiết
 msgid "Shows a QR code to open the online manual on your phone or PC"
 msgstr ""
 
+msgid "Shows a short message on screen when a descrambling key (CW) arrives too late or does not open the channel. The details are always written to the debug log."
+msgstr ""
+
 msgid "Shows available plugins. Here you can download and install them"
 msgstr "Hiển thị các plugin có sẵn. Tại đây bạn có thể tải xuống và cài đặt chúng"
 
@@ -21145,9 +21247,6 @@ msgstr ""
 msgid "Soft mount"
 msgstr ""
 
-msgid "SoftCSA"
-msgstr ""
-
 msgid "SoftCSA Settings"
 msgstr ""
 
@@ -21532,6 +21631,9 @@ msgid "Start offline decode"
 msgstr "Bắt đầu giải mã ngoại tuyến"
 
 msgid "Start or Stop service"
+msgstr ""
+
+msgid "Start or end multi selection"
 msgstr ""
 
 msgid "Start or stop the selected swap"
@@ -22093,8 +22195,14 @@ msgstr "Chuyển cấu hình"
 msgid "Switch movie and file information"
 msgstr ""
 
+msgid "Switch off HDMI sound when listening through an optical receiver."
+msgstr ""
+
 msgid "Switch off the TV to correct input"
 msgstr "Tắt TV để nhập chính xác"
+
+msgid "Switch the fan on at"
+msgstr ""
 
 msgid "Switch to 720p video"
 msgstr ""
@@ -22181,9 +22289,6 @@ msgstr "Đồng bộ hóa thời gian sử dụng"
 
 msgid "Synchronize system time using transponder or Internet."
 msgstr "Đồng bộ hóa thời gian hệ thống bằng cách sử dụng transponder hoặc internet."
-
-msgid "Synchronous"
-msgstr ""
 
 msgid "Syrian Arab Republic"
 msgstr "Cộng Hòa Arab Syrian"
@@ -22688,6 +22793,9 @@ msgstr ""
 msgid "The continuation recording could not be identified safely. Both recordings have been kept and will not be merged."
 msgstr ""
 
+msgid "The control word received does not open this channel"
+msgstr ""
+
 msgid "The current time shift buffer is no longer available."
 msgstr ""
 
@@ -22729,6 +22837,10 @@ msgid ""
 "The energy timer wants to set the %s %s to %s.\n"
 "\n"
 "Press OK to continue using the %s %s."
+msgstr ""
+
+#, python-format
+msgid "The fan switches on when the SoC or the RAM reaches this temperature and off again %d °C below it."
 msgstr ""
 
 #, python-format
@@ -22819,13 +22931,16 @@ msgstr ""
 msgid "The panic channel was not found. Please select it again in Channel Selection Settings."
 msgstr ""
 
+msgid "The picon destination has too few free file entries (inodes). Select a smaller picon package or another storage device."
+msgstr ""
+
+msgid "The picon destination is read-only or does not have enough free space."
+msgstr ""
+
 msgid "The picon destination must be outside the existing picon directory."
 msgstr ""
 
-msgid ""
-"The picon package could not be installed. Connect an HDD or USB device and select it as the picon install location in Plugin Browser settings. Check that the device is mounted and writable.\n"
-"\n"
-"Internal flash only allows small packages with up to 1,000 files and 10 MiB, with enough free space and file entries remaining."
+msgid "The picon package could not be installed. Check the install location, free space and available file entries (inodes) on the image and the destination."
 msgstr ""
 
 #, python-format
@@ -22888,11 +23003,17 @@ msgstr ""
 msgid "The running Enigma2 version cannot safely save an active time shift buffer."
 msgstr ""
 
+msgid "The running image slot could not be identified. Nothing was flashed."
+msgstr ""
+
 msgid "The running system's file system cannot be checked."
 msgstr ""
 
 msgid "The saved PIN was cleared."
 msgstr "Mã PIN đã lưu đã bị xóa."
+
+msgid "The selected MultiBoot slot is unavailable. Nothing was flashed."
+msgstr ""
 
 msgid ""
 "The selected channel doesn't support VPS for manually programmed timers!\n"
@@ -24049,9 +24170,6 @@ msgstr ""
 msgid "Turn on the power LED"
 msgstr ""
 
-msgid "Turn the software descrambling of CSA-ALT services on or off."
-msgstr ""
-
 msgid "Turning step size"
 msgstr "Quần đảo Thổ Nhĩ Kỳ và Caicos"
 
@@ -24189,6 +24307,10 @@ msgstr "Ukraine"
 msgid "Ukrainian"
 msgstr "Tiếng Ukraina"
 
+#, python-format
+msgid "Unable to access '%s'."
+msgstr ""
+
 msgid "Unable to access the script directory."
 msgstr ""
 
@@ -24283,9 +24405,6 @@ msgstr ""
 
 #, python-format
 msgid "Unable to validate the Unicable position for LNB %d: %s!"
-msgstr ""
-
-msgid "Unable to write the time shift event information."
 msgstr ""
 
 msgid "Unassigned / pending recordings"
@@ -25370,6 +25489,9 @@ msgstr ""
 msgid "Waiting for partition"
 msgstr "Chờ phân vùng"
 
+msgid "Waiting for recording to stop..."
+msgstr ""
+
 msgid "Wake from Shutdown allowed"
 msgstr ""
 
@@ -25793,6 +25915,9 @@ msgid "When enabled, this setting has more weight than 'Preferred tuner'."
 msgstr "Khi được bật, cài đặt này có trọng lượng lớn hơn 'Bộ điều chỉnh ưu tiên'."
 
 msgid "When enabled, time shift starts automatically in background after the selected time."
+msgstr ""
+
+msgid "When enabled, turn on the software descrambling of CSA-ALT services. Takes effect with the next channel switch."
 msgstr ""
 
 msgid "When enabled, unused time shift buffers are deleted when changing services. When disabled, the buffers are managed as normal. Keeping temporary buffers does not create permanent recordings. Saved recordings are not affected."
@@ -27021,6 +27146,12 @@ msgstr "có (giữ thức ăn)"
 
 msgid "®"
 msgstr ""
+
+#~ msgid "Back"
+#~ msgstr "Trở lại"
+
+#~ msgid "Select movie"
+#~ msgstr "Chọn phim"
 
 #, python-format
 #~ msgid "%d minutes"

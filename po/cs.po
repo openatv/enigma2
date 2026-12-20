@@ -11,8 +11,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: OpenATV Enigma2\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-27 22:08+0000\n"
-"PO-Revision-Date: 2026-11-27 13:51+0000\n"
+"POT-Creation-Date: 2026-12-19 20:45+0000\n"
+"PO-Revision-Date: 2026-12-03 12:51+0000\n"
 "Last-Translator: Petr Turek <turekdesign99@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Czech <https://hosted.weblate.org/projects/openatv/enigma2-7-0-po/cs/>\n"
 "Language: cs\n"
@@ -20,7 +20,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=3; plural=((n==1) ? 0 : (n>=2 && n<=4) ? 1 : 2);\n"
-"X-Generator: Weblate 2026.12.dev0\n"
+"X-Generator: Weblate 2026.12.1.dev0\n"
 
 msgid ""
 "\n"
@@ -339,12 +339,15 @@ msgid "%d min recorded"
 msgstr "Zaznamenáno %d minut"
 
 #, python-format
-msgid "%d movies"
-msgstr "%d filmů"
+msgid "%d movie selected"
+msgid_plural "%d movies selected"
+msgstr[0] ""
+msgstr[1] ""
+msgstr[2] ""
 
 #, python-format
-msgid "%d movies selected"
-msgstr "Vybráno %d filmů"
+msgid "%d movies"
+msgstr "%d filmů"
 
 #, python-format
 msgid "%d ms"
@@ -372,6 +375,10 @@ msgstr "%d z %d kanálů obsahovalo soubor DAB+"
 #, python-format
 msgid "%d of %d feeds completed"
 msgstr "Dokončeno %d z %d kanálů"
+
+#, python-format
+msgid "%d of %d selected movies are being recorded."
+msgstr ""
 
 #, python-format
 msgid "%d package found."
@@ -549,6 +556,10 @@ msgstr "%s (uloženo v mezipaměti)"
 #, python-format
 msgid "%s (motor)"
 msgstr "%s (motor)"
+
+#, python-format
+msgid "%s (second attempt)"
+msgstr ""
 
 #, python-format
 msgid "%s - Setup"
@@ -1021,6 +1032,12 @@ msgstr "Dokončený úkol chce nastavit váš %s %s do pohotovostního režimu. 
 #, python-format
 msgid "A completed task wants to shut down your %s %s. Shutdown now?"
 msgstr "Dokončený úkol chce vypnout váš %s %s. Vypnout nyní?"
+
+msgid "A control word arrived too late, playback cannot be delayed further"
+msgstr ""
+
+msgid "A control word arrived too late, playback is now delayed further"
+msgstr ""
 
 #, python-format
 msgid "A crash log was %s created in '%s'"
@@ -1694,9 +1711,6 @@ msgstr "Věkové omezení"
 
 msgid "Aggregate data only"
 msgstr "Odesílají se pouze souhrnná (anonymní) data"
-
-msgid "Aggressive"
-msgstr "Agresivní"
 
 msgid "Akan"
 msgstr "Akan"
@@ -2423,6 +2437,9 @@ msgstr "Automatické ladění programů"
 msgid "Automatic Service Searching"
 msgstr "Automatické vyhledávání služeb"
 
+msgid "Automatic frequency correction"
+msgstr ""
+
 msgid "Automatic gain"
 msgstr "Automatické zesílení"
 
@@ -2529,8 +2546,8 @@ msgstr "Modré tlačítko - stisk: Krátký/Dlouhý"
 msgid "BSSID"
 msgstr "BSSID"
 
-msgid "Back"
-msgstr "Zpět"
+msgid "Back / Clear movie selection"
+msgstr ""
 
 msgid "Back USB"
 msgstr "Zadní USB port"
@@ -2777,6 +2794,9 @@ msgstr "Blacklist"
 
 msgid "Blank screen"
 msgstr "Prázdná obrazovka"
+
+msgid "Blink the power LED while recording"
+msgstr ""
 
 msgid "Blinking REC"
 msgstr "Blikající REC"
@@ -3222,6 +3242,9 @@ msgstr "CPU rychlost/jádra"
 msgid "CPU temperature"
 msgstr "Teplota CPU"
 
+msgid "CW delay compensation"
+msgstr ""
+
 msgid "CaID: "
 msgstr "CaID "
 
@@ -3643,6 +3666,10 @@ msgstr "Změněno"
 
 msgid "Channel"
 msgstr "Kanál"
+
+#, python-format
+msgid "Channel %d is not a valid channel!"
+msgstr ""
 
 msgid "Channel +/- button mode"
 msgstr "Režim tlačítek Kanál +/-"
@@ -5023,6 +5050,9 @@ msgstr "Nelze nahrávat z důvodu neplatného programu %s"
 msgid "Could not save configuration file %s!"
 msgstr "Nelze uložit konfigurační soubor %s!"
 
+msgid "Could not save the channel list. Check the free space in internal storage."
+msgstr ""
+
 msgid ""
 "Could not verify the saved Wi-Fi network.\n"
 "\n"
@@ -5265,6 +5295,10 @@ msgstr "Aktuální frekvence CPU jádra 0 a 1: %s MHz"
 msgid "Current CPU Frequency other cores: %s MHz"
 msgstr "Aktuální frekvence CPU ostatní jádra: %s MHz"
 
+#, python-format
+msgid "Current CPU frequency: %s MHz"
+msgstr ""
+
 msgid "Current CPU speed"
 msgstr "Aktuální rychlost procesoru"
 
@@ -5308,6 +5342,9 @@ msgstr "Aktuální adresář (%s)"
 
 msgid "Current folder and subfolders"
 msgstr "Aktuální složka a podsložky"
+
+msgid "Current image (/)"
+msgstr ""
 
 msgid "Current installed"
 msgstr "Aktuálně nainstalovaný"
@@ -5515,6 +5552,9 @@ msgstr ""
 "BĚHEM AKTUALIZACE NEVYPÍNEJTE ZAŘÍZENÍ!\n"
 "Nyní aktualizovat?"
 
+msgid "DTS Digital Surround (DTS Core)"
+msgstr ""
+
 msgid "DTS HD downmix"
 msgstr "DTS HD downmix"
 
@@ -5642,8 +5682,16 @@ msgid "Date/time input"
 msgstr "Nastavení data/času"
 
 #, python-format
+msgid "Date: %s   Author & Commit: %s"
+msgstr ""
+
+#, python-format
 msgid "Date: %s   Author: %s"
 msgstr "Datum: %s   Autor: %s"
+
+#, python-format
+msgid "Date: %s   Author: %s   Commit by: %s"
+msgstr ""
 
 msgid "Day Date Month Year"
 msgstr "Den Datum Měsíc Rok"
@@ -5703,14 +5751,8 @@ msgstr "Zprávy chyb"
 msgid "Debug log time format *"
 msgstr "Formát času protokolu ladění *"
 
-msgid "Decoder release strategy"
-msgstr "Strategie uvolnění dekodéru"
-
 msgid "Decoder start delay"
 msgstr "Zpoždění spuštění dekodéru"
-
-msgid "Decoder start timeout"
-msgstr "Časový limit spuštění dekodéru"
 
 msgid "Decryption & Parental Control"
 msgstr "Dekódování a rodičovská ochrana"
@@ -5919,6 +5961,9 @@ msgstr "Zpoždění:"
 msgid "Delay: %s"
 msgstr "Prodleva: %s"
 
+msgid "Delays playback so that late descrambling keys (CWs) do not cause dropouts. 'Automatic' increases the delay when needed; a fixed value sets the starting point. Applies from the next channel change."
+msgstr ""
+
 msgid "Delete"
 msgstr "Smazat"
 
@@ -6021,6 +6066,9 @@ msgstr "Smazat protokol"
 
 msgid "Delete only highlighted file"
 msgstr "Smazat pouze zvýrazněný soubor"
+
+msgid "Delete only movies not being recorded"
+msgstr ""
 
 msgid "Delete play list entry"
 msgstr "Odstranit záznam v seznamu přehrávání"
@@ -6208,6 +6256,9 @@ msgstr "Název zařízení:"
 
 msgid "Device number"
 msgstr "Číslo zařízení"
+
+msgid "Device tree"
+msgstr ""
 
 #, python-format
 msgid "Device: %s"
@@ -7294,6 +7345,9 @@ msgstr "Povolit automatické sdílení"
 msgid "Enable autorefresh templates."
 msgstr "Povolit automatické obnovování šablon."
 
+msgid "Enable blinking of the power LED during recordings."
+msgstr ""
+
 msgid "Enable blinking rec symbol on the LCD Display in Standby."
 msgstr "V pohotovostním režimu nahrávání na LCD displeji."
 
@@ -7329,6 +7383,9 @@ msgstr "Povolit protokol ladění"
 
 msgid "Enable digital downmix"
 msgstr "Povolit digitální downmix"
+
+msgid "Enable dmxcsa"
+msgstr ""
 
 msgid "Enable extended cut file support"
 msgstr "Povolit rozšířenou podporu souborů pro střih"
@@ -8207,6 +8264,9 @@ msgstr "Ukončit File Commander"
 msgid "Exit Movie Selection"
 msgstr "Zavřít seznam filmů"
 
+msgid "Exit Movie Selection / Clear movie selection"
+msgstr ""
+
 msgid "Exit Quad Channel Selection"
 msgstr "Ukončit výběr čtyř kanálů"
 
@@ -8489,6 +8549,10 @@ msgstr "Rodina"
 msgid "Fan %d"
 msgstr "Vent. %d"
 
+#, python-format
+msgid "Fan: %s"
+msgstr ""
+
 msgid "Fantasy"
 msgstr "Fantasy"
 
@@ -8717,10 +8781,10 @@ msgid "Files And Directories"
 msgstr "Soubory a adresáře"
 
 msgid "Files and folders"
-msgstr ""
+msgstr "Soubory a složky"
 
 msgid "Files or database"
-msgstr ""
+msgstr "Soubory nebo databáze"
 
 msgid "Files/folders to exclude from backup"
 msgstr "Soubory/složky vyloučené ze záloh"
@@ -8735,7 +8799,7 @@ msgid "Film/Cinema"
 msgstr "film/kino"
 
 msgid "Filter"
-msgstr ""
+msgstr "Filtr"
 
 msgid "Filter extensions"
 msgstr "Filtrovat rozšíření"
@@ -8765,10 +8829,10 @@ msgid "Find connected events"
 msgstr "Hledání spojených událostí"
 
 msgid "Find old watched movies"
-msgstr ""
+msgstr "Najít staré sledované filmy"
 
 msgid "Find orphaned movie companion files"
-msgstr ""
+msgstr "Nalezení osiřelých doprovodných souborů k filmu"
 
 #, python-format
 msgid "Find out more at %s"
@@ -8802,7 +8866,7 @@ msgid "Finnish"
 msgstr "Finsky"
 
 msgid "First chapter marker"
-msgstr ""
+msgstr "Značka první kapitoly"
 
 msgid "First playable time shift file!"
 msgstr "První přehratelný soubor časového posunu!"
@@ -8904,19 +8968,19 @@ msgid "Flush Cache and Rescan"
 msgstr "Vyprázdnit mezipaměť a znovu prohledat"
 
 msgid "Folder movie counts and sizes updated."
-msgstr ""
+msgstr "Aktualizovány počty a velikosti filmů ve složkách."
 
 msgid "Folder movie information"
-msgstr ""
+msgstr "Informace o filmu ve složce"
 
 msgid "Folder sorting"
-msgstr ""
+msgstr "Řazení složek"
 
 msgid "Folders"
-msgstr ""
+msgstr "Složky"
 
 msgid "Folders first"
-msgstr ""
+msgstr "Nejprve složky"
 
 msgid "Folk Music"
 msgstr "Folková hudba"
@@ -8928,13 +8992,13 @@ msgid "Folk/Traditional music"
 msgstr "folk/tradiční hudba"
 
 msgid "Follow changes to the EPG start and end times, keeping the recording margins. Missing EPG data or timer conflicts leave the times unchanged."
-msgstr ""
+msgstr "Řídit se změnami časů začátku a konce EPG a zachovat rezervy nahrávání. Chybějící data EPG nebo konflikty časovačů ponechají časy nezměněny."
 
 msgid "Follow linked folders in snapshots"
-msgstr ""
+msgstr "Sledování propojených složek ve snímcích"
 
 msgid "Follow symbolic links during the read-only movie snapshot task. Loops and duplicate directory targets are skipped. Cleanup tasks never follow symbolic links."
-msgstr ""
+msgstr "Během úlohy snímkování filmu, která je určena pouze pro čtení, se používají symbolické odkazy. Smyčky a duplicitní cílové adresáře se přeskočí. Úlohy čištění nikdy nepoužívají symbolické odkazy."
 
 msgid "Font size"
 msgstr "Velikost písma"
@@ -8988,7 +9052,7 @@ msgid "Force progressive for streams and files"
 msgstr "Vynutit progresivní přehrávání pro streamy a soubory"
 
 msgid "Forced"
-msgstr ""
+msgstr "Vynuceno"
 
 msgid "Foreign Language"
 msgstr "Cizí jazyk"
@@ -9088,7 +9152,7 @@ msgid "From :"
 msgstr "Z :"
 
 msgid "From the context menu"
-msgstr ""
+msgstr "Z kontextové nabídky"
 
 msgid "Front"
 msgstr "Přední"
@@ -9419,7 +9483,7 @@ msgid "Group"
 msgstr "Skupina"
 
 msgid "Group recordings into virtual folders"
-msgstr ""
+msgstr "Seskupování nahrávek do virtuálních složek"
 
 msgid "Grow drop"
 msgstr "Nárůst zhora"
@@ -9480,6 +9544,9 @@ msgstr "Typ HDMI HDR"
 
 msgid "HDMI Recording Settings"
 msgstr "Nastavení záznamu přes HDMI"
+
+msgid "HDMI audio output"
+msgstr ""
 
 msgid "HDMI color depth"
 msgstr "Barevná hloubka HDMI"
@@ -9587,7 +9654,7 @@ msgid "Heard Island and McDonald Islands"
 msgstr "Heardův ostrov a McDonaldovy ostrovy"
 
 msgid "Hearing impaired"
-msgstr ""
+msgstr "Sluchově postižení"
 
 msgid "Hebrew"
 msgstr "Hebrejsky"
@@ -9656,7 +9723,7 @@ msgid "HiSilicon specific information not found."
 msgstr "Specifické informace HiSilicon nebyly nalezeny."
 
 msgid "Hidden folders"
-msgstr ""
+msgstr "Skryté složky"
 
 msgid "Hidden network"
 msgstr "Skrytá síť"
@@ -9713,7 +9780,7 @@ msgid "Hide the OSD after a period without key presses. Screens and background j
 msgstr "Skrytí OSD po určité době bez stisknutí kláves. Obrazovky a úlohy na pozadí běží dál. První stisknutí klávesy obnoví pouze OSD a nově otevřené dialogy jej znovu zobrazí. Podržením klávesy 0 pozastavíte zobrazení do dalšího restartu grafického uživatelského rozhraní nebo dalším podržením klávesy 0 obnovíte zobrazení."
 
 msgid "Hide this folder"
-msgstr ""
+msgstr "Skrýt tuto složku"
 
 msgid "Hide zap errors"
 msgstr "Skrýt chyby při přepínání"
@@ -9858,9 +9925,6 @@ msgstr "Hod Min"
 
 msgid "Hours Minutes Seconds"
 msgstr "Hod Min Sek"
-
-msgid "How to release the hardware decoder when switching to software descrambling. 'Quick' releases immediately (faster zapping). 'Normal' performs a clean shutdown first (more stable on some boxes). 'Aggressive' performs a full descrambler reset between encrypted channels."
-msgstr "Jak uvolnit hardwarový dekodér při přepnutí na softwarové dekodování. „Rychlé“ uvolní okamžitě (rychlejší přepínání). „Normální“ provede nejprve čisté vypnutí (u některých přijímačů stabilnější). „Agresivní“ provede úplný reset dekodéru mezi šifrovanými kanály."
 
 msgid "Http(s) stream start delay"
 msgstr "Zpoždění spuštění streamu Http(s)"
@@ -10135,7 +10199,7 @@ msgid "Ignore services on satellites that are not configured in the tuner settin
 msgstr "Ignorovat služby na satelitech, které nejsou nakonfigurovány v nastavení tuneru."
 
 msgid "Ignore the resume position when the configured watched percentage has been reached."
-msgstr ""
+msgstr "Ignorovat pozici obnovení po dosažení nakonfigurovaného procenta shlédnutí."
 
 msgid "Ignore unexpectedly wake up and stay in Standby"
 msgstr "Ignorovat neočekávané probuzení a zůstat v pohotovostním režimu"
@@ -10215,7 +10279,7 @@ msgid "In progress"
 msgstr "Probíhá"
 
 msgid "In progress from (%)"
-msgstr ""
+msgstr "Probíhá od (%)"
 
 msgid "In use by DAB+"
 msgstr "Používá DAB+"
@@ -10386,7 +10450,7 @@ msgid "Information"
 msgstr "Informace"
 
 msgid "Information list"
-msgstr ""
+msgstr "Seznam informací"
 
 msgid "Informational/Educational/School programs"
 msgstr "informace/vzdělání/školní program"
@@ -10560,8 +10624,11 @@ msgstr "Jen na interním disku"
 msgid "Internal flash"
 msgstr "Interní flash"
 
-msgid "Internal flash only allows small picon packages."
+msgid "Internal flash allows up to 8,000 files and 10 MiB per picon package. Select a disk or SD card in Plugin Browser settings for larger packages."
 msgstr ""
+
+msgid "Internal flash only allows small picon packages."
+msgstr "Interní flash paměť umožňuje pouze malé balíčky picon."
 
 #, python-format
 msgid "Internal flash:  %s %s "
@@ -10590,13 +10657,13 @@ msgid "Invalid Help Page"
 msgstr "Neplatná stránka s nápovědou"
 
 msgid "Invalid filename."
-msgstr ""
+msgstr "Neplatný název souboru."
 
 msgid "Invalid location!"
 msgstr "Neplatné umístění!"
 
 msgid "Invalid original movie location."
-msgstr ""
+msgstr "Neplatná původní lokace filmu."
 
 msgid "Invalid swap file size."
 msgstr "Neplatná velikost odkládacího souboru."
@@ -10779,16 +10846,16 @@ msgid "Kazakhstan"
 msgstr "Kazachstán"
 
 msgid "Keep previous playback position as chapter marker"
-msgstr ""
+msgstr "Zachovat předchozí pozici přehrávání jako značku kapitoly"
 
 msgid "Keep service"
 msgstr "Zachovat kanál"
 
 msgid "Keep the newest recordings up to this limit before applying the selected display order."
-msgstr ""
+msgstr "Před použitím vybraného pořadí zobrazení udržujte nejnovější nahrávky v rámci tohoto limitu."
 
 msgid "Keep the play queue across GUI restarts. The queue is stored in the receiver configuration without accessing movie storage."
-msgstr ""
+msgstr "Zachovat frontu přehrávání i po restartu grafického rozhraní. Fronta je uložena v konfiguraci přijímače bez přístupu k úložišti filmů."
 
 msgid "Keep warning"
 msgid_plural "Keep warnings"
@@ -11031,19 +11098,19 @@ msgid "Large"
 msgstr "Velký"
 
 msgid "Large tiles"
-msgstr ""
+msgstr "Velké dlaždice"
 
 msgid "Last 24 hours"
-msgstr ""
+msgstr "Posledních 24 hodin"
 
 msgid "Last 30 days"
-msgstr ""
+msgstr "Posledních 30 dní"
 
 msgid "Last 7 days"
-msgstr ""
+msgstr "Posledních 7 dní"
 
 msgid "Last 90 days"
-msgstr ""
+msgstr "Posledních 90 dní"
 
 msgid "Last config"
 msgstr "Poslední konfigurace"
@@ -11052,10 +11119,10 @@ msgid "Last flash"
 msgstr "Poslední flash"
 
 msgid "Last folder"
-msgstr ""
+msgstr "Poslední složka"
 
 msgid "Last playback position"
-msgstr ""
+msgstr "Poslední pozice přehrávání"
 
 msgid "Last speed"
 msgstr "Poslední rychlost"
@@ -11077,22 +11144,22 @@ msgid "Later"
 msgstr "Později"
 
 msgid "Latest recordings"
-msgstr ""
+msgstr "Nejnovější nahrávky"
 
 msgid "Latest recordings collection"
-msgstr ""
+msgstr "Nejnovější kolekce nahrávek"
 
 msgid "Latest recordings folders"
-msgstr ""
+msgstr "Složky s nejnovějšími nahrávkami"
 
 msgid "Latest recordings maximum"
-msgstr ""
+msgstr "Maximální počet nejnovějších nahrávek"
 
 msgid "Latest recordings period"
-msgstr ""
+msgstr "Doba nejnovějších nahrávek"
 
 msgid "Latest recordings sorting"
-msgstr ""
+msgstr "Řazení nejnovějších nahrávek"
 
 msgid "Latin"
 msgstr "Latinský"
@@ -11108,6 +11175,12 @@ msgstr "Lotyšsky"
 
 msgid "Layout And Fonts"
 msgstr "Rozvržení a písma"
+
+msgid "Learn the USB tuner's frequency offset from a stable DAB+ signal and apply it the next time the tuner starts. Disable this to use a manual offset."
+msgstr ""
+
+msgid "Learned frequency correction"
+msgstr ""
 
 msgid "Leave"
 msgstr "Opustit"
@@ -11296,10 +11369,10 @@ msgid "List of storage devices"
 msgstr "Seznam záznamových zařízení"
 
 msgid "List or grid style"
-msgstr ""
+msgstr "Styl seznamu nebo mřížky"
 
 msgid "List style"
-msgstr ""
+msgstr "Styl seznamu"
 
 msgid "Lists reloaded!"
 msgstr "Seznamy obnoveny!"
@@ -11329,7 +11402,7 @@ msgid "Load EPG Cache"
 msgstr "Načíst vyrovnávací paměť EPG"
 
 msgid "Load M3U playlist"
-msgstr ""
+msgstr "Načíst playlist M3U"
 
 msgid "Load play list"
 msgstr "Načíst seznam přehrávání"
@@ -11348,7 +11421,7 @@ msgid "Loading information, please wait..."
 msgstr "Načítání informací, čekejte prosím..."
 
 msgid "Loading movie library..."
-msgstr ""
+msgstr "Načítání knihovny filmů..."
 
 msgid "Loading skin..."
 msgstr "Načítání vzhledu..."
@@ -11609,7 +11682,7 @@ msgstr "Udržujte své multibootovací zařízení."
 
 #, python-format
 msgid "Maintenance scan finished: %d candidates. Review them from Movie maintenance in the context menu."
-msgstr ""
+msgstr "Údržbová kontrola dokončena: %d kandidátů. Prohlédněte si je v sekci Údržba filmu v kontextové nabídce."
 
 msgid "Make"
 msgstr "Provést"
@@ -11741,28 +11814,28 @@ msgid "Margin before zap"
 msgstr "Rozpětí před přepnutím"
 
 msgid "Mark / unmark movie"
-msgstr ""
+msgstr "Označit / zrušit označení filmu"
 
 msgid "Mark As Dedicated 3D Service"
 msgstr "Označit značkou 3D programu"
 
 msgid "Mark as unwatched"
-msgstr ""
+msgstr "Označit jako nezhlédnuté"
 
 msgid "Mark as watched"
-msgstr ""
+msgstr "Označit jako zhlédnuté"
 
 msgid "Mark new recordings"
-msgstr ""
+msgstr "Označit nové nahrávky"
 
 msgid "Mark selected movies as unwatched"
-msgstr ""
+msgstr "Označit vybrané filmy jako nesledované"
 
 msgid "Mark selected movies as watched"
-msgstr ""
+msgstr "Označit vybrané filmy jako zhlédnuté"
 
 msgid "Mark unwatched recordings from the last 24 hours or since the previous visit. Returning from playback keeps the same visit."
-msgstr ""
+msgstr "Označte nezhlédnuté nahrávky z posledních 24 hodin nebo od předchozí návštěvy. Po návratu z přehrávání se zachová stejná návštěva."
 
 msgid "Marker Actions"
 msgstr "Akce se značkami"
@@ -11806,6 +11879,9 @@ msgstr "Maxdown -"
 msgid "Maxdown: "
 msgstr "Maxdown: "
 
+msgid "Maximum CPU frequency"
+msgstr ""
+
 #, python-format
 msgid "Maximum minutes to jump %d!"
 msgstr "Maximální počet minut na skok %d!"
@@ -11818,9 +11894,6 @@ msgstr "Maximální počet dní EPG"
 
 msgid "Maximum space used (MB)"
 msgstr "Maximální použitá velikost (MB):"
-
-msgid "Maximum time to wait for the first descrambling key (CW) before starting the decoder. 'Disabled' starts the decoder immediately without waiting."
-msgstr "Maximální doba čekání na první dekódovací klíč (CW) před spuštěním dekodéru. „Zakázáno“ spustí dekodér okamžitě bez čekání."
 
 msgid "Mayotte"
 msgstr "Mayotte"
@@ -11844,7 +11917,7 @@ msgid "Media Stream"
 msgstr "Stream médií"
 
 msgid "Media information is currently unavailable."
-msgstr ""
+msgstr "Informace o médiích momentálně nejsou k dispozici."
 
 msgid "Media playback Remaining/Elapsed as"
 msgstr "Zobrazit čas přehrávání Zbývající/Uplynulý"
@@ -11982,24 +12055,27 @@ msgstr "MiniTV a PiP"
 msgid "MiniTV with OSD"
 msgstr "MiniTV s OSD"
 
+msgid "Minimum CPU frequency"
+msgstr ""
+
 #, python-format
 msgid "Minimum age %d years"
 msgstr "Minimální věk %d roků"
 
 msgid "Minimum age for watched movie maintenance (days)"
-msgstr ""
+msgstr "Minimální věk pro sledování filmů (dny)"
 
 msgid "Minimum difference between idle and moving current."
 msgstr "Minimální rozdíl mezi proudem při nečinnosti a provozu."
 
 msgid "Minimum playback percentage for the in-progress status. A movie without a playback position remains unwatched."
-msgstr ""
+msgstr "Minimální procento přehrávání pro stav „rozkoukáno“. Film bez pozice přehrávání zůstává nezhlédnutý."
 
 msgid "Minimum playback percentage for the watched status, watched-movie restart and manual maintenance."
-msgstr ""
+msgstr "Minimální procento přehrávání pro stav sledování, restart sledovaného filmu a ruční údržbu."
 
 msgid "Minimum recordings per virtual folder"
-msgstr ""
+msgstr "Minimální počet záznamů na virtuální složku"
 
 msgid "Minimum send interval"
 msgstr "Minimální interval posílání"
@@ -12174,15 +12250,15 @@ msgstr "Přesunout"
 
 #, python-format
 msgid "Move %d selected movies and their companion files to the trashcan?"
-msgstr ""
+msgstr "Přesunout %d vybraných filmů a jejich doprovodných souborů do koše?"
 
 #, python-format
 msgid "Move %d selected watched movies and their companion files to the trashcan?"
-msgstr ""
+msgstr "Přesunout %d vybraných sledovaných filmů a jejich doprovodných souborů do koše?"
 
 #, python-format
 msgid "Move '%s' and its companion files to the trashcan?"
-msgstr ""
+msgstr "Přesunout '%s' a jeho doprovodné soubory do koše?"
 
 msgid "Move Down"
 msgstr "Přesunout dolů"
@@ -12218,7 +12294,7 @@ msgid "Move directory/file to target directory"
 msgstr "Přesunout adresář/soubor do cílového adresáře"
 
 msgid "Move down"
-msgstr ""
+msgstr "Přesunout dolů"
 
 msgid "Move down a line"
 msgstr "Posunout se o řádek dolů"
@@ -12278,7 +12354,7 @@ msgid "Move job queued."
 msgstr "Přesun byl zařazen do fronty."
 
 msgid "Move left / Move up a screen"
-msgstr ""
+msgstr "Posunout doleva / Posunout o obrazovku nahoru"
 
 msgid "Move left a item"
 msgstr "Přesunout položku doleva"
@@ -12287,7 +12363,7 @@ msgid "Move only highlighted file"
 msgstr "Přesunout pouze zvýrazněný soubor"
 
 msgid "Move right / Move down a screen"
-msgstr ""
+msgstr "Posunout doprava / Posunout o obrazovku dolů"
 
 msgid "Move right a item"
 msgstr "Přesunout položku doprava"
@@ -12414,7 +12490,7 @@ msgid "Move to the previous item in list"
 msgstr "Přejít na předchozí položku v seznamu"
 
 msgid "Move up"
-msgstr ""
+msgstr "Posunout nahoru"
 
 msgid "Move up a line"
 msgstr "Posunout se o řádek nahoru"
@@ -12492,61 +12568,61 @@ msgid "Movie Selection Settings"
 msgstr "Nastavení filmotéky"
 
 msgid "Movie artwork"
-msgstr ""
+msgstr "Filmová kresba"
 
 msgid "Movie count"
-msgstr ""
+msgstr "Počet filmů"
 
 msgid "Movie count and size"
-msgstr ""
+msgstr "Počet a velikost filmů"
 
 msgid "Movie count, size and new movies"
-msgstr ""
+msgstr "Počet filmů, velikost a nové filmy"
 
 msgid "Movie database"
-msgstr ""
+msgstr "Databáze filmů"
 
 msgid "Movie database unavailable"
-msgstr ""
+msgstr "Databáze filmů není k dispozici"
 
 msgid "Movie database unavailable. Select files and folders from View in the menu."
-msgstr ""
+msgstr "Databáze filmů není k dispozici. Vyberte soubory a složky v nabídce Zobrazit."
 
 msgid "Movie date format"
-msgstr ""
+msgstr "Formát data filmu"
 
 msgid "Movie file operations"
-msgstr ""
+msgstr "Operace s filmovými soubory"
 
 msgid "Movie front display"
-msgstr ""
+msgstr "Přední displej filmu"
 
 msgid "Movie information"
-msgstr ""
+msgstr "Informace o filmu"
 
 msgid "Movie library"
-msgstr ""
+msgstr "Filmová knihovna"
 
 msgid "Movie maintenance"
-msgstr ""
+msgstr "Údržba filmů"
 
 msgid "Movie play queue"
-msgstr ""
+msgstr "Fronta přehrávání filmů"
 
 msgid "Movie playback may not use an invalid/inappropriate directory."
 msgstr "Přehrávání filmu nesmí používat neplatnou složku."
 
 msgid "Movie player style"
-msgstr ""
+msgstr "Styl přehrávače filmů"
 
 msgid "Movie playlists support local files and mounted storage only."
-msgstr ""
+msgstr "Seznamy filmů podporují pouze lokální soubory a připojené úložiště."
 
 msgid "Movie preview"
-msgstr ""
+msgstr "Ukázka filmu"
 
 msgid "Movie size"
-msgstr ""
+msgstr "Velikost filmu"
 
 msgid "Movie/Drama"
 msgstr "Film/Drama"
@@ -12558,7 +12634,7 @@ msgid "Movies"
 msgstr "Filmy"
 
 msgid "Movies and series"
-msgstr ""
+msgstr "Filmy a seriály"
 
 msgid "Moving"
 msgstr "Natáčení"
@@ -12625,6 +12701,9 @@ msgstr "Multimediální balíčky"
 
 msgid "Multiple service support"
 msgstr "Podpora dekódování více programů"
+
+msgid "Multiple transponders"
+msgstr ""
 
 msgid "Multisat"
 msgstr "Více satelitů"
@@ -13004,13 +13083,13 @@ msgid "New media"
 msgstr "nová media"
 
 msgid "New movie filename (without extension)"
-msgstr ""
+msgstr "Název nového filmového souboru (bez přípony)"
 
 msgid "New movies"
-msgstr ""
+msgstr "Nové filmy"
 
 msgid "New movies: update folder statistics"
-msgstr ""
+msgstr "Nové filmy: aktualizace statistik složek"
 
 msgid "New password"
 msgstr "Nové heslo"
@@ -13034,7 +13113,7 @@ msgid "NewDirectory"
 msgstr "Nový adresář"
 
 msgid "Newest recordings first"
-msgstr ""
+msgstr "Nejnovější nahrávky jako první"
 
 msgid "News"
 msgstr "Zprávy"
@@ -13074,10 +13153,10 @@ msgid "Next higher resolution"
 msgstr "další vyšší rozlišení"
 
 msgid "Next movie"
-msgstr ""
+msgstr "Další film"
 
 msgid "Next page"
-msgstr ""
+msgstr "Další stránka"
 
 msgid "Next quad PiP channel"
 msgstr "Další kanál quad PiP"
@@ -13195,7 +13274,7 @@ msgid "No demux available"
 msgstr "Není k dispozici žádný demux"
 
 msgid "No description available."
-msgstr ""
+msgstr "Není k dispozici žádný popis."
 
 msgid "No displayable files on this medium found!"
 msgstr "Žádné zobrazitelné soubory na tomto médiu nebyly nalezeny!"
@@ -13225,7 +13304,7 @@ msgid "No hard disks detected."
 msgstr "Nebyly zjištěny žádné pevné disky."
 
 msgid "No hidden folders"
-msgstr ""
+msgstr "Žádné skryté složky"
 
 msgid "No hosts found yet - still scanning..."
 msgstr "Zatím nenalezen žádný hostitel - stále se skenuje..."
@@ -13237,15 +13316,18 @@ msgid "No log files found so debug logs are unavailable!"
 msgstr "Nebyly nalezeny žádné soubory protokolu, takže protokoly ladění nejsou k dispozici!"
 
 msgid "No maintenance candidates found."
-msgstr ""
+msgstr "Nenalezeni žádní kandidáti na údržbu."
 
 msgid "No matching place names found"
 msgstr "Nebyly nalezeny žádné odpovídající názvy míst"
 
 msgid "No movie description is available to create an EIT file."
+msgstr "Pro vytvoření souboru EIT není k dispozici žádný popis filmu."
+
+msgid "No movies found."
 msgstr ""
 
-msgid "No movies found. Select files and folders from View to see unscanned recordings."
+msgid "No movies found. Scan them in the movie database plugin."
 msgstr ""
 
 msgid "No network adapters enabled/available!"
@@ -13279,7 +13361,7 @@ msgid "No satellite, terrestrial or cable tuner is configured. Please check your
 msgstr "Není nakonfigurován žádný satelitní, pozemní ani kabelový tuner. Zkontrolujte prosím nastavení tuneru."
 
 msgid "No saved playback position is available."
-msgstr ""
+msgstr "Není k dispozici žádná uložená pozice přehrávání."
 
 msgid "No service"
 msgstr "Zádný kanál"
@@ -13298,6 +13380,9 @@ msgstr "Neuspávat"
 
 msgid "No storage or hard disks detected."
 msgstr "Nebylo zjištěno žádné úložiště ani pevné disky."
+
+msgid "No suitable MultiBoot slots are available for flashing."
+msgstr ""
 
 msgid "No suitable backup locations found!"
 msgstr "Nebylo nalezen žádné vhodné umístění záloh!"
@@ -13357,7 +13442,7 @@ msgid "No tuners are currently streaming."
 msgstr "Momentálně nevysílají žádné tunery."
 
 msgid "No unambiguous series filenames are available. A series name, season and episode are required."
-msgstr ""
+msgstr "Nejsou k dispozici žádné jednoznačné názvy souborů sérií. Je vyžadován název seriálu, sezóna a epizoda."
 
 msgid "No unused swap file name is available."
 msgstr "Není k dispozici žádný nepoužitý název odkládacího souboru."
@@ -13511,6 +13596,9 @@ msgstr "Nedostatek místa na disku. Uvolněte prostor na disku a zkuste znovu. (
 msgid "Not enough free space for this swap file."
 msgstr "Pro tento odkládací soubor není dostatek volného místa."
 
+msgid "Not enough free space to install the channel list. Please free up space and try again."
+msgstr ""
+
 msgid "Not found"
 msgstr "Nenalezeno"
 
@@ -13531,6 +13619,9 @@ msgstr "Není nastaveno"
 
 msgid "Not tested:"
 msgstr "Netestováno:"
+
+msgid "Not yet measured"
+msgstr ""
 
 msgid "Nothing"
 msgstr "Nic"
@@ -13720,7 +13811,7 @@ msgid "Ojibwa"
 msgstr "Ojibwa"
 
 msgid "Oldest recordings first"
-msgstr ""
+msgstr "Nejstarší nahrávky jako první"
 
 msgid "Oldies"
 msgstr "Staré hity"
@@ -13789,7 +13880,7 @@ msgid "Only HD"
 msgstr "pouze HD"
 
 msgid "Only create a group when at least this many matching recordings are present."
-msgstr ""
+msgstr "Skupinu vytvořte pouze tehdy, když je k dispozici alespoň tento počet shodných nahrávek."
 
 msgid "Only free scan"
 msgstr "Pouze volné kanály"
@@ -13798,7 +13889,7 @@ msgid "Only in Standby"
 msgstr "Jen z pohotovostního režimu"
 
 msgid "Only include recordings made during this period."
-msgstr ""
+msgstr "Zahrňte pouze nahrávky pořízené během tohoto období."
 
 msgid "Only log debug information of GStreamer category. * means all categories."
 msgstr "Protokolujte pouze informace o ladění kategorie GStreamer. * označuje všechny kategorie."
@@ -13843,7 +13934,7 @@ msgid "Open AutoTimer Overview"
 msgstr "Otevřít seznam automatických časovačů"
 
 msgid "Open BDMV and BRD folder structures with the native Blu-ray service."
-msgstr ""
+msgstr "Otevírejte struktury složek BDMV a BRD pomocí nativní služby Blu-ray."
 
 msgid "Open Bouquet selection"
 msgstr "Otevřít seznam"
@@ -13855,10 +13946,10 @@ msgid "Open Capability"
 msgstr "Otevřít možnosti"
 
 msgid "Open DVD images individually with the DVD player."
-msgstr ""
+msgstr "Otevírejte obrazy DVD jednotlivě v DVD přehrávači."
 
 msgid "Open DVD images individually with the DVD player. Play queues support video and audio files."
-msgstr ""
+msgstr "Otevírejte obrazy DVD jednotlivě v DVD přehrávači. Fronty přehrávání podporují video a audio soubory."
 
 msgid "Open EPG"
 msgstr "Otevřít EPG"
@@ -13957,16 +14048,16 @@ msgid "Open Usage and GUI Settings"
 msgstr "Otevřít nastavení použití a grafického uživatelského rozhraní"
 
 msgid "Open VIDEO_TS and DVD folder structures directly with the DVD player."
-msgstr ""
+msgstr "Otevřete struktury složek VIDEO_TS a DVD přímo v DVD přehrávači."
 
 msgid "Open VideoMode"
 msgstr "Zobrazit nastavení formátu"
 
 msgid "Open a movie directly when its filename matches its containing folder. File operations still treat the containing folder as a folder."
-msgstr ""
+msgstr "Otevření filmu přímo, pokud se název souboru shoduje s jeho složkou. Operace se soubory stále považují složku, ve které je film umístěn, za složku."
 
 msgid "Open collection"
-msgstr ""
+msgstr "Otevřít kolekci"
 
 msgid "Open context menu"
 msgstr "Otevřít kontextovou nabídku"
@@ -13984,6 +14075,9 @@ msgid "Open file sort menu"
 msgstr "Otevřít nabídku řazení souborů"
 
 msgid "Open selected movie or series"
+msgstr "Otevřít vybraný film nebo seriál"
+
+msgid "Open selected movie or series / Mark or unmark movie"
 msgstr ""
 
 msgid "Open service list and select next service"
@@ -14038,7 +14132,7 @@ msgid "Open the context menu"
 msgstr "Otevřít kontextovou nabídku"
 
 msgid "Open the last folder, the default movie location, or return to the default location after standby. Returning from playback keeps the selected movie."
-msgstr ""
+msgstr "Otevření poslední složky, výchozího umístění filmu nebo návrat do výchozího umístění po pohotovostním režimu. Po návratu z přehrávání se vybraný film zachová."
 
 msgid "Open the multi service EPG view"
 msgstr "Otevřít zobrazení EPG pro více služeb"
@@ -14068,7 +14162,7 @@ msgid "OpenWebif picon path"
 msgstr "Sada piconů OpenWebif"
 
 msgid "Opening movie folder"
-msgstr ""
+msgstr "Otevírání složky s filmy"
 
 msgid "Opening network adapter configuration..."
 msgstr "Otevírání konfigurace síťového adaptéru..."
@@ -14086,7 +14180,7 @@ msgid "Operating LED status while running"
 msgstr "Stav provozní LED při běhu"
 
 msgid "Operation cancelled."
-msgstr ""
+msgstr "Operace zrušena."
 
 msgid "Opkg Actions"
 msgstr "Akce Opkg"
@@ -14134,7 +14228,7 @@ msgid "Original language"
 msgstr "Původní jazyk"
 
 msgid "Original title"
-msgstr ""
+msgstr "Původní název"
 
 msgid "Oriya"
 msgstr "Oriya"
@@ -14143,7 +14237,7 @@ msgid "Oromo"
 msgstr "Oromo"
 
 msgid "Orphaned companion files removed."
-msgstr ""
+msgstr "Osiřelé doprovodné soubory byly odstraněny."
 
 msgid "Oscam Information"
 msgstr "Informace o Oscamu"
@@ -14319,7 +14413,7 @@ msgstr "Balíčky a související místní prostředí"
 
 #, python-format
 msgid "Page %(page)d · %(count)d entries"
-msgstr ""
+msgstr "Stránka %(page)d · %(count)d záznamů"
 
 msgid "Page down"
 msgstr "Dolů"
@@ -14489,15 +14583,15 @@ msgstr "Tečka a mezera '. '"
 
 #, python-format
 msgid "Permanently delete %d selected movies and their companion files?"
-msgstr ""
+msgstr "Trvale smazat %d vybraných filmů a jejich doprovodných souborů?"
 
 #, python-format
 msgid "Permanently delete %d selected orphaned companion files?"
-msgstr ""
+msgstr "Trvale smazat %d vybraných osiřelých doprovodných souborů?"
 
 #, python-format
 msgid "Permanently delete '%s' and its companion files?"
-msgstr ""
+msgstr "Trvale smazat '%s' a jeho doprovodné soubory?"
 
 msgid "Permanently delete all recordings in the trashcan?"
 msgstr "Trvale odstranit všechny záznamy z koše?"
@@ -14645,7 +14739,7 @@ msgid "Pixel Test"
 msgstr "Test pixelů"
 
 msgid "Pixel format"
-msgstr ""
+msgstr "Formát pixelů"
 
 msgid "Pixels\n"
 msgstr "Pixely\n"
@@ -14696,7 +14790,7 @@ msgid "Play entry"
 msgstr "Přehrát položku"
 
 msgid "Play from here"
-msgstr ""
+msgstr "Přehrát odtud"
 
 msgid "Play from next mark or play list entry"
 msgstr "Přehrát od další značky nebo položky seznamu přehrávání"
@@ -14726,20 +14820,20 @@ msgid "Play previous"
 msgstr "Přehrát předchozí"
 
 msgid "Play queue"
-msgstr ""
+msgstr "Fronta přehrávání"
 
 msgid "Play queue / playlists"
-msgstr ""
+msgstr "Fronta přehrávání / seznamy skladeb"
 
 msgid "Play queue cleared"
-msgstr ""
+msgstr "Fronta přehrávání byla vymazána"
 
 #, python-format
 msgid "Play queue: %d movies (maximum 1024)"
-msgstr ""
+msgstr "Fronta přehrávání: %d filmů (maximálně 1024)"
 
 msgid "Play selected movies"
-msgstr ""
+msgstr "Přehrát vybrané filmy"
 
 msgid "Play selected service in a PiP window"
 msgstr "Přehrát vybranou službu v okně PiP"
@@ -14772,25 +14866,25 @@ msgid "Playback Time:"
 msgstr "Doba přehrávání:"
 
 msgid "Playback changed. Select the movie again before deleting it."
-msgstr ""
+msgstr "Přehrávání se změnilo. Před smazáním znovu vyberte film."
 
 msgid "Playback, Recording & Time Shift"
 msgstr "Nahrávání a Timeshift"
 
 msgid "Playing"
-msgstr ""
+msgstr "Přehrávání"
 
 msgid "Playlist"
 msgstr "Seznam skladeb"
 
 msgid "Playlist filename (.m3u or .m3u8)"
-msgstr ""
+msgstr "Název souboru seznamu skladeb (.m3u nebo .m3u8)"
 
 msgid "Playlist loaded"
-msgstr ""
+msgstr "Seznam načten"
 
 msgid "Playlist saved"
-msgstr ""
+msgstr "Seznam uložen"
 
 msgid "Playpause"
 msgstr "Pauza"
@@ -14884,7 +14978,7 @@ msgid "Please select a resolution..."
 msgstr "Nastavení rozlišení obrazu..."
 
 msgid "Please select a target directory."
-msgstr ""
+msgstr "Vyberte cílový adresář."
 
 msgid "Please select an aspect ratio..."
 msgstr "Nastavení poměru stran obrazu..."
@@ -15169,10 +15263,10 @@ msgid "Possible causes could be:"
 msgstr "Možné příčiny mohou být:"
 
 msgid "Poster grid"
-msgstr ""
+msgstr "Mřížka plakátů"
 
 msgid "Poster list"
-msgstr ""
+msgstr "Seznam plakátů"
 
 msgid "Power"
 msgstr "Vypnout (použít menu)"
@@ -15271,19 +15365,19 @@ msgid "Preparation time for recording"
 msgstr "Doba přípravy na nahrávání (sekundy)"
 
 msgid "Preparing latest recordings. Progress is shown in Tasks."
-msgstr ""
+msgstr "Příprava nejnovějších nahrávek. Průběh je zobrazen v Úkolech."
 
 msgid "Preparing picon storage. Existing picons will be preserved. Please wait..."
-msgstr ""
+msgstr "Příprava úložiště piconů. Stávající picony budou zachovány. Čekejte prosím..."
 
 msgid "Preparing picon storage. Please wait..."
-msgstr ""
+msgstr "Příprava úložiště picon. Čekejte prosím..."
 
 msgid "Preparing recording, please wait..."
 msgstr "Příprava nahrávání, čekejte prosím..."
 
 msgid "Preparing series filenames..."
-msgstr ""
+msgstr "Příprava názvů souborů sérií..."
 
 msgid "Preparing... Please wait"
 msgstr "Připravuji... Prosím čekejte"
@@ -15417,13 +15511,13 @@ msgid "Preview menu"
 msgstr "Náhled menu"
 
 msgid "Preview offset (seconds)"
-msgstr ""
+msgstr "Posun náhledu (sekundy)"
 
 msgid "Preview series filenames from the movie database"
-msgstr ""
+msgstr "Náhled názvů souborů seriálů z databáze filmů"
 
 msgid "Preview starting point"
-msgstr ""
+msgstr "Náhled výchozího bodu"
 
 msgid "Previous"
 msgstr "Předchozí"
@@ -15438,7 +15532,7 @@ msgid "Previous channel page"
 msgstr "předchozí stránka výběru kanálu"
 
 msgid "Previous page"
-msgstr ""
+msgstr "Předchozí stránka"
 
 msgid "Previous/Next page"
 msgstr "předchozí/následující stránka"
@@ -15503,7 +15597,7 @@ msgstr "Zpracovává se"
 
 #, python-format
 msgid "Processing %d movies in the background"
-msgstr ""
+msgstr "Zpracování %d filmů na pozadí"
 
 msgid "Processor information"
 msgstr "Informace o procesoru"
@@ -15521,7 +15615,7 @@ msgstr "Profil: Místní box"
 msgid "Program '%s' needs to be installed to perform this action. Do you want to install the '%s' package to install the program?"
 msgstr "K provedení této akce je třeba nainstalovat program '%s'. Chcete nainstalovat balíček '%s' pro instalaci programu?"
 
-msgid "Programme type (PTY)"
+msgid "Program type (PTY)"
 msgstr "Typ programu (PTY)"
 
 msgid "Programmlisten History"
@@ -15870,7 +15964,7 @@ msgid "Random Password"
 msgstr "Náhodné heslo"
 
 msgid "Rating"
-msgstr ""
+msgstr "Hodnocení"
 
 #, python-format
 msgid "Rating defined by broadcaster - %d"
@@ -15881,7 +15975,7 @@ msgstr "Hodnocení neurčeno"
 
 #, python-format
 msgid "Rating: %s"
-msgstr ""
+msgstr "Hodnocení: %s"
 
 msgid "Re-enter new PIN"
 msgstr "Znovu zadejte nový PIN"
@@ -15896,7 +15990,7 @@ msgid "Read block size"
 msgstr "Velikost bloku čtení"
 
 msgid "Read movie folders"
-msgstr ""
+msgstr "Číst složky s filmy"
 
 msgid "Read-Only"
 msgstr "Pouze pro čtení"
@@ -15908,10 +16002,10 @@ msgid "Reader"
 msgstr "Čtečka"
 
 msgid "Reading media information timed out."
-msgstr ""
+msgstr "Časový limit pro načítání informací o médiích vypršel."
 
 msgid "Reading media information..."
-msgstr ""
+msgstr "Načítání informací o médiích..."
 
 msgid "Ready"
 msgstr "Připraveno"
@@ -16025,13 +16119,13 @@ msgid "Reception sources to scan"
 msgstr "Zdroje příjmu k prohledání"
 
 msgid "Recognize Blu-ray folders"
-msgstr ""
+msgstr "Rozpoznávání složek Blu-ray"
 
 msgid "Recognize DVD folders"
-msgstr ""
+msgstr "Rozpoznávání složek DVD"
 
 msgid "Recognize movie folders"
-msgstr ""
+msgstr "Rozpoznávání složek s filmy"
 
 msgid "Record"
 msgstr "Nahrávání"
@@ -16067,7 +16161,7 @@ msgid "Recordable media toolbox"
 msgstr "Sada nástrojů pro nahrávatelná média"
 
 msgid "Recorded"
-msgstr ""
+msgstr "Nahráno"
 
 msgid "Recording"
 msgstr "Záznam"
@@ -16101,6 +16195,8 @@ msgid ""
 "Recording failed because the channel's programme information could not be received.\n"
 "%s"
 msgstr ""
+"Nahrávání se nezdařilo, protože nebylo možné přijmout informace o programu kanálu.\n"
+"%s"
 
 msgid "Recording finished"
 msgstr "Nahrávání dokončeno"
@@ -16124,13 +16220,13 @@ msgid "Recording stopped"
 msgstr "Nahrávání zastaveno"
 
 msgid "Recording title"
-msgstr ""
+msgstr "Název nahrávky"
 
 msgid "Recording title and separator"
-msgstr ""
+msgstr "Název a oddělovač nahrávky"
 
 msgid "Recording title separator"
-msgstr ""
+msgstr "Oddělovač názvů nahrávek"
 
 msgid "Recording tuning failed"
 msgstr "Ladění nahrávání se nezdařilo"
@@ -16212,14 +16308,11 @@ msgstr "Obnovit informace o stavu ZeroTier"
 msgid "Refresh every"
 msgstr "Obnova každých (v hod.)"
 
-msgid "Refresh library"
-msgstr ""
-
 msgid "Refresh list of RTL-SDR USB tuners"
 msgstr "Obnovit seznam USB tunerů RTL-SDR"
 
 msgid "Refresh movie folder"
-msgstr ""
+msgstr "Obnovit složku s filmy"
 
 msgid "Refresh rate"
 msgstr "Obnovovací frekvence"
@@ -16252,16 +16345,16 @@ msgid "Relative"
 msgstr "Relativní"
 
 msgid "Relative date"
-msgstr ""
+msgstr "Relativní datum"
 
 msgid "Release Notes"
 msgstr "Poznámky k verzi"
 
 msgid "Release date"
-msgstr ""
+msgstr "Datum vydání"
 
 msgid "Release year"
-msgstr ""
+msgstr "Rok vydání"
 
 msgid "Relevant PIDs Routing"
 msgstr "Směrování příslušných PIDs"
@@ -16296,6 +16389,9 @@ msgstr "Znovu načíst 'black list'"
 msgid "Reload the skin without restarting the GUI when switching skins."
 msgstr "Při přepínání skinů znovu načtěte skin bez restartu grafického rozhraní."
 
+msgid "Reload view"
+msgstr ""
+
 msgid "Reloading EPG Cache..."
 msgstr "Obnova EPG Cache..."
 
@@ -16327,7 +16423,7 @@ msgid "Remember last service in PiP"
 msgstr "Zapamatovat si poslední program v PiP"
 
 msgid "Remember play queue"
-msgstr ""
+msgstr "Zapamatovat si frontu přehrávání"
 
 msgid "Remember service PIN"
 msgstr "Pamatovat si vložený programový PIN"
@@ -16454,7 +16550,7 @@ msgid "Remove all user interface data"
 msgstr "Odstranit všechna data uživatelského rozhraní"
 
 msgid "Remove chapter markers (keep cuts and resume position)"
-msgstr ""
+msgstr "Odebrat značky kapitol (zachovat střihy a obnovit pozici)"
 
 msgid "Remove completed timers after"
 msgstr "Dokončené časovače odstraňovat po (dnech)"
@@ -16466,19 +16562,19 @@ msgid "Remove currently selected title"
 msgstr "Odstranit vybraný titul"
 
 msgid "Remove from queue"
-msgstr ""
+msgstr "Odebrat z fronty"
 
 msgid "Remove highlighted directory from bookmarks"
 msgstr "Odstranit vybranou složku ze záložek"
 
 msgid "Remove orphaned movie companion files"
-msgstr ""
+msgstr "Odstranění osiřelých doprovodných souborů filmu"
 
 msgid "Remove previously stored services from scanned DAB+ multiplexes. Disable this option to retain services when a multiplex is temporarily unavailable."
 msgstr "Odeberte dříve uložené služby z naskenovaných multiplexů DAB+. Tuto možnost deaktivujte, chcete-li služby zachovat, i když je multiplex dočasně nedostupný."
 
 msgid "Remove selected movies from collection"
-msgstr ""
+msgstr "Odebrat vybrané filmy ze sbírky"
 
 msgid "Remove service from AutoCam"
 msgstr "Odebrat službu z AutoCam"
@@ -16521,7 +16617,7 @@ msgstr "Přejmenovat"
 
 #, python-format
 msgid "Rename %(count)d movies with their companion files? %(skipped)d unchanged or incomplete entries were skipped."
-msgstr ""
+msgstr "Přejmenovat %(count)d filmů s jejich doprovodnými soubory? Bylo přeskočeno %(skipped)d nezměněných nebo neúplných položek."
 
 msgid "Rename Directory"
 msgstr "Přejmenovat adresář"
@@ -16533,7 +16629,7 @@ msgid "Rename all related files"
 msgstr "Přejmenovat všechny související soubory"
 
 msgid "Rename collection"
-msgstr ""
+msgstr "Přejmenovat kolekci"
 
 msgid "Rename directory/file"
 msgstr "Přejmenovat adresář/soubor"
@@ -16542,7 +16638,7 @@ msgid "Rename failed!"
 msgstr "Přejmenování selhalo!"
 
 msgid "Rename movie file and companion files"
-msgstr ""
+msgstr "Přejmenování filmového souboru a doprovodných souborů"
 
 msgid "Rename name and description for new events"
 msgstr "Přejmenovat název a popis pro nové události"
@@ -16622,6 +16718,10 @@ msgstr ""
 
 msgid "Replace the static radio background with pictures transmitted by the current DAB+ station."
 msgstr "Nahraďte statické rádiové pozadí obrazy vysílanými aktuální stanicí DAB+."
+
+#, python-format
+msgid "Repository: %s"
+msgstr ""
 
 msgid "Require a PIN code before resetting the receiver configuration."
 msgstr "Před resetováním konfigurace přijímače je vyžadován PIN kód."
@@ -16836,7 +16936,7 @@ msgid "Restore backups"
 msgstr "Obnovit ze zálohy"
 
 msgid "Restore previous playback position"
-msgstr ""
+msgstr "Obnovit předchozí pozici přehrávání"
 
 msgid "Restore settings from a backup"
 msgstr "Obnova nastavení ze zálohy"
@@ -16848,7 +16948,7 @@ msgid "Restore the highlighted slot"
 msgstr "Obnovit označenou pozici"
 
 msgid "Restore to original location"
-msgstr ""
+msgstr "Obnovit do původního umístění"
 
 msgid "Restore your %s %s settings."
 msgstr "Obnova nastavení %s %s."
@@ -16930,7 +17030,7 @@ msgid "Return to previous service"
 msgstr "Návrat na předchozí program"
 
 msgid "Reuse recently read folders for this duration. The cache is limited to 32 folders and 10000 entries. Refresh from the context menu to see external changes immediately."
-msgstr ""
+msgstr "Po tuto dobu znovu použít naposledy přečtené složky. Mezipaměť je omezena na 32 složek a 10 000 položek. Pro okamžité zobrazení externích změn obnovte stránku z kontextové nabídky."
 
 msgid "Reverse bouquet buttons"
 msgstr "Reversní tlačítko přehledu"
@@ -16942,7 +17042,7 @@ msgid "Review"
 msgstr "Recenze"
 
 msgid "Review last maintenance scan"
-msgstr ""
+msgstr "Zkontrolujte poslední skenování údržby"
 
 msgid "Rewind"
 msgstr "Přetočit zpět"
@@ -17089,7 +17189,7 @@ msgid "Running only"
 msgstr "Pouze běžící"
 
 msgid "Runtime"
-msgstr ""
+msgstr "Běhové prostředí"
 
 msgid "Russian"
 msgstr "Rusky"
@@ -17213,7 +17313,7 @@ msgid "Samoan"
 msgstr "Samojština"
 
 msgid "Sample rate"
-msgstr ""
+msgstr "Vzorkovací frekvence"
 
 msgid "San Marino"
 msgstr "San Marino"
@@ -17306,7 +17406,7 @@ msgid "Save and stop"
 msgstr "Uložit a ukončit"
 
 msgid "Save available movie information beside video files, including MKV. Existing EIT files are kept. Automatic creation applies to selected files in the folder view; database browsing does not write to sleeping storage."
-msgstr ""
+msgstr "Ukládat dostupné informace o filmech vedle videosouborů, včetně MKV. Existující soubory EIT zůstávají zachovány. Automatické vytváření se vztahuje na vybrané soubory v zobrazení složek; procházení databáze nezapisuje do neaktivního úložiště."
 
 msgid "Save directory on EXIT"
 msgstr "Uložit poslední adresář při ukončení"
@@ -17328,7 +17428,7 @@ msgid "Save play list on EXIT"
 msgstr "Uložit seznam přehrávání při ukončení"
 
 msgid "Save queue as M3U playlist"
-msgstr ""
+msgstr "Uložit frontu jako playlist M3U"
 
 msgid "Save right directory on exit"
 msgstr "Uložit pravý adresář při ukončení"
@@ -17349,7 +17449,7 @@ msgid "Save the log of the console messages to a file"
 msgstr "Uložit protokol konzolových zpráv do souboru"
 
 msgid "Save the previous playback position and movie duration in the standard .cuts file."
-msgstr ""
+msgstr "Uložit předchozí pozici přehrávání a délku trvání filmu do standardního souboru .cuts."
 
 msgid "Save the right column directory location on exit."
 msgstr "Při ukončení uložit umístění adresáře pravého sloupce."
@@ -17426,7 +17526,7 @@ msgid "Scan additional SR"
 msgstr "Prohledat dodatečný SR"
 
 msgid "Scan cancelled or folder limit reached."
-msgstr ""
+msgstr "Skenování zrušeno nebo dosaženo limitu složek."
 
 msgid "Scan files..."
 msgstr "Hledat soubory..."
@@ -17441,7 +17541,7 @@ msgid "Scan for terrestrial LCNs and create LCN bouquets"
 msgstr "Vyhledejte pozemní LCN a vytvořte LCN seznamy"
 
 msgid "Scan movie folders"
-msgstr ""
+msgstr "Skenování složek s filmy"
 
 msgid "Scan region"
 msgstr "Oblast skenování"
@@ -17487,7 +17587,7 @@ msgid "Scanning for shares..."
 msgstr "Hledání sdílených položek..."
 
 msgid "Scanning movie folders in the background"
-msgstr ""
+msgstr "Skenování složek s filmy na pozadí"
 
 msgid "Scanning swap devices..."
 msgstr "Skenování výměnných zařízení..."
@@ -17556,7 +17656,7 @@ msgid "Scope"
 msgstr "Rozsah"
 
 msgid "Screen layout"
-msgstr ""
+msgstr "Rozložení obrazovky"
 
 msgid "Screen saver mode"
 msgstr "Režim spořiče obrazovky"
@@ -17565,7 +17665,7 @@ msgid "Screen saver movement"
 msgstr "Pohyb spořiče obrazovky"
 
 msgid "Screen style"
-msgstr ""
+msgstr "Styl obrazovky"
 
 msgid "Script Manager"
 msgstr "Správce skriptů"
@@ -17574,10 +17674,10 @@ msgid "ScriptRunner"
 msgstr "ScriptRunner"
 
 msgid "Scroll down"
-msgstr ""
+msgstr "Přejít dolů"
 
 msgid "Scroll up"
-msgstr ""
+msgstr "Posunout nahoru"
 
 msgid "Scrolling Speed"
 msgstr "Rychlost rolování"
@@ -17610,7 +17710,7 @@ msgid "Search in the current view"
 msgstr "Hledat v aktuálním zobrazení"
 
 msgid "Search movie library"
-msgstr ""
+msgstr "Vyhledat v knihovně filmů"
 
 msgid "Search packages by name or description"
 msgstr "Vyhledávání balíčků podle názvu nebo popisu"
@@ -17632,17 +17732,17 @@ msgstr "Hledání na západ ..."
 
 #, python-format
 msgid "Season %(season)s · Episode %(episode)s"
-msgstr ""
+msgstr "Série %(season)s · Epizoda %(episode)s"
 
 #, python-format
 msgid "Season %d"
-msgstr ""
+msgstr "Série %d"
 
 msgid "Season and episode"
-msgstr ""
+msgstr "Série a epizoda"
 
 msgid "Season unknown"
-msgstr ""
+msgstr "Série neznámá"
 
 msgid "Second cable of motorized LNB"
 msgstr "Druhý kabel motorizovaného LNB"
@@ -18070,7 +18170,7 @@ msgstr "Vyberte softcam z dostupného seznamu."
 msgid "Select a bouquet"
 msgstr "Vyberte přehled"
 
-msgid "Select a connected HDD or USB device for the picons."
+msgid "Select a connected disk or SD card for the picons."
 msgstr ""
 
 msgid "Select a debug log file to view:"
@@ -18101,10 +18201,10 @@ msgid "Select a duration to be added to the streaming buffer after a streaming e
 msgstr "Zadejte dobu, která se má přidat do vyrovnávací paměti streamování po chybě streamování. Tato dodatečná vyrovnávací paměť může pomoci předejít dalším problémům se streamováním v důsledku nedostatku místa ve vyrovnávací paměti."
 
 msgid "Select a folder to show again. This does not change database scan paths."
-msgstr ""
+msgstr "Vyberte složku, kterou chcete znovu zobrazit. Cesty prohledávání databáze se tím nezmění."
 
 msgid "Select a list or grid style. Text styles also work without a movie database. Poster styles require an installed metadata provider. Select legacy mode to use the existing list settings."
-msgstr ""
+msgstr "Vyberte styl seznamu nebo mřížky. Textové styly fungují i bez filmové databáze. Styly plakátů vyžadují nainstalovaného poskytovatele metadat. Vyberte starší režim, chcete-li použít stávající nastavení seznamu."
 
 #, python-format
 msgid "Select a location into which to extract '%s':"
@@ -18120,10 +18220,10 @@ msgid "Select a movie"
 msgstr "Vyberte film"
 
 msgid "Select a movie folder outside the trashcan."
-msgstr ""
+msgstr "Vyberte složku s filmy mimo koš."
 
 msgid "Select a movie information bar supplied by the skin."
-msgstr ""
+msgstr "Vyberte informační panel o filmu, který poskytuje skin."
 
 msgid "Select a network adapter"
 msgstr "Vyberte síťový adaptér"
@@ -18187,16 +18287,16 @@ msgid "Select all lines"
 msgstr "Vybrat všechny řádky"
 
 msgid "Select all movies in this list"
-msgstr ""
+msgstr "Vybrat všechny filmy v tomto seznamu"
 
 msgid "Select all movies on this page"
-msgstr ""
+msgstr "Vyberte všechny filmy na této stránce"
 
 msgid "Select all related files"
 msgstr "Vyberte všechny související soubory"
 
 msgid "Select an absolute playlist path."
-msgstr ""
+msgstr "Vyberte absolutní cestu k seznamu skladeb."
 
 msgid "Select an action for the current device"
 msgstr "Vyberte akci pro aktuální zařízení"
@@ -18233,7 +18333,7 @@ msgstr "Vyberte výchozí adresář File Commander:"
 
 #, python-format
 msgid "Select destination for %d movies"
-msgstr ""
+msgstr "Vyberte cíl pro %d filmů"
 
 msgid "Select destination for:"
 msgstr "Zvolte umístění pro:"
@@ -18279,9 +18379,6 @@ msgstr "Vyberte, jak rychle se má parabola pohybovat mezi satelity."
 
 msgid "Select how the arrow buttons 'UP', 'DOWN', 'LEFT' or 'RIGHT' will act during seek actions."
 msgstr "Vyberte, jak se budou tlačítka se šipkami („NAHORU“, „DOLŮ“, „VLEVO“ a „VPRAVO“) chovat během vyhledávání."
-
-msgid "Select how the descrambled data stream is processed. 'Automatic' uses asynchronous writes (lower CPU usage) with automatic fallback to synchronous if kernel AIO is not supported. 'Synchronous' forces blocking writes (stable, most compatible)."
-msgstr "Vyberte, jak se má zpracovávat dekódovaný datový proud. Možnost „Automaticky“ používá asynchronní zápisy (nižší využití CPU) s automatickým návratem k synchronnímu režimu, pokud není podporován jádrový AIO. Možnost „Synchronně“ vynutí blokování zápisů (stabilní, nejvíce kompatibilní)."
 
 msgid "Select how the number buttons will act during seek actions."
 msgstr "Vyberte, jak se budou číselná tlačítka chovat během vyhledávání."
@@ -18365,22 +18462,22 @@ msgid "Select last browsed service"
 msgstr "Vyberte naposledy prohlíženou službu"
 
 msgid "Select maintenance candidates"
-msgstr ""
+msgstr "Vyberte kandidáty na údržbu"
 
-msgid "Select movie"
-msgstr "Vyberte film"
+msgid "Select movie / Mark or unmark movie"
+msgstr ""
 
 msgid "Select movie information or artwork for the receiver display. Small displays fall back to a text layout."
-msgstr ""
+msgstr "Vyberte informace o filmu nebo kresbu pro displej přijímače. Malé displeje se vrátí k rozložení textu."
 
 msgid "Select movies inside or outside the trashcan separately."
-msgstr ""
+msgstr "Vyberte filmy uvnitř koše nebo mimo něj samostatně."
 
 msgid "Select one movie to edit its information."
-msgstr ""
+msgstr "Vyberte jeden film, o kterém chcete upravit informace."
 
 msgid "Select one movie to rename its file."
-msgstr ""
+msgstr "Vyberte jeden film, jehož soubor chcete přejmenovat."
 
 msgid "Select only highlighted file"
 msgstr "Vybrat pouze zvýrazněný soubor"
@@ -18665,7 +18762,7 @@ msgid "Select the end time before which this timer can be activated. After this 
 msgstr "Vyberte čas ukončení, před kterým lze tento časovač aktivovat. Po uplynutí této doby se časovač neaktivuje, i když jsou splněny ostatní podmínky."
 
 msgid "Select the existing movie player behavior for the EXIT button."
-msgstr ""
+msgstr "Vyberte existující chování přehrávače videa pro tlačítko EXIT."
 
 msgid "Select the fast scan provider and press BLUE to start the scan."
 msgstr "Vyberte poskytovatele rychlého skenování a stisknutím MODRÉHO tlačítka spusťte skenování."
@@ -18700,7 +18797,7 @@ msgid "Select the initial position of the timeline marker. The marker is the ver
 msgstr "Vyberte počáteční pozici značky na časové ose. Značka je svislá čára nakreslená v EPG, která ukazuje aktuální čas. Čím větší hodnota, tím více se značka posune doprava a zobrazí více historie a méně nadcházejících událostí."
 
 msgid "Select the initial view when a movie database is enabled. The View action switches between local folders and the movie library."
-msgstr ""
+msgstr "Vyberte počáteční zobrazení, když je povolena databáze filmů. Akce Zobrazit přepíná mezi místními složkami a knihovnou filmů."
 
 msgid "Select the input connector you want to use."
 msgstr "Vyberte vstupní konektor, který chcete použít."
@@ -18732,6 +18829,9 @@ msgstr "Vyberte umístění, do kterého se má záznam uložit:"
 msgid "Select the location where the picon files will be installed."
 msgstr "Vyberte cílové umístění, kam budou nainstalovány soubory picon."
 
+msgid "Select the lowest frequency these CPU cores may run at."
+msgstr ""
+
 msgid "Select the lowest frequency these CPU cores may run at. This frequency is also used in standby."
 msgstr "Vyberte nejnižší frekvenci, na které mohou tato jádra CPU běžet. Tato frekvence se používá i v pohotovostním režimu."
 
@@ -18760,13 +18860,13 @@ msgid "Select the mountpoint for the device."
 msgstr "Vyberte přípojný bod pro zařízení."
 
 msgid "Select the movie folder to scan, including subfolders"
-msgstr ""
+msgstr "Vyberte složku s filmy, které chcete skenovat, včetně podsložek"
 
 msgid "Select the movie path"
 msgstr "Vyberte cestu k filmu"
 
 msgid "Select the movie selection screen layout supplied by the skin."
-msgstr ""
+msgstr "Vyberte rozvržení obrazovky pro výběr filmu, které poskytuje skin."
 
 msgid "Select the network data rate below which the timer should activate as specified. Traffic above this rate with deactivate the timer."
 msgstr "Vyberte rychlost přenosu dat v síti, pod kterou by se měl časovač aktivovat podle specifikace. Provoz nad touto rychlostí s deaktivací časovače."
@@ -18986,7 +19086,7 @@ msgid "Select video output port with UP/DOWN buttons"
 msgstr "Pomocí tlačítek NAHORU/DOLŮ vyberte výstupní port videa"
 
 msgid "Select view and sorting for this movie list"
-msgstr ""
+msgstr "Vyberte zobrazení a řazení pro tento seznam filmů"
 
 msgid "Select what action to take when reaching the end of a media file during playback."
 msgstr "Po dosažení konce souboru během přehrávání, si můžete zvolit chování boxu."
@@ -19194,13 +19294,13 @@ msgid "Serial number"
 msgstr "Sériové číslo"
 
 msgid "Series"
-msgstr ""
+msgstr "Série"
 
 msgid "Series episode sort order"
-msgstr ""
+msgstr "Pořadí řazení epizod seriálu"
 
 msgid "Series information and episode numbers"
-msgstr ""
+msgstr "Informace o seriálu a čísla epizod"
 
 msgid "Serious Classical"
 msgstr "Vážná klasická hudba"
@@ -19909,6 +20009,9 @@ msgstr "Zobrazit informace CCcam"
 msgid "Show CI messages"
 msgstr "Zobrazit zprávy CI"
 
+msgid "Show CW notifications"
+msgstr ""
+
 msgid "Show Capabilities"
 msgstr "Zobrazit možnosti"
 
@@ -20081,7 +20184,7 @@ msgid "Show System Plugin packages"
 msgstr "Zobrazit balíčky systémových pluginů"
 
 msgid "Show TS, MKV and other formats in the file information field. Classic layouts append this information to the title."
-msgstr ""
+msgstr "Zobrazit TS, MKV a další formáty v poli s informacemi o souboru. Klasické rozvržení tyto informace připojí k názvu."
 
 msgid "Show Timer List"
 msgstr "Zobrazí seznam časovačů"
@@ -20105,7 +20208,7 @@ msgid "Show Web Link packages"
 msgstr "Zobrazit balíčky webových odkazů"
 
 msgid "Show a dynamic collection across movie folders. With a movie database it uses indexed files; otherwise a read-only background task creates a snapshot."
-msgstr ""
+msgstr "Zobrazit dynamickou kolekci napříč složkami filmů. V případě databáze filmů se používají indexované soubory; jinak úloha na pozadí, která je pouze pro čtení, vytvoří snímek."
 
 msgid "Show a spinning logo when the system is busy."
 msgstr "Zobrazovat rotující logo, když je systém zaneprázdněný."
@@ -20141,7 +20244,7 @@ msgid "Show background when tuned to a radio channel."
 msgstr "Zobrazit pozadí při radio kanálu."
 
 msgid "Show bookmarks in the movie list"
-msgstr ""
+msgstr "Zobrazit záložky v seznamu filmů"
 
 msgid "Show bouquet on launch"
 msgstr "Zobrazit přehled po spuštění"
@@ -20150,7 +20253,7 @@ msgid "Show build information"
 msgstr "Zobrazit informace o sestavení"
 
 msgid "Show cached movie counts and sizes. Update the cache explicitly from Movie maintenance in the context menu. Browsing does not scan subfolders."
-msgstr ""
+msgstr "Zobrazit počet a velikosti filmů uložených v mezipaměti. Mezipaměť aktualizovat explicitně v sekci Údržba filmů v kontextové nabídce. Procházení neprohledává podsložky."
 
 #, python-format
 msgid "Show cards with uphop %s"
@@ -20187,10 +20290,10 @@ msgid "Show current directory"
 msgstr "Zobrazit aktuální adresář"
 
 msgid "Show current recording length"
-msgstr ""
+msgstr "Zobrazit aktuální délku nahrávky"
 
 msgid "Show cut copy number"
-msgstr ""
+msgstr "Zobrazit číslo vystřižené kopie"
 
 msgid "Show debug log information"
 msgstr "Zobrazit informace o protokolu ladění"
@@ -20235,7 +20338,7 @@ msgid "Show eventinfo plugins"
 msgstr "Zobrazit info pluginy události"
 
 msgid "Show existing movie bookmarks as virtual folder entries. Their targets are accessed only when opened."
-msgstr ""
+msgstr "Zobrazit existující záložky filmů jako položky virtuální složky. Jejich cíle jsou přístupné pouze po otevření."
 
 msgid "Show extended description"
 msgstr "Zobrazit rozšířený popis"
@@ -20256,7 +20359,7 @@ msgid "Show first picture"
 msgstr "Zobrazit první obrázek"
 
 msgid "Show folders"
-msgstr ""
+msgstr "Zobrazit složky"
 
 msgid "Show free space in timer view"
 msgstr "Zobrazit volné místo v zobrazení časovače"
@@ -20296,7 +20399,7 @@ msgid "Show last picture"
 msgstr "Zobrazit poslední obrázek"
 
 msgid "Show links to files and folders. Broken links are omitted when the directory is refreshed."
-msgstr ""
+msgstr "Zobrazit odkazy na soubory a složky. Nefunkční odkazy se při aktualizaci adresáře vynechají."
 
 msgid "Show list of bouquets"
 msgstr "Zobrazit seznamy"
@@ -20323,10 +20426,10 @@ msgid "Show message when recording starts"
 msgstr "Zobrazit zprávu při začátku nahrávání"
 
 msgid "Show movie format"
-msgstr ""
+msgstr "Zobrazit formát filmu"
 
 msgid "Show movie information"
-msgstr ""
+msgstr "Zobrazit informace o filmu"
 
 msgid "Show movie lengths in movie list"
 msgstr "Zobrazit délky filmů v seznamu filmů"
@@ -20389,7 +20492,7 @@ msgid "Show persistent InfoBar while paused"
 msgstr "Při pozastavení zobrazovat trvalý informační panel"
 
 msgid "Show physical folders. Parent navigation, the trashcan, bookmarks, virtual collections and recognized movie structures remain accessible."
-msgstr ""
+msgstr "Zobrazit fyzické složky. Nadřazená navigace, koš, záložky, virtuální kolekce a rozpoznané struktury filmů zůstanou přístupné."
 
 msgid "Show picon background color"
 msgstr "Zobrazit barvu pozadí piconů"
@@ -20515,7 +20618,7 @@ msgid "Show subtitle selection"
 msgstr "Nastavení titulků"
 
 msgid "Show symbolic links"
-msgstr ""
+msgstr "Zobrazit symbolické odkazy"
 
 msgid "Show system information"
 msgstr "Zobrazit informace o systému"
@@ -20548,13 +20651,13 @@ msgid "Show the about screen"
 msgstr "Zobrazit obrazovku s informacemi"
 
 msgid "Show the cut copy suffix, such as _001, even when the recording title comes from metadata. This is not the number of chapter markers."
-msgstr ""
+msgstr "Zobrazit příponu pro vyříznutí, například _001, i když název nahrávky pochází z metadat. Nejedná se o počet značek kapitol."
 
 msgid "Show the last opkg command's output"
 msgstr "Zobrazit výstup posledního příkazu opkg"
 
 msgid "Show the measured length of active recordings in the file information field, updated once a minute in the file view. Database views use cached metadata."
-msgstr ""
+msgstr "Zobrazuje naměřenou délku aktivních nahrávek v poli s informacemi o souboru, která se v zobrazení souboru aktualizuje jednou za minutu. Zobrazení databáze používají metadata uložená v mezipaměti."
 
 msgid "Show the task list"
 msgstr "Zobrazit seznam úkolů"
@@ -20593,7 +20696,7 @@ msgid "Show vertical Program Guide"
 msgstr "Zobrazit vertikálního programového průvodce"
 
 msgid "Show virtual folders first, or sort them among movies by the current title or recording date order."
-msgstr ""
+msgstr "Zobrazit virtuální složky jako první nebo je seřadit mezi filmy podle aktuálního názvu nebo data nahrávání."
 
 msgid "Show warning before restart"
 msgstr "Varovat před restartem přijímače při nahrávání"
@@ -20627,6 +20730,9 @@ msgstr "Zobrazí pluginy a můžete je zde i nainstalovat a nastavit"
 
 msgid "Shows a QR code to open the online manual on your phone or PC"
 msgstr "Zobrazí QR kód pro otevření online manuálu v telefonu nebo počítači"
+
+msgid "Shows a short message on screen when a descrambling key (CW) arrives too late or does not open the channel. The details are always written to the debug log."
+msgstr ""
 
 msgid "Shows available plugins. Here you can download and install them"
 msgstr "Zobrazí dostupné pluginy. Zde si je můžete stáhnout a nainstalovat"
@@ -20702,7 +20808,7 @@ msgid "Simplified Chinese"
 msgstr "Zjednodušená čínština"
 
 msgid "Since the previous visit"
-msgstr ""
+msgstr "Od předchozí návštěvy"
 
 msgid "Sindhi"
 msgstr "Sindhi"
@@ -20824,7 +20930,7 @@ msgid "Skip sensibility for '%s' button"
 msgstr "Citlivost přeskočení pro tlačítko '%s'"
 
 msgid "Skip this many seconds after the chosen preview starting point."
-msgstr ""
+msgstr "Přeskočit tento počet sekund po zvoleném počátečním bodě náhledu."
 
 msgid "Skip time for '%s' button"
 msgstr "Čas přeskočení pro tlačítko '%s'"
@@ -21066,9 +21172,6 @@ msgstr "Jemný rock"
 msgid "Soft mount"
 msgstr "Jednoduché připojení"
 
-msgid "SoftCSA"
-msgstr ""
-
 msgid "SoftCSA Settings"
 msgstr "Nastavení SoftCSA"
 
@@ -21220,7 +21323,7 @@ msgid "Sort by default"
 msgstr "Seřadit podle výchozího nastavení"
 
 msgid "Sort folders with movies"
-msgstr ""
+msgstr "Řazení složek s filmy"
 
 msgid "Sort list by"
 msgstr "Seřadit seznam podle"
@@ -21235,10 +21338,10 @@ msgid "Sort playlists"
 msgstr "Třídění playlistů"
 
 msgid "Sort the whole catalogue before pagination. Long PVR/File temporarily selects another order."
-msgstr ""
+msgstr "Seřadit celý katalog před stránkováním. Dlouhý PVR/Soubor dočasně vybere jiné pořadí."
 
 msgid "Sort this movie list"
-msgstr ""
+msgstr "Seřadit tento seznam filmů"
 
 #, python-format
 msgid "Sort: Directories by %s %s; Files by %s %s."
@@ -21263,7 +21366,7 @@ msgid "Source Packages"
 msgstr "Zdrojové balíčky"
 
 msgid "Source and destination are identical."
-msgstr ""
+msgstr "Zdroj a cíl jsou totožné."
 
 msgid "Source request"
 msgstr "Požadován zdroj"
@@ -21412,10 +21515,10 @@ msgid "Start an instant recording"
 msgstr "Spustit okamžité nahrávání"
 
 msgid "Start at the first early chapter marker"
-msgstr ""
+msgstr "Začít od první značky na začátku kapitoly"
 
 msgid "Start at the resume position, the beginning or the first early chapter marker. Preview does not save playback positions or change watch status."
-msgstr ""
+msgstr "Začít na pozici pokračování, na začátku nebo na značce první kapitoly. Náhled neukládá pozice přehrávání ani nemění stav sledování."
 
 msgid "Start date"
 msgstr "Počáteční datum"
@@ -21449,6 +21552,9 @@ msgstr "Spustit offline dekódování"
 
 msgid "Start or Stop service"
 msgstr "Spustit nebo zastavit službu"
+
+msgid "Start or end multi selection"
+msgstr ""
 
 msgid "Start or stop the selected swap"
 msgstr "Spustit nebo zastavit vybraný swap"
@@ -21484,10 +21590,10 @@ msgid "Start time shift"
 msgstr "Začátek časového posunu"
 
 msgid "Start view"
-msgstr ""
+msgstr "Spustit zobrazení"
 
 msgid "Start watched movies from the beginning"
-msgstr ""
+msgstr "Začít sledované filmy od začátku"
 
 msgid "Start/stop slide show"
 msgstr "Spustit/ukončit prezentaci"
@@ -21567,10 +21673,10 @@ msgid "Stay in time shift at buffer end (for plugins)"
 msgstr "Zůstat v časovém posunu na konci vyrovnávací paměti (pro pluginy)"
 
 msgid "Stay on the marked movie, move to the next movie, or continue in the last navigation direction."
-msgstr ""
+msgstr "Zůstat na označeném filmu, přejít na další film nebo pokračovat v posledním směru navigace."
 
 msgid "Stay on the movie"
-msgstr ""
+msgstr "Zůstat u filmu"
 
 msgid "Step"
 msgstr "Krok"
@@ -21615,7 +21721,7 @@ msgid "Stop entry"
 msgstr "Zastavit záznam"
 
 msgid "Stop playback or preview before changing this movie."
-msgstr ""
+msgstr "Před změnou tohoto filmu zastavte přehrávání nebo si prohlédněte náhled."
 
 msgid "Stop playing this movie?"
 msgstr "Zastavit přehrávání toho filmu?"
@@ -21792,7 +21898,7 @@ msgid "Style:"
 msgstr "Styl:"
 
 msgid "Subchannel ID"
-msgstr ""
+msgstr "ID subkanálu"
 
 msgid "Subnet mask"
 msgstr "Maska podsítě"
@@ -21999,10 +22105,16 @@ msgid "Switch config"
 msgstr "Nastavit přepínání"
 
 msgid "Switch movie and file information"
+msgstr "Přepínání informací o filmu a souboru"
+
+msgid "Switch off HDMI sound when listening through an optical receiver."
 msgstr ""
 
 msgid "Switch off the TV to correct input"
 msgstr "Vypněte televizor, aby vstup byl správný"
+
+msgid "Switch the fan on at"
+msgstr ""
 
 msgid "Switch to 720p video"
 msgstr "Přepnout na 720p video"
@@ -22053,7 +22165,7 @@ msgid "Switch to the other column"
 msgstr "Přepnout do druhého sloupce"
 
 msgid "Switch to the recording channel"
-msgstr ""
+msgstr "Přepnout na nahrávací kanál"
 
 msgid "Switch to the right column"
 msgstr "Přepnout do pravého sloupce"
@@ -22088,9 +22200,6 @@ msgstr "Čas synchronizovat s"
 msgid "Synchronize system time using transponder or Internet."
 msgstr "Synchronizovat systémový čas pomocí transpondéru nebo internetu."
 
-msgid "Synchronous"
-msgstr "Synchronní"
-
 msgid "Syrian Arab Republic"
 msgstr "Syrská Arabská republika"
 
@@ -22116,10 +22225,10 @@ msgid "System Setup"
 msgstr "Nastavení systému"
 
 msgid "System date and time"
-msgstr ""
+msgstr "Systémové datum a čas"
 
 msgid "System date format"
-msgstr ""
+msgstr "Formát systémového data"
 
 msgid "System information"
 msgstr "Systémové informace"
@@ -22197,7 +22306,7 @@ msgid "Tagalog"
 msgstr "Tagalština"
 
 msgid "Tagline"
-msgstr ""
+msgstr "Slogan"
 
 msgid "Tags"
 msgstr "Štítky"
@@ -22340,7 +22449,7 @@ msgid "Temporary directory"
 msgstr "Dočasný adresář"
 
 msgid "Temporary layout and sorting"
-msgstr ""
+msgstr "Dočasné rozvržení a třídění"
 
 msgid "Tennis"
 msgstr "Tenis"
@@ -22584,7 +22693,7 @@ msgid "The backup can take up to about 15 minutes to complete."
 msgstr "Dokončení zálohy může trvat až 15 minut."
 
 msgid "The bookmarked folder is not available."
-msgstr ""
+msgstr "Složka se záložkami není k dispozici."
 
 msgid ""
 "The channel may support VPS\n"
@@ -22597,13 +22706,16 @@ msgid "The command to wake from Standby will be sent multiple times."
 msgstr "Příkaz k probuzení z pohotovostního režimu bude odeslán vícekrát."
 
 msgid "The companion file changed or belongs to a movie again."
-msgstr ""
+msgstr "Doprovodný soubor se změnil nebo opět patří k filmu."
 
 msgid "The complete movie is at the destination, but some source files could not be removed."
-msgstr ""
+msgstr "Celý film je v cílovém umístění, ale některé zdrojové soubory se nepodařilo odstranit."
 
 msgid "The continuation recording could not be identified safely. Both recordings have been kept and will not be merged."
 msgstr "Pokračovací záznam nebylo možné bezpečně identifikovat. Obě nahrávky byly uchovány a nebudou sloučeny."
+
+msgid "The control word received does not open this channel"
+msgstr ""
 
 msgid "The current time shift buffer is no longer available."
 msgstr "Aktuální vyrovnávací paměť časového posunu již není k dispozici."
@@ -22613,7 +22725,7 @@ msgid "The custom mount point for '%s' is empty!"
 msgstr "Vlastní bod připojení pro '%s' je prázdný!"
 
 msgid "The cut list is damaged; it was left unchanged."
-msgstr ""
+msgstr "Seznam střihů je poškozený; byl ponechán beze změny."
 
 msgid ""
 "The default backup selection cannot be changed.\n"
@@ -22627,10 +22739,10 @@ msgstr "Výchozí nastavení je čas buzení - 5 minut a čas začátku časova�
 
 #, python-format
 msgid "The destination '%s' already exists. Choose an empty destination or move the picons manually."
-msgstr ""
+msgstr "Cíl '%s' již existuje. Vyberte prázdný cíl nebo přesuňte ikony ručně."
 
 msgid "The destination changed during the operation."
-msgstr ""
+msgstr "Během operace se cíl změnil."
 
 msgid "The detailed information is intended for developers only."
 msgstr "Podrobné informace jsou určeny pouze pro vývojáře."
@@ -22650,6 +22762,10 @@ msgstr ""
 "Časovač energie chce nastavit %s %s na %s.\n"
 "\n"
 "Stiskněte tlačítko OK a pokračujte pomocí %s %s."
+
+#, python-format
+msgid "The fan switches on when the SoC or the RAM reaches this temperature and off again %d °C below it."
+msgstr ""
 
 #, python-format
 msgid "The file '%s' has been changed. Do you want to discard the changes?"
@@ -22691,7 +22807,7 @@ msgid "The loopthrough setting is wrong."
 msgstr "Loop-through nastavení je chybné."
 
 msgid "The manual maintenance scan offers watched movies only when neither the movie nor its playback position has changed within this many days. Review and select candidates in the context menu before moving them to the trashcan."
-msgstr ""
+msgstr "Ruční kontrola údržby nabízí sledované filmy pouze tehdy, pokud se ani film, ani jeho pozice přehrávání během tohoto počtu dní nezměnily. Před přesunutím do koše si kandidáty prohlédněte a vyberte v kontextové nabídce."
 
 msgid "The manufacturer STARTUP device cannot be mounted for inspection."
 msgstr "Zařízení STARTUP od výrobce nelze namontovat pro účely kontroly."
@@ -22715,60 +22831,63 @@ msgid "The mount point '%s' is used by more than one share."
 msgstr "Přípojný bod '%s' je používán více než jednou sdílenou složkou."
 
 msgid "The movie duration is unknown."
-msgstr ""
+msgstr "Délka filmu není známa."
 
 msgid "The movie file is still being written. Try again later."
-msgstr ""
+msgstr "Soubor filmu se stále zapisuje. Zkuste to znovu později."
 
 msgid "The movie folder or companion file changed."
-msgstr ""
+msgstr "Složka filmu nebo doprovodný soubor se změnil."
 
 msgid "The movie is currently being recorded."
-msgstr ""
+msgstr "Film se momentálně nahrává."
 
 msgid "The movie or its playback position changed since the maintenance scan. Scan again."
-msgstr ""
+msgstr "Film nebo jeho pozice přehrávání se od údržbového skenování změnila. Skenujte znovu."
 
 #, python-format
 msgid "The operation failed. Some files remain at the destination: %s"
-msgstr ""
+msgstr "Operace se nezdařila. Některé soubory zůstaly v cílovém umístění: %s"
 
 msgid "The original location is unknown. Use Move to select a destination."
-msgstr ""
+msgstr "Původní umístění je neznámé. Cíl vyberte pomocí tlačítka Přesunout."
 
 msgid "The panic channel was not found. Please select it again in Channel Selection Settings."
 msgstr "Panický kanál nebyl nalezen. Vyberte jej prosím znovu v Nastavení výběru kanálu."
 
-msgid "The picon destination must be outside the existing picon directory."
+msgid "The picon destination has too few free file entries (inodes). Select a smaller picon package or another storage device."
 msgstr ""
 
-msgid ""
-"The picon package could not be installed. Connect an HDD or USB device and select it as the picon install location in Plugin Browser settings. Check that the device is mounted and writable.\n"
-"\n"
-"Internal flash only allows small packages with up to 1,000 files and 10 MiB, with enough free space and file entries remaining."
+msgid "The picon destination is read-only or does not have enough free space."
+msgstr ""
+
+msgid "The picon destination must be outside the existing picon directory."
+msgstr "Cíl piconu musí být mimo existující adresář piconu."
+
+msgid "The picon package could not be installed. Check the install location, free space and available file entries (inodes) on the image and the destination."
 msgstr ""
 
 #, python-format
 msgid "The picon path '%s' is not a directory."
-msgstr ""
+msgstr "Cesta piconu '%s' není adresář."
 
 msgid "The picon storage device is read-only or full."
-msgstr ""
+msgstr "Úložné zařízení picon je pouze pro čtení nebo je plné."
 
 msgid "The play queue is empty"
-msgstr ""
+msgstr "Fronta přehrávání je prázdná"
 
 msgid "The playlist contains too many movies."
-msgstr ""
+msgstr "Seznam skladeb obsahuje příliš mnoho filmů."
 
 msgid "The playlist is too large."
-msgstr ""
+msgstr "Seznam skladeb je příliš velký."
 
 msgid "The positioner tuner is currently unavailable. Stop recordings or other services using this tuner and try again."
 msgstr "Polohovací tuner je momentálně nedostupný. Zastavte nahrávání nebo jiné služby pomocí tohoto tuneru a zkuste to znovu."
 
 msgid "The preview shows the first 20 filenames."
-msgstr ""
+msgstr "Náhled zobrazuje prvních 20 názvů souborů."
 
 msgid "The previous mount point is already in use."
 msgstr "Předchozí bod připojení se již používá."
@@ -22778,16 +22897,16 @@ msgid "The process will take approximately %d minutes to complete."
 msgstr "Dokončení procesu bude trvat přibližně %d minut."
 
 msgid "The recording changed while the operation was running."
-msgstr ""
+msgstr "Nahrávka se během operace změnila."
 
 msgid "The recording end time has already passed."
 msgstr "Čas ukončení nahrávání již uplynul."
 
 msgid "The recording is still running. Switch to its live channel?"
-msgstr ""
+msgstr "Nahrávání stále probíhá. Přepnout na živý kanál?"
 
 msgid "The recording metadata is too large; it was left unchanged."
-msgstr ""
+msgstr "Metadata nahrávky jsou příliš rozsáhlá; byla ponechána beze změny."
 
 msgid "The requested recording conflicts with other timers. What do you want to do?"
 msgstr "Požadovaný záznam koliduje s jinými časovači. Co chcete dělat?"
@@ -22811,11 +22930,17 @@ msgstr "Kořenový podadresář v souboru STARTUP výrobce nelze bezpečně roz�
 msgid "The running Enigma2 version cannot safely save an active time shift buffer."
 msgstr "Běžící verze Enigmy2 nemůže bezpečně ukládat aktivní vyrovnávací paměť časového posunu."
 
+msgid "The running image slot could not be identified. Nothing was flashed."
+msgstr ""
+
 msgid "The running system's file system cannot be checked."
 msgstr "Souborový systém právě spuštěného systému nelze zkontrolovat."
 
 msgid "The saved PIN was cleared."
 msgstr "Uložený PIN byl vymazán."
+
+msgid "The selected MultiBoot slot is unavailable. Nothing was flashed."
+msgstr ""
 
 msgid ""
 "The selected channel doesn't support VPS for manually programmed timers!\n"
@@ -22891,19 +23016,19 @@ msgid "The timer file '%s' is corrupt and could not be loaded."
 msgstr "Soubor časovače '%s' je poškozený a nelze jej načíst."
 
 msgid "The trash index is damaged."
-msgstr ""
+msgstr "Index koše je poškozen."
 
 msgid "The trash index is too large."
-msgstr ""
+msgstr "Index koše je příliš velký."
 
 msgid "The trash index must not be a symbolic link."
-msgstr ""
+msgstr "Index koše nesmí být symbolický odkaz."
 
 msgid "The trashcan and the movie must be on the same mounted filesystem. No files were copied."
-msgstr ""
+msgstr "Koš a film musí být na stejném připojeném souborovém systému. Nebyly zkopírovány žádné soubory."
 
 msgid "The trashcan must be a directory on the movie's filesystem."
-msgstr ""
+msgstr "Koš musí být adresář v souborovém systému filmu."
 
 msgid ""
 "The unicable connection setting is wrong.\n"
@@ -23013,7 +23138,7 @@ msgid "This device has multiple mount points. Unmount them before checking the f
 msgstr "Toto zařízení má několik přípojných bodů. Před kontrolou souborového systému je odpojte."
 
 msgid "This directory is locked for movie file changes."
-msgstr ""
+msgstr "Koš musí být adresář v souborovém systému filmu."
 
 #, python-format
 msgid "This field allows you to search an additional symbol rate up to %s."
@@ -23052,7 +23177,7 @@ msgid "This menu offers options related managing the software on the %s %s."
 msgstr "Tato nabídka nabízí možnosti týkající se správy softwaru na %s %s."
 
 msgid "This movie is currently unavailable. Check its storage device or network mount."
-msgstr ""
+msgstr "Tento film momentálně není k dispozici. Zkontrolujte jeho úložné zařízení nebo připojení k síti."
 
 msgid "This offset will only be used if the channel does not have its own volume offset."
 msgstr "Tento posun se použije pouze v případě, že kanál nemá vlastní posun hlasitosti."
@@ -23226,16 +23351,16 @@ msgid "This option sets up the picture sharpness, used when the picture is being
 msgstr "Tato volba nastavuje ostrost obrazu,při použití upscalinku obrazu."
 
 msgid "This playlist contains unsupported files. Play queues support video and audio files; open DVD images individually."
-msgstr ""
+msgstr "Tento film momentálně není k dispozici. Zkontrolujte jeho úložné zařízení nebo připojení k síti."
 
 msgid "This provider supplies movie information but no browsable library."
-msgstr ""
+msgstr "Tento poskytovatel nabízí informace o filmech, ale nenabízí prohlížitelnou knihovnu."
 
 msgid "This recording has already ended."
 msgstr "Tato nahrávka již skončila."
 
 msgid "This service is not a local movie file."
-msgstr ""
+msgstr "Tato služba není lokální filmový soubor."
 
 msgid "This service is protected by a parental control PIN!"
 msgstr "Tento program je chráněný rodičovským zámkem!"
@@ -23294,7 +23419,7 @@ msgid "Tigrinya"
 msgstr "Tigrinya"
 
 msgid "Tiles"
-msgstr ""
+msgstr "Dlaždice"
 
 msgid "Time"
 msgstr "Čas"
@@ -23498,10 +23623,10 @@ msgid "Title"
 msgstr "Titul"
 
 msgid "Title (A–Z)"
-msgstr ""
+msgstr "Název (A–Z)"
 
 msgid "Title (Z–A)"
-msgstr ""
+msgstr "Název (Z–A)"
 
 msgid "Title properties"
 msgstr "Vlastnosti"
@@ -23604,7 +23729,7 @@ msgid "Toggle selections"
 msgstr "Přepínání výběrů"
 
 msgid "Toggle series grouping for this folder"
-msgstr ""
+msgstr "Přepnout seskupení sérií pro tuto složku"
 
 msgid "Toggle service name display"
 msgstr "Přepnout zobrazení názvu služby"
@@ -23637,16 +23762,16 @@ msgid "Tonga"
 msgstr "Tonga"
 
 msgid "Too many candidates. Scan a smaller movie folder."
-msgstr ""
+msgstr "Příliš mnoho kandidátů. Naskenujte menší složku s filmy."
 
 msgid "Too many entries. Scan a smaller movie folder."
-msgstr ""
+msgstr "Příliš mnoho položek. Naskenujte menší složku s filmy."
 
 msgid "Too many movies. Scan a smaller movie folder."
-msgstr ""
+msgstr "Příliš mnoho filmů. Naskenujte menší složku s filmy."
 
 msgid "Too many pending movie database changes. Reconnect the database first."
-msgstr ""
+msgstr "Příliš mnoho čekajících změn v databázi filmů. Nejprve se znovu připojte k databázi."
 
 msgid "Top"
 msgstr "nahoru"
@@ -23692,7 +23817,7 @@ msgid "Track"
 msgstr "Stopa"
 
 msgid "Track language"
-msgstr ""
+msgstr "Sledování jazyka"
 
 msgid "Traditional"
 msgstr "Tradiční"
@@ -23710,7 +23835,7 @@ msgid "Transcoding"
 msgstr "Překódování"
 
 msgid "Transfer characteristics"
-msgstr ""
+msgstr "Přenosové charakteristiky"
 
 msgid "Translate Subs On This Service"
 msgstr "Přeložit titulky této služby"
@@ -23962,9 +24087,6 @@ msgstr "Zapnout kontrolku LED"
 msgid "Turn on the power LED"
 msgstr "Zapnout kontrolku LED napájení"
 
-msgid "Turn the software descrambling of CSA-ALT services on or off."
-msgstr ""
-
 msgid "Turning step size"
 msgstr "Krokování ladění"
 
@@ -24100,8 +24222,12 @@ msgstr "Ukrajina"
 msgid "Ukrainian"
 msgstr "Ukrajinština"
 
-msgid "Unable to access the script directory."
+#, python-format
+msgid "Unable to access '%s'."
 msgstr ""
+
+msgid "Unable to access the script directory."
+msgstr "Nelze přistupovat k adresáři skriptů."
 
 #, python-format
 msgid ""
@@ -24113,7 +24239,7 @@ msgstr ""
 
 #, python-format
 msgid "Unable to change the picon storage location: %s"
-msgstr ""
+msgstr "Nelze změnit umístění úložiště picon: %s"
 
 #, python-format
 msgid "Unable to check HDD replacement: %s"
@@ -24137,7 +24263,7 @@ msgid "Unable to load package information!"
 msgstr "Nelze načíst informace o balíčku!"
 
 msgid "Unable to move the movie without overwriting existing files."
-msgstr ""
+msgstr "Nelze přesunout film bez přepsání stávajících souborů."
 
 #, python-format
 msgid "Unable to open tuner (%d)"
@@ -24145,7 +24271,7 @@ msgstr "Nelze otevřít tuner (%d)"
 
 #, python-format
 msgid "Unable to prepare picon storage: %s"
-msgstr ""
+msgstr "Nelze připravit úložiště picon: %s"
 
 msgid "Unable to prepare the bouquet update. The scan will continue without updating bouquets."
 msgstr "Nelze připravit aktualizaci seznamu. Skenování bude pokračovat bez aktualizace seznamů."
@@ -24198,11 +24324,8 @@ msgstr "Nelze aktualizovat vyrovnávací paměť časového posunu."
 msgid "Unable to validate the Unicable position for LNB %d: %s!"
 msgstr "Nelze ověřit pozici Unicable pro LNB %d: %s!"
 
-msgid "Unable to write the time shift event information."
-msgstr "Nelze zapsat informace o události časového posunu."
-
 msgid "Unassigned / pending recordings"
-msgstr ""
+msgstr "Nepřiřazené / čekající nahrávky"
 
 msgid "Unattended upgrade without GUI"
 msgstr "Bezobslužná aktualizace bez GUI"
@@ -24212,7 +24335,7 @@ msgstr "Není k dispozici"
 
 #, python-format
 msgid "Unavailable: %s"
-msgstr ""
+msgstr "Nedostupné: %s"
 
 msgid "Undefined"
 msgstr "Nedefinováno"
@@ -24315,7 +24438,7 @@ msgid "Unless set to 'disabled' you get a preview of channels inside the EPG lis
 msgstr "Pokud není nastaveno na 'deaktivováno', získáte náhled kanálů v seznamu EPG."
 
 msgid "Unlimited"
-msgstr ""
+msgstr "Neomezený"
 
 msgid "Unmark As Dedicated 3D Service"
 msgstr "Odebrat značku 3D programu"
@@ -24352,7 +24475,7 @@ msgid "Unused %s"
 msgstr "Nepoužité %s"
 
 msgid "Unwatched"
-msgstr ""
+msgstr "Nesledované"
 
 msgid "Unzipping Image"
 msgstr "Rozbalování image"
@@ -24364,7 +24487,7 @@ msgid "Up / Active"
 msgstr "Aktivní"
 
 msgid "Up to 256 folders can be hidden."
-msgstr ""
+msgstr "Skrýt lze až 256 složek."
 
 msgid "Up to 50 Mbps"
 msgstr "Až 50 Mbps"
@@ -24394,13 +24517,13 @@ msgid "Update finished!"
 msgstr "Aktualizace dokončena!"
 
 msgid "Update folder movie counts and sizes"
-msgstr ""
+msgstr "Aktualizovat počet a velikosti filmů ve složce"
 
 msgid "Update movie folder snapshot"
-msgstr ""
+msgstr "Aktualizovat snímek složky s filmy"
 
 msgid "Update movie folder snapshot / latest recordings"
-msgstr ""
+msgstr "Aktualizovat snímek složky s filmy / nejnovější nahrávky"
 
 msgid "Update outdated bouquet entries"
 msgstr "Aktualizovat zastaralé položky seznamu"
@@ -24434,10 +24557,10 @@ msgid "Updating"
 msgstr "Aktualizace"
 
 msgid "Updating library index..."
-msgstr ""
+msgstr "Aktualizace indexu knihovny..."
 
 msgid "Updating movie folder snapshot in Tasks"
-msgstr ""
+msgstr "Aktualizace snímku složky s filmy v Úkolech"
 
 msgid "Updating package list."
 msgstr "Aktualizace seznamu balíčků."
@@ -24594,7 +24717,7 @@ msgid "Use a DNS cache to locally store recent DNS lookups to improve performanc
 msgstr "Použít DNS cache k lokálnímu ukládání nedávných DNS vyhledávání pro zlepšení výkonu a snížení latence a odchozího provozu."
 
 msgid "Use an absolute filename ending in .m3u or .m3u8."
-msgstr ""
+msgstr "Použijte absolutní název souboru končící na .m3u nebo .m3u8."
 
 msgid "Use an alternative smaller screen."
 msgstr "Použít alternativní menší obrazovku."
@@ -24624,7 +24747,7 @@ msgid "Use circular LNB"
 msgstr "Použít kruhové LNB"
 
 msgid "Use configured defaults"
-msgstr ""
+msgstr "Použít nakonfigurované výchozí hodnoty"
 
 msgid "Use defaults"
 msgstr "Použít výchozí"
@@ -24666,7 +24789,7 @@ msgid "Use legacy navigation"
 msgstr "Použít starší navigaci"
 
 msgid "Use normal end-of-movie action"
-msgstr ""
+msgstr "Použít normální akci na konci filmu"
 
 msgid "Use official channel numbering"
 msgstr "Použít ofciální číslování kanálů"
@@ -24693,10 +24816,10 @@ msgid "Use power measurement"
 msgstr "Použít sílu měření"
 
 msgid "Use relative dates or the configured system date format, with or without the time."
-msgstr ""
+msgstr "Použijte relativní data nebo nakonfigurovaný systémový formát data, s časem nebo bez něj."
 
 msgid "Use selected sorting"
-msgstr ""
+msgstr "Použít vybrané řazení"
 
 msgid "Use skin default"
 msgstr "Použít výchozí nastavení skinu"
@@ -24756,22 +24879,22 @@ msgid "Use the current selection and exit"
 msgstr "Použít aktuální výběr a odejít"
 
 msgid "Use the database title when available, the original recording title, or the filename. Title cleanup applies after this choice. Grouped series keep their series title."
-msgstr ""
+msgstr "Použijte název databáze, pokud je k dispozici, původní název nahrávky nebo název souboru. Po této volbě se použije vyčištění názvu. Seskupené série si zachovají svůj název série."
 
 msgid "Use the existing default playback location. Press OK to select a folder."
-msgstr ""
+msgstr "Použít stávající výchozí umístění přehrávání. Stisknutím tlačítka OK vyberte složku."
 
 msgid "Use the extended List"
 msgstr "Použít rozšířený seznam"
 
 msgid "Use the normal end action, ask, or switch to the recording channel when playback catches up with a local recording that is still running."
-msgstr ""
+msgstr "Použijte normální akci ukončení, zeptejte se nebo přepněte na nahrávací kanál, když přehrávání dožene lokální nahrávku, která stále běží."
 
 msgid "Use the selected sort order, keep folders first, or sort folders together with movie files."
-msgstr ""
+msgstr "Použijte vybrané pořadí řazení, ponechte složky jako první nebo seřaďte složky společně s filmovými soubory."
 
 msgid "Use the title before this separator as the virtual folder name. An empty separator groups identical titles."
-msgstr ""
+msgstr "Jako název virtuální složky použijte název před tímto oddělovačem. Prázdný oddělovač seskupuje identické názvy."
 
 msgid "Use the wizard to set up basic features"
 msgstr "Použijte průvodce pro nastavení základních funkcí"
@@ -25151,7 +25274,7 @@ msgid "View as list"
 msgstr "Zobrazit jako seznam"
 
 msgid "View for this movie list only"
-msgstr ""
+msgstr "Zobrazit pouze tento seznam filmů"
 
 msgid "View mode"
 msgstr "Režim zobrazení"
@@ -25203,13 +25326,13 @@ msgid "Virtual Keyboard Text:"
 msgstr "Text na virtuální klávesnici:"
 
 msgid "Virtual collections"
-msgstr ""
+msgstr "Virtuální sbírky"
 
 msgid "Virtual folder — movie files stay in their original locations."
-msgstr ""
+msgstr "Virtuální složka – soubory filmů zůstávají na svých původních místech."
 
 msgid "Virtual folders before movies"
-msgstr ""
+msgstr "Virtuální složky před filmy"
 
 msgid "Visual impaired commentary"
 msgstr "Komentář pro zrakově postižené"
@@ -25260,7 +25383,7 @@ msgid "Volume/Mute display timer"
 msgstr "Časovač zobrazení hlasitosti/ztlumení"
 
 msgid "Votes"
-msgstr ""
+msgstr "Hlasy"
 
 msgid "Vu+ MultiBoot"
 msgstr "Vu+ MultiBoot"
@@ -25293,7 +25416,7 @@ msgid "Wait for timesync at startup"
 msgstr "Při spuštění počkat na synchronizaci času"
 
 msgid "Wait this long after moving the selection before starting a preview."
-msgstr ""
+msgstr "Po přesunutí výběru počkejte tak dlouho, než se spustí náhled."
 
 msgid "Waiting"
 msgstr "Připraveno"
@@ -25303,6 +25426,9 @@ msgstr "Čekání na IP adresu..."
 
 msgid "Waiting for partition"
 msgstr "Čeká se na oddíl"
+
+msgid "Waiting for recording to stop..."
+msgstr ""
 
 msgid "Wake from Shutdown allowed"
 msgstr "Probuzení z hlubokého spánku je povoleno"
@@ -25379,10 +25505,10 @@ msgid "Watch movies..."
 msgstr "Sledovat filmy..."
 
 msgid "Watched"
-msgstr ""
+msgstr "Shlédnuto"
 
 msgid "Watched from (%)"
-msgstr ""
+msgstr "Shlédnuto od (%)"
 
 msgid "Water sport"
 msgstr "vodní sporty"
@@ -25516,7 +25642,7 @@ msgid "When 'Enabled', the timer view will show the free space on the target dev
 msgstr "Když je zapnuto, zobrazení časovače zobrazí volné místo na cílovém zařízení. Tím se zařízení probudí z režimu spánku."
 
 msgid "When disabled, skip recordings already indexed by E2MDB with the same title and descriptions. If the database is unavailable or the match is uncertain, record normally."
-msgstr ""
+msgstr "Pokud je tato možnost zakázána, přeskakují se nahrávky již indexované E2MDB se stejným názvem a popisem. Pokud databáze není k dispozici nebo je shoda nejistá, nahrává se normálně."
 
 msgid "When enabled, AIT data will be included in http streams. This allows a client receiver to use HbbTV."
 msgstr "Při povolení budou přidávána AIT data do streamu. To umožní klientskému přijímači používat HbbTV."
@@ -25728,6 +25854,9 @@ msgstr "Jestliže je povoleno, toto nastavení má větší váhu než 'Preferov
 msgid "When enabled, time shift starts automatically in background after the selected time."
 msgstr "Je-li povoleno, časový posun se po uplynutí vybraného času automaticky spustí na pozadí."
 
+msgid "When enabled, turn on the software descrambling of CSA-ALT services. Takes effect with the next channel switch."
+msgstr ""
+
 msgid "When enabled, unused time shift buffers are deleted when changing services. When disabled, the buffers are managed as normal. Keeping temporary buffers does not create permanent recordings. Saved recordings are not affected."
 msgstr "Je-li povoleno, nepoužité vyrovnávací paměti časového posunu se při změně služeb smažou. Když je zakázáno, jsou vyrovnávací paměti spravovány jako obvykle. Uchovávání dočasných vyrovnávacích pamětí nevytváří trvalé záznamy. Uložené nahrávky nejsou ovlivněny."
 
@@ -25738,7 +25867,7 @@ msgid "When enabled, your receiver will detect activity on the VCR SCART input."
 msgstr "Jestliže je povoleno, přijímač bude detekovat aktivitu na vstupu VCR SCART."
 
 msgid "When movie information is displayed"
-msgstr ""
+msgstr "Když se zobrazí informace o filmu"
 
 msgid "When nonzero, a recording will start the nominated period before the starting time indicated in the EPG."
 msgstr "Při nenulové hodnotě nahrávání začne dříve, než je čas začátku uvedený v EPG."
@@ -25762,10 +25891,10 @@ msgid "When set to 'Yes' a specific Softcam can be assigned to each encrypted se
 msgstr "Při nastavení na „Ano“ lze ke každé šifrované službě přiřadit konkrétní Softcam."
 
 msgid "When starting a movie, keep its previous playback position as a chapter marker. Existing chapter markers remain available."
-msgstr ""
+msgstr "Při spuštění filmu zachovat předchozí pozici přehrávání jako značku kapitoly. Stávající značky kapitol zůstanou k dispozici."
 
 msgid "When starting from the beginning, skip the recording lead-in using an early chapter marker. Resume positions and cut boundaries are respected."
-msgstr ""
+msgstr "Pokud začínáte od začátku, přeskočte úvodní část nahrávky pomocí značky úvodní kapitoly. Pozice obnovení a hranice střihu jsou respektovány."
 
 msgid "When the content has an aspect ratio of 16:9, choose whether to scale/stretch the picture."
 msgstr "Pro obsah s poměrem stran 16:9 zvolte, zda chcete změnit velikost/roztáhnout obraz."
@@ -26944,6 +27073,64 @@ msgstr "ano (uchovat zdroje)"
 
 msgid "®"
 msgstr "®"
+
+#, python-format
+#~ msgid "%d movies selected"
+#~ msgstr "Vybráno %d filmů"
+
+#~ msgid "No movies found. Select files and folders from View to see unscanned recordings."
+#~ msgstr "Nebyly nalezeny žádné filmy. Chcete-li zobrazit nenaskenované nahrávky, vyberte soubory a složky z nabídky Zobrazit."
+
+#~ msgid "Refresh library"
+#~ msgstr "Obnovit knihovnu"
+
+#~ msgid "Unable to write the time shift event information."
+#~ msgstr "Nelze zapsat informace o události časového posunu."
+
+#~ msgid "Aggressive"
+#~ msgstr "Agresivní"
+
+#~ msgid "Back"
+#~ msgstr "Zpět"
+
+#~ msgid "Decoder release strategy"
+#~ msgstr "Strategie uvolnění dekodéru"
+
+#~ msgid "Decoder start timeout"
+#~ msgstr "Časový limit spuštění dekodéru"
+
+#~ msgid "How to release the hardware decoder when switching to software descrambling. 'Quick' releases immediately (faster zapping). 'Normal' performs a clean shutdown first (more stable on some boxes). 'Aggressive' performs a full descrambler reset between encrypted channels."
+#~ msgstr "Jak uvolnit hardwarový dekodér při přepnutí na softwarové dekodování. „Rychlé“ uvolní okamžitě (rychlejší přepínání). „Normální“ provede nejprve čisté vypnutí (u některých přijímačů stabilnější). „Agresivní“ provede úplný reset dekodéru mezi šifrovanými kanály."
+
+#~ msgid "Maximum time to wait for the first descrambling key (CW) before starting the decoder. 'Disabled' starts the decoder immediately without waiting."
+#~ msgstr "Maximální doba čekání na první dekódovací klíč (CW) před spuštěním dekodéru. „Zakázáno“ spustí dekodér okamžitě bez čekání."
+
+#~ msgid "Select how the descrambled data stream is processed. 'Automatic' uses asynchronous writes (lower CPU usage) with automatic fallback to synchronous if kernel AIO is not supported. 'Synchronous' forces blocking writes (stable, most compatible)."
+#~ msgstr "Vyberte, jak se má zpracovávat dekódovaný datový proud. Možnost „Automaticky“ používá asynchronní zápisy (nižší využití CPU) s automatickým návratem k synchronnímu režimu, pokud není podporován jádrový AIO. Možnost „Synchronně“ vynutí blokování zápisů (stabilní, nejvíce kompatibilní)."
+
+#~ msgid "Select movie"
+#~ msgstr "Vyberte film"
+
+#~ msgid "Synchronous"
+#~ msgstr "Synchronní"
+
+#~ msgid "Select a connected HDD or USB device for the picons."
+#~ msgstr "Vyberte připojený pevný disk nebo USB zařízení pro picony."
+
+#~ msgid "SoftCSA"
+#~ msgstr "SoftCSA"
+
+#~ msgid ""
+#~ "The picon package could not be installed. Connect an HDD or USB device and select it as the picon install location in Plugin Browser settings. Check that the device is mounted and writable.\n"
+#~ "\n"
+#~ "Internal flash only allows small packages with up to 1,000 files and 10 MiB, with enough free space and file entries remaining."
+#~ msgstr ""
+#~ "Balíček picon se nepodařilo nainstalovat. Připojte pevný disk nebo USB zařízení a vyberte jej jako umístění instalace piconu v nastavení prohlížeče pluginů. Zkontrolujte, zda je zařízení připojeno a zda je na něj možné zapisovat.\n"
+#~ "\n"
+#~ "Vnitřní flash paměť umožňuje pouze malé balíčky s maximálně 1 000 soubory a 10 MiB, s dostatkem volného místa a zbývajících položek souborů."
+
+#~ msgid "Turn the software descrambling of CSA-ALT services on or off."
+#~ msgstr "Zapněte nebo vypněte softwarové dekódování služeb CSA-ALT."
 
 #, python-format
 #~ msgid "%d minutes"

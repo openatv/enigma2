@@ -3,20 +3,21 @@
 # Automatically generated, 2005.
 # Adga56 <adga45@gmail.com>, 2021, 2022, 2023, 2025, 2026.
 # Gediminas Murauskas <muziejusinfo@gmail.com>, 2021.
+# Adga56 <adga56@users.noreply.hosted.weblate.org>, 2026.
 msgid ""
 msgstr ""
 "Project-Id-Version: OpenATV Enigma2\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-27 22:08+0000\n"
-"PO-Revision-Date: 2026-08-16 18:13+0000\n"
-"Last-Translator: Adga56 <adga45@gmail.com>\n"
+"POT-Creation-Date: 2026-12-19 20:45+0000\n"
+"PO-Revision-Date: 2026-12-11 18:30+0000\n"
+"Last-Translator: Adga56 <adga56@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Lithuanian <https://hosted.weblate.org/projects/openatv/enigma2-7-0-po/lt/>\n"
 "Language: lt\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
-"X-Generator: Weblate 2026.9.dev0\n"
+"X-Generator: Weblate 2027.1.0.dev0\n"
 "X-Poedit-SourceCharset: UTF-8\n"
 
 msgid ""
@@ -43,7 +44,7 @@ msgid "  Red key : Show/Hide channel name"
 msgstr "  Raudonas mygtukas: rodyti/slėpti kanalo pavadinimą"
 
 msgid " (+5 volt terrestrial)"
-msgstr ""
+msgstr " (+5 voltų antžeminė)"
 
 #, python-format
 msgid " (Channel %s)"
@@ -99,11 +100,11 @@ msgid "!! Boot loader Upgrade !!"
 msgstr "!! Įkrovos tvarkyklės atnaujinimas !!"
 
 msgid "# = Reboot required if this item is changed."
-msgstr ""
+msgstr "# = Reikia perkrauti, jei šis elementas pakeistas."
 
 #, python-format
 msgid "%(title)s (%(count)d)"
-msgstr ""
+msgstr "%(title)s (%(count)d)"
 
 msgid "%-H:%M"
 msgstr "%-V:%M"
@@ -123,9 +124,9 @@ msgstr "%.2f GB"
 #, python-format
 msgid "%.2f Second"
 msgid_plural "%.2f Seconds"
-msgstr[0] ""
-msgstr[1] ""
-msgstr[2] ""
+msgstr[0] "%.2f Sekundė"
+msgstr[1] "%.2f Sekundės"
+msgstr[2] "%.2f Sekundžių"
 
 #, python-format
 msgid "%02d.%02d."
@@ -220,7 +221,7 @@ msgstr[2] "%d val."
 
 #, python-format
 msgid "%d Hz"
-msgstr ""
+msgstr "%d Hz"
 
 #, python-format
 msgid "%d MB"
@@ -296,7 +297,7 @@ msgstr[2] "%d Metų"
 
 #, python-format
 msgid "%d additional slots have been created.\n"
-msgstr ""
+msgstr "%d buvo sukurta papildomų vietų.\n"
 
 #, python-format
 msgid "%d core"
@@ -315,13 +316,13 @@ msgstr[2] "%d informacijos santraukos katalogo paketų buvo atnaujinta."
 #, python-format
 msgid "%d host found."
 msgid_plural "%d hosts found."
-msgstr[0] ""
-msgstr[1] ""
-msgstr[2] ""
+msgstr[0] "%d rastas prieglobos kompiuteris"
+msgstr[1] "%d rasti prieglobos kompiuteriai"
+msgstr[2] "%d rasta prieglobos kompiuterių"
 
 #, python-format
 msgid "%d jobs are running in the background!"
-msgstr ""
+msgstr "%d užduotys veikia fone!"
 
 #, python-format
 msgid "%d kB"
@@ -333,15 +334,18 @@ msgstr "%d min."
 
 #, python-format
 msgid "%d min recorded"
-msgstr ""
+msgstr "%d min įrašyta"
+
+#, python-format
+msgid "%d movie selected"
+msgid_plural "%d movies selected"
+msgstr[0] ""
+msgstr[1] ""
+msgstr[2] ""
 
 #, python-format
 msgid "%d movies"
-msgstr ""
-
-#, python-format
-msgid "%d movies selected"
-msgstr ""
+msgstr "%d filmai"
 
 #, python-format
 msgid "%d ms"
@@ -350,74 +354,78 @@ msgstr "%d msek."
 #, python-format
 msgid "%d network found."
 msgid_plural "%d networks found."
-msgstr[0] ""
-msgstr[1] ""
-msgstr[2] ""
+msgstr[0] "%d rastas tinklas."
+msgstr[1] "%d rasti tinklai."
+msgstr[2] "%d rasta tinklų."
 
 #, python-format
 msgid "%d new"
-msgstr ""
+msgstr "%d nauja"
 
 #, python-format
 msgid "%d obsolete manufacturer STARTUP files will be replaced or removed."
-msgstr ""
+msgstr "%d pasenę gamintojo STARTUP failai bus pakeisti arba pašalinti."
 
 #, python-format
 msgid "%d of %d channels contained a DAB+ ensemble"
-msgstr ""
+msgstr "%d %d kanalų turėjo DAB+ ansamblį"
 
 #, python-format
 msgid "%d of %d feeds completed"
+msgstr "%d iš %d srautų baigti"
+
+#, python-format
+msgid "%d of %d selected movies are being recorded."
 msgstr ""
 
 #, python-format
 msgid "%d package found."
 msgid_plural "%d packages found."
-msgstr[0] ""
-msgstr[1] ""
-msgstr[2] ""
+msgstr[0] "%d paketas rastas."
+msgstr[1] "%d paketai rasti."
+msgstr[2] "%d paketų rasta."
 
 #, python-format
 msgid "%d package has an update."
 msgid_plural "%d packages have updates."
-msgstr[0] ""
-msgstr[1] ""
-msgstr[2] ""
+msgstr[0] "%d paketas turi atnaujinimą."
+msgstr[1] "%d paketai turi atnaujinimų."
+msgstr[2] "%d paketų turi atnaujinimą."
 
 #, python-format
 msgid "%d package installable."
 msgid_plural "%d packages installable."
-msgstr[0] ""
-msgstr[1] ""
-msgstr[2] ""
+msgstr[0] "%d paketas gali būti atnaujinamas."
+msgstr[1] "%d paketai gali būti atnaujinami."
+msgstr[2] "%d paketų gali būti atnaujinama."
 
 #, python-format
 msgid "%d package installed."
 msgid_plural "%d packages installed."
-msgstr[0] ""
-msgstr[1] ""
-msgstr[2] ""
+msgstr[0] "%d įdiegtas paketas."
+msgstr[1] "%d įdiegti paketai."
+msgstr[2] "%d įdiegta paketų."
 
 #, python-format
 msgid "%d package marked for install."
 msgid_plural "%d packages marked for install."
-msgstr[0] ""
-msgstr[1] ""
-msgstr[2] ""
+msgstr[0] "%d paketas pažymėtas diegimui."
+msgstr[1] "%d paketai pažymėti diegimui."
+msgstr[2] "%d paketų pažymėta diegimui."
 
 #, python-format
 msgid "%d package marked for remove."
 msgid_plural "%d packages marked for remove."
-msgstr[0] ""
-msgstr[1] ""
-msgstr[2] ""
+msgstr[0] "%d paketas pažymėtas pašalinimui."
+msgstr[1] "%d paketai pažymėti pašalinimui."
+msgstr[2] "%d paketų pažymėta pašalinimui."
 
 #, python-format
 msgid "%d package marked for update."
 msgid_plural "%d packages marked for update."
-msgstr[0] ""
-msgstr[1] ""
-msgstr[2] ""
+msgstr[0] "%d paketas pažymėtas atnaujinimui."
+msgstr[1] "%d paketai pažymėti atnaujinimui."
+msgstr[2] "%d paketų pažymėta atnaujinimui."
 
 #, python-format
 msgid "%d package upgraded."
@@ -478,24 +486,24 @@ msgstr[2] "%d paketų buvo atnaujinta."
 #, python-format
 msgid "%d plugin is not available:"
 msgid_plural "%d plugins are not available:"
-msgstr[0] ""
-msgstr[1] ""
-msgstr[2] ""
+msgstr[0] "%d priedas nėra prieinamas:"
+msgstr[1] "%d priedai nėra prieinami:"
+msgstr[2] "%d priedų nėra prieinama:"
 
 #, python-format
 msgid "%d radio bouquets created"
-msgstr ""
+msgstr "%d sukurti radijo paketai"
 
 #, python-format
 msgid "%d service found."
 msgid_plural "%d services found."
-msgstr[0] ""
-msgstr[1] ""
-msgstr[2] ""
+msgstr[0] "%d rasta paslauga."
+msgstr[1] "%d rastos paslaugos."
+msgstr[2] "%d rasta paslaugų."
 
 #, python-format
 msgid "%d slots have been created on the device.\n"
-msgstr ""
+msgstr "%d Įrenginyje sukurta lizdų.\n"
 
 #, python-format
 msgid "%d times"
@@ -537,14 +545,18 @@ msgstr "%s%s nuotolinio valdymo pultas (gimtasis)"
 
 #, python-format
 msgid "%s %sB"
-msgstr ""
+msgstr "%s %sB"
 
 #, python-format
 msgid "%s (cached)"
-msgstr ""
+msgstr "%s (talpykloje)"
 
 #, python-format
 msgid "%s (motor)"
+msgstr "%s (variklis)"
+
+#, python-format
+msgid "%s (second attempt)"
 msgstr ""
 
 #, python-format
@@ -553,11 +565,11 @@ msgstr "%s - Sąranka"
 
 #, python-format
 msgid "%s Browser Manage Actions"
-msgstr ""
+msgstr "%s Naršyklės valdymo veiksmai"
 
 #, python-format
 msgid "%s DMIPS per core"
-msgstr ""
+msgstr "%s DMIPS vienam branduoliui"
 
 #, python-format
 msgid "%s GHz"
@@ -585,7 +597,7 @@ msgstr "%s peržiūra"
 
 #, python-format
 msgid "%s action failed (exit code %s)"
-msgstr ""
+msgstr "%s veiksmas nepavyko (išėjimo kodas %s)"
 
 #, python-format
 msgid "%s additional screens"
@@ -601,7 +613,7 @@ msgstr "%s buvo išjungtas."
 
 #, python-format
 msgid "%s imported from remote receiver."
-msgstr ""
+msgstr "%s importuota iš nuotolinio imtuvo."
 
 #, python-format
 msgid ""
@@ -609,10 +621,13 @@ msgid ""
 "\n"
 "Do you want to start it?"
 msgstr ""
+"%s šiuo metu nevyksta. \n"
+"\n"
+"Norite pradėti?"
 
 #, python-format
 msgid "%s is currently stopped or unreachable. Press GREEN to start it."
-msgstr ""
+msgstr "%s šiuo metu yra sustabdytas arba nepasiekiamas. Paspauskite ŽALIĄ, kad jį paleistumėte."
 
 #. TRANSLATORS: The satellite with name '%s' is no longer used after a configuration change. The user is asked whether or not the satellite should be deleted.
 #, python-format
@@ -628,15 +643,15 @@ msgid "%s not available."
 msgstr "%s: nėra."
 
 msgid "%s support"
-msgstr ""
+msgstr "%s palaikymas"
 
 #, python-format
 msgid "%s version"
-msgstr ""
+msgstr "%s versija"
 
 #, python-format
 msgid "%s webif disabled"
-msgstr ""
+msgstr "%s webif išjungtas"
 
 #, python-format
 msgid "%s%d min"
@@ -649,7 +664,7 @@ msgstr "%s%s(Default: %s)"
 
 #, python-format
 msgid "%s. (Lowest)"
-msgstr ""
+msgstr "%s. (Žemiausia)"
 
 #, python-format
 msgid "%s/%s: %s"
@@ -657,11 +672,11 @@ msgstr "%s/%s: %s"
 
 #, python-format
 msgid "%s: bouquet could not be cleared"
-msgstr ""
+msgstr "%s: paketas negalėjo būti išvalytas"
 
 #, python-format
 msgid "%s: bouquet could not be written"
-msgstr ""
+msgstr "%s: paketas negalėjo būti parašytas"
 
 #, python-format
 msgid "%sMode for FHD (up to 1080p)"
@@ -707,23 +722,23 @@ msgstr ""
 
 #, python-format
 msgid "'%s' is already set by a dedicated setting above, remove it from 'Mount options'."
-msgstr ""
+msgstr "'%s' jau nustatytas specialiu nustatymu aukščiau, pašalinkite jį iš 'Mount options'."
 
 #, python-format
 msgid "'%s' is listed more than once in 'Mount options'."
-msgstr ""
+msgstr "\"%s\" kelis kartus nurodoma \"Mount options\" sąraše."
 
 #, python-format
 msgid "'%s' mounted."
-msgstr ""
+msgstr "\"%s\" pajungta."
 
 #, python-format
 msgid "'%s' unmounted."
-msgstr ""
+msgstr "\"%s\" atjungta."
 
 #, python-format
 msgid "'%s' uses enterprise authentication (802.1X). Networks like this cannot be set up here, they have to be configured manually in wpa_supplicant.conf."
-msgstr ""
+msgstr "\"%s\" naudoja įmonės autentifikavimą (802.1X). Tokie tinklai čia negali būti sukurti, juos reikia konfigūruoti rankiniu būdu wpa_supplicant.conf."
 
 msgid "'Handle Standby from TV' has a higher priority than 'Handle input from TV'."
 msgstr "'Rankenėlės budėjimo režimas iš televizoriaus' turi didesnį prioritetą nei 'Rankenėlė iš televizoriaus'."
@@ -743,7 +758,7 @@ msgid "(Attention: There will be a restart after %d crashes.)"
 msgstr "(Dėmesio: Bus paleista iš naujo po %d gedimų.)"
 
 msgid "(Deep) Standby only"
-msgstr ""
+msgstr "(Deep) Tik budėjimo režimas"
 
 msgid "(PiP)"
 msgstr "(PiP)"
@@ -780,13 +795,13 @@ msgid "-"
 msgstr "-"
 
 msgid "- No space left on backup device."
-msgstr ""
+msgstr "- Atsarginės kopijos įrenginyje neliko vietos."
 
 msgid "- No write permission on backup device."
-msgstr ""
+msgstr "- Nėra rašymo leidimo atsarginės kopijos įrenginyje."
 
 msgid "- Wrong backup destination."
-msgstr ""
+msgstr "- Neteisinga atsarginė vieta."
 
 msgid "-24 Hours"
 msgstr "-24 valandos"
@@ -795,19 +810,19 @@ msgid "-24h/+24 Hours"
 msgstr "-24v/+ 24 valandos"
 
 msgid "/media/hdd already exists and is not a directory. It will not be overwritten."
-msgstr ""
+msgstr "/media/HDD jau egzistuoja ir nėra katalogas. Jis nebus perrašytas."
 
 msgid "/media/hdd contains files or other directories. Move them before enabling HDD replacement; nothing has been deleted."
-msgstr ""
+msgstr "/media/HDD turi failus ar kitus katalogus. Perkelkite juos prieš įjungiant HDD keitimą; niekas nebuvo ištrinta."
 
 msgid "/media/hdd is an existing symbolic link to another location. It will not be overwritten."
-msgstr ""
+msgstr "/media/HDD yra esama simbolinė nuoroda į kitą vietą. Ji nebus perrašyta."
 
 msgid "/media/hdd is in use. Unmount the existing device or share before changing the HDD replacement."
-msgstr ""
+msgstr "/media/HDD naudojamas. Prieš keisdami HDD keitimą, atjunkite esamą įrenginį arba bendrinkite."
 
 msgid "/media/hdd is reserved by another device in /etc/fstab. Change that device's mount point first."
-msgstr ""
+msgstr "/media/HDD rezervuoja kitas įrenginys /etc/fstab. Pirmiausia pakeiskite to įrenginio tvirtinimo tašką."
 
 msgid "/s"
 msgstr "/s"
@@ -822,7 +837,7 @@ msgid "1"
 msgstr "1"
 
 msgid "1. (Highest)"
-msgstr ""
+msgstr "1. (Aukščiausias)"
 
 msgid "10bit"
 msgstr "10 bitų"
@@ -834,7 +849,7 @@ msgid "12, show Latin-1 characters except for greek and cyrillic, switch to 8 if
 msgstr "12, rodyti lotyniškus-1 simbolius, išskyrus graikų ir kirilicos simbolius, jei reikia, pereikite prie 8."
 
 msgid "12-bit HDR (no PiP)"
-msgstr ""
+msgstr "12 bitų HDR (be PiP)"
 
 msgid "12V output"
 msgstr "12V išvestis"
@@ -855,19 +870,19 @@ msgid "16:9 Always"
 msgstr "Visada 16:9"
 
 msgid "16:9 Combined"
-msgstr ""
+msgstr "16:9 Bendras rezultatas"
 
 msgid "16:9 Ignore"
-msgstr ""
+msgstr "16:9 Ignoruoti"
 
 msgid "16:9 Letterbox"
 msgstr "16:10 įterpiant juodas juostas"
 
 msgid "16:9 PanScan"
-msgstr ""
+msgstr "16:9 PanScan"
 
 msgid "16:9 reset to normal"
-msgstr ""
+msgstr "16:9 atstatymas į normalią būseną"
 
 msgid "1st InfoBar timeout"
 msgstr "Pirma infojuosta išsijungs po"
@@ -879,7 +894,7 @@ msgid "2"
 msgstr "2"
 
 msgid "2 tuners: 2 SAT sockets, 1 C/T socket"
-msgstr ""
+msgstr "2 imtuvai: 2 SAT lizdai, 1 C/T lizdas"
 
 msgid "2nd InfoBar"
 msgstr "Antra info juosta"
@@ -927,10 +942,10 @@ msgid "4"
 msgstr "4"
 
 msgid "4:3 Combined"
-msgstr ""
+msgstr "4:3 Kombinuota"
 
 msgid "4:3 Ignore"
-msgstr ""
+msgstr "4:3 Ignoruoti"
 
 msgid "4:3 Letterbox"
 msgstr "4:3 įterpiant juodas juostas viršuje ir apačioje"
@@ -945,7 +960,7 @@ msgid "5"
 msgstr "5"
 
 msgid "50-200 Mbps"
-msgstr ""
+msgstr "50–200 Mbps"
 
 msgid "6"
 msgstr "6"
@@ -984,28 +999,28 @@ msgid "<Default movie location>"
 msgstr "<Numatyta filmų vieta>"
 
 msgid "<Flash expander inactive>"
-msgstr ""
+msgstr "<Flash plėtinys neaktyvus>"
 
 msgid "<Last timer location>"
 msgstr "<Paskutinio laikmačio vieta>"
 
 msgid "<Select a device>"
-msgstr ""
+msgstr "<Select a device>"
 
 msgid "<no capabilities found>"
-msgstr ""
+msgstr "<galimybių nerasta>"
 
 msgid "<no log found>"
-msgstr ""
+msgstr "<žurnalų nerasta>"
 
 msgid "A"
 msgstr "A"
 
 msgid "A backup is now being created."
-msgstr ""
+msgstr "Dabar kuriama atsarginė kopija."
 
 msgid "A backup of your previous settings was found. Do you want to restore it before continuing with the setup?"
-msgstr ""
+msgstr "Buvo rasta jūsų ankstesnių nustatymų atsarginė kopija. Ar norite ją atkurti prieš tęsiant nustatymą?"
 
 msgid "A comma separated list of extensions to be used for 'My Extension' setting of 'Filter extension'. Enter the extension names without a leading dot (.)."
 msgstr "Kableliais atskirtų plėtinių, kurie turi būti naudojami nustatant 'Mano plėtinys' 'Filtro plėtinys', sąrašas. Įveskite plėtinių pavadinimus be pagrindinio taško (.)."
@@ -1018,12 +1033,18 @@ msgstr "Atlikta užduotis nori nustatyti %s %s budėjimo režimą. Ar tai dabar?
 msgid "A completed task wants to shut down your %s %s. Shutdown now?"
 msgstr "Atlikta užduotis nori išjungti jūsų %s %s. Išjungti dabar?"
 
+msgid "A control word arrived too late, playback cannot be delayed further"
+msgstr ""
+
+msgid "A control word arrived too late, playback is now delayed further"
+msgstr ""
+
 #, python-format
 msgid "A crash log was %s created in '%s'"
 msgstr "Gedimų žurnalų %s buvo sukurta į '%s'"
 
 msgid "A destination file already exists. No files were overwritten."
-msgstr ""
+msgstr "Paskirties failas jau egzistuoja. Failai nebuvo perrašyti."
 
 #, python-format
 msgid ""
@@ -1068,22 +1089,22 @@ msgid "A highlight on the remote control image shows which button the help refer
 msgstr "Nuotolinio valdymo pulto vaizdo paryškinimas rodo, kurį mygtuką nurodo žinynas. Jei nurodytą funkciją atlieka daugiau nei vienas mygtukas, bus rodomas daugiau nei vienas paryškinimas. Po sąrašu esančiame tekste išvardijami aktyvūs mygtukai ir tai, ar funkcijai reikia ilgo mygtuko (-ų) paspaudimo ar SHIFT."
 
 msgid "A mount point or a folder containing mounted filesystems cannot be moved to the trashcan."
-msgstr ""
+msgstr "Pajungimo taškas ar aplankas, kuriame yra pritvirtintos failų sistemos, negali būti perkelti į šiukšliadėžę."
 
 msgid "A movie companion file is a symbolic link."
-msgstr ""
+msgstr "Filmo palydovo failas yra simbolinė nuoroda."
 
 msgid "A movie filename cannot be represented in M3U format."
-msgstr ""
+msgstr "Filmo failo pavadinimas negali būti atvaizduojamas M3U formatu."
 
 msgid "A movie maintenance scan is already running. Its progress is shown in Tasks."
-msgstr ""
+msgstr "Jau vyksta filmo priežiūros skenavimas. Jo progresas parodytas Užduotyse."
 
 msgid "A new storage device has been connected:"
-msgstr ""
+msgstr "Prijungtas naujas saugojimo įrenginys:"
 
 msgid "A prepared or running timer can not be moved to the fallback tuner."
-msgstr ""
+msgstr "Paruoštas ar veikiantis laikmatis negali būti perkeliamas į atsarginį imtuvą."
 
 #, python-format
 msgid ""
@@ -1094,7 +1115,7 @@ msgstr ""
 "%s"
 
 msgid "A recording has priority. Time shift is being stopped."
-msgstr ""
+msgstr "Įrašas turi prioritetą. Laiko poslinkis sustabdomas."
 
 msgid ""
 "A recording is currently running.\n"
@@ -1107,10 +1128,10 @@ msgid "A recording is currently running. Please stop the recording before trying
 msgstr "Dabar vyksta įrašymas. Prieš pradėdami palydovų paiešką, išjunkite įrašymą."
 
 msgid "A recording is running or will start within six minutes. Changing the tuner configuration can interrupt it. Save anyway?"
-msgstr ""
+msgstr "Įrašas vyksta arba prasidės per šešias minutes. Pakeitus imtuvo konfigūraciją jis gali būti nutrauktas. Vis tiek išsaugoti?"
 
 msgid "A recording is running or will start within six minutes. Please try the positioner setup later."
-msgstr ""
+msgstr "Įrašas vyksta arba prasidės per šešias minutes. Vėliau pabandykite nustatyti pozicionavimo nustatymus."
 
 #, python-format
 msgid ""
@@ -1127,7 +1148,7 @@ msgid "A required tool (%s) was not found."
 msgstr "Reikalingo įrankio (%s) nėra."
 
 msgid "A storage check is still running. Save these settings without waiting for it?"
-msgstr ""
+msgstr "Saugyklos tikrinimas vis dar vyksta. Išsaugoti šiuos nustatymus nelaukiant?"
 
 msgid ""
 "A timer failed to record!\n"
@@ -1161,6 +1182,8 @@ msgid ""
 "A zap timer wants to switch the channel.\n"
 "Do you want to zap now?\n"
 msgstr ""
+"Zap laikmatis nori perjungti kanalą. \n"
+"Nori dabar pataikyti?\n"
 
 msgid "AAC downmix"
 msgstr "AAC kanalų suliejimas"
@@ -1181,34 +1204,34 @@ msgid "AC3plus transcoding"
 msgstr "AC3plus perkodavimas"
 
 msgid "AC4"
-msgstr ""
+msgstr "AC4"
 
 msgid "AFL"
 msgstr "AFL"
 
 msgid "AI Subtitles"
-msgstr ""
+msgstr "DI subtitrai"
 
 msgid "AI Translation color"
-msgstr ""
+msgstr "DI vertimo spalva"
 
 msgid "AI Translation enabled"
-msgstr ""
+msgstr "DI vertimas įjungtas"
 
 msgid "AI Translation language"
-msgstr ""
+msgstr "DI vertimo kalba"
 
 msgid "AI Translation mode"
-msgstr ""
+msgstr "DI vertimo režimas"
 
 msgid "AI Translation optimization"
-msgstr ""
+msgstr "DI vertimo optimizavimas"
 
 msgid "AI Translation subscription code"
-msgstr ""
+msgstr "DI vertimo prenumeratos kodas"
 
 msgid "AM/PM display"
-msgstr ""
+msgstr "AM/PM ekranas"
 
 msgid "ARM"
 msgstr "ARM"
@@ -1226,16 +1249,16 @@ msgid "ATSC provider"
 msgstr "ATSC teikėjas"
 
 msgid "AV Receiver, Soundbar And Remote"
-msgstr ""
+msgstr "AV imtuvas, garso juosta ir nuotolinio valdymo pultas"
 
 msgid "AV Setup"
 msgstr "Garso/vaizdo valdymas"
 
 msgid "Abbreviated day name"
-msgstr ""
+msgstr "Sutrumpintas dienvardis"
 
 msgid "Abbreviated month name"
-msgstr ""
+msgstr "Sutrumpintas mėnesio pavadinimas"
 
 msgid "Abkhazian"
 msgstr "Abchazijos"
@@ -1268,10 +1291,10 @@ msgid "About to start"
 msgstr "Netrukus prasidės"
 
 msgid "Above 200 Mbps"
-msgstr ""
+msgstr "Virš 200 Mbps"
 
 msgid "Access mode"
-msgstr ""
+msgstr "Prieigos režimas"
 
 msgid "Access point"
 msgstr "Prieigos taškas"
@@ -1280,6 +1303,8 @@ msgid ""
 "Access point not found.\n"
 "Check it is in range and the SSID is correct."
 msgstr ""
+"Prieigos taškas nerastas. \n"
+"Patikrinkite, ar jis yra diapazone, ir SSID yra teisingas."
 
 msgid "Access to geolocation information requires an Internet connection."
 msgstr "Prieigai prie geografinės vietos informacijos reikalingas interneto ryšys."
@@ -1300,13 +1325,13 @@ msgid "Action on short POWER button press"
 msgstr "Veiksmas trumpu POWER mygtuko paspaudimu"
 
 msgid "Actions"
-msgstr ""
+msgstr "Veiksmai"
 
 msgid "Activate"
 msgstr "Aktyvuoti"
 
 msgid "Activate Expander"
-msgstr ""
+msgstr "Aktyvuoti plėtiklį"
 
 msgid "Activate HbbTV (RED button)"
 msgstr "Aktyvuokite HbbTV (raudonas mygtukas)"
@@ -1321,13 +1346,13 @@ msgid "Activate a way to send individual or specific internal HDMI-CEC commands 
 msgstr "Suaktyvinkite būdą, kaip siųsti individualias arba specifines vidines HDMI-CEC komandas iš komandinės eilutės. Įveskite komandinę eilutę 'echo help > %s' ir tada trumpai perskaitykite failą '%s'."
 
 msgid "Activate network adapter"
-msgstr ""
+msgstr "Aktyvinti tinklo plokštės konfigūraciją"
 
 msgid "Activate the flash expander, save all changed settings and exit"
-msgstr ""
+msgstr "Įjunkite blykstės plėtiklį, išsaugokite visus pasikeitusius nustatymus ir išeikite"
 
 msgid "Activate this device"
-msgstr ""
+msgstr "Aktyvuokite šį įrenginį"
 
 msgid "Activate time shift End"
 msgstr "Aktyvuoti laiko poslinkio pabaigą"
@@ -1342,21 +1367,21 @@ msgid "Active clients"
 msgstr "Aktyvūs klientai"
 
 msgid "Active only"
-msgstr ""
+msgstr "Tik aktyvus"
 
 msgid "Actor"
-msgstr ""
+msgstr "Aktorius"
 
 msgid "Adapter"
-msgstr ""
+msgstr "Adapteris"
 
 #, python-format
 msgid "Adapter '%s'"
-msgstr ""
+msgstr "Adapteris '%s'"
 
 #, python-format
 msgid "Adapter '%s' Context Menu"
-msgstr ""
+msgstr "Adapterio '%s' konteksto meniu"
 
 msgid "Adapter Settings"
 msgstr "Adapterio parametrai"
@@ -1365,7 +1390,7 @@ msgid "Add"
 msgstr "Pridėti"
 
 msgid "Add 'Manual resolution' to Extensions"
-msgstr ""
+msgstr "Pridėti 'Rankinę rezoliuciją' prie plėtinių"
 
 msgid "Add Alternatives"
 msgstr "pridėti alternatyvas"
@@ -1398,25 +1423,25 @@ msgid "Add File Commander to the Main Menu list of options."
 msgstr "Pridėkite failų valdytoją prie pagrindinio meniu parinkčių sąrašo."
 
 msgid "Add HDMI-IN To Bouquet"
-msgstr ""
+msgstr "Pridėti HDMI-IN į Bouquet"
 
 msgid "Add Marker To Bouquet"
 msgstr "pridėti žymeklį"
 
 msgid "Add Mount Manually"
-msgstr ""
+msgstr "Pridėti montavimą rankiniu būdu"
 
 msgid "Add New Quad Channel Entry"
 msgstr "Pridėti naują Quad kanalo įrašą"
 
 msgid "Add Path"
-msgstr ""
+msgstr "Pridėti kelią"
 
 msgid "Add RecordTimer"
 msgstr "Pridėti įrašymo laikmatį"
 
 msgid "Add Service"
-msgstr ""
+msgstr "Pridėti kanalą"
 
 msgid "Add Service To Bouquet"
 msgstr "pridėti kanalą į paketą"
@@ -1431,10 +1456,10 @@ msgid "Add To Parental Protection"
 msgstr "pridėti į tėvų kontrolę"
 
 msgid "Add Wi-Fi"
-msgstr ""
+msgstr "Pridėti Wi-Fi"
 
 msgid "Add Wi-Fi Manually"
-msgstr ""
+msgstr "Pridėti Wi-Fi rankiniu būdu"
 
 msgid "Add Zap+RecordTimer"
 msgstr "Pridėti jungimo ir įrašymo laikmatį"
@@ -1443,13 +1468,13 @@ msgid "Add ZapTimer"
 msgstr "Pridėti jungimo laikmatį"
 
 msgid "Add a RADIO service to the Volume Offset list"
-msgstr ""
+msgstr "Pridėti RADIO kanalą prie garsumo poslinkio sąrašo"
 
 msgid "Add a RecordTimer"
 msgstr "Pridėti įrašymo laikmatį"
 
 msgid "Add a TV service to the Volume Offset list"
-msgstr ""
+msgstr "Pridėti televizijos kanalą prie garsumo poslinkio sąrašo"
 
 msgid "Add a ZapTimer for next event"
 msgstr "Pridėti perjungimo laikmatį sekančiam įvykiui"
@@ -1458,7 +1483,7 @@ msgid "Add a mark"
 msgstr "Pridėti žymą"
 
 msgid "Add a new Saved Wi-Fi Network"
-msgstr ""
+msgstr "Pridėti naują įrašytą Wi-Fi tinklą"
 
 msgid "Add a new bouquet"
 msgstr "Pridėti į paketą"
@@ -1482,7 +1507,7 @@ msgid "Add a timer for the current event"
 msgstr "Įtraukti dabartinio įvykio laikmatį"
 
 msgid "Add an existing swap file"
-msgstr ""
+msgstr "Pridėti esamą mainų failą"
 
 msgid "Add current directory to bookmarks"
 msgstr "Įtraukite dabartinį aplanką į žymes"
@@ -1512,7 +1537,7 @@ msgid "Add new tag"
 msgstr "Pridėti naują žymę"
 
 msgid "Add or change additional slots"
-msgstr ""
+msgstr "Pridėti arba pakeisti papildomus lizdus"
 
 msgid "Add provider"
 msgstr "Pridėti teikėją"
@@ -1530,19 +1555,19 @@ msgid "Add recording (Stop after current event)"
 msgstr "Pradėti įrašymą (stabdyti po šio įvykio)"
 
 msgid "Add selected movies"
-msgstr ""
+msgstr "Pridėti pasirinktus filmus"
 
 msgid "Add selected movies to the play queue"
-msgstr ""
+msgstr "Pridėti pasirinktus filmus į peržiūros eilę"
 
 msgid "Add service"
 msgstr "Pridėti kanalą"
 
 msgid "Add service names"
-msgstr ""
+msgstr "Pridėti kanalų pavadinimus"
 
 msgid "Add service names to each #SERVICE entry."
-msgstr ""
+msgstr "Pridėti kanalų pavadinimus prie kiekvieno #KANALO įrašo."
 
 msgid "Add service to AutoCam"
 msgstr ""
@@ -1693,9 +1718,6 @@ msgid "Age rating"
 msgstr ""
 
 msgid "Aggregate data only"
-msgstr ""
-
-msgid "Aggressive"
 msgstr ""
 
 msgid "Akan"
@@ -2425,6 +2447,9 @@ msgstr "Automatinė paieška"
 msgid "Automatic Service Searching"
 msgstr "Automatinė kanalų paieška"
 
+msgid "Automatic frequency correction"
+msgstr ""
+
 msgid "Automatic gain"
 msgstr ""
 
@@ -2531,8 +2556,8 @@ msgstr "MĖLYNAS mygtukas: MĖLYNAS/MĖLYNAS ilgas"
 msgid "BSSID"
 msgstr ""
 
-msgid "Back"
-msgstr "Atgal"
+msgid "Back / Clear movie selection"
+msgstr ""
 
 msgid "Back USB"
 msgstr "Galinis USB"
@@ -2778,6 +2803,9 @@ msgid "Blacklist"
 msgstr ""
 
 msgid "Blank screen"
+msgstr ""
+
+msgid "Blink the power LED while recording"
 msgstr ""
 
 msgid "Blinking REC"
@@ -3224,6 +3252,9 @@ msgstr "Greitis/branduoliai"
 msgid "CPU temperature"
 msgstr "Temperatūra"
 
+msgid "CW delay compensation"
+msgstr ""
+
 msgid "CaID: "
 msgstr "CaID: "
 
@@ -3645,6 +3676,10 @@ msgstr "Pakeistas"
 
 msgid "Channel"
 msgstr "Kanalas"
+
+#, python-format
+msgid "Channel %d is not a valid channel!"
+msgstr ""
 
 msgid "Channel +/- button mode"
 msgstr "Kanalo +/-mygtukų režimas"
@@ -5021,6 +5056,9 @@ msgstr "Nepavyko įrašyti dėl neveikiančių kanalų %s"
 msgid "Could not save configuration file %s!"
 msgstr "Konfigūracijos failo %s išsaugoti nepavyko!"
 
+msgid "Could not save the channel list. Check the free space in internal storage."
+msgstr ""
+
 msgid ""
 "Could not verify the saved Wi-Fi network.\n"
 "\n"
@@ -5255,6 +5293,10 @@ msgstr ""
 msgid "Current CPU Frequency other cores: %s MHz"
 msgstr ""
 
+#, python-format
+msgid "Current CPU frequency: %s MHz"
+msgstr ""
+
 msgid "Current CPU speed"
 msgstr ""
 
@@ -5297,6 +5339,9 @@ msgid "Current directory (%s)"
 msgstr "Dabartinis katalogas (%s)"
 
 msgid "Current folder and subfolders"
+msgstr ""
+
+msgid "Current image (/)"
 msgstr ""
 
 msgid "Current installed"
@@ -5505,6 +5550,9 @@ msgstr ""
 "NEIŠJUNKITE SAVO ĮRENGINIO IŠ MAITINIMO ĮTAMPOS ATNAUJINIMO METU!\n"
 "Atnaujinti dabar?"
 
+msgid "DTS Digital Surround (DTS Core)"
+msgstr ""
+
 msgid "DTS HD downmix"
 msgstr "DTS HD suliejimas"
 
@@ -5632,8 +5680,16 @@ msgid "Date/time input"
 msgstr "Datos/laiko įvestis"
 
 #, python-format
+msgid "Date: %s   Author & Commit: %s"
+msgstr ""
+
+#, python-format
 msgid "Date: %s   Author: %s"
 msgstr "Data: %s   Authorius: %s"
+
+#, python-format
+msgid "Date: %s   Author: %s   Commit by: %s"
+msgstr ""
 
 msgid "Day Date Month Year"
 msgstr ""
@@ -5693,13 +5749,7 @@ msgstr "Derinimo žurnalai"
 msgid "Debug log time format *"
 msgstr "Derinti žurnalo laiko formatą *"
 
-msgid "Decoder release strategy"
-msgstr ""
-
 msgid "Decoder start delay"
-msgstr ""
-
-msgid "Decoder start timeout"
 msgstr ""
 
 msgid "Decryption & Parental Control"
@@ -5909,6 +5959,9 @@ msgstr "Delsimas:"
 msgid "Delay: %s"
 msgstr "Vėlavimas: %s"
 
+msgid "Delays playback so that late descrambling keys (CWs) do not cause dropouts. 'Automatic' increases the delay when needed; a fixed value sets the starting point. Applies from the next channel change."
+msgstr ""
+
 msgid "Delete"
 msgstr "Trinti"
 
@@ -6011,6 +6064,9 @@ msgstr "Trinti žurnalą"
 
 msgid "Delete only highlighted file"
 msgstr "Naikinti tik paryškintą failą"
+
+msgid "Delete only movies not being recorded"
+msgstr ""
 
 msgid "Delete play list entry"
 msgstr "Trinti įrašą iš grojaraščio"
@@ -6196,6 +6252,9 @@ msgstr "Įrenginio pavadinimas:"
 
 msgid "Device number"
 msgstr "Įrenginio numeris"
+
+msgid "Device tree"
+msgstr ""
 
 #, python-format
 msgid "Device: %s"
@@ -7277,6 +7336,9 @@ msgstr ""
 msgid "Enable autorefresh templates."
 msgstr ""
 
+msgid "Enable blinking of the power LED during recordings."
+msgstr ""
+
 msgid "Enable blinking rec symbol on the LCD Display in Standby."
 msgstr "LCD ekrane rodomas laukimo režimas"
 
@@ -7312,6 +7374,9 @@ msgstr "Įjungti klaidų žurnalą *"
 
 msgid "Enable digital downmix"
 msgstr "Įjungti skaitmeninį suliejimą"
+
+msgid "Enable dmxcsa"
+msgstr ""
 
 msgid "Enable extended cut file support"
 msgstr ""
@@ -8192,6 +8257,9 @@ msgstr "Išeikite iš failų vadovo"
 msgid "Exit Movie Selection"
 msgstr "Užverti filmų sąrašą"
 
+msgid "Exit Movie Selection / Clear movie selection"
+msgstr ""
+
 msgid "Exit Quad Channel Selection"
 msgstr "Užverti 4 kanalų pasirinkimą"
 
@@ -8473,6 +8541,10 @@ msgstr "Šeima"
 #, python-format
 msgid "Fan %d"
 msgstr "Ventiliatorius %d"
+
+#, python-format
+msgid "Fan: %s"
+msgstr ""
 
 msgid "Fantasy"
 msgstr "Fantastika"
@@ -9466,6 +9538,9 @@ msgstr "HDMI HDR tipas"
 msgid "HDMI Recording Settings"
 msgstr "HDMI įrašymo parametrai"
 
+msgid "HDMI audio output"
+msgstr ""
+
 msgid "HDMI color depth"
 msgstr "HDMI spalvų gylis"
 
@@ -9843,9 +9918,6 @@ msgstr "Valandos minutės"
 
 msgid "Hours Minutes Seconds"
 msgstr "Val min sek"
-
-msgid "How to release the hardware decoder when switching to software descrambling. 'Quick' releases immediately (faster zapping). 'Normal' performs a clean shutdown first (more stable on some boxes). 'Aggressive' performs a full descrambler reset between encrypted channels."
-msgstr ""
 
 msgid "Http(s) stream start delay"
 msgstr "Http(-ų) srauto pradžios delsa"
@@ -10545,6 +10617,9 @@ msgstr "Tik vidinis kietas diskas"
 msgid "Internal flash"
 msgstr "Vidinė atmintis"
 
+msgid "Internal flash allows up to 8,000 files and 10 MiB per picon package. Select a disk or SD card in Plugin Browser settings for larger packages."
+msgstr ""
+
 msgid "Internal flash only allows small picon packages."
 msgstr ""
 
@@ -11092,6 +11167,12 @@ msgid "Latvian"
 msgstr "Latvių"
 
 msgid "Layout And Fonts"
+msgstr ""
+
+msgid "Learn the USB tuner's frequency offset from a stable DAB+ signal and apply it the next time the tuner starts. Disable this to use a manual offset."
+msgstr ""
+
+msgid "Learned frequency correction"
 msgstr ""
 
 msgid "Leave"
@@ -11791,6 +11872,9 @@ msgstr "Maksimaliai žemyn -"
 msgid "Maxdown: "
 msgstr "Maksimaliai žemyn: "
 
+msgid "Maximum CPU frequency"
+msgstr ""
+
 #, python-format
 msgid "Maximum minutes to jump %d!"
 msgstr "Maksimalus minučių skaičius, kad peršokti %d !"
@@ -11803,9 +11887,6 @@ msgstr "Maksimalus EPG dienų skaičius"
 
 msgid "Maximum space used (MB)"
 msgstr "Maksimali naudojama apimtis (MB):"
-
-msgid "Maximum time to wait for the first descrambling key (CW) before starting the decoder. 'Disabled' starts the decoder immediately without waiting."
-msgstr ""
 
 msgid "Mayotte"
 msgstr "Majotas"
@@ -11966,6 +12047,9 @@ msgstr ""
 
 msgid "MiniTV with OSD"
 msgstr "MiniTV su OSD"
+
+msgid "Minimum CPU frequency"
+msgstr ""
 
 #, python-format
 msgid "Minimum age %d years"
@@ -12611,6 +12695,9 @@ msgstr ""
 msgid "Multiple service support"
 msgstr "Kelių kanalų palaikymas"
 
+msgid "Multiple transponders"
+msgstr ""
+
 msgid "Multisat"
 msgstr "Keletas palydovų"
 
@@ -13223,7 +13310,10 @@ msgstr "Atitinkančių vietovardžių nerasta"
 msgid "No movie description is available to create an EIT file."
 msgstr ""
 
-msgid "No movies found. Select files and folders from View to see unscanned recordings."
+msgid "No movies found."
+msgstr ""
+
+msgid "No movies found. Scan them in the movie database plugin."
 msgstr ""
 
 msgid "No network adapters enabled/available!"
@@ -13276,6 +13366,9 @@ msgstr "Nebudėti"
 
 msgid "No storage or hard disks detected."
 msgstr "Neaptikta saugyklos vietos ar standžiųjų diskų."
+
+msgid "No suitable MultiBoot slots are available for flashing."
+msgstr ""
 
 msgid "No suitable backup locations found!"
 msgstr "Nerasta tinkamų atsarginių vietų!"
@@ -13489,6 +13582,9 @@ msgstr "Diske nepakanka vietos. Atlaisvinkite vietos diske ir bandykite dar kart
 msgid "Not enough free space for this swap file."
 msgstr ""
 
+msgid "Not enough free space to install the channel list. Please free up space and try again."
+msgstr ""
+
 msgid "Not found"
 msgstr ""
 
@@ -13509,6 +13605,9 @@ msgstr ""
 
 msgid "Not tested:"
 msgstr "Netikrinta:"
+
+msgid "Not yet measured"
+msgstr ""
 
 msgid "Nothing"
 msgstr "Nieko"
@@ -13962,6 +14061,9 @@ msgid "Open file sort menu"
 msgstr "Atidaryti failų rūšiavimo meniu"
 
 msgid "Open selected movie or series"
+msgstr ""
+
+msgid "Open selected movie or series / Mark or unmark movie"
 msgstr ""
 
 msgid "Open service list and select next service"
@@ -15499,7 +15601,7 @@ msgstr "Profilis: Vietinis imtuvas"
 msgid "Program '%s' needs to be installed to perform this action. Do you want to install the '%s' package to install the program?"
 msgstr "Norint atlikti šį veiksmą, reikia įdiegti programą \"%s\". Ar norite įdiegti \"%s\" paketą, kad įdiegtumėte programą?"
 
-msgid "Programme type (PTY)"
+msgid "Program type (PTY)"
 msgstr ""
 
 msgid "Programmlisten History"
@@ -16190,9 +16292,6 @@ msgstr ""
 msgid "Refresh every"
 msgstr "Atnaujinama kas (valandomis)"
 
-msgid "Refresh library"
-msgstr ""
-
 msgid "Refresh list of RTL-SDR USB tuners"
 msgstr ""
 
@@ -16272,6 +16371,9 @@ msgid "Reload blacklists"
 msgstr "Atnaujinti juoduosius sąrašus"
 
 msgid "Reload the skin without restarting the GUI when switching skins."
+msgstr ""
+
+msgid "Reload view"
 msgstr ""
 
 msgid "Reloading EPG Cache..."
@@ -16599,6 +16701,10 @@ msgstr ""
 "(PASTABA: 'Atšaukti' negali anuliuoti tai!)"
 
 msgid "Replace the static radio background with pictures transmitted by the current DAB+ station."
+msgstr ""
+
+#, python-format
+msgid "Repository: %s"
 msgstr ""
 
 msgid "Require a PIN code before resetting the receiver configuration."
@@ -18048,7 +18154,7 @@ msgstr "Iš galimų sąrašų pasirinkite emuliatorių."
 msgid "Select a bouquet"
 msgstr "Pasirinkite paketą"
 
-msgid "Select a connected HDD or USB device for the picons."
+msgid "Select a connected disk or SD card for the picons."
 msgstr ""
 
 msgid "Select a debug log file to view:"
@@ -18258,9 +18364,6 @@ msgstr "Pasirinkite, kaip greitai lėkštė turėtų judėti tarp palydovų."
 msgid "Select how the arrow buttons 'UP', 'DOWN', 'LEFT' or 'RIGHT' will act during seek actions."
 msgstr ""
 
-msgid "Select how the descrambled data stream is processed. 'Automatic' uses asynchronous writes (lower CPU usage) with automatic fallback to synchronous if kernel AIO is not supported. 'Synchronous' forces blocking writes (stable, most compatible)."
-msgstr ""
-
 msgid "Select how the number buttons will act during seek actions."
 msgstr ""
 
@@ -18345,8 +18448,8 @@ msgstr ""
 msgid "Select maintenance candidates"
 msgstr ""
 
-msgid "Select movie"
-msgstr "Pasirinkti filmą"
+msgid "Select movie / Mark or unmark movie"
+msgstr ""
 
 msgid "Select movie information or artwork for the receiver display. Small displays fall back to a text layout."
 msgstr ""
@@ -18708,6 +18811,9 @@ msgid "Select the location in which to store the recording:"
 msgstr ""
 
 msgid "Select the location where the picon files will be installed."
+msgstr ""
+
+msgid "Select the lowest frequency these CPU cores may run at."
 msgstr ""
 
 msgid "Select the lowest frequency these CPU cores may run at. This frequency is also used in standby."
@@ -19881,6 +19987,9 @@ msgstr "Rodyti CCcam informaciją"
 msgid "Show CI messages"
 msgstr "Rodyti CI pranešimus"
 
+msgid "Show CW notifications"
+msgstr ""
+
 msgid "Show Capabilities"
 msgstr ""
 
@@ -20600,6 +20709,9 @@ msgstr "Rodyti priedų naršyklę. Čia galite tvarkyti įdiegtus priedus"
 msgid "Shows a QR code to open the online manual on your phone or PC"
 msgstr ""
 
+msgid "Shows a short message on screen when a descrambling key (CW) arrives too late or does not open the channel. The details are always written to the debug log."
+msgstr ""
+
 msgid "Shows available plugins. Here you can download and install them"
 msgstr "Rodyti galimus priedus. Čia galite atsisiųsti ir įdiegti priedus"
 
@@ -21038,9 +21150,6 @@ msgstr ""
 msgid "Soft mount"
 msgstr ""
 
-msgid "SoftCSA"
-msgstr ""
-
 msgid "SoftCSA Settings"
 msgstr ""
 
@@ -21420,6 +21529,9 @@ msgid "Start offline decode"
 msgstr "Pradėti dekodavimą neprisijungus"
 
 msgid "Start or Stop service"
+msgstr ""
+
+msgid "Start or end multi selection"
 msgstr ""
 
 msgid "Start or stop the selected swap"
@@ -21973,8 +22085,14 @@ msgstr "Perjungti konfigūraciją"
 msgid "Switch movie and file information"
 msgstr ""
 
+msgid "Switch off HDMI sound when listening through an optical receiver."
+msgstr ""
+
 msgid "Switch off the TV to correct input"
 msgstr "Išjunkite televizorių, kad ištaisytumėte įvestį"
+
+msgid "Switch the fan on at"
+msgstr ""
 
 msgid "Switch to 720p video"
 msgstr ""
@@ -22060,9 +22178,6 @@ msgstr "Sinchronizavimui naudoti"
 msgid "Synchronize system time using transponder or Internet."
 msgstr "Sinchronizuokite sistemos laiką, naudodami transponderį arba internetą."
 
-msgid "Synchronous"
-msgstr ""
-
 msgid "Syrian Arab Republic"
 msgstr "Sirijos Arabų Respublika"
 
@@ -22124,7 +22239,7 @@ msgid "TMDB Search"
 msgstr ""
 
 msgid "TRANSLATOR_INFO"
-msgstr "2023-06-04 adga45@gmail.com"
+msgstr "2026-12-10 adga45@gmail.com"
 
 msgid "TS file is too large for ISO9660 level 1!"
 msgstr "TS failas yra per didelis ISO9660 lygmeniui 1!"
@@ -22565,6 +22680,9 @@ msgstr ""
 msgid "The continuation recording could not be identified safely. Both recordings have been kept and will not be merged."
 msgstr ""
 
+msgid "The control word received does not open this channel"
+msgstr ""
+
 msgid "The current time shift buffer is no longer available."
 msgstr ""
 
@@ -22610,6 +22728,10 @@ msgstr ""
 "Energijos laikmatis nori nustatyti %s %s %s.\n"
 "\n"
 "Paspauskite OK, kad galėtumėte toliau naudoti %s %s."
+
+#, python-format
+msgid "The fan switches on when the SoC or the RAM reaches this temperature and off again %d °C below it."
+msgstr ""
 
 #, python-format
 msgid "The file '%s' has been changed. Do you want to discard the changes?"
@@ -22699,13 +22821,16 @@ msgstr ""
 msgid "The panic channel was not found. Please select it again in Channel Selection Settings."
 msgstr ""
 
+msgid "The picon destination has too few free file entries (inodes). Select a smaller picon package or another storage device."
+msgstr ""
+
+msgid "The picon destination is read-only or does not have enough free space."
+msgstr ""
+
 msgid "The picon destination must be outside the existing picon directory."
 msgstr ""
 
-msgid ""
-"The picon package could not be installed. Connect an HDD or USB device and select it as the picon install location in Plugin Browser settings. Check that the device is mounted and writable.\n"
-"\n"
-"Internal flash only allows small packages with up to 1,000 files and 10 MiB, with enough free space and file entries remaining."
+msgid "The picon package could not be installed. Check the install location, free space and available file entries (inodes) on the image and the destination."
 msgstr ""
 
 #, python-format
@@ -22768,11 +22893,17 @@ msgstr ""
 msgid "The running Enigma2 version cannot safely save an active time shift buffer."
 msgstr ""
 
+msgid "The running image slot could not be identified. Nothing was flashed."
+msgstr ""
+
 msgid "The running system's file system cannot be checked."
 msgstr ""
 
 msgid "The saved PIN was cleared."
 msgstr "Išsaugotas PIN išvalytas."
+
+msgid "The selected MultiBoot slot is unavailable. Nothing was flashed."
+msgstr ""
 
 msgid ""
 "The selected channel doesn't support VPS for manually programmed timers!\n"
@@ -23919,9 +24050,6 @@ msgstr "Įjunkite LED valdymą."
 msgid "Turn on the power LED"
 msgstr "Įjunkite maitinimo LED indikatorių."
 
-msgid "Turn the software descrambling of CSA-ALT services on or off."
-msgstr ""
-
 msgid "Turning step size"
 msgstr "Sukimo žingsnis"
 
@@ -24057,6 +24185,10 @@ msgstr "Ukraina"
 msgid "Ukrainian"
 msgstr "Ukrainiečių"
 
+#, python-format
+msgid "Unable to access '%s'."
+msgstr ""
+
 msgid "Unable to access the script directory."
 msgstr ""
 
@@ -24151,9 +24283,6 @@ msgstr ""
 
 #, python-format
 msgid "Unable to validate the Unicable position for LNB %d: %s!"
-msgstr ""
-
-msgid "Unable to write the time shift event information."
 msgstr ""
 
 msgid "Unassigned / pending recordings"
@@ -25251,6 +25380,9 @@ msgstr ""
 msgid "Waiting for partition"
 msgstr "Laukiama skaidinio"
 
+msgid "Waiting for recording to stop..."
+msgstr ""
+
 msgid "Wake from Shutdown allowed"
 msgstr "Leidžiama prižadinti iš gilaus budėjimo"
 
@@ -25670,6 +25802,9 @@ msgid "When enabled, this setting has more weight than 'Preferred tuner'."
 msgstr "Kai čia įjungta, šis pasirinkimas turi daugiau svorio, nei 'Pageidautinas imtuvas'."
 
 msgid "When enabled, time shift starts automatically in background after the selected time."
+msgstr ""
+
+msgid "When enabled, turn on the software descrambling of CSA-ALT services. Takes effect with the next channel switch."
 msgstr ""
 
 msgid "When enabled, unused time shift buffers are deleted when changing services. When disabled, the buffers are managed as normal. Keeping temporary buffers does not create permanent recordings. Saved recordings are not affected."
@@ -26888,6 +27023,16 @@ msgstr "taip (išsaugoti šaltinius)"
 
 msgid "®"
 msgstr "®"
+
+#, python-format
+#~ msgid "%d movies selected"
+#~ msgstr "%d atrinkti filmai"
+
+#~ msgid "Back"
+#~ msgstr "Atgal"
+
+#~ msgid "Select movie"
+#~ msgstr "Pasirinkti filmą"
 
 #, python-format
 #~ msgid "%d minutes"

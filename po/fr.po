@@ -9,7 +9,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: OpenATV Enigma2\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-27 22:08+0000\n"
+"POT-Creation-Date: 2026-12-19 20:45+0000\n"
 "PO-Revision-Date: 2026-08-17 22:30+0000\n"
 "Last-Translator: ikvat <ikvat@hotmail.com>\n"
 "Language-Team: French <https://hosted.weblate.org/projects/openatv/enigma2-7-0-po/fr/>\n"
@@ -321,11 +321,13 @@ msgid "%d min recorded"
 msgstr ""
 
 #, python-format
-msgid "%d movies"
-msgstr ""
+msgid "%d movie selected"
+msgid_plural "%d movies selected"
+msgstr[0] ""
+msgstr[1] ""
 
 #, python-format
-msgid "%d movies selected"
+msgid "%d movies"
 msgstr ""
 
 #, python-format
@@ -352,6 +354,10 @@ msgstr ""
 
 #, python-format
 msgid "%d of %d feeds completed"
+msgstr ""
+
+#, python-format
+msgid "%d of %d selected movies are being recorded."
 msgstr ""
 
 #, python-format
@@ -512,6 +518,10 @@ msgstr ""
 
 #, python-format
 msgid "%s (motor)"
+msgstr ""
+
+#, python-format
+msgid "%s (second attempt)"
 msgstr ""
 
 #, python-format
@@ -982,6 +992,12 @@ msgstr "Une tâche terminée veut mettre votre %s %s en attente. Maintenant ?"
 #, python-format
 msgid "A completed task wants to shut down your %s %s. Shutdown now?"
 msgstr "Une tâche terminée veut fermer votre %s %s. Tais-toi maintenant ?"
+
+msgid "A control word arrived too late, playback cannot be delayed further"
+msgstr ""
+
+msgid "A control word arrived too late, playback is now delayed further"
+msgstr ""
 
 #, python-format
 msgid "A crash log was %s created in '%s'"
@@ -1655,9 +1671,6 @@ msgid "Age rating"
 msgstr ""
 
 msgid "Aggregate data only"
-msgstr ""
-
-msgid "Aggressive"
 msgstr ""
 
 msgid "Akan"
@@ -2386,6 +2399,9 @@ msgstr "Recherche automatique"
 msgid "Automatic Service Searching"
 msgstr "Recherche automatique de service"
 
+msgid "Automatic frequency correction"
+msgstr ""
+
 msgid "Automatic gain"
 msgstr ""
 
@@ -2492,8 +2508,8 @@ msgstr "BlueSwitch : Bleu-Court/Bleu-Long"
 msgid "BSSID"
 msgstr ""
 
-msgid "Back"
-msgstr "Retour"
+msgid "Back / Clear movie selection"
+msgstr ""
 
 msgid "Back USB"
 msgstr "USB arrière"
@@ -2739,6 +2755,9 @@ msgid "Blacklist"
 msgstr ""
 
 msgid "Blank screen"
+msgstr ""
+
+msgid "Blink the power LED while recording"
 msgstr ""
 
 msgid "Blinking REC"
@@ -3185,6 +3204,9 @@ msgstr "Vitesse/cores du CPU"
 msgid "CPU temperature"
 msgstr "Température du CPU"
 
+msgid "CW delay compensation"
+msgstr ""
+
 msgid "CaID: "
 msgstr "CaID : "
 
@@ -3606,6 +3628,10 @@ msgstr ""
 
 msgid "Channel"
 msgstr "Chaîne"
+
+#, python-format
+msgid "Channel %d is not a valid channel!"
+msgstr ""
 
 msgid "Channel +/- button mode"
 msgstr "Mode des touches Chaîne +/-"
@@ -4976,6 +5002,9 @@ msgstr "Impossible d'enregistrer en raison d'un service non valide %s"
 msgid "Could not save configuration file %s!"
 msgstr "Impossible de sauvegarder le fichier de configuration %s !"
 
+msgid "Could not save the channel list. Check the free space in internal storage."
+msgstr ""
+
 msgid ""
 "Could not verify the saved Wi-Fi network.\n"
 "\n"
@@ -5210,6 +5239,10 @@ msgstr ""
 msgid "Current CPU Frequency other cores: %s MHz"
 msgstr ""
 
+#, python-format
+msgid "Current CPU frequency: %s MHz"
+msgstr ""
+
 msgid "Current CPU speed"
 msgstr ""
 
@@ -5252,6 +5285,9 @@ msgid "Current directory (%s)"
 msgstr ""
 
 msgid "Current folder and subfolders"
+msgstr ""
+
+msgid "Current image (/)"
 msgstr ""
 
 msgid "Current installed"
@@ -5458,6 +5494,9 @@ msgstr ""
 "NE PAS ÉTEINDRE VOTRE APPAREIL PENDANT LA MISE À JOUR !\n"
 "Mettre à jour maintenant ?"
 
+msgid "DTS Digital Surround (DTS Core)"
+msgstr ""
+
 msgid "DTS HD downmix"
 msgstr "Mixage descendant DTS HD"
 
@@ -5585,7 +5624,15 @@ msgid "Date/time input"
 msgstr "Saisie Date/Heure"
 
 #, python-format
+msgid "Date: %s   Author & Commit: %s"
+msgstr ""
+
+#, python-format
 msgid "Date: %s   Author: %s"
+msgstr ""
+
+#, python-format
+msgid "Date: %s   Author: %s   Commit by: %s"
 msgstr ""
 
 msgid "Day Date Month Year"
@@ -5646,13 +5693,7 @@ msgstr "Logs debug"
 msgid "Debug log time format *"
 msgstr "Format de l'heure du journal de débogage *"
 
-msgid "Decoder release strategy"
-msgstr ""
-
 msgid "Decoder start delay"
-msgstr ""
-
-msgid "Decoder start timeout"
 msgstr ""
 
 msgid "Decryption & Parental Control"
@@ -5862,6 +5903,9 @@ msgstr "Délai :"
 msgid "Delay: %s"
 msgstr ""
 
+msgid "Delays playback so that late descrambling keys (CWs) do not cause dropouts. 'Automatic' increases the delay when needed; a fixed value sets the starting point. Applies from the next channel change."
+msgstr ""
+
 msgid "Delete"
 msgstr "Supprimer"
 
@@ -5963,6 +6007,9 @@ msgid "Delete log"
 msgstr ""
 
 msgid "Delete only highlighted file"
+msgstr ""
+
+msgid "Delete only movies not being recorded"
 msgstr ""
 
 msgid "Delete play list entry"
@@ -6149,6 +6196,9 @@ msgid "Device name:"
 msgstr "Nom du périphérique :"
 
 msgid "Device number"
+msgstr ""
+
+msgid "Device tree"
 msgstr ""
 
 #, python-format
@@ -7232,6 +7282,9 @@ msgstr ""
 msgid "Enable autorefresh templates."
 msgstr ""
 
+msgid "Enable blinking of the power LED during recordings."
+msgstr ""
+
 msgid "Enable blinking rec symbol on the LCD Display in Standby."
 msgstr "Dans l'enregistrement de veille sur l'écran LCD"
 
@@ -7267,6 +7320,9 @@ msgstr "Activer le log de débogage *"
 
 msgid "Enable digital downmix"
 msgstr "Activer downmix numérique"
+
+msgid "Enable dmxcsa"
+msgstr ""
 
 msgid "Enable extended cut file support"
 msgstr ""
@@ -8142,6 +8198,9 @@ msgstr ""
 msgid "Exit Movie Selection"
 msgstr "Quitter liste des films"
 
+msgid "Exit Movie Selection / Clear movie selection"
+msgstr ""
+
 msgid "Exit Quad Channel Selection"
 msgstr "Quitter la sélection de quatre canaux"
 
@@ -8423,6 +8482,10 @@ msgstr "Famille"
 #, python-format
 msgid "Fan %d"
 msgstr "Ventilateur %d"
+
+#, python-format
+msgid "Fan: %s"
+msgstr ""
 
 msgid "Fantasy"
 msgstr "Fantaisie"
@@ -9416,6 +9479,9 @@ msgstr "Type HDMI HDR"
 msgid "HDMI Recording Settings"
 msgstr "Enregistrement HDMI"
 
+msgid "HDMI audio output"
+msgstr ""
+
 msgid "HDMI color depth"
 msgstr "Profondeur de couleurs HDMI"
 
@@ -9793,9 +9859,6 @@ msgstr "Heures Mins"
 
 msgid "Hours Minutes Seconds"
 msgstr "Heures Mins Secs"
-
-msgid "How to release the hardware decoder when switching to software descrambling. 'Quick' releases immediately (faster zapping). 'Normal' performs a clean shutdown first (more stable on some boxes). 'Aggressive' performs a full descrambler reset between encrypted channels."
-msgstr ""
 
 msgid "Http(s) stream start delay"
 msgstr "Délai de démarrage du flux Http(s)"
@@ -10495,6 +10558,9 @@ msgstr "Disque dur interne seulement"
 msgid "Internal flash"
 msgstr "Flash interne"
 
+msgid "Internal flash allows up to 8,000 files and 10 MiB per picon package. Select a disk or SD card in Plugin Browser settings for larger packages."
+msgstr ""
+
 msgid "Internal flash only allows small picon packages."
 msgstr ""
 
@@ -11041,6 +11107,12 @@ msgid "Latvian"
 msgstr "Letton"
 
 msgid "Layout And Fonts"
+msgstr ""
+
+msgid "Learn the USB tuner's frequency offset from a stable DAB+ signal and apply it the next time the tuner starts. Disable this to use a manual offset."
+msgstr ""
+
+msgid "Learned frequency correction"
 msgstr ""
 
 msgid "Leave"
@@ -11740,6 +11812,9 @@ msgstr "Maxdown -"
 msgid "Maxdown: "
 msgstr "Maxdown : "
 
+msgid "Maximum CPU frequency"
+msgstr ""
+
 #, python-format
 msgid "Maximum minutes to jump %d!"
 msgstr "Maximum de minutes pour sauter %d !"
@@ -11752,9 +11827,6 @@ msgstr "Nombre de jours maximal dans l'EPG"
 
 msgid "Maximum space used (MB)"
 msgstr "Espace maximum utilisé (Mo) :"
-
-msgid "Maximum time to wait for the first descrambling key (CW) before starting the decoder. 'Disabled' starts the decoder immediately without waiting."
-msgstr ""
 
 msgid "Mayotte"
 msgstr "Mayotte"
@@ -11916,6 +11988,9 @@ msgstr ""
 
 msgid "MiniTV with OSD"
 msgstr "MiniTV avec OSD"
+
+msgid "Minimum CPU frequency"
+msgstr ""
 
 #, python-format
 msgid "Minimum age %d years"
@@ -12563,6 +12638,9 @@ msgstr ""
 msgid "Multiple service support"
 msgstr "Support service multiple"
 
+msgid "Multiple transponders"
+msgstr ""
+
 msgid "Multisat"
 msgstr "Multisat"
 
@@ -13175,7 +13253,10 @@ msgstr "Aucun nom de lieu correspondant n’a été trouvé"
 msgid "No movie description is available to create an EIT file."
 msgstr ""
 
-msgid "No movies found. Select files and folders from View to see unscanned recordings."
+msgid "No movies found."
+msgstr ""
+
+msgid "No movies found. Scan them in the movie database plugin."
 msgstr ""
 
 msgid "No network adapters enabled/available!"
@@ -13227,6 +13308,9 @@ msgid "No standby"
 msgstr "Pas de veille"
 
 msgid "No storage or hard disks detected."
+msgstr ""
+
+msgid "No suitable MultiBoot slots are available for flashing."
 msgstr ""
 
 msgid "No suitable backup locations found!"
@@ -13441,6 +13525,9 @@ msgstr "Espace disque insuffisant. Veuillez libérer de l'espace disque et rées
 msgid "Not enough free space for this swap file."
 msgstr ""
 
+msgid "Not enough free space to install the channel list. Please free up space and try again."
+msgstr ""
+
 msgid "Not found"
 msgstr ""
 
@@ -13461,6 +13548,9 @@ msgstr ""
 
 msgid "Not tested:"
 msgstr "Pas testé:"
+
+msgid "Not yet measured"
+msgstr ""
 
 msgid "Nothing"
 msgstr "Ne rien faire"
@@ -13916,6 +14006,9 @@ msgid "Open file sort menu"
 msgstr ""
 
 msgid "Open selected movie or series"
+msgstr ""
+
+msgid "Open selected movie or series / Mark or unmark movie"
 msgstr ""
 
 msgid "Open service list and select next service"
@@ -15448,7 +15541,7 @@ msgstr "Profil : récepteur local"
 msgid "Program '%s' needs to be installed to perform this action. Do you want to install the '%s' package to install the program?"
 msgstr ""
 
-msgid "Programme type (PTY)"
+msgid "Program type (PTY)"
 msgstr ""
 
 msgid "Programmlisten History"
@@ -16139,9 +16232,6 @@ msgstr ""
 msgid "Refresh every"
 msgstr "Vérifier chaque (heures)"
 
-msgid "Refresh library"
-msgstr ""
-
 msgid "Refresh list of RTL-SDR USB tuners"
 msgstr ""
 
@@ -16222,6 +16312,9 @@ msgid "Reload blacklists"
 msgstr "Recharger la liste noire"
 
 msgid "Reload the skin without restarting the GUI when switching skins."
+msgstr ""
+
+msgid "Reload view"
 msgstr ""
 
 msgid "Reloading EPG Cache..."
@@ -16550,6 +16643,10 @@ msgstr ""
 "(NOTE : 'Cancel' ; ne peut pas annuler cela !)"
 
 msgid "Replace the static radio background with pictures transmitted by the current DAB+ station."
+msgstr ""
+
+#, python-format
+msgid "Repository: %s"
 msgstr ""
 
 msgid "Require a PIN code before resetting the receiver configuration."
@@ -17997,7 +18094,7 @@ msgstr "Sélectionnez une softcam dans la liste disponible."
 msgid "Select a bouquet"
 msgstr "Sélectionner un bouquet"
 
-msgid "Select a connected HDD or USB device for the picons."
+msgid "Select a connected disk or SD card for the picons."
 msgstr ""
 
 msgid "Select a debug log file to view:"
@@ -18207,9 +18304,6 @@ msgstr "Sélectionnez à quelle vitesse l’antenne doit se déplacer entre les 
 msgid "Select how the arrow buttons 'UP', 'DOWN', 'LEFT' or 'RIGHT' will act during seek actions."
 msgstr ""
 
-msgid "Select how the descrambled data stream is processed. 'Automatic' uses asynchronous writes (lower CPU usage) with automatic fallback to synchronous if kernel AIO is not supported. 'Synchronous' forces blocking writes (stable, most compatible)."
-msgstr ""
-
 msgid "Select how the number buttons will act during seek actions."
 msgstr ""
 
@@ -18294,8 +18388,8 @@ msgstr ""
 msgid "Select maintenance candidates"
 msgstr ""
 
-msgid "Select movie"
-msgstr "Sélectionner un film"
+msgid "Select movie / Mark or unmark movie"
+msgstr ""
 
 msgid "Select movie information or artwork for the receiver display. Small displays fall back to a text layout."
 msgstr ""
@@ -18657,6 +18751,9 @@ msgid "Select the location in which to store the recording:"
 msgstr ""
 
 msgid "Select the location where the picon files will be installed."
+msgstr ""
+
+msgid "Select the lowest frequency these CPU cores may run at."
 msgstr ""
 
 msgid "Select the lowest frequency these CPU cores may run at. This frequency is also used in standby."
@@ -19828,6 +19925,9 @@ msgstr ""
 msgid "Show CI messages"
 msgstr "Afficher les messages CI"
 
+msgid "Show CW notifications"
+msgstr ""
+
 msgid "Show Capabilities"
 msgstr ""
 
@@ -20549,6 +20649,9 @@ msgstr "Affiche l'explorateur de plugins. Ici vous pouvez configurer les plugins
 msgid "Shows a QR code to open the online manual on your phone or PC"
 msgstr ""
 
+msgid "Shows a short message on screen when a descrambling key (CW) arrives too late or does not open the channel. The details are always written to the debug log."
+msgstr ""
+
 msgid "Shows available plugins. Here you can download and install them"
 msgstr "Affiche les plugins disponibles. Ici vous pouvez les télécharger et les installer"
 
@@ -20984,9 +21087,6 @@ msgstr ""
 msgid "Soft mount"
 msgstr ""
 
-msgid "SoftCSA"
-msgstr ""
-
 msgid "SoftCSA Settings"
 msgstr ""
 
@@ -21364,6 +21464,9 @@ msgid "Start offline decode"
 msgstr "Démarrer le décodage hors ligne"
 
 msgid "Start or Stop service"
+msgstr ""
+
+msgid "Start or end multi selection"
 msgstr ""
 
 msgid "Start or stop the selected swap"
@@ -21923,8 +22026,14 @@ msgstr "Permuter configuration"
 msgid "Switch movie and file information"
 msgstr ""
 
+msgid "Switch off HDMI sound when listening through an optical receiver."
+msgstr ""
+
 msgid "Switch off the TV to correct input"
 msgstr "Éteignez le téléviseur pour corriger l'entrée"
+
+msgid "Switch the fan on at"
+msgstr ""
 
 msgid "Switch to 720p video"
 msgstr ""
@@ -22009,9 +22118,6 @@ msgstr "Synchroniser l'heure en utilisant"
 
 msgid "Synchronize system time using transponder or Internet."
 msgstr "Synchroniser l'heure du système en utilisant le transpondeur ou Internet."
-
-msgid "Synchronous"
-msgstr ""
 
 msgid "Syrian Arab Republic"
 msgstr "Syrie (République Arabe de )"
@@ -22511,6 +22617,9 @@ msgstr ""
 msgid "The continuation recording could not be identified safely. Both recordings have been kept and will not be merged."
 msgstr ""
 
+msgid "The control word received does not open this channel"
+msgstr ""
+
 msgid "The current time shift buffer is no longer available."
 msgstr ""
 
@@ -22552,6 +22661,10 @@ msgid ""
 "The energy timer wants to set the %s %s to %s.\n"
 "\n"
 "Press OK to continue using the %s %s."
+msgstr ""
+
+#, python-format
+msgid "The fan switches on when the SoC or the RAM reaches this temperature and off again %d °C below it."
 msgstr ""
 
 #, python-format
@@ -22642,13 +22755,16 @@ msgstr ""
 msgid "The panic channel was not found. Please select it again in Channel Selection Settings."
 msgstr ""
 
+msgid "The picon destination has too few free file entries (inodes). Select a smaller picon package or another storage device."
+msgstr ""
+
+msgid "The picon destination is read-only or does not have enough free space."
+msgstr ""
+
 msgid "The picon destination must be outside the existing picon directory."
 msgstr ""
 
-msgid ""
-"The picon package could not be installed. Connect an HDD or USB device and select it as the picon install location in Plugin Browser settings. Check that the device is mounted and writable.\n"
-"\n"
-"Internal flash only allows small packages with up to 1,000 files and 10 MiB, with enough free space and file entries remaining."
+msgid "The picon package could not be installed. Check the install location, free space and available file entries (inodes) on the image and the destination."
 msgstr ""
 
 #, python-format
@@ -22711,11 +22827,17 @@ msgstr ""
 msgid "The running Enigma2 version cannot safely save an active time shift buffer."
 msgstr ""
 
+msgid "The running image slot could not be identified. Nothing was flashed."
+msgstr ""
+
 msgid "The running system's file system cannot be checked."
 msgstr ""
 
 msgid "The saved PIN was cleared."
 msgstr "Le code PIN sauvegardé a été effacé."
+
+msgid "The selected MultiBoot slot is unavailable. Nothing was flashed."
+msgstr ""
 
 msgid ""
 "The selected channel doesn't support VPS for manually programmed timers!\n"
@@ -23868,9 +23990,6 @@ msgstr "Allumez la LED de contrôle"
 msgid "Turn on the power LED"
 msgstr "Allumez la LED d'alimentation"
 
-msgid "Turn the software descrambling of CSA-ALT services on or off."
-msgstr ""
-
 msgid "Turning step size"
 msgstr "Taille du pas de rotation"
 
@@ -24006,6 +24125,10 @@ msgstr "Ukraine"
 msgid "Ukrainian"
 msgstr "Ukrainien"
 
+#, python-format
+msgid "Unable to access '%s'."
+msgstr ""
+
 msgid "Unable to access the script directory."
 msgstr ""
 
@@ -24100,9 +24223,6 @@ msgstr ""
 
 #, python-format
 msgid "Unable to validate the Unicable position for LNB %d: %s!"
-msgstr ""
-
-msgid "Unable to write the time shift event information."
 msgstr ""
 
 msgid "Unassigned / pending recordings"
@@ -25174,6 +25294,9 @@ msgstr ""
 msgid "Waiting for partition"
 msgstr "Attendre pour partitionner"
 
+msgid "Waiting for recording to stop..."
+msgstr ""
+
 msgid "Wake from Shutdown allowed"
 msgstr ""
 
@@ -25593,6 +25716,9 @@ msgid "When enabled, this setting has more weight than 'Preferred tuner'."
 msgstr "Lorsqu’il est activé, ce paramètre a plus de poids que ‘Tuner préféré’."
 
 msgid "When enabled, time shift starts automatically in background after the selected time."
+msgstr ""
+
+msgid "When enabled, turn on the software descrambling of CSA-ALT services. Takes effect with the next channel switch."
 msgstr ""
 
 msgid "When enabled, unused time shift buffers are deleted when changing services. When disabled, the buffers are managed as normal. Keeping temporary buffers does not create permanent recordings. Saved recordings are not affected."
@@ -26815,6 +26941,12 @@ msgstr "Oui (garder feeds)"
 
 msgid "®"
 msgstr "®"
+
+#~ msgid "Back"
+#~ msgstr "Retour"
+
+#~ msgid "Select movie"
+#~ msgstr "Sélectionner un film"
 
 #, python-format
 #~ msgid "%d minutes"

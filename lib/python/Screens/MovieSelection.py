@@ -277,6 +277,12 @@ class MovieSelection(Screen, SelectionEventInfo, InfoBarBase, ProtectedScreen):
 		movieLibrary.invalidate()
 		provider = movieLibrary.providers.get(movieLibrary.getProvider(), (0, None))[1]
 		self.libraryActive = config.movielist.startView.value == "library" and "browse" in getattr(provider, "capabilities", ())
+		libraryState = MovieLibraryView.returnState
+		MovieLibraryView.returnState = None
+		if selectedmovie is None or not libraryState or libraryState[2] != selectedmovie.getPath():
+			libraryState = None
+		else:
+			self.libraryActive = True
 		if selectedmovie is None and movieListSettings.useHome():
 			config.movielist.last_videodir.value = config.usage.default_path.value
 			config.movielist.last_videodir.save()
@@ -330,6 +336,8 @@ class MovieSelection(Screen, SelectionEventInfo, InfoBarBase, ProtectedScreen):
 		self.okState = None  # Tracks the OK key: None, "pressed" or "long".
 		self.folderView = MovieFolderView(self)
 		self.libraryView = MovieLibraryView(self)
+		if libraryState:  # Return to the library page that started the playback.
+			self.libraryView.parameters, self.libraryView.history, self.libraryView.restorePath = libraryState
 		self.autoPreviewTimer = eTimer()
 		self.autoPreviewTimer.callback.append(self.autoPreview)
 		self.recordingLengthTimer = eTimer()
@@ -1580,6 +1588,16 @@ class MovieSelection(Screen, SelectionEventInfo, InfoBarBase, ProtectedScreen):
 		movieLibrary.invalidate([x[0].getPath() for x in self.list.list])
 		self.reloadList()
 
+	def updateTitle(self):
+		title = ""
+		if config.usage.setup_level.index >= 2:  # Expert+.
+			title += config.movielist.last_videodir.value
+		if self.selected_tags:
+			title += " - {", ".join(self.selected_tags)}"
+		caption = _("Advance Movie List") if movieLibrary.getProvider() is not None else _("Movie Selection")
+		title = f"{caption} · {title}" if title else caption
+		self.setTitle(self.folderView.groups[self.folderView.active]["title"] if self.folderView.active else title)
+
 	def reloadWithDelay(self):
 		if self.libraryActive:
 			return
@@ -1604,16 +1622,9 @@ class MovieSelection(Screen, SelectionEventInfo, InfoBarBase, ProtectedScreen):
 		self["list"].reload(self.current_ref, self.selected_tags)
 		self.folderView.load()
 		self.list.markedPaths.intersection_update(item[0].getPath() for item in self.list.list)
-		self["MovieSelectionStatus"].text = _("%d movies selected") % len(self.list.markedPaths) if self.list.markedPaths else ""
+		self["MovieSelectionStatus"].text = ngettext("%d movie selected", "%d movies selected", len(self.list.markedPaths)) % len(self.list.markedPaths) if self.list.markedPaths else ""
 		self.updateTags()
-		title = ""
-		if config.usage.setup_level.index >= 2:  # Expert+.
-			title += config.movielist.last_videodir.value
-		if self.selected_tags:
-			title += " - {", ".join(self.selected_tags)}"
-		caption = _("Advance Movie List") if movieLibrary.getProvider() is not None else _("Movie Selection")
-		title = f"{caption} · {title}" if title else caption
-		self.setTitle(self.folderView.groups[self.folderView.active]["title"] if self.folderView.active else title)
+		self.updateTitle()
 		self.displayMovieOffStatus()
 		self.displaySortStatus()
 		if not (self.reload_sel and self["list"].moveTo(self.reload_sel)) and self.reload_home:
@@ -1712,11 +1723,12 @@ class MovieSelection(Screen, SelectionEventInfo, InfoBarBase, ProtectedScreen):
 	def showTagWarning(self):
 		self.session.open(MessageBox, _("No tags are set on these movies."), MessageBox.TYPE_ERROR, windowTitle=self.getTitle())
 
-	def selectMovieLocation(self, title, callback):
+	def selectMovieLocation(self, title, callback, autoAdd=True):
 		bookmarks = [(f"({_("Other")}...)", None)]
 		buildMovieLocationList(bookmarks)
 		self.onMovieSelected = callback
 		self.movieSelectTitle = title
+		self.movieSelectAutoAdd = autoAdd
 		self.session.openWithCallback(self.gotMovieLocation, ChoiceBox, title=title, list=bookmarks)
 
 	def gotMovieLocation(self, choice):
@@ -1726,7 +1738,7 @@ class MovieSelection(Screen, SelectionEventInfo, InfoBarBase, ProtectedScreen):
 			return
 		if isinstance(choice, tuple):
 			if choice[1] is None:  # Display full browser, which returns string.
-				self.session.openWithCallback(self.gotMovieLocation, MovieLocationBox, self.movieSelectTitle, config.movielist.last_videodir.value)
+				self.session.openWithCallback(self.gotMovieLocation, MovieLocationBox, self.movieSelectTitle, config.movielist.last_videodir.value, autoAdd=self.movieSelectAutoAdd)
 				return
 			choice = choice[1]
 		choice = normpath(choice)
@@ -1948,6 +1960,7 @@ class MovieSelection(Screen, SelectionEventInfo, InfoBarBase, ProtectedScreen):
 					inlist.append(d)
 			self.onMovieSelected = self.gotMoveMovieDest
 			self.movieSelectTitle = title
+			self.movieSelectAutoAdd = False  # A move destination is no bookmark.
 			self.session.openWithCallback(self.gotMovieLocation, ChoiceBox, title=title, list=bookmarks)
 
 	def gotMoveMovieDest(self, choice):
@@ -1978,7 +1991,7 @@ class MovieSelection(Screen, SelectionEventInfo, InfoBarBase, ProtectedScreen):
 			if info is None:  # Special case.
 				return
 			name = info and info.getName(current) or _("this recording")
-			self.selectMovieLocation(title=f"{_("Select copy destination for:")} {name}", callback=self.gotCopyMovieDest)
+			self.selectMovieLocation(title=f"{_("Select copy destination for:")} {name}", callback=self.gotCopyMovieDest, autoAdd=False)
 
 	def gotCopyMovieDest(self, choice):
 		if not choice:

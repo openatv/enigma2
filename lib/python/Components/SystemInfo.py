@@ -242,7 +242,7 @@ class BoxInformation:  # To maintain data integrity class variables should not b
 			result = _("HiSilicon")
 		elif socFamily.startswith("smp"):
 			result = _("Sigma Designs")
-		elif socFamily in ("gxbb",):  # Amlogic on the mainline kernel, without AmlogicFamily
+		elif socFamily in ("gxbb", "gxl"):  # Amlogic on the mainline kernel, without AmlogicFamily
 			result = _("Amlogic")
 		elif socFamily.startswith("bcm") or self.getItem("brand") == "rpi":
 			result = _("Broadcom")
