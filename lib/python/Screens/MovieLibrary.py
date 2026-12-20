@@ -54,7 +54,7 @@ class MovieFolderView:
 					item = {"title": basename(normpath(target)) or target, "description": _("Bookmark: %s") % target}
 					virtualRows.append((service, MovieListServiceInfo(item), 0, None))
 		mode = config.movielist.virtualGrouping.value
-		if root in config.movielist.ungroupedFolders.value:
+		if inTrashcan or root in config.movielist.ungroupedFolders.value:
 			mode = "off"
 		if mode != "off":
 			items = []
@@ -73,7 +73,7 @@ class MovieFolderView:
 				self.groups[path] = {"title": group["title"], "rows": members, "cached": self.rootCached}
 				groupedPaths.update(x[0].getPath() for x in members)
 				virtualRows.append(self.folderRow(path, group["title"], len(members), max(x[2] for x in members)))
-		for identifier, collection in config.movielist.collections.value.items():
+		for identifier, collection in () if inTrashcan else config.movielist.collections.value.items():
 			path = f"aml://collection/{identifier}/"
 			members = []
 			for item in collection.get("items", []):
