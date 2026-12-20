@@ -55,7 +55,8 @@ class InputDevices:
 					"configuredName": None
 				}
 
-				if BoxInfo.getItem("AmlogicSM1") and self.name == "meson-ir":
+				# Faster scrolling: the Amlogic SM1/SC2 remote and that of the Allwinner SD image.
+				if (BoxInfo.getItem("AmlogicSM1") and self.name == "meson-ir") or self.name == "sunxi-ir":
 					self.devices[device].update(defaultRepeat=70, defaultDelay=300)
 					self.setDeviceDefaults(device)
 
