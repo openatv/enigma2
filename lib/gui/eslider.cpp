@@ -312,6 +312,7 @@ void eSlider::setValue(int value)
 void eSlider::setStartEnd(int start, int end, bool pixel)
 {
 	m_pixel_mode = pixel;
+	m_have_explicit_start = true;
 	m_value = end;
 	m_start = start;
 	event(evtChangedSlider);
@@ -319,6 +320,11 @@ void eSlider::setStartEnd(int start, int end, bool pixel)
 
 void eSlider::setOrientation(uint8_t orientation, uint8_t swapped)
 {
+	if (m_orientation == orCircular && orientation != orCircular)
+	{
+		m_ring_pixmap = nullptr;
+		invalidate(); // The bar's dirty region does not cover the previous ring.
+	}
 	m_orientation = orientation;
 	m_orientation_swapped = swapped;
 	event(evtChangedSlider);
@@ -356,10 +362,10 @@ void eSlider::paintRing(gPainter &painter, ePtr<eWindowStyle> &style)
 	RingKey key;
 	key.w = s.width();
 	key.h = s.height();
-	key.width = m_ring_width > 0 ? std::min(m_ring_width, diameter / 2) : std::max(1, diameter / 10);
+	key.width = m_ring_width > 0 ? m_ring_width : std::max(1, diameter / 10);
 	key.min = m_min;
 	key.max = m_max;
-	key.start = m_start;
+	key.start = m_have_explicit_start ? m_start : m_min;
 	key.value = m_value;
 	key.swapped = m_orientation_swapped;
 	key.fg = fg.argb();
@@ -372,18 +378,19 @@ void eSlider::paintRing(gPainter &painter, ePtr<eWindowStyle> &style)
 		gUnmanagedSurface *surface = m_ring_pixmap->surface;
 
 		const float twoPi = 6.28318530718f;
-		const float range = (float)(m_max - m_min);
-		const float f0 = range > 0 ? ringClamp((m_start - m_min) / range) : 0.0f;
-		const float f1 = range > 0 ? ringClamp((m_value - m_min) / range) : 0.0f;
+		const double range = static_cast<double>(m_max) - m_min;
+		const float f0 = range > 0 ? ringClamp((static_cast<double>(key.start) - m_min) / range) : 0.0f;
+		const float f1 = range > 0 ? ringClamp((static_cast<double>(m_value) - m_min) / range) : 0.0f;
 		const bool full = f1 - f0 >= 1.0f;
 		const bool empty = f1 <= f0;
 		const float a0 = f0 * twoPi, a1 = f1 * twoPi;
 
 		const float dir = m_orientation_swapped ? -1.0f : 1.0f;
 		const float cx = s.width() / 2.0f, cy = s.height() / 2.0f;
-		const float half = key.width / 2.0f;
-		const float mid = diameter / 2.0f - half; // Radius of the stroke centre, outer edge on the widget edge.
-		const float outer = diameter / 2.0f, inner = mid - half;
+		const float outer = diameter / 2.0f;
+		const float half = std::min(static_cast<float>(key.width), outer) / 2.0f;
+		const float mid = outer - half; // Radius of the stroke centre, outer edge on the widget edge.
+		const float inner = mid - half;
 		const float u0x = dir * sinf(a0), u0y = -cosf(a0); // Unit vectors of the start and end rays.
 		const float u1x = dir * sinf(a1), u1y = -cosf(a1);
 		const float c0x = cx + mid * u0x, c0y = cy + mid * u0y; // Centres of the round caps.
@@ -440,7 +447,8 @@ void eSlider::paintRing(gPainter &painter, ePtr<eWindowStyle> &style)
 					}
 				}
 				const float af = arc * fgOpacity;
-				const float at = ring * trackOpacity * (1.0f - af);
+				// Both layers share the same anti-aliased ring edge.
+				const float at = std::max(0.0f, ring - af) * trackOpacity;
 				const float alpha = af + at;
 				if (alpha <= 0.0f)
 				{

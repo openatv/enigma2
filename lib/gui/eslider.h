@@ -106,6 +106,7 @@ private:
 #ifndef SWIG
 	// orCircular: the ring is drawn anti-aliased into a cached 32 bpp pixmap and blended onto the widget.
 	int m_ring_width = 0;
+	bool m_have_explicit_start = false;
 	ePtr<gPixmap> m_ring_pixmap;
 	struct RingKey
 	{
