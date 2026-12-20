@@ -10,8 +10,6 @@ from Components.config import config
 from Components.MovieLibrary import MovieLibraryClient, MovieVirtualFolders, movieLibrary
 from Components.MovieList import MovieList, MovieListServiceInfo
 from Components.MovieListSettings import movieListSettings
-from Components.PluginComponent import plugins
-from Plugins.Plugin import PluginDescriptor
 from Screens.ChoiceBox import ChoiceBox
 from Screens.MessageBox import MessageBox
 from Screens.VirtualKeyBoard import VirtualKeyBoard
@@ -642,23 +640,6 @@ class MovieLibraryView:
 			self.parameters.update(page=1)
 			self.parameters[field] = value.strip()
 			self.load()
-
-	def getMenu(self):
-		choices = [(_("View") + "...", self.screen.selectMovieView), (_("Temporary layout and sorting"), self.movieActions.temporaryView), (_("Virtual collections"), self.screen.folderView.collections), (_("Play queue / playlists"), self.movieActions.queueMenu), (_("Hidden folders"), self.movieActions.hiddenFolders), (_("Reload view"), self.load)]
-		choices.append((_("Movie maintenance"), self.movieActions.maintenance))
-		if movieLibrary.getProvider() is None and self.parameters.get("view") == "latest":
-			choices.append((_("Update movie folder snapshot"), self.movieActions.scanCatalogue))
-		if not self.physical and self.getCurrentSelection() is not None:
-			choices.append((_("Open selected movie or series"), self.openItem))
-		if self.physical and self.getCurrentSelection() is not None:
-			choices.extend([(_("Select all movies on this page"), self.movieActions.markAll), (_("Clear movie selection"), self.movieActions.clearMarks), (_("Edit movie"), self.movieActions.renameMenu), (_("Move"), partial(self.movieActions.transfer, "move")), (_("Copy"), partial(self.movieActions.transfer, "copy")), (_("Delete"), self.movieActions.delete), (_("Mark as watched"), partial(self.movieActions.setWatched, True)), (_("Mark as unwatched"), partial(self.movieActions.setWatched, False)), (_("Mark / unmark movie"), self.movieActions.toggleMark)])
-			selected = tuple(item[0] for item in self.movieActions.selectedItems())
-			choices.extend([(_("Play selected movies"), self.movieActions.playSelected), (_("Chapter markers and playback position"), self.movieActions.markers)])
-			if config.movielist.eitMode.value != "off":
-				choices.append((_("Create missing EIT files"), self.movieActions.createEit))
-			choices.extend((action["label"], partial(action["callback"], self.session, selected)) for name, action in sorted(movieLibrary.actions.items()) if action["multiple"] or len(selected) == 1)
-			choices.extend((plugin.description, partial(plugin, self.session, self.getCurrentSelection()[0])) for plugin in plugins.getPlugins(PluginDescriptor.WHERE_MOVIELIST))
-		return choices
 
 	def playServices(self, services, index=0):
 		if 0 <= index < len(services):
