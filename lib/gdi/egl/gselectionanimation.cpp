@@ -124,6 +124,10 @@ void gSelectionAnimation::retarget(gSelectionSpec& spec, unsigned long long now_
 		// Velocity from the wrap row, not the interrupted sweep.
 		m_x = wrap_x;
 		m_y = wrap_y;
+	} else if (m_landing_pending) {
+		// Deferred update: no frame has shown the landing row yet.
+		m_x = m_landing_x;
+		m_y = m_landing_y;
 	}
 
 	m_reached = false;
@@ -138,7 +142,7 @@ void gSelectionAnimation::retarget(gSelectionSpec& spec, unsigned long long now_
 	m_target_y = spec.to.y();
 	const float distance = std::max(std::abs(m_target_x - m_x), std::abs(m_target_y - m_y));
 	const bool snapped = spec.wrapped || repeatOverloaded(spec, distance, row, interval_ms);
-	m_snap_after_landing = landing && snapped;
+	m_snap_after_landing = m_landing_pending && snapped;
 	if (snapped) {
 		m_x = spec.to.x();
 		m_y = spec.to.y();

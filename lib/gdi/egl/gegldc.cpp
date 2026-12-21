@@ -3816,8 +3816,7 @@ bool gEGLDC::updateSelectionTarget(gSelectionSpec& next, gAnimationToken complet
 	m_event_animation.newFrame = m_scene_frame_texture;
 	m_selection.clearRepaint();
 	m_event_animation.selection->retarget(next, e2eglNowUs());
-	m_animation_deadline = e2eglNowUs();
-	renderEventFrame();
+	presentEventUpdate();
 	return true;
 }
 
@@ -3981,8 +3980,7 @@ bool gEGLDC::updateSelectionDamageTarget(gSelectionSpec& next, gAnimationToken c
 			m_selection.bounds().x(), m_selection.bounds().y(), m_selection.bounds().width(), m_selection.bounds().height(),
 			m_selection.damage().x(), m_selection.damage().y(), m_selection.damage().width(), m_selection.damage().height());
 	m_event_animation.selection->retarget(next, e2eglNowUs());
-	m_animation_deadline = e2eglNowUs();
-	renderEventFrame();
+	presentEventUpdate();
 	return true;
 }
 
@@ -4107,6 +4105,22 @@ void gEGLDC::abortEventAnimation()
 	else
 		eDebug("[e2egl:event-animation] aborted selection=%d frames=%d elapsed_us=%llu",
 			animation.is_selection, animation.frames, elapsed_us);
+}
+
+// Retarget, captures and token handoff have already happened. With vsync
+// pacing the frame at the pending deadline shows them, so a burst of updates
+// within one period costs one frame; otherwise present now.
+void gEGLDC::presentEventUpdate() {
+	const unsigned long long due = m_animation_deadline.load();
+	if (!due)
+		return;
+	const unsigned long long now = e2eglNowUs();
+	if (m_vsync.period()) {
+		if (due > now)
+			return;
+	} else if (m_event_animation.selection)
+		m_animation_deadline = now;
+	renderEventFrame();
 }
 
 bool gEGLDC::canStepAnimationBetweenOpcodes() const
@@ -4871,7 +4885,7 @@ void gEGLDC::exec(const gOpcode* opcode) {
 					else
 						m_event_animation.newFrame = m_compactNew;
 				}
-				renderEventFrame();
+				presentEventUpdate();
 				gDC::exec(opcode);
 				break;
 			}
@@ -4883,8 +4897,7 @@ void gEGLDC::exec(const gOpcode* opcode) {
 					// Present even an empty flush through the effect; a plain flip shows the final row.
 					m_event_animation.newFrame = m_scene_frame_texture;
 					m_selection.clearRepaint();
-					m_animation_deadline = e2eglNowUs();
-					renderEventFrame();
+					presentEventUpdate();
 				} else if (m_selection.repaintPending() && selectionDamageGesture()) {
 					// Fold the repainted part of the list into the after-frame.
 					GLuint* after = frameTextureSlot(m_event_animation.newFrame);
@@ -4897,9 +4910,11 @@ void gEGLDC::exec(const gOpcode* opcode) {
 							eDebug("[e2egl:listbox] capture reason=repaint rect=%d,%d %dx%d",
 								dirty.x(), dirty.y(), dirty.width(), dirty.height());
 						m_selection.clearRepaint();
-						m_animation_deadline = e2eglNowUs();
-						renderEventFrame();
+						presentEventUpdate();
 					}
+				} else if (m_vsync.period() && selectionDamageGesture()) {
+					// A deferred update may have left the bar erased; a plain flip would show that.
+					presentEventUpdate();
 				} else {
 					if (m_selection.repaintPending())
 						finishEventAnimation(false);

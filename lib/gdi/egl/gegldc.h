@@ -147,6 +147,7 @@ private:
 	gVsyncClock m_vsync;
 	// presentedUs: frame start until the present returned.
 	unsigned long long eventFrameDeadline(unsigned long long started, unsigned int drawUs, unsigned int presentedUs);
+	void presentEventUpdate();
 	gSelectionGesture m_selection;
 	bool selectionDamageAllowed() const;
 	bool selectionDamageGesture() const;
