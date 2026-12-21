@@ -2579,8 +2579,14 @@ void eDVBChannel::getNextSourceSpan(off_t current_offset, size_t bytes_read, off
 				eTrace("[eDVBChannel] next ap from structure data is %llu", pts);
 			} else
 			{
-				pts = (pts < 0) ? now - 90000 : now + 90000; /* approx. 1s */
+				pts_t len;
+				bool forward = pts > 0;
+				pts = forward ? now + 90000 : now - 90000; /* approx. 1s */
+				if (forward && m_tstools.calcLen(len) == 0 && pts > len)
+					pts = len; /* not beyond the data written so far */
 				eDebug("[eDVBChannel] AP relative seeking failed!");
+				if (forward && pts <= now)
+					continue; /* nothing written after the current position yet */
 			}
 		}
 
