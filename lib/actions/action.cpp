@@ -212,8 +212,9 @@ struct call_entry
 	ePyObject m_fnc, m_arg;
 	eWidget *m_widget;
 	void *m_widget_arg, *m_widget_arg2;
-	call_entry(ePyObject fnc, ePyObject arg) : m_fnc(fnc), m_arg(arg), m_widget(0), m_widget_arg(0), m_widget_arg2(0) {}
-	call_entry(eWidget *widget, void *arg, void *arg2) : m_widget(widget), m_widget_arg(arg), m_widget_arg2(arg2) {}
+	int m_widget_event;
+	call_entry(ePyObject fnc, ePyObject arg) : m_fnc(fnc), m_arg(arg), m_widget(0), m_widget_arg(0), m_widget_arg2(0), m_widget_event(eWidget::evtAction) {}
+	call_entry(eWidget *widget, void *arg, void *arg2, int event = eWidget::evtAction) : m_widget(widget), m_widget_arg(arg), m_widget_arg2(arg2), m_widget_event(event) {}
 };
 
 void eActionMap::keyPressed(const std::string &device, int key, int flags)
@@ -304,8 +305,9 @@ void eActionMap::keyPressed(const std::string &device, int key, int flags)
 			{
 				// wildcard - get any keys.
 				// eDebug("[eActionMap]    native wildcard");
-				if (c->second.m_widget->event(eWidget::evtKey, reinterpret_cast<void *>(key), reinterpret_cast<void *>(finalFlag)))
-					return;
+				// Defer instead of running inline: an inline event() can close a
+				// screen and erase bindings while we iterate m_bindings (use-after-free).
+				call_list.push_back(call_entry(c->second.m_widget, reinterpret_cast<void *>(key), reinterpret_cast<void *>(finalFlag), eWidget::evtKey));
 			}
 		}
 		else if (c->second.m_fnc)
@@ -355,7 +357,7 @@ void eActionMap::keyPressed(const std::string &device, int key, int flags)
 			Py_DECREF(i->m_arg);
 		}
 		else if (i->m_widget && !res)
-			res = i->m_widget->event(eWidget::evtAction, (void *)i->m_widget_arg, (void *)i->m_widget_arg2);
+			res = i->m_widget->event(i->m_widget_event, (void *)i->m_widget_arg, (void *)i->m_widget_arg2);
 	}
 }
 
