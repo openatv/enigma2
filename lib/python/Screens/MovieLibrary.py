@@ -51,6 +51,7 @@ class MovieFolderView:
 					path = f"aml://bookmark/{sha256(target.encode('utf-8')).hexdigest()}/"
 					self.bookmarks[path] = target
 					service = eServiceReference(eServiceReference.idFile, eServiceReference.mustDescent, path)
+					# TRANSLATORS: %s is the folder path of the bookmark.
 					item = {"title": basename(normpath(target)) or target, "description": _("Bookmark: %s") % target}
 					virtualRows.append((service, MovieListServiceInfo(item), 0, None))
 		mode = config.movielist.virtualGrouping.value
@@ -101,6 +102,7 @@ class MovieFolderView:
 
 	def folderRow(self, path, title, count, recordedAt=0):
 		service = eServiceReference(eServiceReference.idFile, eServiceReference.mustDescent, path)
+		# TRANSLATORS: Virtual folder title, %(title)s is the folder name and %(count)d the number of movies.
 		item = {"title": _("%(title)s (%(count)d)") % {"title": title, "count": count}, "description": _("Virtual folder — movie files stay in their original locations."), "recordedAt": recordedAt}
 		return service, MovieListServiceInfo(item), recordedAt, None
 
@@ -485,7 +487,8 @@ class MovieLibraryView:
 			unfiltered = movieLibrary.getProvider() is not None and self.parameters.get("type", "all") == "all" and not any(value for key, value in self.parameters.items() if key not in ("page", "type"))
 			self.screen["status"].text = _("No movies found. Scan them in the movie database plugin.") if unfiltered else _("No movies found.")
 		else:
-			self.screen["status"].text = _("Page %(page)d · %(count)d entries") % {"page": self.parameters["page"], "count": len(rows)}
+			# TRANSLATORS: %(page)d is the page number and %(count)d the number of entries on this page.
+			self.screen["status"].text = ngettext("Page %(page)d · %(count)d entry", "Page %(page)d · %(count)d entries", len(rows)) % {"page": self.parameters["page"], "count": len(rows)}
 		if result.get("indexing"):
 			self.screen["status"].text += " · " + _("Updating library index...")
 			self.refreshTimer.start(1000, True)

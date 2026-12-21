@@ -437,6 +437,7 @@ class RecordTimerList(TimerListBase):
 		if marginBefore + marginAfter == 0:
 			durationText = ngettext("%d Minute", "%d Minutes", duration) % eventDuration
 		else:
+			# TRANSLATORS: Margin before, event duration and margin after the event in minutes.
 			durationText = ngettext("%d + %d + %d Minute", "%d + %d + %d Minutes", duration) % (marginBefore, eventDuration, marginAfter)
 		if timer.justplay:
 			if timer.hasEndTime:
@@ -1876,6 +1877,7 @@ class RecordTimerEdit(Setup):
 						free = status.f_bavail * status.f_bsize
 						self.setFootnote(_("Space total %s, used %s, free %s (%0.f%%).") % (scaleNumber(total), scaleNumber(total - free), scaleNumber(free), 100.0 * free / total))
 				except OSError as err:
+					# TRANSLATORS: The first placeholder is the system error number and the last one the system error text.
 					self.setFootnote(_("Error %d: Unable to check space!  (%s)") % (err.errno, err.strerror))
 	#
 	# Do not rename the methods above as they are designed to be overwritten in sub-classes.

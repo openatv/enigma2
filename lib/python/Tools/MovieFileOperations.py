@@ -435,6 +435,7 @@ class MovieFileTask(PythonTask):
 				except (OSError, ValueError):
 					remaining.append(destination)
 			if remaining:
+				# TRANSLATORS: %s is a comma separated list of file paths.
 				raise OSError(_("The operation failed. Some files remain at the destination: %s") % ", ".join(remaining)) from error
 			raise
 

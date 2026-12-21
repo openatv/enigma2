@@ -195,8 +195,10 @@ class MovieInformation:
 			genres = ", ".join(str(genre) for genre in genres)
 		details = [self.item.get("year")]
 		if self.item.get("type") == "series" and self.item.get("season") is not None and self.item.get("episode"):
+			# TRANSLATORS: %(season)s is the season number and %(episode)s the episode number.
 			details.append(_("Season %(season)s · Episode %(episode)s") % self.item)
 		if self.item.get("rating"):
+			# TRANSLATORS: %s is the rating from the movie database, for example 7.5.
 			details.append(_("Rating: %s") % self.item["rating"])
 		details.append(genres)
 		self.screen["MovieDetails"].text = " · ".join(str(value) for value in details if value) or self.localDetails

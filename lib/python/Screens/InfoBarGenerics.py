@@ -910,6 +910,7 @@ class SeekBar(Screen):
 
 		def percentageHelp(button):
 			if button:
+				# TRANSLATORS: Both %s are the number key 1 to 9. "%s0%%" becomes 10% to 90% and "%s%%" adds 1% to 9%.
 				helpText = _("Skip to %s0%% position (Add %s%% on second press)") % (button, button)
 			else:
 				# helpText = _("Skip to 0% (start) position (Skip to 100% on second press)")  # Make 00 equal to 100%.
@@ -5631,6 +5632,7 @@ class InfoBarHandleBsod:
 				crashText += _("(Attention: There will be a restart after %d crashes.)") % bsodMax
 				if writeLog:
 					crashText += f"\n{"-" * 80}\n"
+					# TRANSLATORS: The first %s is the word "not" or empty and the second %s the crash log folder.
 					crashText += _("A crash log was %s created in '%s'") % ((_("not"), "")[int(writeLog)], config.crash.debug_path.value)
 				if bsodOccurences >= bsodMax:
 					crashText += f"\n{"-" * 80}\n"

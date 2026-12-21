@@ -442,6 +442,7 @@ class FlashManager(Screen, ProtectedScreen):
 					self.setIndex = self["list"].getSelectedIndex()
 					self.reloadImagesList()
 				except OSError as err:
+					# TRANSLATORS: The first placeholder is the system error number and the last one the system error text.
 					self.session.showError(_("Error %d: Unable to delete downloaded image '%s'!  (%s)") % (err.errno, imagePath, err.strerror))
 
 		self.session.openWithCallback(keyDeleteImageCallback, MessageBox, _("Do you really want to delete '%s'?") % currentSelectionImage, MessageBox.TYPE_YESNO, default=False)
@@ -569,6 +570,7 @@ class FlashImage(Screen, ProtectedScreen):
 		choices = []
 		default = 0
 		currentMsg = "  -  %s" % _("Current")
+		# TRANSLATORS: Slot number, slot type, image name and an optional marker for the current image.
 		slotMsg = _("Slot '%s' %s: %s%s")
 		for index, slotCode in enumerate(sorted(imageDictionary.keys(), key=lambda x: (not x.isnumeric(), int(x) if x.isnumeric() else x))):
 			print("[FlashManager] Image Slot '%s': %s." % (slotCode, str(imageDictionary[slotCode])))

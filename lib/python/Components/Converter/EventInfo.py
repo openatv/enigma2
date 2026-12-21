@@ -380,6 +380,7 @@ class EventInfo(Converter, Poll):
 						else:
 							fileSize = info.getInfoObject(serviceReference, iServiceInformation.sFileSize)
 							if fileSize:
+								# TRANSLATORS: File size, the first %s is the number and the second %s the unit prefix such as "M" or "G".
 								result = _("%s %sB") % UnitScaler()(fileSize) if fileSize > 0 else ""
 				case self.FULL_DESCRIPTION:
 					result = formatDescription(event.getShortDescription(), event.getExtendedDescription())

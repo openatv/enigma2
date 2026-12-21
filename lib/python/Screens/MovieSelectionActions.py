@@ -475,6 +475,7 @@ class MovieSelectionActions:
 	def markers(self, mode, label):
 		operations = [dict(x, mode=mode) for x in self.operations("markers")]
 		if operations:
+			# TRANSLATORS: %(action)s is the name of the menu action and %(count)d the number of selected movies.
 			message = ngettext("Apply '%(action)s' to %(count)d selected movie?", "Apply '%(action)s' to %(count)d selected movies?", len(operations)) % {"action": label, "count": len(operations)}
 			if mode == "clearMarkers":
 				message = f"{message}\n{_("Cuts and the resume position are kept.")}"
@@ -573,7 +574,11 @@ class MovieSelectionActions:
 			choices = [(_("Cancel"), None), (_("Stop recording and delete"), "stop")]
 			if len(timers) < len(operations):
 				choices.append((_("Delete only movies not being recorded"), "skip"))
-			self.screen.session.openWithCallback(recordingChoice, ChoiceBox, title=f"{_("Recording in progress!")}\n{ngettext("%(count)d of %(total)d selected movies is being recorded.", "%(count)d of %(total)d selected movies are being recorded.", len(timers)) % {"count": len(timers), "total": len(operations)}}", list=choices)
+			count = len(timers)
+			total = len(operations)
+			# TRANSLATORS: %(count)d is the number of movies being recorded and %(total)d the number of selected movies.
+			message = _("The selected movie is being recorded.") if total == 1 else ngettext("%(count)d of %(total)d selected movies is being recorded.", "%(count)d of %(total)d selected movies are being recorded.", count) % {"count": count, "total": total}
+			self.screen.session.openWithCallback(recordingChoice, ChoiceBox, title=f"{_("Recording in progress!")}\n{message}", list=choices)
 		else:
 			self.confirmDelete(operations)
 
@@ -668,6 +673,7 @@ class MovieSelectionActions:
 		if self.screen is not None:
 			self.clearMarks()
 			self.screen.reloadList(self.neighbor(job.results))
+			# TRANSLATORS: %(done)d is the number of finished movies and %(total)d the number of movies in the job.
 			self.screen.showActionFeedback(ngettext("Completed: %(done)d of %(total)d movie", "Completed: %(done)d of %(total)d movies", len(job.results)) % {"done": sum(bool(result.get("success")) for result in job.results), "total": len(job.results)})
 		if failures:
 			showError("\n".join(failures), timeout=10)

@@ -440,6 +440,7 @@ class InformationDebug(InformationBase):
 					self.session.open(MessageBox, _("Log file '%s' deleted.") % name, type=MessageBox.TYPE_INFO, timeout=5, close_on_any_key=True, windowTitle=self.baseTitle)
 					self.debugLogs = []
 				except OSError as err:
+					# TRANSLATORS: The first placeholder is the system error number and the last one the system error text.
 					self.session.open(MessageBox, _("Error %d: Log file '%s' not deleted!  (%s)") % (err.errno, name, err.strerror), type=MessageBox.TYPE_ERROR, timeout=5, windowTitle=self.baseTitle)
 				self.informationTimer.start(25)
 
@@ -459,6 +460,7 @@ class InformationDebug(InformationBase):
 					except OSError as err:
 						type = MessageBox.TYPE_ERROR
 						close = False
+						# TRANSLATORS: The first placeholder is the system error number and the last one the system error text.
 						log.append(((_("Error %d: Log file '%s' not deleted!  (%s)") % (err.errno, name, err.strerror)), None))
 				self.session.open(MessageBox, _("Results of the delete all logs:"), type=type, list=log, timeout=5, close_on_any_key=close, windowTitle=self.baseTitle)
 				self.debugLogs = []
@@ -556,6 +558,7 @@ class InformationDebug(InformationBase):
 					if errno == "0":
 						info.append(strerror)
 					else:
+						# TRANSLATORS: The first placeholder is the system error number and the last one the system error text.
 						info.append(_("Error %s: Unable to retrieve the '%s' file!  (%s)") % (errno, path, strerror))
 						info.append("")
 						info.append(_("The '%s' file can't be retrieved, please try again later.") % path)
@@ -631,6 +634,7 @@ class InformationDistribution(InformationBase):
 			elif BoxInfo.getItem("HasHiSi") and "sda" in device and slotCode != "F":
 				slotCode = int(slotCode)
 				image = slotCode - 4 if slotCode > 4 else slotCode - 1
+				# TRANSLATORS: %s is the slot number, the second %s the optional device name.
 				device = _("SDcard slot %s%s") % (image, f"  -  {device}" if device else "")
 			else:
 				if BoxInfo.getItem("HasKexecMultiboot"):
@@ -638,6 +642,7 @@ class InformationDistribution(InformationBase):
 				elif BoxInfo.getItem("HasChkrootMultiboot"):
 					device = MultiBoot.bootSlots[slotCode]["device"]
 				if "mmcblk" in device:
+					# TRANSLATORS: %s is the slot number, the second %s the optional device name.
 					device = _("eMMC slot %s%s") % (slotCode, f"  -  {device}" if device else "")
 				elif "mtd" in device:
 					device = _("MTD slot %s%s") % (slotCode, f"  -  {device}" if device else "")
@@ -958,6 +963,7 @@ class InformationMultiBoot(InformationBase):
 						indent = indent.replace("P", "F").replace("V", "F")
 					device = self.slotImages[slot]["device"]
 					slotType = "eMMC" if "mmcblk" in device else "MTD" if "mtd" in device else "UBI" if "ubi" in device else "USB"
+					# TRANSLATORS: %s is the slot number and the second %s the slot type such as eMMC or USB.
 					imageLists[boot].append(self.formatLine(indent, _("Slot '%s' %s") % (slot, slotType), f"{self.slotImages[slot]["imagename"]}{active}"))
 			count = 0
 			for bootCode in sorted(imageLists.keys()):
@@ -2120,6 +2126,7 @@ class InformationSystem(InformationBase):
 							info.append("")
 					self.info = info
 			except OSError as err:
+				# TRANSLATORS: The first placeholder is the system error number and the last one the system error text.
 				self.info = [_("Error %d: System information file '%s' can't be read!  (%s)") % (err.errno, path, err.strerror)]
 			for callback in self.onInformationUpdated:
 				if callable(callback):

@@ -1033,6 +1033,7 @@ class PackageAction(Screen, NumericalTextInput, ProtectedScreen):
 			self.MODE_REMOVE: _("Add/Remove highlighted plugin to/from remove list"),
 			self.MODE_INSTALL: _("Add/Remove highlighted plugin to/from install list"),
 			self.MODE_UPDATE: _("Add/Remove highlighted plugin to/from update list"),
+			# TRANSLATORS: %s is the package type, for example "plugin".
 			self.MODE_MANAGE: _("Manage the highlighted %s") % self.modeData[self.DATA_LOWER_SINGULAR]
 		}.get(self.mode, _("Unknown"))
 		self["selectAction"] = HelpableActionMap(self, ["OkCancelActions"], {
@@ -1042,6 +1043,7 @@ class PackageAction(Screen, NumericalTextInput, ProtectedScreen):
 			self.MODE_REMOVE: _("Remove the selected plugin / list of plugins"),
 			self.MODE_INSTALL: _("Install the selected plugin / list of plugins"),
 			self.MODE_UPDATE: _("Update the selected plugin / list of plugins"),
+			# TRANSLATORS: %s is the singular and the second %s the plural of the package type, for example "plugin" and "plugins".
 			self.MODE_MANAGE: _("Manage the highlighted %s / list of %s") % (self.modeData[self.DATA_LOWER_SINGULAR], self.modeData[self.DATA_LOWER_PLURAL])
 		}.get(self.mode, _("Unknown"))
 		self["performAction"] = HelpableActionMap(self, ["ColorActions"], {
