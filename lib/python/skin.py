@@ -1,6 +1,6 @@
 from glob import glob
 from os import listdir, unlink
-from os.path import dirname, getmtime, isfile, join as pathjoin, splitext
+from os.path import dirname, getmtime, isfile, join, splitext
 from re import fullmatch
 from traceback import print_exc
 from xml.etree.ElementTree import Element, ElementTree, fromstring
@@ -129,6 +129,7 @@ def InitSkins():
 	# Add the subtitle skin.
 	loadSkin(SUBTITLE_SKIN, scope=SCOPE_GUISKIN, desktop=getDesktop(GUI_SKIN_ID), screenID=GUI_SKIN_ID)
 	# Add the main GUI skin.
+	currentPrimarySkin = None
 	result = []
 	for skin, name in [(config.skin.primary_skin.value, "current"), (DEFAULT_SKIN, "default")]:
 		if skin in result:  # Don't try to add a skin that has already failed.
@@ -152,11 +153,11 @@ def InitSkins():
 		result.append(skin)
 	# Add the activated optional skin parts.
 	if currentPrimarySkin is not None:
-		partsDir = resolveFilename(SCOPE_GUISKIN, pathjoin(dirname(currentPrimarySkin), "mySkin", ""))
+		partsDir = resolveFilename(SCOPE_GUISKIN, join(dirname(currentPrimarySkin), "mySkin", ""))
 		if pathExists(partsDir) and currentPrimarySkin != DEFAULT_SKIN:
 			for file in sorted(listdir(partsDir)):
 				if file.startswith("skin_") and file.endswith(".xml"):
-					partsFile = pathjoin(partsDir, file)
+					partsFile = join(partsDir, file)
 					if not loadSkin(partsFile, scope=SCOPE_GUISKIN, desktop=getDesktop(GUI_SKIN_ID), screenID=GUI_SKIN_ID):
 						print(f"[Skin] Error: Failed to load modular skin file '{partsFile}'!")
 	# Add an optional skin related user skin "user_skin_<SkinName>.xml".  If there is
@@ -302,10 +303,11 @@ def loadSkinTemplates(skinTemplatesFileNames):
 def reloadSkinTemplates(clear=False):
 	if clear:
 		componentTemplates.clear()
-	skinTemplatesFileName = resolveFilename(SCOPE_GUISKIN, pathjoin(dirname(currentPrimarySkin), "skinTemplates.xml"))
 	skinTemplatesFileNames = []
-	if isfile(skinTemplatesFileName):
-		skinTemplatesFileNames.append(skinTemplatesFileName)
+	if currentPrimarySkin is not None:
+		skinTemplatesFileName = resolveFilename(SCOPE_GUISKIN, join(dirname(currentPrimarySkin), "skinTemplates.xml"))
+		if isfile(skinTemplatesFileName):
+			skinTemplatesFileNames.append(skinTemplatesFileName)
 	skinTemplatesFileName = resolveFilename(SCOPE_GUISKIN, "skinUserTemplates.xml")
 	if isfile(skinTemplatesFileName):
 		skinTemplatesFileNames.append(skinTemplatesFileName)
