@@ -35,6 +35,9 @@
 #if defined(DREAMNEXTGEN) || defined(HAVE_AMLOGIC_FBDEV)
 #include <lib/gdi/egl/platform/amlogic/amlogic_window_provider.h>
 #endif
+#ifdef HAVE_DREAMBCM_EGL
+#include <lib/gdi/egl/gswapvsyncsource.h>
+#endif
 #ifdef HAVE_VUPLUS_EGL
 #include <lib/gdi/egl/platform/vuplus/vuplus_window_provider.h>
 #endif
@@ -630,6 +633,12 @@ static bool textRectsCanMerge(const eRect& a, const eRect& b) {
 		gap = a.left() - b.right();
 
 	return gap <= 32;
+}
+
+// Opt-in like event animations; boxes without a vsync source keep fixed delays.
+static bool e2eglVsyncPacing() {
+	const char* env = getenv("E2EGL_VSYNC_PACING");
+	return env && env[0] == '1';
 }
 
 static unsigned long long e2eglNowUs() {
@@ -2943,7 +2952,10 @@ bool gEGLDC::swapWindowFramebuffer() {
 	}
 #endif
 
-	m_frame_stats.swap_us += e2eglNowUs() - swap_start_us;
+	const unsigned long long swap_end_us = e2eglNowUs();
+	if (m_vsync_source)
+		m_vsync_source->presented(swap_start_us, swap_end_us);
+	m_frame_stats.swap_us += swap_end_us - swap_start_us;
 	if (m_flip_count < 8) {
 		++m_flip_count;
 		eDebug("[gEGLDC] swap #%d at %dx%d logical=%dx%d", m_flip_count, surfaceWidth(), surfaceHeight(), m_width, m_height);
@@ -3991,6 +4003,10 @@ bool gEGLDC::startEventAnimation(GLuint oldFrame, GLuint newFrame, bool scene, c
 	}
 	m_event_animation.completion = completion;
 	m_event_animation.frames = 0;
+	m_event_animation.workMaxUs = 0;
+	// Read per gesture: the video mode can change between gestures.
+	if (m_vsync_source && m_vsync.setPeriod(m_vsync_source->periodUs()))
+		m_vsync_source->reset();
 	m_event_animation.effect = std::move(effect);
 	m_event_animation.is_selection = m_event_animation.effect && m_event_animation.effect->isSelection();
 	m_event_animation.compact = compact;
@@ -4131,6 +4147,7 @@ void gEGLDC::renderEventFrame()
 		return;
 	}
 	const unsigned long long started = e2eglNowUs();
+	m_vsync.frameStarted(m_animation_deadline, started);
 	EventAnimation& animation = m_event_animation;
 	// Velocity model: done when the bar reaches the target, not on progress.
 	if (animation.selection && animation.selection->reached()) {
@@ -4175,15 +4192,27 @@ void gEGLDC::renderEventFrame()
 	if (damage_frame)
 		glDisable(GL_SCISSOR_TEST);
 	glDisable(GL_BLEND);
-	m_frame_stats.draw_us += e2eglNowUs() - started;
+	const unsigned int draw_us = (unsigned int)(e2eglNowUs() - started);
+	m_frame_stats.draw_us += draw_us;
 	if (damage_frame ? swapWindowFramebuffer() : presentAnimationFrame())
 		logAndResetFrameStats();
 	++animation.frames;
-	/* Next slot from this frame; late states are skipped by time-based progress. */
+	m_animation_deadline = eventFrameDeadline(started, draw_us, (unsigned int)(e2eglNowUs() - started));
+}
+
+// Late states are skipped by time-based progress, so a frame never waits for a missed one.
+unsigned long long gEGLDC::eventFrameDeadline(unsigned long long started, unsigned int drawUs, unsigned int presentedUs) {
+	EventAnimation& animation = m_event_animation;
+	if (m_vsync.period()) {
+		if (const unsigned long long vsync = m_vsync_source->lastVsyncUs())
+			m_vsync.observe(vsync);
+		animation.workMaxUs = std::max(animation.workMaxUs, m_vsync_source->presentInLead() ? presentedUs : drawUs);
+		if (const unsigned long long deadline = m_vsync.nextStart(e2eglNowUs(), started, animation.workMaxUs, m_vsync_source->presentInLead()))
+			return deadline;
+	}
 	if (animation.selection)
-		m_animation_deadline = started + (unsigned long long)(animation.selection->nextFrameDelayMs() * 1000.0f);
-	else
-		m_animation_deadline = started + 16000ULL;
+		return started + (unsigned long long)(animation.selection->nextFrameDelayMs() * 1000.0f);
+	return started + 16000ULL;
 }
 
 eRect gEGLDC::currentSpinnerRect() const {
@@ -5334,6 +5363,11 @@ bool gEGLDC::applyPendingOSDPosition()
 gEGLDC::gEGLDC(INativeWindowProvider* window_provider, int width, int height) : gMainDC(), m_fb(nullptr) {
 	int xres = width, yres = height, bpp = 32;
 	gles::startErrorReports();
+	if (e2eglVsyncPacing()) {
+#if defined(HAVE_DREAMBCM_EGL)
+		m_vsync_source = std::make_unique<gStbVsyncSource>();
+#endif
+	}
 
 #ifdef DREAMNEXTGEN
 	setenv("DREAM_GE2D_SURFACE_ACCEL", "1", 0);

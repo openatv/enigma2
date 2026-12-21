@@ -80,6 +80,8 @@ gdiinclude_HEADERS += \
 	gdi/egl/ganimationstyles.h \
 	gdi/egl/gselectionanimation.h \
 	gdi/egl/gselectiongesture.h \
+	gdi/egl/gswapvsyncsource.h \
+	gdi/egl/gvsyncclock.h \
 	gdi/egl/inative_window_provider.h \
 	gdi/egl/shader/gadvanced_shader.h \
 	gdi/egl/shader/gshader.h \
