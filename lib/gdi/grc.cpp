@@ -186,7 +186,7 @@ void *gRC::thread()
 				const unsigned long long deadline = m_animation_dc->animationFrameDeadlineUs();
 				if (!deadline)
 					m_animation_dc = nullptr;
-				else if (deadline <= monotonicMs() * 1000ULL && m_animation_dc->canStepAnimationBetweenOpcodes()) {
+				else if (deadline <= gAnimationNowUs() && m_animation_dc->canStepAnimationBetweenOpcodes()) {
 #ifndef SYNC_PAINT
 					pthread_mutex_unlock(&mutex);
 #endif
@@ -238,15 +238,15 @@ void *gRC::thread()
 #ifndef SYNC_PAINT
 			while (rp == wp)
 			{
-				unsigned long long animation_delay_ms = 0;
+				unsigned long long animation_delay_us = 0;
 				if (m_animation_dc) {
 					const unsigned long long deadline = m_animation_dc->animationFrameDeadlineUs();
-					const unsigned long long now = monotonicMs() * 1000ULL;
+					const unsigned long long now = gAnimationNowUs();
 					if (!deadline)
 						m_animation_dc = nullptr;
 					else if (deadline <= now) {
 						if (!m_animation_dc->canStepAnimationBetweenOpcodes()) {
-							animation_delay_ms = 16;
+							animation_delay_us = 16000;
 						} else {
 							// Let producers queue while the frame presents.
 							pthread_mutex_unlock(&mutex);
@@ -256,7 +256,7 @@ void *gRC::thread()
 							continue;
 						}
 					} else
-						animation_delay_ms = (deadline - now + 999) / 1000;
+						animation_delay_us = deadline - now;
 				}
 
 				/* when the main thread is non-idle for a too long time without any display output,
@@ -276,9 +276,9 @@ void *gRC::thread()
 				}
 				else
 					timeout.tv_sec += 2;
-				if (animation_delay_ms) {
+				if (animation_delay_us) {
 					clock_gettime(CLOCK_REALTIME, &timeout);
-					const unsigned long long wait_ns = timeout.tv_nsec + std::min(2000ULL, animation_delay_ms) * 1000000ULL;
+					const unsigned long long wait_ns = timeout.tv_nsec + std::min(2000000ULL, animation_delay_us) * 1000ULL;
 					timeout.tv_sec += wait_ns / 1000000000ULL;
 					timeout.tv_nsec = wait_ns % 1000000000ULL;
 				}
@@ -287,7 +287,7 @@ void *gRC::thread()
 
 				if (pthread_cond_timedwait(&cond, &mutex, &timeout) == ETIMEDOUT)
 				{
-					if (animation_delay_ms)
+					if (animation_delay_us)
 						continue;
 					if (eApp && !eApp->isIdle())
 					{
