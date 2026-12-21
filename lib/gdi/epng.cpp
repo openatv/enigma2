@@ -690,7 +690,7 @@ int loadWEBP(ePtr<gPixmap>& result, const char* filename, int cached) {
 		return -1;
 	}
 
-	uint8_t* decoded = WebPDecodeRGBA(data.data(), data.size(), &width, &height);
+	uint8_t* decoded = WebPDecodeBGRA(data.data(), data.size(), &width, &height);
 	if (!decoded) {
 		eWarning("[loadWEBP] WebP decode failed: %s", filename);
 		return -1;
