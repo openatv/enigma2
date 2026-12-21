@@ -391,6 +391,15 @@ if test x"$withnolcd" != xno ; then
 fi
 AM_CONDITIONAL(NO_LCD, test x"$withnolcd" != xno)
 
+AC_ARG_WITH(fakelcd,
+	AS_HELP_STRING([--with-fakelcd], [emulate a graphic lcd without a device for testing, size is read from ENIGMA_FAKE_LCD=WIDTHxHEIGHTxBPP, yes or no]),
+	[[withfakelcd=$withval]],
+	[[withfakelcd=no]]
+)
+if test x"$withfakelcd" != xno ; then
+	AC_DEFINE(HAVE_FAKELCD, 1,[Define to emulate a graphic lcd without a device])
+fi
+
 AC_ARG_WITH(textlcd,
 	AS_HELP_STRING([--with-textlcd], [use ascii based lcd, yes or no]),
 	[[withtextlcd=$withval]],

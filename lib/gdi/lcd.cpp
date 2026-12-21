@@ -3,6 +3,8 @@
 
 #include <unistd.h>
 #include <fcntl.h>
+#include <cstdio>
+#include <cstdlib>
 #include <sys/ioctl.h>
 
 #include <lib/gdi/esize.h>
@@ -233,6 +235,24 @@ eDBoxLCD::eDBoxLCD()
 			lcd_type = 3;
 		}
 		eDebug("[eDboxLCD] xres=%d, yres=%d, bpp=%d lcd_type=%d", xres, yres, bpp, lcd_type);
+	}
+#endif
+#ifdef HAVE_FAKELCD
+	// Emulate a graphic display for tests, e.g. ENIGMA_FAKE_LCD=400x240x32.
+	if (lcdfd < 0)
+	{
+		const char *fakeLcd = getenv("ENIGMA_FAKE_LCD");
+		int width = 0, height = 0, depth = 0;
+		if (fakeLcd && sscanf(fakeLcd, "%dx%dx%d", &width, &height, &depth) == 3 && width > 0 && height > 0 && (depth == 8 || depth == 16 || depth == 32))
+		{
+			xres = width;
+			yres = height;
+			bpp = depth;
+			lcd_type = 3;
+			eDebug("[eDboxLCD] fake lcd xres=%d, yres=%d, bpp=%d", xres, yres, bpp);
+		}
+		else if (fakeLcd)
+			eDebug("[eDboxLCD] invalid ENIGMA_FAKE_LCD '%s', expected WIDTHxHEIGHTxBPP with BPP 8, 16 or 32", fakeLcd);
 	}
 #endif
 	if (FILE *file = fopen("/proc/stb/lcd/right_half", "w"))
