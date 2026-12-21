@@ -364,12 +364,12 @@ static void dreambcm_ion_release_all(bool relocate)
 
 #endif
 
+#ifdef DREAMBCM_ION_ACCEL
 bool gAccel::exportDreamBcmIonBuffer(gUnmanagedSurface *surface, int &fd, unsigned long &phys, size_t &size)
 {
 	fd = -1;
 	phys = 0;
 	size = 0;
-#ifdef DREAMBCM_ION_ACCEL
 	// Finish pending BCM writes before publishing this buffer to V3D.
 	if (!surface || sync() != 0)
 		return false;
@@ -391,11 +391,8 @@ bool gAccel::exportDreamBcmIonBuffer(gUnmanagedSurface *surface, int &fd, unsign
 	phys = entry->second.phys;
 	size = entry->second.size;
 	return true;
-#else
-	(void)surface;
-	return false;
-#endif
 }
+#endif
 
 gAccel::gAccel():
 	m_accel_addr(0),

@@ -515,6 +515,9 @@ void eWidgetDesktop::makeCompatiblePixmap(gPixmap &pm)
 		eWarning("[eWidgetDesktop] no DC to make pixmap compatible with!");
 		return;
 	}
+	// True-color, and the render thread swaps this DC's pixmap for snapshots.
+	if (m_screen.m_dc->isHardwareAccelerated())
+		return;
 
 	ePtr<gPixmap> target_pixmap;
 	m_screen.m_dc->getPixmap(target_pixmap);
@@ -708,4 +711,11 @@ eRect eWidgetDesktop::bounds() const
 			size.width() - m_margins.left() - m_margins.right(), // width
 			size.height() - m_margins.top() - m_margins.bottom() // height
 		);
+}
+
+ePtr<gDC> eWidgetDesktop::createSnapshotDC(const eSize& size, ePtr<gPixmap>& image) const {
+	if (m_screen.m_dc)
+		return m_screen.m_dc->createSnapshotDC(size, image);
+	image = new gPixmap(size, 32, gPixmap::accelAlways);
+	return new gDC(image);
 }

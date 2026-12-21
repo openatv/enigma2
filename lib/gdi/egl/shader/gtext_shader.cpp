@@ -279,6 +279,12 @@ void gTextShader::setResolution(float width, float height)
     gles::takeErrors("set text projection");
 }
 
+void gTextShader::setFramebufferResolution(float width, float height) {
+	bind();
+	float ortho[16] = {2.0f / width, 0.0f, 0.0f, 0.0f, 0.0f, 2.0f / height, 0.0f, 0.0f, 0.0f, 0.0f, -1.0f, 0.0f, -1.0f, -1.0f, 0.0f, 1.0f};
+	glUniformMatrix4fv(m_projection_location, 1, GL_FALSE, ortho);
+}
+
 void gTextShader::drawGlyph(float x, float y, const glyph_uv& uv, float r, float g, float b, float a)
 {
     float w = (float)uv.width;
