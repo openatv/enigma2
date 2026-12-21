@@ -612,7 +612,10 @@ class TimerOverviewBase(Screen):
 	def showTimerLog(self):
 		timer = self["timerlist"].getCurrent()
 		if timer:
-			self.session.openWithCallback(self.editTimerCallback, TimerLog, timer)
+			if hasattr(timer, "log_entries"):
+				self.session.open(TimerLog, timer)
+			else:
+				self.session.open(MessageBox, _("<no log found>"), MessageBox.TYPE_INFO, timeout=5)
 
 	def keyGoTop(self):
 		self["timerlist"].instance.goTop()
@@ -1026,7 +1029,7 @@ class RecordTimerOverview(TimerOverviewBase):
 			return
 		if result[0]:
 			entry = result[1]
-			if entry.external_prev != entry.external:  # Timer moved between local and fallback tuner.
+			if getattr(entry, "external_prev", entry.external) != entry.external:  # A conflict can return a timer that was never edited.
 				self.fallbackTimer.moveTimer(entry, lambda newEntry: self.addTimerCallback((True, newEntry)), self.reloadTimerList)
 			elif entry.external:
 				self.fallbackTimer.editTimer(entry, self.reloadTimerList)
@@ -2026,26 +2029,31 @@ class TimerLog(Screen):
 
 	def refreshLog(self):
 		self.timerLog = self.timer.log_entries[:]
+		self.logCleared = False
 		dateFormat = f"{dateTimes.dateNoDayShortMonth} {dateTimes.timeShort}"
 		self["log"].setText("\n".join(f"{dateTimes.getDate(localtime(x[0]), dataFormat=dateFormat)}: {x[2]}" for x in self.timerLog))
 		self.refreshButtons()
 
 	def refreshButtons(self):
-		self["key_blue"].setText(_("Clear Log") if self.timerLog else "")
-		self["key_green"].setText(_("Save") if self.timerLog != self.timer.log_entries else "")
+		self["key_blue"].setText(_("Clear Log") if self.timerLog and not self.logCleared else "")
+		self["key_green"].setText(_("Save") if self.logCleared else "")
 
 	def keyCancel(self):
 		self.close((False,))
 
 	def keySave(self):
-		if self.timerLog == self.timer.log_entries:
+		count = len(self.timerLog)
+		if not self.logCleared or self.timer.log_entries[:count] != self.timerLog:
 			self.close((False,))
 		else:
-			self.timer.log_entries = self.timerLog
+			del self.timer.log_entries[:count]  # Keep entries added while the log was open.
+			timerManager = getattr(self.timer, "Timer", None)
+			if timerManager is not None:
+				timerManager.saveTimers()
 			self.close((True, self.timer))
 
 	def keyClearLog(self):
-		self.timerLog = []
+		self.logCleared = bool(self.timerLog)
 		self["log"].setText("")
 		self.refreshButtons()
 
