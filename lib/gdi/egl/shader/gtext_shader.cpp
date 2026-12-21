@@ -78,21 +78,14 @@ static const char *fragment_shader_es2 = R"(#version 100
 
 // ---------------------------------------------------------------------------
 
-gTextShader::gTextShader() : m_program_id(0), m_vbo(0), m_vbo_capacity_bytes(0)
-{
-}
+gTextShader::gTextShader() : m_program_id(0) {}
 
 gTextShader::~gTextShader() = default;
 
-void gTextShader::release(bool contextCurrent)
-{
-	if (contextCurrent && m_vbo)
-		glDeleteBuffers(1, &m_vbo);
+void gTextShader::release(bool contextCurrent) {
 	if (contextCurrent && m_program_id)
 		glDeleteProgram(m_program_id);
-	m_vbo = 0;
 	m_program_id = 0;
-	m_vbo_capacity_bytes = 0;
 	m_uniforms.reset();
 }
 
@@ -124,11 +117,7 @@ bool gTextShader::init()
     gles::takeErrors("before text shader init");
     gles::ShaderLocale shaderLocale;
     if (!shaderLocale.valid())
-        return false;
-    const size_t max_glyphs = 1024;
-    const size_t floats_per_vertex = 8;  // x, y, u, v, r, g, b, a
-    const size_t vertices_per_glyph = 6;
-    const size_t buffer_size = max_glyphs * vertices_per_glyph * floats_per_vertex * sizeof(float);
+		return false;
 
 #if defined(HAVE_GLES3)
     const char *vs_src = gles::isGLES3() ? vertex_shader_es3   : vertex_shader_es2;
@@ -181,88 +170,16 @@ bool gTextShader::init()
         return false;
     }
 
-    glGenBuffers(1, &m_vbo);
-    glBindBuffer(GL_ARRAY_BUFFER, m_vbo);
-    if (!ensureVboCapacity(buffer_size)) {
-        release();
+	if (gles::takeErrors("initialise text shader") != GL_NO_ERROR) {
+		release();
         return false;
-    }
-
-    // Attribute 0: pos_uv (4 floats)
-    glVertexAttribPointer(0, 4, GL_FLOAT, GL_FALSE, floats_per_vertex * sizeof(float), (void*)0);
-    glEnableVertexAttribArray(0);
-
-    // Attribute 1: color (4 floats)
-    glVertexAttribPointer(1, 4, GL_FLOAT, GL_FALSE, floats_per_vertex * sizeof(float), (void*)(4 * sizeof(float)));
-    glEnableVertexAttribArray(1);
-    
-    glBindBuffer(GL_ARRAY_BUFFER, 0);
-    if (gles::takeErrors("initialise text attributes") != GL_NO_ERROR) {
-        release();
-        return false;
-    }
-    return true;
+	}
+	return true;
 }
 
 void gTextShader::bind()
 {
     glUseProgram(m_program_id);
-}
-
-void gTextShader::bindVAO()
-{
-    int floats_per_vertex = 8;
-    glBindBuffer(GL_ARRAY_BUFFER, m_vbo);
-    glVertexAttribPointer(0, 4, GL_FLOAT, GL_FALSE, floats_per_vertex * sizeof(float), (void*)0);
-    glEnableVertexAttribArray(0);
-    glVertexAttribPointer(1, 4, GL_FLOAT, GL_FALSE, floats_per_vertex * sizeof(float), (void*)(4 * sizeof(float)));
-    glEnableVertexAttribArray(1);
-}
-
-void gTextShader::unbindVAO()
-{
-    glDisableVertexAttribArray(0);
-    glDisableVertexAttribArray(1);
-}
-
-bool gTextShader::ensureVboCapacity(size_t bytes)
-{
-    if (bytes <= m_vbo_capacity_bytes)
-        return true;
-
-    size_t new_capacity = m_vbo_capacity_bytes ? m_vbo_capacity_bytes : sizeof(float) * 6 * 8;
-    while (new_capacity < bytes)
-        new_capacity *= 2;
-
-    glBufferData(GL_ARRAY_BUFFER, new_capacity, nullptr, GL_DYNAMIC_DRAW);
-    if (gles::takeErrors("allocate text VBO") != GL_NO_ERROR)
-        return false;
-    m_vbo_capacity_bytes = new_capacity;
-    return true;
-}
-
-bool gTextShader::uploadVertices(const float* vertices, size_t bytes)
-{
-    if (ensureVboCapacity(bytes)) {
-        glBufferSubData(GL_ARRAY_BUFFER, 0, bytes, vertices);
-        if (gles::takeErrors("upload text VBO") == GL_NO_ERROR)
-            return true;
-    }
-
-    // Retry once with an exact-sized store. A failed allocation must not
-    // leave a fictional capacity that suppresses all future allocations.
-    glDeleteBuffers(1, &m_vbo);
-    m_vbo = 0;
-    m_vbo_capacity_bytes = 0;
-    glGenBuffers(1, &m_vbo);
-    bindVAO();
-    glBufferData(GL_ARRAY_BUFFER, bytes, vertices, GL_DYNAMIC_DRAW);
-    if (gles::takeErrors("rebuild text VBO") != GL_NO_ERROR)
-        return false;
-    m_vbo_capacity_bytes = bytes;
-    if (++m_vbo_recoveries <= 8 || m_vbo_recoveries % 64 == 0)
-        eWarning("[gTextShader] text VBO recovered vbo=%u bytes=%zu", m_vbo, bytes);
-    return true;
 }
 
 void gTextShader::setResolution(float width, float height)
@@ -319,13 +236,17 @@ bool gTextShader::drawBatchChecked(const float* vertices, size_t float_count)
     if (gles::takeErrors("bind text program") != GL_NO_ERROR)
         return false;
 
-    bindVAO();
-    const size_t bytes = float_count * sizeof(float);
-    bool success = uploadVertices(vertices, bytes);
-    if (success) {
-        glDrawArrays(GL_TRIANGLES, 0, static_cast<GLsizei>(float_count / 8));
-        success = gles::takeErrors("draw text batch") == GL_NO_ERROR;
-    }
-    unbindVAO();
-    return success;
+	// Client memory, not a VBO: VC5 blocks a buffer update until every
+	// submitted job that reads the buffer has finished.
+	const GLsizei stride = 8 * sizeof(float);
+	glBindBuffer(GL_ARRAY_BUFFER, 0);
+	glVertexAttribPointer(0, 4, GL_FLOAT, GL_FALSE, stride, vertices);
+	glEnableVertexAttribArray(0);
+	glVertexAttribPointer(1, 4, GL_FLOAT, GL_FALSE, stride, vertices + 4);
+	glEnableVertexAttribArray(1);
+	glDrawArrays(GL_TRIANGLES, 0, static_cast<GLsizei>(float_count / 8));
+	const bool success = gles::takeErrors("draw text batch") == GL_NO_ERROR;
+	glDisableVertexAttribArray(0);
+	glDisableVertexAttribArray(1);
+	return success;
 }
