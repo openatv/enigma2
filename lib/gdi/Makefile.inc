@@ -152,6 +152,7 @@ if HAVE_LIBSDL
 gdi_libenigma_gdi_a_SOURCES += \
 	gdi/egl/platform/sdl/sdl_window_provider.cpp
 gdiinclude_HEADERS += \
+	gdi/egl/platform/sdl/sdl_vsync_source.h \
 	gdi/egl/platform/sdl/sdl_window_provider.h
 endif
 endif

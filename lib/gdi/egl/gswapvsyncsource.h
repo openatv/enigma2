@@ -6,7 +6,8 @@
 #include <lib/gdi/egl/gvsyncclock.h>
 
 // Phase from the present: a swap that blocked returns at a steady point of the
-// refresh. On VC5 that is the vsync that frees a buffer (dm900: within 2 ms).
+// refresh. On VC5 that is the vsync that frees a buffer (dm900: within 2 ms),
+// on Wayland the compositor's frame callback. Pacing only needs it steady.
 class gSwapVsyncSource : public gVsyncSource {
 public:
 	unsigned long long lastVsyncUs() override { return m_last; }

@@ -60,6 +60,7 @@
 #include <lib/gdi/egl/platform/dreambcm/dreambcm_window_provider.h>
 #endif
 #ifdef HAVE_LIBSDL
+#include <lib/gdi/egl/platform/sdl/sdl_vsync_source.h>
 #include <lib/gdi/egl/platform/sdl/sdl_window_provider.h>
 #endif
 
@@ -5447,7 +5448,10 @@ gEGLDC::gEGLDC(INativeWindowProvider* window_provider, int width, int height) : 
 #elif defined(HAVE_DREAMBCM_EGL)
 		window_provider = new DreamBcmWindowProvider(width, height);
 #elif defined(HAVE_LIBSDL)
-		window_provider = new SdlWindowProvider();
+		auto* sdl_provider = new SdlWindowProvider();
+		window_provider = sdl_provider;
+		if (e2eglVsyncPacing())
+			m_vsync_source = std::make_unique<gSdlVsyncSource>(*sdl_provider);
 #endif
 	}
 

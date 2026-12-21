@@ -1,5 +1,7 @@
 #pragma once
 
+#include <atomic>
+
 #include <SDL2/SDL.h>
 #include <SDL2/SDL_syswm.h>
 #include <lib/base/ebase.h>
@@ -16,6 +18,7 @@ private:
 
 	int m_width;
 	int m_height;
+	std::atomic<int> m_refresh_rate{0};
 #ifdef HAVE_WAYLAND_EGL
 	struct wl_egl_window* m_wl_egl_window;
 #endif
@@ -24,6 +27,7 @@ private:
 
 	bool extractNativeHandles();
 	void pollInput();
+	void updateRefreshRate();
 
 public:
 	SdlWindowProvider();
@@ -33,6 +37,9 @@ public:
 	EGLNativeDisplayType getNativeDisplay() override;
 	EGLNativeWindowType getNativeWindow() override;
 	void cleanup() override;
+
+	// Hz of the display showing the window, 0 if unknown. Any thread.
+	int refreshRate() const { return m_refresh_rate.load(); }
 
 	// optional: access to the sdl window to handle events (keyboard, mouse) later
 	SDL_Window* getSdlWindow() const { return m_window; }
