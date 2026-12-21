@@ -35,6 +35,7 @@ public:
 	void bind();
 
 	void setResolution(float width, float height);
+	void setFramebufferResolution(float width, float height);
 	void drawGlyph(float x, float y, const glyph_uv& uv, float r, float g, float b, float a);
 	void drawBatch(const float* vertices, size_t float_count);
 	bool drawBatchChecked(const float* vertices, size_t float_count);

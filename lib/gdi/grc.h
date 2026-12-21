@@ -95,6 +95,8 @@ struct gContentTransition {
 	int blitFlags = gPixmap::blitAlphaBlend;
 	int radius = 0;
 	uint8_t edges = 0;
+	// Set by the render thread when the content is gone, e.g. with its GL context; the widget then ends the fade.
+	std::atomic<bool> failed{false};
 	static std::atomic<unsigned long long> liveBytes;
 	static std::atomic<unsigned long long> limitBytes;
 	static std::shared_ptr<gContentTransition> reserve(unsigned long long bytes);
@@ -500,6 +502,8 @@ protected:
 	uint64_t m_nativeSpinnerStart = 0;
 	void drawNativeSpinner();
 	void discardOpcode(const gOpcode *opcode);
+	// Exchanges what drawing opcodes read and set: target, colours, font, offset and clips.
+	void swapDrawState(gDC& other);
 
 	virtual void fillTextBackground(const gRegion &clip);
 
@@ -521,6 +525,8 @@ public:
 	virtual bool supportsShowHideAnimations() const { return false; }
 	virtual bool supportsListboxAnimations() const { return false; }
 	virtual bool supportsContentAnimations() const { return false; }
+	// A DC drawing a widget snapshot of the given size; image receives the pixmap it fills.
+	virtual ePtr<gDC> createSnapshotDC(const eSize& size, ePtr<gPixmap>& image);
 	virtual bool supportsAnimation(gAnimationKind kind) const {
 		return kind == gAnimationKind::Selection ? supportsListboxAnimations() : supportsShowHideAnimations();
 	}

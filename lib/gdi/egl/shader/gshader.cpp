@@ -246,6 +246,14 @@ void gShader::setResolution(float width, float height) {
 	glUniformMatrix4fv(m_colored_projection_location, 1, GL_FALSE, ortho);
 }
 
+void gShader::setFramebufferResolution(float width, float height) {
+	float ortho[16] = {2.0f / width, 0.0f, 0.0f, 0.0f, 0.0f, 2.0f / height, 0.0f, 0.0f, 0.0f, 0.0f, -1.0f, 0.0f, -1.0f, -1.0f, 0.0f, 1.0f};
+	bind();
+	glUniformMatrix4fv(m_projection_location, 1, GL_FALSE, ortho);
+	glUseProgram(m_colored_program_id);
+	glUniformMatrix4fv(m_colored_projection_location, 1, GL_FALSE, ortho);
+}
+
 void gShader::drawRect(float x, float y, float width, float height, float r, float g, float b, float a) {
 	bind();
 	m_uniforms.uniform4f(m_color_location, r, g, b, a);
