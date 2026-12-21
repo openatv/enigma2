@@ -148,6 +148,10 @@ private:
 	// presentedUs: frame start until the present returned.
 	unsigned long long eventFrameDeadline(unsigned long long started, unsigned int drawUs, unsigned int presentedUs);
 	void presentEventUpdate();
+	void executeFlush(const gOpcode* opcode, unsigned long long drawStartUs, bool liveWindowAnimation);
+	void presentLiveWindowUpdate();
+	void presentFlush();
+	void foldSelectionRepaint();
 	gSelectionGesture m_selection;
 	bool selectionDamageAllowed() const;
 	bool selectionDamageGesture() const;
@@ -457,6 +461,7 @@ public:
 	virtual void setResolution(int xres, int yres, int bpp = 32) override;
 	virtual void refresh() override;
 	virtual void exec(const gOpcode* opcode);
+	void drawOpcode(const gOpcode* opcode);
 	int islocked() const override;
 	// gRC also wakes the render thread for a pending OSD mapping.
 	unsigned long long animationFrameDeadlineUs() const override {

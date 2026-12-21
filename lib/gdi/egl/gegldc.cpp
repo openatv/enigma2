@@ -4784,6 +4784,98 @@ void gEGLDC::exec(const gOpcode* opcode) {
 	}
 
 	switch (opcode->opcode) {
+		case gOpcode::flush:
+		case gOpcode::flip:
+			executeFlush(opcode, draw_start_us, liveWindowAnimation);
+			draw_time_recorded = true;
+			break;
+
+		case gOpcode::startAnimation:
+			flushTextBatch();
+			queueAnimation(opcode);
+			break;
+
+		default:
+			drawOpcode(opcode);
+			break;
+	}
+
+	if (!draw_time_recorded)
+		m_frame_stats.draw_us += e2eglNowUs() - draw_start_us;
+
+	releaseCurrent();
+}
+
+// The draw time ends here: presenting is not part of it.
+void gEGLDC::executeFlush(const gOpcode* opcode, unsigned long long drawStartUs, bool liveWindowAnimation) {
+	flushTextBatch();
+	m_frame_stats.draw_us += e2eglNowUs() - drawStartUs;
+	if (liveWindowAnimation && m_animation_deadline) {
+		presentLiveWindowUpdate();
+	} else {
+		presentFlush();
+		m_selection.endCycle();
+	}
+	gDC::exec(opcode);
+}
+
+void gEGLDC::presentLiveWindowUpdate() {
+	if (m_event_animation.compact && m_event_animation.show) {
+		if (!captureSceneTexture(m_compactNew, m_event_animation.source))
+			finishEventAnimation(true);
+		else
+			m_event_animation.newFrame = m_compactNew;
+	}
+	presentEventUpdate();
+}
+
+// Shows what a flush completed: a queued transition, the running event
+// animation with this flush folded in, or the plain frame.
+void gEGLDC::presentFlush() {
+	// A window transition repaints the gesture's surface.
+	if (m_pending_window_animation.active && selectionDamageGesture())
+		finishEventAnimation(false);
+	if (runPendingWindowAnimation() || runPendingSelectionTransition())
+		return;
+	if (m_animation_deadline && m_event_animation.selection && m_event_animation.scene) {
+		// Present even an empty flush through the effect; a plain flip shows the final row.
+		m_event_animation.newFrame = m_scene_frame_texture;
+		m_selection.clearRepaint();
+		presentEventUpdate();
+	} else if (m_selection.repaintPending() && selectionDamageGesture()) {
+		foldSelectionRepaint();
+	} else if (m_vsync.period() && selectionDamageGesture()) {
+		// A deferred update may have left the bar erased; a plain flip would show that.
+		presentEventUpdate();
+	} else {
+		if (m_selection.repaintPending())
+			finishEventAnimation(false);
+		// Same invariant as flip(): a running animation owns m_last_frame_texture.
+		if (!m_animation_deadline && !m_frame_capture_hold && !m_preserved_swap && !sceneFramebufferActive())
+			capturePresentedFrame();
+		flip();
+	}
+}
+
+// Folds the repainted part of the list into the after-frame.
+void gEGLDC::foldSelectionRepaint() {
+	GLuint* after = frameTextureSlot(m_event_animation.newFrame);
+	const eRect dirty = m_selection.dirty();
+	if (!dirty.empty() && (!after || !copyFrameRectToTexture(*after, dirty) || !selectionDamageGesture())) {
+		finishEventAnimation(false);
+		flip();
+		return;
+	}
+	if (e2eglTraceGlEnabled() && !dirty.empty())
+		eDebug("[e2egl:listbox] capture reason=repaint rect=%d,%d %dx%d", dirty.x(), dirty.y(), dirty.width(), dirty.height());
+	m_selection.clearRepaint();
+	presentEventUpdate();
+}
+
+// Draws one opcode into the bound framebuffer. Animation and scene
+// bookkeeping stays in exec(); texture targets call this directly.
+void gEGLDC::drawOpcode(const gOpcode* opcode) {
+	switch (opcode->opcode) {
 		case gOpcode::fill:
 		{
 			eRect area = opcode->parm.fill->area;
@@ -4877,66 +4969,6 @@ void gEGLDC::exec(const gOpcode* opcode) {
 			delete opcode->parm.fill;
 			break;
 
-		case gOpcode::flush:
-		case gOpcode::flip:
-			flushTextBatch();
-			m_frame_stats.draw_us += e2eglNowUs() - draw_start_us;
-			draw_time_recorded = true;
-			if (liveWindowAnimation && m_animation_deadline) {
-				if (m_event_animation.compact && m_event_animation.show) {
-					if (!captureSceneTexture(m_compactNew, m_event_animation.source))
-						finishEventAnimation(true);
-					else
-						m_event_animation.newFrame = m_compactNew;
-				}
-				presentEventUpdate();
-				gDC::exec(opcode);
-				break;
-			}
-			// A window transition repaints the gesture's surface.
-			if (m_pending_window_animation.active && selectionDamageGesture())
-				finishEventAnimation(false);
-			if (!runPendingWindowAnimation() && !runPendingSelectionTransition()) {
-				if (m_animation_deadline && m_event_animation.selection && m_event_animation.scene) {
-					// Present even an empty flush through the effect; a plain flip shows the final row.
-					m_event_animation.newFrame = m_scene_frame_texture;
-					m_selection.clearRepaint();
-					presentEventUpdate();
-				} else if (m_selection.repaintPending() && selectionDamageGesture()) {
-					// Fold the repainted part of the list into the after-frame.
-					GLuint* after = frameTextureSlot(m_event_animation.newFrame);
-					const eRect dirty = m_selection.dirty();
-					if (!dirty.empty() && (!after || !copyFrameRectToTexture(*after, dirty) || !selectionDamageGesture())) {
-						finishEventAnimation(false);
-						flip();
-					} else {
-						if (e2eglTraceGlEnabled() && !dirty.empty())
-							eDebug("[e2egl:listbox] capture reason=repaint rect=%d,%d %dx%d",
-								dirty.x(), dirty.y(), dirty.width(), dirty.height());
-						m_selection.clearRepaint();
-						presentEventUpdate();
-					}
-				} else if (m_vsync.period() && selectionDamageGesture()) {
-					// A deferred update may have left the bar erased; a plain flip would show that.
-					presentEventUpdate();
-				} else {
-					if (m_selection.repaintPending())
-						finishEventAnimation(false);
-					// Same invariant as flip(): a running animation owns m_last_frame_texture.
-					if (!m_animation_deadline && !m_frame_capture_hold && !m_preserved_swap && !sceneFramebufferActive())
-						capturePresentedFrame();
-					flip();
-				}
-			}
-			m_selection.endCycle();
-			gDC::exec(opcode);
-			break;
-
-		case gOpcode::startAnimation:
-			flushTextBatch();
-			queueAnimation(opcode);
-			break;
-
 		default:
 			if (!opcodeCanKeepPendingText(opcode->opcode))
 				flushTextBatchForReason(textFlushState);
@@ -4950,11 +4982,6 @@ void gEGLDC::exec(const gOpcode* opcode) {
 			}
 			break;
 	}
-
-	if (!draw_time_recorded)
-		m_frame_stats.draw_us += e2eglNowUs() - draw_start_us;
-
-	releaseCurrent();
 }
 
 std::string gEGLDC::getGraphicsWindowProvider() const
