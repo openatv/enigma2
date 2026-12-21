@@ -1839,7 +1839,7 @@ msgstr "Consente a %s %s di memorizzare regolarmente i dati EPG."
 msgid "Allows the TV remote to be used to control the receiver."
 msgstr "Consente di usare il telecomando TV per controllare il ricevitore."
 
-msgid "Allows you to adjust the amount of time the resolution information display on screen."
+msgid "Allows you to adjust how long the resolution information is displayed on screen."
 msgstr "Consente di regolare la quantità di tempo in cui le informazioni sulla risoluzione vengono visualizzate sullo schermo."
 
 msgid "Allows you to enable the GStreamer debug log. They contain very detailed information of everything the GStreamer system does."
@@ -2696,7 +2696,7 @@ msgstr "Basco"
 msgid "Battery"
 msgstr "Batteria"
 
-msgid "Before changing these settings try to disable any overscan settings on th TV / display screen. To calibrate the On-Screen-Display (OSD) adjust the position and size values until the red box is *just* visible and touches the edges of the screen."
+msgid "Before changing these settings try to disable any overscan settings on the TV / display screen. To calibrate the On-Screen-Display (OSD) adjust the position and size values until the red box is *just* visible and touches the edges of the screen."
 msgstr "Prima di modificare queste impostazioni, prova a disabilitare le impostazioni di overscan sullo schermo della TV o del monitor. Per calibrare l'On-Screen-Display (OSD), regola i valori di posizione e dimensione fino a quando il riquadro rosso è *appena* visibile e tocca i bordi dello schermo."
 
 msgid "Begin time"
@@ -3429,7 +3429,7 @@ msgstr "Annulla tutte le impostazioni modificate ed esci da tutti i menu"
 msgid "Cancel any changed tags and exit"
 msgstr "Annulla tutti i tag modificati ed esci"
 
-msgid "Cancel any changes the active locale/language and exit all menus"
+msgid "Cancel any changes to the active locale/language and exit all menus"
 msgstr "Annulla tutte le modifiche alla localizzazione/lingua attiva e esci da tutti i menu"
 
 msgid "Cancel any changes to the active locale/language and exit"
@@ -3907,7 +3907,7 @@ msgid "Choice List Selection Actions"
 msgstr "Azioni di selezione nell'Elenco scelte"
 
 #, python-format
-msgid "Choice where to put \"%s\""
+msgid "Choose where to put \"%s\""
 msgstr "Scegli dove mettere \"%s\""
 
 msgid "Choose Tuner"
@@ -4107,7 +4107,7 @@ msgstr "Clona schermo TV su LCD"
 msgid "Close"
 msgstr "Chiudi"
 
-msgid "Close CA device at programm end"
+msgid "Close CA device at program end"
 msgstr "Chiudi dispositivo CA alla fine del programma"
 
 msgid "Close PiP on exit"
@@ -5773,7 +5773,7 @@ msgstr "Spegni ricevitore"
 msgid "Default"
 msgstr "Predefinito"
 
-msgid "Default  (keymap.xml)"
+msgid "Default (keymap.xml)"
 msgstr "Predefinito (keymap.xml)"
 
 msgid "Default 'After event' *"
@@ -6213,7 +6213,7 @@ msgid "Deselect only highlighted file"
 msgstr "Deseleziona solo il file evidenziato"
 
 #, python-format
-msgid "Deselected packages usually occur because those packaged are incompatible with existing packages. While this is mostly harmless it is possible that your %s %s may experience issues."
+msgid "Deselected packages usually occur because those packages are incompatible with existing packages. While this is mostly harmless it is possible that your %s %s may experience issues."
 msgstr "I pacchetti deselezionati di solito si verificano perché quelli impacchettati non sono compatibili con i pacchetti esistenti. Anche se questo è per lo più innocuo, è possibile che il %s %s possa riscontrare problemi."
 
 msgid "Design"
@@ -8129,7 +8129,7 @@ msgstr "Errore: si è verificato un problema durante la scrittura di '%s'!"
 msgid "Error: There was an issue in the reset of the feeds! Please reboot the %s %s and check the file system for any errors before trying this command again."
 msgstr "Errore: si è verificato un problema nel ripristino dei feed! Riavvia %s %s e controlla eventuali errori nel file system prima di provare nuovamente a eseguire questo comando."
 
-msgid "Error: Unable to check existing mounts so the HDD replacement has not be changed!"
+msgid "Error: Unable to check existing mounts so the HDD replacement has not been changed!"
 msgstr "Errore: impossibile controllare i mount esistenti, quindi il sostituto dell'HDD non è stato modificato!"
 
 msgid "Error: Unable to create the additional STARTUP files!"
@@ -8141,7 +8141,7 @@ msgstr "Errore: impossibile creare i nuovi file STARTUP del produttore!"
 msgid "Error: Unable to create the required directories on the target device (e.g. USB stick or hard disk)! Please verify device and try again."
 msgstr "Errore: impossibile creare le cartelle richieste sul dispositivo di destinazione (ad es. chiavetta USB o disco rigido)! Verifica il dispositivo e riprova."
 
-msgid "Error: Unable to read the UUID of the new MultiBoot partition so the STARTUP files has not been changed!"
+msgid "Error: Unable to read the UUID of the new MultiBoot partition so the STARTUP files have not been changed!"
 msgstr "Impossibile leggere l'UUID della nuova partizione MultiBoot. I file STARTUP non sono stati modificati!"
 
 #, python-format
@@ -12874,7 +12874,7 @@ msgstr "Musica nazionale"
 msgid "Native"
 msgstr "Nativo"
 
-msgid "Native name (Ascdending)"
+msgid "Native name (Ascending)"
 msgstr "Nome nativo (crescente)"
 
 msgid "Native name (Descending)"
@@ -13083,7 +13083,7 @@ msgstr "Test di rete..."
 msgid "Network-ID"
 msgstr "ID di rete"
 
-msgid "Neutrino  (keymap.ntr)"
+msgid "Neutrino (keymap.ntr)"
 msgstr "Neutrino  (keymap.ntr)"
 
 msgid "Never"
@@ -13264,10 +13264,7 @@ msgstr "Nessuna connessione Internet disponibile!"
 msgid "No Name"
 msgstr "Nessun nome"
 
-msgid ""
-"No Settings loaded !!\n"
-"\n"
-"Please install first a settinglist"
+msgid "No settings loaded!\n\nPlease install a settings list first."
 msgstr ""
 "Nessun elenco programmi caricato!\n"
 "\n"
@@ -14603,7 +14600,7 @@ msgstr "Pausa/continua la riproduzione"
 msgid "Pausing"
 msgstr "Pausa"
 
-msgid "Peak load (max queued requests per workerthread)"
+msgid "Peak load (max queued requests per worker thread)"
 msgstr "Picco di uso (numero massime di richieste per thread di lavoro)"
 
 msgid "Percentage"
@@ -16965,7 +16962,7 @@ msgstr "Riavvio necessario, premi OK per riavviare"
 msgid "Restart network and remount connections"
 msgstr "Riavvia la rete e rimonta le connessioni"
 
-msgid "Restart network to with current setup"
+msgid "Restart network with current setup"
 msgstr "Riavvia la rete con l'attuale configurazione"
 
 msgid "Restart test"
@@ -19344,7 +19341,7 @@ msgstr "Senegal"
 msgid "Sensibility skips"
 msgstr "Sensibilità salti"
 
-msgid "Seperate titles with a main menu"
+msgid "Separate titles with a main menu"
 msgstr "Separare i titoli con un menu principale"
 
 msgid "Sequence repeat"
@@ -19867,7 +19864,7 @@ msgstr "Imposta servizi di rete (Samba, FTP, NFS, ...)"
 msgid "Setup Plugin Browser"
 msgstr "Configura elenco plugin"
 
-msgid "Setup PluginBrowser. Here you can select which Plugins are showed in the PluginBrowser"
+msgid "Set up the Plugin Browser. Here you can select which plugins are shown in the Plugin Browser."
 msgstr "Configura elenco plugin. Qui puoi selezionare quali plugin vengono mostrati in elenco plugin"
 
 msgid "Setup Plugins"
@@ -20797,7 +20794,7 @@ msgstr "Spettacolo"
 msgid "Showiframe"
 msgstr "Mostra iframe"
 
-msgid "Shows Plugins Browser. Here you can setup installed Plugin"
+msgid "Shows the Plugin Browser. Here you can set up installed plugins."
 msgstr "Mostra elenco plugin. Qui puoi impostare i plugin installati"
 
 msgid "Shows a QR code to open the online manual on your phone or PC"
@@ -21147,7 +21144,7 @@ msgid "Slot count"
 msgstr "Numero di slot"
 
 #, python-format
-msgid "Slots have been extended by %d..\n"
+msgid "Slots have been extended by %d.\n"
 msgstr "Gli slot sono stati estesi di %d..\n"
 
 msgid "Slovak"
@@ -21337,7 +21334,7 @@ msgstr "Spiacente, MiniDLNA non configurato"
 msgid "Sorry feeds are down for maintenance, please try again later."
 msgstr "Siamo spiacenti, i feed sono inattivi per manutenzione, riprova più tardi."
 
-msgid "Sorry it is only possible to record 2 channels at once!"
+msgid "Sorry, it is only possible to record 2 channels at once!"
 msgstr "È possibile registrare solo 2 canali contemporaneamente!"
 
 msgid "Sorry no backups found!"
@@ -22604,7 +22601,7 @@ msgid "The %s %s stores the EPG data every selected number of hours."
 msgstr "Il %s %s salva i dati dell'EPG ogni (ore)."
 
 #, python-format
-msgid "The %s %s will reboot within 1 seconds."
+msgid "The %s %s will reboot within 1 second."
 msgstr "Il %s %s verrà riavviato entro 1 secondo."
 
 #, python-format
@@ -23405,7 +23402,7 @@ msgstr "Questa opzione configura il ritardo audio generale delle tracce audio st
 msgid "This option set the level of suppression of mosquito noise (Mosquito Noise is random aliasing as a result of strong compression). Obviously this goes at the cost of picture details."
 msgstr "Questa opzione imposta il livello di soppressione del rumore a blocchi (il rumore a blocchi è un artefatto casuale causato da una compressione video eccessiva). Ovviamente, questo avviene a scapito della qualità dell'immagine."
 
-msgid "This option sets  the picture contrast."
+msgid "This option sets the picture contrast."
 msgstr "Questa opzione imposta il contrasto dell'immagine."
 
 msgid "This option sets the picture brightness."
@@ -24239,7 +24236,7 @@ msgstr "Modalità tasto Su/Giù"
 msgid "UP/DOWN buttons also for 'all up/down'"
 msgstr "Pulsanti SU/GIÙ anche per 'tutto su/giù'"
 
-msgid "UP80  (keymap.u80)"
+msgid "UP80 (keymap.u80)"
 msgstr "UP80  (keymap.u80)"
 
 msgid "URL"
@@ -25018,7 +25015,7 @@ msgstr "Usato: "
 msgid "Used: %s"
 msgstr "Usato: %s"
 
-msgid "User  (keymap.usr)"
+msgid "User (keymap.usr)"
 msgstr "Utente (keymap.usr)"
 
 msgid "User - Bouquets"
@@ -26371,7 +26368,7 @@ msgstr ""
 msgid "Your current collection will get lost!"
 msgstr "La raccolta attuale sarà perduta!"
 
-msgid "Your email address is used to login to IceTV services."
+msgid "Your email address is used to log in to IceTV services."
 msgstr "L'indirizzo email viene usato per accedere ai servizi IceTV."
 
 msgid "Your existing IceTV password."

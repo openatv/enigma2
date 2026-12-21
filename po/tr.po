@@ -1888,7 +1888,7 @@ msgstr "%s %s alıcınızın EPG verilerini düzenli olarak kaydetmesine olanak 
 msgid "Allows the TV remote to be used to control the receiver."
 msgstr "TV kumandasının alıcıyı kontrol etmek için kullanılmasını sağlar."
 
-msgid "Allows you to adjust the amount of time the resolution information display on screen."
+msgid "Allows you to adjust how long the resolution information is displayed on screen."
 msgstr "Ekran üzerinde çözünürlük bilgisinin görüntülenme süresini ayarlamanıza olanak tanır."
 
 msgid "Allows you to enable the GStreamer debug log. They contain very detailed information of everything the GStreamer system does."
@@ -2781,7 +2781,7 @@ msgstr "Baskca"
 msgid "Battery"
 msgstr "Pil"
 
-msgid "Before changing these settings try to disable any overscan settings on th TV / display screen. To calibrate the On-Screen-Display (OSD) adjust the position and size values until the red box is *just* visible and touches the edges of the screen."
+msgid "Before changing these settings try to disable any overscan settings on the TV / display screen. To calibrate the On-Screen-Display (OSD) adjust the position and size values until the red box is *just* visible and touches the edges of the screen."
 msgstr "Bu ayarları değiştirmeden önce TV / görüntü ekranındaki aşırı tarama ayarlarını devre dışı bırakmayı deneyin. Ekran Görüntüsünü (OSD) kalibre etmek için, kırmızı kutu *tam* görünür olana ve ekranın kenarlarına değene kadar konum ve boyut değerlerini ayarlayın."
 
 #
@@ -3533,7 +3533,7 @@ msgid "Cancel any changed tags and exit"
 msgstr "Değiştirilen etiketleri iptal edin ve çıkın"
 
 #
-msgid "Cancel any changes the active locale/language and exit all menus"
+msgid "Cancel any changes to the active locale/language and exit all menus"
 msgstr "Etkinleştirilmiş dil/yerel ayar değişikliklerini iptal edin ve tüm menülerden çıkın"
 
 msgid "Cancel any changes to the active locale/language and exit"
@@ -4029,7 +4029,7 @@ msgid "Choice List Selection Actions"
 msgstr "Seçim Listesi Seçim İşlemleri"
 
 #, python-format
-msgid "Choice where to put \"%s\""
+msgid "Choose where to put \"%s\""
 msgstr "“%s” nin nereye koyulacağının seçimi"
 
 msgid "Choose Tuner"
@@ -4236,7 +4236,7 @@ msgstr "TV ekranını LCD'de göster"
 msgid "Close"
 msgstr "Kapat"
 
-msgid "Close CA device at programm end"
+msgid "Close CA device at program end"
 msgstr "Program sonunda CA cihazını kapatın"
 
 #
@@ -5950,7 +5950,7 @@ msgstr "Derin Bekleme"
 msgid "Default"
 msgstr "Varsayılan"
 
-msgid "Default  (keymap.xml)"
+msgid "Default (keymap.xml)"
 msgstr "Varsayılan (keymap.xml)"
 
 #
@@ -6404,7 +6404,7 @@ msgid "Deselect only highlighted file"
 msgstr "Yalnızca vurgulanan dosyanın seçimini kaldır"
 
 #, python-format
-msgid "Deselected packages usually occur because those packaged are incompatible with existing packages. While this is mostly harmless it is possible that your %s %s may experience issues."
+msgid "Deselected packages usually occur because those packages are incompatible with existing packages. While this is mostly harmless it is possible that your %s %s may experience issues."
 msgstr "Seçimi kaldırılan paketler genellikle mevcut paketlerle uyumsuz oldukları için oluşur. Bu durum çoğunlukla zararsız olsa da, %s %s alıcınızda sorunlar yaşanması mümkündür."
 
 msgid "Design"
@@ -8392,7 +8392,7 @@ msgstr "Hata: '%s' yazarken bir sorun oluştu!"
 msgid "Error: There was an issue in the reset of the feeds! Please reboot the %s %s and check the file system for any errors before trying this command again."
 msgstr "Hata: Kaynakların sıfırlanmasında bir sorun oluştu! Lütfen %s %s cihazını yeniden başlatın ve bu komutu tekrar denemeden önce dosya sisteminde herhangi bir hata olup olmadığını kontrol edin."
 
-msgid "Error: Unable to check existing mounts so the HDD replacement has not be changed!"
+msgid "Error: Unable to check existing mounts so the HDD replacement has not been changed!"
 msgstr "Hata: Mevcut bağlantılar kontrol edilemediğinden, HDD değişimi gerçekleştirilemedi!"
 
 msgid "Error: Unable to create the additional STARTUP files!"
@@ -8404,7 +8404,7 @@ msgstr "Hata: Yeni üretici STARTUP dosyaları oluşturulamadı!"
 msgid "Error: Unable to create the required directories on the target device (e.g. USB stick or hard disk)! Please verify device and try again."
 msgstr "Hata: Hedef cihazda (örneğin USB bellek veya sabit disk) gerekli dizinler oluşturulamadı! Lütfen cihazı doğrulayın ve tekrar deneyin."
 
-msgid "Error: Unable to read the UUID of the new MultiBoot partition so the STARTUP files has not been changed!"
+msgid "Error: Unable to read the UUID of the new MultiBoot partition so the STARTUP files have not been changed!"
 msgstr "Hata: Yeni MultiBoot bölümünün UUID'si okunamıyor. STARTUP dosyalarında herhangi bir değişiklik yapılmamıştır!"
 
 #, python-format
@@ -13336,7 +13336,7 @@ msgstr "Ulusal Müzik"
 msgid "Native"
 msgstr "Doğal"
 
-msgid "Native name (Ascdending)"
+msgid "Native name (Ascending)"
 msgstr "Yerel isim (Artan)"
 
 msgid "Native name (Descending)"
@@ -13549,7 +13549,7 @@ msgstr "Ağ testi..."
 msgid "Network-ID"
 msgstr "Ağ Kimliği"
 
-msgid "Neutrino  (keymap.ntr)"
+msgid "Neutrino (keymap.ntr)"
 msgstr "Neutrino  (keymap.ntr)"
 
 #
@@ -13739,10 +13739,7 @@ msgstr "İnternet bağlantısı yok!"
 msgid "No Name"
 msgstr "İsim Yok"
 
-msgid ""
-"No Settings loaded !!\n"
-"\n"
-"Please install first a settinglist"
+msgid "No settings loaded!\n\nPlease install a settings list first."
 msgstr ""
 "Ayarlar yüklenmedi !!\n"
 "\n"
@@ -15131,7 +15128,7 @@ msgstr "Oynatmayı Duraklat/Devam Et"
 msgid "Pausing"
 msgstr "Duraklatma"
 
-msgid "Peak load (max queued requests per workerthread)"
+msgid "Peak load (max queued requests per worker thread)"
 msgstr "En yüksek yük (işlemci başına sıraya alınmış maksimum istek sayısı)"
 
 msgid "Percentage"
@@ -17609,7 +17606,7 @@ msgstr "Yeniden başlatma gerekli, yeniden başlatmak için OK tuşuna basın"
 msgid "Restart network and remount connections"
 msgstr "Ağı yeniden başlatın ve bağlantıları yeniden kurun"
 
-msgid "Restart network to with current setup"
+msgid "Restart network with current setup"
 msgstr "Geçerli kurulumla ağı yeniden başlat"
 
 #
@@ -20045,7 +20042,7 @@ msgid "Sensibility skips"
 msgstr "Atlama hassasiyeti"
 
 #
-msgid "Seperate titles with a main menu"
+msgid "Separate titles with a main menu"
 msgstr "Ana menü ile başlıkları ayır"
 
 #
@@ -20583,7 +20580,7 @@ msgstr "Ağ Hizmetleri Kurulumu (Samba, Ftp, NFS, ...)"
 msgid "Setup Plugin Browser"
 msgstr "Eklentiler Listesi Ayarları Yapılandırması"
 
-msgid "Setup PluginBrowser. Here you can select which Plugins are showed in the PluginBrowser"
+msgid "Set up the Plugin Browser. Here you can select which plugins are shown in the Plugin Browser."
 msgstr "Eklentiler Listesi ayarlarını yapılandırın. Burada Eklentiler Listesinde hangi eklentilerin gösterileceğini seçebilirsiniz"
 
 msgid "Setup Plugins"
@@ -21538,7 +21535,7 @@ msgstr "Şov dünyası"
 msgid "Showiframe"
 msgstr "Çerçeveyi göster"
 
-msgid "Shows Plugins Browser. Here you can setup installed Plugin"
+msgid "Shows the Plugin Browser. Here you can set up installed plugins."
 msgstr "Eklentiler Listesini gösterir. Burada yüklü eklentileri ayarlayabilirsiniz"
 
 msgid "Shows a QR code to open the online manual on your phone or PC"
@@ -21902,7 +21899,7 @@ msgid "Slot count"
 msgstr "Yuva sayısı"
 
 #, python-format
-msgid "Slots have been extended by %d..\n"
+msgid "Slots have been extended by %d.\n"
 msgstr "Yuvalar %d oranında genişletildi.\n"
 
 msgid "Slovak"
@@ -22100,7 +22097,7 @@ msgstr "Üzgünüz MiniDLNA Yapılandırması Eksik"
 msgid "Sorry feeds are down for maintenance, please try again later."
 msgstr "Üzgünüz kaynaklar bakım nedeniyle geçici olarak durduruldu, lütfen daha sonra tekrar deneyin."
 
-msgid "Sorry it is only possible to record 2 channels at once!"
+msgid "Sorry, it is only possible to record 2 channels at once!"
 msgstr "Üzgünüz aynı anda sadece 2 kanal kaydedilebilir!"
 
 msgid "Sorry no backups found!"
@@ -23424,7 +23421,7 @@ msgid "The %s %s stores the EPG data every selected number of hours."
 msgstr "%s %s alıcınız seçilen saat aralıklarında EPG verilerini kaydeder."
 
 #, python-format
-msgid "The %s %s will reboot within 1 seconds."
+msgid "The %s %s will reboot within 1 second."
 msgstr "%s %s alıcınız 1 saniye içinde yeniden başlatılacak."
 
 #, python-format
@@ -24231,7 +24228,7 @@ msgstr "Bu seçenek stereo ses izlerinin genel ses gecikmesini yapılandırır."
 msgid "This option set the level of suppression of mosquito noise (Mosquito Noise is random aliasing as a result of strong compression). Obviously this goes at the cost of picture details."
 msgstr "Bu seçenek sivrisinek gürültüsünün (sivrisinek gürültüsü, güçlü sıkıştırma sonucu oluşan rastgele kenar yumuşatmadır) bastırılma seviyesini ayarlar. Açıkçası bu, görüntü ayrıntılarının kaybına neden olur."
 
-msgid "This option sets  the picture contrast."
+msgid "This option sets the picture contrast."
 msgstr "Bu seçenek görüntü kontrastını ayarlar."
 
 msgid "This option sets the picture brightness."
@@ -25113,7 +25110,7 @@ msgstr "YUKARI/AŞAĞI tuş modu"
 msgid "UP/DOWN buttons also for 'all up/down'"
 msgstr "YUKARI/AŞAĞI tuşları aynı zamanda 'TÜMÜNÜ YUKARI/AŞAĞI' işlevi görür"
 
-msgid "UP80  (keymap.u80)"
+msgid "UP80 (keymap.u80)"
 msgstr "UP80  (keymap.u80)"
 
 msgid "URL"
@@ -25910,7 +25907,7 @@ msgstr "Kullanılan:"
 msgid "Used: %s"
 msgstr "Kullanılan: %s"
 
-msgid "User  (keymap.usr)"
+msgid "User (keymap.usr)"
 msgstr "Kullanıcı (keymap.usr)"
 
 msgid "User - Bouquets"
@@ -27309,7 +27306,7 @@ msgstr ""
 msgid "Your current collection will get lost!"
 msgstr "Geçerli koleksiyonunuz kaybolacak!"
 
-msgid "Your email address is used to login to IceTV services."
+msgid "Your email address is used to log in to IceTV services."
 msgstr "E-posta adresiniz IceTV servislerine giriş yapmak için kullanılır."
 
 msgid "Your existing IceTV password."

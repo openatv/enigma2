@@ -1877,7 +1877,7 @@ msgstr "Dozvoli %s %s redovno čuvanje ЕPG podataka."
 msgid "Allows the TV remote to be used to control the receiver."
 msgstr "Dozvoljava da se daljinski upravljač TV-a koristi za kontrolu prijemnika."
 
-msgid "Allows you to adjust the amount of time the resolution information display on screen."
+msgid "Allows you to adjust how long the resolution information is displayed on screen."
 msgstr "Omogućava da podesite vreme prikazivanja info o rezoluciji ekrana."
 
 msgid "Allows you to enable the GStreamer debug log. They contain very detailed information of everything the GStreamer system does."
@@ -2735,7 +2735,7 @@ msgstr "Basque"
 msgid "Battery"
 msgstr "Baterija"
 
-msgid "Before changing these settings try to disable any overscan settings on th TV / display screen. To calibrate the On-Screen-Display (OSD) adjust the position and size values until the red box is *just* visible and touches the edges of the screen."
+msgid "Before changing these settings try to disable any overscan settings on the TV / display screen. To calibrate the On-Screen-Display (OSD) adjust the position and size values until the red box is *just* visible and touches the edges of the screen."
 msgstr "Pre nego što promenite ove postavke, pokušajte da onemogućite bilo kakve postavke overscan na TV / ekranu. Da biste kalibrisali ekran na ekranu (OSD), podesite vrednosti položaja i veličine sve dok crveni box ne bude * samo * vidljiv i dodirne ivice ekrana."
 
 msgid "Begin time"
@@ -3468,7 +3468,7 @@ msgstr "Otkaži sve promenjene postavke i izađi iz svih menija"
 msgid "Cancel any changed tags and exit"
 msgstr "Otkaži sve promenjene oznake i izađi"
 
-msgid "Cancel any changes the active locale/language and exit all menus"
+msgid "Cancel any changes to the active locale/language and exit all menus"
 msgstr "Otkaži promene aktivnog lokalnog/jezika i izađi iz svih menija"
 
 msgid "Cancel any changes to the active locale/language and exit"
@@ -3946,7 +3946,7 @@ msgid "Choice List Selection Actions"
 msgstr "Akcije Izbora Selekcije Liste"
 
 #, python-format
-msgid "Choice where to put \"%s\""
+msgid "Choose where to put \"%s\""
 msgstr "Izbor gde da stavite \"%s\""
 
 msgid "Choose Tuner"
@@ -4147,7 +4147,7 @@ msgstr "Duplirati TV ekran na LCD"
 msgid "Close"
 msgstr "Zatvori"
 
-msgid "Close CA device at programm end"
+msgid "Close CA device at program end"
 msgstr "Zatvorite CA uređaj na kraju programa"
 
 msgid "Close PiP on exit"
@@ -5816,7 +5816,7 @@ msgstr "Duboka Pripravnost"
 msgid "Default"
 msgstr "Zadano"
 
-msgid "Default  (keymap.xml)"
+msgid "Default (keymap.xml)"
 msgstr "Zadano  (keymap.xml)"
 
 msgid "Default 'After event' *"
@@ -6256,7 +6256,7 @@ msgid "Deselect only highlighted file"
 msgstr "Poništi izbor samo označene fajlove"
 
 #, python-format
-msgid "Deselected packages usually occur because those packaged are incompatible with existing packages. While this is mostly harmless it is possible that your %s %s may experience issues."
+msgid "Deselected packages usually occur because those packages are incompatible with existing packages. While this is mostly harmless it is possible that your %s %s may experience issues."
 msgstr "Poništi izbor paketa obično dolazi zato što oni koji su upakovani nisu kompatibilni sa postojećim paketima. Iako je ovo uglavnom bezopasno za vaš %s %s može doći do problema."
 
 msgid "Design"
@@ -8176,7 +8176,7 @@ msgstr "Greška: Došlo je do problematičnog snimanja '%s'!"
 msgid "Error: There was an issue in the reset of the feeds! Please reboot the %s %s and check the file system for any errors before trying this command again."
 msgstr "Greška: Došlo je do problema u resetovanju feedova! Molimo Vas da ponovo pokrenete %s %s i proverite sistem datoteka za bilo kakve greške pre nego što ponovo pokušate ovu komandu."
 
-msgid "Error: Unable to check existing mounts so the HDD replacement has not be changed!"
+msgid "Error: Unable to check existing mounts so the HDD replacement has not been changed!"
 msgstr "Greška: Nije moguće proveriti postojeće montaže, pa zamena HDD-a nije promenjena!"
 
 msgid "Error: Unable to create the additional STARTUP files!"
@@ -8188,7 +8188,7 @@ msgstr "Ne mogu da napravim nove STARTUP fajlove proizvođača!"
 msgid "Error: Unable to create the required directories on the target device (e.g. USB stick or hard disk)! Please verify device and try again."
 msgstr "Greška: Nemoguće kreirati potrebne direktorijume na mediju (npr. USB stik ili hard disk) - Proverite medij i pokušajte ponovo."
 
-msgid "Error: Unable to read the UUID of the new MultiBoot partition so the STARTUP files has not been changed!"
+msgid "Error: Unable to read the UUID of the new MultiBoot partition so the STARTUP files have not been changed!"
 msgstr "Ne mogu da pročitam UUID nove MultiBoot particije. STARTUP fajlovi nisu izmenjeni!"
 
 #, python-format
@@ -12926,7 +12926,7 @@ msgstr "Nacionalna Muzika"
 msgid "Native"
 msgstr "Prirodni"
 
-msgid "Native name (Ascdending)"
+msgid "Native name (Ascending)"
 msgstr "Izvorno ime (Rastući)"
 
 msgid "Native name (Descending)"
@@ -13135,7 +13135,7 @@ msgstr "Mrežni test..."
 msgid "Network-ID"
 msgstr "Network-ID"
 
-msgid "Neutrino  (keymap.ntr)"
+msgid "Neutrino (keymap.ntr)"
 msgstr "Neutrino  (keymap.ntr)"
 
 msgid "Never"
@@ -13316,10 +13316,7 @@ msgstr "Nema dostupne internet konekcije!"
 msgid "No Name"
 msgstr "Bez Imena"
 
-msgid ""
-"No Settings loaded !!\n"
-"\n"
-"Please install first a settinglist"
+msgid "No settings loaded!\n\nPlease install a settings list first."
 msgstr ""
 "Nema učitanih postavki !!\n"
 "\n"
@@ -14656,7 +14653,7 @@ msgstr "Pauza/Nastavi reprodukciju"
 msgid "Pausing"
 msgstr "Pauziranje"
 
-msgid "Peak load (max queued requests per workerthread)"
+msgid "Peak load (max queued requests per worker thread)"
 msgstr "Vrhunsko opterećenje (maks. zahteva po radnom mestu)"
 
 msgid "Percentage"
@@ -17025,7 +17022,7 @@ msgstr "Potrebno je ponovo pokrenuti, pritisnite OK da biste restartovali"
 msgid "Restart network and remount connections"
 msgstr "Ponovo pokreni mrežu i ponovo uspostavi vezu"
 
-msgid "Restart network to with current setup"
+msgid "Restart network with current setup"
 msgstr "Ponovo pokreni mrežu sa trenutnim podešavanjem"
 
 msgid "Restart test"
@@ -19408,7 +19405,7 @@ msgstr "Senegal"
 msgid "Sensibility skips"
 msgstr "Osetljivost preskakanja"
 
-msgid "Seperate titles with a main menu"
+msgid "Separate titles with a main menu"
 msgstr "Odvoji naslove u glavnom meniju"
 
 msgid "Sequence repeat"
@@ -19931,7 +19928,7 @@ msgstr "Podešavanje Mrežnog Servisa (Samba, FTP, NFS)"
 msgid "Setup Plugin Browser"
 msgstr "Podesi dodatak pretraživača"
 
-msgid "Setup PluginBrowser. Here you can select which Plugins are showed in the PluginBrowser"
+msgid "Set up the Plugin Browser. Here you can select which plugins are shown in the Plugin Browser."
 msgstr "Podesite preglednik dodataka. Ovde možete odabrati koji se dodaci prikazuju u pregledaču dodataka"
 
 msgid "Setup Plugins"
@@ -20861,7 +20858,7 @@ msgstr "Šoubiznis"
 msgid "Showiframe"
 msgstr "Pokaži frejm"
 
-msgid "Shows Plugins Browser. Here you can setup installed Plugin"
+msgid "Shows the Plugin Browser. Here you can set up installed plugins."
 msgstr "Pokaži Plugin Pregledač. Ovde možete podesiti instalirani Plugin"
 
 msgid "Shows a QR code to open the online manual on your phone or PC"
@@ -21215,7 +21212,7 @@ msgid "Slot count"
 msgstr "Slot broj"
 
 #, python-format
-msgid "Slots have been extended by %d..\n"
+msgid "Slots have been extended by %d.\n"
 msgstr "Slotovi su produženi za %d..\n"
 
 msgid "Slovak"
@@ -21405,7 +21402,7 @@ msgstr "Nije pronađena konfiguracija MiniDLNA"
 msgid "Sorry feeds are down for maintenance, please try again later."
 msgstr "Fid nije dostupan u vezi sa održavanjem, pokušajte kasnije."
 
-msgid "Sorry it is only possible to record 2 channels at once!"
+msgid "Sorry, it is only possible to record 2 channels at once!"
 msgstr "Izvini, moguće je snimati samo 2 kanala odjednom!"
 
 msgid "Sorry no backups found!"
@@ -22672,7 +22669,7 @@ msgid "The %s %s stores the EPG data every selected number of hours."
 msgstr "%s %s čuva EPG podatke na svakih odabrani broj sati."
 
 #, python-format
-msgid "The %s %s will reboot within 1 seconds."
+msgid "The %s %s will reboot within 1 second."
 msgstr "Sistem %s %s će se ponovo pokrenuti za 1 sekund."
 
 #, python-format
@@ -23474,7 +23471,7 @@ msgstr "Оva opcija konfiguriše opšte audio odlaganje stereo zvučnih numera."
 msgid "This option set the level of suppression of mosquito noise (Mosquito Noise is random aliasing as a result of strong compression). Obviously this goes at the cost of picture details."
 msgstr "Оva opcija postavlja nivo suzbijanje buke komaraca (Buke komaraca su nasumični pseudonim kao rezultat jake kompresije). Očigledno da ovo ide na štetu detalja slike."
 
-msgid "This option sets  the picture contrast."
+msgid "This option sets the picture contrast."
 msgstr "Оva opcija postavlja kontrast slike."
 
 msgid "This option sets the picture brightness."
@@ -24308,7 +24305,7 @@ msgstr "Režim dugmeta GORE/DOLE"
 msgid "UP/DOWN buttons also for 'all up/down'"
 msgstr "Dugmad GORE/DOLE takođe za 'sve gore/dole'"
 
-msgid "UP80  (keymap.u80)"
+msgid "UP80 (keymap.u80)"
 msgstr "UP80  (keymap.u80)"
 
 msgid "URL"
@@ -25087,7 +25084,7 @@ msgstr "Korisnik:"
 msgid "Used: %s"
 msgstr "Korišćeno: %s"
 
-msgid "User  (keymap.usr)"
+msgid "User (keymap.usr)"
 msgstr "Korisnik (keymap.usr)"
 
 msgid "User - Bouquets"
@@ -26440,7 +26437,7 @@ msgstr ""
 msgid "Your current collection will get lost!"
 msgstr "Vaša trenutna kolekcija će se izgubiti!"
 
-msgid "Your email address is used to login to IceTV services."
+msgid "Your email address is used to log in to IceTV services."
 msgstr "Vaš email se koristi za prijavljivanje na IceTV servis."
 
 msgid "Your existing IceTV password."

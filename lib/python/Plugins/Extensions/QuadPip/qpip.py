@@ -357,7 +357,7 @@ class CreateQuadPipChannelEntry(ChannelSelectionBase):
 				serviceName = ServiceReference(ref).getServiceName()
 				sref = ref.toString()
 				# self.addChannel(serviceName, sref)
-				_title = _('Choice where to put "%s"') % serviceName
+				_title = _('Choose where to put "%s"') % serviceName
 				_list = []
 				for idx in range(1, 5):
 					sIdx = str(idx)

@@ -4242,7 +4242,7 @@ class InfoBarInstantRecord:
 		# Keep the existing platform-specific limit; tuner conflicts
 		# on all boxes are checked by TimerSanityCheck, not by counting recordings.
 		if len(self.getInstantRecordings()) >= 2 and BoxInfo.getItem("ChipsetString") in ("meson-6", "meson-64"):
-			Notifications.AddNotification(MessageBox, _("Sorry it is only possible to record 2 channels at once!"), MessageBox.TYPE_ERROR, timeout=5)
+			Notifications.AddNotification(MessageBox, _("Sorry, it is only possible to record 2 channels at once!"), MessageBox.TYPE_ERROR, timeout=5)
 			return None
 		# Check the record path in a thread, a sleeping HDD would block the GUI until spin-up.
 		self.prepareInstantRecordingPath(recording)

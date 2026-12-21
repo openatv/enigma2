@@ -1839,7 +1839,7 @@ msgstr "允许 %s %s 定期存储 EPG 数据。"
 msgid "Allows the TV remote to be used to control the receiver."
 msgstr "允许使用电视遥控器控制接收机。"
 
-msgid "Allows you to adjust the amount of time the resolution information display on screen."
+msgid "Allows you to adjust how long the resolution information is displayed on screen."
 msgstr "允许您调整屏幕上显示分辨率信息的时间量。"
 
 msgid "Allows you to enable the GStreamer debug log. They contain very detailed information of everything the GStreamer system does."
@@ -2696,7 +2696,7 @@ msgstr "巴斯克语"
 msgid "Battery"
 msgstr "电池"
 
-msgid "Before changing these settings try to disable any overscan settings on th TV / display screen. To calibrate the On-Screen-Display (OSD) adjust the position and size values until the red box is *just* visible and touches the edges of the screen."
+msgid "Before changing these settings try to disable any overscan settings on the TV / display screen. To calibrate the On-Screen-Display (OSD) adjust the position and size values until the red box is *just* visible and touches the edges of the screen."
 msgstr "在更改这些设置之前，请尝试禁用电视/显示屏上的任何过扫描设置。要校准屏幕显示 (OSD)，请调整位置和大小值，直到红色框“正好”可见并触及屏幕边缘。"
 
 msgid "Begin time"
@@ -3429,7 +3429,7 @@ msgstr "取消任何更改的设置并退出所有菜单"
 msgid "Cancel any changed tags and exit"
 msgstr "取消任何更改的标签并退出"
 
-msgid "Cancel any changes the active locale/language and exit all menus"
+msgid "Cancel any changes to the active locale/language and exit all menus"
 msgstr "取消对活动区域设置/语言的任何更改并退出所有菜单"
 
 msgid "Cancel any changes to the active locale/language and exit"
@@ -3907,7 +3907,7 @@ msgid "Choice List Selection Actions"
 msgstr "选择列表选择操作"
 
 #, python-format
-msgid "Choice where to put \"%s\""
+msgid "Choose where to put \"%s\""
 msgstr "选择放置“%s”的位置"
 
 msgid "Choose Tuner"
@@ -4107,7 +4107,7 @@ msgstr "克隆电视屏幕到液晶显示屏"
 msgid "Close"
 msgstr "关闭"
 
-msgid "Close CA device at programm end"
+msgid "Close CA device at program end"
 msgstr "节目结束时关闭 CA 设备"
 
 msgid "Close PiP on exit"
@@ -5773,7 +5773,7 @@ msgstr "深度待机"
 msgid "Default"
 msgstr "默认"
 
-msgid "Default  (keymap.xml)"
+msgid "Default (keymap.xml)"
 msgstr "默认（keymap.xml）"
 
 msgid "Default 'After event' *"
@@ -6213,7 +6213,7 @@ msgid "Deselect only highlighted file"
 msgstr "仅取消选择突出显示的文件"
 
 #, python-format
-msgid "Deselected packages usually occur because those packaged are incompatible with existing packages. While this is mostly harmless it is possible that your %s %s may experience issues."
+msgid "Deselected packages usually occur because those packages are incompatible with existing packages. While this is mostly harmless it is possible that your %s %s may experience issues."
 msgstr "取消选择的包通常是因为这些包与现有包不兼容。虽然这基本上是无害的，但您的 %s %s 可能会遇到问题。"
 
 msgid "Design"
@@ -8129,7 +8129,7 @@ msgstr "错误：写入“%s”时出现问题！"
 msgid "Error: There was an issue in the reset of the feeds! Please reboot the %s %s and check the file system for any errors before trying this command again."
 msgstr "错误：重置订阅源时出现问题！ 请重新启动 %s %s 并检查文件系统是否有任何错误，然后再尝试此命令。"
 
-msgid "Error: Unable to check existing mounts so the HDD replacement has not be changed!"
+msgid "Error: Unable to check existing mounts so the HDD replacement has not been changed!"
 msgstr "错误：无法检查现有挂载，因此硬盘替代配置未被更改！"
 
 msgid "Error: Unable to create the additional STARTUP files!"
@@ -8141,7 +8141,7 @@ msgstr "错误：无法创建新的厂商 STARTUP 文件！"
 msgid "Error: Unable to create the required directories on the target device (e.g. USB stick or hard disk)! Please verify device and try again."
 msgstr "错误：无法在目标设备（如 U 盘或硬盘）上创建所需目录！请验证设备，然后重试。"
 
-msgid "Error: Unable to read the UUID of the new MultiBoot partition so the STARTUP files has not been changed!"
+msgid "Error: Unable to read the UUID of the new MultiBoot partition so the STARTUP files have not been changed!"
 msgstr "错误：无法读取新的多系统启动分区的 UUID。STARTUP 文件未被更改！"
 
 #, python-format
@@ -12874,7 +12874,7 @@ msgstr "民族音乐"
 msgid "Native"
 msgstr "原生"
 
-msgid "Native name (Ascdending)"
+msgid "Native name (Ascending)"
 msgstr "本机名称（升序）"
 
 msgid "Native name (Descending)"
@@ -13083,7 +13083,7 @@ msgstr "网络测试..."
 msgid "Network-ID"
 msgstr "网络 ID"
 
-msgid "Neutrino  (keymap.ntr)"
+msgid "Neutrino (keymap.ntr)"
 msgstr "Neutrino  (keymap.ntr)"
 
 msgid "Never"
@@ -13264,10 +13264,7 @@ msgstr "无可用互联网连接！"
 msgid "No Name"
 msgstr "无名"
 
-msgid ""
-"No Settings loaded !!\n"
-"\n"
-"Please install first a settinglist"
+msgid "No settings loaded!\n\nPlease install a settings list first."
 msgstr ""
 "没有加载的设置 !!\n"
 "\n"
@@ -14603,7 +14600,7 @@ msgstr "暂停/继续 播放"
 msgid "Pausing"
 msgstr "暂停"
 
-msgid "Peak load (max queued requests per workerthread)"
+msgid "Peak load (max queued requests per worker thread)"
 msgstr "峰值负载 （每个工作线程最大队列请求）"
 
 msgid "Percentage"
@@ -16965,7 +16962,7 @@ msgstr "需要重启，按确定重启"
 msgid "Restart network and remount connections"
 msgstr "重启网络并重新挂载连接"
 
-msgid "Restart network to with current setup"
+msgid "Restart network with current setup"
 msgstr "用当前设置重启网络"
 
 msgid "Restart test"
@@ -19344,7 +19341,7 @@ msgstr "塞内加尔"
 msgid "Sensibility skips"
 msgstr "跳转灵敏度"
 
-msgid "Seperate titles with a main menu"
+msgid "Separate titles with a main menu"
 msgstr "与主菜单分离标题"
 
 msgid "Sequence repeat"
@@ -19867,7 +19864,7 @@ msgstr "设置网络服务(Samba, Ftp, NFS, ...)"
 msgid "Setup Plugin Browser"
 msgstr "设置插件浏览器"
 
-msgid "Setup PluginBrowser. Here you can select which Plugins are showed in the PluginBrowser"
+msgid "Set up the Plugin Browser. Here you can select which plugins are shown in the Plugin Browser."
 msgstr "设置插件浏览器。在这里，您可以选择插件浏览器中显示的插件"
 
 msgid "Setup Plugins"
@@ -20797,7 +20794,7 @@ msgstr "娱乐圈"
 msgid "Showiframe"
 msgstr "展示架"
 
-msgid "Shows Plugins Browser. Here you can setup installed Plugin"
+msgid "Shows the Plugin Browser. Here you can set up installed plugins."
 msgstr "显示插件浏览器。可在此设置已安装的插件"
 
 msgid "Shows a QR code to open the online manual on your phone or PC"
@@ -21147,7 +21144,7 @@ msgid "Slot count"
 msgstr "插槽数"
 
 #, python-format
-msgid "Slots have been extended by %d..\n"
+msgid "Slots have been extended by %d.\n"
 msgstr "已扩展 %d 个槽位...\n"
 
 msgid "Slovak"
@@ -21337,7 +21334,7 @@ msgstr "抱歉 NiniDLNA 配置丢失"
 msgid "Sorry feeds are down for maintenance, please try again later."
 msgstr "抱歉，订阅源正在维护，请稍后再试。"
 
-msgid "Sorry it is only possible to record 2 channels at once!"
+msgid "Sorry, it is only possible to record 2 channels at once!"
 msgstr "抱歉，一次只能录制 2 个频道！"
 
 msgid "Sorry no backups found!"
@@ -22604,7 +22601,7 @@ msgid "The %s %s stores the EPG data every selected number of hours."
 msgstr "%s %s 存储 EPG 数据 每（小时）。"
 
 #, python-format
-msgid "The %s %s will reboot within 1 seconds."
+msgid "The %s %s will reboot within 1 second."
 msgstr "%s %s 将在 1 秒后重启。"
 
 #, python-format
@@ -23405,7 +23402,7 @@ msgstr "此选项配置立体声音轨的常规音频延迟。"
 msgid "This option set the level of suppression of mosquito noise (Mosquito Noise is random aliasing as a result of strong compression). Obviously this goes at the cost of picture details."
 msgstr "此选项设置蚊式噪声的抑制级别（蚊式噪声是强压缩导致的随机混叠）。 显然，这是以牺牲图片细节为代价的。"
 
-msgid "This option sets  the picture contrast."
+msgid "This option sets the picture contrast."
 msgstr "此选项设置图片对比度。"
 
 msgid "This option sets the picture brightness."
@@ -24239,7 +24236,7 @@ msgstr "向上/向下 键模式"
 msgid "UP/DOWN buttons also for 'all up/down'"
 msgstr "UP/DOWN 按钮同样用于“全部向上/向下”功能"
 
-msgid "UP80  (keymap.u80)"
+msgid "UP80 (keymap.u80)"
 msgstr "UP80  (keymap.u80)"
 
 msgid "URL"
@@ -25018,7 +25015,7 @@ msgstr "使用："
 msgid "Used: %s"
 msgstr "已用：%s"
 
-msgid "User  (keymap.usr)"
+msgid "User (keymap.usr)"
 msgstr "用户 (keymap.usr)"
 
 msgid "User - Bouquets"
@@ -26371,7 +26368,7 @@ msgstr ""
 msgid "Your current collection will get lost!"
 msgstr "您当前的集合将会丢失！"
 
-msgid "Your email address is used to login to IceTV services."
+msgid "Your email address is used to log in to IceTV services."
 msgstr "您的电子邮件地址用于登录 IceTV 服务。"
 
 msgid "Your existing IceTV password."

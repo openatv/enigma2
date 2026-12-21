@@ -23,7 +23,7 @@ config.locales.packageLocales = ConfigSelection(default="P", choices=[
 config.locales.localesSortBy = ConfigSelection(default="2", choices=[
 	("2", _("English name (Ascending)")),
 	("20", _("English name (Descending)")),
-	("1", _("Native name (Ascdending)")),
+	("1", _("Native name (Ascending)")),
 	("10", _("Native name (Descending)")),
 	("3", _("Locale (Ascending)")),
 	("30", _("Locale (Descending)"))
@@ -105,7 +105,7 @@ class LocaleSelection(Screen):
 		self["description"] = StaticText()
 		self["selectionActions"] = HelpableActionMap(self, "LocaleSelectionActions", {
 			"cancel": (self.keyCancel, _("Cancel any changes to the active locale/language and exit")),
-			"close": (self.closeRecursive, _("Cancel any changes the active locale/language and exit all menus")),
+			"close": (self.closeRecursive, _("Cancel any changes to the active locale/language and exit all menus")),
 			"save": (self.keySave, _("Apply any changes to the active locale/language and exit")),
 			"select": (self.keySelect, _("Select the currently highlighted locale/language for the user interface")),
 			"menu": (self.keySettings, _("Manage Locale/Language Selection settings")),

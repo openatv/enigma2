@@ -59,7 +59,7 @@ class VideoSettings(Setup):
 			if config.av.autores.value in ("all", "hd"):
 				items.extend((
 					(_("Delay time"), config.av.autores_delay, _("Set the time before checking video source for resolution information.")),
-					(_("Automatic resolution label"), config.av.autores_label_timeout, _("Allows you to adjust the amount of time the resolution information display on screen.")),
+					(_("Automatic resolution label"), config.av.autores_label_timeout, _("Allows you to adjust how long the resolution information is displayed on screen.")),
 					(_("Force de-interlace"), config.av.autores_deinterlace, _("If enabled the video will always be de-interlaced.")),
 					(_("Always use smart1080p mode"), config.av.smart1080p, _("This option allows you to always use e.g. 1080p50 for TV/.ts, and 1080p24/p50/p60 for videos"))
 				))
@@ -81,7 +81,7 @@ class VideoSettings(Setup):
 			elif config.av.autores.value == "simple":
 				items.extend((
 					(_("Delay time"), config.av.autores_delay, _("Set the time before checking video source for resolution information.")),
-					(_("Automatic resolution label"), config.av.autores_label_timeout, _("Allows you to adjust the amount of time the resolution information display on screen."))
+					(_("Automatic resolution label"), config.av.autores_label_timeout, _("Allows you to adjust how long the resolution information is displayed on screen."))
 				))
 				self.prevSd = self.prevHd = self.prevFhd = self.prevUhd = ""
 				service = self.session.nav.getCurrentService()
@@ -136,7 +136,7 @@ class VideoSettings(Setup):
 			elif config.av.autores.value == "native":
 				items.extend((
 					(_("Delay time"), config.av.autores_delay, _("Set the time before checking video source for resolution information.")),
-					(_("Automatic resolution label"), config.av.autores_label_timeout, _("Allows you to adjust the amount of time the resolution information display on screen."))
+					(_("Automatic resolution label"), config.av.autores_label_timeout, _("Allows you to adjust how long the resolution information is displayed on screen."))
 				))
 				self.getVerifyVideomode(config.av.autores_mode_sd, config.av.autores_rate_sd)
 				items.extend((
