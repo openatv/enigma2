@@ -381,7 +381,11 @@ eDBoxLCD::~eDBoxLCD()
 
 void eDBoxLCD::dumpLCD(bool png)
 {
+#ifdef LCD_DM900_Y_OFFSET
+	int bpp = (_stride * 8) / (res.width() + LCD_DM900_Y_OFFSET); // stride includes the offset
+#else
 	int bpp = (_stride * 8) / res.width();
+#endif
 	int lcd_width = res.width();
 	int lcd_hight = res.height();
 	ePtr<gPixmap> pixmap32;
