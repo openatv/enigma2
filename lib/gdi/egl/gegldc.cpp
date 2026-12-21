@@ -38,6 +38,9 @@
 #ifdef HAVE_DREAMBCM_EGL
 #include <lib/gdi/egl/gswapvsyncsource.h>
 #endif
+#ifdef DREAMNEXTGEN
+#include <lib/gdi/egl/platform/amlogic/amlogic_vsync_source.h>
+#endif
 #ifdef HAVE_VUPLUS_EGL
 #include <lib/gdi/egl/platform/vuplus/vuplus_window_provider.h>
 #endif
@@ -5381,6 +5384,8 @@ gEGLDC::gEGLDC(INativeWindowProvider* window_provider, int width, int height) : 
 	if (e2eglVsyncPacing()) {
 #if defined(HAVE_DREAMBCM_EGL)
 		m_vsync_source = std::make_unique<gStbVsyncSource>();
+#elif defined(DREAMNEXTGEN)
+		m_vsync_source = std::make_unique<gAmlogicVsyncSource>(m_fb_output);
 #endif
 	}
 
