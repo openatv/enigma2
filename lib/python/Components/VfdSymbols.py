@@ -78,7 +78,7 @@ class VFDSymbolsUpdater:
 		elif exists("/proc/stb/lcd/symbol_recording") and exists("/proc/stb/lcd/symbol_record_1") and exists("/proc/stb/lcd/symbol_record_2"):
 			mode = 7
 			path = ""
-		elif MODEL in ("h7", "h17") and exists("/proc/stb/power/vfd"):
+		elif BoxInfo.getItem("DisplayRecordingBlink"):
 			mode = 8
 			path = "/proc/stb/power/vfd"
 		else:
@@ -206,7 +206,7 @@ class VFDSymbolsUpdater:
 						value = "0"
 					if value:
 						fileWriteLine(self.recPath, value, source=MODULE_NAME)
-				case 4 | 8:
+				case 4:
 					self.blink = not self.blink
 					value = ""
 					if recordings:
@@ -254,6 +254,13 @@ class VFDSymbolsUpdater:
 						fileWriteLine("/proc/stb/lcd/symbol_recording", "0", source=MODULE_NAME)
 						fileWriteLine("/proc/stb/lcd/symbol_record_1", "0", source=MODULE_NAME)
 						fileWriteLine("/proc/stb/lcd/symbol_record_2", "0", source=MODULE_NAME)
+				case 8:
+					if not config.lcd.power.value:
+						self.blink = False
+					elif self.blink or (recordings and config.lcd.blinkDuringRecording.value):
+						# Restore power after an off phase even if recording or blinking has stopped.
+						if fileWriteLine(self.recPath, "1" if self.blink else "0", source=MODULE_NAME):
+							self.blink = not self.blink
 
 	def setResolution(self):
 		path = self.ledConfig.get("symbol_hd")

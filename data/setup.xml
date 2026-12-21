@@ -228,6 +228,7 @@
 			<item level="1" text="Set Framerate for MiniTV" description="Lower Framerate saves CPU Time." indent="1">config.lcd.fpsminitv</item>
 		</if>
 		<item level="0" text="Recording And Status Indicators" />
+		<item level="0" text="Blink the display while recording" description="Blink the entire front panel display during recordings. This does not affect the REC symbol or the clock separator." requires="DisplayRecordingBlink" indent="1">config.lcd.blinkDuringRecording</item>
 		<if requires="LCDSKIN">
 			<item level="1" text="REC Symbol in use" description="Enable blinking rec symbol on the LCD Display." indent="1">config.usage.blinking_rec_symbol_during_recording</item>
 			<item level="1" text="REC Symbol in Standby" description="Enable blinking rec symbol on the LCD Display in Standby." indent="1">config.usage.blinking_display_clock_during_recording</item>
