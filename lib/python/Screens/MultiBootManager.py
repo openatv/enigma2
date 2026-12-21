@@ -197,6 +197,7 @@ class MultiBootManager(Screen, ProtectedScreen):
 			if slotList:
 				slotCode, bootCode = MultiBoot.getCurrentSlotAndBootCodes()
 				activeMsg = "  -  %s" % _("Active")
+				# TRANSLATORS: Slot number, slot type, image name and an optional marker for the current image.
 				slotMsg = _("Slot '%s' %s: %s%s")
 				slotData = {}
 				self.emptySlotCount = sum(1 for slotInfo in slotList.values() if slotInfo.get("status") == "empty")

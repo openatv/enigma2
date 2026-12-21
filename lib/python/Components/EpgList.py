@@ -1351,6 +1351,7 @@ class TimelineText(GUIComponent):
 				elif ServiceWidth > 129:
 					datestr = strftime(_("%a %d %b"), localtime(time_base))
 				elif ServiceWidth > 119:
+					# TRANSLATORS: This is a strftime format: short weekday and day of the month.
 					datestr = strftime(_("%a %d"), localtime(time_base))
 				elif ServiceWidth > 109:
 					datestr = strftime(_("%A"), localtime(time_base))
@@ -1562,6 +1563,7 @@ class EPGListMulti(EPGListBase):
 						r2.x, r2.y + borderw, r2.w, r2.h, percent, borderw),
 					(eListboxPythonMultiContent.TYPE_TEXT, r5.x, r5.y, r5.w, r5.h,
 						1, RT_HALIGN_RIGHT | RT_VALIGN_CENTER,
+						# TRANSLATORS: %s is an optional "+" sign and %d the minutes left of the event.
 						_("%s%d min") % (prefix, remaining)),
 				))
 

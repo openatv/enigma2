@@ -578,6 +578,7 @@ class AutoVideoMode(Screen):
 			labelRate = (videoRate + 500) // 1000
 			if contentPol == "i":
 				labelRate *= 2
+			# TRANSLATORS: Width x height, "i" or "p" for interlaced or progressive and the frame rate.
 			content = _("Video content: %ix%i%s %iHz") % (videoWidth, videoHeight, contentPol, labelRate)
 			service = NavigationInstance.instance.getCurrentService()
 			info = service and service.info()
@@ -861,6 +862,7 @@ def manualResolution(session):  # Ad hoc video mode selection from the extension
 	if modes:
 		pol = "p" if avControl.getProgressive() else "i"
 		rate = (avControl.getFrameRate(0) + 500) // 1000 * (2 if pol == "i" else 1)
+		# TRANSLATORS: Width x height, "i" or "p" for interlaced or progressive and the frame rate.
 		text = _("Video content: %ix%i%s %iHz") % (avControl.getResolutionX(0), avControl.getResolutionY(0), pol, rate)
 		selection = next((index for index, x in enumerate(modes) if x[1] == oldMode), 0)
 		session.openWithCallback(manualResolutionCallback, ChoiceBox, text=text, choiceList=modes, selection=selection, windowTitle=_("Manual resolution"))

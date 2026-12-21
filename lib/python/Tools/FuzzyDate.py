@@ -20,12 +20,16 @@ def FuzzyTime(t, inPast=False):
 		# same year
 		if inPast:
 			# I want the day in the movielist
+			# TRANSLATORS: Short date of the past week, %s is the weekday followed by day and month numbers.
 			date = _("%s %02d.%02d.") % (dayOfWeek[d[6]], d[2], d[1])
 		else:
+			# TRANSLATORS: Short date, the numbers are day and month.
 			date = _("%02d.%02d.") % (d[2], d[1])
 	else:
+		# TRANSLATORS: Date, the numbers are day, month and year.
 		date = _("%02d.%02d.%d") % (d[2], d[1], d[0])
 
+	# TRANSLATORS: Time, the numbers are hours and minutes.
 	timeres = _("%02d:%02d") % (d[3], d[4])
 
 	return date, timeres
