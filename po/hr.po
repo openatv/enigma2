@@ -9,8 +9,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: OpenATV Enigma2\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-19 20:45+0000\n"
-"PO-Revision-Date: 2026-12-16 10:55+0000\n"
+"POT-Creation-Date: 2026-12-21 11:43+0000\n"
+"PO-Revision-Date: 2026-12-21 15:15+0000\n"
 "Last-Translator: Milan Koljanin <milan58@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Croatian <https://hosted.weblate.org/projects/openatv/enigma2-7-0-po/hr/>\n"
 "Language: hr\n"
@@ -103,6 +103,14 @@ msgid "# = Reboot required if this item is changed."
 msgstr "#= Potrebno je ponovno pokretanje ako se ova stavka promijeni."
 
 #, python-format
+msgid "%(count)d of %(total)d selected movies is being recorded."
+msgid_plural "%(count)d of %(total)d selected movies are being recorded."
+msgstr[0] "%(count)d od %(total)d odabrani film se zapisuje."
+msgstr[1] "%(count)d od %(total)d odabranih filmova se zapisuje."
+msgstr[2] "%(count)d od %(total)d odabranih filmova se zapisuje."
+
+#. TRANSLATORS: Virtual folder title, %(title)s is the folder name and %(count)d the number of movies.
+#, python-format
 msgid "%(title)s (%(count)d)"
 msgstr "%(title)s (%(count)d)"
 
@@ -128,14 +136,17 @@ msgstr[0] "%.2f Sekunda"
 msgstr[1] "%.2f Sekundi"
 msgstr[2] "%.2f Sekundi"
 
+#. TRANSLATORS: Short date, the numbers are day and month.
 #, python-format
 msgid "%02d.%02d."
 msgstr "%02d.%02d."
 
+#. TRANSLATORS: Date, the numbers are day, month and year.
 #, python-format
 msgid "%02d.%02d.%d"
 msgstr "%02d.%02d.%d"
 
+#. TRANSLATORS: Time, the numbers are hours and minutes.
 #, python-format
 msgid "%02d:%02d"
 msgstr "%02d:%02d"
@@ -161,12 +172,14 @@ msgstr "%A %d %B"
 msgid "%H:%M"
 msgstr "%H:%M"
 
+#. TRANSLATORS: This is a strftime date format, translate it to the local date order.
 msgid "%Y-%m-%d"
 msgstr "%Y-%m-%d"
 
 msgid "%a"
 msgstr "%a"
 
+#. TRANSLATORS: This is a strftime format: short weekday and day of the month.
 msgid "%a %d"
 msgstr "%a %d"
 
@@ -176,6 +189,7 @@ msgstr "%a %d %B"
 msgid "%a %d %b"
 msgstr "%a %d %b"
 
+#. TRANSLATORS: Margin before, event duration and margin after the event in minutes.
 #, python-format
 msgid "%d + %d + %d Minute"
 msgid_plural "%d + %d + %d Minutes"
@@ -332,20 +346,24 @@ msgstr "%d kB"
 msgid "%d min"
 msgstr "%d min"
 
+#. TRANSLATORS: %d is the number of minutes recorded so far of a running recording.
 #, python-format
 msgid "%d min recorded"
 msgstr "%d min snimljeno"
 
 #, python-format
-msgid "%d movie selected"
-msgid_plural "%d movies selected"
-msgstr[0] ""
-msgstr[1] ""
-msgstr[2] ""
+msgid "%d movie"
+msgid_plural "%d movies"
+msgstr[0] "%d film"
+msgstr[1] "%d filmova"
+msgstr[2] "%d filmova"
 
 #, python-format
-msgid "%d movies"
-msgstr "%d filmova"
+msgid "%d movie selected"
+msgid_plural "%d movies selected"
+msgstr[0] "%d odabran je film"
+msgstr[1] "%d odabrano je filmova"
+msgstr[2] "%d odabrano je filmova"
 
 #, python-format
 msgid "%d ms"
@@ -358,6 +376,7 @@ msgstr[0] "Pronađena %d mreža."
 msgstr[1] "Pronađeno %d mreža."
 msgstr[2] "Pronađeno %d mreža."
 
+#. TRANSLATORS: %d is the number of new recordings in the folder, shown in the folder row.
 #, python-format
 msgid "%d new"
 msgstr "%d novo"
@@ -373,10 +392,6 @@ msgstr "%d od %d kanala sadržavalo je DAB+ zajedno"
 #, python-format
 msgid "%d of %d feeds completed"
 msgstr "%d od %d feedova dovršeno"
-
-#, python-format
-msgid "%d of %d selected movies are being recorded."
-msgstr "%d od %d odabranih filmova se snima."
 
 #, python-format
 msgid "%d package found."
@@ -510,6 +525,13 @@ msgid "%d times"
 msgstr "%d vrijeme"
 
 #, python-format
+msgid "%d unchanged or incomplete entry was skipped."
+msgid_plural "%d unchanged or incomplete entries were skipped."
+msgstr[0] "%d nepromijenjeni ili nepotpuni unos je preskočen."
+msgstr[1] "%d nepromijenjenih ili nepotpunih unosa je preskočeno."
+msgstr[2] "%d nepromijenjenih ili nepotpunih unosa je preskočeno."
+
+#, python-format
 msgid "%d.%03d GB"
 msgstr "%d.%03d GB"
 
@@ -519,6 +541,7 @@ msgstr "%d.%B %Y"
 msgid "%e/%m, %-H:%M"
 msgstr "%e/%m, %-H:%M"
 
+#. TRANSLATORS: Short date of the past week, %s is the weekday followed by day and month numbers.
 #, python-format
 msgid "%s %02d.%02d."
 msgstr "%s %02d.%02d."
@@ -543,6 +566,7 @@ msgstr "%s %s ir miš"
 msgid "%s %s remote control (native)"
 msgstr "%s %s daljinski kontrolor (original)"
 
+#. TRANSLATORS: File size, the first %s is the number and the second %s the unit prefix such as "M" or "G".
 #, python-format
 msgid "%s %sB"
 msgstr "%s %sB"
@@ -634,6 +658,7 @@ msgstr "%s je trenutno zaustavljen ili nedostupan. Pritisnite ZELENO za pokretan
 msgid "%s is no longer used. Should it be deleted?"
 msgstr "%s više se ne koristi. Da izbrišem ovaj satelit?"
 
+#. TRANSLATORS: %s is the name of a remote control button, "long" means a long key press.
 #, python-format
 msgid "%s long"
 msgstr "%s dugo"
@@ -653,6 +678,7 @@ msgstr "%s verzija"
 msgid "%s webif disabled"
 msgstr "%s webif onemogućen"
 
+#. TRANSLATORS: %s is an optional "+" sign and %d the minutes left of the event.
 #, python-format
 msgid "%s%d min"
 msgstr "%s%d min"
@@ -666,6 +692,7 @@ msgstr "%s%s(Zadano: %s)"
 msgid "%s. (Lowest)"
 msgstr "%s. (Najniže)"
 
+#. TRANSLATORS: Position in the playlist, number of entries and the movie name.
 #, python-format
 msgid "%s/%s: %s"
 msgstr "%s/%s: %s"
@@ -1037,6 +1064,7 @@ msgstr "Kontrolna riječ je stigla prekasno, reprodukciju se više ne može odgo
 msgid "A control word arrived too late, playback is now delayed further"
 msgstr "Kontrolna riječ je stigla prekasno, reprodukcija je sada dodatno odgođena"
 
+#. TRANSLATORS: The first %s is the word "not" or empty and the second %s the crash log folder.
 #, python-format
 msgid "A crash log was %s created in '%s'"
 msgstr "Izrađen je zapisnik o padu %s u '%s'"
@@ -2045,9 +2073,13 @@ msgstr "Bilo koji snimak"
 msgid "Aperture F number"
 msgstr "Broj F otvara"
 
+#. TRANSLATORS: %(action)s is the name of the menu action and %(count)d the number of selected movies.
 #, python-format
-msgid "Apply '%(action)s' to %(count)d selected movies?"
-msgstr "Primijeni '%(action)s' na %(count)d odabranih filmova?"
+msgid "Apply '%(action)s' to %(count)d selected movie?"
+msgid_plural "Apply '%(action)s' to %(count)d selected movies?"
+msgstr[0] "Primijeni '%(action)s' na %(count)d odabrani film?"
+msgstr[1] "Primijeni '%(action)s' na %(count)d odabranih filmova?"
+msgstr[2] "Primijeni '%(action)s' na %(count)d odabranih filmova?"
 
 msgid "Apply any changes to the active locale/language and exit"
 msgstr "Primijenite sve promjene na aktivnu regionalnu shemu/jezik i izađite"
@@ -2094,6 +2126,7 @@ msgstr "Izbrisati sve promijene?"
 msgid "Are you sure to purge all deleted user bouquets?"
 msgstr "Sigurno hoćete izbrisati ove bukete?"
 
+#. TRANSLATORS: Orbital position of the satellite, for example 19.2°E.
 #, python-format
 msgid "Are you sure to remove all %d.%d%s%s services?"
 msgstr "Sigurno hoćete izbrisati sve %d.%d%s%s kanale?"
@@ -2793,6 +2826,12 @@ msgstr "Crna Lista"
 msgid "Blank screen"
 msgstr "Prazan ekran"
 
+msgid "Blink the display while recording"
+msgstr "Trepni zaslonom dok snimaš"
+
+msgid "Blink the entire front panel display during recordings. This does not affect the REC symbol or the clock separator."
+msgstr "Neka cijeli prednji zaslon trepće tijekom snimanja. To ne utječe na simbol REC ni na razdjelnik na satu."
+
 msgid "Blink the power LED while recording"
 msgstr "Treperenje LED lampica za napajanje dok snima"
 
@@ -2849,6 +2888,7 @@ msgstr "Obeleživač dodan."
 msgid "Bookmark removed."
 msgstr "Obeleživač uklonjen."
 
+#. TRANSLATORS: %s is the folder path of the bookmark.
 #, python-format
 msgid "Bookmark: %s"
 msgstr "Oznaka: %s"
@@ -3650,6 +3690,9 @@ msgstr "Promijeni skin"
 msgid "Change slots"
 msgstr "Promijeni utore"
 
+msgid "Change sorting for all folders"
+msgstr "Promijeni sortiranje za sve mape"
+
 msgid "Change step size"
 msgstr "Promijeni veličinu koraka"
 
@@ -3791,9 +3834,6 @@ msgstr "Pogl."
 
 msgid "Chapter"
 msgstr "Poglavlje"
-
-msgid "Chapter markers and playback position"
-msgstr "Oznake poglavlja i položaj reprodukcije"
 
 msgid "Character device"
 msgstr "Karakter uređaja"
@@ -4321,9 +4361,13 @@ msgstr "Kompletno"
 msgid "Complete Backup"
 msgstr "Kompletna Rezervna Kopija"
 
+#. TRANSLATORS: %(done)d is the number of finished movies and %(total)d the number of movies in the job.
 #, python-format
-msgid "Completed: %(done)d of %(total)d movies"
-msgstr "Dovršeno: %(done)d od %(total)d filmova"
+msgid "Completed: %(done)d of %(total)d movie"
+msgid_plural "Completed: %(done)d of %(total)d movies"
+msgstr[0] "Dovršeno: %(done)d od %(total)d filma"
+msgstr[1] "Dovršeno: %(done)d od %(total)d filmova"
+msgstr[2] "Dovršeno: %(done)d od %(total)d filmova"
 
 msgid "Complex (allows mixing audio tracks and aspects)"
 msgstr "Složen (omogućuje miješanje audio zapisa i omjera slike)"
@@ -5148,6 +5192,13 @@ msgstr "Kreiraj deponiju jezgra."
 msgid "Create missing EIT file"
 msgstr "Kreiraj nedostajuću EIT datoteku"
 
+#, python-format
+msgid "Create missing EIT file for %d movie"
+msgid_plural "Create missing EIT files for %d movies"
+msgstr[0] "Stvori nedostajuću EIT datoteku za %d film"
+msgstr[1] "Stvori nedostajuće EIT datoteke za %d filmova"
+msgstr[2] "Stvori nedostajuće EIT datoteke za %d filmova"
+
 msgid "Create missing EIT files"
 msgstr "Kreiraj nedostajuće EIT datoteke"
 
@@ -5429,6 +5480,7 @@ msgstr "Prilagodite osobne postavke enigma2"
 msgid "Cut"
 msgstr "Isjeci"
 
+#. TRANSLATORS: Number of a cut copy, %s is the three digit number from the filename (for example 001).
 #, python-format
 msgid "Cut %s"
 msgstr "Izreži %s"
@@ -5447,6 +5499,9 @@ msgstr "Uređivač popisa za rezanje"
 
 msgid "Cutlist editor..."
 msgstr "Uređivač popisa izrezanih..."
+
+msgid "Cuts and the resume position are kept."
+msgstr "Rezovi i pozicija nastavka se čuvaju."
 
 msgid "Cyan"
 msgstr "Cijan"
@@ -5960,7 +6015,7 @@ msgid "Delay: %s"
 msgstr "Kašnjenje: %s"
 
 msgid "Delays playback so that late descrambling keys (CWs) do not cause dropouts. 'Automatic' increases the delay when needed; a fixed value sets the starting point. Applies from the next channel change."
-msgstr ""
+msgstr "Odgađa reprodukciju kako bi kasni ključevi za dešifriranje (CW) nebi uzrokovali prekide. 'Automatski' povećava odgodu kad je potrebno; fiksna vrijednost postavlja početnu točku. Primjenjuje se od sljedeće promjene kanala."
 
 msgid "Delete"
 msgstr "Obriši"
@@ -6067,6 +6122,9 @@ msgstr "Brisanje samo istaknute datoteke"
 
 msgid "Delete only movies not being recorded"
 msgstr "Obriši samo filmove koji se ne snimaju"
+
+msgid "Delete permanently"
+msgstr "Izbriši zauvijek"
 
 msgid "Delete play list entry"
 msgstr "Brisanje unosa popisa za reprodukciju"
@@ -6200,6 +6258,9 @@ msgstr "Poništite odabir samo označene datoteke"
 #, python-format
 msgid "Deselected packages usually occur because those packaged are incompatible with existing packages. While this is mostly harmless it is possible that your %s %s may experience issues."
 msgstr "Poništi izbor paketa obično dolazi zato što oni koji su upakovani nisu kompatibilni sa postojećim paketima. Iako je ovo uglavnom bezopasno za vaš %s %s može doći do problema."
+
+msgid "Design"
+msgstr "Dizajn"
 
 msgid "Destination of fallback remote receiver for ATSC"
 msgstr "Odredište rezervnog daljinskog tunera za ATSC"
@@ -7116,8 +7177,11 @@ msgid "Edit play queue"
 msgstr "Uredi red za reprodukciju"
 
 #, python-format
-msgid "Edit play queue (%d movies)"
-msgstr "Uredi redoslijed reprodukcije (%d filmova)"
+msgid "Edit play queue (%d movie)"
+msgid_plural "Edit play queue (%d movies)"
+msgstr[0] "Uredi red za reprodukciju (%d film)"
+msgstr[1] "Uredi red za reprodukciju (%d filmova)"
+msgstr[2] "Uredi red za reprodukciju (%d filmova)"
 
 msgid "Edit recording information"
 msgstr "Uredi informacije o snimci"
@@ -7836,58 +7900,72 @@ msgstr "Erotika"
 msgid "Error"
 msgstr "Pogreška"
 
+#. TRANSLATORS: %d is the system error number and %s the system error text.
 #, python-format
 msgid "Error %d: %s"
 msgstr "Pogreška %d: %s"
 
+#. TRANSLATORS: The first placeholder is the system error number and the last one the system error text.
 #, python-format
 msgid "Error %d: File '%s' cannot be opened!  (%s)"
 msgstr "Pogreška %d: Datoteka '%s' se ne može otvoriti!  (%s)"
 
+#. TRANSLATORS: The first placeholder is the system error number and the last one the system error text.
 #, python-format
 msgid "Error %d: Log file '%s' not deleted!  (%s)"
 msgstr "Pogreška %d: Datoteka dnevnika '%s' nije izbrisana!  (%s)"
 
+#. TRANSLATORS: The first placeholder is the system error number and the last one the system error text.
 #, python-format
 msgid "Error %d: System information file '%s' can't be read!  (%s)"
 msgstr "Pogreška %d: Datoteka s informacijama o sustavu '%s' ne može se pročitati!  (%s)"
 
+#. TRANSLATORS: The first placeholder is the system error number and the last one the system error text.
 #, python-format
 msgid "Error %d: Unable to change password!  (%s)"
 msgstr "Pogreška %d: Nije moguće promijeniti lozinku!  (%s)"
 
+#. TRANSLATORS: The first placeholder is the system error number and the last one the system error text.
 #, python-format
 msgid "Error %d: Unable to check space!  (%s)"
 msgstr "Pogreška %d: Nije moguće provjeriti razmak!  (%s)"
 
+#. TRANSLATORS: The first placeholder is the system error number and the last one the system error text.
 #, python-format
 msgid "Error %d: Unable to create directory '%s'!  (%s)"
 msgstr "Pogreška %d: Nije moguće stvoriti direktorij '%s'!  (%s)"
 
+#. TRANSLATORS: The first placeholder is the system error number and the last one the system error text.
 #, python-format
 msgid "Error %d: Unable to create package directory '%s'!  (%s)"
 msgstr "Pogreška %d: Nije moguće stvoriti direktorij paketa '%s'!  (%s)"
 
+#. TRANSLATORS: The first placeholder is the system error number and the last one the system error text.
 #, python-format
 msgid "Error %d: Unable to delete downloaded image '%s'!  (%s)"
 msgstr "Pogreška %d: Nije moguće izbrisati preuzetu sliku '%s'!  (%s)"
 
+#. TRANSLATORS: The first placeholder is the system error number and the last one the system error text.
 #, python-format
 msgid "Error %d: Unable to link '%s' as '%s'!  (%s)"
 msgstr "Pogreška %d: Nije moguće povezati '%s' kao '%s'!  (%s)"
 
+#. TRANSLATORS: The first placeholder is the system error number and the last one the system error text.
 #, python-format
 msgid "Error %d: Unable to read '%s'!  (%s)"
 msgstr "Pogreška %d: Nije moguće pročitati '%s'!  (%s)"
 
+#. TRANSLATORS: The first placeholder is the system error number and the last one the system error text.
 #, python-format
 msgid "Error %d: Unable to rename directory/file '%s' to '%s'!  (%s)"
 msgstr "Pogreška %d: Nije moguće preimenovati direktorij/datoteku '%s' u '%s'!  (%s)"
 
+#. TRANSLATORS: The first placeholder is the system error number and the last one the system error text.
 #, python-format
 msgid "Error %d: Unable to rename related file '%s' to '%s'!  (%s)"
 msgstr "Pogreška %d: Nije moguće preimenovati povezanu datoteku '%s' u '%s'!  (%s)"
 
+#. TRANSLATORS: The first placeholder is the system error number and the last one the system error text.
 #, python-format
 msgid "Error %d: Unable to set access mode on '%s'!  (%s)"
 msgstr "Pogreška %d: Nije moguće postaviti način pristupa na '%s'!  (%s)"
@@ -7896,10 +7974,12 @@ msgstr "Pogreška %d: Nije moguće postaviti način pristupa na '%s'!  (%s)"
 msgid "Error %d: Unable to start 'passwd' command!"
 msgstr "Pogreška %d: Nije moguće pokrenuti naredbu 'passwd'!"
 
+#. TRANSLATORS: The first placeholder is the system error number and the last one the system error text.
 #, python-format
 msgid "Error %s: Unable to get information for '%s'!  (%s)"
 msgstr "Pogreška %s: Nije moguće dobiti informacije za '%s'!  (%s)"
 
+#. TRANSLATORS: The first placeholder is the system error number and the last one the system error text.
 #, python-format
 msgid "Error %s: Unable to retrieve the '%s' file!  (%s)"
 msgstr "Pogreška %s: Nije moguće dohvatiti datoteku '%s'!  (%s)"
@@ -8549,7 +8629,7 @@ msgstr "Ventilator %d"
 
 #, python-format
 msgid "Fan: %s"
-msgstr ""
+msgstr "Ventilator:%s"
 
 msgid "Fantasy"
 msgstr "Fantazija"
@@ -8976,6 +9056,12 @@ msgstr "Sortiranje mapa"
 
 msgid "Folders"
 msgstr "Mapa"
+
+msgid "Folders and bookmarks"
+msgstr "Mape i oznake"
+
+msgid "Folders and collections"
+msgstr "Mape i kolekcije"
 
 msgid "Folders first"
 msgstr "Prva mapa"
@@ -11366,8 +11452,8 @@ msgstr "Popis Uređaja za Pohranu"
 msgid "List of storage devices"
 msgstr "Popis uređaja za pohranu"
 
-msgid "List or grid style"
-msgstr "Stil popisa ili mreže"
+msgid "List or grid style for this list"
+msgstr "Stil popisa ili mreže za ovaj popis"
 
 msgid "List style"
 msgstr "Stil liste"
@@ -11679,8 +11765,14 @@ msgid "Maintain your multi boot device."
 msgstr "Podržava vaš uređaj za višestruko pokretanje."
 
 #, python-format
-msgid "Maintenance scan finished: %d candidates. Review them from Movie maintenance in the context menu."
-msgstr "Pregled održavanja završen: %d kandidata. Pregledajte ih u Održavanju filmova u kontekstnom izborniku."
+msgid "Maintenance scan finished: %d candidate. Review it from Movie maintenance in the context menu."
+msgid_plural "Maintenance scan finished: %d candidates. Review them from Movie maintenance in the context menu."
+msgstr[0] "Skeniranje održavanja završeno: %d kandidat. Pregledaj ih u Održavanju filmova u kontekstnom izborniku."
+msgstr[1] "Skeniranje održavanja završeno: %d kandidata. Pogledaj ih u Održavanju filmova u kontekstnom izborniku."
+msgstr[2] "Skeniranje održavanja završeno: %d kandidata. Pogledaj ih u Održavanju filmova u kontekstnom izborniku."
+
+msgid "Maintenance scan finished: no candidates found."
+msgstr "Skeniranje održavanja završeno: nisu pronađeni kandidati."
 
 msgid "Make"
 msgstr "Napravi"
@@ -11743,10 +11835,12 @@ msgstr "Upravljajte i istražujte direktorije i datoteke."
 msgid "Manage network mounts"
 msgstr "Upravljanje mrežnim montiranjem"
 
+#. TRANSLATORS: %s is the package type, for example "plugin".
 #, python-format
 msgid "Manage the highlighted %s"
 msgstr "Upravljanje istaknutim %s"
 
+#. TRANSLATORS: %s is the singular and the second %s the plural of the package type, for example "plugin" and "plugins".
 #, python-format
 msgid "Manage the highlighted %s / list of %s"
 msgstr "Upravljanje istaknutim %s / popisom %s"
@@ -11817,20 +11911,17 @@ msgstr "Označi / opozovi oznaku filma"
 msgid "Mark As Dedicated 3D Service"
 msgstr "Označi kao namjensku 3D uslugu"
 
-msgid "Mark as unwatched"
-msgstr "Označi kao nepročitano"
+msgid "Mark as unwatched and reset position"
+msgstr "Označi kao nepročitano i resetiraj poziciju"
 
 msgid "Mark as watched"
 msgstr "Označi kao gledano"
 
+msgid "Mark movie"
+msgstr "Označi film"
+
 msgid "Mark new recordings"
 msgstr "Označi nove snimke"
-
-msgid "Mark selected movies as unwatched"
-msgstr "Označio filmove kao neodgledane"
-
-msgid "Mark selected movies as watched"
-msgstr "Označi filmove kao odgledane"
 
 msgid "Mark unwatched recordings from the last 24 hours or since the previous visit. Returning from playback keeps the same visit."
 msgstr "Označi nepropisane snimke iz posljednja 24 sata ili od posljednje posjete. Povratak s reprodukcije zadržava istu posjetu."
@@ -12247,12 +12338,18 @@ msgid "Move"
 msgstr "Premjesti"
 
 #, python-format
-msgid "Move %d selected movies and their companion files to the trashcan?"
-msgstr "Premjestiti %d odabrani filmovi i njihove prateće datoteke u koš za smeće?"
+msgid "Move %d selected movie and its companion files to the trashcan?"
+msgid_plural "Move %d selected movies and their companion files to the trashcan?"
+msgstr[0] "Premjesti %d odabrani film i njegove prateće datoteke u koš za smeće?"
+msgstr[1] "Premjestiti %d odabranih filmova i njihove prateće datoteke u koš za smeće?"
+msgstr[2] "Premjestiti %d odabranih filmova i njihove prateće datoteke u koš za smeće?"
 
 #, python-format
-msgid "Move %d selected watched movies and their companion files to the trashcan?"
-msgstr "Premjesti %d odabranih gledanih filmova i njihove pomoćne datoteke u koš za smeće?"
+msgid "Move %d selected watched movie and its companion files to the trashcan?"
+msgid_plural "Move %d selected watched movies and their companion files to the trashcan?"
+msgstr[0] "Premjestiti %d odabrani gledani film i njegove prateće datoteke u koš za smeće?"
+msgstr[1] "Premjesti %d odabranih gledanih filmova i pripadajuće datoteke u koš za smeće?"
+msgstr[2] "Premjesti %d odabranih gledanih filmova i pripadajuće datoteke u koš za smeće?"
 
 #, python-format
 msgid "Move '%s' and its companion files to the trashcan?"
@@ -12487,6 +12584,9 @@ msgstr "Premještanje na prethodnu stavku"
 msgid "Move to the previous item in list"
 msgstr "Premještanje na prethodnu stavku na popisu"
 
+msgid "Move to trashcan"
+msgstr "Premjesti u smeće"
+
 msgid "Move up"
 msgstr "Pomakni gore"
 
@@ -12562,6 +12662,12 @@ msgstr "Odabir videozapisa"
 msgid "Movie Selection Actions"
 msgstr "Odabir filma Radnja"
 
+msgid "Movie Selection Context Menu Actions"
+msgstr "Akcije izbornika konteksta za odabir filma"
+
+msgid "Movie Selection Context Menu Navigation Actions"
+msgstr "Radnje za navigaciju kontekstnim izbornikom odabira filma"
+
 msgid "Movie Selection Settings"
 msgstr "Odabir filma Postavke"
 
@@ -12603,9 +12709,6 @@ msgstr "Filmska biblioteka"
 
 msgid "Movie maintenance"
 msgstr "Održavanje filmova"
-
-msgid "Movie play queue"
-msgstr "Red za reprodukciju filmova"
 
 msgid "Movie playback may not use an invalid/inappropriate directory."
 msgstr "Reprodukcija videozapisa možda neće koristiti nevažeći/neprikladni direktorij."
@@ -13323,10 +13426,10 @@ msgid "No movie description is available to create an EIT file."
 msgstr "Nema dostupnog opisa filma za kreiranje EIT datoteke."
 
 msgid "No movies found."
-msgstr ""
+msgstr "Nema pronađenih filmova."
 
 msgid "No movies found. Scan them in the movie database plugin."
-msgstr ""
+msgstr "Nema pronađenih filmova. Skeniraj ih u dodatku baze podataka filmova."
 
 msgid "No network adapters enabled/available!"
 msgstr "Mrežna veza nije dostupna!"
@@ -14102,6 +14205,9 @@ msgstr "Otvorite informacije o imidžu"
 msgid "Open the Mount Context Menu"
 msgstr "Otvori Kontekstni Izbornik za Montažu"
 
+msgid "Open the Movie Selection Settings screen"
+msgstr "Otvori zaslon postavki odabira filma"
+
 msgid "Open the Network Adapter Settings for the selected item"
 msgstr "Otvori Postavke Mrežnog Adaptera za odabranu stavku"
 
@@ -14409,9 +14515,13 @@ msgstr "Paketi"
 msgid "Packages and associated locales"
 msgstr "Paketi i povezani lokalni"
 
+#. TRANSLATORS: %(page)d is the page number and %(count)d the number of entries on this page.
 #, python-format
-msgid "Page %(page)d · %(count)d entries"
-msgstr "Stranica %(page)d · %(count)d unosa"
+msgid "Page %(page)d · %(count)d entry"
+msgid_plural "Page %(page)d · %(count)d entries"
+msgstr[0] "Stranica %(page)d · %(count)d unos"
+msgstr[1] "Stranica %(page)d · %(count)d unosa"
+msgstr[2] "Stranica %(page)d · %(count)d unosa"
 
 msgid "Page down"
 msgstr "Stranica dolje"
@@ -14580,12 +14690,18 @@ msgid "Period and space '. '"
 msgstr "Točka i razmak '. '"
 
 #, python-format
-msgid "Permanently delete %d selected movies and their companion files?"
-msgstr "Trajno izbrisati %d odabranih filmova i njihove prateće datoteke?"
+msgid "Permanently delete %d selected movie and its companion files?"
+msgid_plural "Permanently delete %d selected movies and their companion files?"
+msgstr[0] "Trajno izbrisati %d odabrani film i njegove prateće datoteke?"
+msgstr[1] "Trajno izbrisati %d odabranih filmova i njihove prateće datoteke?"
+msgstr[2] "Trajno izbrisati %d odabranih filmova i njihove prateće datoteke?"
 
 #, python-format
-msgid "Permanently delete %d selected orphaned companion files?"
-msgstr "Trajno izbrisati %d odabrane nezavisne pomoćne datoteke?"
+msgid "Permanently delete %d selected orphaned companion file?"
+msgid_plural "Permanently delete %d selected orphaned companion files?"
+msgstr[0] "Trajno izbrisati %d odabranu napuštenu prateću datoteku?"
+msgstr[1] "Trajno izbrisati %d odabranih napuštenih pratećih datoteka?"
+msgstr[2] "Trajno izbrisati %d odabranih napuštenih pratećih datoteka?"
 
 #, python-format
 msgid "Permanently delete '%s' and its companion files?"
@@ -14827,8 +14943,11 @@ msgid "Play queue cleared"
 msgstr "Red za reprodukciju očišćen"
 
 #, python-format
-msgid "Play queue: %d movies (maximum 1024)"
-msgstr "Red čekanja za reprodukciju: %d filmova (maksimalno 1024)"
+msgid "Play queue: %d movie (maximum 1024)"
+msgid_plural "Play queue: %d movies (maximum 1024)"
+msgstr[0] "Red za reprodukciju: %d film (maksimalno 1024)"
+msgstr[1] "Red za reprodukciju: %d filmova (maksimalno 1024)"
+msgstr[2] "Red za reprodukciju: %d filmova (maksimalno 1024)"
 
 msgid "Play selected movies"
 msgstr "Pusti odabrane filmove"
@@ -14865,6 +14984,9 @@ msgstr "Vrijeme Reprodukcije:"
 
 msgid "Playback changed. Select the movie again before deleting it."
 msgstr "Reprodukcija je promijenjena. Ponovo odaberite film prije nego što ga obrišete."
+
+msgid "Playback status and markers"
+msgstr "Status reprodukcije i oznake"
 
 msgid "Playback, Recording & Time Shift"
 msgstr "Reprodukuj, Snimanje & Tajm Šift"
@@ -15511,8 +15633,8 @@ msgstr "Pregled izbornika"
 msgid "Preview offset (seconds)"
 msgstr "Pomak pregleda (sekunde)"
 
-msgid "Preview series filenames from the movie database"
-msgstr "Pregledaj nazive serija iz filmske baze podataka"
+msgid "Preview series filenames"
+msgstr "Pregledaj nazive serija"
 
 msgid "Preview starting point"
 msgstr "Pregled početne točke"
@@ -15594,8 +15716,11 @@ msgid "Processing"
 msgstr "Obrada"
 
 #, python-format
-msgid "Processing %d movies in the background"
-msgstr "Obrađujem %d filmova u pozadini"
+msgid "Processing %d movie in the background"
+msgid_plural "Processing %d movies in the background"
+msgstr[0] "Obrađujem %d film u pozadini"
+msgstr[1] "Obrađujem %d filmova u pozadini"
+msgstr[2] "Obrađujem %d filmova u pozadini"
 
 msgid "Processor information"
 msgstr "Procesor info"
@@ -15971,6 +16096,7 @@ msgstr "Ocjena definisana emiterom - %d"
 msgid "Rating undefined"
 msgstr "Ocjena nedefinisana"
 
+#. TRANSLATORS: %s is the rating from the movie database, for example 7.5.
 #, python-format
 msgid "Rating: %s"
 msgstr "Ocjena: %s"
@@ -16388,7 +16514,7 @@ msgid "Reload the skin without restarting the GUI when switching skins."
 msgstr "Ponovo učitaj skin bez ponovnog pokretanja sučelja prilikom promjene skina."
 
 msgid "Reload view"
-msgstr ""
+msgstr "Ponovo učitaj prikaz"
 
 msgid "Reloading EPG Cache..."
 msgstr "Ponovno učitavanje EPG keša..."
@@ -16547,8 +16673,8 @@ msgstr "Uklanjanje svih podataka tajmera"
 msgid "Remove all user interface data"
 msgstr "Uklanjanje svih podataka korisničkog sučelja"
 
-msgid "Remove chapter markers (keep cuts and resume position)"
-msgstr "Ukloni oznake poglavlja (zadrži rezove i poziciju nastavka)"
+msgid "Remove chapter markers"
+msgstr "Ukloni oznake poglavlja"
 
 msgid "Remove completed timers after"
 msgstr "Ukloni dovršene tajmere poslije"
@@ -16614,8 +16740,11 @@ msgid "Rename"
 msgstr "Preimenovati"
 
 #, python-format
-msgid "Rename %(count)d movies with their companion files? %(skipped)d unchanged or incomplete entries were skipped."
-msgstr "Preimenuj %(count)d filmova zajedno s njihovim popratnim datotekama? %(skipped)d nepromijenjenih ili nepotpunih unosa je preskočeno."
+msgid "Rename %d movie with its companion files?"
+msgid_plural "Rename %d movies with their companion files?"
+msgstr[0] "Preimenuj %d film s pripadajućim datotekama?"
+msgstr[1] "Preimenuj %d filmova zajedno s njihovim pratećim datotekama?"
+msgstr[2] "Preimenuj %d filmova zajedno s njihovim pratećim datotekama?"
 
 msgid "Rename Directory"
 msgstr "Preimenuj Direktorij"
@@ -16634,6 +16763,9 @@ msgstr "Preimenuj direktorij/datoteku"
 
 msgid "Rename failed!"
 msgstr "Preimenovanje nije uspjelo!"
+
+msgid "Rename folder"
+msgstr "Preimenuj mapu"
 
 msgid "Rename movie file and companion files"
 msgstr "Preimenuj filmsku datoteku i prateće datoteke"
@@ -16831,9 +16963,6 @@ msgstr "Vrati konfiguraciju mreže"
 
 msgid "Reset persistent PIN code"
 msgstr "Vrati trajni PIN"
-
-msgid "Reset playback position"
-msgstr "Vrati poziciju reprodukcije"
 
 msgid "Reset sort order"
 msgstr "Uspostavi početne vrijednosti redosljeda sortiranja"
@@ -17225,6 +17354,7 @@ msgstr "SCR podešavanje vremena, zajedno sa SCR utičnicom i radom nekoliko SCR
 msgid "SD"
 msgstr "SD"
 
+#. TRANSLATORS: %s is the slot number, the second %s the optional device name.
 #, python-format
 msgid "SDcard slot %s%s"
 msgstr "SDcard utor %s%s"
@@ -17434,6 +17564,9 @@ msgstr "Spremi desno direktorijum pri izlasku"
 msgid "Save settings and EPG data."
 msgstr "Spremi postavke i EPG podatke."
 
+msgid "Save sorting for this folder"
+msgstr "Spremi sortiranje za ovu mapu"
+
 msgid "Save the commands and output to the log file?"
 msgstr "Spremi naredbe i pošalji ih u datoteku evidencije?"
 
@@ -17508,6 +17641,7 @@ msgstr "Skan"
 msgid "Scan "
 msgstr "Skan "
 
+#. TRANSLATORS: %s is a modulation, for example QAM16.
 #, python-format
 msgid "Scan %s"
 msgstr "Skan %s"
@@ -17653,8 +17787,8 @@ msgstr "Znanstvena fantastika/Fantazija/Horor"
 msgid "Scope"
 msgstr "Opseg"
 
-msgid "Screen layout"
-msgstr "Izgled zaslona"
+msgid "Screen layout for this list"
+msgstr "Raspored zaslona za ovaj popis"
 
 msgid "Screen saver mode"
 msgstr "Način čuvara zaslona"
@@ -17728,6 +17862,7 @@ msgstr "Tražim lokalne slike, molim pričekaj..."
 msgid "Searching west ..."
 msgstr "Pretraživanje zapada ..."
 
+#. TRANSLATORS: %(season)s is the season number and %(episode)s the episode number.
 #, python-format
 msgid "Season %(season)s · Episode %(episode)s"
 msgstr "Sezona %(season)s · Epizoda %(episode)s"
@@ -18330,8 +18465,11 @@ msgid "Select default File Commander directory:"
 msgstr "Odaberi zadani Zapovjednik Datoteka direktorijum:"
 
 #, python-format
-msgid "Select destination for %d movies"
-msgstr "Odaberi odredište za %d filmova"
+msgid "Select destination for %d movie"
+msgid_plural "Select destination for %d movies"
+msgstr[0] "Odaberi odredište za %d film"
+msgstr[1] "Odaberi odredište za %d filmova"
+msgstr[2] "Odaberi odredište za %d filmova"
 
 msgid "Select destination for:"
 msgstr "Odaberi odredište za:"
@@ -20936,6 +21074,7 @@ msgstr "Vreme preskakanja liste za sječenje za dugme '%s' '"
 msgid "Skip time for '%s'/'%s' buttons"
 msgstr "Vreme preskakanja liste za sječenje za dugmad '%s'/'%s'"
 
+#. TRANSLATORS: Both %s are the number key 1 to 9. "%s0%%" becomes 10% to 90% and "%s%%" adds 1% to 9%.
 #, python-format
 msgid "Skip to %s0%% position (Add %s%% on second press)"
 msgstr "Preskoči na %s0%% poziciju (Dodaj %s%% pri drugom pritisku)"
@@ -21050,10 +21189,12 @@ msgstr "Utor %s: %s (Trenutni imidž)"
 msgid "Slot %s: %s as USB Recovery"
 msgstr "Utor %s: %s kao USB Oporavak"
 
+#. TRANSLATORS: %s is the slot number and the second %s the slot type such as eMMC or USB.
 #, python-format
 msgid "Slot '%s' %s"
 msgstr "Utor '%s' %s"
 
+#. TRANSLATORS: Slot number, slot type, image name and an optional marker for the current image.
 #, python-format
 msgid "Slot '%s' %s: %s%s"
 msgstr "Utor '%s' %s: %s%s"
@@ -22112,7 +22253,7 @@ msgid "Switch off the TV to correct input"
 msgstr "Isključi TV radi ispravljanja ulaza"
 
 msgid "Switch the fan on at"
-msgstr ""
+msgstr "Uključi ventilator u"
 
 msgid "Switch to 720p video"
 msgstr "Prebaci na 720p video"
@@ -22309,6 +22450,9 @@ msgstr "Slogan"
 msgid "Tags"
 msgstr "Oznake"
 
+msgid "Tags can only be edited for recordings with a .meta file."
+msgstr "Oznake se mogu uređivati samo za snimke koje imaju .meta datoteku."
+
 msgid "Tahitian"
 msgstr "Tahitian"
 
@@ -22445,9 +22589,6 @@ msgstr "Privremeno montiraj kao %s"
 
 msgid "Temporary directory"
 msgstr "Privremeni direktorij"
-
-msgid "Temporary layout and sorting"
-msgstr "Privremeni raspored i sortiranje"
 
 msgid "Tennis"
 msgstr "Tenis"
@@ -22763,7 +22904,7 @@ msgstr ""
 
 #, python-format
 msgid "The fan switches on when the SoC or the RAM reaches this temperature and off again %d °C below it."
-msgstr ""
+msgstr "Ventilator se uključuje kad SoC ili RAM dosegnu ovu temperaturu i ponovno se isključuje %d °C ispod nje."
 
 #, python-format
 msgid "The file '%s' has been changed. Do you want to discard the changes?"
@@ -22843,6 +22984,7 @@ msgstr "Film se trenutno snima."
 msgid "The movie or its playback position changed since the maintenance scan. Scan again."
 msgstr "Film ili njegova pozicija reprodukcije su se promijenili od posljednjeg skeniranja. Skeniraj ponovno."
 
+#. TRANSLATORS: %s is a comma separated list of file paths.
 #, python-format
 msgid "The operation failed. Some files remain at the destination: %s"
 msgstr "Operacija nije uspjela. Neke datoteke su ostale na odredištu: %s"
@@ -22874,6 +23016,10 @@ msgstr "Uređaj za pohranu picon datoteka je samo za čitanje ili je pun."
 
 msgid "The play queue is empty"
 msgstr "Red za reprodukciju je prazan"
+
+#, python-format
+msgid "The playlist '%s' already exists. Do you want to replace it?"
+msgstr "Lista reprodukcije '%s' već postoji. Hoćeš li je zamijeniti?"
 
 msgid "The playlist contains too many movies."
 msgstr "Popis pjesama sadrži previše filmova."
@@ -22953,8 +23099,15 @@ msgstr "Odabrani uređaj nije podržani prijenosni blok uređaj."
 msgid "The selected device is too small. At least 3 GB is required."
 msgstr "Odabrani uređaj je premalen. Potrebno je najmanje 2561 MiB."
 
+#. TRANSLATORS: %(count)d is the number of movies being recorded and %(total)d the number of selected movies.
+msgid "The selected movie is being recorded."
+msgstr "Odabrani film se snima."
+
 msgid "The selected storage device is no longer available."
 msgstr "Odabrani uređaj za pohranu više nije dostupan."
+
+msgid "The selection has changed. Please open the menu again."
+msgstr "Odabir se promijenio. Molimo otvorite izbornik ponovno."
 
 msgid "The service list is reloaded."
 msgstr "Popis usluga se ponovno učitava."
@@ -24441,6 +24594,9 @@ msgstr "Neograničeno"
 msgid "Unmark As Dedicated 3D Service"
 msgstr "Otkači oznaku kanala kao namjenski 3D Kanal"
 
+msgid "Unmark movie"
+msgstr "Ukloni oznaku filma"
+
 msgid "Unmount"
 msgstr "Otkači montažu"
 
@@ -24514,14 +24670,14 @@ msgstr "Ažuriranje nije uspjelo!"
 msgid "Update finished!"
 msgstr "Ažuriranje je završeno!"
 
-msgid "Update folder movie counts and sizes"
-msgstr "Ažuriraj broj filmova i veličine u mapi"
+msgid "Update folder statistics"
+msgstr "Ažuriraj statistiku mape"
+
+msgid "Update latest recordings"
+msgstr "Ažuriraj najnovije snimke"
 
 msgid "Update movie folder snapshot"
 msgstr "Ažuriraj snimku mape s filmovima"
-
-msgid "Update movie folder snapshot / latest recordings"
-msgstr "Ažuriraj snimku mape filmova / najnovija snimanja"
 
 msgid "Update outdated bouquet entries"
 msgstr "Ažuriraj zastarjele unose buketa"
@@ -25179,6 +25335,7 @@ msgstr "Video isječak"
 msgid "Video clipping setup"
 msgstr "Podešavanje video isječaka"
 
+#. TRANSLATORS: Width x height, "i" or "p" for interlaced or progressive and the frame rate.
 #, python-format
 msgid "Video content: %ix%i%s %iHz"
 msgstr "Video sadržaj %ix%i%s %iHz"
@@ -26588,6 +26745,7 @@ msgstr "onemogućeno"
 msgid "eMMC"
 msgstr "eMMC"
 
+#. TRANSLATORS: %s is the slot number, the second %s the optional device name.
 #, python-format
 msgid "eMMC slot %s%s"
 msgstr "eMMC utor %s%s"
@@ -27071,6 +27229,105 @@ msgstr "da (zadrži fidove)"
 
 msgid "®"
 msgstr "®"
+
+#, python-format
+#~ msgid "Page %(page)d · %(count)d entries"
+#~ msgstr "Stranica %(page)d · %(count)d unosa"
+
+#, python-format
+#~ msgid "%d movies"
+#~ msgstr "%d filmova"
+
+#, python-format
+#~ msgid "%d of %d selected movies are being recorded."
+#~ msgstr "%d od %d odabranih filmova se snima."
+
+#, python-format
+#~ msgid "Apply '%(action)s' to %(count)d selected movies?"
+#~ msgstr "Primijeni '%(action)s' na %(count)d odabranih filmova?"
+
+#~ msgid "Chapter markers and playback position"
+#~ msgstr "Oznake poglavlja i položaj reprodukcije"
+
+#, python-format
+#~ msgid "Completed: %(done)d of %(total)d movies"
+#~ msgstr "Dovršeno: %(done)d od %(total)d filmova"
+
+#, python-format
+#~ msgid "Edit play queue (%d movies)"
+#~ msgstr "Uredi redoslijed reprodukcije (%d filmova)"
+
+#~ msgid "List or grid style"
+#~ msgstr "Stil popisa ili mreže"
+
+#, python-format
+#~ msgid "Maintenance scan finished: %d candidates. Review them from Movie maintenance in the context menu."
+#~ msgstr "Pregled održavanja završen: %d kandidata. Pregledajte ih u Održavanju filmova u kontekstnom izborniku."
+
+#~ msgid "Mark as unwatched"
+#~ msgstr "Označi kao nepročitano"
+
+#~ msgid "Mark selected movies as unwatched"
+#~ msgstr "Označio filmove kao neodgledane"
+
+#~ msgid "Mark selected movies as watched"
+#~ msgstr "Označi filmove kao odgledane"
+
+#, python-format
+#~ msgid "Move %d selected movies and their companion files to the trashcan?"
+#~ msgstr "Premjestiti %d odabrani filmovi i njihove prateće datoteke u koš za smeće?"
+
+#, python-format
+#~ msgid "Move %d selected watched movies and their companion files to the trashcan?"
+#~ msgstr "Premjesti %d odabranih gledanih filmova i njihove pomoćne datoteke u koš za smeće?"
+
+#~ msgid "Movie play queue"
+#~ msgstr "Red za reprodukciju filmova"
+
+#, python-format
+#~ msgid "Permanently delete %d selected movies and their companion files?"
+#~ msgstr "Trajno izbrisati %d odabranih filmova i njihove prateće datoteke?"
+
+#, python-format
+#~ msgid "Permanently delete %d selected orphaned companion files?"
+#~ msgstr "Trajno izbrisati %d odabrane nezavisne pomoćne datoteke?"
+
+#, python-format
+#~ msgid "Play queue: %d movies (maximum 1024)"
+#~ msgstr "Red čekanja za reprodukciju: %d filmova (maksimalno 1024)"
+
+#~ msgid "Preview series filenames from the movie database"
+#~ msgstr "Pregledaj nazive serija iz filmske baze podataka"
+
+#, python-format
+#~ msgid "Processing %d movies in the background"
+#~ msgstr "Obrađujem %d filmova u pozadini"
+
+#~ msgid "Remove chapter markers (keep cuts and resume position)"
+#~ msgstr "Ukloni oznake poglavlja (zadrži rezove i poziciju nastavka)"
+
+#, python-format
+#~ msgid "Rename %(count)d movies with their companion files? %(skipped)d unchanged or incomplete entries were skipped."
+#~ msgstr "Preimenuj %(count)d filmova zajedno s njihovim popratnim datotekama? %(skipped)d nepromijenjenih ili nepotpunih unosa je preskočeno."
+
+#~ msgid "Reset playback position"
+#~ msgstr "Vrati poziciju reprodukcije"
+
+#~ msgid "Screen layout"
+#~ msgstr "Izgled zaslona"
+
+#, python-format
+#~ msgid "Select destination for %d movies"
+#~ msgstr "Odaberi odredište za %d filmova"
+
+#~ msgid "Temporary layout and sorting"
+#~ msgstr "Privremeni raspored i sortiranje"
+
+#~ msgid "Update folder movie counts and sizes"
+#~ msgstr "Ažuriraj broj filmova i veličine u mapi"
+
+#~ msgid "Update movie folder snapshot / latest recordings"
+#~ msgstr "Ažuriraj snimku mape filmova / najnovija snimanja"
 
 #, python-format
 #~ msgid "%d movies selected"

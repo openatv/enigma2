@@ -8,8 +8,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: OpenATV Enigma2\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-19 20:45+0000\n"
-"PO-Revision-Date: 2026-12-16 10:55+0000\n"
+"POT-Creation-Date: 2026-12-21 11:43+0000\n"
+"PO-Revision-Date: 2026-12-20 08:55+0000\n"
 "Last-Translator: Mark Stone <mstone@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Chinese (Simplified Han script) <https://hosted.weblate.org/projects/openatv/enigma2-7-0-po/zh_Hans/>\n"
 "Language: zh_CN\n"
@@ -104,6 +104,13 @@ msgid "# = Reboot required if this item is changed."
 msgstr "# = 如果更改此项，则需要重新启动。"
 
 #, python-format
+msgid "%(count)d of %(total)d selected movies is being recorded."
+msgid_plural "%(count)d of %(total)d selected movies are being recorded."
+msgstr[0] ""
+msgstr[1] ""
+
+#. TRANSLATORS: Virtual folder title, %(title)s is the folder name and %(count)d the number of movies.
+#, python-format
 msgid "%(title)s (%(count)d)"
 msgstr "%(title)s (%(count)d)"
 
@@ -128,14 +135,17 @@ msgid_plural "%.2f Seconds"
 msgstr[0] "%.2f 秒"
 msgstr[1] "%.2f 秒"
 
+#. TRANSLATORS: Short date, the numbers are day and month.
 #, python-format
 msgid "%02d.%02d."
 msgstr "%02d.%02d."
 
+#. TRANSLATORS: Date, the numbers are day, month and year.
 #, python-format
 msgid "%02d.%02d.%d"
 msgstr "%02d.%02d.%d"
 
+#. TRANSLATORS: Time, the numbers are hours and minutes.
 #, python-format
 msgid "%02d:%02d"
 msgstr "%02d:%02d"
@@ -161,12 +171,14 @@ msgstr "%A %d %B"
 msgid "%H:%M"
 msgstr "%H:%M"
 
+#. TRANSLATORS: This is a strftime date format, translate it to the local date order.
 msgid "%Y-%m-%d"
 msgstr "%Y-%m-%d"
 
 msgid "%a"
 msgstr "%a"
 
+#. TRANSLATORS: This is a strftime format: short weekday and day of the month.
 msgid "%a %d"
 msgstr "%a %d"
 
@@ -176,6 +188,7 @@ msgstr "%a %d %B"
 msgid "%a %d %b"
 msgstr "%a %d %b"
 
+#. TRANSLATORS: Margin before, event duration and margin after the event in minutes.
 #, python-format
 msgid "%d + %d + %d Minute"
 msgid_plural "%d + %d + %d Minutes"
@@ -316,19 +329,22 @@ msgstr "%d kB"
 msgid "%d min"
 msgstr "%d 分钟"
 
+#. TRANSLATORS: %d is the number of minutes recorded so far of a running recording.
 #, python-format
 msgid "%d min recorded"
 msgstr "已录制 %d 分钟"
 
 #, python-format
-msgid "%d movie selected"
-msgid_plural "%d movies selected"
+msgid "%d movie"
+msgid_plural "%d movies"
 msgstr[0] ""
 msgstr[1] ""
 
 #, python-format
-msgid "%d movies"
-msgstr "%d 部影片"
+msgid "%d movie selected"
+msgid_plural "%d movies selected"
+msgstr[0] "已选择 %d 部影片"
+msgstr[1] "已选择 %d 部影片"
 
 #, python-format
 msgid "%d ms"
@@ -340,6 +356,7 @@ msgid_plural "%d networks found."
 msgstr[0] "发现 %d 个网络。"
 msgstr[1] "发现 %d 个网络。"
 
+#. TRANSLATORS: %d is the number of new recordings in the folder, shown in the folder row.
 #, python-format
 msgid "%d new"
 msgstr "%d 个新增"
@@ -355,10 +372,6 @@ msgstr "%d/%d 个频道包含DAB+ Ensemble（复用集）"
 #, python-format
 msgid "%d of %d feeds completed"
 msgstr "%d/%d 个传送源已完成"
-
-#, python-format
-msgid "%d of %d selected movies are being recorded."
-msgstr "%d 部（共 %d 部）所选影片正在录制中。"
 
 #, python-format
 msgid "%d package found."
@@ -475,6 +488,12 @@ msgid "%d times"
 msgstr "%d 次"
 
 #, python-format
+msgid "%d unchanged or incomplete entry was skipped."
+msgid_plural "%d unchanged or incomplete entries were skipped."
+msgstr[0] ""
+msgstr[1] ""
+
+#, python-format
 msgid "%d.%03d GB"
 msgstr "%d.%03d GB"
 
@@ -484,6 +503,7 @@ msgstr "%d.%B %Y"
 msgid "%e/%m, %-H:%M"
 msgstr "%e/%m, %-H:%M"
 
+#. TRANSLATORS: Short date of the past week, %s is the weekday followed by day and month numbers.
 #, python-format
 msgid "%s %02d.%02d."
 msgstr "%s %02d.%02d."
@@ -508,6 +528,7 @@ msgstr "%s %s 红外鼠标"
 msgid "%s %s remote control (native)"
 msgstr "%s %s 遥控（本机）"
 
+#. TRANSLATORS: File size, the first %s is the number and the second %s the unit prefix such as "M" or "G".
 #, python-format
 msgid "%s %sB"
 msgstr "%s %sB"
@@ -599,6 +620,7 @@ msgstr "%s 当前已停止或无法访问。按绿色按键启动它。"
 msgid "%s is no longer used. Should it be deleted?"
 msgstr "%s 不再使用，是否删除？"
 
+#. TRANSLATORS: %s is the name of a remote control button, "long" means a long key press.
 #, python-format
 msgid "%s long"
 msgstr "%s 长按"
@@ -618,6 +640,7 @@ msgstr "%s 版本"
 msgid "%s webif disabled"
 msgstr "%s Web界面已禁用"
 
+#. TRANSLATORS: %s is an optional "+" sign and %d the minutes left of the event.
 #, python-format
 msgid "%s%d min"
 msgstr "%s%d 分"
@@ -631,6 +654,7 @@ msgstr "%s%s(默认：%s)"
 msgid "%s. (Lowest)"
 msgstr "%s。（最低）"
 
+#. TRANSLATORS: Position in the playlist, number of entries and the movie name.
 #, python-format
 msgid "%s/%s: %s"
 msgstr "%s/%s: %s"
@@ -1002,6 +1026,7 @@ msgstr "控制字到达过晚，播放无法再进一步延迟"
 msgid "A control word arrived too late, playback is now delayed further"
 msgstr "控制字到达过晚，播放现已被进一步延迟"
 
+#. TRANSLATORS: The first %s is the word "not" or empty and the second %s the crash log folder.
 #, python-format
 msgid "A crash log was %s created in '%s'"
 msgstr "崩溃日志 %s 已创建到 '%s'"
@@ -2010,9 +2035,12 @@ msgstr "任何录制"
 msgid "Aperture F number"
 msgstr "光圈值"
 
+#. TRANSLATORS: %(action)s is the name of the menu action and %(count)d the number of selected movies.
 #, python-format
-msgid "Apply '%(action)s' to %(count)d selected movies?"
-msgstr "要对所选 %(count)d 部影片执行“%(action)s”吗？"
+msgid "Apply '%(action)s' to %(count)d selected movie?"
+msgid_plural "Apply '%(action)s' to %(count)d selected movies?"
+msgstr[0] ""
+msgstr[1] ""
 
 msgid "Apply any changes to the active locale/language and exit"
 msgstr "对活动区域设置/语言应用任何更改并退出"
@@ -2059,6 +2087,7 @@ msgstr "确定要删除所有剪切和标记吗？"
 msgid "Are you sure to purge all deleted user bouquets?"
 msgstr "确定要清除所有已删除的用户频道分组吗？"
 
+#. TRANSLATORS: Orbital position of the satellite, for example 19.2°E.
 #, python-format
 msgid "Are you sure to remove all %d.%d%s%s services?"
 msgstr "确定要删除所有 %d.%d%s%s 频道？"
@@ -2758,6 +2787,12 @@ msgstr "黑名单"
 msgid "Blank screen"
 msgstr "空白屏幕"
 
+msgid "Blink the display while recording"
+msgstr ""
+
+msgid "Blink the entire front panel display during recordings. This does not affect the REC symbol or the clock separator."
+msgstr ""
+
 msgid "Blink the power LED while recording"
 msgstr "录制时闪烁电源指示灯"
 
@@ -2814,6 +2849,7 @@ msgstr "已添加书签。"
 msgid "Bookmark removed."
 msgstr "书签已删除。"
 
+#. TRANSLATORS: %s is the folder path of the bookmark.
 #, python-format
 msgid "Bookmark: %s"
 msgstr "书签：%s"
@@ -3615,6 +3651,9 @@ msgstr "更改皮肤"
 msgid "Change slots"
 msgstr "更改槽位"
 
+msgid "Change sorting for all folders"
+msgstr ""
+
 msgid "Change step size"
 msgstr "更改步长"
 
@@ -3756,9 +3795,6 @@ msgstr "章节."
 
 msgid "Chapter"
 msgstr "章节"
-
-msgid "Chapter markers and playback position"
-msgstr "章节标记和播放位置"
 
 msgid "Character device"
 msgstr "字符装置"
@@ -4284,9 +4320,12 @@ msgstr "完全"
 msgid "Complete Backup"
 msgstr "完整备份"
 
+#. TRANSLATORS: %(done)d is the number of finished movies and %(total)d the number of movies in the job.
 #, python-format
-msgid "Completed: %(done)d of %(total)d movies"
-msgstr "已完成：%(done)d/%(total)d 部影片"
+msgid "Completed: %(done)d of %(total)d movie"
+msgid_plural "Completed: %(done)d of %(total)d movies"
+msgstr[0] ""
+msgstr[1] ""
 
 msgid "Complex (allows mixing audio tracks and aspects)"
 msgstr "复合模式（可混音音频轨道与画面比例）"
@@ -5111,6 +5150,12 @@ msgstr "创建内核转储。"
 msgid "Create missing EIT file"
 msgstr "创建缺失的 EIT 文件"
 
+#, python-format
+msgid "Create missing EIT file for %d movie"
+msgid_plural "Create missing EIT files for %d movies"
+msgstr[0] ""
+msgstr[1] ""
+
 msgid "Create missing EIT files"
 msgstr "创建缺失的 EIT 文件"
 
@@ -5392,6 +5437,7 @@ msgstr "自定义 enigma2 个人设置"
 msgid "Cut"
 msgstr "剪切"
 
+#. TRANSLATORS: Number of a cut copy, %s is the three digit number from the filename (for example 001).
 #, python-format
 msgid "Cut %s"
 msgstr "剪切 %s"
@@ -5410,6 +5456,9 @@ msgstr "剪辑列表编辑器"
 
 msgid "Cutlist editor..."
 msgstr "剪辑列表编辑器..."
+
+msgid "Cuts and the resume position are kept."
+msgstr ""
 
 msgid "Cyan"
 msgstr "青色"
@@ -5923,7 +5972,7 @@ msgid "Delay: %s"
 msgstr "延迟：%s"
 
 msgid "Delays playback so that late descrambling keys (CWs) do not cause dropouts. 'Automatic' increases the delay when needed; a fixed value sets the starting point. Applies from the next channel change."
-msgstr ""
+msgstr "延迟播放，以免迟到的解扰密钥（CW）导致播放中断。“自动”模式按需提高延迟；固定值则设定起始延迟。下次切换频道后生效。"
 
 msgid "Delete"
 msgstr "删除"
@@ -6030,6 +6079,9 @@ msgstr "仅删除突出显示的文件"
 
 msgid "Delete only movies not being recorded"
 msgstr "仅删除未在录制的影片"
+
+msgid "Delete permanently"
+msgstr ""
 
 msgid "Delete play list entry"
 msgstr "删除播放列表条目"
@@ -6163,6 +6215,9 @@ msgstr "仅取消选择突出显示的文件"
 #, python-format
 msgid "Deselected packages usually occur because those packaged are incompatible with existing packages. While this is mostly harmless it is possible that your %s %s may experience issues."
 msgstr "取消选择的包通常是因为这些包与现有包不兼容。虽然这基本上是无害的，但您的 %s %s 可能会遇到问题。"
+
+msgid "Design"
+msgstr ""
 
 msgid "Destination of fallback remote receiver for ATSC"
 msgstr "ATSC 备用远程接收机的目的地"
@@ -7078,8 +7133,10 @@ msgid "Edit play queue"
 msgstr "编辑播放队列"
 
 #, python-format
-msgid "Edit play queue (%d movies)"
-msgstr "编辑播放队列（%d 部影片）"
+msgid "Edit play queue (%d movie)"
+msgid_plural "Edit play queue (%d movies)"
+msgstr[0] ""
+msgstr[1] ""
 
 msgid "Edit recording information"
 msgstr "编辑录制信息"
@@ -7796,58 +7853,72 @@ msgstr "色情"
 msgid "Error"
 msgstr "错误"
 
+#. TRANSLATORS: %d is the system error number and %s the system error text.
 #, python-format
 msgid "Error %d: %s"
 msgstr "错误 %d: %s"
 
+#. TRANSLATORS: The first placeholder is the system error number and the last one the system error text.
 #, python-format
 msgid "Error %d: File '%s' cannot be opened!  (%s)"
 msgstr "错误 %d：无法打开文件“%s”！ （%s）"
 
+#. TRANSLATORS: The first placeholder is the system error number and the last one the system error text.
 #, python-format
 msgid "Error %d: Log file '%s' not deleted!  (%s)"
 msgstr "错误 %d: 日志文件 '%s' 未删除！ (%s)"
 
+#. TRANSLATORS: The first placeholder is the system error number and the last one the system error text.
 #, python-format
 msgid "Error %d: System information file '%s' can't be read!  (%s)"
 msgstr "错误 %d: 无法读取系统信息文件“%s”！ (%s)"
 
+#. TRANSLATORS: The first placeholder is the system error number and the last one the system error text.
 #, python-format
 msgid "Error %d: Unable to change password!  (%s)"
 msgstr "错误 %d: 无法更改密码！ (%s)"
 
+#. TRANSLATORS: The first placeholder is the system error number and the last one the system error text.
 #, python-format
 msgid "Error %d: Unable to check space!  (%s)"
 msgstr "错误 %d: 无法检查空间！ (%s)"
 
+#. TRANSLATORS: The first placeholder is the system error number and the last one the system error text.
 #, python-format
 msgid "Error %d: Unable to create directory '%s'!  (%s)"
 msgstr "错误 %d： 无法创建目录“%s”！ （%s）"
 
+#. TRANSLATORS: The first placeholder is the system error number and the last one the system error text.
 #, python-format
 msgid "Error %d: Unable to create package directory '%s'!  (%s)"
 msgstr "错误 %d：无法创建软件包目录“%s”！  （%s）"
 
+#. TRANSLATORS: The first placeholder is the system error number and the last one the system error text.
 #, python-format
 msgid "Error %d: Unable to delete downloaded image '%s'!  (%s)"
 msgstr "错误 %d: 无法删除下载的镜像“%s”！ (%s)"
 
+#. TRANSLATORS: The first placeholder is the system error number and the last one the system error text.
 #, python-format
 msgid "Error %d: Unable to link '%s' as '%s'!  (%s)"
 msgstr "错误 %d：无法将“%s”链接为“%s”！ （%s）"
 
+#. TRANSLATORS: The first placeholder is the system error number and the last one the system error text.
 #, python-format
 msgid "Error %d: Unable to read '%s'!  (%s)"
 msgstr "错误 %d：无法读取“%s”！  （%s）"
 
+#. TRANSLATORS: The first placeholder is the system error number and the last one the system error text.
 #, python-format
 msgid "Error %d: Unable to rename directory/file '%s' to '%s'!  (%s)"
 msgstr "错误 %d：无法将目录/文件“%s”重命名为“%s”！ （%s）"
 
+#. TRANSLATORS: The first placeholder is the system error number and the last one the system error text.
 #, python-format
 msgid "Error %d: Unable to rename related file '%s' to '%s'!  (%s)"
 msgstr "错误 %d: 无法将相关文件“%s”重命名为“%s”！ （%s）"
 
+#. TRANSLATORS: The first placeholder is the system error number and the last one the system error text.
 #, python-format
 msgid "Error %d: Unable to set access mode on '%s'!  (%s)"
 msgstr "错误 %d：无法设置“%s”的访问模式！ （%s）"
@@ -7856,10 +7927,12 @@ msgstr "错误 %d：无法设置“%s”的访问模式！ （%s）"
 msgid "Error %d: Unable to start 'passwd' command!"
 msgstr "错误 %d: 无法启动 'passwd' 命令！"
 
+#. TRANSLATORS: The first placeholder is the system error number and the last one the system error text.
 #, python-format
 msgid "Error %s: Unable to get information for '%s'!  (%s)"
 msgstr "错误 %s：无法获取“%s”的信息！ （%s）"
 
+#. TRANSLATORS: The first placeholder is the system error number and the last one the system error text.
 #, python-format
 msgid "Error %s: Unable to retrieve the '%s' file!  (%s)"
 msgstr "错误 %s: 无法检索“%s”文件！ (%s)"
@@ -8509,7 +8582,7 @@ msgstr "风扇 %d"
 
 #, python-format
 msgid "Fan: %s"
-msgstr ""
+msgstr "风扇：%s"
 
 msgid "Fantasy"
 msgstr "幻想"
@@ -8935,6 +9008,12 @@ msgstr "文件夹排序"
 
 msgid "Folders"
 msgstr "文件夹"
+
+msgid "Folders and bookmarks"
+msgstr ""
+
+msgid "Folders and collections"
+msgstr ""
 
 msgid "Folders first"
 msgstr "文件夹优先"
@@ -11324,8 +11403,8 @@ msgstr "存贮设备列表"
 msgid "List of storage devices"
 msgstr "存贮设备列表"
 
-msgid "List or grid style"
-msgstr "列表或网格样式"
+msgid "List or grid style for this list"
+msgstr ""
 
 msgid "List style"
 msgstr "列表样式"
@@ -11637,8 +11716,13 @@ msgid "Maintain your multi boot device."
 msgstr "维护您的多重引导设备。"
 
 #, python-format
-msgid "Maintenance scan finished: %d candidates. Review them from Movie maintenance in the context menu."
-msgstr "维护扫描完成：共 %d 个候选项目。可在上下文菜单的“影片维护”中查看。"
+msgid "Maintenance scan finished: %d candidate. Review it from Movie maintenance in the context menu."
+msgid_plural "Maintenance scan finished: %d candidates. Review them from Movie maintenance in the context menu."
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "Maintenance scan finished: no candidates found."
+msgstr ""
 
 msgid "Make"
 msgstr "制作"
@@ -11701,10 +11785,12 @@ msgstr "管理和浏览目录和文件。"
 msgid "Manage network mounts"
 msgstr "管理网络挂载"
 
+#. TRANSLATORS: %s is the package type, for example "plugin".
 #, python-format
 msgid "Manage the highlighted %s"
 msgstr "管理突出显示的 %s"
 
+#. TRANSLATORS: %s is the singular and the second %s the plural of the package type, for example "plugin" and "plugins".
 #, python-format
 msgid "Manage the highlighted %s / list of %s"
 msgstr "管理突出显示的 %s / %s 列表"
@@ -11775,20 +11861,17 @@ msgstr "标记/取消标记影片"
 msgid "Mark As Dedicated 3D Service"
 msgstr "标记为专用 3D 频道"
 
-msgid "Mark as unwatched"
-msgstr "标记为未观看"
+msgid "Mark as unwatched and reset position"
+msgstr ""
 
 msgid "Mark as watched"
 msgstr "标记为已观看"
 
+msgid "Mark movie"
+msgstr ""
+
 msgid "Mark new recordings"
 msgstr "标记新录制"
-
-msgid "Mark selected movies as unwatched"
-msgstr "标记所选影片为未观看"
-
-msgid "Mark selected movies as watched"
-msgstr "标记所选影片为已观看"
 
 msgid "Mark unwatched recordings from the last 24 hours or since the previous visit. Returning from playback keeps the same visit."
 msgstr "将最近 24 小时内或自上次访问以来的录制标记为未观看。从播放返回时仍视为同一次访问。"
@@ -12205,12 +12288,16 @@ msgid "Move"
 msgstr "移动"
 
 #, python-format
-msgid "Move %d selected movies and their companion files to the trashcan?"
-msgstr "要将 %d 部所选影片及其关联文件移入回收站吗？"
+msgid "Move %d selected movie and its companion files to the trashcan?"
+msgid_plural "Move %d selected movies and their companion files to the trashcan?"
+msgstr[0] ""
+msgstr[1] ""
 
 #, python-format
-msgid "Move %d selected watched movies and their companion files to the trashcan?"
-msgstr "要将 %d 部所选已观看影片及其关联文件移入回收站吗？"
+msgid "Move %d selected watched movie and its companion files to the trashcan?"
+msgid_plural "Move %d selected watched movies and their companion files to the trashcan?"
+msgstr[0] ""
+msgstr[1] ""
 
 #, python-format
 msgid "Move '%s' and its companion files to the trashcan?"
@@ -12445,6 +12532,9 @@ msgstr "移到上一项"
 msgid "Move to the previous item in list"
 msgstr "移至列表中的上一项"
 
+msgid "Move to trashcan"
+msgstr ""
+
 msgid "Move up"
 msgstr "上移"
 
@@ -12520,6 +12610,12 @@ msgstr "影片选择"
 msgid "Movie Selection Actions"
 msgstr "影片列表操作"
 
+msgid "Movie Selection Context Menu Actions"
+msgstr ""
+
+msgid "Movie Selection Context Menu Navigation Actions"
+msgstr ""
+
 msgid "Movie Selection Settings"
 msgstr "影片列表设置"
 
@@ -12561,9 +12657,6 @@ msgstr "影片库"
 
 msgid "Movie maintenance"
 msgstr "影片维护"
-
-msgid "Movie play queue"
-msgstr "影片播放队列"
 
 msgid "Movie playback may not use an invalid/inappropriate directory."
 msgstr "电影播放不得使用无效/不适当的目录。"
@@ -13281,10 +13374,10 @@ msgid "No movie description is available to create an EIT file."
 msgstr "没有可用来创建 EIT 文件的影片描述。"
 
 msgid "No movies found."
-msgstr ""
+msgstr "未找到影片。"
 
 msgid "No movies found. Scan them in the movie database plugin."
-msgstr ""
+msgstr "未找到影片。请在影片数据库插件中扫描。"
 
 msgid "No network adapters enabled/available!"
 msgstr "没有启用/可用的网络适配器！"
@@ -14060,6 +14153,9 @@ msgstr "打开镜像信息"
 msgid "Open the Mount Context Menu"
 msgstr "打开挂载的上下文菜单"
 
+msgid "Open the Movie Selection Settings screen"
+msgstr ""
+
 msgid "Open the Network Adapter Settings for the selected item"
 msgstr "打开选中项目的网络适配器设置"
 
@@ -14367,9 +14463,12 @@ msgstr "软件包"
 msgid "Packages and associated locales"
 msgstr "软件包和相关区域设置"
 
+#. TRANSLATORS: %(page)d is the page number and %(count)d the number of entries on this page.
 #, python-format
-msgid "Page %(page)d · %(count)d entries"
-msgstr "第 %(page)d 页 · 共 %(count)d 项"
+msgid "Page %(page)d · %(count)d entry"
+msgid_plural "Page %(page)d · %(count)d entries"
+msgstr[0] ""
+msgstr[1] ""
 
 msgid "Page down"
 msgstr "下一页"
@@ -14538,12 +14637,16 @@ msgid "Period and space '. '"
 msgstr "句点和空格“。 ”"
 
 #, python-format
-msgid "Permanently delete %d selected movies and their companion files?"
-msgstr "要永久删除 %d 部所选影片及其关联文件吗？"
+msgid "Permanently delete %d selected movie and its companion files?"
+msgid_plural "Permanently delete %d selected movies and their companion files?"
+msgstr[0] ""
+msgstr[1] ""
 
 #, python-format
-msgid "Permanently delete %d selected orphaned companion files?"
-msgstr "要永久删除 %d 个所选孤立关联文件吗？"
+msgid "Permanently delete %d selected orphaned companion file?"
+msgid_plural "Permanently delete %d selected orphaned companion files?"
+msgstr[0] ""
+msgstr[1] ""
 
 #, python-format
 msgid "Permanently delete '%s' and its companion files?"
@@ -14785,8 +14888,10 @@ msgid "Play queue cleared"
 msgstr "播放队列已清空"
 
 #, python-format
-msgid "Play queue: %d movies (maximum 1024)"
-msgstr "播放队列：%d 部影片（最多 1024 部）"
+msgid "Play queue: %d movie (maximum 1024)"
+msgid_plural "Play queue: %d movies (maximum 1024)"
+msgstr[0] ""
+msgstr[1] ""
 
 msgid "Play selected movies"
 msgstr "播放所选影片"
@@ -14823,6 +14928,9 @@ msgstr "播放时间："
 
 msgid "Playback changed. Select the movie again before deleting it."
 msgstr "播放内容已变更。请重新选择影片后再删除。"
+
+msgid "Playback status and markers"
+msgstr ""
 
 msgid "Playback, Recording & Time Shift"
 msgstr "播放 / 录制 / 时移"
@@ -15467,8 +15575,8 @@ msgstr "预览菜单"
 msgid "Preview offset (seconds)"
 msgstr "预览偏移（秒）"
 
-msgid "Preview series filenames from the movie database"
-msgstr "从影片数据库预览剧集文件名"
+msgid "Preview series filenames"
+msgstr ""
 
 msgid "Preview starting point"
 msgstr "预览起点"
@@ -15550,8 +15658,10 @@ msgid "Processing"
 msgstr "处理中"
 
 #, python-format
-msgid "Processing %d movies in the background"
-msgstr "正在后台处理 %d 部影片"
+msgid "Processing %d movie in the background"
+msgid_plural "Processing %d movies in the background"
+msgstr[0] ""
+msgstr[1] ""
 
 msgid "Processor information"
 msgstr "处理器信息"
@@ -15927,6 +16037,7 @@ msgstr "广播机构定义的分级 - %d"
 msgid "Rating undefined"
 msgstr "评级未定义"
 
+#. TRANSLATORS: %s is the rating from the movie database, for example 7.5.
 #, python-format
 msgid "Rating: %s"
 msgstr "评分： %s"
@@ -16344,7 +16455,7 @@ msgid "Reload the skin without restarting the GUI when switching skins."
 msgstr "切换皮肤时，无需重启用户界面即可重载皮肤。"
 
 msgid "Reload view"
-msgstr ""
+msgstr "重新加载视图"
 
 msgid "Reloading EPG Cache..."
 msgstr "正在重新载入 EPG 缓存..."
@@ -16503,8 +16614,8 @@ msgstr "删除所有定时器数据"
 msgid "Remove all user interface data"
 msgstr "删除所有用户界面数据"
 
-msgid "Remove chapter markers (keep cuts and resume position)"
-msgstr "移除章节标记（保留剪切点和续播位置）"
+msgid "Remove chapter markers"
+msgstr ""
 
 msgid "Remove completed timers after"
 msgstr "多久后移除已结束的定时器"
@@ -16570,8 +16681,10 @@ msgid "Rename"
 msgstr "重命名"
 
 #, python-format
-msgid "Rename %(count)d movies with their companion files? %(skipped)d unchanged or incomplete entries were skipped."
-msgstr "要重命名 %(count)d 部影片及其关联文件吗？已跳过 %(skipped)d 个未更改或不完整的条目。"
+msgid "Rename %d movie with its companion files?"
+msgid_plural "Rename %d movies with their companion files?"
+msgstr[0] ""
+msgstr[1] ""
 
 msgid "Rename Directory"
 msgstr "重命名目录"
@@ -16590,6 +16703,9 @@ msgstr "重命名目录/文件"
 
 msgid "Rename failed!"
 msgstr "重命名失败！"
+
+msgid "Rename folder"
+msgstr ""
 
 msgid "Rename movie file and companion files"
 msgstr "重命名影片文件及关联文件"
@@ -16787,9 +16903,6 @@ msgstr "重置网络配置"
 
 msgid "Reset persistent PIN code"
 msgstr "重置永久 PIN 码"
-
-msgid "Reset playback position"
-msgstr "重置播放位置"
 
 msgid "Reset sort order"
 msgstr "重置排列顺序"
@@ -17181,6 +17294,7 @@ msgstr "SCR正时调整，与 SCR 插座一起使用，并使用一根电缆操�
 msgid "SD"
 msgstr "标清"
 
+#. TRANSLATORS: %s is the slot number, the second %s the optional device name.
 #, python-format
 msgid "SDcard slot %s%s"
 msgstr "SD 卡槽位置 %s%s"
@@ -17390,6 +17504,9 @@ msgstr "退出时保存右侧目录"
 msgid "Save settings and EPG data."
 msgstr "保存设置和 EPG 数据。"
 
+msgid "Save sorting for this folder"
+msgstr ""
+
 msgid "Save the commands and output to the log file?"
 msgstr "是否将命令和输出保存到日志文件？"
 
@@ -17464,6 +17581,7 @@ msgstr "扫描"
 msgid "Scan "
 msgstr "扫描 "
 
+#. TRANSLATORS: %s is a modulation, for example QAM16.
 #, python-format
 msgid "Scan %s"
 msgstr "扫描 %s"
@@ -17606,8 +17724,8 @@ msgstr "科幻小说/魔幻/惊险"
 msgid "Scope"
 msgstr "作用域"
 
-msgid "Screen layout"
-msgstr "屏幕布局"
+msgid "Screen layout for this list"
+msgstr ""
 
 msgid "Screen saver mode"
 msgstr "屏幕保护程序模式"
@@ -17681,6 +17799,7 @@ msgstr "正在搜索本地镜像，请稍候..."
 msgid "Searching west ..."
 msgstr "正在搜索西面..."
 
+#. TRANSLATORS: %(season)s is the season number and %(episode)s the episode number.
 #, python-format
 msgid "Season %(season)s · Episode %(episode)s"
 msgstr "第 %(season)s 季 · 第 %(episode)s 集"
@@ -18283,8 +18402,10 @@ msgid "Select default File Commander directory:"
 msgstr "选择文件指挥官默认的目录："
 
 #, python-format
-msgid "Select destination for %d movies"
-msgstr "为 %d 部影片选择目标位置"
+msgid "Select destination for %d movie"
+msgid_plural "Select destination for %d movies"
+msgstr[0] ""
+msgstr[1] ""
 
 msgid "Select destination for:"
 msgstr "选择目的地为："
@@ -20887,6 +21008,7 @@ msgstr "'%s'按钮跳过时间"
 msgid "Skip time for '%s'/'%s' buttons"
 msgstr "%s'/'%s'按钮跳过时间"
 
+#. TRANSLATORS: Both %s are the number key 1 to 9. "%s0%%" becomes 10% to 90% and "%s%%" adds 1% to 9%.
 #, python-format
 msgid "Skip to %s0%% position (Add %s%% on second press)"
 msgstr "跳转至 %s0%% 位置（第二次按下追加 %s%%）"
@@ -20999,10 +21121,12 @@ msgstr "插槽 %s: %s （当前镜像）"
 msgid "Slot %s: %s as USB Recovery"
 msgstr "插槽 %s: %s 作为 USB 恢复"
 
+#. TRANSLATORS: %s is the slot number and the second %s the slot type such as eMMC or USB.
 #, python-format
 msgid "Slot '%s' %s"
 msgstr "插槽“%s”%s"
 
+#. TRANSLATORS: Slot number, slot type, image name and an optional marker for the current image.
 #, python-format
 msgid "Slot '%s' %s: %s%s"
 msgstr "插槽“%s”%s：%s%s"
@@ -22061,7 +22185,7 @@ msgid "Switch off the TV to correct input"
 msgstr "关闭电视以纠正输入"
 
 msgid "Switch the fan on at"
-msgstr ""
+msgstr "开启风扇于"
 
 msgid "Switch to 720p video"
 msgstr "切换到 720p 视频"
@@ -22258,6 +22382,9 @@ msgstr "宣传语"
 msgid "Tags"
 msgstr "标签"
 
+msgid "Tags can only be edited for recordings with a .meta file."
+msgstr ""
+
 msgid "Tahitian"
 msgstr "塔希提语"
 
@@ -22394,9 +22521,6 @@ msgstr "临时挂载为 %s"
 
 msgid "Temporary directory"
 msgstr "临时目录"
-
-msgid "Temporary layout and sorting"
-msgstr "临时布局和排序"
 
 msgid "Tennis"
 msgstr "网球"
@@ -22712,7 +22836,7 @@ msgstr ""
 
 #, python-format
 msgid "The fan switches on when the SoC or the RAM reaches this temperature and off again %d °C below it."
-msgstr ""
+msgstr "当 SoC 或 RAM 达到此温度时风扇开启，并在低于此温度 %d °C 时再次关闭。"
 
 #, python-format
 msgid "The file '%s' has been changed. Do you want to discard the changes?"
@@ -22792,6 +22916,7 @@ msgstr "该影片当前正在录制中。"
 msgid "The movie or its playback position changed since the maintenance scan. Scan again."
 msgstr "自维护扫描以来，影片或其播放位置已发生变更。请重新扫描。"
 
+#. TRANSLATORS: %s is a comma separated list of file paths.
 #, python-format
 msgid "The operation failed. Some files remain at the destination: %s"
 msgstr "操作失败。部分文件仍留在目标位置：%s"
@@ -22823,6 +22948,10 @@ msgstr "频道图标存储设备只读或已满。"
 
 msgid "The play queue is empty"
 msgstr "播放队列为空"
+
+#, python-format
+msgid "The playlist '%s' already exists. Do you want to replace it?"
+msgstr ""
 
 msgid "The playlist contains too many movies."
 msgstr "播放列表包含的影片过多。"
@@ -22902,8 +23031,15 @@ msgstr "所选设备不是受支持的可移动块设备。"
 msgid "The selected device is too small. At least 3 GB is required."
 msgstr "所选设备容量太小。至少需要 2561 MiB。"
 
+#. TRANSLATORS: %(count)d is the number of movies being recorded and %(total)d the number of selected movies.
+msgid "The selected movie is being recorded."
+msgstr ""
+
 msgid "The selected storage device is no longer available."
 msgstr "所选存储设备不再可用。"
+
+msgid "The selection has changed. Please open the menu again."
+msgstr ""
 
 msgid "The service list is reloaded."
 msgstr "频道列表被重新加载。"
@@ -24389,6 +24525,9 @@ msgstr "无限制"
 msgid "Unmark As Dedicated 3D Service"
 msgstr "取消标记为专用 3D 频道"
 
+msgid "Unmark movie"
+msgstr ""
+
 msgid "Unmount"
 msgstr "卸载"
 
@@ -24462,14 +24601,14 @@ msgstr "更新失败！"
 msgid "Update finished!"
 msgstr "更新完成！"
 
-msgid "Update folder movie counts and sizes"
-msgstr "更新文件夹的影片数量和大小"
+msgid "Update folder statistics"
+msgstr ""
+
+msgid "Update latest recordings"
+msgstr ""
 
 msgid "Update movie folder snapshot"
 msgstr "更新影片文件夹快照"
-
-msgid "Update movie folder snapshot / latest recordings"
-msgstr "更新影片文件夹快照 / 最新录制"
 
 msgid "Update outdated bouquet entries"
 msgstr "更新过时的频道分组条目"
@@ -25127,6 +25266,7 @@ msgstr "视频剪辑"
 msgid "Video clipping setup"
 msgstr "视频剪辑设置"
 
+#. TRANSLATORS: Width x height, "i" or "p" for interlaced or progressive and the frame rate.
 #, python-format
 msgid "Video content: %ix%i%s %iHz"
 msgstr "视频内容： %ix%i%s %iHz"
@@ -26536,6 +26676,7 @@ msgstr "已禁用"
 msgid "eMMC"
 msgstr "eMMC"
 
+#. TRANSLATORS: %s is the slot number, the second %s the optional device name.
 #, python-format
 msgid "eMMC slot %s%s"
 msgstr "eMMC 槽位 %s%s"
@@ -27018,6 +27159,105 @@ msgstr "是（保留订阅源）"
 
 msgid "®"
 msgstr "®"
+
+#, python-format
+#~ msgid "Page %(page)d · %(count)d entries"
+#~ msgstr "第 %(page)d 页 · 共 %(count)d 项"
+
+#, python-format
+#~ msgid "%d movies"
+#~ msgstr "%d 部影片"
+
+#, python-format
+#~ msgid "%d of %d selected movies are being recorded."
+#~ msgstr "%d 部（共 %d 部）所选影片正在录制中。"
+
+#, python-format
+#~ msgid "Apply '%(action)s' to %(count)d selected movies?"
+#~ msgstr "要对所选 %(count)d 部影片执行“%(action)s”吗？"
+
+#~ msgid "Chapter markers and playback position"
+#~ msgstr "章节标记和播放位置"
+
+#, python-format
+#~ msgid "Completed: %(done)d of %(total)d movies"
+#~ msgstr "已完成：%(done)d/%(total)d 部影片"
+
+#, python-format
+#~ msgid "Edit play queue (%d movies)"
+#~ msgstr "编辑播放队列（%d 部影片）"
+
+#~ msgid "List or grid style"
+#~ msgstr "列表或网格样式"
+
+#, python-format
+#~ msgid "Maintenance scan finished: %d candidates. Review them from Movie maintenance in the context menu."
+#~ msgstr "维护扫描完成：共 %d 个候选项目。可在上下文菜单的“影片维护”中查看。"
+
+#~ msgid "Mark as unwatched"
+#~ msgstr "标记为未观看"
+
+#~ msgid "Mark selected movies as unwatched"
+#~ msgstr "标记所选影片为未观看"
+
+#~ msgid "Mark selected movies as watched"
+#~ msgstr "标记所选影片为已观看"
+
+#, python-format
+#~ msgid "Move %d selected movies and their companion files to the trashcan?"
+#~ msgstr "要将 %d 部所选影片及其关联文件移入回收站吗？"
+
+#, python-format
+#~ msgid "Move %d selected watched movies and their companion files to the trashcan?"
+#~ msgstr "要将 %d 部所选已观看影片及其关联文件移入回收站吗？"
+
+#~ msgid "Movie play queue"
+#~ msgstr "影片播放队列"
+
+#, python-format
+#~ msgid "Permanently delete %d selected movies and their companion files?"
+#~ msgstr "要永久删除 %d 部所选影片及其关联文件吗？"
+
+#, python-format
+#~ msgid "Permanently delete %d selected orphaned companion files?"
+#~ msgstr "要永久删除 %d 个所选孤立关联文件吗？"
+
+#, python-format
+#~ msgid "Play queue: %d movies (maximum 1024)"
+#~ msgstr "播放队列：%d 部影片（最多 1024 部）"
+
+#~ msgid "Preview series filenames from the movie database"
+#~ msgstr "从影片数据库预览剧集文件名"
+
+#, python-format
+#~ msgid "Processing %d movies in the background"
+#~ msgstr "正在后台处理 %d 部影片"
+
+#~ msgid "Remove chapter markers (keep cuts and resume position)"
+#~ msgstr "移除章节标记（保留剪切点和续播位置）"
+
+#, python-format
+#~ msgid "Rename %(count)d movies with their companion files? %(skipped)d unchanged or incomplete entries were skipped."
+#~ msgstr "要重命名 %(count)d 部影片及其关联文件吗？已跳过 %(skipped)d 个未更改或不完整的条目。"
+
+#~ msgid "Reset playback position"
+#~ msgstr "重置播放位置"
+
+#~ msgid "Screen layout"
+#~ msgstr "屏幕布局"
+
+#, python-format
+#~ msgid "Select destination for %d movies"
+#~ msgstr "为 %d 部影片选择目标位置"
+
+#~ msgid "Temporary layout and sorting"
+#~ msgstr "临时布局和排序"
+
+#~ msgid "Update folder movie counts and sizes"
+#~ msgstr "更新文件夹的影片数量和大小"
+
+#~ msgid "Update movie folder snapshot / latest recordings"
+#~ msgstr "更新影片文件夹快照 / 最新录制"
 
 #, python-format
 #~ msgid "%d movies selected"
