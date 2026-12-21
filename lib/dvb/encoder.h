@@ -38,6 +38,7 @@ class eEncoder
 #ifdef GTX_DVB_AV
 					backend_gtx,
 #endif
+					backend_sunxi_h6,
 				};
 
 				EncoderContext(eNavigation *navigation_instance_normal_in, eNavigation *navigation_instance_alternative_in)
