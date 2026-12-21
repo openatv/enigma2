@@ -623,12 +623,13 @@ int eDVBTSTools::getNextAccessPointFromStructure(pts_t &ts, off_t &offset, const
 	pts_t last_raw = -1;
 	bool more = true;
 	/* one pass over at most 10000 entries, about 20 s of 60 fps video */
-	for (int n = 0; n < 10000 && more && after < needed_after; ++n)
+	int scanned = 0;
+	while (scanned < 10000 && more && after < needed_after)
 	{
+		++scanned;
 		unsigned int data = (unsigned int)entry;
-		pts_t raw = entry >> 31;
 		/* MPEG-2 sequence header, H.264 I-frame AUD, H.265 I-frame AUD or IRAP, with a PTS */
-		if ((entry & 0x1000000ULL) && raw != 0 && raw != last_raw &&
+		if (pts_t raw = entry >> 31; (entry & 0x1000000ULL) && raw != 0 && raw != last_raw &&
 		    ((data & 0xFF) == 0xB3 || (data & 0xE0FF) == 0x0009 || (data & 0xE07E) == 0x0046 || isHEVCIrapStructureEntry(data)))
 		{
 			pts_t ap_pts = raw;
