@@ -609,49 +609,41 @@ int eDVBTSTools::getNextAccessPointFromStructure(pts_t &ts, off_t &offset, const
 	if (direction == 0 || m_streaminfo.hasAccessPoints() || !m_streaminfo.hasStructure())
 		return -1;
 
-	pts_t estimate_pts = start;
-	off_t estimate;
-	if (getOffset(estimate, estimate_pts, 0))
+	/* GOPs are a few seconds at most, an access point further away means the structure data has a gap */
+	const pts_t max_distance = 10 * 90000LL * ((direction < 0) ? -direction : direction);
+	const int needed_after = (direction > 0) ? direction : 1;
+	pts_t from = (start > max_distance) ? start - max_distance : 0;
+	off_t pos;
+	unsigned long long entry;
+	if (getOffset(pos, from, 0) || m_streaminfo.getStructureEntryFirst(pos, entry) != 0)
 		return -1;
 
-	const int needed_before = (direction < 0) ? 1 - direction : 1;
-	const int needed_after = (direction > 0) ? direction : 1;
 	std::vector<std::pair<off_t, pts_t> > aps;
-
-	/* getOffset() is only an estimate here, so start a few MB before it */
-	for (off_t window = 4 * 1024 * 1024; window <= 64 * 1024 * 1024; window *= 4)
+	int after = 0;
+	pts_t last_raw = -1;
+	bool more = true;
+	/* one pass over at most 10000 entries, about 20 s of 60 fps video */
+	for (int n = 0; n < 10000 && more && after < needed_after; ++n)
 	{
-		aps.clear();
-		int before = 0;
-		int after = 0;
-		pts_t last_raw = -1;
-		off_t pos = (estimate > window) ? estimate - window : 0;
-		unsigned long long entry;
-		if (m_streaminfo.getStructureEntryFirst(pos, entry) != 0)
-			return -1;
-		for (int n = 0; n < 1000000; ++n)
+		unsigned int data = (unsigned int)entry;
+		pts_t raw = entry >> 31;
+		/* MPEG-2 sequence header, H.264 I-frame AUD, H.265 I-frame AUD or IRAP, with a PTS */
+		if ((entry & 0x1000000ULL) && raw != 0 && raw != last_raw &&
+		    ((data & 0xFF) == 0xB3 || (data & 0xE0FF) == 0x0009 || (data & 0xE07E) == 0x0046 || isHEVCIrapStructureEntry(data)))
 		{
-			unsigned int data = (unsigned int)entry;
-			pts_t raw = entry >> 31;
-			/* MPEG-2 sequence header, H.264 I-frame AUD, H.265 I-frame AUD or IRAP, with a PTS */
-			if ((entry & 0x1000000ULL) && raw != 0 && raw != last_raw &&
-			    ((data & 0xFF) == 0xB3 || (data & 0xE0FF) == 0x0009 || (data & 0xE07E) == 0x0046 || isHEVCIrapStructureEntry(data)))
+			pts_t ap_pts = raw;
+			last_raw = raw;
+			bool valid = fixupPTS(pos, ap_pts) == 0;
+			if (valid && ap_pts > start + max_distance)
+				more = false;
+			if (valid && ap_pts >= start - max_distance && ap_pts <= start + max_distance)
 			{
-				pts_t ap_pts = last_raw = raw;
-				if (fixupPTS(pos, ap_pts) == 0)
-				{
-					aps.push_back(std::make_pair(pos, ap_pts));
-					if (ap_pts <= start)
-						++before;
-					else if (++after >= needed_after)
-						break;
-				}
+				aps.push_back(std::make_pair(pos, ap_pts));
+				if (ap_pts > start)
+					++after;
 			}
-			if (m_streaminfo.getStructureEntryNext(pos, entry, 1) != 0)
-				break;
 		}
-		if (before >= needed_before || estimate <= window)
-			break;
+		more = more && m_streaminfo.getStructureEntryNext(pos, entry, 1) == 0;
 	}
 
 	int i = -1;
