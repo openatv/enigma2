@@ -145,7 +145,7 @@ class MovieListSettings:
 		count, size = cached[:2]
 		parts = []
 		if mode in ("count", "both", "all"):
-			parts.append(_("%d movies") % count)
+			parts.append(ngettext("%d movie", "%d movies", count) % count)
 		if mode in ("size", "both", "all"):
 			parts.append(NumberScaler().scale(size, style="Iec", maxNumLen=3, decimals=1))
 		if mode in ("new", "all"):
