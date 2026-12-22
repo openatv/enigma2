@@ -739,19 +739,22 @@ class ChannelSelectionBase(Screen):
 				ref = serviceRefAppendPath(self.service_types_ref, " FROM SATELLITES ORDER BY satellitePosition")
 				if self.isBasePathEqual(ref):
 					self.showSatellites()
+					start = self.getCurrentSelection()
 				else:
-					self.pathUp()
-				start = self.getCurrentSelection()
-				if direction < 0:
-					self.servicelist.goLineUp()
-				else:
-					self.servicelist.goLineDown()
-				ref = self.getCurrentSelection()
+					start = self.pathUp()
+				ref = None
+				if not (start and start.flags & eServiceReference.isInvisible):  # An invisible bouquet is not in the list, so it is not selected now.
+					if direction < 0:
+						self.servicelist.goLineUp()
+					else:
+						self.servicelist.goLineDown()
+					ref = self.getCurrentSelection()
 				if start and not (ref and ref.flags & eServiceReference.isDirectory and not ref.flags & eServiceReference.isGroup):
 					# Inside a bouquet the neighbours of a sub-bouquet are mostly services, so go to the next sub-bouquet.
-					self.setCurrentSelection(self.getNextSubBouquet(start, direction))
-					ref = self.getCurrentSelection()
-				self.enterPath(ref)
+					ref = self.getNextSubBouquet(start, direction)
+					self.setCurrentSelection(ref)
+				if ref and ref.flags & (eServiceReference.isDirectory | eServiceReference.isGroup):  # Never enter a service.
+					self.enterPath(ref)
 				prev = None
 				root = self.getRoot()
 				for path in self.history:
@@ -762,8 +765,9 @@ class ChannelSelectionBase(Screen):
 
 	def getNextSubBouquet(self, ref, direction):
 		# Search the content instead of moving the selection line by line, each move updates the whole screen.
+		# The list does not show invisible bouquets, so only ref itself can be one of them.
 		serviceList = eServiceCenter.getInstance().list(self.getRoot())
-		subBouquets = [x for x in (serviceList and serviceList.getContent("R")) or [] if x.flags & eServiceReference.isDirectory and not x.flags & eServiceReference.isGroup]
+		subBouquets = [x for x in (serviceList and serviceList.getContent("R")) or [] if x.flags & eServiceReference.isDirectory and not x.flags & eServiceReference.isGroup and (x == ref or not x.flags & eServiceReference.isInvisible)]
 		if ref in subBouquets:
 			return subBouquets[(subBouquets.index(ref) + (-1 if direction < 0 else 1)) % len(subBouquets)]
 		return ref
