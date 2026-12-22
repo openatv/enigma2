@@ -4,6 +4,7 @@
 #ifndef SWIG
 #include <lib/dvb/idvb.h>
 #include <lib/dvb/frontend.h>
+#include <lib/base/elock.h>
 #include <lib/base/eptrlist.h>
 #include <set>
 #include <vector>
@@ -164,6 +165,19 @@ private:
 	RESULT writeServicelist(const std::string &filename);
 	std::map<eServiceReferenceDVB, LCNData> m_lcnmap;
 	bool m_debug;
+#ifndef SWIG
+	/* The keys of m_services ordered by sid, tsid and onid, services with the same triplet in
+	   the order of m_services. Every parsed EPG event with a CRID looks up its service by
+	   triplet, which is too often to walk through all services each time.
+	   The index is built on first use. Services are added with insertService() only, anything that
+	   removes services has to hold m_triplet_index_lock and to reset m_triplet_index_valid. */
+	typedef std::vector<const eServiceReferenceDVB*> tripletIndex;
+	tripletIndex m_triplet_index;
+	bool m_triplet_index_valid;
+	eSingleLock m_triplet_index_lock;
+	tripletIndex::const_iterator findTriplet(int tsid, int onid, int sid); // needs m_triplet_index_lock
+	void insertService(const eServiceReferenceDVB &ref, eDVBService *service);
+#endif
 public:
 // iDVBChannelList
 	RESULT removeFlags(unsigned int flagmask, int dvb_namespace=-1, int tsid=-1, int onid=-1, unsigned int orb_pos=0xFFFFFFFF);

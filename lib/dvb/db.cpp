@@ -1,3 +1,4 @@
+#include <algorithm>
 #include <array>
 #include <utility>
 #include <errno.h>
@@ -471,7 +472,11 @@ DEFINE_REF(eDVBDB);
 
 void eDVBDB::reloadServicelist()
 {
-	m_services.clear();
+	{
+		eSingleLocker lock(m_triplet_index_lock);
+		m_triplet_index_valid = false;
+		m_services.clear();
+	}
 	loadServicelist(eEnv::resolve("${sysconfdir}/enigma2/lamedb").c_str());
 }
 
@@ -1687,7 +1692,7 @@ int eDVBDB::renumberBouquet(eBouquet &bouquet, int startChannelNum)
 eDVBDB *eDVBDB::instance;
 
 eDVBDB::eDVBDB()
-	: m_load_unlinked_userbouquets(true), m_max_number(0)
+	: m_load_unlinked_userbouquets(true), m_max_number(0), m_triplet_index_valid(false)
 {
 	instance = this;
 	m_numbering_mode = eSimpleConfig::getInt("config.usage.numberMode", 0);
@@ -2353,6 +2358,8 @@ RESULT eDVBDB::removeService(const eServiceReference &ref)
 		std::map<eServiceReferenceDVB, ePtr<eDVBService> >::iterator it(m_services.find(service));
 		if (it != m_services.end())
 		{
+			eSingleLocker lock(m_triplet_index_lock);
+			m_triplet_index_valid = false;
 			m_services.erase(it);
 			return 0;
 		}
@@ -2419,6 +2426,8 @@ RESULT eDVBDB::removeServices(eDVBChannelID chid, unsigned int orbpos)
 	}
 	if (!removed_chids.empty())
 	{
+		eSingleLocker lock(m_triplet_index_lock);
+		m_triplet_index_valid = false;
 		std::map<eServiceReferenceDVB, ePtr<eDVBService> >::iterator service(m_services.begin());
 		while(service != m_services.end())
 		{
@@ -2458,6 +2467,8 @@ RESULT eDVBDB::removeServices(iDVBFrontendParameters *feparm)
 	}
 	if (!removed_chids.empty())
 	{
+		eSingleLocker lock(m_triplet_index_lock);
+		m_triplet_index_valid = false;
 		std::map<eServiceReferenceDVB, ePtr<eDVBService> >::iterator service(m_services.begin());
 		while(service != m_services.end())
 		{
@@ -2931,7 +2942,7 @@ RESULT eDVBDB::addService(const eServiceReferenceDVB &serviceref, eDVBService *s
 {
 	std::map<eServiceReferenceDVB, ePtr<eDVBService> >::iterator it(m_services.find(serviceref));
 	if (it == m_services.end())
-		m_services.insert(std::pair<eServiceReferenceDVB, ePtr<eDVBService> >(serviceref, service));
+		insertService(serviceref, service);
 	return 0;
 }
 
@@ -2939,7 +2950,7 @@ RESULT eDVBDB::addOrUpdateService(const eServiceReferenceDVB &serviceref, eDVBSe
 {
 	std::map<eServiceReferenceDVB, ePtr<eDVBService> >::iterator it(m_services.find(serviceref));
 	if (it == m_services.end())
-		m_services.insert(std::pair<eServiceReferenceDVB, ePtr<eDVBService> >(serviceref, service));
+		insertService(serviceref, service);
 	else
 		it->second = service;
 	return 0;
@@ -3007,51 +3018,63 @@ RESULT eDVBDB::startQuery(ePtr<iDVBChannelListQuery> &query, eDVBChannelQuery *q
 	return 0;
 }
 
+static std::array<int, 3> getTriplet(const eServiceReferenceDVB &ref)
+{
+	return {ref.getServiceID().get(), ref.getTransportStreamID().get(), ref.getOriginalNetworkID().get()};
+}
+
+void eDVBDB::insertService(const eServiceReferenceDVB &ref, eDVBService *service)
+{
+	eSingleLocker lock(m_triplet_index_lock);
+	const eServiceReferenceDVB *key = &m_services.insert(std::pair<eServiceReferenceDVB, ePtr<eDVBService> >(ref, service)).first->first;
+	if (m_triplet_index_valid)
+		m_triplet_index.insert(std::upper_bound(m_triplet_index.begin(), m_triplet_index.end(), key,
+			[](const eServiceReferenceDVB *a, const eServiceReferenceDVB *b)
+			{
+				const auto triplet_a = getTriplet(*a), triplet_b = getTriplet(*b);
+				return triplet_a < triplet_b || (triplet_a == triplet_b && *a < *b);
+			}), key);
+}
+
+eDVBDB::tripletIndex::const_iterator eDVBDB::findTriplet(int tsid, int onid, int sid)
+{
+	if (!m_triplet_index_valid)
+	{
+		m_triplet_index.clear();
+		m_triplet_index.reserve(m_services.size());
+		for (const auto &entry : m_services)
+			m_triplet_index.push_back(&entry.first);
+		std::stable_sort(m_triplet_index.begin(), m_triplet_index.end(),
+			[](const eServiceReferenceDVB *a, const eServiceReferenceDVB *b) { return getTriplet(*a) < getTriplet(*b); });
+		m_triplet_index_valid = true;
+	}
+	const std::array<int, 3> triplet = {sid, tsid, onid};
+	return std::lower_bound(m_triplet_index.begin(), m_triplet_index.end(), triplet,
+		[](const eServiceReferenceDVB *a, const std::array<int, 3> &b) { return getTriplet(*a) < b; });
+}
+
 bool eDVBDB::isValidService(int tsid, int onid, int sid)
 {
-	eServiceID Sid(sid);
-	eTransportStreamID Tsid(tsid);
-	eOriginalNetworkID Onid(onid);
-	for (std::map<eServiceReferenceDVB, ePtr<eDVBService> >::iterator sit(m_services.begin());
-		sit != m_services.end(); ++sit)
-	{
-		if (sit->first.getTransportStreamID() == Tsid &&
-			sit->first.getOriginalNetworkID() == Onid &&
-			sit->first.getServiceID() == Sid)
-			return true;
-	}
-	return false;
+	eSingleLocker lock(m_triplet_index_lock);
+	auto it = findTriplet(tsid, onid, sid);
+	return it != m_triplet_index.end() && getTriplet(**it) == std::array<int, 3>{sid, tsid, onid};
 }
 
 eServiceReference eDVBDB::searchReference(int tsid, int onid, int sid)
 {
-	eServiceID Sid(sid);
-	eTransportStreamID Tsid(tsid);
-	eOriginalNetworkID Onid(onid);
-	for (std::map<eServiceReferenceDVB, ePtr<eDVBService> >::iterator sit(m_services.begin());
-		sit != m_services.end(); ++sit)
-	{
-		if (sit->first.getTransportStreamID() == Tsid &&
-			sit->first.getOriginalNetworkID() == Onid &&
-			sit->first.getServiceID() == Sid)
-			return sit->first;
-	}
+	eSingleLocker lock(m_triplet_index_lock);
+	auto it = findTriplet(tsid, onid, sid);
+	if (it != m_triplet_index.end() && getTriplet(**it) == std::array<int, 3>{sid, tsid, onid})
+		return **it;
 	return eServiceReference();
 }
 
 void eDVBDB::searchAllReferences(std::vector<eServiceReference> &result, int tsid, int onid, int sid)
 {
-	eServiceID Sid(sid);
-	eTransportStreamID Tsid(tsid);
-	eOriginalNetworkID Onid(onid);
-	for (std::map<eServiceReferenceDVB, ePtr<eDVBService> >::iterator sit(m_services.begin());
-		sit != m_services.end(); ++sit)
-	{
-		if (sit->first.getTransportStreamID() == Tsid &&
-			sit->first.getOriginalNetworkID() == Onid &&
-			sit->first.getServiceID() == Sid)
-			result.push_back(sit->first);
-	}
+	eSingleLocker lock(m_triplet_index_lock);
+	const std::array<int, 3> triplet = {sid, tsid, onid};
+	for (auto it = findTriplet(tsid, onid, sid); it != m_triplet_index.end() && getTriplet(**it) == triplet; ++it)
+		result.push_back(**it);
 }
 
 PyObject *eDVBDB::getAllServicesRaw(int type)
