@@ -9,8 +9,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: OpenATV Enigma2 Official Greek Translation\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-19 20:45+0000\n"
-"PO-Revision-Date: 2026-12-14 13:45+0000\n"
+"POT-Creation-Date: 2026-12-21 11:43+0000\n"
+"PO-Revision-Date: 2026-12-21 01:27+0000\n"
 "Last-Translator: MCelliotG <mcelliotg@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Greek <https://hosted.weblate.org/projects/openatv/enigma2-7-0-po/el/>\n"
 "Language: el\n"
@@ -104,6 +104,13 @@ msgid "# = Reboot required if this item is changed."
 msgstr "# = Απαιτείται επανεκκίνηση αν αυτό το στοιχείο αλλάξει."
 
 #, python-format
+msgid "%(count)d of %(total)d selected movies is being recorded."
+msgid_plural "%(count)d of %(total)d selected movies are being recorded."
+msgstr[0] ""
+msgstr[1] ""
+
+#. TRANSLATORS: Virtual folder title, %(title)s is the folder name and %(count)d the number of movies.
+#, python-format
 msgid "%(title)s (%(count)d)"
 msgstr "%(title)s (%(count)d)"
 
@@ -128,14 +135,17 @@ msgid_plural "%.2f Seconds"
 msgstr[0] "%.2f δευτερόλεπτο"
 msgstr[1] "%.2f δευτερόλεπτα"
 
+#. TRANSLATORS: Short date, the numbers are day and month.
 #, python-format
 msgid "%02d.%02d."
 msgstr "%02d.%02d."
 
+#. TRANSLATORS: Date, the numbers are day, month and year.
 #, python-format
 msgid "%02d.%02d.%d"
 msgstr "%02d.%02d.%d"
 
+#. TRANSLATORS: Time, the numbers are hours and minutes.
 #, python-format
 msgid "%02d:%02d"
 msgstr "%02d:%02d"
@@ -161,12 +171,14 @@ msgstr "%A %d %B"
 msgid "%H:%M"
 msgstr "%H:%M"
 
+#. TRANSLATORS: This is a strftime date format, translate it to the local date order.
 msgid "%Y-%m-%d"
 msgstr "%Y-%m-%d"
 
 msgid "%a"
 msgstr "%a"
 
+#. TRANSLATORS: This is a strftime format: short weekday and day of the month.
 msgid "%a %d"
 msgstr "%a %d"
 
@@ -176,6 +188,7 @@ msgstr "%a %d %B"
 msgid "%a %d %b"
 msgstr "%a %d %b"
 
+#. TRANSLATORS: Margin before, event duration and margin after the event in minutes.
 #, python-format
 msgid "%d + %d + %d Minute"
 msgid_plural "%d + %d + %d Minutes"
@@ -316,19 +329,22 @@ msgstr "%d kB"
 msgid "%d min"
 msgstr "%d λεπτά"
 
+#. TRANSLATORS: %d is the number of minutes recorded so far of a running recording.
 #, python-format
 msgid "%d min recorded"
 msgstr "έχουν εγγραφεί %d λεπτα"
 
 #, python-format
-msgid "%d movie selected"
-msgid_plural "%d movies selected"
+msgid "%d movie"
+msgid_plural "%d movies"
 msgstr[0] ""
 msgstr[1] ""
 
 #, python-format
-msgid "%d movies"
-msgstr "%d ταινίες"
+msgid "%d movie selected"
+msgid_plural "%d movies selected"
+msgstr[0] "%d ταινία έχει επιλεγεί"
+msgstr[1] "%d ταινίες έχουν επιλεγεί"
 
 #, python-format
 msgid "%d ms"
@@ -340,6 +356,7 @@ msgid_plural "%d networks found."
 msgstr[0] "βρέθηκε %d δίκτυο."
 msgstr[1] "βρέθηκαν %d δίκτυα."
 
+#. TRANSLATORS: %d is the number of new recordings in the folder, shown in the folder row.
 #, python-format
 msgid "%d new"
 msgstr "%d νέα"
@@ -355,10 +372,6 @@ msgstr "%d από %d κανάλια περιείχαν ένα μπουκέτο D
 #, python-format
 msgid "%d of %d feeds completed"
 msgstr "%d από %d πηγές ολοκληρώθηκαν"
-
-#, python-format
-msgid "%d of %d selected movies are being recorded."
-msgstr "%d of %d επιλεγμένες ταινίες βρίσκονται σε εγγραφή."
 
 #, python-format
 msgid "%d package found."
@@ -475,6 +488,12 @@ msgid "%d times"
 msgstr "%d φορές"
 
 #, python-format
+msgid "%d unchanged or incomplete entry was skipped."
+msgid_plural "%d unchanged or incomplete entries were skipped."
+msgstr[0] ""
+msgstr[1] ""
+
+#, python-format
 msgid "%d.%03d GB"
 msgstr "%d.%03d GB"
 
@@ -484,6 +503,7 @@ msgstr "%d.%B %Y"
 msgid "%e/%m, %-H:%M"
 msgstr "%e/%m, %-H:%M"
 
+#. TRANSLATORS: Short date of the past week, %s is the weekday followed by day and month numbers.
 #, python-format
 msgid "%s %02d.%02d."
 msgstr "%s %02d.%02d."
@@ -508,6 +528,7 @@ msgstr "%s %s ποντίκι υπερύθρων"
 msgid "%s %s remote control (native)"
 msgstr "%s %s τηλεχειριστήριο (αυθεντικό)"
 
+#. TRANSLATORS: File size, the first %s is the number and the second %s the unit prefix such as "M" or "G".
 #, python-format
 msgid "%s %sB"
 msgstr "%s %sB"
@@ -522,7 +543,7 @@ msgstr "%s (μοτέρ)"
 
 #, python-format
 msgid "%s (second attempt)"
-msgstr ""
+msgstr "%s (δεύτερη προσπάθεια)"
 
 #, python-format
 msgid "%s - Setup"
@@ -599,6 +620,7 @@ msgstr "Το %s είναι προς το παρόν σταματημένο ή μ
 msgid "%s is no longer used. Should it be deleted?"
 msgstr "Ο δορυφόρος %s δεν χρησιμοποιείται πλέον. Να γίνει διαγραφή του;"
 
+#. TRANSLATORS: %s is the name of a remote control button, "long" means a long key press.
 #, python-format
 msgid "%s long"
 msgstr "%s παρατεταμένο"
@@ -618,6 +640,7 @@ msgstr "%s έκδοση"
 msgid "%s webif disabled"
 msgstr "%s webif ανενεργό"
 
+#. TRANSLATORS: %s is an optional "+" sign and %d the minutes left of the event.
 #, python-format
 msgid "%s%d min"
 msgstr "%s%d min"
@@ -631,6 +654,7 @@ msgstr "%s%s(Προεπιλογή: %s)"
 msgid "%s. (Lowest)"
 msgstr "%s. (Χαμηλότερο όλων)"
 
+#. TRANSLATORS: Position in the playlist, number of entries and the movie name.
 #, python-format
 msgid "%s/%s: %s"
 msgstr "%s/%s: %s"
@@ -1002,6 +1026,7 @@ msgstr "Ένα σήμα ελέγχου λήφθηκε πολύ αργά, η αν
 msgid "A control word arrived too late, playback is now delayed further"
 msgstr "Ένα σήμα ελέγχου λήφθηκε πολύ αργά, η αναπαραγωγή καθυστερεί τώρα περισσότερο"
 
+#. TRANSLATORS: The first %s is the word "not" or empty and the second %s the crash log folder.
 #, python-format
 msgid "A crash log was %s created in '%s'"
 msgstr "Ένα αρχείο καταγραφής %s δημιουργήθηκε στο '%s'"
@@ -1814,7 +1839,7 @@ msgstr "Επιτρέπει στον %s %s σας την τακτική αποθ�
 msgid "Allows the TV remote to be used to control the receiver."
 msgstr "Επιτρέπει τη χρήση του τηλεχειριστηρίου της TV για έλεγχο του δέκτη."
 
-msgid "Allows you to adjust the amount of time the resolution information display on screen."
+msgid "Allows you to adjust how long the resolution information is displayed on screen."
 msgstr "Σας επιτρέπει τη ρύθμιση του χρόνου εμφάνισης πληροφοριών ανάλυσης στην οθόνη."
 
 msgid "Allows you to enable the GStreamer debug log. They contain very detailed information of everything the GStreamer system does."
@@ -2010,9 +2035,12 @@ msgstr "Οποιεσδήποτε εγγραφές"
 msgid "Aperture F number"
 msgstr "Αριθμός διαφράγματος F"
 
+#. TRANSLATORS: %(action)s is the name of the menu action and %(count)d the number of selected movies.
 #, python-format
-msgid "Apply '%(action)s' to %(count)d selected movies?"
-msgstr "Εφαρμογή '%(action)s' σε %(count)d επιλεγμένες ταινίες;"
+msgid "Apply '%(action)s' to %(count)d selected movie?"
+msgid_plural "Apply '%(action)s' to %(count)d selected movies?"
+msgstr[0] ""
+msgstr[1] ""
 
 msgid "Apply any changes to the active locale/language and exit"
 msgstr "Εφαρμογή αλλαγών στην ενεργή γλώσσα/διάλεκτο και έξοδος"
@@ -2059,6 +2087,7 @@ msgstr "Θέλετε σίγουρα να διαγραφούν όλα τα σημ
 msgid "Are you sure to purge all deleted user bouquets?"
 msgstr "Θέλετε σίγουρα να γίνει εκκαθάριση όλων των διαγραμμένων μπουκέτων χρήστη;"
 
+#. TRANSLATORS: Orbital position of the satellite, for example 19.2°E.
 #, python-format
 msgid "Are you sure to remove all %d.%d%s%s services?"
 msgstr "Θέλετε σίγουρα να αφαιρεθούν όλες οι %d.%d%s%s υπηρεσίες;"
@@ -2401,7 +2430,7 @@ msgid "Automatic Service Searching"
 msgstr "Αυτόματη ανίχνευση υπηρεσιών"
 
 msgid "Automatic frequency correction"
-msgstr ""
+msgstr "Αυτόματη διόρθωση συχνότητας"
 
 msgid "Automatic gain"
 msgstr "Αυτόματη ενίσχυση"
@@ -2667,7 +2696,7 @@ msgstr "Βασκικά"
 msgid "Battery"
 msgstr "Μπαταρία"
 
-msgid "Before changing these settings try to disable any overscan settings on th TV / display screen. To calibrate the On-Screen-Display (OSD) adjust the position and size values until the red box is *just* visible and touches the edges of the screen."
+msgid "Before changing these settings try to disable any overscan settings on the TV / display screen. To calibrate the On-Screen-Display (OSD) adjust the position and size values until the red box is *just* visible and touches the edges of the screen."
 msgstr "Πριν αλλάξετε αυτές τις ρυθμίσεις, προσπαθήστε να απενεργοποιήσετε την υπερσάρωση στην TV/οθόνη σας. Για τη βαθμονόμηση του OSD ρυθμίστε τις τιμές θέσης και μεγέθους, μέχρι το κόκκινο πλαίσιο να είναι *μόλις* ορατό και να αγγίζει τις άκρες της οθόνης."
 
 msgid "Begin time"
@@ -2758,6 +2787,12 @@ msgstr "Μαύρη λίστα"
 msgid "Blank screen"
 msgstr "Κενή οθόνη"
 
+msgid "Blink the display while recording"
+msgstr ""
+
+msgid "Blink the entire front panel display during recordings. This does not affect the REC symbol or the clock separator."
+msgstr ""
+
 msgid "Blink the power LED while recording"
 msgstr "Να αναβοσβήνει το LED ισχύος κατά την εγγραφή"
 
@@ -2814,6 +2849,7 @@ msgstr "Ο σελιδοδείκτης προστέθηκε."
 msgid "Bookmark removed."
 msgstr "Ο σελιδοδείκτης αφαιρέθηκε."
 
+#. TRANSLATORS: %s is the folder path of the bookmark.
 #, python-format
 msgid "Bookmark: %s"
 msgstr "Σελιδοδείκτης: %s"
@@ -3393,7 +3429,7 @@ msgstr "Ακύρωση όλων των αλλαγών ρυθμίσεων και 
 msgid "Cancel any changed tags and exit"
 msgstr "Ακύρωση όλων των αλλαγών ετικετών και έξοδος"
 
-msgid "Cancel any changes the active locale/language and exit all menus"
+msgid "Cancel any changes to the active locale/language and exit all menus"
 msgstr "Ακύρωση όλων των αλλαγών στην ενεργή γλώσσα και έξοδος από όλα τα μενού"
 
 msgid "Cancel any changes to the active locale/language and exit"
@@ -3615,6 +3651,9 @@ msgstr "Αλλαγή θέματος"
 msgid "Change slots"
 msgstr "Αλλαγή θέσεων"
 
+msgid "Change sorting for all folders"
+msgstr ""
+
 msgid "Change step size"
 msgstr "Αλλαγή μεγέθους βήματος"
 
@@ -3757,9 +3796,6 @@ msgstr "Κεφ."
 msgid "Chapter"
 msgstr "Κεφάλαιο"
 
-msgid "Chapter markers and playback position"
-msgstr "Σημειωτές κεφαλαίων και θέση αναπαραγωγής"
-
 msgid "Character device"
 msgstr "Χαρακτήρας συσκευής"
 
@@ -3871,7 +3907,7 @@ msgid "Choice List Selection Actions"
 msgstr "Ενέργειες επιλογής λίστας επιλογών"
 
 #, python-format
-msgid "Choice where to put \"%s\""
+msgid "Choose where to put \"%s\""
 msgstr "Επιλογή τοποθεσίας του \"%s\""
 
 msgid "Choose Tuner"
@@ -4071,7 +4107,7 @@ msgstr "Κλωνοποίηση TV σε οθόνη LCD"
 msgid "Close"
 msgstr "Κλείσιμο"
 
-msgid "Close CA device at programm end"
+msgid "Close CA device at program end"
 msgstr "Κλείσιμο συσκευής CA στο τέλος του προγράμματος"
 
 msgid "Close PiP on exit"
@@ -4284,9 +4320,12 @@ msgstr "Πλήρης"
 msgid "Complete Backup"
 msgstr "Πλήρης εφεδρεία"
 
+#. TRANSLATORS: %(done)d is the number of finished movies and %(total)d the number of movies in the job.
 #, python-format
-msgid "Completed: %(done)d of %(total)d movies"
-msgstr "Ολοκληρώθηκαν: %(done)d από %(total)d ταινίες"
+msgid "Completed: %(done)d of %(total)d movie"
+msgid_plural "Completed: %(done)d of %(total)d movies"
+msgstr[0] ""
+msgstr[1] ""
 
 msgid "Complex (allows mixing audio tracks and aspects)"
 msgstr "Σύνθετη (επιτρέπει τη μίξη ροών ήχου και λόγου πλευρών)"
@@ -5111,6 +5150,12 @@ msgstr "Δημιουργία δεδομένων μεταφοράς πυρήνα 
 msgid "Create missing EIT file"
 msgstr "Δημιουργία αρχείου ΕΙΤ που λείπει"
 
+#, python-format
+msgid "Create missing EIT file for %d movie"
+msgid_plural "Create missing EIT files for %d movies"
+msgstr[0] ""
+msgstr[1] ""
+
 msgid "Create missing EIT files"
 msgstr "Δημιουργία αρχείων EIT που λείπουν"
 
@@ -5392,6 +5437,7 @@ msgstr "Παραμετροποίηση των προσωπικών ρυθμίσ�
 msgid "Cut"
 msgstr "Αποκοπή"
 
+#. TRANSLATORS: Number of a cut copy, %s is the three digit number from the filename (for example 001).
 #, python-format
 msgid "Cut %s"
 msgstr "Αποκοπή %s"
@@ -5410,6 +5456,9 @@ msgstr "Επεξεργασία αποκοπών"
 
 msgid "Cutlist editor..."
 msgstr "Επεξεργασία σημείων αποκοπής..."
+
+msgid "Cuts and the resume position are kept."
+msgstr ""
 
 msgid "Cyan"
 msgstr "Κυανό"
@@ -5724,7 +5773,7 @@ msgstr "Βαθιά αναμονή"
 msgid "Default"
 msgstr "Προεπιλογή"
 
-msgid "Default  (keymap.xml)"
+msgid "Default (keymap.xml)"
 msgstr "Προεπιλογή  (keymap.xml)"
 
 msgid "Default 'After event' *"
@@ -5923,7 +5972,7 @@ msgid "Delay: %s"
 msgstr "Καθυστέρηση: %s"
 
 msgid "Delays playback so that late descrambling keys (CWs) do not cause dropouts. 'Automatic' increases the delay when needed; a fixed value sets the starting point. Applies from the next channel change."
-msgstr ""
+msgstr "Καθυστερεί την αναπαραγωγή ώστε τα κλειδιά αποκρυπτοποίησης (CWs) που άργησαν να μη δημιουργούν παγώματα. Το 'αυτόματο' αυξάνει την καθυστέρηση όταν απαιτείται: μία σταθερή τιμή θέτει το σημείο εκκίνησης. Ισχύει από την επόμενη αλλαγή καναλιού."
 
 msgid "Delete"
 msgstr "Διαγραφή"
@@ -6030,6 +6079,9 @@ msgstr "Διαγραφή μόνο του επισημασμένου αρχείο
 
 msgid "Delete only movies not being recorded"
 msgstr "Διαγραφή μόνο των ταινιών που δεν βρίσκονται σε κατάσταση εγγραφής"
+
+msgid "Delete permanently"
+msgstr ""
 
 msgid "Delete play list entry"
 msgstr "Διαγραφή στοιχείου λίστας αναπαραγωγής"
@@ -6161,8 +6213,11 @@ msgid "Deselect only highlighted file"
 msgstr "Αποεπιλογή μόνο του επισημασμένου αρχείου"
 
 #, python-format
-msgid "Deselected packages usually occur because those packaged are incompatible with existing packages. While this is mostly harmless it is possible that your %s %s may experience issues."
+msgid "Deselected packages usually occur because those packages are incompatible with existing packages. While this is mostly harmless it is possible that your %s %s may experience issues."
 msgstr "Τα αποεπιλεγμένα πακέτα συνήθως προκύπτουν επειδή τα πακεταρισμένα είναι ασύμβατα με τα υπάρχοντα. Ενώ αυτό είναι συνήθως ακίνδυνο, είναι πιθανό ότι ο %s %s σας μπορεί να αντιμετωπίσει θέματα."
+
+msgid "Design"
+msgstr ""
 
 msgid "Destination of fallback remote receiver for ATSC"
 msgstr "Διεύθυνση απομακρυσμένου εφεδρικού δέκτη για ATSC"
@@ -6219,7 +6274,7 @@ msgid "Device number"
 msgstr "Αριθμός συσκευής"
 
 msgid "Device tree"
-msgstr ""
+msgstr "Δέντρο συσκευών"
 
 #, python-format
 msgid "Device: %s"
@@ -7078,8 +7133,10 @@ msgid "Edit play queue"
 msgstr "Επεξεργασία ουράς αναπαραγωγής"
 
 #, python-format
-msgid "Edit play queue (%d movies)"
-msgstr "Επεξεργασία ουράς αναπαραγωγής (%d ταινίες)"
+msgid "Edit play queue (%d movie)"
+msgid_plural "Edit play queue (%d movies)"
+msgstr[0] ""
+msgstr[1] ""
 
 msgid "Edit recording information"
 msgstr "Επεξεργασία πληροφοριών εγγραφής"
@@ -7345,7 +7402,7 @@ msgid "Enable digital downmix"
 msgstr "Ενεργοποίηση ψηφιακής μίξης"
 
 msgid "Enable dmxcsa"
-msgstr ""
+msgstr "Ενεργοποίηση dmxcsa"
 
 msgid "Enable extended cut file support"
 msgstr "Ενεργοποίηση πρόσθετης υποστήριξης αρχείου αποκοπής"
@@ -7796,58 +7853,72 @@ msgstr "Ερωτικά"
 msgid "Error"
 msgstr "Σφάλμα"
 
+#. TRANSLATORS: %d is the system error number and %s the system error text.
 #, python-format
 msgid "Error %d: %s"
 msgstr "Σφάλμα %d: %s"
 
+#. TRANSLATORS: The first placeholder is the system error number and the last one the system error text.
 #, python-format
 msgid "Error %d: File '%s' cannot be opened!  (%s)"
 msgstr "Σφάλμα %d: Αδύνατο το άνοιγμα του αρχείου '%s'!   (%s)"
 
+#. TRANSLATORS: The first placeholder is the system error number and the last one the system error text.
 #, python-format
 msgid "Error %d: Log file '%s' not deleted!  (%s)"
 msgstr "Σφάλμα %d: Το αρχείο καταγραφής '%s' δεν διαγράφτηκε!  (%s)"
 
+#. TRANSLATORS: The first placeholder is the system error number and the last one the system error text.
 #, python-format
 msgid "Error %d: System information file '%s' can't be read!  (%s)"
 msgstr "Σφάλμα %d: Το αρχείο πληροφοριών συστήματος '%s' δεν μπορεί να αναγνωστεί!  (%s)"
 
+#. TRANSLATORS: The first placeholder is the system error number and the last one the system error text.
 #, python-format
 msgid "Error %d: Unable to change password!  (%s)"
 msgstr "Σφάλμα %d: Αδυναμία αλλαγής κωδικού πρόσβασης!  (%s)"
 
+#. TRANSLATORS: The first placeholder is the system error number and the last one the system error text.
 #, python-format
 msgid "Error %d: Unable to check space!  (%s)"
 msgstr "Σφάλμα %d: Αδυναμία αλλαγής κωδικού πρόσβασης!  (%s)"
 
+#. TRANSLATORS: The first placeholder is the system error number and the last one the system error text.
 #, python-format
 msgid "Error %d: Unable to create directory '%s'!  (%s)"
 msgstr "Σφάλμα %d: Αδύνατη η δημιουργία του φακέλου '%s'!   (%s)"
 
+#. TRANSLATORS: The first placeholder is the system error number and the last one the system error text.
 #, python-format
 msgid "Error %d: Unable to create package directory '%s'!  (%s)"
 msgstr "Σφάλμα %d: Αδυναμία δημιουργίας του φακέλου πακέτων '%s'!  (%s)"
 
+#. TRANSLATORS: The first placeholder is the system error number and the last one the system error text.
 #, python-format
 msgid "Error %d: Unable to delete downloaded image '%s'!  (%s)"
 msgstr "Σφάλμα %d: Αδυναμία διαγραφής του ληφθέντος image '%s'!  (%s)"
 
+#. TRANSLATORS: The first placeholder is the system error number and the last one the system error text.
 #, python-format
 msgid "Error %d: Unable to link '%s' as '%s'!  (%s)"
 msgstr "Σφάλμα %d: Αδύνατη η δημιουργία της συντόμευσης '%s' ως '%s'!  (%s)"
 
+#. TRANSLATORS: The first placeholder is the system error number and the last one the system error text.
 #, python-format
 msgid "Error %d: Unable to read '%s'!  (%s)"
 msgstr "Σφάλμα %d: Αδυναμία ανάγνωσης του '%s'!  (%s)"
 
+#. TRANSLATORS: The first placeholder is the system error number and the last one the system error text.
 #, python-format
 msgid "Error %d: Unable to rename directory/file '%s' to '%s'!  (%s)"
 msgstr "Σφάλμα %d: Δεν είναι δυνατή η μετονομασία του φακέλου/αρχείου '%s' σε '%s'! (%s)"
 
+#. TRANSLATORS: The first placeholder is the system error number and the last one the system error text.
 #, python-format
 msgid "Error %d: Unable to rename related file '%s' to '%s'!  (%s)"
 msgstr "Σφάλμα %d: Αδύνατη η μετονομασία του σχετιζόμενου αρχείου '%s' σε '%s'!  (%s)"
 
+#. TRANSLATORS: The first placeholder is the system error number and the last one the system error text.
 #, python-format
 msgid "Error %d: Unable to set access mode on '%s'!  (%s)"
 msgstr "Σφάλμα %d: Αδύνατος ο ορισμός της λειτουργίας πρόσβασης στο '%s'!  (%s)"
@@ -7856,10 +7927,12 @@ msgstr "Σφάλμα %d: Αδύνατος ο ορισμός της λειτου�
 msgid "Error %d: Unable to start 'passwd' command!"
 msgstr "Σφάλμα %d: Αδυναμία εκκίνησης της εντολής 'passwd'!"
 
+#. TRANSLATORS: The first placeholder is the system error number and the last one the system error text.
 #, python-format
 msgid "Error %s: Unable to get information for '%s'!  (%s)"
 msgstr "Σφάλμα %s: Αδύνατη η λήψη πληροφοριών για το '%s'!  (%s)"
 
+#. TRANSLATORS: The first placeholder is the system error number and the last one the system error text.
 #, python-format
 msgid "Error %s: Unable to retrieve the '%s' file!  (%s)"
 msgstr "Σφάλμα %s: Αδυναμία ανάκτησης του αρχείου '%s'!  (%s)"
@@ -8056,7 +8129,7 @@ msgstr "Σφάλμα: Παρουσιάστηκε πρόβλημα με την ε
 msgid "Error: There was an issue in the reset of the feeds! Please reboot the %s %s and check the file system for any errors before trying this command again."
 msgstr "Σφάλμα: Παρουσιάστηκε πρόβλημα στην επαναφορά των πηγών. Επανεκκινήστε τον %s %s και ελέγξτε το σύστημα αρχείων για τυχόν σφάλματα πριν εκτελέσετε ξανά αυτή την εντολή."
 
-msgid "Error: Unable to check existing mounts so the HDD replacement has not be changed!"
+msgid "Error: Unable to check existing mounts so the HDD replacement has not been changed!"
 msgstr "Σφάλμα: αδυναμία ελέγχου για υπάρχουσες προσαρτήσεις, συνεπώς δεν έγινε αλλαγή του δίσκου!"
 
 msgid "Error: Unable to create the additional STARTUP files!"
@@ -8068,7 +8141,7 @@ msgstr "Σφάλμα: αδυναμία δημιουργίας νέων αρχε�
 msgid "Error: Unable to create the required directories on the target device (e.g. USB stick or hard disk)! Please verify device and try again."
 msgstr "Σφάλμα: αδυναμία δημιουργίας των απαιτούμενων φακέλων στη συσκευή προρισμού (π.χ. USB στικ ή σκληρό δίσκο)! Παρακαλώ επαληθεύστε τη συσκευή και δοκιμάστε ξανά."
 
-msgid "Error: Unable to read the UUID of the new MultiBoot partition so the STARTUP files has not been changed!"
+msgid "Error: Unable to read the UUID of the new MultiBoot partition so the STARTUP files have not been changed!"
 msgstr "Σφάλμα: αδυναμία ανάγνωσης του UUID του νέου διαμερίσματος πολλαπλής εκκίνησης, συνεπώς δεν έγινε αλλαγή των αρχείων STARTUP!"
 
 #, python-format
@@ -8509,7 +8582,7 @@ msgstr "Ανεμιστήρας %d"
 
 #, python-format
 msgid "Fan: %s"
-msgstr ""
+msgstr "Ανεμιστήρας: %s"
 
 msgid "Fantasy"
 msgstr "Φαντασία"
@@ -8935,6 +9008,12 @@ msgstr "Ταξινόμηση φακέλων"
 
 msgid "Folders"
 msgstr "Φάκελοι"
+
+msgid "Folders and bookmarks"
+msgstr ""
+
+msgid "Folders and collections"
+msgstr ""
 
 msgid "Folders first"
 msgstr "Φάκελοι πρώτα"
@@ -11133,10 +11212,10 @@ msgid "Layout And Fonts"
 msgstr "Διάταξη και γραμματοσειρές"
 
 msgid "Learn the USB tuner's frequency offset from a stable DAB+ signal and apply it the next time the tuner starts. Disable this to use a manual offset."
-msgstr ""
+msgstr "Εκμάθηση τις τιμής του ολισθητή συχνότητας του USB tuner από ένα σταθερό σήμα DAB+ και εφαρμογή του κατά την επόμενη εκκίνηση του tuner. Απενεργοποιήστε για χρήση χειροκίνητης ολίσθησης."
 
 msgid "Learned frequency correction"
-msgstr ""
+msgstr "Εκμαθημένη διόρθωση συχνότητας"
 
 msgid "Leave"
 msgstr "Έξοδος"
@@ -11324,8 +11403,8 @@ msgstr "Λίστα συσκευών αποθήκευσης"
 msgid "List of storage devices"
 msgstr "Λίστα μέσων αποθήκευσης"
 
-msgid "List or grid style"
-msgstr "Στυλ λίστας ή πλέγματος"
+msgid "List or grid style for this list"
+msgstr ""
 
 msgid "List style"
 msgstr "Στυλ λίστας"
@@ -11637,8 +11716,13 @@ msgid "Maintain your multi boot device."
 msgstr "Διατήρηση της συσκευής πολλαπλής εκκίνησης."
 
 #, python-format
-msgid "Maintenance scan finished: %d candidates. Review them from Movie maintenance in the context menu."
-msgstr "Η ανίχνευση συντήρησης ολοκληρώθηκε: %d υποψήφια. Μπορείτε να τα δείτε από την συντήρηση ταινιών στο μενού περιεχομένων."
+msgid "Maintenance scan finished: %d candidate. Review it from Movie maintenance in the context menu."
+msgid_plural "Maintenance scan finished: %d candidates. Review them from Movie maintenance in the context menu."
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "Maintenance scan finished: no candidates found."
+msgstr ""
 
 msgid "Make"
 msgstr "Κατασκευή"
@@ -11701,10 +11785,12 @@ msgstr "Διαχείριση και εξερεύνηση φακέλων και �
 msgid "Manage network mounts"
 msgstr "Διαχείριση κοινόχρηστων στοιχείων δικτύου"
 
+#. TRANSLATORS: %s is the package type, for example "plugin".
 #, python-format
 msgid "Manage the highlighted %s"
 msgstr "Διαχείριση του επιλεγμένου %s"
 
+#. TRANSLATORS: %s is the singular and the second %s the plural of the package type, for example "plugin" and "plugins".
 #, python-format
 msgid "Manage the highlighted %s / list of %s"
 msgstr "Διαχείριση του επιλεγμένου %s / λίστας των %s"
@@ -11775,20 +11861,17 @@ msgstr "Μαρκάρισμα/ξεμαρκάρισμα ταινίας"
 msgid "Mark As Dedicated 3D Service"
 msgstr "Μαρκάρισμα υπηρεσίας ως σταθερή υπηρεσία 3D"
 
-msgid "Mark as unwatched"
-msgstr "Μαρκάρισμα ως μη προβαλλόμενο"
+msgid "Mark as unwatched and reset position"
+msgstr ""
 
 msgid "Mark as watched"
 msgstr "Μαρκάρισμα ως προβαλλόμενο"
 
+msgid "Mark movie"
+msgstr ""
+
 msgid "Mark new recordings"
 msgstr "Μαρκάρισμα νέων εγγραφών"
-
-msgid "Mark selected movies as unwatched"
-msgstr "Μαρκάρισμα επιλεγμένων ταινιών ως μη προβαλλόμενες"
-
-msgid "Mark selected movies as watched"
-msgstr "Μαρκάρισμα επιλεγμένων ταινιών ως μη προβαλλόμενων"
 
 msgid "Mark unwatched recordings from the last 24 hours or since the previous visit. Returning from playback keeps the same visit."
 msgstr "Μαρκάρισμα των μη προβαλλόμενων εγγραφών των τελευταίων 24 ωρών ή από την προηγούμενη επίσκεψη. Η επιστροφή από την αναπαραγωγή διατηρεί την ίδια επίσκεψη."
@@ -12205,12 +12288,16 @@ msgid "Move"
 msgstr "Μετακίνηση"
 
 #, python-format
-msgid "Move %d selected movies and their companion files to the trashcan?"
-msgstr "Μετακίνηση %d επιλεγμένων ταινιών και των συνοδευτικών αρχείων τους στον κάδο αχρήστων;"
+msgid "Move %d selected movie and its companion files to the trashcan?"
+msgid_plural "Move %d selected movies and their companion files to the trashcan?"
+msgstr[0] ""
+msgstr[1] ""
 
 #, python-format
-msgid "Move %d selected watched movies and their companion files to the trashcan?"
-msgstr "Μετακίνηση %d επιλεγμένων ταινιών που προβλήθηκαν και των συνοδευτικών αρχείων τους στον κάδο αχρήστων;"
+msgid "Move %d selected watched movie and its companion files to the trashcan?"
+msgid_plural "Move %d selected watched movies and their companion files to the trashcan?"
+msgstr[0] ""
+msgstr[1] ""
 
 #, python-format
 msgid "Move '%s' and its companion files to the trashcan?"
@@ -12445,6 +12532,9 @@ msgstr "Μετακίνηση στο προηγούμενο στοιχείο"
 msgid "Move to the previous item in list"
 msgstr "Μετάβαση στο προηγούμενο στοιχείο της λίστας"
 
+msgid "Move to trashcan"
+msgstr ""
+
 msgid "Move up"
 msgstr "Μετακίνηση επάνω"
 
@@ -12520,6 +12610,12 @@ msgstr "Επιλογή ταινιών"
 msgid "Movie Selection Actions"
 msgstr "Ενέργειες λίστας ταινιών"
 
+msgid "Movie Selection Context Menu Actions"
+msgstr ""
+
+msgid "Movie Selection Context Menu Navigation Actions"
+msgstr ""
+
 msgid "Movie Selection Settings"
 msgstr "Ρυθμίσεις λίστας ταινιών"
 
@@ -12561,9 +12657,6 @@ msgstr "Βιβλιοθήκη ταινιών"
 
 msgid "Movie maintenance"
 msgstr "Συντήρηση ταινιών"
-
-msgid "Movie play queue"
-msgstr "Ουρά αναπαραγωγής ταινιών"
 
 msgid "Movie playback may not use an invalid/inappropriate directory."
 msgstr "Η αναπαραγωγή ταινιών μπορεί να μην κάνει χρήση ενός μη έγκυρου/ακατάλληλου φακέλου."
@@ -12781,7 +12874,7 @@ msgstr "Εθνική μουσική"
 msgid "Native"
 msgstr "Αυθεντική"
 
-msgid "Native name (Ascdending)"
+msgid "Native name (Ascending)"
 msgstr "Φυσικό όνομα (αύξουσα)"
 
 msgid "Native name (Descending)"
@@ -12990,7 +13083,7 @@ msgstr "Έλεγχος δικτύου..."
 msgid "Network-ID"
 msgstr "ID δικτύου"
 
-msgid "Neutrino  (keymap.ntr)"
+msgid "Neutrino (keymap.ntr)"
 msgstr "Neutrino  (keymap.ntr)"
 
 msgid "Never"
@@ -13171,10 +13264,7 @@ msgstr "Μη διαθέσιμη σύνδεση στο διαδίκτυο!"
 msgid "No Name"
 msgstr "Χωρίς όνομα"
 
-msgid ""
-"No Settings loaded !!\n"
-"\n"
-"Please install first a settinglist"
+msgid "No settings loaded!\n\nPlease install a settings list first."
 msgstr ""
 "Δεν έχουν φορτωθεί ρυθμίσεις !!\n"
 "\n"
@@ -13281,10 +13371,10 @@ msgid "No movie description is available to create an EIT file."
 msgstr "Δεν υπάρχει διαθέσιμη περιγραφή ταινίας για τη δημιουργία ενός αρχείου ΕΙΤ."
 
 msgid "No movies found."
-msgstr ""
+msgstr "Δεν βρέθηκαν ταινίες."
 
 msgid "No movies found. Scan them in the movie database plugin."
-msgstr ""
+msgstr "Δεν βρέθηκαν ταινίες. Σαρώστε τις στο πρόσθετο βάσης δεδομένων ταινιών."
 
 msgid "No network adapters enabled/available!"
 msgstr "Μη ενεργοί/διαθέσιμοι προσαρμογείς δικτύου!"
@@ -13338,7 +13428,7 @@ msgid "No storage or hard disks detected."
 msgstr "Δεν εντοπίστηκαν σκληροί ή δικτυακοί δίσκοι."
 
 msgid "No suitable MultiBoot slots are available for flashing."
-msgstr ""
+msgstr "Δεν υπάρχουν κατάλληλες διαθέσιμες θέσεις πολλαπλής εκκίνησης για φλασάρισμα."
 
 msgid "No suitable backup locations found!"
 msgstr "Δεν βρέθηκαν κατάλληλες τοποθεσίες εφεδρείας!"
@@ -13577,7 +13667,7 @@ msgid "Not tested:"
 msgstr "Μη ελεγμένα:"
 
 msgid "Not yet measured"
-msgstr ""
+msgstr "Δεν έχει ακόμα μετρηθεί"
 
 msgid "Nothing"
 msgstr "Τίποτα"
@@ -14060,6 +14150,9 @@ msgstr "Άνοιγμα πληροφοριών image"
 msgid "Open the Mount Context Menu"
 msgstr "Άνοιγμα του μενού περιεχομένων προσαρτήσεων"
 
+msgid "Open the Movie Selection Settings screen"
+msgstr ""
+
 msgid "Open the Network Adapter Settings for the selected item"
 msgstr "Άνοιγμα των ρυθμίσεων προσαρμογέα δικτύου για το επιλεγμένο στοιχείο"
 
@@ -14367,9 +14460,12 @@ msgstr "Πακέτα"
 msgid "Packages and associated locales"
 msgstr "Πακέτα και σχετιζόμενες διάλεκτοι"
 
+#. TRANSLATORS: %(page)d is the page number and %(count)d the number of entries on this page.
 #, python-format
-msgid "Page %(page)d · %(count)d entries"
-msgstr "Σελίδα %(page)d · %(count)d στοιχεία"
+msgid "Page %(page)d · %(count)d entry"
+msgid_plural "Page %(page)d · %(count)d entries"
+msgstr[0] ""
+msgstr[1] ""
 
 msgid "Page down"
 msgstr "Σελίδα κάτω"
@@ -14504,7 +14600,7 @@ msgstr "Παύση/Συνέχιση αναπαραγωγής"
 msgid "Pausing"
 msgstr "Σε παύση"
 
-msgid "Peak load (max queued requests per workerthread)"
+msgid "Peak load (max queued requests per worker thread)"
 msgstr "Μέγιστο φορτίο (μέγιστες αιτήσεις σε σειρά ανά νήμα)"
 
 msgid "Percentage"
@@ -14538,12 +14634,16 @@ msgid "Period and space '. '"
 msgstr "Τελεία και κενό '. '"
 
 #, python-format
-msgid "Permanently delete %d selected movies and their companion files?"
-msgstr "Μόνιμη διαγραφή %d επιλεγμένων ταινιών και των συνοδευτικών αρχείων τους;"
+msgid "Permanently delete %d selected movie and its companion files?"
+msgid_plural "Permanently delete %d selected movies and their companion files?"
+msgstr[0] ""
+msgstr[1] ""
 
 #, python-format
-msgid "Permanently delete %d selected orphaned companion files?"
-msgstr "Μόνιμη διαγραφή %d επιλεγμένων συνοδευτικών αρχείων;"
+msgid "Permanently delete %d selected orphaned companion file?"
+msgid_plural "Permanently delete %d selected orphaned companion files?"
+msgstr[0] ""
+msgstr[1] ""
 
 #, python-format
 msgid "Permanently delete '%s' and its companion files?"
@@ -14785,8 +14885,10 @@ msgid "Play queue cleared"
 msgstr "Η ουρά αναπαραγωγής εκκαθαρίστηκε"
 
 #, python-format
-msgid "Play queue: %d movies (maximum 1024)"
-msgstr "Αναπαραγωγή ουράς: %d ταινίες (μέγιστο 1024)"
+msgid "Play queue: %d movie (maximum 1024)"
+msgid_plural "Play queue: %d movies (maximum 1024)"
+msgstr[0] ""
+msgstr[1] ""
 
 msgid "Play selected movies"
 msgstr "Αναπαραγωγή επιλεγμένων ταινιών"
@@ -14823,6 +14925,9 @@ msgstr "Χρόνος αναπαραγωγής:"
 
 msgid "Playback changed. Select the movie again before deleting it."
 msgstr "Η αναπαραγωγή άλλαξε. Επιλέξτε την ταινία ξανά πριν τη διαγράψετε."
+
+msgid "Playback status and markers"
+msgstr ""
 
 msgid "Playback, Recording & Time Shift"
 msgstr "Αναπαραγωγή, εγγραφή & χρονομετατόπιση"
@@ -15467,8 +15572,8 @@ msgstr "Μενού προεπισκόπησης"
 msgid "Preview offset (seconds)"
 msgstr "Ολίσθηση προεπισκόπησης (δευτερόλεπτα)"
 
-msgid "Preview series filenames from the movie database"
-msgstr "Προεπισκόπηση ονομάτων αρχείων σειρών από τη βάση δεδομένων ταινιών"
+msgid "Preview series filenames"
+msgstr ""
 
 msgid "Preview starting point"
 msgstr "Προεπισκόπηση σημείου εκκίνησης"
@@ -15550,8 +15655,10 @@ msgid "Processing"
 msgstr "Επεξεργασία"
 
 #, python-format
-msgid "Processing %d movies in the background"
-msgstr "Επεξεργασία %d ταινιών στο παρασκήνιο"
+msgid "Processing %d movie in the background"
+msgid_plural "Processing %d movies in the background"
+msgstr[0] ""
+msgstr[1] ""
 
 msgid "Processor information"
 msgstr "Πληροφορίες επεξεργαστή"
@@ -15927,6 +16034,7 @@ msgstr "Βαθμολογία καθορισμένη από τον πάροχο -
 msgid "Rating undefined"
 msgstr "Μη καθορισμένη βαθμολογία"
 
+#. TRANSLATORS: %s is the rating from the movie database, for example 7.5.
 #, python-format
 msgid "Rating: %s"
 msgstr "Βαθμολογία: %s"
@@ -16344,7 +16452,7 @@ msgid "Reload the skin without restarting the GUI when switching skins."
 msgstr "Επαναφόρτωση του θέματος χωρίς επανεκκίνηση του GUI κατά την εναλλαγή τους."
 
 msgid "Reload view"
-msgstr ""
+msgstr "Επαναφόρτωση προβολής"
 
 msgid "Reloading EPG Cache..."
 msgstr "Επαναφόρτωση προσωρινής μνήμης EPG..."
@@ -16503,8 +16611,8 @@ msgstr "Διαγραφή όλων των δεδομένων χρονοδιακό
 msgid "Remove all user interface data"
 msgstr "Διαγραφή όλων των δεδομένων χρήστη"
 
-msgid "Remove chapter markers (keep cuts and resume position)"
-msgstr "Αφαίρεση σημειωτών κεφαλαίου (διατηρεί τις αποκοπές και τις θέσεις συνέχισης)"
+msgid "Remove chapter markers"
+msgstr ""
 
 msgid "Remove completed timers after"
 msgstr "Διαγραφή ολοκληρωμένων χρονοδιακοπτών μετά από"
@@ -16570,8 +16678,10 @@ msgid "Rename"
 msgstr "Μετονομασία"
 
 #, python-format
-msgid "Rename %(count)d movies with their companion files? %(skipped)d unchanged or incomplete entries were skipped."
-msgstr "Μετονομασία %(count)d ταινιών μαζί με τα συνοδευτικά αρχεία τους; %(skipped)d μη αλλαγμένα ή μη ολοκληρωμένα στοιχεία παρακάμφθηκαν."
+msgid "Rename %d movie with its companion files?"
+msgid_plural "Rename %d movies with their companion files?"
+msgstr[0] ""
+msgstr[1] ""
 
 msgid "Rename Directory"
 msgstr "Μετονομασία φακέλου"
@@ -16590,6 +16700,9 @@ msgstr "Μετονομασία φακέλου/αρχείου"
 
 msgid "Rename failed!"
 msgstr "Αποτυχία μετονομασίας!"
+
+msgid "Rename folder"
+msgstr ""
 
 msgid "Rename movie file and companion files"
 msgstr "Μετονομασία αρχείου ταινίας και συνοδευτικών αρχείων"
@@ -16675,7 +16788,7 @@ msgstr "Αντικατάσταση του στατικού φόντου ραδι
 
 #, python-format
 msgid "Repository: %s"
-msgstr ""
+msgstr "Αποθετήριο: %s"
 
 msgid "Require a PIN code before resetting the receiver configuration."
 msgstr "Να απαιτείται PIN πριν το μηδενισμό των ρυθμίσεων του δέκτη."
@@ -16788,9 +16901,6 @@ msgstr "Επαναφορά ρυθμίσεων δικτύου"
 msgid "Reset persistent PIN code"
 msgstr "Επαναφορά μόνιμου κωδικού PIN"
 
-msgid "Reset playback position"
-msgstr "Επαναφορά σημείου αναπαραγωγής"
-
 msgid "Reset sort order"
 msgstr "Επαναφορά σειράς ταξινόμησης"
 
@@ -16852,7 +16962,7 @@ msgstr "Απαιτείται επανεκκίνηση, πιέστε OK για ε
 msgid "Restart network and remount connections"
 msgstr "Επανεκκίνηση δικτύου και επαναπροσάρτηση συνδέσεων"
 
-msgid "Restart network to with current setup"
+msgid "Restart network with current setup"
 msgstr "Επανεκκίνηση δικτύου με τις τρέχουσες ρυθμίσεις"
 
 msgid "Restart test"
@@ -17181,6 +17291,7 @@ msgstr "Ρύθμιση χρονισμού του SCR σε συνδυασμό μ�
 msgid "SD"
 msgstr "SD"
 
+#. TRANSLATORS: %s is the slot number, the second %s the optional device name.
 #, python-format
 msgid "SDcard slot %s%s"
 msgstr "SDcard υποδοχή %s%s"
@@ -17390,6 +17501,9 @@ msgstr "Αποθήκευση δεξιού φακέλου κατά την έξο�
 msgid "Save settings and EPG data."
 msgstr "Αποθήκευση ρυθμίσεων και δεδομένων EPG."
 
+msgid "Save sorting for this folder"
+msgstr ""
+
 msgid "Save the commands and output to the log file?"
 msgstr "Να γίνει αποθήκευση των εντολών και η εξαγωγή τους σε αρχείο;"
 
@@ -17464,6 +17578,7 @@ msgstr "Ανίχνευση"
 msgid "Scan "
 msgstr "Ανίχνευση "
 
+#. TRANSLATORS: %s is a modulation, for example QAM16.
 #, python-format
 msgid "Scan %s"
 msgstr "Ανίχνευση %s"
@@ -17606,8 +17721,8 @@ msgstr "επιστημονικής φαντασίας/τρόμου"
 msgid "Scope"
 msgstr "Εύρος"
 
-msgid "Screen layout"
-msgstr "Διάταξη οθόνης"
+msgid "Screen layout for this list"
+msgstr ""
 
 msgid "Screen saver mode"
 msgstr "Λειτουργία προφύλαξης οθόνης"
@@ -17681,6 +17796,7 @@ msgstr "Αναζήτηση για τοπικά images, περιμένετε..."
 msgid "Searching west ..."
 msgstr "Αναζήτηση δυτικά..."
 
+#. TRANSLATORS: %(season)s is the season number and %(episode)s the episode number.
 #, python-format
 msgid "Season %(season)s · Episode %(episode)s"
 msgstr "Σεζόν %(season)s · Επεισόδιο %(episode)s"
@@ -18283,8 +18399,10 @@ msgid "Select default File Commander directory:"
 msgstr "Επιλογή προεπιλεγμένου φακέλου του File Commander:"
 
 #, python-format
-msgid "Select destination for %d movies"
-msgstr "Επιλογή προορισμού για %d ταινίες"
+msgid "Select destination for %d movie"
+msgid_plural "Select destination for %d movies"
+msgstr[0] ""
+msgstr[1] ""
 
 msgid "Select destination for:"
 msgstr "Επιλογή προορισμού για το:"
@@ -19223,7 +19341,7 @@ msgstr "Σενεγάλη"
 msgid "Sensibility skips"
 msgstr "Ευαισθησία παρακάμψεων"
 
-msgid "Seperate titles with a main menu"
+msgid "Separate titles with a main menu"
 msgstr "Διαχωρισμός τίτλων με ένα κύριο μενού"
 
 msgid "Sequence repeat"
@@ -19746,7 +19864,7 @@ msgstr "Ρυθμίσεις υπηρεσιών δικτύου (Samba, Ftp, NFS, .
 msgid "Setup Plugin Browser"
 msgstr "Ρυθμίσεις πλοηγού προσθέτων"
 
-msgid "Setup PluginBrowser. Here you can select which Plugins are showed in the PluginBrowser"
+msgid "Set up the Plugin Browser. Here you can select which plugins are shown in the Plugin Browser."
 msgstr "Ρυθμίσεις πλοηγού προσθέτων. Εδώ μπορείτε να επιλέξετε ποια πρόσθετα θα εμφανίζονται στον πλοηγό προσθέτων"
 
 msgid "Setup Plugins"
@@ -20676,7 +20794,7 @@ msgstr "Σόου μπίζνες"
 msgid "Showiframe"
 msgstr "Showiframe"
 
-msgid "Shows Plugins Browser. Here you can setup installed Plugin"
+msgid "Shows the Plugin Browser. Here you can set up installed plugins."
 msgstr "Εμφανίζει τον πλοηγό προσθέτων. Εδώ μπορείτε να ρυθμίσετε το εγκατεστημένο πρόσθετο"
 
 msgid "Shows a QR code to open the online manual on your phone or PC"
@@ -20887,6 +21005,7 @@ msgstr "Χρόνος παράκαμψης για το πλήκτρο '%s'"
 msgid "Skip time for '%s'/'%s' buttons"
 msgstr "Χρόνος παράκαμψης για τα πλήκτρα '%s'/'%s'"
 
+#. TRANSLATORS: Both %s are the number key 1 to 9. "%s0%%" becomes 10% to 90% and "%s%%" adds 1% to 9%.
 #, python-format
 msgid "Skip to %s0%% position (Add %s%% on second press)"
 msgstr "Μεταπήδηση στη θέση %s0%% (προσθήκη %s%% με δεύτερη πίεση πλήκτρου)"
@@ -20999,10 +21118,12 @@ msgstr "Θέση %s: %s (τρέχον image)"
 msgid "Slot %s: %s as USB Recovery"
 msgstr "Θέση %s: %s ως USB ανάκτηση"
 
+#. TRANSLATORS: %s is the slot number and the second %s the slot type such as eMMC or USB.
 #, python-format
 msgid "Slot '%s' %s"
 msgstr "Θέση '%s' %s"
 
+#. TRANSLATORS: Slot number, slot type, image name and an optional marker for the current image.
 #, python-format
 msgid "Slot '%s' %s: %s%s"
 msgstr "Θέση '%s' %s: %s%s"
@@ -21023,7 +21144,7 @@ msgid "Slot count"
 msgstr "Αριθμός θέσης"
 
 #, python-format
-msgid "Slots have been extended by %d..\n"
+msgid "Slots have been extended by %d.\n"
 msgstr "Οι θέσεις έχουν επεκταθεί κατά %d..\n"
 
 msgid "Slovak"
@@ -21213,7 +21334,7 @@ msgstr "Λυπούμαστε, απουσιάζει το αρχείο ρυθμί�
 msgid "Sorry feeds are down for maintenance, please try again later."
 msgstr "Λυπούμαστε, οι πηγές δεν είναι διαθέσιμες λόγω συντήρησης, δοκιμάστε αργότερα."
 
-msgid "Sorry it is only possible to record 2 channels at once!"
+msgid "Sorry, it is only possible to record 2 channels at once!"
 msgstr "Λυπούμαστε, είναι δυνατή μόνο η εγγραφή 2 καναλιών ταυτόχρονα!"
 
 msgid "Sorry no backups found!"
@@ -22061,7 +22182,7 @@ msgid "Switch off the TV to correct input"
 msgstr "Αλλαγή της TV στη σωστή είσοδο"
 
 msgid "Switch the fan on at"
-msgstr ""
+msgstr "Άνοιγμα του ανεμιστήρα σε"
 
 msgid "Switch to 720p video"
 msgstr "Αλλαγή σε 720p βίντεο"
@@ -22258,6 +22379,9 @@ msgstr "Σλόγκαν"
 msgid "Tags"
 msgstr "Ετικέτες"
 
+msgid "Tags can only be edited for recordings with a .meta file."
+msgstr ""
+
 msgid "Tahitian"
 msgstr "Ταϊτινά"
 
@@ -22395,9 +22519,6 @@ msgstr "Προσωρινή προσάρτηση ως %s"
 msgid "Temporary directory"
 msgstr "Προσωρινός φάκελος"
 
-msgid "Temporary layout and sorting"
-msgstr "Προσωρινή διάταξη και ταξινόμηση"
-
 msgid "Tennis"
 msgstr "Τένις"
 
@@ -22480,7 +22601,7 @@ msgid "The %s %s stores the EPG data every selected number of hours."
 msgstr "Ο %s %s σας αποθηκεύει το αποθηκευμένο EPG κάθε (ώρες)."
 
 #, python-format
-msgid "The %s %s will reboot within 1 seconds."
+msgid "The %s %s will reboot within 1 second."
 msgstr "Θα γίνει επανεκκίνηση του %s %s σας σε 1 δευτερόλεπτο."
 
 #, python-format
@@ -22712,7 +22833,7 @@ msgstr ""
 
 #, python-format
 msgid "The fan switches on when the SoC or the RAM reaches this temperature and off again %d °C below it."
-msgstr ""
+msgstr "Ο ανεμιστήρας ανάβει όταν το SoC ή η RAM φτάνει σε αυτή τη θερμοκρασία και κλείνει ξανά όταν φτάσει %d °C κάτω από αυτήν."
 
 #, python-format
 msgid "The file '%s' has been changed. Do you want to discard the changes?"
@@ -22792,6 +22913,7 @@ msgstr "Αυτή η ταινία βρίσκεται σε κατάσταση εγ
 msgid "The movie or its playback position changed since the maintenance scan. Scan again."
 msgstr "Η ταινία ή η θέση αναπαραγωγής της έχει αλλάξει από τη σάρωση συντήρησης. Προβείτε ξανά σε σάρωση."
 
+#. TRANSLATORS: %s is a comma separated list of file paths.
 #, python-format
 msgid "The operation failed. Some files remain at the destination: %s"
 msgstr "Η εργασία απέτυχε. Μερικά αρχεία παραμένουν στον προορισμό: %s"
@@ -22823,6 +22945,10 @@ msgstr "Η συσκευή αποθήκευσης λογότυπων είναι �
 
 msgid "The play queue is empty"
 msgstr "Η ουρά αναπαραγωγής είναι άδεια"
+
+#, python-format
+msgid "The playlist '%s' already exists. Do you want to replace it?"
+msgstr ""
 
 msgid "The playlist contains too many movies."
 msgstr "Η λίστα αναπαραγωγής περιέχει πάρα πολλές ταινίες."
@@ -22887,7 +23013,7 @@ msgid "The saved PIN was cleared."
 msgstr "Έγινε εκκαθάριση του αποθηκευμένου PIN."
 
 msgid "The selected MultiBoot slot is unavailable. Nothing was flashed."
-msgstr ""
+msgstr "Η επιλεγμένη θέση πολλαπλής εκκίνησης δεν είναι διαθέσιμη. Δεν έγινε φλασάρισμα."
 
 msgid ""
 "The selected channel doesn't support VPS for manually programmed timers!\n"
@@ -22902,8 +23028,15 @@ msgstr "Η επιλεγμένη συσκευή δεν υποστηρίζει α�
 msgid "The selected device is too small. At least 3 GB is required."
 msgstr "Η επιλεγμένη συσκευή είναι πολύ μικρή. Απαιτούνται τουλάχιστον 3GB."
 
+#. TRANSLATORS: %(count)d is the number of movies being recorded and %(total)d the number of selected movies.
+msgid "The selected movie is being recorded."
+msgstr ""
+
 msgid "The selected storage device is no longer available."
 msgstr "Η επιλεγμένη συσκευή αποθήκευσης δεν είναι πλέον διαθέσιμη."
+
+msgid "The selection has changed. Please open the menu again."
+msgstr ""
 
 msgid "The service list is reloaded."
 msgstr "Η λίστα υπηρεσιών επαναφορτώθηκε."
@@ -23269,7 +23402,7 @@ msgstr "Αυτή η επιλογή ρυθμίζει τη γενική καθυσ
 msgid "This option set the level of suppression of mosquito noise (Mosquito Noise is random aliasing as a result of strong compression). Obviously this goes at the cost of picture details."
 msgstr "Αυτή η επιλογή ορίζει το επίπεδο μείωσης του θορύβου κουνουπιού (ο θόρυβος κουνουπιού είναι η τυχαία παραποίηση της εικόνας ως αποτέλεσμα της έντονης συμπίεσης). Προφανώς αυτό μειώνει τις λεπτομέρειες της εικόνας."
 
-msgid "This option sets  the picture contrast."
+msgid "This option sets the picture contrast."
 msgstr "Αυτή η επιλογή ρυθμίζει την αντίθεση της εικόνας."
 
 msgid "This option sets the picture brightness."
@@ -24103,7 +24236,7 @@ msgstr "Λειτουργία πλήκτρου επάνω/κάτω"
 msgid "UP/DOWN buttons also for 'all up/down'"
 msgstr "Πλήκτρα επάνω/κάτω επίσης για το 'όλο επάνω/κάτω'"
 
-msgid "UP80  (keymap.u80)"
+msgid "UP80 (keymap.u80)"
 msgstr "UP80  (keymap.u80)"
 
 msgid "URL"
@@ -24389,6 +24522,9 @@ msgstr "Χωρίς όριο"
 msgid "Unmark As Dedicated 3D Service"
 msgstr "Αποσημείωση της υπηρεσίας ως σταθερή υπηρεσία 3D"
 
+msgid "Unmark movie"
+msgstr ""
+
 msgid "Unmount"
 msgstr "Αποπροσάρτηση"
 
@@ -24462,14 +24598,14 @@ msgstr "Η ενημέρωση απέτυχε!"
 msgid "Update finished!"
 msgstr "Η ενημέρωση ολοκληρώθηκε!"
 
-msgid "Update folder movie counts and sizes"
-msgstr "Ενημέρωση πλήθους και μεγεθών φακέλου ταινιών"
+msgid "Update folder statistics"
+msgstr ""
+
+msgid "Update latest recordings"
+msgstr ""
 
 msgid "Update movie folder snapshot"
 msgstr "Ενημέρωση στιγμιότυπου φακέλου ταινιών"
-
-msgid "Update movie folder snapshot / latest recordings"
-msgstr "Ενημέρωση του στιγμιότυπου φακέλου ταινιών/τελευταίες εγγραφές"
 
 msgid "Update outdated bouquet entries"
 msgstr "Ενημέρωση παλαιών καταχωρήσεων μπουκέτων"
@@ -24879,7 +25015,7 @@ msgstr "Χρησιμοποιήθηκαν:"
 msgid "Used: %s"
 msgstr "Σε χρήση: %s"
 
-msgid "User  (keymap.usr)"
+msgid "User (keymap.usr)"
 msgstr "Χρήστης  (keymap.usr)"
 
 msgid "User - Bouquets"
@@ -25127,6 +25263,7 @@ msgstr "Περικοπή εικόνας"
 msgid "Video clipping setup"
 msgstr "Ρυθμίσεις αποκοπής βίντεο"
 
+#. TRANSLATORS: Width x height, "i" or "p" for interlaced or progressive and the frame rate.
 #, python-format
 msgid "Video content: %ix%i%s %iHz"
 msgstr "Περιεχόμενο βίντεο: %ix%i%s %iHz"
@@ -25801,7 +25938,7 @@ msgid "When enabled, time shift starts automatically in background after the sel
 msgstr "Όταν είναι ενεργό, η χρονομετατόπιση θα ξεκινάει αυτόματα στο παρασκήνιο μετά από τον επιλεγμένο χρόνο."
 
 msgid "When enabled, turn on the software descrambling of CSA-ALT services. Takes effect with the next channel switch."
-msgstr ""
+msgstr "Όταν είναι ενεργό, να ενεργοποιείται η αποκρυπτοποίηση μέσω λογισμικού των υπηρεσιών CSA-ALT. Εφαρμόζεται με την επόμενη αλλαγή καναλιού."
 
 msgid "When enabled, unused time shift buffers are deleted when changing services. When disabled, the buffers are managed as normal. Keeping temporary buffers does not create permanent recordings. Saved recordings are not affected."
 msgstr "Όταν είναι ενεργό, τα αχρησιμοποίητα αρχεία προφόρτωσης των χρονομετατοπίσεων θα διαγράφονται κατά την αλλαγή υπηρεσιών. Όταν είναι ανενεργό, θα γίνεται κανονικά η διαχείριση των προφορτώσεων. Η διατήρηση των προσωρινών προφορτώσεων δεν δημιουργούν μόνιμες εγγραφές. Οι αποθηκευμένες εγγραφές δεν επηρεάζονται."
@@ -26231,7 +26368,7 @@ msgstr ""
 msgid "Your current collection will get lost!"
 msgstr "Η τρέχουσα συλλογή σας θα χαθεί!"
 
-msgid "Your email address is used to login to IceTV services."
+msgid "Your email address is used to log in to IceTV services."
 msgstr "Η διεύθυνση email σας χρησιμοποιείται για τη σύνδεση στις υπηρεσίες IceTV."
 
 msgid "Your existing IceTV password."
@@ -26536,6 +26673,7 @@ msgstr "ανενεργό"
 msgid "eMMC"
 msgstr "eMMC"
 
+#. TRANSLATORS: %s is the slot number, the second %s the optional device name.
 #, python-format
 msgid "eMMC slot %s%s"
 msgstr "θέση eMMC %s%s"
@@ -27018,6 +27156,105 @@ msgstr "ναι (διατήρηση των feeds)"
 
 msgid "®"
 msgstr "®"
+
+#, python-format
+#~ msgid "Page %(page)d · %(count)d entries"
+#~ msgstr "Σελίδα %(page)d · %(count)d στοιχεία"
+
+#, python-format
+#~ msgid "%d movies"
+#~ msgstr "%d ταινίες"
+
+#, python-format
+#~ msgid "%d of %d selected movies are being recorded."
+#~ msgstr "%d of %d επιλεγμένες ταινίες βρίσκονται σε εγγραφή."
+
+#, python-format
+#~ msgid "Apply '%(action)s' to %(count)d selected movies?"
+#~ msgstr "Εφαρμογή '%(action)s' σε %(count)d επιλεγμένες ταινίες;"
+
+#~ msgid "Chapter markers and playback position"
+#~ msgstr "Σημειωτές κεφαλαίων και θέση αναπαραγωγής"
+
+#, python-format
+#~ msgid "Completed: %(done)d of %(total)d movies"
+#~ msgstr "Ολοκληρώθηκαν: %(done)d από %(total)d ταινίες"
+
+#, python-format
+#~ msgid "Edit play queue (%d movies)"
+#~ msgstr "Επεξεργασία ουράς αναπαραγωγής (%d ταινίες)"
+
+#~ msgid "List or grid style"
+#~ msgstr "Στυλ λίστας ή πλέγματος"
+
+#, python-format
+#~ msgid "Maintenance scan finished: %d candidates. Review them from Movie maintenance in the context menu."
+#~ msgstr "Η ανίχνευση συντήρησης ολοκληρώθηκε: %d υποψήφια. Μπορείτε να τα δείτε από την συντήρηση ταινιών στο μενού περιεχομένων."
+
+#~ msgid "Mark as unwatched"
+#~ msgstr "Μαρκάρισμα ως μη προβαλλόμενο"
+
+#~ msgid "Mark selected movies as unwatched"
+#~ msgstr "Μαρκάρισμα επιλεγμένων ταινιών ως μη προβαλλόμενες"
+
+#~ msgid "Mark selected movies as watched"
+#~ msgstr "Μαρκάρισμα επιλεγμένων ταινιών ως μη προβαλλόμενων"
+
+#, python-format
+#~ msgid "Move %d selected movies and their companion files to the trashcan?"
+#~ msgstr "Μετακίνηση %d επιλεγμένων ταινιών και των συνοδευτικών αρχείων τους στον κάδο αχρήστων;"
+
+#, python-format
+#~ msgid "Move %d selected watched movies and their companion files to the trashcan?"
+#~ msgstr "Μετακίνηση %d επιλεγμένων ταινιών που προβλήθηκαν και των συνοδευτικών αρχείων τους στον κάδο αχρήστων;"
+
+#~ msgid "Movie play queue"
+#~ msgstr "Ουρά αναπαραγωγής ταινιών"
+
+#, python-format
+#~ msgid "Permanently delete %d selected movies and their companion files?"
+#~ msgstr "Μόνιμη διαγραφή %d επιλεγμένων ταινιών και των συνοδευτικών αρχείων τους;"
+
+#, python-format
+#~ msgid "Permanently delete %d selected orphaned companion files?"
+#~ msgstr "Μόνιμη διαγραφή %d επιλεγμένων συνοδευτικών αρχείων;"
+
+#, python-format
+#~ msgid "Play queue: %d movies (maximum 1024)"
+#~ msgstr "Αναπαραγωγή ουράς: %d ταινίες (μέγιστο 1024)"
+
+#~ msgid "Preview series filenames from the movie database"
+#~ msgstr "Προεπισκόπηση ονομάτων αρχείων σειρών από τη βάση δεδομένων ταινιών"
+
+#, python-format
+#~ msgid "Processing %d movies in the background"
+#~ msgstr "Επεξεργασία %d ταινιών στο παρασκήνιο"
+
+#~ msgid "Remove chapter markers (keep cuts and resume position)"
+#~ msgstr "Αφαίρεση σημειωτών κεφαλαίου (διατηρεί τις αποκοπές και τις θέσεις συνέχισης)"
+
+#, python-format
+#~ msgid "Rename %(count)d movies with their companion files? %(skipped)d unchanged or incomplete entries were skipped."
+#~ msgstr "Μετονομασία %(count)d ταινιών μαζί με τα συνοδευτικά αρχεία τους; %(skipped)d μη αλλαγμένα ή μη ολοκληρωμένα στοιχεία παρακάμφθηκαν."
+
+#~ msgid "Reset playback position"
+#~ msgstr "Επαναφορά σημείου αναπαραγωγής"
+
+#~ msgid "Screen layout"
+#~ msgstr "Διάταξη οθόνης"
+
+#, python-format
+#~ msgid "Select destination for %d movies"
+#~ msgstr "Επιλογή προορισμού για %d ταινίες"
+
+#~ msgid "Temporary layout and sorting"
+#~ msgstr "Προσωρινή διάταξη και ταξινόμηση"
+
+#~ msgid "Update folder movie counts and sizes"
+#~ msgstr "Ενημέρωση πλήθους και μεγεθών φακέλου ταινιών"
+
+#~ msgid "Update movie folder snapshot / latest recordings"
+#~ msgstr "Ενημέρωση του στιγμιότυπου φακέλου ταινιών/τελευταίες εγγραφές"
 
 #, python-format
 #~ msgid "%d movies selected"

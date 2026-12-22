@@ -592,6 +592,7 @@ class FileCommander(Screen, NumericalTextInput, StatInfo):
 				try:
 					chmod(path, answer)
 				except OSError as err:
+					# TRANSLATORS: The first placeholder is the system error number and the last one the system error text.
 					self.session.open(MessageBox, _("Error %d: Unable to set access mode on '%s'!  (%s)") % (err.errno, path, err.strerror), MessageBox.TYPE_ERROR, windowTitle=self.baseTitle)
 				self.sourceColumn.refresh()
 
@@ -939,6 +940,7 @@ class FileCommander(Screen, NumericalTextInput, StatInfo):
 					try:
 						mkdir(newDirectory)
 					except OSError as err:
+						# TRANSLATORS: The first placeholder is the system error number and the last one the system error text.
 						self.session.open(MessageBox, _("Error %d: Unable to create directory '%s'!  (%s)") % (err.errno, newDirectory, err.strerror), MessageBox.TYPE_ERROR, windowTitle=self.baseTitle)
 					self.sourceColumn.refresh(newDirectory)
 
@@ -952,6 +954,7 @@ class FileCommander(Screen, NumericalTextInput, StatInfo):
 				try:
 					symlink(path, newPath)
 				except OSError as err:
+					# TRANSLATORS: The first placeholder is the system error number and the last one the system error text.
 					self.session.open(MessageBox, _("Error %d: Unable to link '%s' as '%s'!  (%s)") % (err.errno, path, newPath, err.strerror), MessageBox.TYPE_ERROR, windowTitle=self.baseTitle)
 				else:
 					if isdir(path):
@@ -1371,6 +1374,7 @@ class FileCommander(Screen, NumericalTextInput, StatInfo):
 							magicType = None
 							print(f"[FileCommander] Error: Unable to identify file via magic fingerprint!  ({err})")
 						except OSError as err:
+							# TRANSLATORS: The first placeholder is the system error number and the last one the system error text.
 							self.session.open(MessageBox, _("Error %d: File '%s' cannot be opened!  (%s)") % (err.errno, basename(path), err.strerror), MessageBox.TYPE_ERROR, windowTitle=self.baseTitle)
 							return
 						except Exception as err:
@@ -1483,6 +1487,7 @@ class FileCommander(Screen, NumericalTextInput, StatInfo):
 					try:
 						rename(file, join(directory, f"{newName}{file[baseLen:]}"))
 					except OSError as err:
+						# TRANSLATORS: The first placeholder is the system error number and the last one the system error text.
 						self.session.open(MessageBox, _("Error %d: Unable to rename related file '%s' to '%s'!  (%s)") % (err.errno, path, newName, err.strerror), MessageBox.TYPE_ERROR, windowTitle=windowTitle)
 				self.sourceColumn.refresh(join(directory, f"{newName}{relatedFiles[2][baseLen:]}"))
 
@@ -1492,6 +1497,7 @@ class FileCommander(Screen, NumericalTextInput, StatInfo):
 				try:
 					rename(normpath(path), newPath)
 				except OSError as err:
+					# TRANSLATORS: The first placeholder is the system error number and the last one the system error text.
 					self.session.open(MessageBox, _("Error %d: Unable to rename directory/file '%s' to '%s'!  (%s)") % (err.errno, path, newName, err.strerror), MessageBox.TYPE_ERROR, windowTitle=windowTitle)
 				if isdir(newPath):
 					newPath = join(newPath, "")
@@ -2002,6 +2008,7 @@ class FileCommanderArchiveExtract(FileCommanderArchiveBase):
 					mkdir(target)
 				except OSError as err:
 					if err.errno != EEXIST:
+						# TRANSLATORS: The first placeholder is the system error number and the last one the system error text.
 						self["data"].setText(_("Error %d: Unable to create package directory '%s'!  (%s)") % (err.errno, target, err.strerror))
 						print("[FileCommander] Error %d: Unable to create package directory '%s'!  (%s)" % (err.errno, target, err.strerror))
 						return
@@ -2193,6 +2200,7 @@ class FileCommanderFileViewer(Screen):
 						count += 1
 					data.append(f"{position:06X}: {hexChars}  -  {textChars}")
 		except OSError as err:
+			# TRANSLATORS: The first placeholder is the system error number and the last one the system error text.
 			data = [_("Error %d: Unable to read '%s'!  (%s)") % (err.errno, self.path, err.strerror)]
 		self["data"].setText("\n".join(data))
 
@@ -2219,6 +2227,7 @@ class FileCommanderFileViewer(Screen):
 						count += 1
 					data.append(f"{position:08o}: {octChars}  -  {textChars}")
 		except OSError as err:
+			# TRANSLATORS: The first placeholder is the system error number and the last one the system error text.
 			data = [_("Error %d: Unable to read '%s'!  (%s)") % (err.errno, self.path, err.strerror)]
 		self["data"].setText("\n".join(data))
 
@@ -2228,6 +2237,7 @@ class FileCommanderFileViewer(Screen):
 			with open(self.path) as fd:
 				data = fd.read(MAX_EDIT_SIZE).splitlines()
 		except OSError as err:
+			# TRANSLATORS: The first placeholder is the system error number and the last one the system error text.
 			data = [_("Error %d: Unable to read '%s'!  (%s)") % (err.errno, self.path, err.strerror)]
 		self["data"].setText("\n".join(data))
 		if stat(self.path).st_size < MAX_HEXVIEW_SIZE:
@@ -2528,6 +2538,7 @@ class FileCommanderInformation(FileCommanderData, StatInfo):
 				try:
 					link = readlink(self.path)
 				except OSError as err:
+					# TRANSLATORS: %d is the system error number and %s the system error text.
 					link = _("Error %d: %s") % (err.errno, err.strerror)
 				info.append(f"{_("Link target")}:|{link}")
 			info.append(f"{_("Owner")}:|{self.username(status.st_uid)} ({status.st_uid})")
@@ -2553,6 +2564,7 @@ class FileCommanderInformation(FileCommanderData, StatInfo):
 			self["data"].setText("\n".join(info))
 			self["navigationActions"].setEnabled(self["data"].isNavigationNeeded())
 		except OSError as err:
+			# TRANSLATORS: The first placeholder is the system error number and the last one the system error text.
 			self.session.open(MessageBox, _("Error %s: Unable to get information for '%s'!  (%s)") % (err.errno, self.path, err.strerror), MessageBox.TYPE_ERROR, windowTitle=data["Title"])
 			self.close()
 

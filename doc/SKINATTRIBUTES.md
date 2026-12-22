@@ -106,6 +106,7 @@ Base reference value
 #### borderColor=
 Color of widget border
 - Values: `#AARRGGBB` or named color
+- eSlider with `orientation="orCircular"`: color of the track (the full ring behind the arc). Without it no track is drawn.
 
 #### borderWidth=
 Width of widget border
@@ -171,6 +172,7 @@ Shrinks the font (starting from the `font` size) only as far as needed so the te
 Text/content color
 - Single color: `#AARRGGBB` or named color
 - Gradient: `startColor[,centerColor],endColor,direction[,alphaBlend]`
+- eSlider with `orientation="orCircular"`: color of the arc. Only single colors are used, semi-transparent colors are blended.
 
 #### foregroundColorSelected=
 Color for selected text
@@ -308,12 +310,19 @@ Object type specifications
 - Values: Various
 
 #### orientation=
-Widget orientation
+Widget orientation (for eSlider)
 - Values:
   - `orHorizontal`/`orLeftToRight`
   - `orVertical`/`orTopToBottom`
   - `orRightToLeft`
   - `orBottomToTop`
+  - `orCircular`/`orClockwise`: anti-aliased ring, filled clockwise from 12 o'clock
+  - `orCounterClockwise`: ring, filled counter-clockwise from 12 o'clock
+- The ring uses the smaller side of the widget as its diameter and is centered in the widget.
+- Arc ends are round. When the ring is so thick that the inner radius is smaller than half the ring width, the ends are flat (pie segment).
+- Related for the ring: `foregroundColor` (arc), `borderColor` (track), `ringWidth` (stroke width).
+- Python can test for ring support with `hasattr(eSlider, "orCircular")`.
+- Example: `<widget name="progress" position="20,100" size="90,90" orientation="orCircular" foregroundColor="yellow" borderColor="#00404040" ringWidth="12" transparent="1" />`
 
 #### OverScan=
 **(Deprecated - use overScan)**
@@ -353,6 +362,11 @@ Widget position
 #### resolution=
 Screen resolution settings
 - Values: `width,height`
+
+#### ringWidth=
+Stroke width of an eSlider with `orientation="orCircular"`
+- Values: Integer pixels (scaled by the skin resolution factor)
+- Default: a tenth of the ring diameter. The value is limited to half the diameter (a full disc / pie).
 
 ### S
 

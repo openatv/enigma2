@@ -847,6 +847,7 @@ class MoviePlayer(InfoBarAspectSelection, InfoBarSimpleEventView, InfoBarBase, I
 
 	def displayPlayedName(self, ref, index, n):
 		import Tools.Notifications
+		# TRANSLATORS: Position in the playlist, number of entries and the movie name.
 		Tools.Notifications.AddPopup(text=_("%s/%s: %s") % (index, n, self.ref2HumanName(ref)), type=MessageBox.TYPE_INFO, timeout=5)
 
 	def ref2HumanName(self, ref):

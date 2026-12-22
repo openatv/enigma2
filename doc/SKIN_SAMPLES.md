@@ -854,6 +854,53 @@ Named widgets inside an `eStack` reflow automatically when hidden/shown from Pyt
 
 ---
 
+## eSlider (circular)
+
+With `orientation="orCircular"` an eSlider is drawn as an anti-aliased ring instead of a bar, e.g. for progress or rating rings without pre-rendered images.  
+Python: `self["progress"] = Slider(0, 100)`  
+In Python code: `self["progress"].setValue(60)`
+
+> `Slider` does not pass a value set before the widget exists to the widget. Set the value in a `layoutFinished` callback or later.
+
+### Ring with track
+
+```xml
+<widget name="progress"
+    position="20,100"
+    size="90,90"
+    orientation="orCircular"
+    foregroundColor="yellow"
+    borderColor="#00404040"
+    ringWidth="12"
+    transparent="1"
+/>
+```
+
+> `foregroundColor` is the arc, `borderColor` the track behind it. Without `borderColor` only the arc is drawn.
+
+### Ring with centered text
+
+```xml
+<widget name="progress" position="20,100" size="90,90" orientation="orCircular" foregroundColor="yellow" borderColor="#00404040" ringWidth="12" transparent="1" />
+<widget name="percent" position="20,100" size="90,90" font="Regular;20" horizontalAlignment="center" verticalAlignment="center" transparent="1" zPosition="1" />
+```
+
+### Counter-clockwise
+
+```xml
+<widget name="progress" position="20,100" size="90,90" orientation="orCounterClockwise" foregroundColor="red" borderColor="#00404040" ringWidth="12" transparent="1" />
+```
+
+### Pie segment
+
+```xml
+<widget name="progress" position="20,100" size="90,90" orientation="orCircular" foregroundColor="yellow" ringWidth="45" backgroundColor="#00202020" />
+```
+
+> A `ringWidth` of half the diameter gives a full disc. Arc ends are flat when the ring is too thick for round caps.
+
+---
+
 ## Listbox
 
 A `Listbox` is always a **named widget** bound to a Python list component.  

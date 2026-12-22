@@ -365,7 +365,7 @@ class QuickMenu(Screen, ProtectedScreen):
 			self.subList.append(self.quickSubMenuEntryComponent(_("Network Adapter Selection"), _("Select Lan/Wlan"), _("Setup your network interface. If no Wlan stick is used, you only can select Lan"), callback=networkAdapterSelection))
 		if activeInterface is not None:  # Show only if there is already a adapter up.
 			self.subList.append(self.quickSubMenuEntryComponent(_("Network Interface"), _("Setup interface"), _("Setup network. Here you can setup DHCP, IP, DNS"), callback=networkInterface))
-		self.subList.append(self.quickSubMenuEntryComponent(_("Network Restart"), _("Restart network to with current setup"), _("Restart network and remount connections"), screen="RestartNetwork"))
+		self.subList.append(self.quickSubMenuEntryComponent(_("Network Restart"), _("Restart network with current setup"), _("Restart network and remount connections"), screen="RestartNetwork"))
 		self.subList.append(self.quickSubMenuEntryComponent(_("Network Services"), _("Setup Network Services"), _("Setup Network Services (Samba, Ftp, NFS, ...)"), screen="NetworkServices", screenName="NetworkServicesSetup"))
 		self.subList.append(self.quickSubMenuEntryComponent(_("MiniDLNA"), _("Setup MiniDLNA"), _("Setup MiniDLNA"), screen="NetworkServices", screenName="NetworkMiniDLNASetup"))
 		self.subList.append(self.quickSubMenuEntryComponent(_("Inadyn"), _("Setup Inadyn"), _("Setup Inadyn"), screen="NetworkServices", screenName="NetworkInadynSetup"))
@@ -431,11 +431,11 @@ class QuickMenu(Screen, ProtectedScreen):
 			self.session.open(PackageAction, PackageAction.MODE_MANAGE)
 
 		self.subList = []
-		self.subList.append(self.quickSubMenuEntryComponent(_("Plugin Browser"), _("Open the Plugin Browser"), _("Shows Plugins Browser. Here you can setup installed Plugin"), screen="PluginBrowser"))
+		self.subList.append(self.quickSubMenuEntryComponent(_("Plugin Browser"), _("Open the Plugin Browser"), _("Shows the Plugin Browser. Here you can set up installed plugins."), screen="PluginBrowser"))
 		self.subList.append(self.quickSubMenuEntryComponent(_("Download Plugins"), _("Download and install Plugins"), _("Shows available plugins. Here you can download and install them"), callback=downloadPlugins))
 		self.subList.append(self.quickSubMenuEntryComponent(_("Remove Plugins"), _("Delete Plugins"), _("Delete and uninstall Plugins. This will remove the Plugin from your receiver."), callback=removePlugins))
 		self.subList.append(self.quickSubMenuEntryComponent(_("Manage Plugins"), _("Manage Plugins"), _("Manage Plugins. This will remove/install Plugins on your receiver."), callback=managePlugins))
-		self.subList.append(self.quickSubMenuEntryComponent(_("Plugin Browser Settings"), _("Setup Plugin Browser"), _("Setup PluginBrowser. Here you can select which Plugins are showed in the PluginBrowser"), setup="PluginBrowser"))
+		self.subList.append(self.quickSubMenuEntryComponent(_("Plugin Browser Settings"), _("Setup Plugin Browser"), _("Set up the Plugin Browser. Here you can select which plugins are shown in the Plugin Browser."), setup="PluginBrowser"))
 		self.subList.append(self.quickSubMenuEntryComponent(_("IPK Installer"), _("Install Local Extension"), _("Scan for local extensions and install them"), callback=ipkInstaller))
 		self.setSubList()
 

@@ -2750,12 +2750,21 @@ void eDVBFrontend::setFrontend(bool recvEvents)
 				default:
 				case eDVBFrontendParametersSatellite::RollOff_auto: rolloff = ROLLOFF_AUTO; break;
 			}
+			// The Vu+ BCM45308X needs S2X for APSK. Keep the DVB-S2 parameters below.
+			const bool useS2X = system == SYS_DVBS2 && (modulation == APSK_16 || modulation == APSK_32)
+				&& strstr(m_description, "45308X") && supportsDeliverySystem(VUPLUS_SYS_DVBS2X, false);
 			p[cmdseq.num].cmd = DTV_FREQUENCY, p[cmdseq.num].u.data = satfrequency, cmdseq.num++;
-			p[cmdseq.num].cmd = DTV_DELIVERY_SYSTEM, p[cmdseq.num].u.data = system, cmdseq.num++;
+			p[cmdseq.num].cmd = DTV_DELIVERY_SYSTEM, p[cmdseq.num].u.data = useS2X ? VUPLUS_SYS_DVBS2X : system, cmdseq.num++;
 			p[cmdseq.num].cmd = DTV_MODULATION, p[cmdseq.num].u.data = modulation, cmdseq.num++;
 			p[cmdseq.num].cmd = DTV_SYMBOL_RATE, p[cmdseq.num].u.data = parm.symbol_rate, cmdseq.num++;
 
 			p[cmdseq.num].cmd = DTV_INNER_FEC;
+#ifdef DREAMNEXTGEN
+			// The DreamNextGen Si216xD demod false-locks DVB-S2 with a fixed FEC hint; the MODCOD is in the PL header.
+			if (system == SYS_DVBS2 && (!strcmp(m_description, "Si2166D") || !strcmp(m_description, "Si2169D")))
+				p[cmdseq.num].u.data = FEC_AUTO;
+			else
+#endif
 			switch (parm.fec)
 			{
 				case eDVBFrontendParametersSatellite::FEC_1_2: p[cmdseq.num].u.data = FEC_1_2; break;

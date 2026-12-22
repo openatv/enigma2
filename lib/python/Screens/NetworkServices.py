@@ -779,6 +779,7 @@ class NetworkPassword(Setup):
 			if retVal == ETIMEDOUT:
 				self.container.kill()
 			print(f"[NetworkSetup] NetworkPassword: Error {retVal}: Unable to change password!  ({strerror(retVal)})")
+			# TRANSLATORS: The first placeholder is the system error number and the last one the system error text.
 			self.session.open(MessageBox, _("Error %d: Unable to change password!  (%s)") % (retVal, strerror(retVal)), MessageBox.TYPE_ERROR, windowTitle=self.getTitle())
 		elif self.counter == 2:
 			print("[NetworkSetup] NetworkPassword: Password changed.")

@@ -89,8 +89,10 @@ class MovieListSettings:
 		if config.movielist.showCutNumber.value:
 			match = search(r"_(\d{3})$", splitext(basename(path))[0])
 			if match:
+				# TRANSLATORS: Number of a cut copy, %s is the three digit number from the filename (for example 001).
 				parts.append(_("Cut %s") % match[1])
 		if running and config.movielist.showRecordingLength.value and metadata.get("duration", 0) > 0:
+			# TRANSLATORS: %d is the number of minutes recorded so far of a running recording.
 			parts.append(_("%d min recorded") % (metadata["duration"] // 60))
 		return " · ".join(x for x in parts if x)
 
@@ -145,11 +147,12 @@ class MovieListSettings:
 		count, size = cached[:2]
 		parts = []
 		if mode in ("count", "both", "all"):
-			parts.append(_("%d movies") % count)
+			parts.append(ngettext("%d movie", "%d movies", count) % count)
 		if mode in ("size", "both", "all"):
 			parts.append(NumberScaler().scale(size, style="Iec", maxNumLen=3, decimals=1))
 		if mode in ("new", "all"):
 			newCount = movieMaintenanceState.newCounts.get(path.rstrip("/"), 0)
+			# TRANSLATORS: %d is the number of new recordings in the folder, shown in the folder row.
 			parts.append(_("%d new") % newCount if movieMaintenanceState.catalogueReady else _("New movies: update folder statistics"))
 		return " · ".join(parts)
 

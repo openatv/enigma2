@@ -10,8 +10,6 @@ from Components.config import config
 from Components.MovieLibrary import MovieLibraryClient, MovieVirtualFolders, movieLibrary
 from Components.MovieList import MovieList, MovieListServiceInfo
 from Components.MovieListSettings import movieListSettings
-from Components.PluginComponent import plugins
-from Plugins.Plugin import PluginDescriptor
 from Screens.ChoiceBox import ChoiceBox
 from Screens.MessageBox import MessageBox
 from Screens.VirtualKeyBoard import VirtualKeyBoard
@@ -53,10 +51,11 @@ class MovieFolderView:
 					path = f"aml://bookmark/{sha256(target.encode('utf-8')).hexdigest()}/"
 					self.bookmarks[path] = target
 					service = eServiceReference(eServiceReference.idFile, eServiceReference.mustDescent, path)
+					# TRANSLATORS: %s is the folder path of the bookmark.
 					item = {"title": basename(normpath(target)) or target, "description": _("Bookmark: %s") % target}
 					virtualRows.append((service, MovieListServiceInfo(item), 0, None))
 		mode = config.movielist.virtualGrouping.value
-		if root in config.movielist.ungroupedFolders.value:
+		if inTrashcan or root in config.movielist.ungroupedFolders.value:
 			mode = "off"
 		if mode != "off":
 			items = []
@@ -75,7 +74,7 @@ class MovieFolderView:
 				self.groups[path] = {"title": group["title"], "rows": members, "cached": self.rootCached}
 				groupedPaths.update(x[0].getPath() for x in members)
 				virtualRows.append(self.folderRow(path, group["title"], len(members), max(x[2] for x in members)))
-		for identifier, collection in config.movielist.collections.value.items():
+		for identifier, collection in () if inTrashcan else config.movielist.collections.value.items():
 			path = f"aml://collection/{identifier}/"
 			members = []
 			for item in collection.get("items", []):
@@ -103,6 +102,7 @@ class MovieFolderView:
 
 	def folderRow(self, path, title, count, recordedAt=0):
 		service = eServiceReference(eServiceReference.idFile, eServiceReference.mustDescent, path)
+		# TRANSLATORS: Virtual folder title, %(title)s is the folder name and %(count)d the number of movies.
 		item = {"title": _("%(title)s (%(count)d)") % {"title": title, "count": count}, "description": _("Virtual folder — movie files stay in their original locations."), "recordedAt": recordedAt}
 		return service, MovieListServiceInfo(item), recordedAt, None
 
@@ -453,6 +453,7 @@ class MovieLibraryView:
 		# The player updates this live cache; cached browsing must never open .cuts files.
 		from Screens import InfoBarGenerics
 		resumeByPath = {eServiceReference(reference).getPath(): resume for reference, resume in InfoBarGenerics.resumePointCache.items()}
+		catalogue = movieMaintenanceState.catalogue  # The snapshot keeps the progress from its last scan.
 		rows = []
 		for item in result.get("items", []):
 			item = dict(item)
@@ -464,6 +465,8 @@ class MovieLibraryView:
 			if self.physical and (resume := resumeByPath.get(path)):
 				length = resume[2] or (item.get("duration") or 0) * 90000
 				item["progress"] = min(100, 100 * resume[1] // length) if length else 0
+			elif self.physical and "progress" not in item and path in catalogue:
+				item["progress"] = catalogue[path].get("progress")  # None marks an unwatched movie, like in the folder view.
 			rows.append((service, MovieListServiceInfo(item), item.get("recordedAt", 0), None))
 			self.libraryItems[path] = item
 		self.list.markedPaths.intersection_update(self.libraryItems)
@@ -484,7 +487,8 @@ class MovieLibraryView:
 			unfiltered = movieLibrary.getProvider() is not None and self.parameters.get("type", "all") == "all" and not any(value for key, value in self.parameters.items() if key not in ("page", "type"))
 			self.screen["status"].text = _("No movies found. Scan them in the movie database plugin.") if unfiltered else _("No movies found.")
 		else:
-			self.screen["status"].text = _("Page %(page)d · %(count)d entries") % {"page": self.parameters["page"], "count": len(rows)}
+			# TRANSLATORS: %(page)d is the page number and %(count)d the number of entries on this page.
+			self.screen["status"].text = ngettext("Page %(page)d · %(count)d entry", "Page %(page)d · %(count)d entries", len(rows)) % {"page": self.parameters["page"], "count": len(rows)}
 		if result.get("indexing"):
 			self.screen["status"].text += " · " + _("Updating library index...")
 			self.refreshTimer.start(1000, True)
@@ -642,23 +646,6 @@ class MovieLibraryView:
 			self.parameters.update(page=1)
 			self.parameters[field] = value.strip()
 			self.load()
-
-	def getMenu(self):
-		choices = [(_("View") + "...", self.screen.selectMovieView), (_("Temporary layout and sorting"), self.movieActions.temporaryView), (_("Virtual collections"), self.screen.folderView.collections), (_("Play queue / playlists"), self.movieActions.queueMenu), (_("Hidden folders"), self.movieActions.hiddenFolders), (_("Reload view"), self.load)]
-		choices.append((_("Movie maintenance"), self.movieActions.maintenance))
-		if movieLibrary.getProvider() is None and self.parameters.get("view") == "latest":
-			choices.append((_("Update movie folder snapshot"), self.movieActions.scanCatalogue))
-		if not self.physical and self.getCurrentSelection() is not None:
-			choices.append((_("Open selected movie or series"), self.openItem))
-		if self.physical and self.getCurrentSelection() is not None:
-			choices.extend([(_("Select all movies on this page"), self.movieActions.markAll), (_("Clear movie selection"), self.movieActions.clearMarks), (_("Edit movie"), self.movieActions.renameMenu), (_("Move"), partial(self.movieActions.transfer, "move")), (_("Copy"), partial(self.movieActions.transfer, "copy")), (_("Delete"), self.movieActions.delete), (_("Mark as watched"), partial(self.movieActions.setWatched, True)), (_("Mark as unwatched"), partial(self.movieActions.setWatched, False)), (_("Mark / unmark movie"), self.movieActions.toggleMark)])
-			selected = tuple(item[0] for item in self.movieActions.selectedItems())
-			choices.extend([(_("Play selected movies"), self.movieActions.playSelected), (_("Chapter markers and playback position"), self.movieActions.markers)])
-			if config.movielist.eitMode.value != "off":
-				choices.append((_("Create missing EIT files"), self.movieActions.createEit))
-			choices.extend((action["label"], partial(action["callback"], self.session, selected)) for name, action in sorted(movieLibrary.actions.items()) if action["multiple"] or len(selected) == 1)
-			choices.extend((plugin.description, partial(plugin, self.session, self.getCurrentSelection()[0])) for plugin in plugins.getPlugins(PluginDescriptor.WHERE_MOVIELIST))
-		return choices
 
 	def playServices(self, services, index=0):
 		if 0 <= index < len(services):

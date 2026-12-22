@@ -309,6 +309,7 @@ class BoxInformation:  # To maintain data integrity class variables should not b
 	def getFlashDateString(self):
 		try:
 			localTime = localtime(stat("/home").st_ctime)
+			# TRANSLATORS: This is a strftime date format, translate it to the local date order.
 			result = strftime(_("%Y-%m-%d"), localTime) if localTime.tm_year >= 2011 else _("Unknown")
 		except Exception:
 			result = _("Unknown")

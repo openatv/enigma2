@@ -442,7 +442,7 @@ class PUMainScreen(Screen):
 				self["update"].setText(_("update"))
 				config.pud.just_update.value = True
 			if config.pud.lastdate.value == "":
-				self.session.open(MessageBox, _("No Settings loaded !!\n\nPlease install first a settinglist"), MessageBox.TYPE_INFO, timeout=15)
+				self.session.open(MessageBox, _("No settings loaded!\n\nPlease install a settings list first."), MessageBox.TYPE_INFO, timeout=15)
 			config.pud.autocheck.value = True
 			puTimerClass.timerSetting()
 		config.pud.save()

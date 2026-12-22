@@ -15,7 +15,8 @@ public:
 	enum
 	{
 		orHorizontal,
-		orVertical
+		orVertical,
+		orCircular = 0x20 // Ring that fills clockwise from 12 o'clock (counter-clockwise when swapped).
 	};
 	void setOrientation(uint8_t orientation, uint8_t swapped = 0);
 	// Border functions needs to be override because we using local variables for slider and the paint of the widget should not use the local variables
@@ -40,6 +41,7 @@ public:
 	void setAlphatest(int alphatest); /* 1 for alphatest, 2 for alphablend */
 	void setIsScrollbar();
 	void setGradientMode(bool explicitMode);
+	void setRingWidth(int width); // Stroke width for orCircular, 0 = automatic (a tenth of the diameter).
 	static void setDefaultBorderWidth(int borderwidth)
 	{
 		defaultSliderBorderWidth = borderwidth;
@@ -100,6 +102,26 @@ private:
 	bool m_foreground_gradient_fullcolor = false;
 	uint8_t m_foreground_gradient_direction = 0;
 	std::vector<gRGB> m_foreground_gradient_colors;
+
+#ifndef SWIG
+	// orCircular: the ring is drawn anti-aliased into a cached 32 bpp pixmap and blended onto the widget.
+	int m_ring_width = 0;
+	bool m_have_explicit_start = false;
+	ePtr<gPixmap> m_ring_pixmap;
+	struct RingKey
+	{
+		int w = -1, h = -1, width = -1, min = 0, max = 0, start = 0, value = 0;
+		uint8_t swapped = 0;
+		uint32_t fg = 0, track = 0;
+		bool have_track = false;
+		bool operator==(const RingKey &o) const
+		{
+			return w == o.w && h == o.h && width == o.width && min == o.min && max == o.max && start == o.start && value == o.value &&
+				swapped == o.swapped && fg == o.fg && track == o.track && have_track == o.have_track;
+		}
+	} m_ring_key;
+	void paintRing(gPainter &painter, ePtr<eWindowStyle> &style);
+#endif
 
 };
 

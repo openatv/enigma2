@@ -132,7 +132,7 @@ TranslationHelper = [
 	["Active clients", _("Active clients")],
 	["Total handled client ecm's", _("Total handled client ecm's")],
 	["Total handled client emm's", _("Total handled client emm's")],
-	["Peak load (max queued requests per workerthread)", _("Peak load (max queued requests per workerthread)")],
+	["Peak load (max queued requests per workerthread)", _("Peak load (max queued requests per worker thread)")],
 	["card reader", _("card reader")],
 	["no or unknown card inserted", _("no or unknown card inserted")],
 	["system:", _("system:")],
