@@ -295,11 +295,12 @@ subsequent batches can render as soon as the smaller allocation succeeds.
 A failed text VBO allocation/update attempts one rebuild with an exact-sized
 buffer; its capacity is recorded only after successful allocation.
 
-`[gEGLDC] text render failure` includes the operation, error, atlas size,
-texture, dirty rectangle, batch size, OSD size, framebuffer and viewport.
-`[gTextShader] GL error` identifies shader/VBO/draw failures. Failure logs are
-limited to the first eight and every 64th failure per logger; recovery is
-reported with the same limit. Successful new atlas uploads are logged at
+`[gEGLDC] text render failure` includes the operation, atlas size, texture,
+dirty state, batch size, OSD size, framebuffer and viewport.
+`[gEGLDC] GL error stage=...` covers all GL error checks, including
+shader/VBO/draw failures: every error is counted, and the main loop logs one
+line per stage and error code once a second. Text render failure and recovery
+logs are limited to the first eight and every 64th. Successful new atlas uploads are logged at
 debug level with size and texture ID, including growth to 2048x2048.
 These checks detect GL-reported failures, not a driver silently returning
 incorrect pixels. A repeat on a receiver still requires HDMI inspection and

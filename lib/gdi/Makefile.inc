@@ -71,6 +71,7 @@ gdi_libenigma_gdi_a_SOURCES += \
 	gdi/egl/shader/gtext_shader.cpp \
 	gdi/egl/shader/gtexture_shader.cpp \
 	gdi/egl/gegldc.cpp \
+	gdi/egl/gl_errors.cpp \
 	gdi/egl/gles_version.cpp \
 	gdi/egl/gtexture_manager.cpp
 gdiinclude_HEADERS += \
@@ -86,6 +87,7 @@ gdiinclude_HEADERS += \
 	gdi/egl/shader/gtexture_shader.h \
 	gdi/egl/shader/guniform_cache.h \
 	gdi/egl/gegldc.h \
+	gdi/egl/gl_errors.h \
 	gdi/egl/gles_version.h \
 	gdi/egl/gtexture_manager.h
 

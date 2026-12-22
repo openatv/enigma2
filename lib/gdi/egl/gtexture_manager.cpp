@@ -1,4 +1,5 @@
 #include <lib/base/eerror.h>
+#include <lib/gdi/egl/gl_errors.h>
 #include <lib/gdi/egl/gles_version.h>
 #include <lib/gdi/egl/gtexture_manager.h>
 #include <lib/gdi/egl/gegldc.h>
@@ -281,7 +282,7 @@ GLuint gTextureManager::createTextureFromDmabuf(gUnmanagedSurface* surface) {
 
 	glEGLImageTargetTexture2DOES(GL_TEXTURE_2D, (void *)image);
 	glBindTexture(GL_TEXTURE_2D, 0);
-	if (!texture_id || glGetError() != GL_NO_ERROR) {
+	if (!texture_id || gles::takeErrors("dmabuf texture import") != GL_NO_ERROR) {
 		++m_upload_stats.importFailures;
 		glDeleteTextures(1, &texture_id);
 		auto destroyImage = (PFNEGLDESTROYIMAGEKHRPROC)eglGetProcAddress("eglDestroyImageKHR");
@@ -398,7 +399,7 @@ GLuint gTextureManager::createTextureFromDreamBcmIon(gUnmanagedSurface* surface)
 		glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_T, GL_CLAMP_TO_EDGE);
 		glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_SWIZZLE_R, GL_BLUE);
 		glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_SWIZZLE_B, GL_RED);
-		error = glGetError();
+		error = gles::takeErrors("ION upload");
 		if (error == GL_NO_ERROR && ensureOffscreenTextureShader()) {
 			glGenTextures(1, &result);
 			glBindTexture(GL_TEXTURE_2D, result);
@@ -410,7 +411,7 @@ GLuint gTextureManager::createTextureFromDreamBcmIon(gUnmanagedSurface* surface)
 			glGenFramebuffers(1, &fbo);
 			glBindFramebuffer(GL_FRAMEBUFFER, fbo);
 			glFramebufferTexture2D(GL_FRAMEBUFFER, GL_COLOR_ATTACHMENT0, GL_TEXTURE_2D, result, 0);
-			error = glGetError();
+			error = gles::takeErrors("ION upload");
 			if (error == GL_NO_ERROR && glCheckFramebufferStatus(GL_FRAMEBUFFER) == GL_FRAMEBUFFER_COMPLETE) {
 				glViewport(0, 0, surface->x, surface->y);
 				m_offscreen_texture_shader.setFramebufferResolution(surface->x, surface->y);
@@ -418,7 +419,7 @@ GLuint gTextureManager::createTextureFromDreamBcmIon(gUnmanagedSurface* surface)
 					0, 0, (float)surface->x / native.width, 1, false, false);
 				// Source ownership returns to CPU/BCM after this call; no borrowed GPU read may remain.
 				glFinish();
-				error = glGetError();
+				error = gles::takeErrors("ION upload");
 				const char *verify = getenv("E2EGL_DREAMBCM_ION_VERIFY");
 				if (error == GL_NO_ERROR && verify && verify[0] == '1') {
 					// Diagnostic only: compare the actual shader output with the CPU BGRA contract.
@@ -428,7 +429,7 @@ GLuint gTextureManager::createTextureFromDreamBcmIon(gUnmanagedSurface* surface)
 					std::vector<uint8_t> pixels(bytes);
 					glReadPixels(0, 0, surface->x, surface->y, GL_RGBA, GL_UNSIGNED_BYTE, pixels.data());
 					glPixelStorei(GL_PACK_ALIGNMENT, packAlignment);
-					error = glGetError();
+					error = gles::takeErrors("ION upload");
 					unsigned long long mismatches = 0;
 					for (int y = 0; y < surface->y; ++y) {
 						const uint8_t *expected = (const uint8_t *)surface->data + y * surface->stride;
@@ -557,7 +558,7 @@ GLuint gTextureManager::createSharedNativeTarget(gUnmanagedSurface* surface)
 		// Sampling sees logical RGBA; framebuffer stores raw BGRA bytes.
 		glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_SWIZZLE_R, GL_BLUE);
 		glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_SWIZZLE_B, GL_RED);
-		if (glGetError() != GL_NO_ERROR) {
+		if (gles::takeErrors("shared native texture") != GL_NO_ERROR) {
 			glDeleteTextures(1, &texture);
 			destroyImage(m_egl_display, image);
 			texture = 0;
@@ -649,6 +650,7 @@ GLuint gTextureManager::createTextureFromSurface(gUnmanagedSurface* surface) {
 	// opcode. Release it before allocating its replacement, also with an empty cache.
 	processDeletions();
 
+	gles::takeErrors("before texture upload");
 	GLuint texture_id = createSharedNativeTarget(surface);
 	if (texture_id != 0)
 		return texture_id;
@@ -679,7 +681,7 @@ GLuint gTextureManager::createTextureFromSurface(gUnmanagedSurface* surface) {
 		auto retry = [&]() {
 			processDeletions();
 			glTexImage2D(GL_TEXTURE_2D, 0, internalFormat, width, height, 0, format, GL_UNSIGNED_BYTE, data);
-			return glGetError();
+			return gles::takeErrors("texture upload retry");
 		};
 		trimContentTextureCache(entries, bytes > needed ? bytes - needed : 0);
 		error = retry();
@@ -740,20 +742,14 @@ GLuint gTextureManager::createTextureFromSurface(gUnmanagedSurface* surface) {
 
 		glPixelStorei(GL_UNPACK_ALIGNMENT, 4);
 		glTexImage2D(GL_TEXTURE_2D, 0, GL_RGBA, width, height, 0, upload_format, GL_UNSIGNED_BYTE, upload_data);
-		GLenum err = glGetError();
+		GLenum err = gles::takeErrors("32-bit texture upload");
 		if (err != GL_NO_ERROR && can_upload_bgra && !converted_upload) {
-			static int bgra_retry_log_count = 0;
-			if (bgra_retry_log_count < 8) {
-				++bgra_retry_log_count;
-				eDebug("[gTextureManager] BGRA texture upload failed: 0x%x, retrying RGBA for %dx%d stride=%d", err, width, height, surface->stride);
-			}
 			convert_to_rgba();
 			glTexImage2D(GL_TEXTURE_2D, 0, GL_RGBA, width, height, 0, GL_RGBA, GL_UNSIGNED_BYTE, upload_data);
-			err = glGetError();
+			err = gles::takeErrors("32-bit RGBA texture upload");
 		}
 		err = retryWithCacheSpace(err, GL_RGBA, upload_format, upload_data, 4);
 		if (err != GL_NO_ERROR) {
-			eDebug("[gTextureManager] glTexImage2D 32-bit upload failed: 0x%x for %dx%d stride=%d", err, width, height, surface->stride);
 			glBindTexture(GL_TEXTURE_2D, 0);
 			glDeleteTextures(1, &texture_id);
 			return 0;
@@ -772,10 +768,9 @@ GLuint gTextureManager::createTextureFromSurface(gUnmanagedSurface* surface) {
 		}
 		glPixelStorei(GL_UNPACK_ALIGNMENT, 2);
 		glTexImage2D(GL_TEXTURE_2D, 0, GL_RGB, width, height, 0, GL_RGB, GL_UNSIGNED_SHORT_5_6_5, rgb565.data());
-		const GLenum error = glGetError();
+		const GLenum error = gles::takeErrors("RGB565 texture upload");
 		glPixelStorei(GL_UNPACK_ALIGNMENT, 4);
 		if (error != GL_NO_ERROR) {
-			eDebug("[gTextureManager] RGB565 upload failed: 0x%x for %dx%d", error, width, height);
 			glBindTexture(GL_TEXTURE_2D, 0);
 			glDeleteTextures(1, &texture_id);
 			return 0;
@@ -801,10 +796,9 @@ GLuint gTextureManager::createTextureFromSurface(gUnmanagedSurface* surface) {
 
 		glPixelStorei(GL_UNPACK_ALIGNMENT, 1);
 		glTexImage2D(GL_TEXTURE_2D, 0, GL_RGBA, width, height, 0, GL_RGBA, GL_UNSIGNED_BYTE, rgba_buffer.data());
-		const GLenum error = retryWithCacheSpace(glGetError(), GL_RGBA, GL_RGBA, rgba_buffer.data(), 4);
+		const GLenum error = retryWithCacheSpace(gles::takeErrors("CLUT texture upload"), GL_RGBA, GL_RGBA, rgba_buffer.data(), 4);
 		glPixelStorei(GL_UNPACK_ALIGNMENT, 4);
 		if (error != GL_NO_ERROR) {
-			eDebug("[gTextureManager] 8-bit CLUT upload failed: 0x%x for %dx%d stride=%d colors=%d", error, width, height, surface->stride, surface->clut.colors);
 			glDeleteTextures(1, &texture_id);
 			return 0;
 		}
@@ -829,10 +823,9 @@ GLuint gTextureManager::createTextureFromSurface(gUnmanagedSurface* surface) {
 		}
 #endif
 		glTexImage2D(GL_TEXTURE_2D, 0, internal_fmt, width, height, 0, src_fmt, GL_UNSIGNED_BYTE, upload_data);
-		const GLenum error = retryWithCacheSpace(glGetError(), internal_fmt, src_fmt, upload_data, 1);
+		const GLenum error = retryWithCacheSpace(gles::takeErrors("luminance texture upload"), internal_fmt, src_fmt, upload_data, 1);
 		glPixelStorei(GL_UNPACK_ALIGNMENT, 4);
 		if (error != GL_NO_ERROR) {
-			eDebug("[gTextureManager] 8-bit luminance upload failed: 0x%x for %dx%d stride=%d", error, width, height, surface->stride);
 			glDeleteTextures(1, &texture_id);
 			return 0;
 		}
@@ -1264,7 +1257,7 @@ bool gTextureManager::fillSurface(gUnmanagedSurface* surface, const eRect& area,
 	glClearColor(previous_clear_color[0], previous_clear_color[1], previous_clear_color[2], previous_clear_color[3]);
 	glBindFramebuffer(GL_FRAMEBUFFER, previous_framebuffer);
 
-	if (glGetError() != GL_NO_ERROR)
+	if (gles::takeErrors("surface fill") != GL_NO_ERROR)
 		return false;
 
 	return finishSurfaceWrite(surface);
@@ -1346,7 +1339,7 @@ bool gTextureManager::drawRectangleSurface(gUnmanagedSurface* surface, const gRe
 			nativeColors, direction, alphablend, gradient_full_size, textureColorAlpha(background_color), swapChannels(background_color), border_width, swapChannels(border_color), replaceCoverage);
 	}
 
-	GLenum err = glGetError();
+	GLenum err = gles::takeErrors("surface rectangle");
 	if (blend_enabled)
 		glEnable(GL_BLEND);
 	else
@@ -1431,7 +1424,7 @@ bool gTextureManager::blitSurface(gUnmanagedSurface* dst, gUnmanagedSurface* src
 		gTextureShader::alphaTestMode(alpha_test, (flags & gPixmap::blitScale) && (dest_rect.width() != src->x || dest_rect.height() != src->y), false), false, 0, 0, -1, -1,
 		dst->nativeSwapChannels);
 
-	GLenum err = glGetError();
+	GLenum err = gles::takeErrors("surface blit");
 	if (blend_enabled)
 		glEnable(GL_BLEND);
 	else
@@ -1498,7 +1491,7 @@ bool gTextureManager::syncSurfaceToCPU(gUnmanagedSurface* surface) {
 	glBindFramebuffer(GL_FRAMEBUFFER, surface->gl_framebuffer_id);
 	glPixelStorei(GL_PACK_ALIGNMENT, 4);
 	glReadPixels(0, 0, surface->x, surface->y, GL_RGBA, GL_UNSIGNED_BYTE, rgba.data());
-	GLenum err = glGetError();
+	GLenum err = gles::takeErrors("surface readback");
 	glPixelStorei(GL_PACK_ALIGNMENT, previous_pack_alignment);
 	glBindFramebuffer(GL_FRAMEBUFFER, previous_framebuffer);
 	if (err != GL_NO_ERROR)

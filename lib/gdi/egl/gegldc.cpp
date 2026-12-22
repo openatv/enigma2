@@ -4,6 +4,7 @@
 #include <lib/base/modelinformation.h>
 #include <lib/gdi/egl/ganimationstyles.h>
 #include <lib/gdi/egl/gegldc.h>
+#include <lib/gdi/egl/gl_errors.h>
 #include <lib/gdi/egl/gles_version.h>
 #include <lib/gdi/fb.h>
 #include <lib/gdi/ganimation.h>
@@ -882,6 +883,8 @@ bool gEGLDC::tryInitEGL(int version) {
 	// 4. create the context
 	const EGLint context_attribs[] = {EGL_CONTEXT_CLIENT_VERSION, version, EGL_NONE};
 
+	m_bound_framebuffer = 0;
+	m_scene_viewport_set = false;
 	m_egl_context = eglCreateContext(m_egl_display, m_egl_config, EGL_NO_CONTEXT, context_attribs);
 	if (m_egl_context == EGL_NO_CONTEXT) {
 		eDebug("[gEGLDC] eglCreateContext for GLES%d failed.", version);
@@ -949,7 +952,12 @@ bool gEGLDC::createFramebufferOutput() {
 			return false;
 		}
 	}
-	if (!m_fb_output.create(m_egl_display, surfaceWidth(), surfaceHeight())) {
+	const bool created = m_fb_output.create(m_egl_display, surfaceWidth(), surfaceHeight());
+	// Recreating the output can delete the currently bound scanout page.
+	GLint framebuffer = 0;
+	glGetIntegerv(GL_FRAMEBUFFER_BINDING, &framebuffer);
+	m_bound_framebuffer = framebuffer;
+	if (!created) {
 		// Without a surface exec() keeps retrying through refresh().
 		unbindContext();
 		eglDestroySurface(m_egl_display, m_egl_surface);
@@ -1084,12 +1092,15 @@ bool gEGLDC::runSurfaceOperation(const std::function<bool(gTextureManager&)>& op
 		glDisable(capabilities[i]);
 	}
 	glColorMask(GL_TRUE, GL_TRUE, GL_TRUE, GL_TRUE);
+	gles::takeErrors("before surface operation");
 	GLuint operationVao = 0;
 	glGenVertexArrays(1, &operationVao);
 	glBindVertexArray(operationVao);
-	result = operation(m_texture_manager);
+	if (gles::takeErrors("surface operation setup") == GL_NO_ERROR)
+		result = operation(m_texture_manager);
 	glBindFramebuffer(GL_READ_FRAMEBUFFER, readFbo);
 	glBindFramebuffer(GL_DRAW_FRAMEBUFFER, drawFbo);
+	m_bound_framebuffer = drawFbo;
 	glViewport(viewport[0], viewport[1], viewport[2], viewport[3]);
 	glScissor(scissor[0], scissor[1], scissor[2], scissor[3]);
 	glColorMask(mask[0], mask[1], mask[2], mask[3]);
@@ -1365,12 +1376,13 @@ bool gEGLDC::currentFramebufferUsesSurface() const {
 	if (!sceneFramebufferActive())
 		return true;
 
-	GLint framebuffer = 0;
-	glGetIntegerv(GL_FRAMEBUFFER_BINDING, &framebuffer);
-	return framebuffer == 0;
+	return m_bound_framebuffer == 0;
 }
 
 void gEGLDC::setGlScissor(const eRect& rect) {
+#ifdef GEGLDC_CHECK_STATE
+	checkTrackedState();
+#endif
 	if (currentFramebufferIsScene()) {
 		const eRect scene_rect = logicalToSceneRect(rect);
 		glScissor(scene_rect.x(), m_scene_frame_height - scene_rect.bottom(), scene_rect.width(), scene_rect.height());
@@ -2178,14 +2190,12 @@ bool gEGLDC::readFramebufferRegion(const eRect& pos, gPixmap* pixmap) {
 		return false;
 
 	std::vector<uint8_t> rgba(read_width * read_height * 4);
-	GLint previous_framebuffer = 0;
-	if (scene_framebuffer) {
-		glGetIntegerv(GL_FRAMEBUFFER_BINDING, &previous_framebuffer);
-		glBindFramebuffer(GL_FRAMEBUFFER, m_scene_framebuffer);
-	}
+	const GLuint previous_framebuffer = m_bound_framebuffer;
+	if (scene_framebuffer)
+		bindFramebuffer(m_scene_framebuffer);
 	glReadPixels(read_x0, framebuffer_height - read_y1, read_width, read_height, GL_RGBA, GL_UNSIGNED_BYTE, rgba.data());
 	if (scene_framebuffer)
-		glBindFramebuffer(GL_FRAMEBUFFER, previous_framebuffer);
+		bindFramebuffer(previous_framebuffer);
 
 	const bool scale_readback = scaled_scene_framebuffer || window_framebuffer;
 	for (int y = 0; y < height; ++y) {
@@ -2225,22 +2235,21 @@ bool gEGLDC::readOSDToBGRA(std::vector<unsigned char>& pixels, int& width, int& 
 	flushFillBatch();
 	flushTextBatch();
 
-	GLint previous_framebuffer = 0;
+	const GLuint previous_framebuffer = m_bound_framebuffer;
 	GLint previous_pack_alignment = 0;
-	glGetIntegerv(GL_FRAMEBUFFER_BINDING, &previous_framebuffer);
 	glGetIntegerv(GL_PACK_ALIGNMENT, &previous_pack_alignment);
 
 	const bool read_scene_framebuffer = sceneFramebufferActive();
 	int read_width = 0;
 	int read_height = 0;
 	if (read_scene_framebuffer) {
-		glBindFramebuffer(GL_FRAMEBUFFER, m_scene_framebuffer);
+		bindFramebuffer(m_scene_framebuffer);
 		width = m_width;
 		height = m_height;
 		read_width = m_scene_frame_width;
 		read_height = m_scene_frame_height;
 	} else {
-		glBindFramebuffer(GL_FRAMEBUFFER, 0);
+		bindFramebuffer(0);
 		width = surfaceWidth();
 		height = surfaceHeight();
 		read_width = width;
@@ -2248,7 +2257,7 @@ bool gEGLDC::readOSDToBGRA(std::vector<unsigned char>& pixels, int& width, int& 
 	}
 
 	if (width <= 0 || height <= 0 || read_width <= 0 || read_height <= 0) {
-		glBindFramebuffer(GL_FRAMEBUFFER, previous_framebuffer);
+		bindFramebuffer(previous_framebuffer);
 		glPixelStorei(GL_PACK_ALIGNMENT, previous_pack_alignment);
 		if (!already_current)
 			releaseCurrent();
@@ -2256,20 +2265,18 @@ bool gEGLDC::readOSDToBGRA(std::vector<unsigned char>& pixels, int& width, int& 
 	}
 
 	std::vector<uint8_t> rgba((size_t)read_width * (size_t)read_height * 4U);
-	while (glGetError() != GL_NO_ERROR) {
-	}
+	gles::takeErrors("before OSD readback");
 	glPixelStorei(GL_PACK_ALIGNMENT, 1);
 	glFinish();
 	glReadPixels(0, 0, read_width, read_height, GL_RGBA, GL_UNSIGNED_BYTE, rgba.data());
-	const GLenum error = glGetError();
+	const GLenum error = gles::takeErrors("OSD readback");
 
-	glBindFramebuffer(GL_FRAMEBUFFER, previous_framebuffer);
+	bindFramebuffer(previous_framebuffer);
 	glPixelStorei(GL_PACK_ALIGNMENT, previous_pack_alignment);
 	if (!already_current)
 		releaseCurrent();
 
 	if (error != GL_NO_ERROR) {
-		eDebug("[gEGLDC] e2egl capture glReadPixels failed: 0x%x", error);
 		width = 0;
 		height = 0;
 		return false;
@@ -2530,21 +2537,46 @@ eRect gEGLDC::logicalToSceneRect(const eRect& rect) const {
 }
 
 bool gEGLDC::currentFramebufferIsScene() const {
-	if (!sceneFramebufferActive())
-		return false;
+	return m_bound_framebuffer && sceneFramebufferActive() &&
+		(m_bound_framebuffer == m_scene_framebuffer || m_bound_framebuffer == m_scene_spare_framebuffer);
+}
 
+#ifdef GEGLDC_CHECK_STATE
+unsigned int gEGLDC::s_tracked_state_mismatches = 0;
+
+void gEGLDC::checkTrackedState() {
 	GLint framebuffer = 0;
 	glGetIntegerv(GL_FRAMEBUFFER_BINDING, &framebuffer);
-	return framebuffer == (GLint)m_scene_framebuffer || framebuffer == (GLint)m_scene_spare_framebuffer;
+	if ((GLuint)framebuffer != m_bound_framebuffer) {
+		if (!s_tracked_state_mismatches++)
+			eWarning("[gEGLDC] tracked framebuffer %u, GL has %d", m_bound_framebuffer, framebuffer);
+		m_bound_framebuffer = framebuffer;
+	}
+	if (!m_scene_viewport_set)
+		return;
+	GLint viewport[4] = {};
+	glGetIntegerv(GL_VIEWPORT, viewport);
+	if (viewport[0] || viewport[1] || viewport[2] != m_scene_frame_width || viewport[3] != m_scene_frame_height) {
+		if (!s_tracked_state_mismatches++)
+			eWarning("[gEGLDC] tracked scene viewport %dx%d, GL has %d,%d %dx%d", m_scene_frame_width,
+				m_scene_frame_height, viewport[0], viewport[1], viewport[2], viewport[3]);
+		m_scene_viewport_set = false;
+	}
+}
+#endif
+
+void gEGLDC::bindFramebuffer(GLuint framebuffer) {
+	glBindFramebuffer(GL_FRAMEBUFFER, framebuffer);
+	m_bound_framebuffer = framebuffer;
 }
 
 void gEGLDC::bindWindowFramebuffer() {
 #ifdef DREAMNEXTGEN
 	m_fb_output.waitBackPage();
 	// A deferred page binds the existing pbuffer instead of scanout memory.
-	glBindFramebuffer(GL_FRAMEBUFFER, m_fb_output.backFramebuffer());
+	bindFramebuffer(m_fb_output.backFramebuffer());
 #else
-	glBindFramebuffer(GL_FRAMEBUFFER, 0);
+	bindFramebuffer(0);
 #endif
 	applyWindowViewport();
 }
@@ -2553,9 +2585,10 @@ void gEGLDC::bindAnimationFramebuffer() {
 #ifdef DREAMNEXTGEN
 	// The page is scanned out top-down, so draw the animation with a top-down viewport and projection.
 	m_fb_output.waitBackPage();
-	glBindFramebuffer(GL_FRAMEBUFFER, m_fb_output.backFramebuffer());
+	bindFramebuffer(m_fb_output.backFramebuffer());
 	const eRect dst = osdDestinationSurface();
 	glViewport(dst.x(), dst.y(), dst.width(), dst.height());
+	m_scene_viewport_set = false;
 	m_texture_shader.setFramebufferResolution((float)m_width, (float)m_height);
 	m_advanced_shader.setFramebufferResolution((float)m_width, (float)m_height);
 #else
@@ -2601,39 +2634,37 @@ eRect gEGLDC::logicalToSurfaceRect(const eRect& rect) const {
 void gEGLDC::applyWindowViewport() {
 	const eRect dst = osdDestinationSurface();
 	glViewport(dst.x(), surfaceHeight() - (dst.y() + dst.height()), dst.width(), dst.height());
+	m_scene_viewport_set = false;
 }
 
 bool gEGLDC::ensureSceneFramebufferObject(GLuint& texture, GLuint& framebuffer, bool& valid, int width, int height, const char* label) {
 	if (width <= 0 || height <= 0)
 		return false;
 
-	if (texture && framebuffer) {
-		// Called for every drawing opcode. Nothing is created, so there is no
-		// state to save and restore. Keep clearing earlier errors, as callers'
-		// later glGetError checks expect.
-		while (glGetError() != GL_NO_ERROR) {
-		}
+	if (texture && framebuffer)
 		return true;
-	}
 
-	GLint previous_framebuffer = 0;
+	GLuint previous_framebuffer = m_bound_framebuffer;
 	GLint previous_texture = 0;
 	GLint previous_viewport[4] = {0, 0, 0, 0};
 	GLboolean scissor_enabled = glIsEnabled(GL_SCISSOR_TEST);
 	GLboolean blend_enabled = glIsEnabled(GL_BLEND);
 	GLfloat previous_clear_color[4] = {0.0f, 0.0f, 0.0f, 0.0f};
 
-	glGetIntegerv(GL_FRAMEBUFFER_BINDING, &previous_framebuffer);
 	glGetIntegerv(GL_TEXTURE_BINDING_2D, &previous_texture);
 	glGetIntegerv(GL_VIEWPORT, previous_viewport);
 	glGetFloatv(GL_COLOR_CLEAR_VALUE, previous_clear_color);
 
-	while (glGetError() != GL_NO_ERROR) {
-	}
+	gles::takeErrors("before scene framebuffer");
 
 	if ((texture && !framebuffer) || (!texture && framebuffer)) {
-		if (framebuffer)
+		if (framebuffer) {
+			if (previous_framebuffer == framebuffer) {
+				bindFramebuffer(0);
+				previous_framebuffer = 0;
+			}
 			glDeleteFramebuffers(1, &framebuffer);
+		}
 		if (texture)
 			glDeleteTextures(1, &texture);
 		texture = 0;
@@ -2652,14 +2683,14 @@ bool gEGLDC::ensureSceneFramebufferObject(GLuint& texture, GLuint& framebuffer, 
 	glTexImage2D(GL_TEXTURE_2D, 0, GL_RGBA, width, height, 0, GL_RGBA, GL_UNSIGNED_BYTE, nullptr);
 
 	glGenFramebuffers(1, &new_framebuffer);
-	glBindFramebuffer(GL_FRAMEBUFFER, new_framebuffer);
+	bindFramebuffer(new_framebuffer);
 	glFramebufferTexture2D(GL_FRAMEBUFFER, GL_COLOR_ATTACHMENT0, GL_TEXTURE_2D, new_texture, 0);
 	const GLenum status = glCheckFramebufferStatus(GL_FRAMEBUFFER);
-	const GLenum error = glGetError();
+	const GLenum error = gles::takeErrors("scene framebuffer");
 
 	if (status != GL_FRAMEBUFFER_COMPLETE || error != GL_NO_ERROR) {
 		eDebug("[gEGLDC] %s framebuffer unavailable status=0x%x error=0x%x", label, status, error);
-		glBindFramebuffer(GL_FRAMEBUFFER, previous_framebuffer);
+		bindFramebuffer(previous_framebuffer);
 		glBindTexture(GL_TEXTURE_2D, previous_texture);
 		if (new_framebuffer)
 			glDeleteFramebuffers(1, &new_framebuffer);
@@ -2691,7 +2722,7 @@ bool gEGLDC::ensureSceneFramebufferObject(GLuint& texture, GLuint& framebuffer, 
 		glDisable(GL_SCISSOR_TEST);
 	glClearColor(previous_clear_color[0], previous_clear_color[1], previous_clear_color[2], previous_clear_color[3]);
 	glViewport(previous_viewport[0], previous_viewport[1], previous_viewport[2], previous_viewport[3]);
-	glBindFramebuffer(GL_FRAMEBUFFER, previous_framebuffer);
+	bindFramebuffer(previous_framebuffer);
 	glBindTexture(GL_TEXTURE_2D, previous_texture);
 
 	static int scene_log_count = 0;
@@ -2743,6 +2774,7 @@ void gEGLDC::deleteSceneFramebuffer() {
 	m_event_animation.effect.reset();
 	m_event_animation.selection = nullptr;
 	m_selection.reset();
+	m_scene_viewport_set = false;
 	if (!m_scene_framebuffer && !m_scene_frame_texture && !m_scene_spare_framebuffer && !m_scene_spare_frame_texture) {
 		m_scene_frame_width = 0;
 		m_scene_frame_height = 0;
@@ -2754,10 +2786,9 @@ void gEGLDC::deleteSceneFramebuffer() {
 	}
 
 	if (isInitialized()) {
-		GLint previous_framebuffer = 0;
-		glGetIntegerv(GL_FRAMEBUFFER_BINDING, &previous_framebuffer);
-		if (previous_framebuffer == (GLint)m_scene_framebuffer || previous_framebuffer == (GLint)m_scene_spare_framebuffer)
-			glBindFramebuffer(GL_FRAMEBUFFER, 0);
+		if (m_bound_framebuffer &&
+			(m_bound_framebuffer == m_scene_framebuffer || m_bound_framebuffer == m_scene_spare_framebuffer))
+			bindFramebuffer(0);
 		if (m_scene_framebuffer)
 			glDeleteFramebuffers(1, &m_scene_framebuffer);
 		if (m_scene_frame_texture)
@@ -2789,8 +2820,15 @@ bool gEGLDC::bindSceneFramebuffer() {
 	if (!ensureSceneFramebuffer())
 		return false;
 
-	glBindFramebuffer(GL_FRAMEBUFFER, m_scene_framebuffer);
-	glViewport(0, 0, m_scene_frame_width, m_scene_frame_height);
+#ifdef GEGLDC_CHECK_STATE
+	checkTrackedState();
+#endif
+	if (m_bound_framebuffer != m_scene_framebuffer)
+		bindFramebuffer(m_scene_framebuffer);
+	if (!m_scene_viewport_set) {
+		glViewport(0, 0, m_scene_frame_width, m_scene_frame_height);
+		m_scene_viewport_set = true;
+	}
 	return true;
 }
 
@@ -2801,7 +2839,6 @@ void gEGLDC::clearSceneFramebuffer() {
 	glDisable(GL_BLEND);
 	glDisable(GL_SCISSOR_TEST);
 	glColorMask(GL_TRUE, GL_TRUE, GL_TRUE, GL_TRUE);
-	glViewport(0, 0, m_scene_frame_width, m_scene_frame_height);
 	glClearColor(0.0f, 0.0f, 0.0f, 0.0f);
 	glClear(GL_COLOR_BUFFER_BIT);
 	m_scene_frame_valid = true;
@@ -2890,8 +2927,9 @@ bool gEGLDC::beginSceneFramebufferAnimation() {
 	const GLuint old_texture = m_scene_frame_texture;
 	const eRect full_frame(0, 0, m_width, m_height);
 
-	glBindFramebuffer(GL_FRAMEBUFFER, m_scene_spare_framebuffer);
+	bindFramebuffer(m_scene_spare_framebuffer);
 	glViewport(0, 0, m_scene_frame_width, m_scene_frame_height);
+	m_scene_viewport_set = true;
 	glDisable(GL_SCISSOR_TEST);
 	glClearColor(0.0f, 0.0f, 0.0f, 0.0f);
 	glClear(GL_COLOR_BUFFER_BIT);
@@ -2925,6 +2963,8 @@ void gEGLDC::finishSceneFramebufferAnimation() {
 }
 
 bool gEGLDC::swapWindowFramebuffer() {
+	// Errors from calls without their own check, so they do not reach the next frame's checks.
+	gles::takeErrors("frame");
 	const unsigned long long swap_start_us = e2eglNowUs();
 #ifdef DREAMNEXTGEN
 	if (!m_fb_output.present(m_fb))
@@ -2978,25 +3018,22 @@ bool gEGLDC::copyCurrentFrameToTexture(GLuint& texture) {
 	if (!ensureFrameTexture(texture))
 		return false;
 
-	GLint previous_framebuffer = 0;
-	if (sceneFramebufferActive()) {
-		glGetIntegerv(GL_FRAMEBUFFER_BINDING, &previous_framebuffer);
-		glBindFramebuffer(GL_FRAMEBUFFER, m_scene_framebuffer);
-	}
+	const GLuint previous_framebuffer = m_bound_framebuffer;
+	if (sceneFramebufferActive())
+		bindFramebuffer(m_scene_framebuffer);
 
-	while (glGetError() != GL_NO_ERROR) {
-	}
+	gles::takeErrors("before frame copy");
 	glBindTexture(GL_TEXTURE_2D, texture);
 	glCopyTexSubImage2D(GL_TEXTURE_2D, 0, 0, 0, 0, 0, m_frame_texture_width, m_frame_texture_height);
 	glBindTexture(GL_TEXTURE_2D, 0);
 	if (sceneFramebufferActive())
-		glBindFramebuffer(GL_FRAMEBUFFER, previous_framebuffer);
+		bindFramebuffer(previous_framebuffer);
 	static int frame_capture_log_count = 0;
 	if (frame_capture_log_count < 4) {
 		++frame_capture_log_count;
 		eDebug("[gEGLDC] captured frame texture %dx%d logical=%dx%d", m_frame_texture_width, m_frame_texture_height, m_width, m_height);
 	}
-	return glGetError() == GL_NO_ERROR;
+	return gles::takeErrors("frame copy") == GL_NO_ERROR;
 }
 
 void gEGLDC::markFullFrame() {
@@ -3232,7 +3269,10 @@ bool gEGLDC::captureCompactTexture(GLuint& texture, const eRect& source)
 	const eRect rect = logicalToSceneRect(source);
 	if (rect.empty())
 		return false;
-	glBindFramebuffer(GL_FRAMEBUFFER, m_scene_framebuffer);
+
+	// Attribute errors to the capture, including its framebuffer bind.
+	gles::takeErrors("before compact capture");
+	bindFramebuffer(m_scene_framebuffer);
 	const bool existing = texture != 0;
 	if (!existing) glGenTextures(1, &texture);
 	glBindTexture(GL_TEXTURE_2D, texture);
@@ -3246,7 +3286,7 @@ bool gEGLDC::captureCompactTexture(GLuint& texture, const eRect& source)
 		glCopyTexImage2D(GL_TEXTURE_2D, 0, GL_RGBA, rect.x(), m_scene_frame_height - rect.bottom(), rect.width(), rect.height(), 0);
 	}
 	glBindTexture(GL_TEXTURE_2D, 0);
-	if (glGetError() != GL_NO_ERROR) {
+	if (gles::takeErrors("compact capture") != GL_NO_ERROR) {
 		glDeleteTextures(1, &texture);
 		texture = 0;
 		return false;
@@ -3890,20 +3930,17 @@ bool gEGLDC::copyFrameRectToTexture(GLuint& texture, const eRect& rect) {
 	if (source.empty())
 		return true;
 
-	GLint previous_framebuffer = 0;
-	if (scene) {
-		glGetIntegerv(GL_FRAMEBUFFER_BINDING, &previous_framebuffer);
-		glBindFramebuffer(GL_FRAMEBUFFER, m_scene_framebuffer);
-	}
-	while (glGetError() != GL_NO_ERROR) {
-	}
+	const GLuint previous_framebuffer = m_bound_framebuffer;
+	if (scene)
+		bindFramebuffer(m_scene_framebuffer);
+	gles::takeErrors("before frame rect copy");
 	const int y = framebuffer_height - source.bottom();
 	glBindTexture(GL_TEXTURE_2D, texture);
 	glCopyTexSubImage2D(GL_TEXTURE_2D, 0, source.x(), y, source.x(), y, source.width(), source.height());
 	glBindTexture(GL_TEXTURE_2D, 0);
 	if (scene)
-		glBindFramebuffer(GL_FRAMEBUFFER, previous_framebuffer);
-	if (glGetError() != GL_NO_ERROR)
+		bindFramebuffer(previous_framebuffer);
+	if (gles::takeErrors("frame rect copy") != GL_NO_ERROR)
 		return false;
 	++m_frame_stats.frame_captures;
 	return true;
@@ -4446,7 +4483,7 @@ void gEGLDC::recoverFontAtlas()
 	}
 }
 
-void gEGLDC::logTextRenderFailure(const char* stage, GLenum error, const eRect& area)
+void gEGLDC::logTextRenderFailure(const char* stage)
 {
 	++m_textRenderErrorCount;
 	if (m_textRenderErrorCount > 8 && m_textRenderErrorCount % 64 != 0)
@@ -4456,22 +4493,16 @@ void gEGLDC::logTextRenderFailure(const char* stage, GLenum error, const eRect& 
 	GLint viewport[4] = {};
 	glGetIntegerv(GL_FRAMEBUFFER_BINDING, &framebuffer);
 	glGetIntegerv(GL_VIEWPORT, viewport);
-	eWarning("[gEGLDC] text render failure stage=%s error=0x%x count=%u atlas=%dx%d texture=%u dirty=%d rect=%d,%d %dx%d quads=%zu osd=%dx%d framebuffer=%d viewport=%d,%d %dx%d",
-		stage, error, m_textRenderErrorCount, atlas ? atlas->size().width() : 0, atlas ? atlas->size().height() : 0,
-		atlas && atlas->surface ? atlas->surface->gl_texture_id : 0, m_font_atlas.isDirty(),
-		area.x(), area.y(), area.width(), area.height(), m_text_batch_buffer.size() / 48,
+	eWarning("[gEGLDC] text render failure stage=%s count=%u atlas=%dx%d texture=%u dirty=%d quads=%zu osd=%dx%d framebuffer=%d viewport=%d,%d %dx%d",
+		stage, m_textRenderErrorCount, atlas ? atlas->size().width() : 0, atlas ? atlas->size().height() : 0,
+		atlas && atlas->surface ? atlas->surface->gl_texture_id : 0, m_font_atlas.isDirty(), m_text_batch_buffer.size() / 48,
 		m_width, m_height, framebuffer, viewport[0], viewport[1], viewport[2], viewport[3]);
 }
 
 GLuint gEGLDC::prepareFontAtlasTexture()
 {
 	// Keep errors from earlier rendering separate from the atlas operation.
-	for (int i = 0; i < 8; ++i) {
-		const GLenum error = glGetError();
-		if (error == GL_NO_ERROR)
-			break;
-		logTextRenderFailure("before atlas upload", error);
-	}
+	gles::takeErrors("before atlas upload");
 	glActiveTexture(GL_TEXTURE0);
 #ifdef HAVE_GLES3
 	if (gles::isGLES3())
@@ -4484,7 +4515,7 @@ GLuint gEGLDC::prepareFontAtlasTexture()
 	GLuint tex_id = m_texture_manager.getTexture(atlas_pix);
 	if (!tex_id) {
 		// getTexture() reports the GL error; retain the CPU atlas and dirty state.
-		logTextRenderFailure("allocate atlas (see gTextureManager)", GL_NO_ERROR);
+		logTextRenderFailure("allocate atlas (see gTextureManager)");
 		m_fontAtlasRetrySmaller = atlas_pix && atlas_pix->size().width() > 512;
 		return 0;
 	}
@@ -4533,11 +4564,9 @@ GLuint gEGLDC::prepareFontAtlasTexture()
 				}
 #endif
 				glTexSubImage2D(GL_TEXTURE_2D, 0, start_x, start_y, upload_width, height, src_fmt, GL_UNSIGNED_BYTE, data);
-				uploadError = glGetError();
-				if (uploadError != GL_NO_ERROR) {
-					logTextRenderFailure("update atlas", uploadError, eRect(start_x, start_y, upload_width, height));
+				uploadError = gles::takeErrors("atlas update");
+				if (uploadError != GL_NO_ERROR)
 					break;
-				}
 				++m_frame_stats.font_uploads;
 				m_frame_stats.font_upload_pixels += rectPixels(eRect(start_x, start_y, upload_width, height));
 			}
@@ -4548,12 +4577,7 @@ GLuint gEGLDC::prepareFontAtlasTexture()
 #endif
 			glPixelStorei(GL_UNPACK_ALIGNMENT, 4);
 			if (uploadError != GL_NO_ERROR) {
-				for (int i = 0; i < 8; ++i) {
-					const GLenum error = glGetError();
-					if (error == GL_NO_ERROR)
-						break;
-					logTextRenderFailure("update atlas (pending error)", error);
-				}
+				gles::takeErrors("after atlas update failure");
 				// Re-upload the CPU copy once, keeping all glyphs and UVs. Do not
 				// mark a partial/failed update clean or keep using that texture.
 				m_texture_manager.queueForDeletion(tex_id, atlas_pix->surface->gl_context_generation);
@@ -4562,7 +4586,7 @@ GLuint gEGLDC::prepareFontAtlasTexture()
 				m_texture_manager.processDeletions();
 				tex_id = m_texture_manager.getTexture(atlas_pix);
 				if (!tex_id) {
-					logTextRenderFailure("rebuild atlas (see gTextureManager)", GL_NO_ERROR);
+					logTextRenderFailure("rebuild atlas (see gTextureManager)");
 					m_fontAtlasRetrySmaller = atlas_pix->size().width() > 512;
 					return 0;
 				}
@@ -4590,7 +4614,7 @@ void gEGLDC::flushTextBatch() {
 		glBlendFuncSeparate(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA, GL_ONE, GL_ONE_MINUS_SRC_ALPHA);
 		glDisable(GL_SCISSOR_TEST);
 		if (!m_text_shader.drawBatchChecked(m_text_batch_buffer.data(), m_text_batch_buffer.size()))
-			logTextRenderFailure("draw text (see gTextShader)", GL_NO_ERROR);
+			logTextRenderFailure("draw text (see gTextShader)");
 	}
 
 	glDisable(GL_BLEND);
@@ -4614,6 +4638,13 @@ void gEGLDC::exec(const gOpcode* opcode) {
 		m_texture_manager.invalidateTextureFilters();
 		(*opcode->parm.invoke)();
 		m_texture_manager.invalidateTextureFilters();
+		// It can also leave another framebuffer or viewport behind.
+		if (m_egl_context != EGL_NO_CONTEXT && eglGetCurrentContext() == m_egl_context) {
+			GLint framebuffer = 0;
+			glGetIntegerv(GL_FRAMEBUFFER_BINDING, &framebuffer);
+			m_bound_framebuffer = framebuffer;
+		}
+		m_scene_viewport_set = false;
 		return;
 	}
 
@@ -5022,6 +5053,7 @@ bool gEGLDC::releaseGraphics(bool releaseClient)
 		m_texture_manager.processDeletions();
 #ifdef DREAMNEXTGEN
 		m_fb_output.destroy();
+		m_bound_framebuffer = 0;
 #endif
 		glFinish();
 		unbindContext();
@@ -5322,6 +5354,7 @@ bool gEGLDC::applyPendingOSDPosition()
 
 gEGLDC::gEGLDC(INativeWindowProvider* window_provider, int width, int height) : gMainDC(), m_fb(nullptr) {
 	int xres = width, yres = height, bpp = 32;
+	gles::startErrorReports();
 
 #ifdef DREAMNEXTGEN
 	setenv("DREAM_GE2D_SURFACE_ACCEL", "1", 0);
@@ -5634,6 +5667,7 @@ void gEGLDC::setResolution(int xres, int yres, int bpp) {
 #ifdef DREAMNEXTGEN
 		// The page layout changes with the mode, the placeholder surface and the context stay.
 		m_fb_output.destroy();
+		m_bound_framebuffer = 0;
 #endif
 		glFinish();
 	}
