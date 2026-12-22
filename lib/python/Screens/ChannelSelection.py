@@ -2181,12 +2181,18 @@ class ChannelContextMenu(Screen):
 	def purgeDeletedBouquetsCallback(self, answer):
 		if answer:
 			subBouquets = getDeletedBouquetLinks()
+			failed = False
 			for file in listdir("/etc/enigma2/"):
 				if file.startswith("userbouquet") and file.endswith(".del"):
 					file = join("/etc/enigma2", file)
 					print(f"[ChannelSelection] Permanently remove file '{file}'.")
-					remove(file)
-			self.csel.removeOrphanSubBouquets(subBouquets)
+					try:
+						remove(file)
+					except OSError as err:  # The file still links its sub-bouquets, so they are kept and it can be restored.
+						print(f"[ChannelSelection] Error: Remove '{file}' failed! ({err})")
+						failed = True
+			if self.csel.removeOrphanSubBouquets(subBouquets) and failed:  # It shows its own errors.
+				self.session.showError(_("Removing the bouquet files failed!"))
 			self.close()
 
 	def restoreDeletedBouquets(self):
