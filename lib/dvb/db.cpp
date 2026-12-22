@@ -471,6 +471,9 @@ DEFINE_REF(eDVBDB);
 
 void eDVBDB::reloadServicelist()
 {
+	// Keep the filter consistent while loadServicelist() repopulates it via addService().
+	std::lock_guard<std::recursive_mutex> lock(m_eitLock);
+	m_disabledBroadcastEIT.clear();
 	m_services.clear();
 	loadServicelist(eEnv::resolve("${sysconfdir}/enigma2/lamedb").c_str());
 }
@@ -1240,7 +1243,7 @@ RESULT eDVBDB::writeServicelist(const std::string &filename)
 				fprintf(g, ",C:%x", *ca);
 		}
 
-		int sflags = i->second->m_flags &= ~eDVBService::dxIntIsinBouquet; // ignore in bouquet flag
+		const int sflags = i->second->m_flags & ~eDVBService::dxIntIsinBouquet; // ignore in bouquet flag
 
 		if (sflags) {
 			fprintf(f, ",f:%x", sflags);
@@ -2353,6 +2356,7 @@ RESULT eDVBDB::removeService(const eServiceReference &ref)
 		std::map<eServiceReferenceDVB, ePtr<eDVBService> >::iterator it(m_services.find(service));
 		if (it != m_services.end())
 		{
+			updateBroadcastEIT(it->first, it->second->m_flags, 0);
 			m_services.erase(it);
 			return 0;
 		}
@@ -2426,7 +2430,10 @@ RESULT eDVBDB::removeServices(eDVBChannelID chid, unsigned int orbpos)
 			service->first.getChannelID(chid);
 			std::set<eDVBChannelID>::iterator it(removed_chids.find(chid));
 			if (it != removed_chids.end())
+			{
+				updateBroadcastEIT(service->first, service->second->m_flags, 0);
 				m_services.erase(service++);
+			}
 			else
 				++service;
 			ret=0;
@@ -2465,7 +2472,10 @@ RESULT eDVBDB::removeServices(iDVBFrontendParameters *feparm)
 			service->first.getChannelID(chid);
 			std::set<eDVBChannelID>::iterator it(removed_chids.find(chid));
 			if (it != removed_chids.end())
+			{
+				updateBroadcastEIT(service->first, service->second->m_flags, 0);
 				m_services.erase(service++);
+			}
 			else
 				++service;
 		}
@@ -2542,6 +2552,30 @@ RESULT eDVBDB::addCAID(const eServiceReference &ref, unsigned int caid)
 	return -1;
 }
 
+void eDVBDB::updateBroadcastEIT(const eServiceReferenceDVB &ref, int oldFlags, int newFlags)
+{
+	if (!((oldFlags ^ newFlags) & eDVBService::dxDisableBroadcastEIT))
+		return;
+
+	std::lock_guard<std::recursive_mutex> lock(m_eitLock);
+	if (newFlags & eDVBService::dxDisableBroadcastEIT)
+		m_disabledBroadcastEIT.emplace(ref);
+	else
+	{
+		// Multiple service references can share one EPG key.
+		auto it = m_disabledBroadcastEIT.find(ref);
+		if (it != m_disabledBroadcastEIT.end())
+			m_disabledBroadcastEIT.erase(it);
+	}
+}
+
+bool eDVBDB::isBroadcastEITDisabled(const uniqueEPGKey &key) const
+{
+	// The EPG reader runs on another thread. Never traverse m_services here.
+	std::lock_guard<std::recursive_mutex> lock(m_eitLock);
+	return m_disabledBroadcastEIT.find(key) != m_disabledBroadcastEIT.end();
+}
+
 RESULT eDVBDB::addFlag(const eServiceReference &ref, unsigned int flagmask)
 {
 	if (ref.type == eServiceReference::idDVB)
@@ -2549,7 +2583,10 @@ RESULT eDVBDB::addFlag(const eServiceReference &ref, unsigned int flagmask)
 		eServiceReferenceDVB &service = (eServiceReferenceDVB&)ref;
 		std::map<eServiceReferenceDVB, ePtr<eDVBService> >::iterator it(m_services.find(service));
 		if (it != m_services.end())
+		{
+			updateBroadcastEIT(it->first, it->second->m_flags, it->second->m_flags | flagmask);
 			it->second->m_flags |= flagmask;
+		}
 		return 0;
 	}
 	return -1;
@@ -2562,7 +2599,10 @@ RESULT eDVBDB::removeFlag(const eServiceReference &ref, unsigned int flagmask)
 		eServiceReferenceDVB &service = (eServiceReferenceDVB&)ref;
 		std::map<eServiceReferenceDVB, ePtr<eDVBService> >::iterator it(m_services.find(service));
 		if (it != m_services.end())
+		{
+			updateBroadcastEIT(it->first, it->second->m_flags, it->second->m_flags & ~flagmask);
 			it->second->m_flags &= ~flagmask;
+		}
 		return 0;
 	}
 	return -1;
@@ -2573,6 +2613,7 @@ void eDVBDB::removeServicesFlag(unsigned int flagmask)
 	for (std::map<eServiceReferenceDVB, ePtr<eDVBService> >::iterator i(m_services.begin());
 		i != m_services.end(); ++i)
 	{
+		updateBroadcastEIT(i->first, i->second->m_flags, i->second->m_flags & ~flagmask);
 		i->second->m_flags &= ~flagmask;
 	}
 }
@@ -2631,7 +2672,10 @@ RESULT eDVBDB::removeFlags(unsigned int flagmask, eDVBChannelID chid, unsigned i
 			service->first.getChannelID(chid);
 			std::set<eDVBChannelID>::iterator it(removed_chids.find(chid));
 			if (it != removed_chids.end())
+			{
+				updateBroadcastEIT(service->first, service->second->m_flags, service->second->m_flags & ~flagmask);
 				service->second->m_flags &= ~flagmask;
+			}
 			++service;
 		}
 	}
@@ -2931,13 +2975,17 @@ RESULT eDVBDB::addService(const eServiceReferenceDVB &serviceref, eDVBService *s
 {
 	std::map<eServiceReferenceDVB, ePtr<eDVBService> >::iterator it(m_services.find(serviceref));
 	if (it == m_services.end())
+	{
 		m_services.insert(std::pair<eServiceReferenceDVB, ePtr<eDVBService> >(serviceref, service));
+		updateBroadcastEIT(serviceref, 0, service->m_flags);
+	}
 	return 0;
 }
 
 RESULT eDVBDB::addOrUpdateService(const eServiceReferenceDVB &serviceref, eDVBService *service)
 {
 	std::map<eServiceReferenceDVB, ePtr<eDVBService> >::iterator it(m_services.find(serviceref));
+	updateBroadcastEIT(serviceref, it == m_services.end() ? 0 : it->second->m_flags, service->m_flags);
 	if (it == m_services.end())
 		m_services.insert(std::pair<eServiceReferenceDVB, ePtr<eDVBService> >(serviceref, service));
 	else

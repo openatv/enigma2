@@ -374,7 +374,8 @@ public:
 		dxIsScrambledPMT=1024,
 		dxCenterDVBSubs=2048,
 		dxNoEIT=4096,
-		dxNoAITranslation=8192
+		dxNoAITranslation=8192,
+		dxDisableBroadcastEIT=131072, // User setting, independent of dxNoEIT set by EPG imports.
 	};
 
 	enum
@@ -389,7 +390,7 @@ public:
 	bool isDedicated3D() const { return m_flags & dxIsDedicated3D; }
 	bool doHideVBI() const { return m_flags & dxHideVBI; }
 	bool doCenterDVBSubs() const { return m_flags & dxCenterDVBSubs; }
-	bool useEIT() const { return !(m_flags & dxNoEIT); }
+	bool useEIT() const { return !(m_flags & (dxNoEIT | dxDisableBroadcastEIT)); }
 	bool noAITranslation() const { return m_flags & dxNoAITranslation; }
 
 	CAID_LIST m_ca;

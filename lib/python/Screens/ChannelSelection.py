@@ -62,6 +62,7 @@ FLAG_IS_DEDICATED_3D = 128
 FLAG_HIDE_VBI = 512
 FLAG_CENTER_DVB_SUBS = 2048  # Defined in lib/dvb/idvb.h as dxNewFound = 64 and dxIsDedicated3D = 128.
 FLAG_NO_AI_TRANSLATION = 8192
+FLAG_DISABLE_BROADCAST_EIT = 131072
 
 # Generic extension point for optional service-list info-key handlers.
 # Plugins may register a handler for values added to config.usage.servicelist_infokey.
@@ -1423,6 +1424,11 @@ class ChannelContextMenu(Screen):
 							appendWhenValid(current, menu, (_("Don't Translate Subs On This Service"), self.addNoAITranslationFlag))
 
 					if not csel.isSubservices():
+						# ATSC services use a source ID in data[7] and a separate EIT reader.
+						if current.type == eServiceReference.idDVB and not current_sel_path and not current_sel_flags & eServiceReference.isGroup and not current.getUnsignedData(7):
+							eitDisabled = bool(eDVBDB.getInstance().getFlag(current) & FLAG_DISABLE_BROADCAST_EIT)
+							label = _("Enable Broadcast EIT for This Service") if eitDisabled else _("Disable Broadcast EIT for This Service")
+							appendWhenValid(current, menu, (label, boundFunction(self.setBroadcastEIT, [current], eitDisabled)))
 						if haveBouquets:
 							bouquets = self.csel.getBouquetList()
 							if bouquets is None:
@@ -1463,6 +1469,13 @@ class ChannelContextMenu(Screen):
 							appendWhenValid(current, menu, (_("Remove Terrestrial Services"), self.removeSatelliteServices))
 						else:
 							appendWhenValid(current, menu, (_("Remove Satellite Services"), self.removeSatelliteServices))
+					if current.type == eServiceReference.idDVB and "(provider ==" in current_sel_path:
+						services = self.getEITServices()
+						disabledCount = len([x for x in services if eDVBDB.getInstance().getFlag(x) & FLAG_DISABLE_BROADCAST_EIT])
+						if disabledCount < len(services):
+							appendWhenValid(current, menu, (_("Disable Broadcast EIT for This Provider"), boundFunction(self.setBroadcastEIT, services, False)))
+						if disabledCount:
+							appendWhenValid(current, menu, (_("Enable Broadcast EIT for This Provider"), boundFunction(self.setBroadcastEIT, services, True)))
 					if haveBouquets:
 						if not self.inBouquet and "PROVIDERS" not in current_sel_path:
 							appendWhenValid(current, menu, (_("Copy To Bouquet"), self.copyCurrentToBouquetList))
@@ -1697,6 +1710,18 @@ class ChannelContextMenu(Screen):
 	def removeNoAITranslationFlag(self):
 		eDVBDB.getInstance().removeFlag(eServiceReference(self.csel.getCurrentSelection().toString()), FLAG_NO_AI_TRANSLATION)
 		eDVBDB.getInstance().reloadBouquets()
+		self.close()
+
+	def getEITServices(self):
+		# ATSC services use a source ID in data[7] and a separate EIT reader.
+		return [x for x in self.csel.getRefsforProvider() or [] if x.type == eServiceReference.idDVB and not x.getPath() and not x.getUnsignedData(7)]
+
+	def setBroadcastEIT(self, services, enabled):
+		database = eDVBDB.getInstance()
+		setFlag = database.removeFlag if enabled else database.addFlag
+		for service in services:
+			setFlag(service, FLAG_DISABLE_BROADCAST_EIT)
+		database.saveServicelist()
 		self.close()
 
 	def addServiceToBouquetOrAlternative(self):

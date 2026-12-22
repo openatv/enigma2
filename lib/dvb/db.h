@@ -3,8 +3,10 @@
 
 #ifndef SWIG
 #include <lib/dvb/idvb.h>
+#include <lib/dvb/epgcache.h>
 #include <lib/dvb/frontend.h>
 #include <lib/base/eptrlist.h>
+#include <mutex>
 #include <set>
 #include <vector>
 #include <sstream>
@@ -149,6 +151,12 @@ class eDVBDB: public iDVBChannelList
 	std::map<eDVBChannelID, channel> m_channels;
 
 	std::map<eServiceReferenceDVB, ePtr<eDVBService> > m_services;
+#ifndef SWIG
+	// EIT sections identify services by DVB triplet, without namespace or service type.
+	mutable std::recursive_mutex m_eitLock;
+	std::multiset<uniqueEPGKey> m_disabledBroadcastEIT;
+	void updateBroadcastEIT(const eServiceReferenceDVB &ref, int oldFlags, int newFlags);
+#endif
 
 	std::map<std::string, eBouquet> m_bouquets;
 
@@ -199,6 +207,7 @@ public:
 	RESULT addService(const eServiceReferenceDVB &referenc, eDVBService *service);
 	RESULT addOrUpdateService(const eServiceReferenceDVB &referenc, eDVBService *service);
 	RESULT getService(const eServiceReferenceDVB &reference, ePtr<eDVBService> &service);
+	bool isBroadcastEITDisabled(const uniqueEPGKey &key) const;
 	RESULT flush();
 
 	RESULT startQuery(ePtr<iDVBChannelListQuery> &query, eDVBChannelQuery *q, const eServiceReference &source);
