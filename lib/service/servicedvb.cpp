@@ -1137,9 +1137,16 @@ RESULT eDVBServiceList::getContent(std::list<eServiceReference> &list, bool sort
 		list.push_back(ref);
 
 	if (sorted)
-		list.sort(iListableServiceCompare(this));
+		sort(list);
 
 	return 0;
+}
+
+void eDVBServiceList::sort(std::list<eServiceReference> &list)
+{
+	eDVBDBQueryBase *query = dynamic_cast<eDVBDBQueryBase*>((iDVBChannelListQuery*)m_query);
+	if (!query || !query->sortByName(list))
+		list.sort(iListableServiceCompare(this));
 }
 
 //   The first argument of this function is a format string to specify the order and
