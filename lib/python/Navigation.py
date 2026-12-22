@@ -429,6 +429,16 @@ class Navigation:
 	def restartService(self):
 		self.playService(self.currentlyPlayingServiceOrGroup, forceRestart=True)
 
+	# Ask for the PIN if the service is protected. For a group this includes the service that is going to be played.
+	# As long as this returns False, nothing must be changed. The callback is used after the PIN was entered.
+	#
+	def isPlayableWithoutPin(self, service, callback, session=None):
+		playable = parentalControl.isServicePlayable(service, callback, session)
+		if playable and service.flags & eServiceReference.isGroup:
+			playref = getBestPlayableServiceReference(service, service) or getBestPlayableServiceReference(service, eServiceReference(), True)
+			playable = not playref or parentalControl.isServicePlayable(playref, lambda ref, **options: callback(ref=service, **options), session)
+		return playable
+
 	def playService(self, ref, checkParentalControl=True, forceRestart=False, adjust=True, ignoreStreamRelay=False, event=None, dvbiFallback=False, dvbiTarget=None, streamRetry=False):
 
 		if exists("/proc/stb/lcd/symbol_signal"):
@@ -449,9 +459,6 @@ class Navigation:
 			print("[Navigation] Ignore request to play already running service.  (1)")
 			return 1
 
-		self.cancelDVBIFailure()
-		self.cancelStreamRetry(reset=not streamRetry)
-
 		# from Components.ServiceEventTracker import InfoBarCount
 		# InfoBarInstance = InfoBarCount == 1 and InfoBar.instance
 		InfoBarInstance = InfoBar.instance
@@ -461,26 +468,29 @@ class Navigation:
 		if InfoBarInstance:
 			currentServiceSource = InfoBarInstance.session.screen["CurrentService"]
 
-		if "%3a//" in ref.toString():
-			self.currentlyPlayingServiceReference = None
-			self.currentlyPlayingService = None
-			if currentServiceSource:
-				currentServiceSource.newService(False)
+		if not checkParentalControl or self.isPlayableWithoutPin(ref, boundFunction(self.playService, checkParentalControl=False, forceRestart=forceRestart, adjust=adjust, dvbiTarget=dvbiTarget)):
+			self.cancelDVBIFailure()
+			self.cancelStreamRetry(reset=not streamRetry)
 
-		print(f"[Navigation] Playing ref '{ref and ref.toString()}'.")
-		self.currentlyPlayingServiceReference = ref
-		self.currentlyPlayingServiceOrGroup = ref
-		self.originalPlayingServiceReference = ref
+			if "%3a//" in ref.toString():
+				self.currentlyPlayingServiceReference = None
+				self.currentlyPlayingService = None
+				if currentServiceSource:
+					currentServiceSource.newService(False)
 
-		isStreamRelay = False
+			print(f"[Navigation] Playing ref '{ref and ref.toString()}'.")
+			self.currentlyPlayingServiceReference = ref
+			self.currentlyPlayingServiceOrGroup = ref
+			self.originalPlayingServiceReference = ref
 
-		if InfoBarInstance and currentServiceSource:
-			currentServiceSource.newService(ref)
-			InfoBarInstance.session.screen["Event_Now"].updateSource(self.currentlyPlayingServiceReference)
-			InfoBarInstance.session.screen["Event_Next"].updateSource(self.currentlyPlayingServiceReference)
-			InfoBarInstance.serviceStarted()
+			isStreamRelay = False
 
-		if not checkParentalControl or parentalControl.isServicePlayable(ref, boundFunction(self.playService, checkParentalControl=False, forceRestart=forceRestart, adjust=adjust, dvbiTarget=dvbiTarget)):
+			if InfoBarInstance and currentServiceSource:
+				currentServiceSource.newService(ref)
+				InfoBarInstance.session.screen["Event_Now"].updateSource(self.currentlyPlayingServiceReference)
+				InfoBarInstance.session.screen["Event_Next"].updateSource(self.currentlyPlayingServiceReference)
+				InfoBarInstance.serviceStarted()
+
 			if ref.flags & eServiceReference.isGroup:
 				oldref = self.currentlyPlayingServiceReference or eServiceReference()
 				playref = getBestPlayableServiceReference(ref, oldref)
@@ -513,10 +523,6 @@ class Navigation:
 						else:
 							print(f"[Navigation] Alternative ref as simulate is '{alternativeref.toString()}'.")
 					return 0
-				elif checkParentalControl and not parentalControl.isServicePlayable(playref, boundFunction(self.playService, checkParentalControl=False)):
-					if self.currentlyPlayingServiceOrGroup and InfoBarInstance and InfoBarInstance.servicelist.servicelist.setCurrent(self.currentlyPlayingServiceOrGroup, adjust):
-						self.currentlyPlayingServiceOrGroup = InfoBarInstance.servicelist.servicelist.getCurrent()
-					return 1
 			else:
 				playref = ref
 			if self.pnav:
