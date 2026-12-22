@@ -18,6 +18,15 @@ if [ -x /usr/sbin/smallbox-wizard ]; then
 	done
 fi
 
+# Nexus and Vu+ proxy drivers can register fb0 after rcS has finished.
+# Wait here so networking can start without Enigma2 repeatedly aborting.
+if [ ! -c /dev/fb0 ] && { [ -x "@sysconfdir@/init.d/gigablue-platform-util" ] || [ -x "@sysconfdir@/init.d/vuplus-platform-util" ]; }; then
+	echo "Waiting for the platform framebuffer /dev/fb0" >&2
+	while [ ! -c /dev/fb0 ]; do
+		sleep 1
+	done
+fi
+
 #check for /etc/enigma2 folder
 if [ ! -d /etc/enigma2 ] ; then
 	mkdir -p /etc/enigma2
