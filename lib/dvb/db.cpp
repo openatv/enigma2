@@ -1358,6 +1358,8 @@ bool eDVBDB::loadBouquet(const char *path)
 			if (entry->d_type == DT_REG)
 			{
 				std::string filename = entry->d_name;
+				if (!filename.compare(0, 11, "subbouquet.")) // only linked from other bouquets, the rest of the name can contain "userbouquet"
+					continue;
 				if (filename.find("userbouquet") != std::string::npos && filename.find(extension, (filename.length() - extension.size())) != std::string::npos)
 					userbouquetsfiles.push_back(filename);
 			}
