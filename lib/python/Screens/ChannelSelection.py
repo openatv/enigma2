@@ -3142,6 +3142,8 @@ class ChannelSelection(ChannelSelectionBase, ChannelSelectionEdit, ChannelSelect
 				servicelist.enterPath(bouquet)
 				servicelist.setCurrentSelection(sref)
 				options = {"recordingHandoff": recordingHandoff} if recordingHandoff else {}
+				if servicelist.getCurrentSelection() != sref:  # The list has no entry for a hidden service, do not zap to the entry that is selected instead.
+					options["ref"] = sref
 				servicelist.zap(enable_pipzap=recordingHandoff is None, **options)
 				servicelist.correctChannelNumber()
 				servicelist.startRoot = bouquet
@@ -3171,9 +3173,11 @@ class ChannelSelection(ChannelSelectionBase, ChannelSelectionEdit, ChannelSelect
 			return (eServiceReference(bqRootStr), isTV)
 
 		def finalZap(isTV, servicepath):
-			if "current" in servicepath:
+			if servicepath.endswith("current"):  # The file name of a bouquet can contain "current" as well.
 				self.saveChannel(sref)
 				self.setCurrentSelection(sref)
+				if self.getCurrentSelection() != sref:  # The list can be older than the bouquet.
+					options["ref"] = sref
 				self.zap(enable_pipzap=recordingHandoff is None, **options)
 				if self.dopipzap:
 					self.addToHistory(sref)
