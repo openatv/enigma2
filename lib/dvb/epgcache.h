@@ -81,7 +81,10 @@ struct hash_uniqueEPGKey
 {
 	inline size_t operator()( const uniqueEPGKey &x) const
 	{
-		return (x.onid << 16) | x.tsid;
+		// All services of a transponder share onid and tsid, so without the sid
+		// they would end up in one and the same bucket.
+		const size_t transponder = ((size_t)(x.onid & 0xffff) << 16) | (x.tsid & 0xffff);
+		return transponder * 31 + (x.sid & 0xffff);
 	}
 };
 
