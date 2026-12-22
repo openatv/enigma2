@@ -2903,9 +2903,16 @@ class ChannelSelection(ChannelSelectionBase, ChannelSelectionEdit, ChannelSelect
 			self.history_pos += 1
 			self.setHistoryPath()
 
-	def setHistoryPath(self, doZap=True):
+	def setHistoryPath(self, doZap=True, checkParentalControl=True):
 		path = self.history[self.history_pos][:]
 		ref = path.pop()
+		if doZap and checkParentalControl:
+			currentPlayedRef = self.session.nav.getCurrentlyPlayingServiceOrGroup()
+			if ref != currentPlayedRef and not self.session.nav.isPlayableWithoutPin(ref, boundFunction(self.historyAfterPin, self.history[:], self.history_pos)):
+				self.delhistpoint = None
+				if currentPlayedRef:  # Until the PIN was entered the current service stays the last one of the history.
+					self.addToHistory(currentPlayedRef)
+				return
 		if self.isSubservices(path[0]):
 			self.enterSubservices(ref)
 		else:
@@ -2918,12 +2925,17 @@ class ChannelSelection(ChannelSelectionBase, ChannelSelectionEdit, ChannelSelect
 			self.setRoot(root)
 		self.servicelist.setCurrent(ref)
 		if doZap:
-			self.session.nav.playService(ref)
+			self.session.nav.playService(ref, checkParentalControl=checkParentalControl)
 		if self.dopipzap:
 			self.setCurrentSelection(self.session.pip.getCurrentService())
 		else:
 			self.setCurrentSelection(ref)
 		self.saveChannel(ref)
+
+	def historyAfterPin(self, history, historyPos, ref, forceRestart=False):  # 'forceRestart' is used in ParentalControl.
+		self.history[:] = history
+		self.history_pos = historyPos
+		self.setHistoryPath(checkParentalControl=False)
 
 	def historyClear(self):
 		if self and self.servicelist:
