@@ -78,14 +78,22 @@ class ParentalControl:
 	# It takes either a Service-Reference or a Bouquet-Reference and passes either
 	# the service or all services contained in the bouquet to the method given. That
 	# way all other functions do not need to distinguish between service and bouquet.
+	# The services of sub-bouquets and alternatives belong to the bouquet as well.
 	#
 	def serviceMethodWrapper(self, service, method, *args):
 		if "FROM BOUQUET" in service:
 			method(service, TYPE_BOUQUET, *args)
-			servicelist = self.readServicesFromBouquet(service, "C")
-			for ref in servicelist:
-				sRef = str(ref[0])
-				method(sRef, TYPE_BOUQUETSERVICE, *args)
+			visited = {service}  # Bouquets can contain each other.
+			bouquets = [service]
+			while bouquets:
+				for ref in self.readServicesFromBouquet(bouquets.pop(), "C"):
+					sRef = str(ref[0])
+					if sRef in visited:
+						continue
+					method(sRef, TYPE_BOUQUETSERVICE, *args)
+					if "FROM BOUQUET" in sRef:
+						visited.add(sRef)
+						bouquets.append(sRef)
 		else:
 			ref = ServiceReference(service)
 			sRef = str(ref)
@@ -170,7 +178,13 @@ class ParentalControl:
 		self.resetSessionPin()
 
 	def resetSessionPin(self):  # Reset the session PIN, stop the timer.
-		self.sessionPinCached = False
+		if self.sessionPinCached:  # Protected bouquets can have been edited while the PIN was cached, so read their services again.
+			self.sessionPinCached = False
+			blacklist = {}
+			for service, types in self.blacklist.items():
+				if TYPE_SERVICE in types or TYPE_BOUQUET in types:
+					self.serviceMethodWrapper(service, self.addServiceToList, blacklist)
+			self.blacklist = blacklist
 		self.hideBlacklist()
 
 	def getCurrentTimeStamp(self):
@@ -257,7 +271,10 @@ class ParentalControl:
 			self.saveListToFile(LIST_BLACKLIST, self.blacklist)
 
 	def open(self):
+		oldBlacklist = self.blacklist if self.filesOpened else {}
 		self.blacklist = self.openListFromFile(LIST_BLACKLIST)
+		for service in oldBlacklist:  # A service that left the list must not stay hidden.
+			self.unhideService(service, None)
 		self.hideBlacklist()
 		if not self.filesOpened:  # Reset PIN cache on standby. Use StandbyCounter-Config-Callback.
 			config.misc.standbyCounter.addNotifier(self.standbyCounterCallback, initial_call=False)
