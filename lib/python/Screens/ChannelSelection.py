@@ -15,7 +15,7 @@ from Components.config import ConfigSubsection, ConfigText, ConfigYesNo, config,
 from Components.Input import Input
 from Components.MenuList import MenuList
 from Components.NimManager import nimmanager
-from Components.ParentalControl import parentalControl
+from Components.ParentalControl import TYPE_BOUQUET, parentalControl
 from Components.Pixmap import Pixmap
 from Components.PluginComponent import plugins
 from Components.ServiceEventTracker import InfoBarBase, ServiceEventTracker
@@ -1335,12 +1335,10 @@ class ChannelSelectionEdit:
 				print(f"[ChannelSelection] Restore '{ref.toString()}' in '{sourceFilename}' failed!")
 			return rollback(f"Save '{sourceFilename}' failed!", destinationSaved=True)
 		oldCompare = ref.toCompareString()
-		protected = newFilename != filename and parentalControl.getProtectionLevel(oldCompare) != -1
-		if protected:  # Remove the protection while the old bouquet is still loaded, so its services lose the inherited protection too.
-			parentalControl.unProtectService(oldCompare)
+		if newFilename != filename and TYPE_BOUQUET in parentalControl.blacklist.get(oldCompare, []):  # An own protection is saved with the file name.
+			parentalControl.removeServiceFromList(oldCompare, TYPE_BOUQUET, parentalControl.blacklist)
+			parentalControl.addServiceToList(newRef.toCompareString(), TYPE_BOUQUET, parentalControl.blacklist)
 		eDVBDB.getInstance().reloadBouquets()
-		if protected:
-			parentalControl.protectService(newRef.toCompareString())
 		# Rebuild the inherited protection from the new bouquet tree. This also hides the protected services again.
 		parentalControl.save()  # Changes are otherwise only saved on shutdown, open() would drop them.
 		parentalControl.open()
