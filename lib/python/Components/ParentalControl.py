@@ -18,6 +18,9 @@ TYPE_BOUQUETSERVICE = "BOUQUETSERVICE"
 TYPE_BOUQUET = "BOUQUET"
 LIST_BLACKLIST = "blacklist"
 
+FLAG_DONT_SHOW = 2  # Defined in lib/dvb/idvb.h as dxDontshow = 2 and dxIsParentalProtected = 256.
+FLAG_IS_PARENTAL_PROTECTED = 256
+
 config.ParentalControl = ConfigSubsection()
 config.ParentalControl.storeservicepin = ConfigSelection(default="never", choices=[("never", _("Never"))] + [(str(x), ngettext("%d Minute", "%d Minutes", x) % x) for x in [5, 30, 60]] + [("standby", _("Until standby/restart"))])
 config.ParentalControl.configured = ConfigYesNo(default=False)
@@ -151,7 +154,7 @@ class ParentalControl:
 	def unhideServices(self, services):  # A service that is no longer protected must not stay hidden by hideBlacklist.
 		for service in services:
 			if TYPE_BOUQUET not in service and service not in self.blacklist:
-				eDVBDB.getInstance().removeFlag(eServiceReference(service), 2)
+				eDVBDB.getInstance().removeFlag(eServiceReference(service), FLAG_IS_PARENTAL_PROTECTED | FLAG_DONT_SHOW)
 
 	# Read the services of the protected bouquets again. Services are only released on request,
 	# because the PIN is not needed to delete a protected bouquet or to remove services from it.
@@ -292,16 +295,22 @@ class ParentalControl:
 			self.filesOpened = True
 			refreshServiceList()
 
+	# FLAG_IS_PARENTAL_PROTECTED is not loaded from the lamedb, so a service that is no longer protected can
+	# not stay hidden after a restart. Older versions used FLAG_DONT_SHOW, which is loaded. It is replaced
+	# here, otherwise the services of an existing installation would stay hidden when the PIN was entered.
+	#
 	def hideBlacklist(self, refresh=True):
 		if self.blacklist:
 			if config.ParentalControl.servicepinactive.value and config.ParentalControl.storeservicepin.value != "never" and config.ParentalControl.hideBlacklist.value and not self.sessionPinCached:
 				for ref in self.blacklist:
 					if TYPE_BOUQUET not in ref:
-						eDVBDB.getInstance().addFlag(eServiceReference(ref), 2)
+						service = eServiceReference(ref)
+						eDVBDB.getInstance().addFlag(service, FLAG_IS_PARENTAL_PROTECTED)
+						eDVBDB.getInstance().removeFlag(service, FLAG_DONT_SHOW)
 			else:
 				for ref in self.blacklist:
 					if TYPE_BOUQUET not in ref:
-						eDVBDB.getInstance().removeFlag(eServiceReference(ref), 2)
+						eDVBDB.getInstance().removeFlag(eServiceReference(ref), FLAG_IS_PARENTAL_PROTECTED | FLAG_DONT_SHOW)
 			if refresh:
 				refreshServiceList()
 

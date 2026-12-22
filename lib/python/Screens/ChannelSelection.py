@@ -2591,6 +2591,13 @@ class ChannelSelection(ChannelSelectionBase, ChannelSelectionEdit, ChannelSelect
 				self.setModeRadio()
 		else:
 			self.setModeTv()
+		lastservice = eServiceReference(self.lastservice.value)
+		service = self.getCurrentSelection()
+		if config.ParentalControl.servicepinactive.value:
+			if not parentalControl.filesOpened:
+				parentalControl.open()  # Hide the protected services. This can be the selected service as well.
+			if service != lastservice and parentalControl.getProtectionLevel(lastservice.toCompareString()) != -1:
+				service = lastservice  # It was already hidden, so it could not be selected.
 
 		standbyScreen = None
 		doPlay = False
@@ -2600,7 +2607,6 @@ class ChannelSelection(ChannelSelectionBase, ChannelSelectionEdit, ChannelSelect
 					standbyScreen = screen
 					break
 
-		lastservice = eServiceReference(self.lastservice.value)
 		if lastservice.valid():
 			if standbyScreen:
 				standbyScreen.prev_running_service = lastservice  # Save the last service in Standby screen.
@@ -2616,7 +2622,7 @@ class ChannelSelection(ChannelSelectionBase, ChannelSelectionEdit, ChannelSelect
 				self.zap(ref=lastservice, doPlay=doPlay)
 				self.enterSubservices()
 			else:
-				self.zap(doPlay=doPlay)
+				self.zap(ref=service, doPlay=doPlay)
 
 	def getStartupService(self, service):
 		# Due timers can reserve the tuners before ChannelSelection is created.

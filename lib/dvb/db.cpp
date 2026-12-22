@@ -471,8 +471,18 @@ DEFINE_REF(eDVBDB);
 
 void eDVBDB::reloadServicelist()
 {
+	/* dxIsParentalProtected is never loaded from the file. Keep it, otherwise the services
+	 * that are hidden by the parental control would be shown again after every reload. */
+	std::vector<eServiceReferenceDVB> hidden;
+	for (const auto &service : m_services)
+	{
+		if (service.second->m_flags & eDVBService::dxIsParentalProtected)
+			hidden.push_back(service.first);
+	}
 	m_services.clear();
 	loadServicelist(eEnv::resolve("${sysconfdir}/enigma2/lamedb").c_str());
+	for (const auto &service : hidden)
+		addFlag(service, eDVBService::dxIsParentalProtected);
 }
 
 void eDVBDB::loadIPTVCachefile(const char *file)
