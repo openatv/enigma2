@@ -143,15 +143,31 @@ class ParentalControl:
 
 	def unProtectService(self, service):
 		if service in self.blacklist:
+			oldBlacklist = list(self.blacklist)
 			self.serviceMethodWrapper(service, self.removeServiceFromList, self.blacklist)
-			for bouquet in [ref for ref, types in self.blacklist.items() if TYPE_BOUQUET in types]:  # A service can be in more than one protected bouquet.
-				self.serviceMethodWrapper(bouquet, self.addServiceToList, self.blacklist)
-			self.serviceMethodWrapper(service, self.unhideService)
+			self.updateBlacklist(release=True)  # The PIN was entered. A service can be in more than one protected bouquet.
+			self.unhideServices(oldBlacklist)
 			refreshServiceList()
 
-	def unhideService(self, service, type):  # A service that is no longer protected must not stay hidden by hideBlacklist.
-		if TYPE_BOUQUET not in service and service not in self.blacklist:
-			eDVBDB.getInstance().removeFlag(eServiceReference(service), 2)
+	def unhideServices(self, services):  # A service that is no longer protected must not stay hidden by hideBlacklist.
+		for service in services:
+			if TYPE_BOUQUET not in service and service not in self.blacklist:
+				eDVBDB.getInstance().removeFlag(eServiceReference(service), 2)
+
+	# Read the services of the protected bouquets again. Services are only released on request,
+	# because the PIN is not needed to delete a protected bouquet or to remove services from it.
+	#
+	def updateBlacklist(self, release=False):
+		blacklist = {} if release else self.blacklist
+		for service, types in list(self.blacklist.items()):
+			if TYPE_SERVICE in types or TYPE_BOUQUET in types:
+				self.serviceMethodWrapper(service, self.addServiceToList, blacklist)
+		self.blacklist = blacklist
+
+	def bouquetsEdited(self):  # Services that were added to a protected bouquet are protected at once.
+		if self.filesOpened:  # Otherwise the bouquets are read as soon as the list is needed.
+			self.updateBlacklist()
+			self.hideBlacklist(refresh=False)
 
 	def getProtectionLevel(self, service):
 		return service not in self.blacklist and -1 or 0
@@ -178,13 +194,8 @@ class ParentalControl:
 		self.resetSessionPin()
 
 	def resetSessionPin(self):  # Reset the session PIN, stop the timer.
-		if self.sessionPinCached:  # Protected bouquets can have been edited while the PIN was cached, so read their services again.
-			self.sessionPinCached = False
-			blacklist = {}
-			for service, types in self.blacklist.items():
-				if TYPE_SERVICE in types or TYPE_BOUQUET in types:
-					self.serviceMethodWrapper(service, self.addServiceToList, blacklist)
-			self.blacklist = blacklist
+		self.updateBlacklist(release=self.sessionPinCached)  # The bouquets can also be edited by other tools, for example by the web interface.
+		self.sessionPinCached = False
 		self.hideBlacklist()
 
 	def getCurrentTimeStamp(self):
@@ -273,15 +284,14 @@ class ParentalControl:
 	def open(self):
 		oldBlacklist = self.blacklist if self.filesOpened else {}
 		self.blacklist = self.openListFromFile(LIST_BLACKLIST)
-		for service in oldBlacklist:  # A service that left the list must not stay hidden.
-			self.unhideService(service, None)
+		self.unhideServices(oldBlacklist)
 		self.hideBlacklist()
 		if not self.filesOpened:  # Reset PIN cache on standby. Use StandbyCounter-Config-Callback.
 			config.misc.standbyCounter.addNotifier(self.standbyCounterCallback, initial_call=False)
 			self.filesOpened = True
 			refreshServiceList()
 
-	def hideBlacklist(self):
+	def hideBlacklist(self, refresh=True):
 		if self.blacklist:
 			if config.ParentalControl.servicepinactive.value and config.ParentalControl.storeservicepin.value != "never" and config.ParentalControl.hideBlacklist.value and not self.sessionPinCached:
 				for ref in self.blacklist:
@@ -291,7 +301,8 @@ class ParentalControl:
 				for ref in self.blacklist:
 					if TYPE_BOUQUET not in ref:
 						eDVBDB.getInstance().removeFlag(eServiceReference(ref), 2)
-			refreshServiceList()
+			if refresh:
+				refreshServiceList()
 
 
 parentalControl = ParentalControl()

@@ -912,6 +912,7 @@ class ChannelSelectionEdit:
 		ref.setName(name)
 		if mutableList and current and current.valid():
 			if not mutableList.addService(ref, current):
+				parentalControl.bouquetsEdited()
 				self.servicelist.addService(ref, True)
 				mutableList.flushChanges()
 
@@ -1159,6 +1160,7 @@ class ChannelSelectionEdit:
 		del self.servicePath[:]  # Remove all elements.
 		self.servicePath += self.savedPath  # Add saved elements.
 		del self.savedPath
+		parentalControl.bouquetsEdited()
 		self.setRoot(self.servicePath[-1])
 		if self.current_ref:
 			self.setCurrentSelection(self.current_ref)
@@ -1242,6 +1244,7 @@ class ChannelSelectionEdit:
 				pos2 = str2.find("FROM BOUQUET")
 				if pos1 != -1 and pos2 != -1 and str1[pos1:] == str2[pos2:]:
 					self.servicelist.addService(service)
+				parentalControl.bouquetsEdited()
 				self.servicelist.resetRoot()
 
 	def toggleMoveMode(self, select=False):
@@ -1770,6 +1773,7 @@ class ChannelContextMenu(Screen):
 		eDVBDBInstance.setLoadUnlinkedUserbouquets(True)
 		eDVBDBInstance.reloadBouquets()
 		eDVBDBInstance.setLoadUnlinkedUserbouquets(config.misc.load_unlinked_userbouquets.value)
+		parentalControl.bouquetsEdited()
 		refreshServiceList()
 		self.csel.showFavourites()
 		self.close()
@@ -1786,6 +1790,7 @@ class ChannelContextMenu(Screen):
 	def reloadServices(self):
 		eDVBDB.getInstance().reloadServicelist()
 		eDVBDB.getInstance().reloadBouquets()
+		parentalControl.bouquetsEdited()
 		self.session.openWithCallback(self.close, MessageBox, _("The service list is reloaded."), MessageBox.TYPE_INFO, timeout=5)
 
 	def showServiceInformations(self, current):
