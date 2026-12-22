@@ -2725,7 +2725,7 @@ class ChannelSelection(ChannelSelectionBase, ChannelSelectionEdit, ChannelSelect
 		if hasattr(self.session, "pip"):
 			self.session.pip.inactive()
 
-	def zap(self, enable_pipzap=False, preview_zap=False, checkParentalControl=True, ref=None, doPlay=True, recordingHandoff=None):
+	def zap(self, enable_pipzap=False, preview_zap=False, checkParentalControl=True, ref=None, doPlay=True, recordingHandoff=None, pipHistory=None):
 		if recordingHandoff and not recordingHandoff.isValid():
 			recordingHandoff.finish(False)
 			return
@@ -2747,7 +2747,7 @@ class ChannelSelection(ChannelSelectionBase, ChannelSelectionEdit, ChannelSelect
 				def repeatZap(ref, forceRestart=False):
 					pip = pipReference()
 					if pip is not None and self.dopipzap and getattr(self.session, "pip", None) is pip:
-						self.zap(enable_pipzap=True, checkParentalControl=False, ref=ref)
+						self.zap(enable_pipzap=True, checkParentalControl=False, ref=ref, pipHistory=pipHistory)
 
 				pipref = self.session.pip.resolveAlternatePipService(nref)
 				if pipref and (not checkParentalControl or self.session.nav.isPlayableWithoutPin(nref, repeatZap, groupService=pipref)):
@@ -2755,6 +2755,7 @@ class ChannelSelection(ChannelSelectionBase, ChannelSelectionEdit, ChannelSelect
 					if zap_res == 1:
 						self.__evServiceStart()
 						self.showPipzapMessage()
+						self.addPipToHistory(pipHistory)
 					elif zap_res == 2:
 						self.retryServicePlayTimer = eTimer()
 						self.retryServicePlayTimer.callback.append(boundFunction(repeatZap, pipref))
@@ -2762,6 +2763,8 @@ class ChannelSelection(ChannelSelectionBase, ChannelSelectionEdit, ChannelSelect
 				else:
 					self.setStartRoot(self.curRoot)
 					self.setCurrentSelection(ref)
+			else:
+				self.addPipToHistory(pipHistory)
 		elif ref is None or ref != nref:
 			if recordingHandoff:
 				callback = boundFunction(self.zapCheckTimeshiftCallback, enable_pipzap, preview_zap, nref, doPlay, recordingHandoff=recordingHandoff)
@@ -2812,7 +2815,7 @@ class ChannelSelection(ChannelSelectionBase, ChannelSelectionEdit, ChannelSelect
 		self.setCurrentSelection(ref)
 		if self.getCurrentSelection() != ref:  # A hidden service is not in the list, do not zap to the entry that is selected instead.
 			options["ref"] = ref
-		self.zap(**options)
+		self.zap(pipHistory=self.servicePath + [ref], **options)
 
 	def zapCheckTimeshiftCallback(self, enable_pipzap, preview_zap, nref, doPlay, answer, recordingHandoff=None, checkParentalControl=True):
 		if recordingHandoff and not recordingHandoff.isValid():
@@ -2886,6 +2889,13 @@ class ChannelSelection(ChannelSelectionBase, ChannelSelectionEdit, ChannelSelect
 				del self.history[0]
 				hlen -= 1
 			self.history_pos = hlen - 1
+
+	def addPipToHistory(self, path):  # After a PIN dialog or a delay the list can already show another bouquet.
+		if path:
+			servicePath = self.servicePath[:]
+			self.servicePath[:] = path[:-1]
+			self.addToHistory(path[-1])
+			self.servicePath[:] = servicePath
 
 	def getHistoryState(self):
 		return (self.history[:], self.history_pos, self.delhistpoint)
@@ -3206,8 +3216,6 @@ class ChannelSelection(ChannelSelectionBase, ChannelSelectionEdit, ChannelSelect
 				servicelist.selectAndZap(sref, enable_pipzap=recordingHandoff is None, **options)
 				servicelist.correctChannelNumber()
 				servicelist.startRoot = servicelist.getRoot()  # This is the previous list as long as the PIN was not entered.
-				if servicelist.dopipzap:
-					servicelist.addToHistory(sref)
 
 	def performZap(self, sref, recordingHandoff=None):
 		if recordingHandoff and not recordingHandoff.isValid():
@@ -3234,8 +3242,6 @@ class ChannelSelection(ChannelSelectionBase, ChannelSelectionEdit, ChannelSelect
 		def finalZap(isTV, servicepath):
 			if servicepath.endswith("current"):  # The file name of a bouquet can contain "current" as well.
 				self.selectAndZap(sref, enable_pipzap=recordingHandoff is None, **options)
-				if self.dopipzap:
-					self.addToHistory(sref)
 				return
 			if isTV and self.mode != 0:
 				self.setModeTv()
@@ -3250,8 +3256,6 @@ class ChannelSelection(ChannelSelectionBase, ChannelSelectionEdit, ChannelSelect
 			self.selectAndZap(sref, enable_pipzap=recordingHandoff is None, **options)
 			self.correctChannelNumber()
 			self.startRoot = self.getRoot()
-			if self.dopipzap:
-				self.addToHistory(sref)
 
 		def walk(serviceHandler, bouquet, level=0):
 			servicelist = serviceHandler.list(bouquet)
