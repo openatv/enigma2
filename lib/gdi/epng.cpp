@@ -10,6 +10,7 @@
 #include <unistd.h>
 #include <lib/base/estring.h>
 
+#include <format>
 #include <map>
 #include <string>
 #include <lib/base/elock.h>
@@ -485,17 +486,10 @@ static int savePNGto(FILE *fp, gPixmap *pixmap)
 int loadSVG(ePtr<gPixmap> &result, const char *filename, int cached, int width, int height, float scale, int keepAspect, int align)
 {
 	result = nullptr;
-	int size = 0;
+	// The image depends on every argument. The leading newline keeps the variant apart from the file name.
+	const std::string variant = std::format("\n{}x{} {} {} {}", width, height, scale, keepAspect, align);
 
-	if (height > 0)
-		size = height;
-	else if (scale > 0)
-		size = (int)(scale * 10);
-
-	char cachefile[strlen(filename) + 10];
-	sprintf(cachefile, "%s%d", filename, size);
-
-	if (cached && (result = PixmapCache::Get(cachefile)))
+	if (cached && (result = PixmapCache::Get(filename, variant)))
 		return 0;
 
 	NSVGimage *image = nullptr;
@@ -578,7 +572,7 @@ int loadSVG(ePtr<gPixmap> &result, const char *filename, int cached, int width, 
 	nsvgRasterizeFull(rast, image, tx, ty, xscale, yscale, (unsigned char*)result->surface->data, width, height, width * 4, 1);
 
 	if (cached)
-		PixmapCache::Set(cachefile, result);
+		PixmapCache::Set(filename, result, variant);
 
 	nsvgDeleteRasterizer(rast);
 	nsvgDelete(image);

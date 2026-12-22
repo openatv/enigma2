@@ -76,12 +76,12 @@ void PixmapCache::PixmapDisposed(gPixmap* pixmap)
 	}
 }
 
-gPixmap* PixmapCache::Get(const char *filename)
+gPixmap* PixmapCache::Get(const char *filename, const std::string &variant)
 {
 	gPixmap* disposePixmap = NULL;
 	{
 		eSingleLocker lock(pixmapCacheLock);
-		NameToPixmap::iterator it = pixmapCache.find(filename);
+		NameToPixmap::iterator it = pixmapCache.find(filename + variant);
 		if (it != pixmapCache.end())
 		{
 			// find out whether the image has been modified
@@ -126,7 +126,7 @@ void clearPixmapCache()
 		(*it)->Release();
 }
 
-void PixmapCache::Set(const char *filename, gPixmap* pixmap)
+void PixmapCache::Set(const char *filename, gPixmap* pixmap, const std::string &variant)
 {
 	gPixmap* disposePixmap = NULL;
 	{
@@ -134,7 +134,7 @@ void PixmapCache::Set(const char *filename, gPixmap* pixmap)
 		struct stat img_stat = {};
 		if (stat(filename, &img_stat) == 0)
 		{
-			NameToPixmap::iterator it = pixmapCache.find(filename);
+			NameToPixmap::iterator it = pixmapCache.find(filename + variant);
 			if (it != pixmapCache.end())
 			{
 				// need to release the pixmap being replaced after we've finished updating the cache
@@ -162,7 +162,7 @@ void PixmapCache::Set(const char *filename, gPixmap* pixmap)
 				}
 
 				pixmap->AddRef();
-				NameToPixmap::value_type pr = std::make_pair(std::string(filename), CacheItem(pixmap, img_stat.st_size, img_stat.st_mtime));
+				NameToPixmap::value_type pr = std::make_pair(filename + variant, CacheItem(pixmap, img_stat.st_size, img_stat.st_mtime));
 				pixmapCache.insert(pr);
 			}
 		}
