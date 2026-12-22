@@ -1,3 +1,4 @@
+from os import fsync, rename
 from time import time
 
 from enigma import eDVBDB, eServiceCenter, eServiceReference, eTimer, getDVBIMinimumAge, iServiceInformation
@@ -8,7 +9,7 @@ from Components.ServiceList import refreshServiceList
 from Screens.InputBox import PinInput
 from Screens.MessageBox import MessageBox
 from Tools.BoundFunction import boundFunction
-from Tools.Directories import SCOPE_CONFIG, fileReadLines, fileWriteLines, resolveFilename
+from Tools.Directories import SCOPE_CONFIG, fileReadLines, resolveFilename
 from Tools.Notifications import AddNotificationParentalControl, AddPopup, RemovePopup
 
 MODULE_NAME = __name__.split(".")[-1]
@@ -203,7 +204,17 @@ class ParentalControl:
 				lines.append(str(sService))
 		if lines:
 			lines.append("")
-		fileWriteLines(resolveFilename(SCOPE_CONFIG, sWhichList), "\n".join(lines), source=MODULE_NAME)
+		filename = resolveFilename(SCOPE_CONFIG, sWhichList)
+		try:  # The old list is only replaced after the new one was written completely.
+			with open(f"{filename}.writing", "w", encoding="UTF-8") as fd:
+				fd.write("\n".join(lines))
+				fd.flush()
+				fsync(fd.fileno())
+			rename(f"{filename}.writing", filename)
+		except OSError as err:
+			print(f"[{MODULE_NAME}] Error {err.errno}: Unable to write '{filename}'!  ({err.strerror})")
+			return False
+		return True
 
 	# Replaces openWhiteList and openBlackList. (I don't like
 	# to have two functions with identical code.)
@@ -239,9 +250,23 @@ class ParentalControl:
 		if serviceList is not None:
 			return serviceList.getContent("CN", True)  # (ServiceCompareString, Name)
 
+	# Read the services of the protected bouquets again, for example after a bouquet was moved. This does not
+	# use the blacklist file, so the protection can't get lost if the file can't be written or read.
+	#
+	def rebuildBlacklist(self):
+		oldBlacklist = self.blacklist
+		blacklist = {}
+		for service, types in oldBlacklist.items():
+			if TYPE_SERVICE in types or TYPE_BOUQUET in types:
+				self.serviceMethodWrapper(service, self.addServiceToList, blacklist)
+		self.blacklist = blacklist
+		for service in oldBlacklist:  # A service that is no longer protected must not stay hidden (dxDontshow = 2, dxIsParentalProtected = 256).
+			if TYPE_BOUQUET not in service and service not in blacklist:
+				eDVBDB.getInstance().removeFlag(eServiceReference(service), 2 | 256)
+		self.hideBlacklist()
+
 	def save(self):
-		if self.filesOpened:
-			self.saveListToFile(LIST_BLACKLIST, self.blacklist)
+		return self.saveListToFile(LIST_BLACKLIST, self.blacklist) if self.filesOpened else True
 
 	def open(self):
 		self.blacklist = self.openListFromFile(LIST_BLACKLIST)

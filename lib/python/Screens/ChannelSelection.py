@@ -1272,6 +1272,8 @@ class ChannelSelectionEdit:
 
 	def moveBouquet(self, ref, destination):  # Move a bouquet from the current list into another bouquet or to the top level.
 		source = self.getRoot()
+		servicePath = self.servicePath[:]
+		index = self.servicelist.getCurrentIndex()
 		filename = getBouquetFilename(ref)
 		destinationFilename = getBouquetFilename(destination)
 		if not source or not filename or not destinationFilename or destinationFilename == getBouquetFilename(source):
@@ -1305,24 +1307,37 @@ class ChannelSelectionEdit:
 		sourceFilename = getBouquetFilename(source)
 		following = getFollowingRef(source, ref)
 		newPath = join(BOUQUET_DIR, newFilename)
-		if newFilename != filename:
-			try:
-				rename(oldPath, newPath)
-			except OSError as err:
-				return self.moveBouquetFailed(f"Rename '{oldPath}' to '{newPath}' failed! ({err})")
+		oldCompare = ref.toCompareString()
+		newCompare = newRef.toCompareString()
+		blacklist = parentalControl.blacklist
+		protectionEdited = oldCompare in blacklist or destination.toCompareString() in blacklist
+		protectionRenamed = newFilename != filename and TYPE_BOUQUET in blacklist.get(oldCompare, [])
 
-		def rollback(message, added=True, destinationSaved=False):
+		def rollback(message, renamed=True, added=True, destinationSaved=False):
 			if added:  # An add fails if the destination already links the bouquet, that link has to stay.
 				destinationEdit.removeService(newRef, False)
 			if destinationSaved and not self.flushBouquet(destinationEdit, destination):
 				print(f"[ChannelSelection] Restore '{destinationFilename}' failed!")
-			if newFilename != filename:
+			if renamed and newFilename != filename:
 				try:
 					rename(newPath, oldPath)
 				except OSError as err:
 					print(f"[ChannelSelection] Rename '{newPath}' back to '{oldPath}' failed! ({err})")
+			if protectionRenamed:
+				parentalControl.removeServiceFromList(newCompare, TYPE_BOUQUET, blacklist)
+				parentalControl.save()
 			return self.moveBouquetFailed(message)
 
+		# An own protection is saved with the file name. Save the new name first, so a failure never loses the protection.
+		if protectionRenamed:
+			parentalControl.addServiceToList(newCompare, TYPE_BOUQUET, blacklist)
+			if not parentalControl.save():
+				return rollback("Save the parental control blacklist failed!", renamed=False, added=False)
+		if newFilename != filename:
+			try:
+				rename(oldPath, newPath)
+			except OSError as err:
+				return rollback(f"Rename '{oldPath}' to '{newPath}' failed! ({err})", renamed=False, added=False)
 		# Save the destination first, so a failure never loses the bouquet.
 		if destinationEdit.addService(newRef):
 			return rollback(f"Add '{newRef.toString()}' to '{destinationFilename}' failed!", added=False)
@@ -1334,16 +1349,16 @@ class ChannelSelectionEdit:
 			if sourceEdit.addService(ref, following):
 				print(f"[ChannelSelection] Restore '{ref.toString()}' in '{sourceFilename}' failed!")
 			return rollback(f"Save '{sourceFilename}' failed!", destinationSaved=True)
-		oldCompare = ref.toCompareString()
-		if newFilename != filename and TYPE_BOUQUET in parentalControl.blacklist.get(oldCompare, []):  # An own protection is saved with the file name.
-			parentalControl.removeServiceFromList(oldCompare, TYPE_BOUQUET, parentalControl.blacklist)
-			parentalControl.addServiceToList(newRef.toCompareString(), TYPE_BOUQUET, parentalControl.blacklist)
 		eDVBDB.getInstance().reloadBouquets()
-		# Rebuild the inherited protection from the new bouquet tree. This also hides the protected services again.
-		parentalControl.save()  # Changes are otherwise only saved on shutdown, open() would drop them.
-		parentalControl.open()
 		self.updateSavedRoots(filename, newRef, destination)
-		self.servicelist.resetRoot()
+		if protectionRenamed:
+			parentalControl.removeServiceFromList(oldCompare, TYPE_BOUQUET, blacklist)
+			parentalControl.save()  # If this fails, the file still has both names.
+		if protectionEdited:
+			parentalControl.rebuildBlacklist()  # The bouquet can have a new inherited protection now, or it has lost the old one.
+		self.servicePath[:] = servicePath  # The parental control can have opened the list of the current service.
+		self.setRoot(source)
+		self.servicelist.moveToIndex(index)
 		return True
 
 	def moveBouquetFailed(self, message):
