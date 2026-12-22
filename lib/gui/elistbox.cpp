@@ -58,7 +58,22 @@ unsigned long long eListbox::newSelectionToken()
 
 eRect eListbox::itemSelectionRect(int index)
 {
-	return eRect(getItemPostion(index), eSize(m_style.m_selection_width, m_style.m_selection_height));
+	int width = m_style.m_selection_width;
+	int height = m_style.m_selection_height;
+	// Entries end at the scrollbar. On the left or top its space stays reserved while it is hidden.
+	if (m_orientation == orVertical && m_style.m_selection_zoom <= 1.0)
+	{
+		const bool left = m_scrollbar_mode == showLeftOnDemand || m_scrollbar_mode == showLeftAlways;
+		width -= (m_scrollbar && left) ? m_scrollbar_width + m_scrollbar_offset : getScrollbarListOffset();
+	}
+	else if (m_orientation == orHorizontal && m_style.m_selection_zoom <= 1.0)
+	{
+		const bool top = m_scrollbar_mode == showTopOnDemand || m_scrollbar_mode == showTopAlways;
+		const int reserved = (m_scrollbar && top) ? m_scrollbar_height + m_scrollbar_offset : getScrollbarListOffset();
+		// A fixed item height can already be smaller.
+		height = std::min(height, std::max(0, size().height() - reserved));
+	}
+	return eRect(getItemPostion(index), eSize(width, height));
 }
 
 eRect eListbox::selectionRect()

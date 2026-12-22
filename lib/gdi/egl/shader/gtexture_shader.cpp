@@ -2,6 +2,9 @@
 #include <lib/gdi/egl/gles_version.h>
 #include <lib/base/eerror.h>
 
+#include <algorithm>
+#include <iterator>
+
 // ---------------------------------------------------------------------------
 // GLES 3.0 shader sources
 // ---------------------------------------------------------------------------
@@ -105,6 +108,34 @@ static const char *copy_fragment_shader_es3 = R"(#version 300 es
         frag_color = texelFetch(u_texture, ivec2(gl_FragCoord.xy) - u_origin, 0);
     }
 )";
+
+static const char *clip_fragment_shader_es3 = R"(#version 300 es
+    precision highp float;
+    in vec2 v_uv;
+    in vec2 v_pos;
+    uniform mediump sampler2D u_texture;
+    uniform vec4 u_first;
+    uniform vec4 u_second;
+    uniform vec4 u_radii; // top left, top right, bottom left, bottom right
+    out vec4 frag_color;
+
+    // Distance to the rounded outline, negative inside.
+    float outline(vec4 rect) {
+        vec2 center = rect.zw * 0.5;
+        vec2 p = v_pos - rect.xy - center;
+        float r = p.x < 0.0 ? (p.y < 0.0 ? u_radii.x : u_radii.z) : (p.y < 0.0 ? u_radii.y : u_radii.w);
+        r = min(r, min(center.x, center.y));
+        vec2 d = abs(p) - center + r;
+        return min(max(d.x, d.y), 0.0) + length(max(d, 0.0)) - r;
+    }
+
+    void main() {
+        // Leaves out the antialiased edge pixels; -0.5 is the outermost full pixel.
+        if (max(outline(u_first), outline(u_second)) > -0.45)
+            discard;
+        frag_color = texture(u_texture, v_uv);
+    }
+)";
 #endif
 
 // ---------------------------------------------------------------------------
@@ -197,9 +228,40 @@ static const char *fragment_shader_es2 = R"(#version 100
     }
 )";
 
+static const char *clip_fragment_shader_es2 = R"(#version 100
+#ifdef GL_FRAGMENT_PRECISION_HIGH
+    precision highp float;
+#else
+    precision mediump float;
+#endif
+    varying vec2 v_uv;
+    varying vec2 v_pos;
+    uniform sampler2D u_texture;
+    uniform vec4 u_first;
+    uniform vec4 u_second;
+    uniform vec4 u_radii; // top left, top right, bottom left, bottom right
+
+    // Distance to the rounded outline, negative inside.
+    float outline(vec4 rect) {
+        vec2 center = rect.zw * 0.5;
+        vec2 p = v_pos - rect.xy - center;
+        float r = p.x < 0.0 ? (p.y < 0.0 ? u_radii.x : u_radii.z) : (p.y < 0.0 ? u_radii.y : u_radii.w);
+        r = min(r, min(center.x, center.y));
+        vec2 d = abs(p) - center + r;
+        return min(max(d.x, d.y), 0.0) + length(max(d, 0.0)) - r;
+    }
+
+    void main() {
+        // Leaves out the antialiased edge pixels; -0.5 is the outermost full pixel.
+        if (max(outline(u_first), outline(u_second)) > -0.45)
+            discard;
+        gl_FragColor = texture2D(u_texture, v_uv);
+    }
+)";
+
 // ---------------------------------------------------------------------------
 
-gTextureShader::gTextureShader() : m_program_id(0), m_vbo(0), m_copy_program_id(0), m_copy_origin_location(-1)
+gTextureShader::gTextureShader() : m_program_id(0), m_vbo(0), m_copy_program_id(0), m_copy_origin_location(-1), m_clip_program_id(0)
 {
 }
 
@@ -213,9 +275,12 @@ void gTextureShader::release(bool contextCurrent)
         glDeleteProgram(m_program_id);
     if (contextCurrent && m_copy_program_id)
         glDeleteProgram(m_copy_program_id);
+    if (contextCurrent && m_clip_program_id)
+        glDeleteProgram(m_clip_program_id);
     m_vbo = 0;
     m_program_id = 0;
     m_copy_program_id = 0;
+    m_clip_program_id = 0;
     m_uniforms.reset();
 }
 
@@ -305,6 +370,61 @@ bool gTextureShader::init()
     glBindBuffer(GL_ARRAY_BUFFER, 0);
 
     initCopyProgram();
+    initClipProgram();
+    return true;
+}
+
+void gTextureShader::initClipProgram()
+{
+#if defined(HAVE_GLES3)
+    const char *vertex_source = gles::isGLES3() ? vertex_shader_es3 : vertex_shader_es2;
+    const char *fragment_source = gles::isGLES3() ? clip_fragment_shader_es3 : clip_fragment_shader_es2;
+#else
+    const char *vertex_source = vertex_shader_es2;
+    const char *fragment_source = clip_fragment_shader_es2;
+#endif
+    GLuint vertex_shader = compileShader(GL_VERTEX_SHADER, vertex_source);
+    GLuint fragment_shader = compileShader(GL_FRAGMENT_SHADER, fragment_source);
+    if (vertex_shader && fragment_shader) {
+        GLuint program = glCreateProgram();
+        glAttachShader(program, vertex_shader);
+        glAttachShader(program, fragment_shader);
+        glBindAttribLocation(program, 0, "pos_uv");
+        glLinkProgram(program);
+        GLint linked = 0;
+        glGetProgramiv(program, GL_LINK_STATUS, &linked);
+        if (linked) {
+            m_clip_program_id = program;
+            m_clip_projection_location = glGetUniformLocation(program, "u_projection");
+            m_clip_first_location = glGetUniformLocation(program, "u_first");
+            m_clip_second_location = glGetUniformLocation(program, "u_second");
+            m_clip_radii_location = glGetUniformLocation(program, "u_radii");
+            glUseProgram(program);
+            glUniform1i(glGetUniformLocation(program, "u_texture"), 0);
+        } else
+            glDeleteProgram(program);
+    }
+    if (vertex_shader)
+        glDeleteShader(vertex_shader);
+    if (fragment_shader)
+        glDeleteShader(fragment_shader);
+    if (!m_clip_program_id)
+        eDebug("[gTextureShader] clipped copy program unavailable");
+}
+
+bool gTextureShader::drawClippedCopy(const eRect& dest, GLuint texture_id, float u0, float v0, float u1, float v1, const gRoundedClip& clip)
+{
+    if (!m_clip_program_id)
+        return false;
+    glUseProgram(m_clip_program_id);
+    glUniformMatrix4fv(m_clip_projection_location, 1, GL_FALSE, m_projection);
+    glUniform4f(m_clip_first_location, clip.first.x(), clip.first.y(), clip.first.width(), clip.first.height());
+    glUniform4f(m_clip_second_location, clip.second.x(), clip.second.y(), clip.second.width(), clip.second.height());
+    glUniform4f(m_clip_radii_location, (clip.edges & 1) ? clip.radius : 0, (clip.edges & 2) ? clip.radius : 0, (clip.edges & 4) ? clip.radius : 0, (clip.edges & 8) ? clip.radius : 0);
+    glActiveTexture(GL_TEXTURE0);
+    glBindTexture(GL_TEXTURE_2D, texture_id);
+    glDisable(GL_BLEND);
+    drawQuad(dest.x(), dest.y(), dest.width(), dest.height(), u0, v0, u1, v1);
     return true;
 }
 
@@ -375,28 +495,27 @@ void gTextureShader::unbindVAO()
     glDisableVertexAttribArray(0);
 }
 
+void gTextureShader::setProjection(float width, float height, bool y_up)
+{
+    const float projection[16] = {
+        2.0f / width, 0.0f, 0.0f, 0.0f,
+        0.0f, (y_up ? 2.0f : -2.0f) / height, 0.0f, 0.0f,
+        0.0f, 0.0f, -1.0f, 0.0f,
+        -1.0f, y_up ? -1.0f : 1.0f, 0.0f, 1.0f
+    };
+    std::copy(std::begin(projection), std::end(projection), m_projection);
+    bind();
+    glUniformMatrix4fv(m_projection_location, 1, GL_FALSE, m_projection);
+}
+
 void gTextureShader::setResolution(float width, float height)
 {
-    bind();
-    float ortho[16] = {
-        2.0f / width, 0.0f, 0.0f, 0.0f,
-        0.0f, -2.0f / height, 0.0f, 0.0f,
-        0.0f, 0.0f, -1.0f, 0.0f,
-        -1.0f, 1.0f, 0.0f, 1.0f
-    };
-    glUniformMatrix4fv(m_projection_location, 1, GL_FALSE, ortho);
+    setProjection(width, height, false);
 }
 
 void gTextureShader::setFramebufferResolution(float width, float height)
 {
-    bind();
-    float ortho[16] = {
-        2.0f / width, 0.0f, 0.0f, 0.0f,
-        0.0f, 2.0f / height, 0.0f, 0.0f,
-        0.0f, 0.0f, -1.0f, 0.0f,
-        -1.0f, -1.0f, 0.0f, 1.0f
-    };
-    glUniformMatrix4fv(m_projection_location, 1, GL_FALSE, ortho);
+    setProjection(width, height, true);
 }
 
 void gTextureShader::drawTexture(float x, float y, float width, float height, GLuint texture_id, float global_alpha, float radius, uint8_t edges, float u0, float v0, float u1, float v1, int alpha_test,
@@ -442,6 +561,16 @@ void gTextureShader::drawTexture(float x, float y, float width, float height, GL
         m_uniforms.uniform1f(m_edges_br_location, (edges & 8) ? radius : 0.0f);
     }
 
+    drawQuad(x, y, width, height, u0, v0, u1, v1);
+    if (previousTexture) {
+        glActiveTexture(GL_TEXTURE1);
+        glBindTexture(GL_TEXTURE_2D, previousBinding);
+        glActiveTexture(GL_TEXTURE0);
+    }
+}
+
+void gTextureShader::drawQuad(float x, float y, float width, float height, float u0, float v0, float u1, float v1)
+{
     // x, y, u, v
     float vertices[24] = {
         x,         y,          u0, v0,
@@ -457,10 +586,5 @@ void gTextureShader::drawTexture(float x, float y, float width, float height, GL
     glBindBuffer(GL_ARRAY_BUFFER, m_vbo);
     glBufferSubData(GL_ARRAY_BUFFER, 0, sizeof(vertices), vertices);
     glDrawArrays(GL_TRIANGLES, 0, 6);
-    if (previousTexture) {
-        glActiveTexture(GL_TEXTURE1);
-        glBindTexture(GL_TEXTURE_2D, previousBinding);
-        glActiveTexture(GL_TEXTURE0);
-    }
     unbindVAO();
 }

@@ -3098,7 +3098,7 @@ void gEGLDC::copiedTextureSize(GLuint texture, int& width, int& height) const {
 	}
 }
 
-void gEGLDC::drawCopiedFrameTexture(GLuint texture, const eRect& dest, const eRect& source, float alpha, bool blend) {
+void gEGLDC::drawCopiedFrameTexture(GLuint texture, const eRect& dest, const eRect& source, float alpha, bool blend, const gRoundedClip* clip) {
 	e2eglScopedTimer timer(m_frame_stats.copy_us);
 	if (!texture || dest.empty() || source.empty())
 		return;
@@ -3131,7 +3131,8 @@ void gEGLDC::drawCopiedFrameTexture(GLuint texture, const eRect& dest, const eRe
 		glDisable(GL_BLEND);
 	}
 
-	m_texture_shader.drawTexture(dest.x(), dest.y(), dest.width(), dest.height(), texture, clampFloat(alpha, 0.0f, 1.0f), 0.0f, 0, u0, v0, u1, v1, false);
+	if (!clip || !m_texture_shader.drawClippedCopy(dest, texture, u0, v0, u1, v1, *clip))
+		m_texture_shader.drawTexture(dest.x(), dest.y(), dest.width(), dest.height(), texture, clampFloat(alpha, 0.0f, 1.0f), 0.0f, 0, u0, v0, u1, v1, false);
 	++m_frame_stats.frame_copy_draws;
 	m_frame_stats.frame_copy_pixels += rectPixels(dest);
 }

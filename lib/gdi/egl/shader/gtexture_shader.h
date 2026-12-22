@@ -7,6 +7,15 @@
 #include <GLES2/gl2ext.h>
 #endif
 #include <lib/gdi/egl/shader/guniform_cache.h>
+#include <lib/gdi/erect.h>
+
+// Two rectangles with the same rounded corners; only what lies in both is drawn.
+struct gRoundedClip {
+	eRect first;
+	eRect second;
+	int radius;
+	uint8_t edges;
+};
 
 class gTextureShader {
 public:
@@ -56,6 +65,16 @@ private:
 	GLint m_copy_origin_location;
 	void initCopyProgram();
 
+	GLuint m_clip_program_id;
+	GLint m_clip_projection_location;
+	GLint m_clip_first_location;
+	GLint m_clip_second_location;
+	GLint m_clip_radii_location;
+	float m_projection[16];
+	void initClipProgram();
+	void setProjection(float width, float height, bool y_up);
+	void drawQuad(float x, float y, float width, float height, float u0, float v0, float u1, float v1);
+
 	GLuint compileShader(GLenum type, const char* source);
 	void bindVAO();
 	void unbindVAO();
@@ -74,6 +93,8 @@ public:
 	// Copies a texture exactly the viewport's size, opaque, with no scaling.
 	// Returns false where the copy program is unavailable (GLES2).
 	bool drawFrameCopy(GLuint texture_id, int origin_x, int origin_y);
+	// Copies texels unblended where both shapes of the clip are fully covered.
+	bool drawClippedCopy(const eRect& dest, GLuint texture_id, float u0, float v0, float u1, float v1, const gRoundedClip& clip);
 	void drawTexture(float x, float y, float width, float height, GLuint texture_id, float global_alpha = 1.0f, float radius = 0.0f, uint8_t edges = 0, float u0 = 0.0f, float v0 = 0.0f,
 					 float u1 = 1.0f, float v1 = 1.0f, int alpha_test = alphaTestOff, bool luma_texture = false, float mask_x = 0.0f, float mask_y = 0.0f, float mask_width = -1.0f,
 					 float mask_height = -1.0f, bool output_bgra = false, GLuint previousTexture = 0, float transition = 1.0f, bool currentPremultiplied = false, bool previousPremultiplied = false);
