@@ -2739,24 +2739,25 @@ class ChannelSelection(ChannelSelectionBase, ChannelSelectionEdit, ChannelSelect
 		self.curRoot = self.startRoot
 		ref = self.session.nav.getCurrentlyPlayingServiceOrGroup()
 		if enable_pipzap and self.dopipzap:
+			self.retryServicePlayTimer = None  # This request replaces a delayed one.
 			ref = self.session.pip.getCurrentService()
 			if ref is None or ref != nref:
 				pipReference = weakrefRef(self.session.pip)
 
-				def zapAfterPin(ref, forceRestart=False):
+				def repeatZap(ref, forceRestart=False):
 					pip = pipReference()
 					if pip is not None and self.dopipzap and getattr(self.session, "pip", None) is pip:
 						self.zap(enable_pipzap=True, checkParentalControl=False, ref=ref)
 
 				nref = self.session.pip.resolveAlternatePipService(nref)
-				if nref and (not checkParentalControl or parentalControl.isServicePlayable(nref, zapAfterPin)):
+				if nref and (not checkParentalControl or parentalControl.isServicePlayable(nref, repeatZap)):
 					zap_res = self.session.pip.playService(nref, checkParentalControl=False)
 					if zap_res == 1:
 						self.__evServiceStart()
 						self.showPipzapMessage()
 					elif zap_res == 2:
 						self.retryServicePlayTimer = eTimer()
-						self.retryServicePlayTimer.callback.append(boundFunction(self.zap, enable_pipzap=True, checkParentalControl=False))
+						self.retryServicePlayTimer.callback.append(boundFunction(repeatZap, nref))
 						self.retryServicePlayTimer.start(config.misc.softcam_streamrelay_delay.value, True)
 				else:
 					self.setStartRoot(self.curRoot)
@@ -2782,6 +2783,12 @@ class ChannelSelection(ChannelSelectionBase, ChannelSelectionEdit, ChannelSelect
 				self.addToHistory(nref)
 			self.rootChanged = False
 			self.revertMode = None
+
+	def selectAndZap(self, ref, **options):
+		self.setCurrentSelection(ref)
+		if self.getCurrentSelection() != ref:  # A hidden service is not in the list, do not zap to the entry that is selected instead.
+			options["ref"] = ref
+		self.zap(**options)
 
 	def zapCheckTimeshiftCallback(self, enable_pipzap, preview_zap, nref, doPlay, answer, recordingHandoff=None):
 		if recordingHandoff and not recordingHandoff.isValid():
@@ -3140,11 +3147,8 @@ class ChannelSelection(ChannelSelectionBase, ChannelSelectionEdit, ChannelSelect
 					if servicelist.bouquet_root != rootBouquet:
 						servicelist.bouquet_root = rootBouquet
 				servicelist.enterPath(bouquet)
-				servicelist.setCurrentSelection(sref)
 				options = {"recordingHandoff": recordingHandoff} if recordingHandoff else {}
-				if servicelist.getCurrentSelection() != sref:  # The list has no entry for a hidden service, do not zap to the entry that is selected instead.
-					options["ref"] = sref
-				servicelist.zap(enable_pipzap=recordingHandoff is None, **options)
+				servicelist.selectAndZap(sref, enable_pipzap=recordingHandoff is None, **options)
 				servicelist.correctChannelNumber()
 				servicelist.startRoot = bouquet
 				if servicelist.dopipzap:
@@ -3175,10 +3179,7 @@ class ChannelSelection(ChannelSelectionBase, ChannelSelectionEdit, ChannelSelect
 		def finalZap(isTV, servicepath):
 			if servicepath.endswith("current"):  # The file name of a bouquet can contain "current" as well.
 				self.saveChannel(sref)
-				self.setCurrentSelection(sref)
-				if self.getCurrentSelection() != sref:  # The list can be older than the bouquet.
-					options["ref"] = sref
-				self.zap(enable_pipzap=recordingHandoff is None, **options)
+				self.selectAndZap(sref, enable_pipzap=recordingHandoff is None, **options)
 				if self.dopipzap:
 					self.addToHistory(sref)
 				return
@@ -3192,8 +3193,7 @@ class ChannelSelection(ChannelSelectionBase, ChannelSelectionEdit, ChannelSelect
 			for bouquet in servicepath.split(";"):
 				if bouquet:
 					self.enterPath(eServiceReference(bouquet))
-			self.setCurrentSelection(sref)
-			self.zap(enable_pipzap=recordingHandoff is None, **options)
+			self.selectAndZap(sref, enable_pipzap=recordingHandoff is None, **options)
 			self.correctChannelNumber()
 			self.startRoot = bouquet
 			if self.dopipzap:
