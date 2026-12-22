@@ -2887,7 +2887,14 @@ class ChannelSelection(ChannelSelectionBase, ChannelSelectionEdit, ChannelSelect
 				hlen -= 1
 			self.history_pos = hlen - 1
 
+	def getHistoryState(self):
+		return (self.history[:], self.history_pos, self.delhistpoint)
+
+	def setHistoryState(self, state):
+		self.history[:], self.history_pos, self.delhistpoint = state
+
 	def historyBack(self):
+		oldState = self.getHistoryState()
 		hlen = len(self.history)
 		currentPlayedRef = self.session.nav.getCurrentlyPlayingServiceOrGroup()
 		if hlen > 0 and currentPlayedRef and self.history[self.history_pos][-1] != currentPlayedRef:
@@ -2895,25 +2902,29 @@ class ChannelSelection(ChannelSelectionBase, ChannelSelectionEdit, ChannelSelect
 			hlen = len(self.history)
 		if hlen > 1 and self.history_pos > 0:
 			self.history_pos -= 1
-			self.setHistoryPath()
-		self.delhistpoint = self.history_pos + 1
+			self.delhistpoint = self.history_pos + 1
+			self.setHistoryPath(oldState=oldState)
+		else:
+			self.delhistpoint = self.history_pos + 1
 
 	def historyNext(self):
+		oldState = self.getHistoryState()
 		self.delhistpoint = None
 		hlen = len(self.history)
 		if hlen > 1 and self.history_pos < hlen - 1:
 			self.history_pos += 1
-			self.setHistoryPath()
+			self.setHistoryPath(oldState=oldState)
 
-	def setHistoryPath(self, doZap=True, checkParentalControl=True):
+	# Zap to the current entry of the history. If this needs the PIN, the history goes back to oldState until the PIN was entered.
+	#
+	def setHistoryPath(self, doZap=True, checkParentalControl=True, oldState=None):
 		path = self.history[self.history_pos][:]
 		ref = path.pop()
-		if doZap and checkParentalControl:
-			currentPlayedRef = self.session.nav.getCurrentlyPlayingServiceOrGroup()
-			if ref != currentPlayedRef and not self.session.nav.isPlayableWithoutPin(ref, boundFunction(self.historyAfterPin, self.history[:], self.history_pos)):
-				self.delhistpoint = None
-				if currentPlayedRef:  # Until the PIN was entered the current service stays the last one of the history.
-					self.addToHistory(currentPlayedRef)
+		if doZap and checkParentalControl and ref != self.session.nav.getCurrentlyPlayingServiceOrGroup():
+			newState = self.getHistoryState()
+			oldState = oldState or newState
+			if not self.session.nav.isPlayableWithoutPin(ref, boundFunction(self.historyAfterPin, oldState, newState, self.mode)):
+				self.setHistoryState(oldState)
 				return
 		if self.isSubservices(path[0]):
 			self.enterSubservices(ref)
@@ -2934,10 +2945,13 @@ class ChannelSelection(ChannelSelectionBase, ChannelSelectionEdit, ChannelSelect
 			self.setCurrentSelection(ref)
 		self.saveChannel(ref)
 
-	def historyAfterPin(self, history, historyPos, ref, forceRestart=False):  # 'forceRestart' is used in ParentalControl.
-		self.history[:] = history
-		self.history_pos = historyPos
-		self.setHistoryPath(checkParentalControl=False)
+	def historyAfterPin(self, oldState, newState, mode, ref, forceRestart=False):  # 'forceRestart' is used in ParentalControl.
+		if self.getHistoryState() == oldState:
+			self.setHistoryState(newState)
+			self.setHistoryPath(checkParentalControl=False)
+		else:  # Another service was started while the PIN dialog was open.
+			history, historyPos = newState[:2]
+			self.zapAfterPin(False, mode, history[historyPos][:-1], ref)
 
 	def historyClear(self):
 		if self and self.servicelist:
@@ -2966,13 +2980,14 @@ class ChannelSelection(ChannelSelectionBase, ChannelSelectionEdit, ChannelSelect
 			if x[-1] == retval:
 				break
 			pos += 1
+		oldState = self.getHistoryState()
 		self.delhistpoint = pos + 1
 		if pos < hlen and pos != self.history_pos:
 			# tmp = self.history[pos]
 			# self.history.append(tmp)
 			# del self.history[pos]
 			self.history_pos = pos
-			self.setHistoryPath()
+			self.setHistoryPath(oldState=oldState)
 
 	def saveRoot(self):
 		path = ""
@@ -3028,11 +3043,12 @@ class ChannelSelection(ChannelSelectionBase, ChannelSelectionEdit, ChannelSelect
 			self.lastservice.save()
 
 	def setCurrentServicePath(self, path, doZap=True):
+		oldState = self.getHistoryState()
 		if self.history:
 			self.history[self.history_pos] = path
 		else:
 			self.history.append(path)
-		self.setHistoryPath(doZap)
+		self.setHistoryPath(doZap, oldState=oldState)
 
 	def getCurrentServicePath(self):
 		if self.history:
@@ -3040,6 +3056,7 @@ class ChannelSelection(ChannelSelectionBase, ChannelSelectionEdit, ChannelSelect
 		return None
 
 	def recallPrevService(self):
+		oldState = self.getHistoryState()
 		hlen = len(self.history)
 		currentPlayedRef = self.session.nav.getCurrentlyPlayingServiceOrGroup()
 		if hlen > 0 and currentPlayedRef and self.history[self.history_pos][-1] != currentPlayedRef:
@@ -3058,7 +3075,7 @@ class ChannelSelection(ChannelSelectionBase, ChannelSelectionEdit, ChannelSelect
 				tmp = self.history[self.history_pos + 1]
 				self.history[self.history_pos + 1] = self.history[self.history_pos]
 				self.history[self.history_pos] = tmp
-			self.setHistoryPath()
+			self.setHistoryPath(oldState=oldState)
 
 	def cancel(self):
 		if self.movemode:
