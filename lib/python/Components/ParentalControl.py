@@ -138,8 +138,7 @@ class ParentalControl:
 	def protectService(self, service):
 		if service not in self.blacklist:
 			self.serviceMethodWrapper(service, self.addServiceToList, self.blacklist)
-			if config.ParentalControl.hideBlacklist.value and not self.sessionPinCached:
-				eDVBDB.getInstance().addFlag(eServiceReference(service), 2)
+			self.hideBlacklist(refresh=False)  # The context menu reloads the current list.
 
 	def unProtectService(self, service):
 		if service in self.blacklist:
@@ -286,6 +285,8 @@ class ParentalControl:
 		self.blacklist = self.openListFromFile(LIST_BLACKLIST)
 		self.unhideServices(oldBlacklist)
 		self.hideBlacklist()
+		if oldBlacklist and not self.blacklist:  # Without protected services hideBlacklist does not refresh the service list.
+			refreshServiceList()
 		if not self.filesOpened:  # Reset PIN cache on standby. Use StandbyCounter-Config-Callback.
 			config.misc.standbyCounter.addNotifier(self.standbyCounterCallback, initial_call=False)
 			self.filesOpened = True
