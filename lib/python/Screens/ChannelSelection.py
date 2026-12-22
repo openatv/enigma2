@@ -912,7 +912,7 @@ class ChannelSelectionEdit:
 		ref.setName(name)
 		if mutableList and current and current.valid():
 			if not mutableList.addService(ref, current):
-				parentalControl.bouquetsEdited()
+				parentalControl.bouquetsEdited(self.getRoot())
 				self.servicelist.addService(ref, True)
 				mutableList.flushChanges()
 
@@ -961,6 +961,7 @@ class ChannelSelectionEdit:
 					mutableAlternatives.flushChanges()
 					self.servicelist.addService(new_ref.ref, True)
 					self.servicelist.removeCurrent()
+					parentalControl.bouquetsEdited(root)
 					if not self.atEnd():
 						self.servicelist.goLineUp()
 					if cur_service.ref.toString() == self.lastservice.value:
@@ -1146,6 +1147,8 @@ class ChannelSelectionEdit:
 			for x in added:
 				changed = True
 				self.mutableList.addService(eServiceReference(x))
+			if added:
+				parentalControl.bouquetsEdited(self.current_ref or self.savedPath[-1])
 			if changed:
 				if self.bouquet_mark_edit == EDIT_ALTERNATIVES and not new_marked and self.__marked:
 					self.mutableList.addService(eServiceReference(self.__marked[0]))
@@ -1160,7 +1163,6 @@ class ChannelSelectionEdit:
 		del self.servicePath[:]  # Remove all elements.
 		self.servicePath += self.savedPath  # Add saved elements.
 		del self.savedPath
-		parentalControl.bouquetsEdited()
 		self.setRoot(self.servicePath[-1])
 		if self.current_ref:
 			self.setCurrentSelection(self.current_ref)
@@ -1244,7 +1246,7 @@ class ChannelSelectionEdit:
 				pos2 = str2.find("FROM BOUQUET")
 				if pos1 != -1 and pos2 != -1 and str1[pos1:] == str2[pos2:]:
 					self.servicelist.addService(service)
-				parentalControl.bouquetsEdited()
+				parentalControl.bouquetsEdited(dest)
 				self.servicelist.resetRoot()
 
 	def toggleMoveMode(self, select=False):

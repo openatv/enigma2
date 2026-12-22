@@ -166,10 +166,18 @@ class ParentalControl:
 				self.serviceMethodWrapper(service, self.addServiceToList, blacklist)
 		self.blacklist = blacklist
 
-	def bouquetsEdited(self):  # Services that were added to a protected bouquet are protected at once.
-		if self.filesOpened:  # Otherwise the bouquets are read as soon as the list is needed.
+	# Services that were added to a protected bouquet are protected at once. Reading large bouquets
+	# takes some time, so nothing is done if the edited bouquet is not protected. As long as the
+	# files are not opened there is nothing to do, the bouquets are read when the list is needed.
+	#
+	def bouquetsEdited(self, bouquet=None):
+		if self.filesOpened and (bouquet is None or self.isBouquetProtected(bouquet)):
 			self.updateBlacklist()
 			self.hideBlacklist(refresh=False)
+
+	def isBouquetProtected(self, bouquet):
+		name = bouquet.toCompareString().split("FROM BOUQUET")[-1]  # In single bouquet mode there is a filter in front of it.
+		return any(service.endswith(name) for service in self.blacklist)
 
 	def getProtectionLevel(self, service):
 		return service not in self.blacklist and -1 or 0
