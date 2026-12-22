@@ -141,7 +141,7 @@ private:
 	gSelectionGesture m_selection;
 	bool selectionDamageAllowed() const;
 	bool selectionDamageGesture() const;
-	bool selectionCoveredBy(const eRect& bounds, const eRect& clip) const;
+	bool selectionCoveredBy(const eRect& bounds, const gRegion& clip) const;
 	GLuint* frameTextureSlot(GLuint texture);
 	bool copyFrameRectToTexture(GLuint& texture, const eRect& rect);
 	void eraseSelectionBar();
