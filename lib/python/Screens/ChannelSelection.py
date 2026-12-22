@@ -2749,15 +2749,15 @@ class ChannelSelection(ChannelSelectionBase, ChannelSelectionEdit, ChannelSelect
 					if pip is not None and self.dopipzap and getattr(self.session, "pip", None) is pip:
 						self.zap(enable_pipzap=True, checkParentalControl=False, ref=ref)
 
-				nref = self.session.pip.resolveAlternatePipService(nref)
-				if nref and (not checkParentalControl or parentalControl.isServicePlayable(nref, repeatZap)):
-					zap_res = self.session.pip.playService(nref, checkParentalControl=False)
+				pipref = self.session.pip.resolveAlternatePipService(nref)
+				if pipref and (not checkParentalControl or self.session.nav.isPlayableWithoutPin(nref, repeatZap, groupService=pipref)):
+					zap_res = self.session.pip.playService(pipref, checkParentalControl=False)
 					if zap_res == 1:
 						self.__evServiceStart()
 						self.showPipzapMessage()
 					elif zap_res == 2:
 						self.retryServicePlayTimer = eTimer()
-						self.retryServicePlayTimer.callback.append(boundFunction(repeatZap, nref))
+						self.retryServicePlayTimer.callback.append(boundFunction(repeatZap, pipref))
 						self.retryServicePlayTimer.start(config.misc.softcam_streamrelay_delay.value, True)
 				else:
 					self.setStartRoot(self.curRoot)
@@ -2821,7 +2821,9 @@ class ChannelSelection(ChannelSelectionBase, ChannelSelectionEdit, ChannelSelect
 		if recordingHandoff and (not answer or not doPlay):
 			recordingHandoff.finish(False)
 			answer = False
-		if answer:
+		if answer and doPlay and checkParentalControl and not recordingHandoff and self.waitForPin(nref, preview_zap and self.execing):
+			pass  # This can change while the time shift question is open, for example if another service of a group is going to be played now.
+		elif answer:
 			self.new_service_played = True
 			if doPlay:
 				if recordingHandoff:
