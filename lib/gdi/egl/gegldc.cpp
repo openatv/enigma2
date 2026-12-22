@@ -1092,11 +1092,12 @@ bool gEGLDC::runSurfaceOperation(const std::function<bool(gTextureManager&)>& op
 		glDisable(capabilities[i]);
 	}
 	glColorMask(GL_TRUE, GL_TRUE, GL_TRUE, GL_TRUE);
+	gles::takeErrors("before surface operation");
 	GLuint operationVao = 0;
 	glGenVertexArrays(1, &operationVao);
 	glBindVertexArray(operationVao);
-	gles::takeErrors("before surface operation");
-	result = operation(m_texture_manager);
+	if (gles::takeErrors("surface operation setup") == GL_NO_ERROR)
+		result = operation(m_texture_manager);
 	glBindFramebuffer(GL_READ_FRAMEBUFFER, readFbo);
 	glBindFramebuffer(GL_DRAW_FRAMEBUFFER, drawFbo);
 	m_bound_framebuffer = drawFbo;
@@ -4637,6 +4638,13 @@ void gEGLDC::exec(const gOpcode* opcode) {
 		m_texture_manager.invalidateTextureFilters();
 		(*opcode->parm.invoke)();
 		m_texture_manager.invalidateTextureFilters();
+		// It can also leave another framebuffer or viewport behind.
+		if (m_egl_context != EGL_NO_CONTEXT && eglGetCurrentContext() == m_egl_context) {
+			GLint framebuffer = 0;
+			glGetIntegerv(GL_FRAMEBUFFER_BINDING, &framebuffer);
+			m_bound_framebuffer = framebuffer;
+		}
+		m_scene_viewport_set = false;
 		return;
 	}
 

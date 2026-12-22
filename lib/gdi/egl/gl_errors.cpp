@@ -76,7 +76,7 @@ public:
 		m_timer->timeout.connect(sigc::ptr_fun(logErrors));
 	}
 
-	void request() { eventfd_write(m_fd, 1); }
+	bool request() { return eventfd_write(m_fd, 1) == 0; }
 };
 
 std::atomic<ErrorReports*> s_reports{nullptr};
@@ -97,8 +97,8 @@ GLenum takeErrors(const char* stage)
 	ErrorReports* reports = s_reports.load();
 	if (!reports)
 		logErrors();
-	else if (!s_report_pending.exchange(true))
-		reports->request();
+	else if (!s_report_pending.exchange(true) && !reports->request())
+		s_report_pending.store(false); // the next error tries again
 	return first;
 }
 
