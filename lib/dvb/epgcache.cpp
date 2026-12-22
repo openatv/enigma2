@@ -1590,7 +1590,8 @@ RESULT eEPGCache::startTimeQuery(const eServiceReference &service, time_t begin,
 
 	m_timeQueryBegin = begin;
 	m_timeQueryMinutes = minutes;
-	m_timeQueryCount = 0;
+	m_timeQueryStarted = false;
+	m_timeQueryLast = 0;
 
 	eventCache::iterator It = eventDB.find(*m_timeQueryRef);
 	if ( It != eventDB.end() && !It->second.byTime.empty() )
@@ -1622,97 +1623,59 @@ RESULT eEPGCache::startTimeQuery(const eServiceReference &service, time_t begin,
 	return -1;
 }
 
+const eventData *eEPGCache::nextTimeQueryEvent()
+{
+	eventCache::iterator It = eventDB.find(*m_timeQueryRef);
+	if (It == eventDB.end())
+		return nullptr;
+
+	timeMap &timemap = It->second.byTime;
+	timeMap::iterator timemap_it;
+	if (m_timeQueryStarted)
+		timemap_it = timemap.upper_bound(m_timeQueryLast);
+	else
+	{
+		timemap_it = timemap.lower_bound(m_timeQueryBegin);
+		if (timemap_it != timemap.end() && timemap_it->first != m_timeQueryBegin && timemap_it != timemap.begin())
+		{
+			// start with the event that is already running at m_timeQueryBegin
+			timeMap::iterator x = timemap_it;
+			--x;
+			if (m_timeQueryBegin < (x->first + x->second->getDuration()))
+				timemap_it = x;
+		}
+	}
+
+	if (timemap_it == timemap.end() ||
+		(m_timeQueryMinutes != -1 && timemap_it->first >= m_timeQueryBegin + m_timeQueryMinutes * 60))
+		return nullptr;
+
+	m_timeQueryStarted = true;
+	m_timeQueryLast = timemap_it->first;
+	return timemap_it->second;
+}
+
 RESULT eEPGCache::getNextTimeEntry(Event *&result)
 {
 	singleLock s(cache_lock);
-	eventCache::iterator It = eventDB.find(*m_timeQueryRef);
-	if ( It != eventDB.end() && !It->second.byTime.empty() )
-	{
-		timeMap::iterator timemap_it = It->second.byTime.lower_bound(m_timeQueryBegin);
-		if ( timemap_it != It->second.byTime.end() )
-		{
-			if ( timemap_it->first != m_timeQueryBegin && timemap_it != It->second.byTime.begin() )
-			{
-				timeMap::iterator x = timemap_it;
-				--x;
-				if ( x != It->second.byTime.end() )
-				{
-					time_t start_time = x->first;
-					if ( m_timeQueryBegin > start_time && m_timeQueryBegin < (start_time+x->second->getDuration()))
-						timemap_it = x;
-				}
-			}
-		}
-
-		timeMap::iterator timemap_end;
-		if (m_timeQueryMinutes != -1)
-			timemap_end = It->second.byTime.lower_bound(m_timeQueryBegin + m_timeQueryMinutes * 60);
-		else
-			timemap_end = It->second.byTime.end();
-
-		for (int i = 0; i < m_timeQueryCount; i++)
-		{
-			if ( timemap_it == timemap_end )
-				return -1;
-			else
-				timemap_it++;
-		}
-		if ( timemap_it != timemap_end )
-		{
-			result = new Event((uint8_t*)timemap_it->second->get());
-			m_timeQueryCount++;
-			return 0;
-		}
-	}
-	return -1;
+	const eventData *data = nextTimeQueryEvent();
+	if (!data)
+		return -1;
+	result = new Event((uint8_t*)data->get());
+	return 0;
 }
 
 RESULT eEPGCache::getNextTimeEntry(ePtr<eServiceEvent> &result)
 {
 	singleLock s(cache_lock);
-	eventCache::iterator It = eventDB.find(*m_timeQueryRef);
-	if ( It != eventDB.end() && !It->second.byTime.empty() )
-	{
-		timeMap::iterator timemap_it = It->second.byTime.lower_bound(m_timeQueryBegin);
-		if ( timemap_it != It->second.byTime.end() )
-		{
-			if ( timemap_it->first != m_timeQueryBegin && timemap_it != It->second.byTime.begin() )
-			{
-				timeMap::iterator x = timemap_it;
-				--x;
-				if ( x != It->second.byTime.end() )
-				{
-					time_t start_time = x->first;
-					if ( m_timeQueryBegin > start_time && m_timeQueryBegin < (start_time+x->second->getDuration()))
-						timemap_it = x;
-				}
-			}
-		}
-
-		timeMap::iterator timemap_end;
-		if (m_timeQueryMinutes != -1)
-			timemap_end = It->second.byTime.lower_bound(m_timeQueryBegin + m_timeQueryMinutes * 60);
-		else
-			timemap_end = It->second.byTime.end();
-
-		for (int i = 0; i < m_timeQueryCount; i++)
-		{
-			if ( timemap_it == timemap_end )
-				return -1;
-			else
-				timemap_it++;
-		}
-		if ( timemap_it != timemap_end )
-		{
-			Event ev((uint8_t*)timemap_it->second->get());
-			result = new eServiceEvent();
-			int currentQueryTsidOnid, currentQuerySid;
-			getEPGServiceIds(*m_timeQueryRef, currentQueryTsidOnid, currentQuerySid);
-			m_timeQueryCount++;
-			return result->parseFrom(&ev, currentQueryTsidOnid, currentQuerySid);
-		}
-	}
-	return -1;
+	const eventData *data = nextTimeQueryEvent();
+	if (!data)
+		return -1;
+	Event ev((uint8_t*)data->get());
+	result = new eServiceEvent();
+	int currentQueryTsidOnid, currentQuerySid;
+	getEPGServiceIds(*m_timeQueryRef, currentQueryTsidOnid, currentQuerySid);
+	return result->parseFrom(&ev, currentQueryTsidOnid, currentQuerySid);
 }
 
 std::vector< ePtr<eServiceEvent> > eEPGCache::lookupEvents(const eServiceReference &service, int startTime, int minutes)

@@ -181,7 +181,11 @@ private:
 	eServiceReference *m_timeQueryRef;
 	time_t m_timeQueryBegin;
 	int m_timeQueryMinutes;
-	int m_timeQueryCount;  // counts the returned events; getNextTimeEntry returns always the m_timeQueryCount'th event
+	bool m_timeQueryStarted;  // false until the first event of the running query was returned
+	time_t m_timeQueryLast;  // begin time of the last returned event, getNextTimeEntry continues behind it
+
+	// For internal use only. Acquire the cache lock before calling.
+	const eventData *nextTimeQueryEvent();
 #else
 	eEPGCache();
 	~eEPGCache();
