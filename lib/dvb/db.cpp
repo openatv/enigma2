@@ -3200,6 +3200,44 @@ int eDVBDBQueryBase::compareLessEqual(const eServiceReferenceDVB &a, const eServ
 	}
 }
 
+bool eDVBDBQueryBase::sortByName(std::list<eServiceReference> &list)
+{
+	if (m_query && m_query->m_sort != eDVBChannelQuery::tName)
+		return false;
+
+	struct sortEntry
+	{
+		std::list<eServiceReference>::iterator position;
+		ePtr<eDVBService> service;
+		std::string upper_name;
+		const std::string *name = nullptr; // stays nullptr if the service is unknown
+	};
+	std::list<sortEntry> entries;
+	for (auto it = list.begin(); it != list.end(); ++it)
+	{
+		sortEntry &entry = entries.emplace_back();
+		entry.position = it;
+		if (!it->name.empty())
+		{
+			entry.upper_name = it->name;
+			makeUpper(entry.upper_name);
+			entry.name = &entry.upper_name;
+		}
+		else if (!m_db->getService(static_cast<const eServiceReferenceDVB&>(*it), entry.service))
+			entry.name = &entry.service->m_service_name_sort;
+	}
+
+	// has to return the same as compareLessEqual() in every case
+	entries.sort([](const sortEntry &a, const sortEntry &b)
+	{
+		return !a.name || !b.name || *a.name < *b.name;
+	});
+
+	for (const sortEntry &entry : entries)
+		list.splice(list.end(), list, entry.position);
+	return true;
+}
+
 eDVBDBQuery::eDVBDBQuery(eDVBDB *db, const eServiceReference &source, eDVBChannelQuery *query)
 	:eDVBDBQueryBase(db, source, query)
 {
