@@ -449,28 +449,30 @@ static inline unsigned int recode(unsigned char d, int cp)
 	}
 }
 
+static inline void appendUTF8(std::string &out, unsigned long c)
+{
+	if ( c < 0x80 )
+		out += static_cast<char>(c);
+	else if ( c < 0x800)
+		out.append({ static_cast<char>(0xc0 | (c >> 6)), static_cast<char>(0x80 | (c & 0x3f)) });
+	else if ( c < 0x10000)
+		out.append({ static_cast<char>(0xe0 | (c >> 12)), static_cast<char>(0x80 | ((c >> 6) & 0x3f)),
+				static_cast<char>(0x80 | (c & 0x3f)) });
+	else if ( c < 0x200000)
+		out.append({ static_cast<char>(0xf0 | (c >> 18)), static_cast<char>(0x80 | ((c >> 12) & 0x3f)),
+				static_cast<char>(0x80 | ((c >> 6) & 0x3f)), static_cast<char>(0x80 | (c & 0x3f)) });
+	else
+		eDebug("[UnicodeToUTF8] invalid unicode character: code=0x%08lx", c); // not a valid unicode
+}
+
 std::string UnicodeToUTF8(long c)
 {
-	if ( c < 0x80 ) {
-		char utf[2] = {static_cast<char>(c), 0};
-		return std::string(utf, 1);
-	}
-	else if ( c < 0x800) {
-		char utf[3] = { static_cast<char>(0xc0 | (c >> 6)), static_cast<char>(0x80 | (c & 0x3f)), 0};
-		return std::string(utf, 2);
-	}
-	else if ( c < 0x10000) {
-		char utf[4] = { static_cast<char>(0xe0 | (c >> 12)), static_cast<char>(0x80 | ((c >> 6) & 0x3f)),
-				static_cast<char>(0x80 | (c & 0x3f)), 0};
-		return std::string(utf, 3);
-	}
-	else if ( c < 0x200000) {
-		char utf[5] = { static_cast<char>(0xf0 | (c >> 18)), static_cast<char>(0x80 | ((c >> 12) & 0x3f)),
-				static_cast<char>(0x80 | ((c >> 6) & 0x3f)), static_cast<char>(0x80 | (c & 0x3f)), 0};
-		return std::string(utf, 4);
-	}
-	eDebug("[UnicodeToUTF8] invalid unicode character: code=0x%08lx", c); // not a valid unicode
-	return "";
+	std::string res;
+	if ( c < 0 )
+		res = static_cast<char>(c);
+	else
+		appendUTF8(res, c);
+	return res;
 }
 
 std::string GB18030ToUTF8(const char *szIn, int len, int *pconvertedLen)
@@ -729,7 +731,8 @@ std::string convertDVBUTF8(const unsigned char *data, int len, int table, int ts
 			convertedLen += i;
 			break;
 		default:
-			std::string res = "";
+			output.clear();
+			output.reserve(len + len / 8);
 			while (i < len)
 			{
 				unsigned long code = 0;
@@ -780,10 +783,9 @@ std::string convertDVBUTF8(const unsigned char *data, int len, int table, int ts
 
 				if (!code)
 					continue;
-				res += UnicodeToUTF8(code);
+				appendUTF8(output, code);
 			}
 			convertedLen = i;
-			output = res;
 			break;
 	}
 
@@ -799,6 +801,11 @@ std::string convertDVBUTF8(const unsigned char *data, int len, int table, int ts
 		string_to_hex(std::string((char*)data, len < 15 ? len : 15)).c_str(),
 		output.c_str());
 */
+	// All of the control characters below start with either 0xC2 or 0xEE. Most texts
+	// contain none of them, so spare those the six passes and as many copies.
+	if (output.find('\xC2') == std::string::npos && output.find('\xEE') == std::string::npos)
+		return output;
+
 	// replace EIT CR/LF with standard newline:
 	output = replace_all(replace_all(output, "\xC2\x8A", "\n"), "\xEE\x82\x8A", "\n");
 	// remove character emphasis control characters:
