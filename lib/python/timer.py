@@ -181,6 +181,13 @@ class Timer:
 		limit = time() - (days * 3600 * 24)
 		self.processed_timers = [x for x in self.processed_timers if (x.disabled and x.repeated) or (x.end and (x.end > limit))]
 
+	def cleanupLog(self, timer, days):
+		# A repeated timer is never removed, so its log has to be shortened. Otherwise it
+		# grows with every run for as long as the timer exists, and so does the timer file,
+		# which is read on every start and written on every change of a timer.
+		limit = time() - (days * 3600 * 24)
+		timer.log_entries = [x for x in timer.log_entries if x[0] > limit]
+
 
 @total_ordering
 class TimerEntry:
