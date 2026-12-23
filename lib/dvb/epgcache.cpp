@@ -19,6 +19,7 @@
 #include <dvbsi++/content_identifier_descriptor.h>
 #include <dvbsi++/descriptor_tag.h>
 #include <algorithm>
+#include <limits>
 #include <unordered_set>
 
 
@@ -1591,6 +1592,7 @@ RESULT eEPGCache::startTimeQuery(const eServiceReference &service, time_t begin,
 	m_timeQueryBegin = begin;
 	m_timeQueryMinutes = minutes;
 	m_timeQueryCount = 0;
+	m_timeQueryEventIds.clear();
 
 	eventCache::iterator It = eventDB.find(*m_timeQueryRef);
 	if ( It != eventDB.end() && !It->second.byTime.empty() )
@@ -1622,41 +1624,54 @@ RESULT eEPGCache::startTimeQuery(const eServiceReference &service, time_t begin,
 	return -1;
 }
 
+/* Does the event before "next" still run at the given time? */
+static bool previousEventRunsAt(const timeMap &timemap, const timeMap::const_iterator &next, time_t when)
+{
+	if (next == timemap.end() || next == timemap.begin() || next->first == when)
+		return false;
+	const auto previous = std::prev(next);
+	return when < previous->first + previous->second->getDuration();
+}
+
+/* Returns the next event of the running time query, or timemap_end if there is none. Needs
+   cache_lock. Events were counted from the start of the query on every call, now the search
+   continues behind the start time of the event that was returned last. */
+timeMap::iterator eEPGCache::nextTimeQueryEvent(timeMap &timemap, const timeMap::iterator &timemap_end)
+{
+	auto timemap_it = m_timeQueryCount ? timemap.upper_bound(m_timeQueryLast) : timemap.lower_bound(m_timeQueryBegin);
+	// the first event is the one that is already running at m_timeQueryBegin
+	if (!m_timeQueryCount && previousEventRunsAt(timemap, timemap_it, m_timeQueryBegin))
+		--timemap_it;
+
+	// The lock is released between two calls. An update in the meantime can move an event
+	// that was already returned behind m_timeQueryLast, skip it then.
+	const time_t query_end = m_timeQueryMinutes == -1 ? std::numeric_limits<time_t>::max() : m_timeQueryBegin + m_timeQueryMinutes * 60;
+	for (; timemap_it != timemap.end() && timemap_it->first < query_end; ++timemap_it)
+	{
+		const uint16_t id = timemap_it->second->getEventID();
+		if (const auto pos = std::ranges::lower_bound(m_timeQueryEventIds, id); pos == m_timeQueryEventIds.end() || *pos != id)
+		{
+			m_timeQueryEventIds.insert(pos, id);
+			m_timeQueryLast = timemap_it->first;
+			return timemap_it;
+		}
+	}
+	return timemap_end;
+}
+
 RESULT eEPGCache::getNextTimeEntry(Event *&result)
 {
 	singleLock s(cache_lock);
 	eventCache::iterator It = eventDB.find(*m_timeQueryRef);
 	if ( It != eventDB.end() && !It->second.byTime.empty() )
 	{
-		timeMap::iterator timemap_it = It->second.byTime.lower_bound(m_timeQueryBegin);
-		if ( timemap_it != It->second.byTime.end() )
-		{
-			if ( timemap_it->first != m_timeQueryBegin && timemap_it != It->second.byTime.begin() )
-			{
-				timeMap::iterator x = timemap_it;
-				--x;
-				if ( x != It->second.byTime.end() )
-				{
-					time_t start_time = x->first;
-					if ( m_timeQueryBegin > start_time && m_timeQueryBegin < (start_time+x->second->getDuration()))
-						timemap_it = x;
-				}
-			}
-		}
-
 		timeMap::iterator timemap_end;
 		if (m_timeQueryMinutes != -1)
 			timemap_end = It->second.byTime.lower_bound(m_timeQueryBegin + m_timeQueryMinutes * 60);
 		else
 			timemap_end = It->second.byTime.end();
 
-		for (int i = 0; i < m_timeQueryCount; i++)
-		{
-			if ( timemap_it == timemap_end )
-				return -1;
-			else
-				timemap_it++;
-		}
+		auto timemap_it = nextTimeQueryEvent(It->second.byTime, timemap_end);
 		if ( timemap_it != timemap_end )
 		{
 			result = new Event((uint8_t*)timemap_it->second->get());
@@ -1673,35 +1688,13 @@ RESULT eEPGCache::getNextTimeEntry(ePtr<eServiceEvent> &result)
 	eventCache::iterator It = eventDB.find(*m_timeQueryRef);
 	if ( It != eventDB.end() && !It->second.byTime.empty() )
 	{
-		timeMap::iterator timemap_it = It->second.byTime.lower_bound(m_timeQueryBegin);
-		if ( timemap_it != It->second.byTime.end() )
-		{
-			if ( timemap_it->first != m_timeQueryBegin && timemap_it != It->second.byTime.begin() )
-			{
-				timeMap::iterator x = timemap_it;
-				--x;
-				if ( x != It->second.byTime.end() )
-				{
-					time_t start_time = x->first;
-					if ( m_timeQueryBegin > start_time && m_timeQueryBegin < (start_time+x->second->getDuration()))
-						timemap_it = x;
-				}
-			}
-		}
-
 		timeMap::iterator timemap_end;
 		if (m_timeQueryMinutes != -1)
 			timemap_end = It->second.byTime.lower_bound(m_timeQueryBegin + m_timeQueryMinutes * 60);
 		else
 			timemap_end = It->second.byTime.end();
 
-		for (int i = 0; i < m_timeQueryCount; i++)
-		{
-			if ( timemap_it == timemap_end )
-				return -1;
-			else
-				timemap_it++;
-		}
+		auto timemap_it = nextTimeQueryEvent(It->second.byTime, timemap_end);
 		if ( timemap_it != timemap_end )
 		{
 			Event ev((uint8_t*)timemap_it->second->get());

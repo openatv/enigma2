@@ -181,7 +181,10 @@ private:
 	eServiceReference *m_timeQueryRef;
 	time_t m_timeQueryBegin;
 	int m_timeQueryMinutes;
-	int m_timeQueryCount;  // counts the returned events; getNextTimeEntry returns always the m_timeQueryCount'th event
+	int m_timeQueryCount;  // counts the returned events
+	time_t m_timeQueryLast = 0;  // start time of the event returned last, getNextTimeEntry continues behind it
+	std::vector<uint16_t> m_timeQueryEventIds;  // ids of the returned events, sorted
+	timeMap::iterator nextTimeQueryEvent(timeMap &timemap, const timeMap::iterator &timemap_end);
 #else
 	eEPGCache();
 	~eEPGCache();
