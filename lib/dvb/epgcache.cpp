@@ -1593,6 +1593,7 @@ RESULT eEPGCache::startTimeQuery(const eServiceReference &service, time_t begin,
 	m_timeQueryMinutes = minutes;
 	m_timeQueryStarted = false;
 	m_timeQueryLast = 0;
+	m_timeQueryEventIds.clear();
 
 	eventCache::iterator It = eventDB.find(*m_timeQueryRef);
 	if ( It != eventDB.end() && !It->second.byTime.empty() )
@@ -1647,9 +1648,21 @@ const eventData *eEPGCache::nextTimeQueryEvent()
 		}
 	}
 
-	if (timemap_it == timemap.end() ||
-		(m_timeQueryMinutes != -1 && timemap_it->first >= m_timeQueryBegin + m_timeQueryMinutes * 60))
-		return nullptr;
+	// The lock is released between two calls. An update in the meantime can move
+	// an event that was already returned behind m_timeQueryLast, skip it then.
+	for (;; ++timemap_it)
+	{
+		if (timemap_it == timemap.end() ||
+			(m_timeQueryMinutes != -1 && timemap_it->first >= m_timeQueryBegin + m_timeQueryMinutes * 60))
+			return nullptr;
+		const uint16_t id = timemap_it->second->getEventID();
+		std::vector<uint16_t>::iterator pos = std::lower_bound(m_timeQueryEventIds.begin(), m_timeQueryEventIds.end(), id);
+		if (pos == m_timeQueryEventIds.end() || *pos != id)
+		{
+			m_timeQueryEventIds.insert(pos, id);
+			break;
+		}
+	}
 
 	m_timeQueryStarted = true;
 	m_timeQueryLast = timemap_it->first;

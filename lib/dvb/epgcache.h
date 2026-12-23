@@ -183,6 +183,7 @@ private:
 	int m_timeQueryMinutes;
 	bool m_timeQueryStarted;  // false until the first event of the running query was returned
 	time_t m_timeQueryLast;  // begin time of the last returned event, getNextTimeEntry continues behind it
+	std::vector<uint16_t> m_timeQueryEventIds;  // ids of the events returned so far, sorted
 
 	// For internal use only. Acquire the cache lock before calling.
 	const eventData *nextTimeQueryEvent();
