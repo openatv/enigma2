@@ -2561,6 +2561,7 @@ void eDVBChannel::getNextSourceSpan(off_t current_offset, size_t bytes_read, off
 
 		off_t offset = 0;
 		bool have_offset = false;
+		const bool forward_ap_seek = relative == 2 && pts > 0; /* pts is overwritten below */
 
 		if (relative == 2) /* AP relative */
 		{
@@ -2597,6 +2598,18 @@ void eDVBChannel::getNextSourceSpan(off_t current_offset, size_t bytes_read, off
 		{
 			eDebug("[eDVBChannel] get offset for pts=%llu failed!", pts);
 			continue;
+		}
+
+		if (forward_ap_seek && m_source_span.empty() && m_source)
+		{
+			/* The .sc data can be ahead of the recorded file and the pts->offset estimate can be
+			   too high. The length is negative when it is unknown (network streams). */
+			const off_t end = m_source->length();
+			if (end >= 0 && align(offset, blocksize) >= align(end, blocksize))
+			{
+				eDebug("[eDVBChannel] step forward to %jd is beyond the end of the data at %jd, ignored", (intmax_t)offset, (intmax_t)end);
+				continue;
+			}
 		}
 
 		eDebug("[eDVBChannel] ok, resolved skip (rel: %d, diff %lld), now at %16jx", relative, pts, (intmax_t)offset);
