@@ -2720,9 +2720,10 @@ class epgSearchPattern
 	int m_casetype;
 	uint8_t m_fold[256];
 	std::optional<std::regex> m_regex;
+	bool m_regex_failed;
 public:
 	epgSearchPattern(const char *text, int length, int casetype)
-		:m_text(text), m_length(length), m_casetype(casetype)
+		:m_text(text), m_length(length), m_casetype(casetype), m_regex_failed(false)
 	{
 		for (int i = 0; i < 256; ++i)
 			m_fold[i] = ::tolower(i); // same mapping as strncasecmp
@@ -2750,9 +2751,21 @@ public:
 				return false;
 			}
 			case eEPGCache::REGEX_CHECK:
-				if (!m_regex)
-					m_regex.emplace(m_text);
-				return std::regex_search(data, data + length, *m_regex);
+				// an expression that is invalid or too complex matches nothing
+				if (m_regex_failed)
+					return false;
+				try
+				{
+					if (!m_regex)
+						m_regex.emplace(m_text);
+					return std::regex_search(data, data + length, *m_regex);
+				}
+				catch (const std::regex_error &e)
+				{
+					eDebug("[eEPGCache] search: regular expression '%s' failed: %s", m_text, e.what());
+					m_regex_failed = true;
+					return false;
+				}
 			default:
 				return false;
 		}
