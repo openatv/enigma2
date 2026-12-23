@@ -982,7 +982,7 @@ int eTextPara::renderString(const char *string, int rflags, int border, int mark
 				isprintable=0;
 				cursor+=ePoint(current_font->tabwidth, 0);
 				cursor-=ePoint(cursor.x()%current_font->tabwidth, 0);
-				if (!(nextflags&GS_ISFIRST))
+				if (!(nextflags & GS_ISFIRST) || (flags & GS_RTL))
 					nextflags|=GS_FIXED;
 				break;
 			case 0x8A:
@@ -1477,7 +1477,11 @@ void eTextPara::realign(int dir, int markedpos, int scrollpos)	// der code hier 
 			// A wrapped RTL line starts with the space it was broken at: let it hang outside the area like an LTR trailing space.
 			glyphString::iterator nonspace_begin(begin);
 			while (nonspace_begin != nonspace_end && (nonspace_begin->flags & GS_ISSPACE))
+			{
+				if (nonspace_begin->flags & GS_FIXED)
+					tab = true;
 				++nonspace_begin;
+			}
 			if (nonspace_begin != begin && nonspace_begin != nonspace_end)
 			{
 				int lead = nonspace_begin->x - begin->x;
