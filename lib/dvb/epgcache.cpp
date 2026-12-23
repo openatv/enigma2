@@ -2701,7 +2701,11 @@ struct epgSearchHit
 	}
 	bool operator<(const epgSearchHit &other) const
 	{
-		return start < other.start;
+		// by service for the same start time, so the order doesn't depend on
+		// the layout of the hash table
+		if (start != other.start)
+			return start < other.start;
+		return service < other.service;
 	}
 };
 
