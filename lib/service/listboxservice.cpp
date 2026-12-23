@@ -10,12 +10,14 @@
 #include <lib/nav/core.h>
 #include <lib/python/connections.h>
 #include <lib/python/python.h>
+#include <algorithm>
 #include <ctype.h>
 
 ePyObject eListboxServiceContent::m_GetPiconNameFunc;
 
 void eListboxServiceContent::addService(const eServiceReference &service, bool beforeCurrent)
 {
+	m_hidden_entries_valid = false;
 	if (beforeCurrent && m_size)
 		m_list.insert(m_cursor, service);
 	else
@@ -38,6 +40,7 @@ void eListboxServiceContent::removeCurrent()
 {
 	if (m_size && m_listbox)
 	{
+		m_hidden_entries_valid = false;
 		if (m_cursor_number == --m_size)
 		{
 			m_list.erase(m_cursor--);
@@ -62,6 +65,7 @@ void eListboxServiceContent::removeCurrent()
 
 void eListboxServiceContent::FillFinished()
 {
+	m_hidden_entries_valid = false;
 	m_size = m_list.size();
 	m_size_visible = cursorResolve(m_size - 1) + 1;
 	cursorHome();
@@ -73,6 +77,7 @@ void eListboxServiceContent::FillFinished()
 void eListboxServiceContent::setRoot(const eServiceReference &root, bool justSet)
 {
 	m_list.clear();
+	m_hidden_entries_valid = false;
 	m_cursor = m_list.end();
 	m_root = root;
 
@@ -329,7 +334,11 @@ void eListboxServiceContent::sort()
 		m_service_center->list(m_root, m_lst);
 	if (m_lst)
 	{
-		m_list.sort(iListableServiceCompare(m_lst));
+		if (auto *services = dynamic_cast<eDVBServiceList*>(static_cast<iListableService*>(m_lst)))
+			services->sort(m_list);
+		else
+			m_list.sort(iListableServiceCompare(m_lst));
+		m_hidden_entries_valid = false;
 			/* FIXME: is this really required or can we somehow keep the current entry? */
 		cursorHome();
 		if (m_listbox)
@@ -363,6 +372,8 @@ void eListboxServiceContent::setColor(int color, gRGB &col)
 
 void eListboxServiceContent::swapServices(list::iterator a, list::iterator b)
 {
+	if ((a->flags ^ b->flags) & (eServiceReference::isInvisible | eServiceReference::isNumberedMarker))
+		m_hidden_entries_valid = false;
 	std::iter_swap(a, b);
 	if(m_numbering_mode != 2)
 	{
@@ -525,23 +536,39 @@ int eListboxServiceContent::cursorSet(int n)
 	return 0;
 }
 
-int eListboxServiceContent::cursorResolve(int cursor_position)
+int eListboxServiceContent::hiddenBefore(int position)
 {
-	int m_stripped_cursor = 0;
-	int count = 0;
-	for (list::iterator i(m_list.begin()); i != m_list.end(); ++i)
+	if (!m_hidden_entries_valid)
 	{
-		if (count == cursor_position)
-			break;
-
-		count++;
-
-		if ((m_marked.empty() && m_hide_number_marker && (i->flags & eServiceReference::isNumberedMarker)) || (i->flags & eServiceReference::isInvisible))
-			continue;
-		m_stripped_cursor++;
+		m_invisible_entries.clear();
+		m_number_marker_entries.clear();
+		int index = 0;
+		for (const eServiceReference &service : m_list)
+		{
+			if (service.flags & eServiceReference::isInvisible)
+				m_invisible_entries.push_back(index);
+			else if (service.flags & eServiceReference::isNumberedMarker)
+				m_number_marker_entries.push_back(index);
+			++index;
+		}
+		m_hidden_entries_valid = true;
 	}
 
-	return m_stripped_cursor;
+	const auto countBefore = [position](const std::vector<int> &entries)
+	{
+		return static_cast<int>(std::ranges::lower_bound(entries, position) - entries.begin());
+	};
+	int hidden = countBefore(m_invisible_entries);
+	if (m_marked.empty() && m_hide_number_marker)
+		hidden += countBefore(m_number_marker_entries);
+	return hidden;
+}
+
+int eListboxServiceContent::cursorResolve(int cursor_position)
+{
+	if (const int entries = static_cast<int>(m_list.size()); cursor_position < 0 || cursor_position > entries)
+		cursor_position = entries;
+	return cursor_position - hiddenBefore(cursor_position);
 }
 
 int eListboxServiceContent::cursorGet()
@@ -587,15 +614,7 @@ int eListboxServiceContent::cursorRestoreLine()
 
 int eListboxServiceContent::size()
 {
-	int size = 0;
-	for (list::iterator i(m_list.begin()); i != m_list.end(); ++i)
-	{
-		if ((m_marked.empty() && m_hide_number_marker && (i->flags & eServiceReference::isNumberedMarker)) || (i->flags & eServiceReference::isInvisible))
-			continue;
-		size++;
-	}
-
-	return size;
+	return cursorResolve(static_cast<int>(m_list.size()));
 }
 
 void eListboxServiceContent::setSize(const eSize &size)

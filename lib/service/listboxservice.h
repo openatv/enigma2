@@ -183,6 +183,13 @@ private:
 	list m_list;
 	list::iterator m_cursor, m_saved_cursor;
 
+	/* Positions in m_list of the entries which can be hidden, both ascending. The listbox
+	   asks for visible positions all the time, so don't walk through m_list for that. */
+	std::vector<int> m_invisible_entries;
+	std::vector<int> m_number_marker_entries;
+	bool m_hidden_entries_valid = false;
+	int hiddenBefore(int position);
+
 	int m_cursor_number, m_saved_cursor_number, m_saved_cursor_line;
 	int m_size, m_size_visible;
 
