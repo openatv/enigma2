@@ -329,8 +329,8 @@ suspends the spinner and resumes it after a 1000 ms hold
   gradient, corner radius and selection pixmap.
 
 For a window animation the backend keeps the current frame as the old frame:
-with a scene FBO by copying it into a spare FBO and swapping the two, without
-one by capturing the frame into a texture. At the next `flush`/`flip` the new
+with a scene FBO by copying the scene into a spare texture, without one by
+capturing the frame into a texture. At the next `flush`/`flip` the new
 frame is complete and the animation runs instead of the plain present.
 
 The compositing lives in `lib/gdi/egl/ganimationeffects.*` as
