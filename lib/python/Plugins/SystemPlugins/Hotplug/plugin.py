@@ -269,7 +269,7 @@ class HotPlugManager:
 				# If audio cd is removed after Mediaplayer was closed,
 				# the playlist remains in if no other media was played.
 				if isfile("/etc/enigma2/playlist.e2pls"):
-					with open("/etc/enigma2/playlist.e2pls") as f:
+					with open("/etc/enigma2/playlist.e2pls", encoding="utf-8", errors="surrogateescape") as f:
 						file = f.readline().strip()
 				if file and ".cda" in file:
 					try:
