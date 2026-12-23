@@ -1,4 +1,5 @@
 #include <array>
+#include <limits>
 #include <utility>
 #include <errno.h>
 #include <unistd.h>
@@ -3007,51 +3008,85 @@ RESULT eDVBDB::startQuery(ePtr<iDVBChannelListQuery> &query, eDVBChannelQuery *q
 	return 0;
 }
 
+namespace
+{
+	/* The first reference that can exist for a triplet, with the type and the service type of "like" */
+	eServiceReferenceDVB firstOfTriplet(const eServiceReferenceDVB &like, int tsid, int onid, int sid)
+	{
+		eServiceReferenceDVB reference;
+		reference.type = like.type;
+		reference.setServiceType(like.getServiceType());
+		reference.setServiceID(eServiceID(sid));
+		reference.setTransportStreamID(eTransportStreamID(tsid));
+		reference.setOriginalNetworkID(eOriginalNetworkID(onid));
+		return reference;
+	}
+
+	/* The last reference that can exist with the type and the service type of "like" */
+	eServiceReferenceDVB lastOfServiceType(const eServiceReferenceDVB &like)
+	{
+		eServiceReferenceDVB reference = firstOfTriplet(like, -1, -1, -1);
+		reference.setDVBNamespace(eDVBNamespace(-1));
+		reference.setParentServiceID(eServiceID(-1));
+		reference.setParentTransportStreamID(eTransportStreamID(-1));
+		reference.setSourceID(-1);
+		return reference;
+	}
+
+	bool sameServiceType(const eServiceReferenceDVB &a, const eServiceReferenceDVB &b)
+	{
+		return a.type == b.type && a.getServiceType() == b.getServiceType();
+	}
+
+	bool sameTriplet(const eServiceReferenceDVB &a, const eServiceReferenceDVB &b)
+	{
+		return a.getServiceID() == b.getServiceID() && a.getTransportStreamID() == b.getTransportStreamID() &&
+			a.getOriginalNetworkID() == b.getOriginalNetworkID();
+	}
+
+	/* Returns the services with the given triplet in the order of the map, not more than limit.
+	   The map is ordered by the type of the reference and then by the bytes of its data, which
+	   are the service type, service id, transport stream id, original network id and so on. So
+	   the services of a triplet follow each other for each service type and can be looked up
+	   there. Walking through all services takes too long for this, every parsed EPG event with a
+	   CRID asks for its service. */
+	std::vector<const eServiceReferenceDVB*> findServicesByTriplet(const std::map<eServiceReferenceDVB, ePtr<eDVBService>> &services,
+		int tsid, int onid, int sid, size_t limit = std::numeric_limits<size_t>::max())
+	{
+		std::vector<const eServiceReferenceDVB*> found;
+		auto it = services.begin();
+		while (it != services.end() && found.size() < limit)
+		{
+			const eServiceReferenceDVB first = firstOfTriplet(it->first, tsid, onid, sid);
+			for (auto match = services.lower_bound(first);
+				match != services.end() && found.size() < limit && sameServiceType(match->first, first) && sameTriplet(match->first, first); ++match)
+				found.push_back(&match->first);
+
+			// go on with the next service type
+			const eServiceReferenceDVB last = lastOfServiceType(first);
+			it = services.upper_bound(last);
+			while (it != services.end() && sameServiceType(it->first, last))
+				++it;
+		}
+		return found;
+	}
+}
+
 bool eDVBDB::isValidService(int tsid, int onid, int sid)
 {
-	eServiceID Sid(sid);
-	eTransportStreamID Tsid(tsid);
-	eOriginalNetworkID Onid(onid);
-	for (std::map<eServiceReferenceDVB, ePtr<eDVBService> >::iterator sit(m_services.begin());
-		sit != m_services.end(); ++sit)
-	{
-		if (sit->first.getTransportStreamID() == Tsid &&
-			sit->first.getOriginalNetworkID() == Onid &&
-			sit->first.getServiceID() == Sid)
-			return true;
-	}
-	return false;
+	return !findServicesByTriplet(m_services, tsid, onid, sid, 1).empty();
 }
 
 eServiceReference eDVBDB::searchReference(int tsid, int onid, int sid)
 {
-	eServiceID Sid(sid);
-	eTransportStreamID Tsid(tsid);
-	eOriginalNetworkID Onid(onid);
-	for (std::map<eServiceReferenceDVB, ePtr<eDVBService> >::iterator sit(m_services.begin());
-		sit != m_services.end(); ++sit)
-	{
-		if (sit->first.getTransportStreamID() == Tsid &&
-			sit->first.getOriginalNetworkID() == Onid &&
-			sit->first.getServiceID() == Sid)
-			return sit->first;
-	}
-	return eServiceReference();
+	const auto found = findServicesByTriplet(m_services, tsid, onid, sid, 1);
+	return found.empty() ? eServiceReference() : eServiceReference(*found.front());
 }
 
 void eDVBDB::searchAllReferences(std::vector<eServiceReference> &result, int tsid, int onid, int sid)
 {
-	eServiceID Sid(sid);
-	eTransportStreamID Tsid(tsid);
-	eOriginalNetworkID Onid(onid);
-	for (std::map<eServiceReferenceDVB, ePtr<eDVBService> >::iterator sit(m_services.begin());
-		sit != m_services.end(); ++sit)
-	{
-		if (sit->first.getTransportStreamID() == Tsid &&
-			sit->first.getOriginalNetworkID() == Onid &&
-			sit->first.getServiceID() == Sid)
-			result.push_back(sit->first);
-	}
+	for (const eServiceReferenceDVB *reference : findServicesByTriplet(m_services, tsid, onid, sid))
+		result.push_back(*reference);
 }
 
 PyObject *eDVBDB::getAllServicesRaw(int type)
