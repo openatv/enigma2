@@ -3258,7 +3258,12 @@ class ChannelSelection(ChannelSelectionBase, ChannelSelectionEdit, ChannelSelect
 			self.startRoot = self.getRoot()
 
 		def walk(serviceHandler, bouquet, level=0):
-			servicelist = serviceHandler.list(bouquet)
+			query = eServiceReference(bouquet)
+			path = query.getPath()
+			bouquetStart = path.find("FROM BOUQUET")
+			if bouquetStart >= 0:  # This query also returns hidden services, see readServicesFromBouquet in ParentalControl.
+				query.setPath(f"(bouquet == all) {path[bouquetStart:]}")
+			servicelist = serviceHandler.list(query)
 			if servicelist is not None:
 				service = servicelist.getNext()
 				while service.valid():
