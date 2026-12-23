@@ -128,6 +128,9 @@ class VFDSymbolsUpdater:
 		def jobTask():
 			self.setRecording()
 			self.setPlaySymbol()
+			if BOX_TYPE == "allwinnerh616":
+				self.setPauseSymbol()
+				self.setTimer()
 			self.timer.startLongTimer(self.pollTime)
 
 		threads.deferToThread(jobTask)
@@ -170,12 +173,19 @@ class VFDSymbolsUpdater:
 	def setPauseSymbol(self):
 		path = self.ledConfig.get("symbol_pause")
 		if path:
-			fileWriteLine(path, "0" if BoxInfo.getItem("StatePlayPause") else "1", source=MODULE_NAME)
+			if BOX_TYPE == "allwinnerh616":  # Lit while a playback is paused.
+				paused = BoxInfo.getItem("SeekStatePlay") and BoxInfo.getItem("StatePlayPause")
+				fileWriteLine(path, "1" if paused else "0", source=MODULE_NAME)
+			else:
+				fileWriteLine(path, "0" if BoxInfo.getItem("StatePlayPause") else "1", source=MODULE_NAME)
 
 	def setPlaySymbol(self):
 		path = self.ledConfig.get("symbol_play")
 		if path:
-			fileWriteLine(path, "1" if BoxInfo.getItem("SeekStatePlay") else "0", source=MODULE_NAME)
+			playing = BoxInfo.getItem("SeekStatePlay")
+			if BOX_TYPE == "allwinnerh616":  # Play or Pause, not both.
+				playing = playing and not BoxInfo.getItem("StatePlayPause")
+			fileWriteLine(path, "1" if playing else "0", source=MODULE_NAME)
 
 	def setPowerSymbol(self):
 		path = self.ledConfig.get("symbol_power", None)
