@@ -1,4 +1,6 @@
-from enigma import eTimer, eWidget, getDesktop, getGraphicsInfo, setAnimation_current, setAnimation_current_listbox, setAnimation_profiles, setAnimation_speed, setAnimation_toast_speed, supportsEGLAnimations
+from os import environ
+
+from enigma import eTimer, eWidget, getDesktop, getGraphicsInfo, setAnimation_current, setAnimation_current_listbox, setAnimation_event, setAnimation_profiles, setAnimation_speed, setAnimation_toast_speed, supportsEGLAnimations
 
 from Components.ActionMap import ActionMap
 from Components.config import ConfigSelection, ConfigSelectionNumber, ConfigSubsection, ConfigYesNo, config
@@ -90,6 +92,9 @@ config.misc.animation.classic = ConfigSelection(choices=CLASSIC_ANIMATION_CHOICE
 config.misc.animation.speed = ConfigSelectionNumber(ANIMATION_SPEED_MIN, ANIMATION_SPEED_MAX, 1, default=ANIMATION_SPEED_DEFAULT)
 config.misc.animation.toast_speed = ConfigSelectionNumber(5, ANIMATION_SPEED_MAX, 1, default=ANIMATION_TOAST_SPEED_DEFAULT)
 config.misc.animation.listbox = ConfigYesNo(default=False)
+# An image can turn these on by default with environment variables.
+config.misc.animation.eventBased = ConfigYesNo(default=environ.get("E2EGL_EVENT_ANIMATION", "").startswith("1"))
+config.misc.animation.vsync = ConfigYesNo(default=environ.get("E2EGL_VSYNC_PACING", "").startswith("1"))
 config.misc.animation.profiles = ConfigYesNo(default=True)
 config.misc.animation.dialog = ConfigSelection(choices=ANIMATION_CHOICES, default=18)
 config.misc.animation.popup = ConfigSelection(choices=ANIMATION_CHOICES, default=16)
@@ -106,6 +111,7 @@ config.misc.animation.pictureFade = ConfigYesNo(default=False)
 config.misc.animation.pictureDuration = ConfigSelectionNumber(250, 2500, 250, default=2000)
 config.misc.animation.toastDuration = ConfigSelectionNumber(100, 1000, 50, default=300)
 BoxInfo.setItem("ContentAnimationDisplay", bool(getDesktop(1) and getDesktop(1).supportsContentAnimations()))
+BoxInfo.setItem("AnimationVsync", bool(E2EGL_ANIMATIONS and getGraphicsInfo().get("vsync_supported", 0)))
 
 ANIMATION_CONFIGS = (
 	config.misc.animation.default,
@@ -113,6 +119,8 @@ ANIMATION_CONFIGS = (
 	config.misc.animation.speed,
 	config.misc.animation.toast_speed,
 	config.misc.animation.listbox,
+	config.misc.animation.eventBased,
+	config.misc.animation.vsync,
 	config.misc.animation.profiles,
 	config.misc.animation.dialog,
 	config.misc.animation.popup,
@@ -153,6 +161,7 @@ def applyAnimationSettings():
 	setAnimation_speed(int(config.misc.animation.speed.value))
 	setAnimation_toast_speed(int(config.misc.animation.toast_speed.value))
 	setAnimation_current_listbox(1 if config.misc.animation.listbox.value else 0)
+	setAnimation_event(1 if config.misc.animation.eventBased.value else 0, 1 if config.misc.animation.vsync.value else 0)
 	setAnimation_profiles(
 		1 if config.misc.animation.profiles.value else 0,
 		_animationSelectionValue(config.misc.animation.dialog),

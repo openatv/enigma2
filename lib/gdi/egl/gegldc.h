@@ -142,7 +142,7 @@ private:
 		gSelectionAnimation* selection = nullptr;
 	} m_event_animation;
 	std::atomic<unsigned long long> m_animation_deadline{0};
-	// Without a source (or E2EGL_VSYNC_PACING) frames keep fixed delays.
+	// Without a source, or with vsync pacing off, frames keep fixed delays.
 	std::unique_ptr<gVsyncSource> m_vsync_source;
 	gVsyncClock m_vsync;
 	// presentedUs: frame start until the present returned.
@@ -479,6 +479,7 @@ public:
 	int getGraphicsEGLMinor() const override { return m_egl_minor; }
 	int getGraphicsGLESVersion() const override { return m_gles_version; }
 	bool getGraphicsPreservedSwap() const override;
+	bool getGraphicsVsyncSupported() const override { return m_vsync_source != nullptr; }
 #ifdef GEGLDC_CHECK_STATE
 	static unsigned int s_tracked_state_mismatches;
 #endif
@@ -498,4 +499,6 @@ void gEGLDCSetAnimationCurrent(int animation);
 void gEGLDCSetAnimationSpeed(int speed);
 void gEGLDCSetToastAnimationSpeed(int speed);
 void gEGLDCSetAnimationListbox(int animation);
+// Take effect with the next animation; pacing needs event based animations.
+void gEGLDCSetAnimationEvent(int enabled, int vsync);
 void gEGLDCSetAnimationProfiles(int enabled, int dialog, int popup, int toast);

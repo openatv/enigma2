@@ -467,6 +467,9 @@ static int s_egl_animation_popup = 16;
 static int s_egl_animation_toast = 17;
 static int s_egl_animation_toast_speed = 10;
 static bool s_egl_animation_listbox = false;
+// Read by the render thread when an animation starts.
+static std::atomic<bool> s_egl_animation_event{false};
+static std::atomic<bool> s_egl_animation_vsync{false};
 static const int E2EGL_WINDOW_ANIMATION_MAX = gWindowAnimationPresetCount - 1;
 
 static int clampInt(int value, int min_value, int max_value) {
@@ -639,12 +642,6 @@ static bool textRectsCanMerge(const eRect& a, const eRect& b) {
 	return gap <= 32;
 }
 
-// Opt-in like event animations; boxes without a vsync source keep fixed delays.
-static bool e2eglVsyncPacing() {
-	const char* env = getenv("E2EGL_VSYNC_PACING");
-	return env && env[0] == '1';
-}
-
 static unsigned long long e2eglNowUs() {
 	return gAnimationNowUs();
 }
@@ -769,6 +766,12 @@ void gEGLDCSetToastAnimationSpeed(int speed) {
 void gEGLDCSetAnimationListbox(int animation) {
 	s_egl_animation_listbox = animation != 0;
 	eDebug("[gEGLDC] smooth list selection %s", s_egl_animation_listbox ? "enabled" : "disabled");
+}
+
+void gEGLDCSetAnimationEvent(int enabled, int vsync) {
+	s_egl_animation_event = enabled != 0;
+	s_egl_animation_vsync = enabled && vsync;
+	eDebug("[gEGLDC] event based animations %s, vsync pacing %s", enabled ? "enabled" : "disabled", enabled && vsync ? "enabled" : "disabled");
 }
 
 bool gEGLDC::supportsListboxAnimations() const {
@@ -3312,9 +3315,8 @@ void gEGLDC::queueWindowAnimation(const gAnimationSpec& spec) {
 		}
 		bool compactReady = m_compactOld != 0;
 #ifndef SYNC_PAINT
-		const char* eventEnabled = getenv("E2EGL_EVENT_ANIMATION");
 		if (!compactReady && !m_pending_window_animation.active && !m_scene_animation_old_valid && explicitStyle &&
-			eventEnabled && eventEnabled[0] == '1' && windowAnimationIsCompact(animation) &&
+			s_egl_animation_event && windowAnimationIsCompact(animation) &&
 			rectPixels(rect) * 2 < (unsigned long long)m_width * m_height)
 			compactReady = captureSceneTexture(m_compactOld, rect);
 #endif
@@ -3857,8 +3859,7 @@ bool gEGLDC::selectionDamageAllowed() const {
 #ifdef SYNC_PAINT
 	return false;
 #else
-	const char* enabled = getenv("E2EGL_EVENT_ANIMATION");
-	return enabled && enabled[0] == '1' && s_egl_animation_listbox && m_preserved_swap &&
+	return s_egl_animation_event && s_egl_animation_listbox && m_preserved_swap &&
 		!sceneFramebufferActive() && e2eglAnimationDamageEnabled();
 #endif
 }
@@ -3993,8 +3994,7 @@ bool gEGLDC::startEventAnimation(GLuint oldFrame, GLuint newFrame, bool scene, c
 #ifdef SYNC_PAINT
 	return false;
 #else
-	const char* enabled = getenv("E2EGL_EVENT_ANIMATION");
-	if (!enabled || enabled[0] != '1')
+	if (!s_egl_animation_event)
 		return false;
 	if (!scene && !(effect && effect->isSelection() && selectionDamageAllowed()))
 		return false;
@@ -4006,8 +4006,8 @@ bool gEGLDC::startEventAnimation(GLuint oldFrame, GLuint newFrame, bool scene, c
 	m_event_animation.completion = completion;
 	m_event_animation.frames = 0;
 	m_event_animation.workMaxUs = 0;
-	// Read per gesture: the video mode can change between gestures.
-	if (m_vsync_source && m_vsync.setPeriod(m_vsync_source->periodUs()))
+	// Read per gesture: the video mode and the setting can change between gestures.
+	if (m_vsync_source && m_vsync.setPeriod(s_egl_animation_vsync ? m_vsync_source->periodUs() : 0))
 		m_vsync_source->reset();
 	m_event_animation.effect = std::move(effect);
 	m_event_animation.is_selection = m_event_animation.effect && m_event_animation.effect->isSelection();
@@ -5382,13 +5382,11 @@ bool gEGLDC::applyPendingOSDPosition()
 gEGLDC::gEGLDC(INativeWindowProvider* window_provider, int width, int height) : gMainDC(), m_fb(nullptr) {
 	int xres = width, yres = height, bpp = 32;
 	gles::startErrorReports();
-	if (e2eglVsyncPacing()) {
 #if defined(HAVE_DREAMBCM_EGL)
-		m_vsync_source = std::make_unique<gStbVsyncSource>();
+	m_vsync_source = std::make_unique<gStbVsyncSource>();
 #elif defined(DREAMNEXTGEN)
-		m_vsync_source = std::make_unique<gAmlogicVsyncSource>(m_fb_output);
+	m_vsync_source = std::make_unique<gAmlogicVsyncSource>(m_fb_output);
 #endif
-	}
 
 #ifdef DREAMNEXTGEN
 	setenv("DREAM_GE2D_SURFACE_ACCEL", "1", 0);
@@ -5450,8 +5448,7 @@ gEGLDC::gEGLDC(INativeWindowProvider* window_provider, int width, int height) : 
 #elif defined(HAVE_LIBSDL)
 		auto* sdl_provider = new SdlWindowProvider();
 		window_provider = sdl_provider;
-		if (e2eglVsyncPacing())
-			m_vsync_source = std::make_unique<gSdlVsyncSource>(*sdl_provider);
+		m_vsync_source = std::make_unique<gSdlVsyncSource>(*sdl_provider);
 #endif
 	}
 
