@@ -2750,7 +2750,7 @@ class ChannelSelection(ChannelSelectionBase, ChannelSelectionEdit, ChannelSelect
 						self.zap(enable_pipzap=True, checkParentalControl=False, ref=ref, pipHistory=pipHistory)
 
 				pipref = self.session.pip.resolveAlternatePipService(nref)
-				if pipref and (not checkParentalControl or self.session.nav.isPlayableWithoutPin(nref, repeatZap, groupService=pipref)):
+				if pipref and (not checkParentalControl or parentalControl.isServicePlayable(nref, repeatZap, groupService=pipref)):
 					zap_res = self.session.pip.playService(pipref, checkParentalControl=False)
 					if zap_res == 1:
 						self.__evServiceStart()
@@ -2791,7 +2791,7 @@ class ChannelSelection(ChannelSelectionBase, ChannelSelectionEdit, ChannelSelect
 	# channel list. In all other cases it is a notification, and the list goes back to the current service.
 	#
 	def waitForPin(self, nref, preview_zap):
-		if self.session.nav.isPlayableWithoutPin(nref, boundFunction(self.zapAfterPin, preview_zap, self.mode, self.servicePath[:]), self.session if preview_zap else None):
+		if parentalControl.isServicePlayable(nref, boundFunction(self.zapAfterPin, preview_zap, self.mode, self.servicePath[:]), self.session if preview_zap else None, self.session.nav.getGroupService(nref)[1]):
 			return False
 		if not preview_zap:
 			self.restoreMode()
@@ -2933,7 +2933,7 @@ class ChannelSelection(ChannelSelectionBase, ChannelSelectionEdit, ChannelSelect
 		if doZap and checkParentalControl and ref != self.session.nav.getCurrentlyPlayingServiceOrGroup():
 			newState = self.getHistoryState()
 			oldState = oldState or newState
-			if not self.session.nav.isPlayableWithoutPin(ref, boundFunction(self.historyAfterPin, oldState, newState, self.mode)):
+			if not parentalControl.isServicePlayable(ref, boundFunction(self.historyAfterPin, oldState, newState, self.mode), groupService=self.session.nav.getGroupService(ref)[1]):
 				self.setHistoryState(oldState)
 				return
 		if self.isSubservices(path[0]):

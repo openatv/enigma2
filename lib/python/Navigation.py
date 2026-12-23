@@ -429,22 +429,14 @@ class Navigation:
 	def restartService(self):
 		self.playService(self.currentlyPlayingServiceOrGroup, forceRestart=True)
 
-	# Select the service of a group that is going to be played. The first value is None if there is no free tuner.
-	# Then the second value is the service that can be played after the current service was stopped.
+	# Select the service of a group (alternatives) that is going to be played. The first value is None if there is no
+	# free tuner. Then the second value is the service that can be played after the current service was stopped.
 	#
-	def getGroupService(self, group):
-		playref = getBestPlayableServiceReference(group, group)
-		return playref, playref or getBestPlayableServiceReference(group, eServiceReference(), True)
-
-	# Ask for the PIN if the service is protected. For a group this includes the service that is going to be played.
-	# As long as this returns False, nothing must be changed. The callback is used after the PIN was entered.
-	#
-	def isPlayableWithoutPin(self, service, callback, session=None, groupService=None):
-		playable = parentalControl.isServicePlayable(service, callback, session)
-		if playable and service.flags & eServiceReference.isGroup:
-			groupService = groupService or self.getGroupService(service)[1]
-			playable = not groupService or parentalControl.isServicePlayable(groupService, lambda ref, **options: callback(ref=service, **options), session)
-		return playable
+	def getGroupService(self, ref):
+		if not ref.flags & eServiceReference.isGroup:
+			return None, None
+		playref = getBestPlayableServiceReference(ref, ref)
+		return playref, playref or getBestPlayableServiceReference(ref, eServiceReference(), True)
 
 	def playService(self, ref, checkParentalControl=True, forceRestart=False, adjust=True, ignoreStreamRelay=False, event=None, dvbiFallback=False, dvbiTarget=None, streamRetry=False):
 
@@ -475,11 +467,9 @@ class Navigation:
 		if InfoBarInstance:
 			currentServiceSource = InfoBarInstance.session.screen["CurrentService"]
 
-		playref = alternativeref = None
-		if ref.flags & eServiceReference.isGroup:  # Select the service only once, so the service that is checked is the one that is played.
-			playref, alternativeref = self.getGroupService(ref)
+		playref, alternativeref = self.getGroupService(ref)  # Select the service only once, so the service that is checked is the one that is played.
 
-		if not checkParentalControl or self.isPlayableWithoutPin(ref, boundFunction(self.playService, checkParentalControl=False, forceRestart=forceRestart, adjust=adjust, dvbiTarget=dvbiTarget), groupService=alternativeref):
+		if not checkParentalControl or parentalControl.isServicePlayable(ref, boundFunction(self.playService, checkParentalControl=False, forceRestart=forceRestart, adjust=adjust, dvbiTarget=dvbiTarget), groupService=alternativeref):
 			self.cancelDVBIFailure()
 			self.cancelStreamRetry(reset=not streamRetry)
 

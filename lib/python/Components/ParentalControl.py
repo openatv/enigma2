@@ -91,7 +91,9 @@ class ParentalControl:
 			sRef = str(ref)
 			method(sRef, TYPE_SERVICE, *args)
 
-	def isServicePlayable(self, ref, callback, session=None):
+	# For a group (alternatives), groupService is the service that is going to be played. It is checked as well.
+	#
+	def isServicePlayable(self, ref, callback, session=None, groupService=None):
 		self.session = session
 		if not config.ParentalControl.servicepinactive.value:
 			return True
@@ -124,6 +126,8 @@ class ParentalControl:
 			else:
 				AddNotificationParentalControl(boundFunction(self.servicePinEntered, ref), PinInput, triesEntry=config.ParentalControl.retries.servicepin, pinList=self.getPinList(), service=ServiceReference(ref).getServiceName(), title=title, windowTitle=_("Parental Control"))
 			return False
+		elif groupService and ref.flags & eServiceReference.isGroup:  # The callback still gets the group.
+			return self.isServicePlayable(groupService, lambda ref, group=ref, **options: callback(ref=group, **options), session)
 		else:
 			return True
 
