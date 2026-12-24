@@ -146,11 +146,11 @@ def resetMoviePlayState(cutsFileName, ref=None):
 	try:
 		if not cutsFileName.endswith(".cuts"):
 			return
-		writeMovieStatus(cutsFileName[:-5])
-		if ref is not None:
+		if ref is not None:  # Clear the local resume point even if the cut list can't be written.
 			# InfoBarGenerics imports MovieList; resolve this entry point after startup.
 			from Screens.InfoBarGenerics import delResumePoint
 			delResumePoint(ref)
+		writeMovieStatus(cutsFileName[:-5])
 	except (OSError, ValueError) as error:
 		print(f"[MovieList] Unable to reset playback position: {error}")
 
