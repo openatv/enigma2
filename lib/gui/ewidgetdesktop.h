@@ -87,6 +87,7 @@ public:
 	void setMargins(const eRect& value) { m_margins = value; }
 private:
 	ePtrList<eWidget> m_root;
+	gRegion roundedShape(eWidget *widget) const;
 	void calcWidgetClipRegion(eWidget *widget, gRegion &parent_visible, bool parent = true);
 	void paintBackground(eWidgetDesktopCompBuffer *comp);
 
