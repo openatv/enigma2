@@ -956,6 +956,8 @@ void eListbox::recalcSize()
 	const auto before = selectionGeometry();
 	m_content_changed = true;
 	m_prev_scrollbar_page = -1;
+	// Count with the configured spacing, justify may have stretched it for the old size.
+	m_spacing = m_defined_spacing;
 
 	bool scrollbarVisible = false;
 	int xscrollBar = 0;
@@ -1129,7 +1131,7 @@ void eListbox::recalcSizeAlignment(bool scrollbarVisible)
 				yOffset = ((yfullSpace - m_y_itemSpace) / 2) + scrollbarTopSpace;
 			if (m_item_alignment & itemVerticalAlignBottom)
 				yOffset = (yfullSpace - m_y_itemSpace) + scrollbarTopSpace;
-			if (m_item_alignment & itemVerticalAlignJustify)
+			if ((m_item_alignment & itemVerticalAlignJustify) && m_max_rows > 1)
 			{
 				m_y_itemSpace = m_style.m_selection_height + ((m_max_rows - 1) * m_itemheight);
 				int yspace = (yfullSpace - m_y_itemSpace) / (m_max_rows - 1);
