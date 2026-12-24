@@ -273,9 +273,8 @@ class ParentalControl:
 			if TYPE_SERVICE in types or TYPE_BOUQUET in types:
 				self.serviceMethodWrapper(service, self.addServiceToList, blacklist)
 		self.blacklist = blacklist
-		for service in oldBlacklist:  # A service that is no longer protected must not stay hidden (dxDontshow = 2, dxIsParentalProtected = 256).
-			if TYPE_BOUQUET not in service and service not in blacklist:
-				eDVBDB.getInstance().removeFlag(eServiceReference(service), 2 | 256)
+		for service, types in oldBlacklist.items():
+			self.unhideService(service, types)
 		self.hideBlacklist()
 
 	def save(self):

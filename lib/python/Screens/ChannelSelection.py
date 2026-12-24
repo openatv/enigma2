@@ -15,7 +15,7 @@ from Components.config import ConfigSubsection, ConfigText, ConfigYesNo, config,
 from Components.Input import Input
 from Components.MenuList import MenuList
 from Components.NimManager import nimmanager
-from Components.ParentalControl import TYPE_BOUQUET, parentalControl
+from Components.ParentalControl import TYPE_BOUQUET, TYPE_BOUQUETSERVICE, parentalControl
 from Components.Pixmap import Pixmap
 from Components.PluginComponent import plugins
 from Components.ServiceEventTracker import InfoBarBase, ServiceEventTracker
@@ -1270,6 +1270,8 @@ class ChannelSelectionEdit:
 			eDVBDB.getInstance().reloadBouquets()
 			self.servicelist.resetRoot()
 			return
+		if parentalControl.filesOpened and root.toCompareString() in parentalControl.blacklist:  # The new bouquet inherits the protection.
+			parentalControl.addServiceToList(ref.toCompareString(), TYPE_BOUQUETSERVICE, parentalControl.blacklist)
 		self.servicelist.resetRoot()
 		self.servicelist.setCurrent(ref)
 
