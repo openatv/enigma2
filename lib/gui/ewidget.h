@@ -158,7 +158,7 @@ private:
 	int m_notify_child_on_position_change;
 
 	bool m_gradient_set;
-	bool m_gradient_alphablend;
+	bool m_gradient_alphablend = false;
 	uint8_t m_gradient_direction;
 	std::vector<gRGB> m_gradient_colors;
 
