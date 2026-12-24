@@ -2,6 +2,10 @@
 #define __lib_gdi_ganimation_h
 
 #include <lib/gdi/erect.h>
+#include <lib/gdi/gpixmap.h>
+#include <lib/gdi/region.h>
+#include <memory>
+#include <vector>
 
 // Progress is wall-clock based so frame timing never changes motion, and the clock stays GL-free so non-EGL builds share it.
 
@@ -15,6 +19,18 @@ float gAnimationEase(gAnimationEasing easing, float t);
 
 unsigned long long gAnimationNowUs();
 
+// A window in front of the listbox that lets something behind it show through.
+struct gWindowCover {
+	eRect rect;
+	// The buffer of a translucent window. Opaque ones have only their smoothed outline.
+	ePtr<gPixmap> picture;
+	gRGB color;
+	std::vector<gRGB> gradient;
+	uint8_t gradient_orientation = 0;
+	int radius = 0;
+	uint8_t radius_edges = 0;
+};
+
 struct gSelectionMove {
 	eRect from, to;
 	// The index wrapped past the list end.
@@ -27,6 +43,10 @@ struct gSelectionMove {
 	unsigned int key_presses = 0;
 	// Listbox rect; without a scene FBO every copy stays inside it.
 	eRect bounds;
+	// The part of the listbox hidden by widgets or windows in front of it, and the
+	// windows drawn over the bar, front to back.
+	gRegion covered;
+	std::shared_ptr<const std::vector<gWindowCover>> windows;
 };
 
 struct gAnimationState {

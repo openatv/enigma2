@@ -11,12 +11,14 @@ struct gSelectionSpec : gSelectionMove {
 	gBarStyle bar;
 
 	// ePtr has copy-only assignment. Transfer the vector separately so the
-	// generated copy assignment only handles the fixed-size fields and pixmap.
+	// generated copy assignment does not duplicate it.
 	void takeFrom(gSelectionSpec& other) {
 		std::vector<gRGB> gradient;
 		gradient.swap(other.bar.gradient);
 		*this = other;
 		bar.gradient.swap(gradient);
+		// Do not keep the windows' buffers.
+		other.windows.reset();
 	}
 };
 

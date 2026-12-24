@@ -101,6 +101,11 @@ public:
 	int isModal() const { return (m_vis & wVisModalFull) ? 2 : (m_vis & wVisModal) ? 1 : 0; }
 
 	ePoint getAbsolutePosition();
+#ifndef SWIG
+	/* the part covered by other widgets and windows, on the desktop;
+	   windows: those in front that let something behind them show through, front to back */
+	gRegion coveredRegion(std::vector<gWindowCover> &windows);
+#endif
 
 	eWidgetAnimation m_animation;
 

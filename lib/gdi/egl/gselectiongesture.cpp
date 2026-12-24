@@ -23,6 +23,7 @@ bool gSelectionGesture::takePending(gSelectionSpec& spec, gAnimationToken& compl
 	completion = std::move(m_pending_completion);
 	m_pending = false;
 	m_pending_spec.bar.pixmap = nullptr;
+	m_pending_spec.windows.reset();
 	return true;
 }
 
@@ -30,6 +31,7 @@ void gSelectionGesture::dropPending() {
 	completeAnimation(m_pending_completion);
 	m_pending = false;
 	m_pending_spec.bar.pixmap = nullptr;
+	m_pending_spec.windows.reset();
 }
 
 void gSelectionGesture::dropPending(unsigned long long source) {

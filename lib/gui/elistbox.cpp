@@ -685,6 +685,10 @@ int eListbox::event(int event, void *data, void *data2)
 			move.from.moveBy(absolutePosition);
 			move.to.moveBy(absolutePosition);
 			move.bounds = eRect(absolutePosition, size());
+			std::vector<gWindowCover> windows;
+			move.covered = coveredRegion(windows);
+			if (!windows.empty())
+				move.windows = std::make_shared<const std::vector<gWindowCover>>(windows);
 			move.source = m_selection_animation_token;
 			gRGB selectionColor = style->getColor(eWindowStyleSkinned::colListboxBackgroundSelected);
 			if (m_style.is_set.background_color_selected)

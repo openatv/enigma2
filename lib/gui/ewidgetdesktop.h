@@ -85,6 +85,9 @@ public:
 	eRect bounds() const; // returns area inside margins
 	eRect margins() const { return m_margins; }
 	void setMargins(const eRect& value) { m_margins = value; }
+#ifndef SWIG
+	gRegion windowsInFrontOf(const eWidget *root, const eRect &area, std::vector<gWindowCover> &windows);
+#endif
 private:
 	ePtrList<eWidget> m_root;
 	gRegion roundedShape(eWidget *widget) const;

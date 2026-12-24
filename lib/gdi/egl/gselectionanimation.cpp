@@ -239,6 +239,10 @@ void gSelectionAnimation::compose(gEGLDC& dc, const gAnimationFrame& frame) cons
 	// Target row unselected from the before-frame, then the bar.
 	dc.drawCopiedFrameTexture(frame.before, m_spec.to, m_spec.to, 1.0f, false);
 	dc.drawBar(moving, m_spec.bar);
+	if (m_spec.windows) {
+		for (auto window = m_spec.windows->rbegin(); window != m_spec.windows->rend(); ++window)
+			dc.drawWindowCover(*window, moving, m_spec.bar);
+	}
 	// Inside the old and new row, copy from the frame showing it selected: text stays above the bar.
 	// Rounded rows are cut to the bar's outline and to their own, or their corners would show in the bar.
 	const bool rounded = m_spec.bar.radius > 0 && m_spec.bar.radius_edges && !m_spec.bar.pixmap;
@@ -250,4 +254,10 @@ void gSelectionAnimation::compose(gEGLDC& dc, const gAnimationFrame& frame) cons
 	};
 	copyRow(frame.before, m_spec.from);
 	copyRow(frame.after, m_spec.to);
+	// Put back what is in front of the list, a popup for example.
+	for (const eRect& rect : m_spec.covered.rects) {
+		const eRect area = rect & base & (moving | m_spec.to);
+		if (!area.empty())
+			dc.drawCopiedFrameTexture(frame.after, area, area, 1.0f, false);
+	}
 }

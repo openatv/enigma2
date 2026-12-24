@@ -1,3 +1,4 @@
+#include <cstdlib>
 #include <lib/gui/ewidgetdesktop.h>
 #include <lib/gui/ewidget.h>
 #include <lib/base/ebase.h>
@@ -113,6 +114,70 @@ gRegion eWidgetDesktop::roundedShape(eWidget *widget) const
 	addLines(radius, height - radius, 0, width);
 	for (int line = radius - 1; line >= 0; --line)
 		addCorner(height - 1 - line, line, gPixmap::RADIUS_BOTTOM_LEFT, gPixmap::RADIUS_BOTTOM_RIGHT);
+	return region;
+}
+
+// Translucent modal windows are painted into their own buffer and blended over the windows behind.
+static bool blendsOverWindows(bool modal, bool haveColor, const gRGB &color)
+{
+	return modal && haveColor && color.a;
+}
+
+// Drawing such a window over the moving selection bar keeps its buffer until the move ends.
+static bool drawsWindowsOverSelection()
+{
+	static const bool enabled = [] {
+		const char *setting = getenv("E2EGL_SELECTION_BEHIND_POPUPS");
+		return !setting || *setting != '0';
+	}();
+	return enabled;
+}
+
+// What hides or tints a root window: the pixels covered completely, and from front to
+// back the windows in area that let something behind them show through.
+gRegion eWidgetDesktop::windowsInFrontOf(const eWidget *root, const eRect &area, std::vector<gWindowCover> &windows)
+{
+	gRegion region;
+	if (m_comp_mode != cmImmediate)
+		return region;
+	for (auto i = m_root.begin(); i != m_root.end() && *i != root; ++i)
+	{
+		if (!(i->m_vis & eWidget::wVisShow))
+			continue;
+		// Only translucent ones tint the whole screen with wfModalFull.
+		const bool blends = blendsOverWindows(i->isModal(), i->m_have_background_color, i->m_background_color);
+		const eRect rect = blends && i->isModal() == 2 ? eRect(ePoint(0, 0), m_screen.m_screen_size) : eRect(i->position(), i->size());
+		if (!rect.intersects(area))
+			continue;
+		gWindowCover window;
+		window.rect = rect;
+		if (blends)
+		{
+			if (const eWidgetDesktopCompBuffer *comp = i->m_comp_buffer[0]; drawsWindowsOverSelection() && comp && comp->m_screen_size == rect.size())
+			{
+				comp->m_dc->getPixmap(window.picture);
+				windows.push_back(window);
+			}
+			else
+				region |= rect;
+			continue;
+		}
+		gRegion shape = roundedShape(*i);
+		shape.moveBy(rect.topLeft());
+		region |= shape;
+		if (i->getCornerRadius())
+		{
+			window.color = i->m_have_background_color ? i->m_background_color : gRGB(0, 0, 0);
+			if (i->m_gradient_set)
+			{
+				window.gradient = i->m_gradient_colors;
+				window.gradient_orientation = i->m_gradient_direction;
+			}
+			window.radius = i->getCornerRadius();
+			window.radius_edges = i->m_cornerRadiusEdges;
+			windows.push_back(window);
+		}
+	}
 	return region;
 }
 
@@ -484,7 +549,7 @@ void eWidgetDesktop::paint()
 						   alpha-blended over the windows below; opaque
 						   modal windows paint directly, they cover the
 						   content below anyway. */
-					if (i->isModal() && i->m_have_background_color && i->m_background_color.a)
+					if (blendsOverWindows(i->isModal(), i->m_have_background_color, i->m_background_color))
 						paintModalIm(i);
 					else
 						paintLayer(i, 0);
