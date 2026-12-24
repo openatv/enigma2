@@ -242,8 +242,10 @@ class BoxInformation:  # To maintain data integrity class variables should not b
 			result = _("HiSilicon")
 		elif socFamily.startswith("smp"):
 			result = _("Sigma Designs")
-		elif socFamily in ("gxbb",):  # Amlogic on the mainline kernel, without AmlogicFamily
+		elif socFamily in ("gxbb", "gxl", "m6"):  # Amlogic without the vendor's user space of AmlogicFamily
 			result = _("Amlogic")
+		elif socFamily.startswith("sun"):
+			result = _("Allwinner")
 		elif socFamily.startswith("bcm") or self.getItem("brand") == "rpi":
 			result = _("Broadcom")
 		else:
@@ -309,6 +311,7 @@ class BoxInformation:  # To maintain data integrity class variables should not b
 	def getFlashDateString(self):
 		try:
 			localTime = localtime(stat("/home").st_ctime)
+			# TRANSLATORS: This is a strftime date format, translate it to the local date order.
 			result = strftime(_("%Y-%m-%d"), localTime) if localTime.tm_year >= 2011 else _("Unknown")
 		except Exception:
 			result = _("Unknown")

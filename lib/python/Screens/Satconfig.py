@@ -933,6 +933,7 @@ class NimSetup(Screen, ConfigListScreen, ServiceStopScreen, ProtectedScreen):
 						self.list.append(getConfigListEntry(_("Frequency scan step size(khz)"), self.nimConfig.dvbc.scan_frequency_steps, _("Enter the frequency step size for the tuner to use when searching for cable multiplexes. For more information consult your cable provider's documentation.")))
 					# TRANSLATORS: Option name, indicating which type of (DVB-C) modulation should be scanned. The modulation type is printed in '%s'. E.g.: 'Scan QAM16'.
 					if self.nim.description != "ATBM781x":
+						# TRANSLATORS: %s is a modulation, for example QAM16.
 						self.list.append(getConfigListEntry(_("Scan %s") % "QAM16", self.nimConfig.dvbc.scan_mod_qam16, _("Select 'Yes' to include %s multiplexes in your search.") % ("QAM16")))
 						self.list.append(getConfigListEntry(_("Scan %s") % "QAM32", self.nimConfig.dvbc.scan_mod_qam32, _("Select 'Yes' to include %s multiplexes in your search.") % ("QAM32")))
 						self.list.append(getConfigListEntry(_("Scan %s") % "QAM64", self.nimConfig.dvbc.scan_mod_qam64, _("Select 'Yes' to include %s multiplexes in your search.") % ("QAM64")))

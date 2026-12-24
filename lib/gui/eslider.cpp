@@ -1,5 +1,7 @@
 #include <lib/gui/eslider.h>
 #include <lib/gui/ewindowstyleskinned.h>
+#include <algorithm>
+#include <cmath>
 
 int eSlider::defaultSliderBorderWidth = eSlider::DefaultBorderWidth;
 
@@ -80,6 +82,15 @@ int eSlider::event(int event, void *data, void *data2)
 	{
 	case evtPaint:
 	{
+		if (m_orientation == orCircular)
+		{
+			ePtr<eWindowStyle> style;
+			getStyle(style);
+			eWidget::event(evtPaint, data, data2); // Plain widget background, nothing when transparent.
+			paintRing(*(gPainter *)data2, style);
+			return 0;
+		}
+
 		ePtr<eWindowStyle> style;
 
 		eSize s(size());
@@ -223,6 +234,12 @@ int eSlider::event(int event, void *data, void *data2)
 	}
 	case evtChangedSlider:
 	{
+		if (m_orientation == orCircular)
+		{
+			invalidate(); // paintRing() redraws the cached ring only when its inputs changed.
+			return 0;
+		}
+
 		int num_pix = 0, start_pix = 0;
 		const gRegion old_currently_filled = m_currently_filled;
 
@@ -295,6 +312,7 @@ void eSlider::setValue(int value)
 void eSlider::setStartEnd(int start, int end, bool pixel)
 {
 	m_pixel_mode = pixel;
+	m_have_explicit_start = true;
 	m_value = end;
 	m_start = start;
 	event(evtChangedSlider);
@@ -302,9 +320,151 @@ void eSlider::setStartEnd(int start, int end, bool pixel)
 
 void eSlider::setOrientation(uint8_t orientation, uint8_t swapped)
 {
+	if (m_orientation == orCircular && orientation != orCircular)
+	{
+		m_ring_pixmap = nullptr;
+		invalidate(); // The bar's dirty region does not cover the previous ring.
+	}
 	m_orientation = orientation;
 	m_orientation_swapped = swapped;
 	event(evtChangedSlider);
+}
+
+void eSlider::setRingWidth(int width)
+{
+	if (m_ring_width != width)
+	{
+		m_ring_width = width;
+		invalidate();
+	}
+}
+
+static inline float ringClamp(float v)
+{
+	return v < 0.0f ? 0.0f : (v > 1.0f ? 1.0f : v);
+}
+
+/*
+ * orCircular: foregroundColor = arc, borderColor = track (full ring behind the arc, optional),
+ * ringWidth = stroke width. The arc starts at 12 o'clock and runs from start (setStartEnd) to value.
+ * Its ends are round, or flat when the ring is too thick for round caps (inner radius < half width).
+ * Colours may be semi-transparent. Gradients and pixmaps are not used.
+ */
+void eSlider::paintRing(gPainter &painter, ePtr<eWindowStyle> &style)
+{
+	const eSize s = size();
+	const int diameter = std::min(s.width(), s.height());
+	if (diameter <= 0)
+		return;
+
+	const gRGB fg = m_have_foreground_color ? m_foreground_color : style->getColor(m_scrollbar ? eWindowStyleSkinned::colScrollbarForeground : eWindowStyleSkinned::colSliderForeground);
+
+	RingKey key;
+	key.w = s.width();
+	key.h = s.height();
+	key.width = m_ring_width > 0 ? m_ring_width : std::max(1, diameter / 10);
+	key.min = m_min;
+	key.max = m_max;
+	key.start = m_have_explicit_start ? m_start : m_min;
+	key.value = m_value;
+	key.swapped = m_orientation_swapped;
+	key.fg = fg.argb();
+	key.have_track = m_have_slider_border_color;
+	key.track = key.have_track ? m_slider_border_color.argb() : 0;
+
+	if (!m_ring_pixmap || !(key == m_ring_key))
+	{
+		m_ring_pixmap = new gPixmap(s, 32, gPixmap::accelNever);
+		gUnmanagedSurface *surface = m_ring_pixmap->surface;
+
+		const float twoPi = 6.28318530718f;
+		const double range = static_cast<double>(m_max) - m_min;
+		const float f0 = range > 0 ? ringClamp((static_cast<double>(key.start) - m_min) / range) : 0.0f;
+		const float f1 = range > 0 ? ringClamp((static_cast<double>(m_value) - m_min) / range) : 0.0f;
+		const bool full = f1 - f0 >= 1.0f;
+		const bool empty = f1 <= f0;
+		const float a0 = f0 * twoPi, a1 = f1 * twoPi;
+
+		const float dir = m_orientation_swapped ? -1.0f : 1.0f;
+		const float cx = s.width() / 2.0f, cy = s.height() / 2.0f;
+		const float outer = diameter / 2.0f;
+		const float half = std::min(static_cast<float>(key.width), outer) / 2.0f;
+		const float mid = outer - half; // Radius of the stroke centre, outer edge on the widget edge.
+		const float inner = mid - half;
+		const float u0x = dir * sinf(a0), u0y = -cosf(a0); // Unit vectors of the start and end rays.
+		const float u1x = dir * sinf(a1), u1y = -cosf(a1);
+		const float c0x = cx + mid * u0x, c0y = cy + mid * u0y; // Centres of the round caps.
+		const float c1x = cx + mid * u1x, c1y = cy + mid * u1y;
+		// Round caps only while they fit beside the hole, otherwise they reach across the centre into the gap.
+		const bool roundCaps = inner >= half;
+
+		// Skin colours carry transparency in 'a' (0 = opaque), the 32 bpp pixmap carries opacity.
+		const gRGB track(key.track);
+		const float fgOpacity = (255 - fg.a) / 255.0f;
+		const float trackOpacity = key.have_track ? (255 - track.a) / 255.0f : 0.0f;
+
+		for (int y = 0; y < s.height(); ++y)
+		{
+			gRGB *dst = (gRGB *)((uint8_t *)surface->data + y * surface->stride);
+			const float dy = y + 0.5f - cy;
+			for (int x = 0; x < s.width(); ++x, ++dst)
+			{
+				const float dx = x + 0.5f - cx;
+				const float r = sqrtf(dx * dx + dy * dy);
+				const float ring = ringClamp(std::min(outer + 0.5f - r, inner > 0.0f ? r - inner + 0.5f : 1.0f));
+				if (ring <= 0.0f)
+				{
+					dst->value = 0;
+					continue;
+				}
+				float arc = 0.0f;
+				if (full)
+					arc = ring;
+				else if (!empty)
+				{
+					float angle = atan2f(dir * dx, -dy);
+					if (angle < 0.0f)
+						angle += twoPi;
+					const bool inside = angle >= a0 && angle <= a1;
+					if (roundCaps)
+					{
+						if (inside)
+							arc = ring;
+						else
+						{
+							const float d0 = hypotf(x + 0.5f - c0x, y + 0.5f - c0y);
+							const float d1 = hypotf(x + 0.5f - c1x, y + 0.5f - c1y);
+							arc = ringClamp(half + 0.5f - std::min(d0, d1));
+						}
+					}
+					else // Flat ends, anti-aliased by the distance to the nearest end ray.
+					{
+						const float t0 = dx * u0x + dy * u0y, t1 = dx * u1x + dy * u1y;
+						const float d0 = t0 > 0.0f ? fabsf(dx * u0y - dy * u0x) : r;
+						const float d1 = t1 > 0.0f ? fabsf(dx * u1y - dy * u1x) : r;
+						const float d = std::min(d0, d1);
+						arc = ring * ringClamp(inside ? d + 0.5f : 0.5f - d);
+					}
+				}
+				const float af = arc * fgOpacity;
+				// Both layers share the same anti-aliased ring edge.
+				const float at = std::max(0.0f, ring - af) * trackOpacity;
+				const float alpha = af + at;
+				if (alpha <= 0.0f)
+				{
+					dst->value = 0;
+					continue;
+				}
+				dst->r = (unsigned char)((fg.r * af + track.r * at) / alpha + 0.5f);
+				dst->g = (unsigned char)((fg.g * af + track.g * at) / alpha + 0.5f);
+				dst->b = (unsigned char)((fg.b * af + track.b * at) / alpha + 0.5f);
+				dst->a = (unsigned char)(alpha * 255.0f + 0.5f);
+			}
+		}
+		m_ring_key = key;
+	}
+
+	painter.blit(m_ring_pixmap, ePoint(0, 0), eRect(), gPainter::BT_ALPHABLEND);
 }
 
 void eSlider::setRange(int min, int max)

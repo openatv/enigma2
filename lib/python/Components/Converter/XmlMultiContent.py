@@ -18,7 +18,7 @@ class MultiContentTemplateParser(TemplateParser):
 		def buildModeData(items):
 			modeData = []
 			for item in items:
-				index = item.get("index")
+				index = item.get("index", "-1")
 				if index.isdigit() or index.startswith(("-", "+")) and index[1:].isdigit():
 					index = int(index)
 				elif self.indexNames:

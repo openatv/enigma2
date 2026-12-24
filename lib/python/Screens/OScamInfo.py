@@ -350,6 +350,7 @@ class OSCamInfo(Screen, OSCamGlobals):
 			"yellow": (self.keyInfo, _("Open Capability")),
 			"blue": (self.keyBlue, _("Open Log"))
 			}, prio=1, description=_("OSCamInfo Actions"))
+		self.updateKeyLabels()
 		self.loop = eTimer()
 		self.loop.callback.append(self._triggerDataUpdate)
 		self.actionRefreshTimer = eTimer()
@@ -415,6 +416,8 @@ class OSCamInfo(Screen, OSCamGlobals):
 			self["key_green"].setText(_("Start %s") % self.camName)
 		else:
 			self["key_green"].setText("")
+		self["actions"].setEnabledAction("red", self.lastWebifOk)
+		self["actions"].setEnabledAction("green", self.lastWebifOk or self.isLocal)
 
 	def _updateMainUI(self, webifok, api, url, signstatus, result):
 		"""Update main UI"""
@@ -553,8 +556,6 @@ class OSCamInfo(Screen, OSCamGlobals):
 		self.session.openWithCallback(self.menuCallback, OSCamInfoSetup)
 
 	def keyShutdown(self):
-		if not self.lastWebifOk:
-			return
 		if self.isLocal:
 			msg = _("Do you really want to stop %s?") % self.camName
 		else:
@@ -562,8 +563,6 @@ class OSCamInfo(Screen, OSCamGlobals):
 		self.session.openWithCallback(boundFunction(self.msgboxCB, "shutdown"), MessageBox, msg, MessageBox.TYPE_YESNO, timeout=10, default=False)
 
 	def keyRestart(self):
-		if not self.lastWebifOk and not self.isLocal:
-			return
 		if not self.lastWebifOk:
 			self.session.openWithCallback(boundFunction(self.msgboxCB, "start"), MessageBox, _("%s is currently not running.\n\nDo you want to start it?") % self.camName, MessageBox.TYPE_YESNO, timeout=10, default=True)
 		else:

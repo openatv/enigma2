@@ -9,7 +9,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: OpenATV Enigma2\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-27 22:08+0000\n"
+"POT-Creation-Date: 2026-12-21 11:43+0000\n"
 "PO-Revision-Date: 2026-10-31 21:19+0000\n"
 "Last-Translator: Snoete <snoete@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Swedish <https://hosted.weblate.org/projects/openatv/enigma2-7-0-po/sv/>\n"
@@ -109,6 +109,13 @@ msgid "# = Reboot required if this item is changed."
 msgstr "# = Omstart krävs om detta objekt ändras."
 
 #, python-format
+msgid "%(count)d of %(total)d selected movies is being recorded."
+msgid_plural "%(count)d of %(total)d selected movies are being recorded."
+msgstr[0] ""
+msgstr[1] ""
+
+#. TRANSLATORS: Virtual folder title, %(title)s is the folder name and %(count)d the number of movies.
+#, python-format
 msgid "%(title)s (%(count)d)"
 msgstr ""
 
@@ -134,14 +141,17 @@ msgid_plural "%.2f Seconds"
 msgstr[0] "%.2f Andra"
 msgstr[1] "%.2f Sekunder"
 
+#. TRANSLATORS: Short date, the numbers are day and month.
 #, python-format
 msgid "%02d.%02d."
 msgstr "%02d.%02d."
 
+#. TRANSLATORS: Date, the numbers are day, month and year.
 #, python-format
 msgid "%02d.%02d.%d"
 msgstr "%02d.%02d.%d"
 
+#. TRANSLATORS: Time, the numbers are hours and minutes.
 #, python-format
 msgid "%02d:%02d"
 msgstr "%02d:%02d"
@@ -169,12 +179,14 @@ msgstr "%A %d %B"
 msgid "%H:%M"
 msgstr "%H.%M"
 
+#. TRANSLATORS: This is a strftime date format, translate it to the local date order.
 msgid "%Y-%m-%d"
 msgstr "%Y-%m-%d"
 
 msgid "%a"
 msgstr "%a"
 
+#. TRANSLATORS: This is a strftime format: short weekday and day of the month.
 msgid "%a %d"
 msgstr "%a %d"
 
@@ -184,6 +196,7 @@ msgstr "%a %d %B"
 msgid "%a %d %b"
 msgstr "%a %d %b"
 
+#. TRANSLATORS: Margin before, event duration and margin after the event in minutes.
 #, python-format
 msgid "%d + %d + %d Minute"
 msgid_plural "%d + %d + %d Minutes"
@@ -324,17 +337,22 @@ msgstr "%d kB"
 msgid "%d min"
 msgstr "%d min"
 
+#. TRANSLATORS: %d is the number of minutes recorded so far of a running recording.
 #, python-format
 msgid "%d min recorded"
 msgstr ""
 
 #, python-format
-msgid "%d movies"
-msgstr ""
+msgid "%d movie"
+msgid_plural "%d movies"
+msgstr[0] ""
+msgstr[1] ""
 
 #, python-format
-msgid "%d movies selected"
-msgstr ""
+msgid "%d movie selected"
+msgid_plural "%d movies selected"
+msgstr[0] ""
+msgstr[1] ""
 
 #, python-format
 msgid "%d ms"
@@ -346,6 +364,7 @@ msgid_plural "%d networks found."
 msgstr[0] "%d nätverk hittades."
 msgstr[1] "%d nätverk hittades."
 
+#. TRANSLATORS: %d is the number of new recordings in the folder, shown in the folder row.
 #, python-format
 msgid "%d new"
 msgstr ""
@@ -478,6 +497,12 @@ msgid "%d times"
 msgstr "%d tid"
 
 #, python-format
+msgid "%d unchanged or incomplete entry was skipped."
+msgid_plural "%d unchanged or incomplete entries were skipped."
+msgstr[0] ""
+msgstr[1] ""
+
+#, python-format
 msgid "%d.%03d GB"
 msgstr "%d.%03d GB"
 
@@ -487,6 +512,7 @@ msgstr "%d.%B %Y"
 msgid "%e/%m, %-H:%M"
 msgstr "%e/%m, %-H:%M"
 
+#. TRANSLATORS: Short date of the past week, %s is the weekday followed by day and month numbers.
 #, python-format
 msgid "%s %02d.%02d."
 msgstr "%s %02d.%02d."
@@ -512,6 +538,7 @@ msgstr "%s %s ir mus"
 msgid "%s %s remote control (native)"
 msgstr "%s %s fjärrkontroll (inbyggd)"
 
+#. TRANSLATORS: File size, the first %s is the number and the second %s the unit prefix such as "M" or "G".
 #, python-format
 msgid "%s %sB"
 msgstr "%s %sB"
@@ -522,6 +549,10 @@ msgstr ""
 
 #, python-format
 msgid "%s (motor)"
+msgstr ""
+
+#, python-format
+msgid "%s (second attempt)"
 msgstr ""
 
 #, python-format
@@ -601,6 +632,7 @@ msgstr "%s är stoppad eller kan inte nås. Tryck på GRÖN för att starta den.
 msgid "%s is no longer used. Should it be deleted?"
 msgstr "%s används inte längre. Bör den raderas?"
 
+#. TRANSLATORS: %s is the name of a remote control button, "long" means a long key press.
 #, python-format
 msgid "%s long"
 msgstr "%s lång"
@@ -621,6 +653,7 @@ msgstr "%s version"
 msgid "%s webif disabled"
 msgstr "%s webif är inaktiverat"
 
+#. TRANSLATORS: %s is an optional "+" sign and %d the minutes left of the event.
 #, python-format
 msgid "%s%d min"
 msgstr "%s%d min"
@@ -634,6 +667,7 @@ msgstr "%s%s(Standard: %s)"
 msgid "%s. (Lowest)"
 msgstr "%s. (Lägst)"
 
+#. TRANSLATORS: Position in the playlist, number of entries and the movie name.
 #, python-format
 msgid "%s/%s: %s"
 msgstr "%s/%s: %s"
@@ -1014,6 +1048,13 @@ msgstr "En slutförd uppgift vill ställa in din %s %s på standby. Gör du det 
 msgid "A completed task wants to shut down your %s %s. Shutdown now?"
 msgstr "En slutförd uppgift vill stänga av din %s %s. Stänga av nu?"
 
+msgid "A control word arrived too late, playback cannot be delayed further"
+msgstr ""
+
+msgid "A control word arrived too late, playback is now delayed further"
+msgstr ""
+
+#. TRANSLATORS: The first %s is the word "not" or empty and the second %s the crash log folder.
 #, python-format
 msgid "A crash log was %s created in '%s'"
 msgstr "En kraschlogg skapades %s i '%s'"
@@ -1736,9 +1777,6 @@ msgstr ""
 msgid "Aggregate data only"
 msgstr "Endast aggregerade data"
 
-msgid "Aggressive"
-msgstr "Aggressiv"
-
 msgid "Akan"
 msgstr "Akan"
 
@@ -1883,7 +1921,7 @@ msgstr "Gör det möjligt för %s %s att lagra EPG-data regelbundet."
 msgid "Allows the TV remote to be used to control the receiver."
 msgstr "Gör det möjligt att använda TV-fjärrkontrollen för att styra mottagaren."
 
-msgid "Allows you to adjust the amount of time the resolution information display on screen."
+msgid "Allows you to adjust how long the resolution information is displayed on screen."
 msgstr "Gör det möjligt att justera hur länge upplösningsinformationen ska visas på skärmen."
 
 msgid "Allows you to enable the GStreamer debug log. They contain very detailed information of everything the GStreamer system does."
@@ -2087,9 +2125,12 @@ msgstr "Alla inspelningar"
 msgid "Aperture F number"
 msgstr "Bländare F-nummer"
 
+#. TRANSLATORS: %(action)s is the name of the menu action and %(count)d the number of selected movies.
 #, python-format
-msgid "Apply '%(action)s' to %(count)d selected movies?"
-msgstr ""
+msgid "Apply '%(action)s' to %(count)d selected movie?"
+msgid_plural "Apply '%(action)s' to %(count)d selected movies?"
+msgstr[0] ""
+msgstr[1] ""
 
 msgid "Apply any changes to the active locale/language and exit"
 msgstr "Tillämpa eventuella ändringar i den aktiva locale/language och avsluta"
@@ -2138,6 +2179,7 @@ msgid "Are you sure to purge all deleted user bouquets?"
 msgstr "Är du säker på att du rensar bort alla borttagna användarbuketter?"
 
 #
+#. TRANSLATORS: Orbital position of the satellite, for example 19.2°E.
 #, python-format
 msgid "Are you sure to remove all %d.%d%s%s services?"
 msgstr "Är du säker på att du tar bort alla %d.%d%s%s tjänster?"
@@ -2501,6 +2543,9 @@ msgstr "Automatisk skanning"
 msgid "Automatic Service Searching"
 msgstr "Automatisk sökning av tjänster"
 
+msgid "Automatic frequency correction"
+msgstr ""
+
 msgid "Automatic gain"
 msgstr ""
 
@@ -2609,9 +2654,8 @@ msgstr "BLUE-omkopplare: BLÅ/BLÅ lång"
 msgid "BSSID"
 msgstr "BSSID"
 
-#
-msgid "Back"
-msgstr "Tillbaka"
+msgid "Back / Clear movie selection"
+msgstr ""
 
 #
 msgid "Back USB"
@@ -2778,7 +2822,7 @@ msgstr "Baskiska"
 msgid "Battery"
 msgstr ""
 
-msgid "Before changing these settings try to disable any overscan settings on th TV / display screen. To calibrate the On-Screen-Display (OSD) adjust the position and size values until the red box is *just* visible and touches the edges of the screen."
+msgid "Before changing these settings try to disable any overscan settings on the TV / display screen. To calibrate the On-Screen-Display (OSD) adjust the position and size values until the red box is *just* visible and touches the edges of the screen."
 msgstr "Innan du ändrar dessa inställningar, försök att inaktivera eventuella overscan-inställningar på TV:n/bildskärmen. För att kalibrera On-Screen-Display (OSD) justerar du värdena för position och storlek tills den röda rutan är *just* synlig och vidrör skärmens kanter."
 
 #
@@ -2875,6 +2919,15 @@ msgstr "Svartlista"
 msgid "Blank screen"
 msgstr "Tom skärm"
 
+msgid "Blink the display while recording"
+msgstr ""
+
+msgid "Blink the entire front panel display during recordings. This does not affect the REC symbol or the clock separator."
+msgstr ""
+
+msgid "Blink the power LED while recording"
+msgstr ""
+
 msgid "Blinking REC"
 msgstr "Blinkar REC"
 
@@ -2930,6 +2983,7 @@ msgstr "Bokmärke har lagts till."
 msgid "Bookmark removed."
 msgstr "Bokmärke borttaget."
 
+#. TRANSLATORS: %s is the folder path of the bookmark.
 #, python-format
 msgid "Bookmark: %s"
 msgstr ""
@@ -3328,6 +3382,9 @@ msgstr "CPU-hastighet/kärnor"
 msgid "CPU temperature"
 msgstr "CPU-temperatur"
 
+msgid "CW delay compensation"
+msgstr ""
+
 msgid "CaID: "
 msgstr "CaID: "
 
@@ -3519,7 +3576,7 @@ msgid "Cancel any changed tags and exit"
 msgstr "Avbryt eventuella ändrade taggar och avsluta"
 
 #
-msgid "Cancel any changes the active locale/language and exit all menus"
+msgid "Cancel any changes to the active locale/language and exit all menus"
 msgstr "Avbryt alla ändringar av aktiv lokal/språk och avsluta alla menyer"
 
 msgid "Cancel any changes to the active locale/language and exit"
@@ -3749,6 +3806,9 @@ msgstr "Byt hud"
 msgid "Change slots"
 msgstr ""
 
+msgid "Change sorting for all folders"
+msgstr ""
+
 #
 msgid "Change step size"
 msgstr "Ändra stegstorlek"
@@ -3765,6 +3825,10 @@ msgstr "Ändrad"
 #
 msgid "Channel"
 msgstr "Kanal"
+
+#, python-format
+msgid "Channel %d is not a valid channel!"
+msgstr ""
 
 msgid "Channel +/- button mode"
 msgstr "Kanal +/- knappläge"
@@ -3897,9 +3961,6 @@ msgstr "Kap."
 msgid "Chapter"
 msgstr "Kapitel"
 
-msgid "Chapter markers and playback position"
-msgstr ""
-
 #
 msgid "Character device"
 msgstr "Karaktär enhet"
@@ -4014,7 +4075,7 @@ msgid "Choice List Selection Actions"
 msgstr "Val av lista Valåtgärder"
 
 #, python-format
-msgid "Choice where to put \"%s\""
+msgid "Choose where to put \"%s\""
 msgstr "Val av var \"%s\" ska placeras"
 
 msgid "Choose Tuner"
@@ -4224,7 +4285,7 @@ msgstr "Klona TV-skärmen till LCD"
 msgid "Close"
 msgstr "Stäng"
 
-msgid "Close CA device at programm end"
+msgid "Close CA device at program end"
 msgstr "Stäng CA-enheten i slutet av programmet"
 
 #
@@ -4449,9 +4510,12 @@ msgstr "Genomförd"
 msgid "Complete Backup"
 msgstr "Komplett säkerhetskopiering"
 
+#. TRANSLATORS: %(done)d is the number of finished movies and %(total)d the number of movies in the job.
 #, python-format
-msgid "Completed: %(done)d of %(total)d movies"
-msgstr ""
+msgid "Completed: %(done)d of %(total)d movie"
+msgid_plural "Completed: %(done)d of %(total)d movies"
+msgstr[0] ""
+msgstr[1] ""
 
 #
 msgid "Complex (allows mixing audio tracks and aspects)"
@@ -5192,6 +5256,9 @@ msgstr "Kunde inte spela in på grund av ogiltig tjänst:%s"
 msgid "Could not save configuration file %s!"
 msgstr "Det gick inte att spara konfigurationsfilen %s!"
 
+msgid "Could not save the channel list. Check the free space in internal storage."
+msgstr ""
+
 msgid ""
 "Could not verify the saved Wi-Fi network.\n"
 "\n"
@@ -5289,6 +5356,12 @@ msgstr "Skapa kerneldump."
 
 msgid "Create missing EIT file"
 msgstr ""
+
+#, python-format
+msgid "Create missing EIT file for %d movie"
+msgid_plural "Create missing EIT files for %d movies"
+msgstr[0] ""
+msgstr[1] ""
 
 msgid "Create missing EIT files"
 msgstr ""
@@ -5437,6 +5510,10 @@ msgstr "Aktuell CPU-frekvens kärnor 0 och 1: %s MHz"
 msgid "Current CPU Frequency other cores: %s MHz"
 msgstr "Aktuell CPU-frekvens andra kärnor: %s MHz"
 
+#, python-format
+msgid "Current CPU frequency: %s MHz"
+msgstr ""
+
 msgid "Current CPU speed"
 msgstr ""
 
@@ -5479,6 +5556,9 @@ msgid "Current directory (%s)"
 msgstr "Aktuell katalog (%s)"
 
 msgid "Current folder and subfolders"
+msgstr ""
+
+msgid "Current image (/)"
 msgstr ""
 
 msgid "Current installed"
@@ -5574,6 +5654,7 @@ msgstr "Anpassa enigma2 personliga inställningar"
 msgid "Cut"
 msgstr "Klipp ut"
 
+#. TRANSLATORS: Number of a cut copy, %s is the three digit number from the filename (for example 001).
 #, python-format
 msgid "Cut %s"
 msgstr ""
@@ -5593,6 +5674,9 @@ msgstr "Redaktör för klipplista"
 #
 msgid "Cutlist editor..."
 msgstr "Cutlist-redaktör..."
+
+msgid "Cuts and the resume position are kept."
+msgstr ""
 
 msgid "Cyan"
 msgstr "Cyan"
@@ -5696,6 +5780,9 @@ msgid ""
 msgstr ""
 "STÄNG INTE AV DIN ENHET UNDER UPPDATERINGEN!\n"
 "Uppdatera nu?"
+
+msgid "DTS Digital Surround (DTS Core)"
+msgstr ""
 
 msgid "DTS HD downmix"
 msgstr "DTS HD nedmixning"
@@ -5834,8 +5921,16 @@ msgid "Date/time input"
 msgstr "Inmatning av datum/tid"
 
 #, python-format
+msgid "Date: %s   Author & Commit: %s"
+msgstr ""
+
+#, python-format
 msgid "Date: %s   Author: %s"
 msgstr "Datum: %s Författare: %s"
+
+#, python-format
+msgid "Date: %s   Author: %s   Commit by: %s"
+msgstr ""
 
 msgid "Day Date Month Year"
 msgstr ""
@@ -5895,14 +5990,8 @@ msgstr "Felsökningsloggar"
 msgid "Debug log time format *"
 msgstr "Tidsformat för debugglogg *"
 
-msgid "Decoder release strategy"
-msgstr "Strategi för att frigöra avkodaren"
-
 msgid "Decoder start delay"
 msgstr "Fördröjning vid start av avkodaren"
-
-msgid "Decoder start timeout"
-msgstr "Tidsgräns för att starta avkodaren"
 
 #
 msgid "Decryption & Parental Control"
@@ -5916,7 +6005,7 @@ msgstr "Deep Standby"
 msgid "Default"
 msgstr "Standard"
 
-msgid "Default  (keymap.xml)"
+msgid "Default (keymap.xml)"
 msgstr "Standard (keymap.xml)"
 
 #
@@ -6119,6 +6208,9 @@ msgstr "Fördröjning:"
 msgid "Delay: %s"
 msgstr "Fördröjning: %s"
 
+msgid "Delays playback so that late descrambling keys (CWs) do not cause dropouts. 'Automatic' increases the delay when needed; a fixed value sets the starting point. Applies from the next channel change."
+msgstr ""
+
 #
 msgid "Delete"
 msgstr "Ta bort"
@@ -6227,6 +6319,12 @@ msgstr "Ta bort logg"
 
 msgid "Delete only highlighted file"
 msgstr "Radera endast markerad fil"
+
+msgid "Delete only movies not being recorded"
+msgstr ""
+
+msgid "Delete permanently"
+msgstr ""
 
 #
 msgid "Delete play list entry"
@@ -6362,8 +6460,11 @@ msgid "Deselect only highlighted file"
 msgstr "Avmarkera endast markerad fil"
 
 #, python-format
-msgid "Deselected packages usually occur because those packaged are incompatible with existing packages. While this is mostly harmless it is possible that your %s %s may experience issues."
+msgid "Deselected packages usually occur because those packages are incompatible with existing packages. While this is mostly harmless it is possible that your %s %s may experience issues."
 msgstr "Avmarkerade paket beror vanligtvis på att de är inkompatibla med befintliga paket. Även om detta oftast är ofarligt är det möjligt att din %s %s kan uppleva problem."
+
+msgid "Design"
+msgstr ""
 
 msgid "Destination of fallback remote receiver for ATSC"
 msgstr "Destination för reservfjärrmottagare för ATSC"
@@ -6418,6 +6519,9 @@ msgstr "Enhetens namn:"
 
 msgid "Device number"
 msgstr "Enhetens nummer"
+
+msgid "Device tree"
+msgstr ""
 
 #, python-format
 msgid "Device: %s"
@@ -7337,8 +7441,10 @@ msgid "Edit play queue"
 msgstr ""
 
 #, python-format
-msgid "Edit play queue (%d movies)"
-msgstr ""
+msgid "Edit play queue (%d movie)"
+msgid_plural "Edit play queue (%d movies)"
+msgstr[0] ""
+msgstr[1] ""
 
 msgid "Edit recording information"
 msgstr ""
@@ -7577,6 +7683,9 @@ msgstr "Aktivera automatiska delningar"
 msgid "Enable autorefresh templates."
 msgstr "Aktivera autorefresh-mallar."
 
+msgid "Enable blinking of the power LED during recordings."
+msgstr ""
+
 msgid "Enable blinking rec symbol on the LCD Display in Standby."
 msgstr "Aktivera blinkande rec-symbol på LCD-skärmen i standby."
 
@@ -7612,6 +7721,9 @@ msgstr "Aktivera felsökningslogg *"
 
 msgid "Enable digital downmix"
 msgstr "Aktivera digital nedmixning"
+
+msgid "Enable dmxcsa"
+msgstr ""
 
 msgid "Enable extended cut file support"
 msgstr "Aktivera utökat stöd för klippfiler"
@@ -8074,58 +8186,72 @@ msgstr "Erotik"
 msgid "Error"
 msgstr "Fel"
 
+#. TRANSLATORS: %d is the system error number and %s the system error text.
 #, python-format
 msgid "Error %d: %s"
 msgstr "Fel %d: %s"
 
+#. TRANSLATORS: The first placeholder is the system error number and the last one the system error text.
 #, python-format
 msgid "Error %d: File '%s' cannot be opened!  (%s)"
 msgstr "Fel %d: Filen '%s' kan inte öppnas!  (%s)"
 
+#. TRANSLATORS: The first placeholder is the system error number and the last one the system error text.
 #, python-format
 msgid "Error %d: Log file '%s' not deleted!  (%s)"
 msgstr "Fel %d: Loggfilen '%s' har inte raderats!  (%s)"
 
+#. TRANSLATORS: The first placeholder is the system error number and the last one the system error text.
 #, python-format
 msgid "Error %d: System information file '%s' can't be read!  (%s)"
 msgstr "Fel %d: Systeminformationsfilen '%s' kan inte läsas!  (%s)"
 
+#. TRANSLATORS: The first placeholder is the system error number and the last one the system error text.
 #, python-format
 msgid "Error %d: Unable to change password!  (%s)"
 msgstr "Fel %d: Det går inte att ändra lösenord!  (%s)"
 
+#. TRANSLATORS: The first placeholder is the system error number and the last one the system error text.
 #, python-format
 msgid "Error %d: Unable to check space!  (%s)"
 msgstr "Fel %d: Det går inte att kontrollera utrymmet!  (%s)"
 
+#. TRANSLATORS: The first placeholder is the system error number and the last one the system error text.
 #, python-format
 msgid "Error %d: Unable to create directory '%s'!  (%s)"
 msgstr "Fel %d: Det gick inte att skapa katalogen '%s'! (%s)"
 
+#. TRANSLATORS: The first placeholder is the system error number and the last one the system error text.
 #, python-format
 msgid "Error %d: Unable to create package directory '%s'!  (%s)"
 msgstr "Fel %d: Det gick inte att skapa paketkatalogen '%s'! (%s)"
 
+#. TRANSLATORS: The first placeholder is the system error number and the last one the system error text.
 #, python-format
 msgid "Error %d: Unable to delete downloaded image '%s'!  (%s)"
 msgstr "Fel %d: Det går inte att ta bort den nedladdade bilden '%s' (%s)"
 
+#. TRANSLATORS: The first placeholder is the system error number and the last one the system error text.
 #, python-format
 msgid "Error %d: Unable to link '%s' as '%s'!  (%s)"
 msgstr "Fel %d: Det går inte att länka '%s' som '%s' (%s)"
 
+#. TRANSLATORS: The first placeholder is the system error number and the last one the system error text.
 #, python-format
 msgid "Error %d: Unable to read '%s'!  (%s)"
 msgstr "Fel %d: Det gick inte att läsa '%s' (%s)"
 
+#. TRANSLATORS: The first placeholder is the system error number and the last one the system error text.
 #, python-format
 msgid "Error %d: Unable to rename directory/file '%s' to '%s'!  (%s)"
 msgstr "Fel %d: Det gick inte att byta namn på katalog/fil '%s' till '%s'! (%s)"
 
+#. TRANSLATORS: The first placeholder is the system error number and the last one the system error text.
 #, python-format
 msgid "Error %d: Unable to rename related file '%s' to '%s'!  (%s)"
 msgstr "Fel %d: Det gick inte att byta namn på den relaterade filen '%s' till '%s' (%s)"
 
+#. TRANSLATORS: The first placeholder is the system error number and the last one the system error text.
 #, python-format
 msgid "Error %d: Unable to set access mode on '%s'!  (%s)"
 msgstr "Fel %d: Det går inte att ställa in åtkomstläge på '%s' (%s)"
@@ -8134,10 +8260,12 @@ msgstr "Fel %d: Det går inte att ställa in åtkomstläge på '%s' (%s)"
 msgid "Error %d: Unable to start 'passwd' command!"
 msgstr "Fel %d: Det gick inte att starta kommandot 'passwd'!"
 
+#. TRANSLATORS: The first placeholder is the system error number and the last one the system error text.
 #, python-format
 msgid "Error %s: Unable to get information for '%s'!  (%s)"
 msgstr "Fel %s: Det gick inte att få information för '%s' (%s)"
 
+#. TRANSLATORS: The first placeholder is the system error number and the last one the system error text.
 #, python-format
 msgid "Error %s: Unable to retrieve the '%s' file!  (%s)"
 msgstr "Fel %s: Det går inte att hämta filen '%s'!  (%s)"
@@ -8343,7 +8471,7 @@ msgstr "Felmeddelande: Det uppstod ett problem med att skriva '%s'!"
 msgid "Error: There was an issue in the reset of the feeds! Please reboot the %s %s and check the file system for any errors before trying this command again."
 msgstr "Fel i flödet: Det uppstod ett problem vid återställningen av flödena! Starta om %s %s och kontrollera filsystemet för eventuella fel innan du försöker med det här kommandot igen."
 
-msgid "Error: Unable to check existing mounts so the HDD replacement has not be changed!"
+msgid "Error: Unable to check existing mounts so the HDD replacement has not been changed!"
 msgstr ""
 
 msgid "Error: Unable to create the additional STARTUP files!"
@@ -8355,7 +8483,7 @@ msgstr ""
 msgid "Error: Unable to create the required directories on the target device (e.g. USB stick or hard disk)! Please verify device and try again."
 msgstr "Felmeddelande: Det gick inte att skapa de nödvändiga katalogerna på målenheten (t.ex. USB-minne eller hårddisk)! Vänligen verifiera enheten och försök igen."
 
-msgid "Error: Unable to read the UUID of the new MultiBoot partition so the STARTUP files has not been changed!"
+msgid "Error: Unable to read the UUID of the new MultiBoot partition so the STARTUP files have not been changed!"
 msgstr ""
 
 #, python-format
@@ -8514,6 +8642,9 @@ msgstr "Avsluta File Commander"
 #
 msgid "Exit Movie Selection"
 msgstr "Avsluta filmval"
+
+msgid "Exit Movie Selection / Clear movie selection"
+msgstr ""
 
 #
 msgid "Exit Quad Channel Selection"
@@ -8810,6 +8941,10 @@ msgstr "Familj"
 #, python-format
 msgid "Fan %d"
 msgstr "Fläkt %d"
+
+#, python-format
+msgid "Fan: %s"
+msgstr ""
 
 msgid "Fantasy"
 msgstr "Fantasi"
@@ -9245,6 +9380,12 @@ msgid "Folder sorting"
 msgstr ""
 
 msgid "Folders"
+msgstr ""
+
+msgid "Folders and bookmarks"
+msgstr ""
+
+msgid "Folders and collections"
 msgstr ""
 
 msgid "Folders first"
@@ -9847,6 +9988,9 @@ msgstr "HDMI HDR-typ"
 msgid "HDMI Recording Settings"
 msgstr "Inställningar för HDMI-inspelning"
 
+msgid "HDMI audio output"
+msgstr ""
+
 msgid "HDMI color depth"
 msgstr "HDMI-färgdjup"
 
@@ -10236,9 +10380,6 @@ msgstr "Timmar Minuter"
 
 msgid "Hours Minutes Seconds"
 msgstr "Timmar Minuter Sekunder"
-
-msgid "How to release the hardware decoder when switching to software descrambling. 'Quick' releases immediately (faster zapping). 'Normal' performs a clean shutdown first (more stable on some boxes). 'Aggressive' performs a full descrambler reset between encrypted channels."
-msgstr "Välj hur maskinvaruavkodaren ska frigöras vid byte till programvaruavkodning. ”Snabb” frigör direkt (snabbare kanalbyte). ”Normal” utför först en korrekt avstängning (stabilare på vissa boxar). ”Aggressiv” återställer avkodaren helt mellan krypterade kanaler."
 
 msgid "Http(s) stream start delay"
 msgstr "Fördröjning av start av Http(s)-ström"
@@ -10978,6 +11119,9 @@ msgstr "Endast intern disk"
 msgid "Internal flash"
 msgstr "Intern blixt"
 
+msgid "Internal flash allows up to 8,000 files and 10 MiB per picon package. Select a disk or SD card in Plugin Browser settings for larger packages."
+msgstr ""
+
 msgid "Internal flash only allows small picon packages."
 msgstr ""
 
@@ -11549,6 +11693,12 @@ msgstr "Lettiska"
 msgid "Layout And Fonts"
 msgstr "Layout och typsnitt"
 
+msgid "Learn the USB tuner's frequency offset from a stable DAB+ signal and apply it the next time the tuner starts. Disable this to use a manual offset."
+msgstr ""
+
+msgid "Learned frequency correction"
+msgstr ""
+
 msgid "Leave"
 msgstr "Lämna"
 
@@ -11750,7 +11900,7 @@ msgstr "Lista över lagringsenheter"
 msgid "List of storage devices"
 msgstr "Lista över lagringsenheter"
 
-msgid "List or grid style"
+msgid "List or grid style for this list"
 msgstr ""
 
 msgid "List style"
@@ -12077,7 +12227,12 @@ msgid "Maintain your multi boot device."
 msgstr "Underhåll din multi boot-enhet."
 
 #, python-format
-msgid "Maintenance scan finished: %d candidates. Review them from Movie maintenance in the context menu."
+msgid "Maintenance scan finished: %d candidate. Review it from Movie maintenance in the context menu."
+msgid_plural "Maintenance scan finished: %d candidates. Review them from Movie maintenance in the context menu."
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "Maintenance scan finished: no candidates found."
 msgstr ""
 
 msgid "Make"
@@ -12143,10 +12298,12 @@ msgstr "Hantera och utforska kataloger och filer."
 msgid "Manage network mounts"
 msgstr "Hantera nätverksmonteringar"
 
+#. TRANSLATORS: %s is the package type, for example "plugin".
 #, python-format
 msgid "Manage the highlighted %s"
 msgstr "Hantera de markerade %s"
 
+#. TRANSLATORS: %s is the singular and the second %s the plural of the package type, for example "plugin" and "plugins".
 #, python-format
 msgid "Manage the highlighted %s / list of %s"
 msgstr "Hantera den markerade %s / listan med %s"
@@ -12223,19 +12380,16 @@ msgstr ""
 msgid "Mark As Dedicated 3D Service"
 msgstr "Markera som dedikerad 3D-tjänst"
 
-msgid "Mark as unwatched"
+msgid "Mark as unwatched and reset position"
 msgstr ""
 
 msgid "Mark as watched"
 msgstr ""
 
+msgid "Mark movie"
+msgstr ""
+
 msgid "Mark new recordings"
-msgstr ""
-
-msgid "Mark selected movies as unwatched"
-msgstr ""
-
-msgid "Mark selected movies as watched"
 msgstr ""
 
 msgid "Mark unwatched recordings from the last 24 hours or since the previous visit. Returning from playback keeps the same visit."
@@ -12287,6 +12441,9 @@ msgstr "Maxdown -"
 msgid "Maxdown: "
 msgstr "Maxdown: "
 
+msgid "Maximum CPU frequency"
+msgstr ""
+
 #, python-format
 msgid "Maximum minutes to jump %d!"
 msgstr "Maximalt antal minuter att hoppa %d!"
@@ -12299,9 +12456,6 @@ msgstr "Maximalt antal dagar i EPG"
 
 msgid "Maximum space used (MB)"
 msgstr "Maximalt använt utrymme (MB)"
-
-msgid "Maximum time to wait for the first descrambling key (CW) before starting the decoder. 'Disabled' starts the decoder immediately without waiting."
-msgstr "Längsta tid att vänta på den första avkodningsnyckeln (CW) innan avkodaren startas. ”Inaktiverad” startar avkodaren direkt utan att vänta."
 
 msgid "Mayotte"
 msgstr "Mayotte"
@@ -12469,6 +12623,9 @@ msgstr "Mini-TV och bild-i-bild"
 
 msgid "MiniTV with OSD"
 msgstr "MiniTV med OSD"
+
+msgid "Minimum CPU frequency"
+msgstr ""
 
 #, python-format
 msgid "Minimum age %d years"
@@ -12672,12 +12829,16 @@ msgid "Move"
 msgstr "Flytta"
 
 #, python-format
-msgid "Move %d selected movies and their companion files to the trashcan?"
-msgstr ""
+msgid "Move %d selected movie and its companion files to the trashcan?"
+msgid_plural "Move %d selected movies and their companion files to the trashcan?"
+msgstr[0] ""
+msgstr[1] ""
 
 #, python-format
-msgid "Move %d selected watched movies and their companion files to the trashcan?"
-msgstr ""
+msgid "Move %d selected watched movie and its companion files to the trashcan?"
+msgid_plural "Move %d selected watched movies and their companion files to the trashcan?"
+msgstr[0] ""
+msgstr[1] ""
 
 #, python-format
 msgid "Move '%s' and its companion files to the trashcan?"
@@ -12919,6 +13080,9 @@ msgstr "Flytta till föregående objekt"
 msgid "Move to the previous item in list"
 msgstr "Flytta till föregående objekt i listan"
 
+msgid "Move to trashcan"
+msgstr ""
+
 msgid "Move up"
 msgstr ""
 
@@ -13004,6 +13168,12 @@ msgstr "Urval av filmer"
 msgid "Movie Selection Actions"
 msgstr "Åtgärder för val av film"
 
+msgid "Movie Selection Context Menu Actions"
+msgstr ""
+
+msgid "Movie Selection Context Menu Navigation Actions"
+msgstr ""
+
 msgid "Movie Selection Settings"
 msgstr "Inställningar för filmval"
 
@@ -13044,9 +13214,6 @@ msgid "Movie library"
 msgstr ""
 
 msgid "Movie maintenance"
-msgstr ""
-
-msgid "Movie play queue"
 msgstr ""
 
 msgid "Movie playback may not use an invalid/inappropriate directory."
@@ -13149,6 +13316,9 @@ msgstr "Multimedia-paket"
 #
 msgid "Multiple service support"
 msgstr "Stöd för flera tjänster"
+
+msgid "Multiple transponders"
+msgstr ""
 
 #
 msgid "Multisat"
@@ -13276,7 +13446,7 @@ msgstr ""
 msgid "Native"
 msgstr "Inbyggd"
 
-msgid "Native name (Ascdending)"
+msgid "Native name (Ascending)"
 msgstr "Namn på inföding (Ascdending)"
 
 msgid "Native name (Descending)"
@@ -13491,7 +13661,7 @@ msgstr "Nätverkstest..."
 msgid "Network-ID"
 msgstr "Nätverks-ID"
 
-msgid "Neutrino  (keymap.ntr)"
+msgid "Neutrino (keymap.ntr)"
 msgstr "Neutrino (keymap.ntr)"
 
 #
@@ -13680,10 +13850,7 @@ msgstr ""
 msgid "No Name"
 msgstr "Inget namn"
 
-msgid ""
-"No Settings loaded !!\n"
-"\n"
-"Please install first a settinglist"
+msgid "No settings loaded!\n\nPlease install a settings list first."
 msgstr ""
 "Inga inställningar laddade !!!\n"
 "\n"
@@ -13799,7 +13966,10 @@ msgstr "Inga matchande ortnamn hittades"
 msgid "No movie description is available to create an EIT file."
 msgstr ""
 
-msgid "No movies found. Select files and folders from View to see unscanned recordings."
+msgid "No movies found."
+msgstr ""
+
+msgid "No movies found. Scan them in the movie database plugin."
 msgstr ""
 
 msgid "No network adapters enabled/available!"
@@ -13856,6 +14026,9 @@ msgstr "Ingen standby"
 
 msgid "No storage or hard disks detected."
 msgstr "Inga lagringsenheter eller hårddiskar upptäcks."
+
+msgid "No suitable MultiBoot slots are available for flashing."
+msgstr ""
 
 msgid "No suitable backup locations found!"
 msgstr "Inga lämpliga backup-platser hittades!"
@@ -14086,6 +14259,9 @@ msgstr "Inte tillräckligt med diskutrymme. Frigör lite diskutrymme och försö
 msgid "Not enough free space for this swap file."
 msgstr ""
 
+msgid "Not enough free space to install the channel list. Please free up space and try again."
+msgstr ""
+
 msgid "Not found"
 msgstr "Hittades inte"
 
@@ -14107,6 +14283,9 @@ msgstr ""
 
 msgid "Not tested:"
 msgstr "Ej testad:"
+
+msgid "Not yet measured"
+msgstr ""
 
 #
 msgid "Nothing"
@@ -14578,6 +14757,9 @@ msgstr "Öppna menyn för sortering av filer"
 msgid "Open selected movie or series"
 msgstr ""
 
+msgid "Open selected movie or series / Mark or unmark movie"
+msgstr ""
+
 msgid "Open service list and select next service"
 msgstr "Öppna servicelistan och välj nästa tjänst"
 
@@ -14601,6 +14783,9 @@ msgstr "Öppna bildinformationen"
 
 msgid "Open the Mount Context Menu"
 msgstr "Öppna sammanhangsmenyn för montering"
+
+msgid "Open the Movie Selection Settings screen"
+msgstr ""
 
 msgid "Open the Network Adapter Settings for the selected item"
 msgstr "Öppna inställningarna för nätverksadaptern för det valda objektet"
@@ -14915,9 +15100,12 @@ msgstr "Paket"
 msgid "Packages and associated locales"
 msgstr "Paket och tillhörande lokala språk"
 
+#. TRANSLATORS: %(page)d is the page number and %(count)d the number of entries on this page.
 #, python-format
-msgid "Page %(page)d · %(count)d entries"
-msgstr ""
+msgid "Page %(page)d · %(count)d entry"
+msgid_plural "Page %(page)d · %(count)d entries"
+msgstr[0] ""
+msgstr[1] ""
 
 msgid "Page down"
 msgstr "Sida ner"
@@ -15059,7 +15247,7 @@ msgstr "Pausa/Fortsätt uppspelning"
 msgid "Pausing"
 msgstr "Pausa"
 
-msgid "Peak load (max queued requests per workerthread)"
+msgid "Peak load (max queued requests per worker thread)"
 msgstr "Toppbelastning (max antal köade förfrågningar per arbetstråd)"
 
 msgid "Percentage"
@@ -15094,12 +15282,16 @@ msgid "Period and space '. '"
 msgstr ""
 
 #, python-format
-msgid "Permanently delete %d selected movies and their companion files?"
-msgstr ""
+msgid "Permanently delete %d selected movie and its companion files?"
+msgid_plural "Permanently delete %d selected movies and their companion files?"
+msgstr[0] ""
+msgstr[1] ""
 
 #, python-format
-msgid "Permanently delete %d selected orphaned companion files?"
-msgstr ""
+msgid "Permanently delete %d selected orphaned companion file?"
+msgid_plural "Permanently delete %d selected orphaned companion files?"
+msgstr[0] ""
+msgstr[1] ""
 
 #, python-format
 msgid "Permanently delete '%s' and its companion files?"
@@ -15354,8 +15546,10 @@ msgid "Play queue cleared"
 msgstr ""
 
 #, python-format
-msgid "Play queue: %d movies (maximum 1024)"
-msgstr ""
+msgid "Play queue: %d movie (maximum 1024)"
+msgid_plural "Play queue: %d movies (maximum 1024)"
+msgstr[0] ""
+msgstr[1] ""
 
 msgid "Play selected movies"
 msgstr ""
@@ -15391,6 +15585,9 @@ msgid "Playback Time:"
 msgstr "Uppspelningstid:"
 
 msgid "Playback changed. Select the movie again before deleting it."
+msgstr ""
+
+msgid "Playback status and markers"
 msgstr ""
 
 msgid "Playback, Recording & Time Shift"
@@ -16094,7 +16291,7 @@ msgstr "Meny för förhandsgranskning"
 msgid "Preview offset (seconds)"
 msgstr ""
 
-msgid "Preview series filenames from the movie database"
+msgid "Preview series filenames"
 msgstr ""
 
 msgid "Preview starting point"
@@ -16178,8 +16375,10 @@ msgid "Processing"
 msgstr "Bearbetas"
 
 #, python-format
-msgid "Processing %d movies in the background"
-msgstr ""
+msgid "Processing %d movie in the background"
+msgid_plural "Processing %d movies in the background"
+msgstr[0] ""
+msgstr[1] ""
 
 msgid "Processor information"
 msgstr "Information om processorn"
@@ -16197,7 +16396,7 @@ msgstr "Profil: Lokal box"
 msgid "Program '%s' needs to be installed to perform this action. Do you want to install the '%s' package to install the program?"
 msgstr "Programmet '%s' måste installeras för att utföra denna åtgärd. Vill du installera paketet '%s' för att installera programmet?"
 
-msgid "Programme type (PTY)"
+msgid "Program type (PTY)"
 msgstr ""
 
 msgid "Programmlisten History"
@@ -16570,6 +16769,7 @@ msgstr "Rating definieras av programföretag - %d"
 msgid "Rating undefined"
 msgstr "Betyg odefinierat"
 
+#. TRANSLATORS: %s is the rating from the movie database, for example 7.5.
 #, python-format
 msgid "Rating: %s"
 msgstr ""
@@ -16921,9 +17121,6 @@ msgstr "Uppdatera ZeroTier-statusinformation"
 msgid "Refresh every"
 msgstr "Uppdatera varje (i timmar)"
 
-msgid "Refresh library"
-msgstr ""
-
 msgid "Refresh list of RTL-SDR USB tuners"
 msgstr ""
 
@@ -17006,6 +17203,9 @@ msgstr "Ladda om svarta listor"
 
 msgid "Reload the skin without restarting the GUI when switching skins."
 msgstr "Ladda om skalet utan att starta om det grafiska gränssnittet när du byter skal."
+
+msgid "Reload view"
+msgstr ""
 
 msgid "Reloading EPG Cache..."
 msgstr "Laddar om EPG-cache..."
@@ -17177,7 +17377,7 @@ msgstr "Ta bort alla timerdata"
 msgid "Remove all user interface data"
 msgstr "Ta bort all data från användargränssnittet"
 
-msgid "Remove chapter markers (keep cuts and resume position)"
+msgid "Remove chapter markers"
 msgstr ""
 
 msgid "Remove completed timers after"
@@ -17250,8 +17450,10 @@ msgid "Rename"
 msgstr "Byt namn"
 
 #, python-format
-msgid "Rename %(count)d movies with their companion files? %(skipped)d unchanged or incomplete entries were skipped."
-msgstr ""
+msgid "Rename %d movie with its companion files?"
+msgid_plural "Rename %d movies with their companion files?"
+msgstr[0] ""
+msgstr[1] ""
 
 msgid "Rename Directory"
 msgstr "Byt namn på katalog"
@@ -17271,6 +17473,9 @@ msgstr "Byt namn på katalog/fil"
 
 msgid "Rename failed!"
 msgstr "Omdöpning misslyckades!"
+
+msgid "Rename folder"
+msgstr ""
 
 msgid "Rename movie file and companion files"
 msgstr ""
@@ -17359,6 +17564,10 @@ msgstr ""
 "(OBS: \"Avbryt\" kan inte ångra detta!)"
 
 msgid "Replace the static radio background with pictures transmitted by the current DAB+ station."
+msgstr ""
+
+#, python-format
+msgid "Repository: %s"
 msgstr ""
 
 msgid "Require a PIN code before resetting the receiver configuration."
@@ -17475,9 +17684,6 @@ msgstr "Återställ nätverkskonfigurationen"
 msgid "Reset persistent PIN code"
 msgstr "Återställning av PIN-kod"
 
-msgid "Reset playback position"
-msgstr "Återställ uppspelningsposition"
-
 msgid "Reset sort order"
 msgstr "Återställ sorteringsordning"
 
@@ -17546,7 +17752,7 @@ msgstr "Omstart krävs, tryck på OK för att starta om"
 msgid "Restart network and remount connections"
 msgstr "Starta om nätverket och återmontera anslutningar"
 
-msgid "Restart network to with current setup"
+msgid "Restart network with current setup"
 msgstr "Starta om nätverket med aktuell inställning"
 
 #
@@ -17894,6 +18100,7 @@ msgstr "SCR-tidsjustering, i samband med SCR-uttag och drift av flera SCR-enhete
 msgid "SD"
 msgstr "SD"
 
+#. TRANSLATORS: %s is the slot number, the second %s the optional device name.
 #, python-format
 msgid "SDcard slot %s%s"
 msgstr "SD-kortplats %s%s"
@@ -18121,6 +18328,9 @@ msgstr "Spara rätt katalog vid avslutning"
 msgid "Save settings and EPG data."
 msgstr "Spara inställningar och EPG-data."
 
+msgid "Save sorting for this folder"
+msgstr ""
+
 msgid "Save the commands and output to the log file?"
 msgstr "Spara kommandona och utdata till loggfilen?"
 
@@ -18198,6 +18408,7 @@ msgstr "Scanning"
 msgid "Scan "
 msgstr "Skanna "
 
+#. TRANSLATORS: %s is a modulation, for example QAM16.
 #, python-format
 msgid "Scan %s"
 msgstr "Skanna %s"
@@ -18343,7 +18554,7 @@ msgstr "science fiction/fantasy/skräck"
 msgid "Scope"
 msgstr "Omfång"
 
-msgid "Screen layout"
+msgid "Screen layout for this list"
 msgstr ""
 
 msgid "Screen saver mode"
@@ -18422,6 +18633,7 @@ msgstr ""
 msgid "Searching west ..."
 msgstr "Söker västerut..."
 
+#. TRANSLATORS: %(season)s is the season number and %(episode)s the episode number.
 #, python-format
 msgid "Season %(season)s · Episode %(episode)s"
 msgstr ""
@@ -18872,7 +19084,7 @@ msgstr "Välj en Softcam från den tillgängliga listan."
 msgid "Select a bouquet"
 msgstr "Välj en bukett"
 
-msgid "Select a connected HDD or USB device for the picons."
+msgid "Select a connected disk or SD card for the picons."
 msgstr ""
 
 msgid "Select a debug log file to view:"
@@ -19037,8 +19249,10 @@ msgid "Select default File Commander directory:"
 msgstr "Välj standardkatalog för File Commander:"
 
 #, python-format
-msgid "Select destination for %d movies"
-msgstr ""
+msgid "Select destination for %d movie"
+msgid_plural "Select destination for %d movies"
+msgstr[0] ""
+msgstr[1] ""
 
 msgid "Select destination for:"
 msgstr "Välj destination för:"
@@ -19085,9 +19299,6 @@ msgstr "Välj hur snabbt parabolen ska förflytta sig mellan satelliterna."
 
 msgid "Select how the arrow buttons 'UP', 'DOWN', 'LEFT' or 'RIGHT' will act during seek actions."
 msgstr "Välj hur pilknapparna ('UP', 'DOWN', 'LEFT' och 'RIGHT') ska fungera under sökningen."
-
-msgid "Select how the descrambled data stream is processed. 'Automatic' uses asynchronous writes (lower CPU usage) with automatic fallback to synchronous if kernel AIO is not supported. 'Synchronous' forces blocking writes (stable, most compatible)."
-msgstr "Välj hur den avkodade dataströmmen ska behandlas. ”Automatisk” använder asynkrona skrivningar (lägre CPU-användning) och återgår automatiskt till synkrona skrivningar om kärnans AIO inte stöds. ”Synkron” tvingar blockerande skrivningar (stabilt och mest kompatibelt)."
 
 msgid "Select how the number buttons will act during seek actions."
 msgstr "Välj hur sifferknapparna ska fungera under sökningar."
@@ -19173,9 +19384,8 @@ msgstr ""
 msgid "Select maintenance candidates"
 msgstr ""
 
-#
-msgid "Select movie"
-msgstr "Välj film"
+msgid "Select movie / Mark or unmark movie"
+msgstr ""
 
 msgid "Select movie information or artwork for the receiver display. Small displays fall back to a text layout."
 msgstr ""
@@ -19543,6 +19753,9 @@ msgstr "Välj den plats där inspelningen ska lagras:"
 
 msgid "Select the location where the picon files will be installed."
 msgstr "Välj den plats där picon-filerna ska installeras."
+
+msgid "Select the lowest frequency these CPU cores may run at."
+msgstr ""
 
 msgid "Select the lowest frequency these CPU cores may run at. This frequency is also used in standby."
 msgstr ""
@@ -19994,7 +20207,7 @@ msgid "Sensibility skips"
 msgstr "Känslighet för hopp"
 
 #
-msgid "Seperate titles with a main menu"
+msgid "Separate titles with a main menu"
 msgstr "Separata titlar med en huvudmeny"
 
 #
@@ -20536,7 +20749,7 @@ msgstr "Konfigurera nätverkstjänster (Samba, Ftp, NFS, ...)"
 msgid "Setup Plugin Browser"
 msgstr "Konfigurera plugin-webbläsare"
 
-msgid "Setup PluginBrowser. Here you can select which Plugins are showed in the PluginBrowser"
+msgid "Set up the Plugin Browser. Here you can select which plugins are shown in the Plugin Browser."
 msgstr "Konfigurera PluginBrowser. Här kan du välja vilka plugins som ska visas i PluginBrowser"
 
 #
@@ -20755,6 +20968,9 @@ msgstr "Visa CCcam-information"
 
 msgid "Show CI messages"
 msgstr "Visa CI-meddelanden"
+
+msgid "Show CW notifications"
+msgstr ""
 
 msgid "Show Capabilities"
 msgstr "Visa förmågor"
@@ -21501,10 +21717,13 @@ msgstr "Nöjesnyheter"
 msgid "Showiframe"
 msgstr "Visa ram"
 
-msgid "Shows Plugins Browser. Here you can setup installed Plugin"
+msgid "Shows the Plugin Browser. Here you can set up installed plugins."
 msgstr "Visar Plugins Browser. Här kan du konfigurera installerade Plugin"
 
 msgid "Shows a QR code to open the online manual on your phone or PC"
+msgstr ""
+
+msgid "Shows a short message on screen when a descrambling key (CW) arrives too late or does not open the channel. The details are always written to the debug log."
 msgstr ""
 
 msgid "Shows available plugins. Here you can download and install them"
@@ -21727,6 +21946,7 @@ msgstr "Hoppa över tid för '%s'-knappen"
 msgid "Skip time for '%s'/'%s' buttons"
 msgstr "Hoppa över tid för knapparna '%s'/'%s'"
 
+#. TRANSLATORS: Both %s are the number key 1 to 9. "%s0%%" becomes 10% to 90% and "%s%%" adds 1% to 9%.
 #, python-format
 msgid "Skip to %s0%% position (Add %s%% on second press)"
 msgstr "Hoppa till %s0%% position (lägg till %s%% on andra tryckning)"
@@ -21842,10 +22062,12 @@ msgstr "Plats %s: %s (Aktuell bild)"
 msgid "Slot %s: %s as USB Recovery"
 msgstr "Plats %s: %s som USB-återställning"
 
+#. TRANSLATORS: %s is the slot number and the second %s the slot type such as eMMC or USB.
 #, python-format
 msgid "Slot '%s' %s"
 msgstr "Plats '%s' %s"
 
+#. TRANSLATORS: Slot number, slot type, image name and an optional marker for the current image.
 #, python-format
 msgid "Slot '%s' %s: %s%s"
 msgstr "Plats '%s' %s: %s%s"
@@ -21866,7 +22088,7 @@ msgid "Slot count"
 msgstr "Antal platser"
 
 #, python-format
-msgid "Slots have been extended by %d..\n"
+msgid "Slots have been extended by %d.\n"
 msgstr "Spelautomaterna har förlängts med %d.\n"
 
 msgid "Slovak"
@@ -21968,9 +22190,6 @@ msgstr ""
 msgid "Soft mount"
 msgstr "Mjuk montering"
 
-msgid "SoftCSA"
-msgstr ""
-
 msgid "SoftCSA Settings"
 msgstr "SoftCSA-inställningar"
 
@@ -22067,7 +22286,7 @@ msgstr "Tyvärr saknas konfiguration för MiniDLNA"
 msgid "Sorry feeds are down for maintenance, please try again later."
 msgstr "Tyvärr är flödet nere för underhåll, försök igen senare."
 
-msgid "Sorry it is only possible to record 2 channels at once!"
+msgid "Sorry, it is only possible to record 2 channels at once!"
 msgstr "Tyvärr är det bara möjligt att spela in 2 kanaler samtidigt!"
 
 msgid "Sorry no backups found!"
@@ -22367,6 +22586,9 @@ msgstr "Starta offline-avkodning"
 
 msgid "Start or Stop service"
 msgstr "Starta eller stoppa tjänsten"
+
+msgid "Start or end multi selection"
+msgstr ""
 
 msgid "Start or stop the selected swap"
 msgstr ""
@@ -22953,8 +23175,14 @@ msgstr "Konfigurera omkopplaren"
 msgid "Switch movie and file information"
 msgstr ""
 
+msgid "Switch off HDMI sound when listening through an optical receiver."
+msgstr ""
+
 msgid "Switch off the TV to correct input"
 msgstr "Stäng av TV:n för att korrigera ingången"
+
+msgid "Switch the fan on at"
+msgstr ""
 
 msgid "Switch to 720p video"
 msgstr "Växla till 720p-video"
@@ -23045,9 +23273,6 @@ msgstr "Synkronisera tid med hjälp av"
 
 msgid "Synchronize system time using transponder or Internet."
 msgstr "Synkronisera systemtiden med hjälp av transponder eller Internet."
-
-msgid "Synchronous"
-msgstr "Synkron"
 
 msgid "Syrian Arab Republic"
 msgstr "Syrien"
@@ -23163,6 +23388,9 @@ msgstr ""
 #
 msgid "Tags"
 msgstr "Taggar"
+
+msgid "Tags can only be edited for recordings with a .meta file."
+msgstr ""
 
 #
 msgid "Tahitian"
@@ -23304,9 +23532,6 @@ msgstr "Temporärt monterad som %s"
 msgid "Temporary directory"
 msgstr "Temporär katalog"
 
-msgid "Temporary layout and sorting"
-msgstr ""
-
 #
 msgid "Tennis"
 msgstr "Tennis"
@@ -23395,7 +23620,7 @@ msgid "The %s %s stores the EPG data every selected number of hours."
 msgstr "Med %s %s lagras EPG-data varje (timmar)."
 
 #, python-format
-msgid "The %s %s will reboot within 1 seconds."
+msgid "The %s %s will reboot within 1 second."
 msgstr "%s %s kommer att starta om inom 1 sekund."
 
 #, python-format
@@ -23574,6 +23799,9 @@ msgstr ""
 msgid "The continuation recording could not be identified safely. Both recordings have been kept and will not be merged."
 msgstr ""
 
+msgid "The control word received does not open this channel"
+msgstr ""
+
 msgid "The current time shift buffer is no longer available."
 msgstr ""
 
@@ -23619,6 +23847,10 @@ msgstr ""
 "Energitimern vill ställa in %s %s till %s.\n"
 "\n"
 "Tryck på OK för att fortsätta använda %s %s."
+
+#, python-format
+msgid "The fan switches on when the SoC or the RAM reaches this temperature and off again %d °C below it."
+msgstr ""
 
 #, python-format
 msgid "The file '%s' has been changed. Do you want to discard the changes?"
@@ -23699,6 +23931,7 @@ msgstr ""
 msgid "The movie or its playback position changed since the maintenance scan. Scan again."
 msgstr ""
 
+#. TRANSLATORS: %s is a comma separated list of file paths.
 #, python-format
 msgid "The operation failed. Some files remain at the destination: %s"
 msgstr ""
@@ -23709,13 +23942,16 @@ msgstr ""
 msgid "The panic channel was not found. Please select it again in Channel Selection Settings."
 msgstr ""
 
+msgid "The picon destination has too few free file entries (inodes). Select a smaller picon package or another storage device."
+msgstr ""
+
+msgid "The picon destination is read-only or does not have enough free space."
+msgstr ""
+
 msgid "The picon destination must be outside the existing picon directory."
 msgstr ""
 
-msgid ""
-"The picon package could not be installed. Connect an HDD or USB device and select it as the picon install location in Plugin Browser settings. Check that the device is mounted and writable.\n"
-"\n"
-"Internal flash only allows small packages with up to 1,000 files and 10 MiB, with enough free space and file entries remaining."
+msgid "The picon package could not be installed. Check the install location, free space and available file entries (inodes) on the image and the destination."
 msgstr ""
 
 #, python-format
@@ -23726,6 +23962,10 @@ msgid "The picon storage device is read-only or full."
 msgstr ""
 
 msgid "The play queue is empty"
+msgstr ""
+
+#, python-format
+msgid "The playlist '%s' already exists. Do you want to replace it?"
 msgstr ""
 
 msgid "The playlist contains too many movies."
@@ -23779,11 +24019,17 @@ msgstr ""
 msgid "The running Enigma2 version cannot safely save an active time shift buffer."
 msgstr ""
 
+msgid "The running image slot could not be identified. Nothing was flashed."
+msgstr ""
+
 msgid "The running system's file system cannot be checked."
 msgstr ""
 
 msgid "The saved PIN was cleared."
 msgstr "Den sparade PIN-koden har raderats."
+
+msgid "The selected MultiBoot slot is unavailable. Nothing was flashed."
+msgstr ""
 
 msgid ""
 "The selected channel doesn't support VPS for manually programmed timers!\n"
@@ -23798,7 +24044,14 @@ msgstr ""
 msgid "The selected device is too small. At least 3 GB is required."
 msgstr ""
 
+#. TRANSLATORS: %(count)d is the number of movies being recorded and %(total)d the number of selected movies.
+msgid "The selected movie is being recorded."
+msgstr ""
+
 msgid "The selected storage device is no longer available."
+msgstr ""
+
+msgid "The selection has changed. Please open the menu again."
 msgstr ""
 
 msgid "The service list is reloaded."
@@ -24171,7 +24424,7 @@ msgstr "Detta alternativ konfigurerar den allmänna ljudfördröjningen för ste
 msgid "This option set the level of suppression of mosquito noise (Mosquito Noise is random aliasing as a result of strong compression). Obviously this goes at the cost of picture details."
 msgstr "Detta alternativ ställer in nivån för undertryckning av myggbrus (myggbrus är slumpmässig aliasing till följd av stark komprimering). Detta sker naturligtvis på bekostnad av bilddetaljerna."
 
-msgid "This option sets  the picture contrast."
+msgid "This option sets the picture contrast."
 msgstr "Detta alternativ ställer in bildkontrasten."
 
 msgid "This option sets the picture brightness."
@@ -24986,9 +25239,6 @@ msgstr "Slå på kontroll-LED:n"
 msgid "Turn on the power LED"
 msgstr "Slå på ström-LED:en"
 
-msgid "Turn the software descrambling of CSA-ALT services on or off."
-msgstr ""
-
 msgid "Turning step size"
 msgstr "Storlek på vändsteg"
 
@@ -25062,7 +25312,7 @@ msgstr "Läge för upp/ner-knapp"
 msgid "UP/DOWN buttons also for 'all up/down'"
 msgstr "UPP/NER-knappar också för 'allt upp/ner'"
 
-msgid "UP80  (keymap.u80)"
+msgid "UP80 (keymap.u80)"
 msgstr "UP80 (keymap.u80)"
 
 msgid "URL"
@@ -25127,6 +25377,10 @@ msgstr "Ukraina"
 
 msgid "Ukrainian"
 msgstr "Ukrainska"
+
+#, python-format
+msgid "Unable to access '%s'."
+msgstr ""
 
 msgid "Unable to access the script directory."
 msgstr ""
@@ -25223,9 +25477,6 @@ msgstr ""
 #, python-format
 msgid "Unable to validate the Unicable position for LNB %d: %s!"
 msgstr "Det gick inte att validera Unicable-positionen för LNB %d: %s."
-
-msgid "Unable to write the time shift event information."
-msgstr ""
 
 msgid "Unassigned / pending recordings"
 msgstr ""
@@ -25353,6 +25604,9 @@ msgstr ""
 msgid "Unmark As Dedicated 3D Service"
 msgstr "Avmarkera som dedikerad 3D-tjänst"
 
+msgid "Unmark movie"
+msgstr ""
+
 msgid "Unmount"
 msgstr "Avmontera"
 
@@ -25430,13 +25684,13 @@ msgstr "Uppdateringen misslyckades!"
 msgid "Update finished!"
 msgstr "Uppdatering klar!"
 
-msgid "Update folder movie counts and sizes"
+msgid "Update folder statistics"
+msgstr ""
+
+msgid "Update latest recordings"
 msgstr ""
 
 msgid "Update movie folder snapshot"
-msgstr ""
-
-msgid "Update movie folder snapshot / latest recordings"
 msgstr ""
 
 msgid "Update outdated bouquet entries"
@@ -25855,7 +26109,7 @@ msgstr "Används:"
 msgid "Used: %s"
 msgstr ""
 
-msgid "User  (keymap.usr)"
+msgid "User (keymap.usr)"
 msgstr "Användare (keymap.usr)"
 
 msgid "User - Bouquets"
@@ -26113,6 +26367,7 @@ msgstr "Klippning av video"
 msgid "Video clipping setup"
 msgstr "Inställning för videoklippning"
 
+#. TRANSLATORS: Width x height, "i" or "p" for interlaced or progressive and the frame rate.
 #, python-format
 msgid "Video content: %ix%i%s %iHz"
 msgstr "Videoinnehåll: %ix%i%s %iHz"
@@ -26370,6 +26625,9 @@ msgstr "Väntar på IP-adress …"
 
 msgid "Waiting for partition"
 msgstr "Väntar på partition"
+
+msgid "Waiting for recording to stop..."
+msgstr ""
 
 msgid "Wake from Shutdown allowed"
 msgstr "Uppvaknande från Deep-Standby är tillåtet"
@@ -26803,6 +27061,9 @@ msgid "When enabled, this setting has more weight than 'Preferred tuner'."
 msgstr "När den här inställningen är aktiverad har den större betydelse än \"Preferred tuner\"."
 
 msgid "When enabled, time shift starts automatically in background after the selected time."
+msgstr ""
+
+msgid "When enabled, turn on the software descrambling of CSA-ALT services. Takes effect with the next channel switch."
 msgstr ""
 
 msgid "When enabled, unused time shift buffers are deleted when changing services. When disabled, the buffers are managed as normal. Keeping temporary buffers does not create permanent recordings. Saved recordings are not affected."
@@ -27251,7 +27512,7 @@ msgstr ""
 msgid "Your current collection will get lost!"
 msgstr "Din nuvarande samling kommer att gå förlorad!"
 
-msgid "Your email address is used to login to IceTV services."
+msgid "Your email address is used to log in to IceTV services."
 msgstr "Din e-postadress används för att logga in på IceTV-tjänster."
 
 msgid "Your existing IceTV password."
@@ -27578,6 +27839,7 @@ msgstr "inaktiverad"
 msgid "eMMC"
 msgstr "eMMC"
 
+#. TRANSLATORS: %s is the slot number, the second %s the optional device name.
 #, python-format
 msgid "eMMC slot %s%s"
 msgstr "eMMC-kortplats %s%s"
@@ -28126,6 +28388,38 @@ msgstr "ja (behåller flöden)"
 
 msgid "®"
 msgstr "®"
+
+#~ msgid "Reset playback position"
+#~ msgstr "Återställ uppspelningsposition"
+
+#~ msgid "Aggressive"
+#~ msgstr "Aggressiv"
+
+#
+#~ msgid "Back"
+#~ msgstr "Tillbaka"
+
+#~ msgid "Decoder release strategy"
+#~ msgstr "Strategi för att frigöra avkodaren"
+
+#~ msgid "Decoder start timeout"
+#~ msgstr "Tidsgräns för att starta avkodaren"
+
+#~ msgid "How to release the hardware decoder when switching to software descrambling. 'Quick' releases immediately (faster zapping). 'Normal' performs a clean shutdown first (more stable on some boxes). 'Aggressive' performs a full descrambler reset between encrypted channels."
+#~ msgstr "Välj hur maskinvaruavkodaren ska frigöras vid byte till programvaruavkodning. ”Snabb” frigör direkt (snabbare kanalbyte). ”Normal” utför först en korrekt avstängning (stabilare på vissa boxar). ”Aggressiv” återställer avkodaren helt mellan krypterade kanaler."
+
+#~ msgid "Maximum time to wait for the first descrambling key (CW) before starting the decoder. 'Disabled' starts the decoder immediately without waiting."
+#~ msgstr "Längsta tid att vänta på den första avkodningsnyckeln (CW) innan avkodaren startas. ”Inaktiverad” startar avkodaren direkt utan att vänta."
+
+#~ msgid "Select how the descrambled data stream is processed. 'Automatic' uses asynchronous writes (lower CPU usage) with automatic fallback to synchronous if kernel AIO is not supported. 'Synchronous' forces blocking writes (stable, most compatible)."
+#~ msgstr "Välj hur den avkodade dataströmmen ska behandlas. ”Automatisk” använder asynkrona skrivningar (lägre CPU-användning) och återgår automatiskt till synkrona skrivningar om kärnans AIO inte stöds. ”Synkron” tvingar blockerande skrivningar (stabilt och mest kompatibelt)."
+
+#
+#~ msgid "Select movie"
+#~ msgstr "Välj film"
+
+#~ msgid "Synchronous"
+#~ msgstr "Synkron"
 
 #, python-format
 #~ msgid "%d minutes"

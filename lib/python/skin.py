@@ -1,6 +1,7 @@
 from glob import glob
 from os import listdir, unlink
-from os.path import dirname, getmtime, isfile, join as pathjoin, splitext
+from os.path import dirname, getmtime, isfile, join, splitext
+from re import fullmatch
 from traceback import print_exc
 from xml.etree.ElementTree import Element, ElementTree, fromstring
 
@@ -128,6 +129,7 @@ def InitSkins():
 	# Add the subtitle skin.
 	loadSkin(SUBTITLE_SKIN, scope=SCOPE_GUISKIN, desktop=getDesktop(GUI_SKIN_ID), screenID=GUI_SKIN_ID)
 	# Add the main GUI skin.
+	currentPrimarySkin = None
 	result = []
 	for skin, name in [(config.skin.primary_skin.value, "current"), (DEFAULT_SKIN, "default")]:
 		if skin in result:  # Don't try to add a skin that has already failed.
@@ -151,11 +153,11 @@ def InitSkins():
 		result.append(skin)
 	# Add the activated optional skin parts.
 	if currentPrimarySkin is not None:
-		partsDir = resolveFilename(SCOPE_GUISKIN, pathjoin(dirname(currentPrimarySkin), "mySkin", ""))
+		partsDir = resolveFilename(SCOPE_GUISKIN, join(dirname(currentPrimarySkin), "mySkin", ""))
 		if pathExists(partsDir) and currentPrimarySkin != DEFAULT_SKIN:
 			for file in sorted(listdir(partsDir)):
 				if file.startswith("skin_") and file.endswith(".xml"):
-					partsFile = pathjoin(partsDir, file)
+					partsFile = join(partsDir, file)
 					if not loadSkin(partsFile, scope=SCOPE_GUISKIN, desktop=getDesktop(GUI_SKIN_ID), screenID=GUI_SKIN_ID):
 						print(f"[Skin] Error: Failed to load modular skin file '{partsFile}'!")
 	# Add an optional skin related user skin "user_skin_<SkinName>.xml".  If there is
@@ -301,10 +303,11 @@ def loadSkinTemplates(skinTemplatesFileNames):
 def reloadSkinTemplates(clear=False):
 	if clear:
 		componentTemplates.clear()
-	skinTemplatesFileName = resolveFilename(SCOPE_GUISKIN, pathjoin(dirname(currentPrimarySkin), "skinTemplates.xml"))
 	skinTemplatesFileNames = []
-	if isfile(skinTemplatesFileName):
-		skinTemplatesFileNames.append(skinTemplatesFileName)
+	if currentPrimarySkin is not None:
+		skinTemplatesFileName = resolveFilename(SCOPE_GUISKIN, join(dirname(currentPrimarySkin), "skinTemplates.xml"))
+		if isfile(skinTemplatesFileName):
+			skinTemplatesFileNames.append(skinTemplatesFileName)
 	skinTemplatesFileName = resolveFilename(SCOPE_GUISKIN, "skinUserTemplates.xml")
 	if isfile(skinTemplatesFileName):
 		skinTemplatesFileNames.append(skinTemplatesFileName)
@@ -674,10 +677,13 @@ def parseOrientation(value):
 		"orRightToLeft": 0x01,
 		"orVertical": 0x10,
 		"orTopToBottom": 0x10,
-		"orBottomToTop": 0x11
+		"orBottomToTop": 0x11,
+		"orCircular": 0x20,
+		"orClockwise": 0x20,
+		"orCounterClockwise": 0x21
 	}
 	value = parseOptions(options, "orientation", value, 0x00)
-	return (value & 0x10, value & 0x01)  # (orHorizontal / orVertical, not swapped / swapped).
+	return (value & 0x30, value & 0x01)  # (orHorizontal / orVertical / orCircular, not swapped / swapped).
 
 
 # Convert a parameter string into a value based on string triggers.  The type
@@ -1320,6 +1326,9 @@ class AttributeParser:
 	def scrollbarBorderColor(self, value):
 		self.guiObject.setScrollbarBorderColor(parseColor(value, 0x00FFFFFF))
 
+	def ringWidth(self, value):  # Used by eSlider with orientation="orCircular".
+		self.guiObject.setRingWidth(self.applyVerticalScale(value))
+
 	def scrollbarBorderWidth(self, value):
 		self.guiObject.setScrollbarBorderWidth(self.applyHorizontalScale(value))
 
@@ -1703,6 +1712,19 @@ def loadSingleSkinData(desktop, screenID, domSkin, pathSkin, scope=SCOPE_GUISKIN
 						style.setPixmap(eWindowStyleSkinned.__dict__[bsName], eWindowStyleSkinned.__dict__[bpName], png)
 					except Exception as err:
 						skinError(f"Unknown style borderset name '{bpName}' ({err})")
+			for borderColor in borderset.findall("color"):  # A solid color border wins over a pixmap at the same position.
+				bpName = borderColor.attrib.get("pos")
+				thickness = parseInteger(borderColor.attrib.get("thickness", "0"))
+				if not bpName or thickness <= 0:
+					continue
+				colorValue = borderColor.attrib.get("color", "").strip()
+				if not colorValue or (colorValue not in colors and not fullmatch(r"#(?:[0-9a-fA-F]{2})?[0-9a-fA-F]{6}", colorValue)):
+					skinError(f"Invalid border color '{colorValue}' for '{bpName}', keeping the existing border")
+					continue
+				try:
+					style.setBorderColor(eWindowStyleSkinned.__dict__[bsName], eWindowStyleSkinned.__dict__[bpName], parseColor(colorValue), thickness)
+				except Exception as err:
+					skinError(f"Unknown style borderset name '{bpName}' ({err})")
 		for color in tag.findall("color"):
 			name = color.attrib.get("name")
 			name = colorNameConversions.get(name, name)

@@ -132,11 +132,11 @@ class DateTimes:
 			self.dateNoDayShortMonth = date.layout.value.replace("%A+", "").replace("%d", date.dateFormat.value).replace("%m", "%b").replace("=", firstSeparator).replace("#", secondSeparator)
 			self.dateNoDayShortMonthNoYear = date.layout.value.replace("%A+", "").replace("%d", date.dateFormat.value).replace("%m", "%b").replace("#%Y", "").replace("%Y=", "").replace("=", firstSeparator).replace("#", secondSeparator)
 			self.dateNoYear = date.layout.value.replace("%A", date.dayFormat.value).replace("+", daySeparator).replace("%d", date.dateFormat.value).replace("%m", date.monthFormat.value).replace("#%Y", "").replace("%Y=", "").replace("=", firstSeparator).replace("#", secondSeparator)
-			daySeparator = date.daySeparator.value.replace("_", " ")
-			self.dateShortDay = date.layout.value.replace("%A", "%a").replace("+", daySeparator).replace("%d", date.dateFormat.value).replace("%m", date.monthFormat.value).replace("=", firstSeparator).replace("#", secondSeparator)
-			self.dateShortDayNoMonthNoYear = f"%a{daySeparator}{config.usage.date.dateFormat.value}"
-			self.dateShortDayShortMonth = date.layout.value.replace("%A", "%a").replace("+", daySeparator).replace("%d", date.dateFormat.value).replace("%m", "%b").replace("=", firstSeparator).replace("#", secondSeparator)
-			self.dateShortDayShortMonthNoYear = date.layout.value.replace("%A", "%a").replace("+", daySeparator).replace("%d", date.dateFormat.value).replace("%m", "%b").replace("#%Y", "").replace("%Y=", "").replace("=", firstSeparator).replace("#", secondSeparator)
+			shortDay = f"%a{daySeparator}" if date.dayFormat.value else ""
+			self.dateShortDay = date.layout.value.replace("%A+", shortDay).replace("%d", date.dateFormat.value).replace("%m", date.monthFormat.value).replace("=", firstSeparator).replace("#", secondSeparator)
+			self.dateShortDayNoMonthNoYear = f"{shortDay}{config.usage.date.dateFormat.value}"
+			self.dateShortDayShortMonth = date.layout.value.replace("%A+", shortDay).replace("%d", date.dateFormat.value).replace("%m", "%b").replace("=", firstSeparator).replace("#", secondSeparator)
+			self.dateShortDayShortMonthNoYear = date.layout.value.replace("%A+", shortDay).replace("%d", date.dateFormat.value).replace("%m", "%b").replace("#%Y", "").replace("%Y=", "").replace("=", firstSeparator).replace("#", secondSeparator)
 			timeSeparator = date.timeSeparator.value.replace("_", " ")
 		else:
 			defaults = self.DEFAULTS.get(config.misc.locale.value, self.DEFAULTS_US)

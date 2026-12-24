@@ -18,8 +18,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: OpenATV Enigma2\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-27 22:08+0000\n"
-"PO-Revision-Date: 2026-11-28 17:21+0000\n"
+"POT-Creation-Date: 2026-12-21 11:43+0000\n"
+"PO-Revision-Date: 2026-12-21 01:27+0000\n"
 "Last-Translator: mcilo <mcilo@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Turkish <https://hosted.weblate.org/projects/openatv/enigma2-7-0-po/tr/>\n"
 "Language: tr\n"
@@ -27,7 +27,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
-"X-Generator: Weblate 2026.12.dev0\n"
+"X-Generator: Weblate 2027.1.0.dev0\n"
 "X-Poedit-SourceCharset: UTF-8\n"
 "X-Poedit-Bookmarks: 2450,-1,-1,-1,-1,-1,-1,-1,-1,-1\n"
 
@@ -118,6 +118,12 @@ msgid "# = Reboot required if this item is changed."
 msgstr "# = Bu öğe değiştirilirse yeniden başlatma gerekir."
 
 #, python-format
+msgid "%(count)d of %(total)d selected movies is being recorded."
+msgid_plural "%(count)d of %(total)d selected movies are being recorded."
+msgstr[0] ""
+
+#. TRANSLATORS: Virtual folder title, %(title)s is the folder name and %(count)d the number of movies.
+#, python-format
 msgid "%(title)s (%(count)d)"
 msgstr "%(title)s (%(count)d)"
 
@@ -142,14 +148,17 @@ msgid "%.2f Second"
 msgid_plural "%.2f Seconds"
 msgstr[0] "%.2f Saniye"
 
+#. TRANSLATORS: Short date, the numbers are day and month.
 #, python-format
 msgid "%02d.%02d."
 msgstr "%02d.%02d."
 
+#. TRANSLATORS: Date, the numbers are day, month and year.
 #, python-format
 msgid "%02d.%02d.%d"
 msgstr "%02d.%02d.%d"
 
+#. TRANSLATORS: Time, the numbers are hours and minutes.
 #, python-format
 msgid "%02d:%02d"
 msgstr "%02d:%02d"
@@ -177,12 +186,14 @@ msgstr "%A %d %B"
 msgid "%H:%M"
 msgstr "%H:%M"
 
+#. TRANSLATORS: This is a strftime date format, translate it to the local date order.
 msgid "%Y-%m-%d"
 msgstr "%Y-%m-%d"
 
 msgid "%a"
 msgstr "%a"
 
+#. TRANSLATORS: This is a strftime format: short weekday and day of the month.
 msgid "%a %d"
 msgstr "%a %d"
 
@@ -192,6 +203,7 @@ msgstr "%a %d %B"
 msgid "%a %d %b"
 msgstr "%a %d %b"
 
+#. TRANSLATORS: Margin before, event duration and margin after the event in minutes.
 #, python-format
 msgid "%d + %d + %d Minute"
 msgid_plural "%d + %d + %d Minutes"
@@ -317,17 +329,20 @@ msgstr "%d kB"
 msgid "%d min"
 msgstr "%d dak"
 
+#. TRANSLATORS: %d is the number of minutes recorded so far of a running recording.
 #, python-format
 msgid "%d min recorded"
 msgstr "%d dk. kaydedildi"
 
 #, python-format
-msgid "%d movies"
-msgstr "%d film"
+msgid "%d movie"
+msgid_plural "%d movies"
+msgstr[0] ""
 
 #, python-format
-msgid "%d movies selected"
-msgstr "%d film seçildi"
+msgid "%d movie selected"
+msgid_plural "%d movies selected"
+msgstr[0] "%d film seçildi"
 
 #
 #, python-format
@@ -339,6 +354,7 @@ msgid "%d network found."
 msgid_plural "%d networks found."
 msgstr[0] "%d ağ (lar) bulundu."
 
+#. TRANSLATORS: %d is the number of new recordings in the folder, shown in the folder row.
 #, python-format
 msgid "%d new"
 msgstr "%d yeni"
@@ -454,6 +470,11 @@ msgid "%d times"
 msgstr "%d kez"
 
 #, python-format
+msgid "%d unchanged or incomplete entry was skipped."
+msgid_plural "%d unchanged or incomplete entries were skipped."
+msgstr[0] ""
+
+#, python-format
 msgid "%d.%03d GB"
 msgstr "%d.%03d GB"
 
@@ -463,6 +484,7 @@ msgstr "%d.%B %Y"
 msgid "%e/%m, %-H:%M"
 msgstr "%e/%m, %-H:%M"
 
+#. TRANSLATORS: Short date of the past week, %s is the weekday followed by day and month numbers.
 #, python-format
 msgid "%s %02d.%02d."
 msgstr "%s %02d.%02d."
@@ -488,6 +510,7 @@ msgstr "%s %s kızılötesi fare"
 msgid "%s %s remote control (native)"
 msgstr "%s %s uzaktan kumanda (yerel)"
 
+#. TRANSLATORS: File size, the first %s is the number and the second %s the unit prefix such as "M" or "G".
 #, python-format
 msgid "%s %sB"
 msgstr "%s %sB"
@@ -499,6 +522,10 @@ msgstr "%s (önbelleğe alınmış)"
 #, python-format
 msgid "%s (motor)"
 msgstr "%s (motorlu)"
+
+#, python-format
+msgid "%s (second attempt)"
+msgstr "%s (ikinci deneme)"
 
 #, python-format
 msgid "%s - Setup"
@@ -577,6 +604,7 @@ msgstr "%s şu anda durdurulmuş veya erişilemez durumda. Başlatmak için YEŞ
 msgid "%s is no longer used. Should it be deleted?"
 msgstr "%s isimli uydu, yapılandırma değişikliğinden sonra artık kullanılmıyor. Silinmeli mi?"
 
+#. TRANSLATORS: %s is the name of a remote control button, "long" means a long key press.
 #, python-format
 msgid "%s long"
 msgstr "%s uzun"
@@ -597,6 +625,7 @@ msgid "%s webif disabled"
 msgstr "%s webif devre dışı bırakıldı"
 
 #
+#. TRANSLATORS: %s is an optional "+" sign and %d the minutes left of the event.
 #, python-format
 msgid "%s%d min"
 msgstr "%s%d dak"
@@ -610,6 +639,7 @@ msgstr "%s%s(Varsayılan: %s)"
 msgid "%s. (Lowest)"
 msgstr "%s. (En düşük)"
 
+#. TRANSLATORS: Position in the playlist, number of entries and the movie name.
 #, python-format
 msgid "%s/%s: %s"
 msgstr "%s/%s: %s"
@@ -991,6 +1021,13 @@ msgstr "Tamamlanmış bir görev, %s %s alıcınızı bekleme moduna almak istiy
 msgid "A completed task wants to shut down your %s %s. Shutdown now?"
 msgstr "Tamamlanmış bir görev, %s %s alıcınızı kapatmak istiyor. Şimdi kapatılsın mı?"
 
+msgid "A control word arrived too late, playback cannot be delayed further"
+msgstr "Bir kontrol sözcüğü çok geç ulaştı; oynatma daha fazla geciktirilemez"
+
+msgid "A control word arrived too late, playback is now delayed further"
+msgstr "Bir kontrol sözcüğü çok geç ulaştı; bu nedenle oynatma süreci daha da gecikti"
+
+#. TRANSLATORS: The first %s is the word "not" or empty and the second %s the crash log folder.
 #, python-format
 msgid "A crash log was %s created in '%s'"
 msgstr "'%s' içinde %s hata günlüğü oluşturuldu"
@@ -1707,9 +1744,6 @@ msgstr "Yaş derecelendirmesi"
 msgid "Aggregate data only"
 msgstr "Yalnızca toplu veriler"
 
-msgid "Aggressive"
-msgstr "Agresif"
-
 msgid "Akan"
 msgstr "Akan"
 
@@ -1854,7 +1888,7 @@ msgstr "%s %s alıcınızın EPG verilerini düzenli olarak kaydetmesine olanak 
 msgid "Allows the TV remote to be used to control the receiver."
 msgstr "TV kumandasının alıcıyı kontrol etmek için kullanılmasını sağlar."
 
-msgid "Allows you to adjust the amount of time the resolution information display on screen."
+msgid "Allows you to adjust how long the resolution information is displayed on screen."
 msgstr "Ekran üzerinde çözünürlük bilgisinin görüntülenme süresini ayarlamanıza olanak tanır."
 
 msgid "Allows you to enable the GStreamer debug log. They contain very detailed information of everything the GStreamer system does."
@@ -2057,9 +2091,11 @@ msgstr "Herhangi bir kayıt"
 msgid "Aperture F number"
 msgstr "Diyafram F numarası"
 
+#. TRANSLATORS: %(action)s is the name of the menu action and %(count)d the number of selected movies.
 #, python-format
-msgid "Apply '%(action)s' to %(count)d selected movies?"
-msgstr "Seçilen %(count)d filme '%(action)s' uygulansın mı?"
+msgid "Apply '%(action)s' to %(count)d selected movie?"
+msgid_plural "Apply '%(action)s' to %(count)d selected movies?"
+msgstr[0] ""
 
 msgid "Apply any changes to the active locale/language and exit"
 msgstr "Etkin yerel ayara/dile tüm değişiklikleri uygulayın ve çıkın"
@@ -2107,6 +2143,7 @@ msgstr "Tüm kesimleri ve işaretleri silmek istediğinize emin misiniz?"
 msgid "Are you sure to purge all deleted user bouquets?"
 msgstr "Silinen tüm kullanıcı buketlerini tamamen kaldırmak istediğinizden emin misiniz?"
 
+#. TRANSLATORS: Orbital position of the satellite, for example 19.2°E.
 #, python-format
 msgid "Are you sure to remove all %d.%d%s%s services?"
 msgstr "Tüm %d.%d%s%s kanallarını kaldırmak istediğinizden emin misiniz?"
@@ -2467,6 +2504,9 @@ msgstr "Otomatik Tarama"
 msgid "Automatic Service Searching"
 msgstr "Otomatik Kanal Arama"
 
+msgid "Automatic frequency correction"
+msgstr "Otomatik frekans düzeltme"
+
 msgid "Automatic gain"
 msgstr "Otomatik kazanım"
 
@@ -2575,9 +2615,8 @@ msgstr "MAVİ tuş: MAVİ/MAVİ uzun"
 msgid "BSSID"
 msgstr "BSSID"
 
-#
-msgid "Back"
-msgstr "Geri"
+msgid "Back / Clear movie selection"
+msgstr "Geri / Film seçimini temizle"
 
 msgid "Back USB"
 msgstr "Arka USB"
@@ -2742,7 +2781,7 @@ msgstr "Baskca"
 msgid "Battery"
 msgstr "Pil"
 
-msgid "Before changing these settings try to disable any overscan settings on th TV / display screen. To calibrate the On-Screen-Display (OSD) adjust the position and size values until the red box is *just* visible and touches the edges of the screen."
+msgid "Before changing these settings try to disable any overscan settings on the TV / display screen. To calibrate the On-Screen-Display (OSD) adjust the position and size values until the red box is *just* visible and touches the edges of the screen."
 msgstr "Bu ayarları değiştirmeden önce TV / görüntü ekranındaki aşırı tarama ayarlarını devre dışı bırakmayı deneyin. Ekran Görüntüsünü (OSD) kalibre etmek için, kırmızı kutu *tam* görünür olana ve ekranın kenarlarına değene kadar konum ve boyut değerlerini ayarlayın."
 
 #
@@ -2839,6 +2878,15 @@ msgstr "Kara liste"
 msgid "Blank screen"
 msgstr "Boş ekran"
 
+msgid "Blink the display while recording"
+msgstr ""
+
+msgid "Blink the entire front panel display during recordings. This does not affect the REC symbol or the clock separator."
+msgstr ""
+
+msgid "Blink the power LED while recording"
+msgstr "Kayıt sırasında güç LED'ini yanıp söndür"
+
 msgid "Blinking REC"
 msgstr "Yanıp sönen REC"
 
@@ -2894,6 +2942,7 @@ msgstr "Yer imi eklendi."
 msgid "Bookmark removed."
 msgstr "Yer imi kaldırıldı."
 
+#. TRANSLATORS: %s is the folder path of the bookmark.
 #, python-format
 msgid "Bookmark: %s"
 msgstr "Yer imi: %s"
@@ -3292,6 +3341,9 @@ msgstr "CPU hızı/çekirdekleri"
 msgid "CPU temperature"
 msgstr "CPU sıcaklığı"
 
+msgid "CW delay compensation"
+msgstr "CW gecikme telafisi"
+
 msgid "CaID: "
 msgstr "CaID: "
 
@@ -3481,7 +3533,7 @@ msgid "Cancel any changed tags and exit"
 msgstr "Değiştirilen etiketleri iptal edin ve çıkın"
 
 #
-msgid "Cancel any changes the active locale/language and exit all menus"
+msgid "Cancel any changes to the active locale/language and exit all menus"
 msgstr "Etkinleştirilmiş dil/yerel ayar değişikliklerini iptal edin ve tüm menülerden çıkın"
 
 msgid "Cancel any changes to the active locale/language and exit"
@@ -3710,6 +3762,9 @@ msgstr "Arayüzü değiştir"
 msgid "Change slots"
 msgstr "Slotları değiştir"
 
+msgid "Change sorting for all folders"
+msgstr ""
+
 #
 msgid "Change step size"
 msgstr "Adım boyutunu değiştir"
@@ -3726,6 +3781,10 @@ msgstr "Değiştirildi"
 #
 msgid "Channel"
 msgstr "Kanal"
+
+#, python-format
+msgid "Channel %d is not a valid channel!"
+msgstr "%d kanalı geçerli bir kanal değil!"
 
 msgid "Channel +/- button mode"
 msgstr "Kanal +/- tuş modu"
@@ -3856,9 +3915,6 @@ msgstr "Bölüm."
 msgid "Chapter"
 msgstr "Bölüm"
 
-msgid "Chapter markers and playback position"
-msgstr "Bölüm işaretleri ve oynatma konumu"
-
 #
 msgid "Character device"
 msgstr "Depolama Aygıtları"
@@ -3973,7 +4029,7 @@ msgid "Choice List Selection Actions"
 msgstr "Seçim Listesi Seçim İşlemleri"
 
 #, python-format
-msgid "Choice where to put \"%s\""
+msgid "Choose where to put \"%s\""
 msgstr "“%s” nin nereye koyulacağının seçimi"
 
 msgid "Choose Tuner"
@@ -4180,7 +4236,7 @@ msgstr "TV ekranını LCD'de göster"
 msgid "Close"
 msgstr "Kapat"
 
-msgid "Close CA device at programm end"
+msgid "Close CA device at program end"
 msgstr "Program sonunda CA cihazını kapatın"
 
 #
@@ -4403,9 +4459,11 @@ msgstr "Tam"
 msgid "Complete Backup"
 msgstr "Tam Yedekleme"
 
+#. TRANSLATORS: %(done)d is the number of finished movies and %(total)d the number of movies in the job.
 #, python-format
-msgid "Completed: %(done)d of %(total)d movies"
-msgstr "Tamamlandı: %(total)d filmden %(done)d tanesi"
+msgid "Completed: %(done)d of %(total)d movie"
+msgid_plural "Completed: %(done)d of %(total)d movies"
+msgstr[0] ""
 
 #
 msgid "Complex (allows mixing audio tracks and aspects)"
@@ -5146,6 +5204,9 @@ msgstr "Geçersiz kanal: %s yüzünden kayıt yapılamadı"
 msgid "Could not save configuration file %s!"
 msgstr "Yapılandırma dosyası %s kaydedilemedi!"
 
+msgid "Could not save the channel list. Check the free space in internal storage."
+msgstr "Kanal listesi kaydedilemedi. Dahili depolamadaki boş alanı kontrol edin."
+
 msgid ""
 "Could not verify the saved Wi-Fi network.\n"
 "\n"
@@ -5243,6 +5304,11 @@ msgstr "Çekirdek dökümü oluşturuluyor."
 
 msgid "Create missing EIT file"
 msgstr "Eksik EIT dosyasını oluştur"
+
+#, python-format
+msgid "Create missing EIT file for %d movie"
+msgid_plural "Create missing EIT files for %d movies"
+msgstr[0] ""
 
 msgid "Create missing EIT files"
 msgstr "Eksik EIT dosyalarını oluşturun"
@@ -5392,6 +5458,10 @@ msgstr "Çekirdek 0 ve 1'in geçerli CPU Frekansı: %s MHz"
 msgid "Current CPU Frequency other cores: %s MHz"
 msgstr "Diğer çekirdeklerin geçerli CPU frekansı: %s MHz"
 
+#, python-format
+msgid "Current CPU frequency: %s MHz"
+msgstr "Mevcut CPU frekansı: %s MHz"
+
 msgid "Current CPU speed"
 msgstr "Mevcut işlemci hızı"
 
@@ -5435,6 +5505,9 @@ msgstr "Geçerli dizin (%s)"
 
 msgid "Current folder and subfolders"
 msgstr "Mevcut klasör ve alt klasörler"
+
+msgid "Current image (/)"
+msgstr "Mevcut yazılım (/)"
 
 msgid "Current installed"
 msgstr "Geçerli kurulu"
@@ -5529,6 +5602,7 @@ msgstr "Enigma2 kişisel ayarlarını özelleştir"
 msgid "Cut"
 msgstr "Kes"
 
+#. TRANSLATORS: Number of a cut copy, %s is the three digit number from the filename (for example 001).
 #, python-format
 msgid "Cut %s"
 msgstr "%s kes"
@@ -5547,6 +5621,9 @@ msgstr "Kesim Listesi Editörü"
 
 msgid "Cutlist editor..."
 msgstr "Kesim Listesi editörü..."
+
+msgid "Cuts and the resume position are kept."
+msgstr ""
 
 msgid "Cyan"
 msgstr "Camgöbeği"
@@ -5650,6 +5727,9 @@ msgid ""
 msgstr ""
 "GÜNCELLEME SIRASINDA CİHAZINIZI KAPATMAYIN!\n"
 "Şimdi güncellemek ister misiniz?"
+
+msgid "DTS Digital Surround (DTS Core)"
+msgstr "DTS Dijital Surround (DTS Çekirdek)"
 
 msgid "DTS HD downmix"
 msgstr "DTS HD downmix"
@@ -5786,8 +5866,16 @@ msgid "Date/time input"
 msgstr "Tarih/saat girişi"
 
 #, python-format
+msgid "Date: %s   Author & Commit: %s"
+msgstr "Tarih: %s    Yazar ve İşleme: %s"
+
+#, python-format
 msgid "Date: %s   Author: %s"
 msgstr "Tarih: %s Yazar: %s"
+
+#, python-format
+msgid "Date: %s   Author: %s   Commit by: %s"
+msgstr "Tarih: %s   Yazar: %s   İşlemeyi yapan: %s"
 
 msgid "Day Date Month Year"
 msgstr "Gün Tarih Ay Yıl"
@@ -5847,14 +5935,8 @@ msgstr "Hata Ayıklama Günlükleri"
 msgid "Debug log time format *"
 msgstr "Hata ayıklama günlüğü zaman formatı *"
 
-msgid "Decoder release strategy"
-msgstr "Kod çözücü devre dışı bırakma stratejisi"
-
 msgid "Decoder start delay"
 msgstr "Kod çözücü başlatma gecikmesi"
-
-msgid "Decoder start timeout"
-msgstr "Kod çözücü başlatma zaman aşımı"
 
 #
 msgid "Decryption & Parental Control"
@@ -5868,7 +5950,7 @@ msgstr "Derin Bekleme"
 msgid "Default"
 msgstr "Varsayılan"
 
-msgid "Default  (keymap.xml)"
+msgid "Default (keymap.xml)"
 msgstr "Varsayılan (keymap.xml)"
 
 #
@@ -6069,6 +6151,9 @@ msgstr "Gecikme:"
 msgid "Delay: %s"
 msgstr "Gecikme: %s"
 
+msgid "Delays playback so that late descrambling keys (CWs) do not cause dropouts. 'Automatic' increases the delay when needed; a fixed value sets the starting point. Applies from the next channel change."
+msgstr "Geç gelen şifre çözme anahtarlarının (CW'ler) sinyal kesintilerine yol açmaması için oynatmayı geciktirir. “Otomatik” seçeneği gerektiğinde gecikmeyi artırır; sabit bir değer ise başlangıç noktasını belirler. Bir sonraki kanal değişikliğinden itibaren geçerlidir."
+
 #
 msgid "Delete"
 msgstr "Sil"
@@ -6176,6 +6261,12 @@ msgstr "Günlüğü sil"
 
 msgid "Delete only highlighted file"
 msgstr "Yalnızca vurgulanan dosyayı sil"
+
+msgid "Delete only movies not being recorded"
+msgstr "Yalnızca kaydedilmekte olmayan filmleri sil"
+
+msgid "Delete permanently"
+msgstr ""
 
 #
 msgid "Delete play list entry"
@@ -6313,8 +6404,11 @@ msgid "Deselect only highlighted file"
 msgstr "Yalnızca vurgulanan dosyanın seçimini kaldır"
 
 #, python-format
-msgid "Deselected packages usually occur because those packaged are incompatible with existing packages. While this is mostly harmless it is possible that your %s %s may experience issues."
+msgid "Deselected packages usually occur because those packages are incompatible with existing packages. While this is mostly harmless it is possible that your %s %s may experience issues."
 msgstr "Seçimi kaldırılan paketler genellikle mevcut paketlerle uyumsuz oldukları için oluşur. Bu durum çoğunlukla zararsız olsa da, %s %s alıcınızda sorunlar yaşanması mümkündür."
+
+msgid "Design"
+msgstr ""
 
 msgid "Destination of fallback remote receiver for ATSC"
 msgstr "ATSC için yedek uzak alıcının hedefi"
@@ -6369,6 +6463,9 @@ msgstr "Cihaz ismi:"
 
 msgid "Device number"
 msgstr "Cihaz numarası"
+
+msgid "Device tree"
+msgstr "Aygıt ağacı"
 
 #, python-format
 msgid "Device: %s"
@@ -7270,8 +7367,9 @@ msgid "Edit play queue"
 msgstr "Çalma sırasını düzenle"
 
 #, python-format
-msgid "Edit play queue (%d movies)"
-msgstr "Oynatma sırasını düzenle (%d film)"
+msgid "Edit play queue (%d movie)"
+msgid_plural "Edit play queue (%d movies)"
+msgstr[0] ""
 
 msgid "Edit recording information"
 msgstr "Kayıt bilgilerini düzenle"
@@ -7509,6 +7607,9 @@ msgstr "Otomatik paylaşımları etkinleştir"
 msgid "Enable autorefresh templates."
 msgstr "Şablonların otomatik yenilenmesini etkinleştirin."
 
+msgid "Enable blinking of the power LED during recordings."
+msgstr "Kayıtlar sırasında güç LED'inin yanıp sönmesini etkinleştirin."
+
 msgid "Enable blinking rec symbol on the LCD Display in Standby."
 msgstr "Bekleme modunda LCD ekranda yanıp sönen REC simgesini etkinleştirin."
 
@@ -7544,6 +7645,9 @@ msgstr "Hata ayıklama günlüğünü etkinleştir *"
 
 msgid "Enable digital downmix"
 msgstr "Dijital downmix'i etkinleştir"
+
+msgid "Enable dmxcsa"
+msgstr "dmxcsa'yı etkinleştir"
 
 msgid "Enable extended cut file support"
 msgstr "Genişletilmiş kesim dosyası desteğini etkinleştirin"
@@ -8003,58 +8107,72 @@ msgstr "Erotik"
 msgid "Error"
 msgstr "Hata"
 
+#. TRANSLATORS: %d is the system error number and %s the system error text.
 #, python-format
 msgid "Error %d: %s"
 msgstr "Hata %d: %s"
 
+#. TRANSLATORS: The first placeholder is the system error number and the last one the system error text.
 #, python-format
 msgid "Error %d: File '%s' cannot be opened!  (%s)"
 msgstr "Hata %d: Dosya '%s' açılamıyor!  (%s)"
 
+#. TRANSLATORS: The first placeholder is the system error number and the last one the system error text.
 #, python-format
 msgid "Error %d: Log file '%s' not deleted!  (%s)"
 msgstr "Hata %d: '%s' günlük dosyası silinemedi! (%s)"
 
+#. TRANSLATORS: The first placeholder is the system error number and the last one the system error text.
 #, python-format
 msgid "Error %d: System information file '%s' can't be read!  (%s)"
 msgstr "Hata %d: Sistem bilgi dosyası '%s' okunamıyor!  (%s)"
 
+#. TRANSLATORS: The first placeholder is the system error number and the last one the system error text.
 #, python-format
 msgid "Error %d: Unable to change password!  (%s)"
 msgstr "Hata %d: Şifre değiştirilemiyor! (%s)"
 
+#. TRANSLATORS: The first placeholder is the system error number and the last one the system error text.
 #, python-format
 msgid "Error %d: Unable to check space!  (%s)"
 msgstr "Hata %d: Alan kontrol edilemiyor!  (%s)"
 
+#. TRANSLATORS: The first placeholder is the system error number and the last one the system error text.
 #, python-format
 msgid "Error %d: Unable to create directory '%s'!  (%s)"
 msgstr "Hata %d: '%s' dizini oluşturulamıyor! (%s)"
 
+#. TRANSLATORS: The first placeholder is the system error number and the last one the system error text.
 #, python-format
 msgid "Error %d: Unable to create package directory '%s'!  (%s)"
 msgstr "Hata %d: Paket dizini oluşturulamıyor '%s'!  (%s)"
 
+#. TRANSLATORS: The first placeholder is the system error number and the last one the system error text.
 #, python-format
 msgid "Error %d: Unable to delete downloaded image '%s'!  (%s)"
 msgstr "Hata %d: İndirilen yazılım '%s' silinemiyor! (%s)"
 
+#. TRANSLATORS: The first placeholder is the system error number and the last one the system error text.
 #, python-format
 msgid "Error %d: Unable to link '%s' as '%s'!  (%s)"
 msgstr "Hata %d: '%s', '%s' olarak bağlanamıyor! (%s)"
 
+#. TRANSLATORS: The first placeholder is the system error number and the last one the system error text.
 #, python-format
 msgid "Error %d: Unable to read '%s'!  (%s)"
 msgstr "Hata %d: '%s' okunamıyor!  (%s)"
 
+#. TRANSLATORS: The first placeholder is the system error number and the last one the system error text.
 #, python-format
 msgid "Error %d: Unable to rename directory/file '%s' to '%s'!  (%s)"
 msgstr "Hata %d: '%s' dizini/dosyası '%s' olarak yeniden adlandırılamıyor! (%s)"
 
+#. TRANSLATORS: The first placeholder is the system error number and the last one the system error text.
 #, python-format
 msgid "Error %d: Unable to rename related file '%s' to '%s'!  (%s)"
 msgstr "Hata %d: İlgili '%s' dosyası '%s' olarak yeniden adlandırılamıyor! (%s)"
 
+#. TRANSLATORS: The first placeholder is the system error number and the last one the system error text.
 #, python-format
 msgid "Error %d: Unable to set access mode on '%s'!  (%s)"
 msgstr "Hata %d: '%s' üzerinde erişim modu ayarlanamıyor! (%s)"
@@ -8063,10 +8181,12 @@ msgstr "Hata %d: '%s' üzerinde erişim modu ayarlanamıyor! (%s)"
 msgid "Error %d: Unable to start 'passwd' command!"
 msgstr "Hata %d: 'passwd' komutu başlatılamıyor!"
 
+#. TRANSLATORS: The first placeholder is the system error number and the last one the system error text.
 #, python-format
 msgid "Error %s: Unable to get information for '%s'!  (%s)"
 msgstr "Hata %s: '%s' için bilgi alınamıyor! (%s)"
 
+#. TRANSLATORS: The first placeholder is the system error number and the last one the system error text.
 #, python-format
 msgid "Error %s: Unable to retrieve the '%s' file!  (%s)"
 msgstr "Hata %s: '%s' dosyası alınamıyor!  (%s)"
@@ -8272,7 +8392,7 @@ msgstr "Hata: '%s' yazarken bir sorun oluştu!"
 msgid "Error: There was an issue in the reset of the feeds! Please reboot the %s %s and check the file system for any errors before trying this command again."
 msgstr "Hata: Kaynakların sıfırlanmasında bir sorun oluştu! Lütfen %s %s cihazını yeniden başlatın ve bu komutu tekrar denemeden önce dosya sisteminde herhangi bir hata olup olmadığını kontrol edin."
 
-msgid "Error: Unable to check existing mounts so the HDD replacement has not be changed!"
+msgid "Error: Unable to check existing mounts so the HDD replacement has not been changed!"
 msgstr "Hata: Mevcut bağlantılar kontrol edilemediğinden, HDD değişimi gerçekleştirilemedi!"
 
 msgid "Error: Unable to create the additional STARTUP files!"
@@ -8284,7 +8404,7 @@ msgstr "Hata: Yeni üretici STARTUP dosyaları oluşturulamadı!"
 msgid "Error: Unable to create the required directories on the target device (e.g. USB stick or hard disk)! Please verify device and try again."
 msgstr "Hata: Hedef cihazda (örneğin USB bellek veya sabit disk) gerekli dizinler oluşturulamadı! Lütfen cihazı doğrulayın ve tekrar deneyin."
 
-msgid "Error: Unable to read the UUID of the new MultiBoot partition so the STARTUP files has not been changed!"
+msgid "Error: Unable to read the UUID of the new MultiBoot partition so the STARTUP files have not been changed!"
 msgstr "Hata: Yeni MultiBoot bölümünün UUID'si okunamıyor. STARTUP dosyalarında herhangi bir değişiklik yapılmamıştır!"
 
 #, python-format
@@ -8444,6 +8564,9 @@ msgstr "File Commander'dan Çık"
 #
 msgid "Exit Movie Selection"
 msgstr "Film Seçiminden Çık"
+
+msgid "Exit Movie Selection / Clear movie selection"
+msgstr "Film Seçiminden Çık / Film seçimini temizle"
 
 #
 msgid "Exit Quad Channel Selection"
@@ -8740,6 +8863,10 @@ msgstr "Aile"
 #, python-format
 msgid "Fan %d"
 msgstr "Fan %d"
+
+#, python-format
+msgid "Fan: %s"
+msgstr "Fan: %s"
 
 msgid "Fantasy"
 msgstr "Fantezi"
@@ -9174,6 +9301,12 @@ msgstr "Klasör sıralama"
 
 msgid "Folders"
 msgstr "Klasörler"
+
+msgid "Folders and bookmarks"
+msgstr ""
+
+msgid "Folders and collections"
+msgstr ""
 
 msgid "Folders first"
 msgstr "Önce klasörler"
@@ -9772,6 +9905,9 @@ msgstr "HDMI HDR Türü"
 msgid "HDMI Recording Settings"
 msgstr "HDMI Kayıt Ayarları"
 
+msgid "HDMI audio output"
+msgstr "HDMI ses çıkışı"
+
 msgid "HDMI color depth"
 msgstr "HDMI Renk Derinliği"
 
@@ -10161,9 +10297,6 @@ msgstr "Saatler Dakikalar"
 
 msgid "Hours Minutes Seconds"
 msgstr "Saatler Dakikalar Saniyeler"
-
-msgid "How to release the hardware decoder when switching to software descrambling. 'Quick' releases immediately (faster zapping). 'Normal' performs a clean shutdown first (more stable on some boxes). 'Aggressive' performs a full descrambler reset between encrypted channels."
-msgstr "Yazılım tabanlı şifre çözmeye geçildiğinde donanım kod çözücüsünün nasıl devre dışı bırakılacağı aşağıda açıklanmıştır. 'Hızlı' seçeneği anında devre dışı bırakır (daha hızlı kanal değiştirme). 'Normal' seçeneği önce temiz bir kapatma işlemi gerçekleştirir (bazı cihazlarda daha kararlı). 'Agresif' seçeneği ise şifreli kanallar arasında tam bir şifre çözücü sıfırlaması yapar."
 
 msgid "Http(s) stream start delay"
 msgstr "Http(s) akışı başlatma gecikmesi"
@@ -10894,6 +11027,9 @@ msgstr "Yalnızca dahili disk"
 msgid "Internal flash"
 msgstr "Dahili flaş"
 
+msgid "Internal flash allows up to 8,000 files and 10 MiB per picon package. Select a disk or SD card in Plugin Browser settings for larger packages."
+msgstr "Dahili flaş, pikon paketi başına 8.000'e kadar dosyaya ve 10 MiB'ye kadar izin verir. Daha büyük paketler için Eklenti Tarayıcı ayarlarında bir disk veya SD kart seçin."
+
 msgid "Internal flash only allows small picon packages."
 msgstr "Dahili bellek, yalnızca küçük pikon paketlerine izin verir."
 
@@ -11462,6 +11598,12 @@ msgstr "Letonca"
 msgid "Layout And Fonts"
 msgstr "Düzen ve Yazı Tipleri"
 
+msgid "Learn the USB tuner's frequency offset from a stable DAB+ signal and apply it the next time the tuner starts. Disable this to use a manual offset."
+msgstr "USB tunerin frekans sapmasını kararlı bir DAB+ sinyalinden öğrenin ve tuner bir sonraki kez başlatıldığında bu değeri uygulayın. Manuel bir sapma değeri kullanmak için bu özelliği devre dışı bırakın."
+
+msgid "Learned frequency correction"
+msgstr "Öğrenilmiş frekans düzeltmesi"
+
 msgid "Leave"
 msgstr "Ayrılmak"
 
@@ -11660,8 +11802,8 @@ msgstr "Depolama Cihazlarının Listesi"
 msgid "List of storage devices"
 msgstr "Depolama cihazları listesi"
 
-msgid "List or grid style"
-msgstr "Liste veya ızgara stili"
+msgid "List or grid style for this list"
+msgstr ""
 
 msgid "List style"
 msgstr "Liste stili"
@@ -11983,8 +12125,12 @@ msgid "Maintain your multi boot device."
 msgstr "Çoklu önyükleme cihazınızın bakımını yapın."
 
 #, python-format
-msgid "Maintenance scan finished: %d candidates. Review them from Movie maintenance in the context menu."
-msgstr "Bakım taraması tamamlandı: %d aday bulundu. Bunları, içerik menüsündeki \"Film bakımı\" bölümünden inceleyebilirsiniz."
+msgid "Maintenance scan finished: %d candidate. Review it from Movie maintenance in the context menu."
+msgid_plural "Maintenance scan finished: %d candidates. Review them from Movie maintenance in the context menu."
+msgstr[0] ""
+
+msgid "Maintenance scan finished: no candidates found."
+msgstr ""
 
 msgid "Make"
 msgstr "Yap"
@@ -12051,10 +12197,12 @@ msgstr "Dizinleri ve dosyaları yönetin ve keşfedin."
 msgid "Manage network mounts"
 msgstr "Ağ bağlantılarını yönet"
 
+#. TRANSLATORS: %s is the package type, for example "plugin".
 #, python-format
 msgid "Manage the highlighted %s"
 msgstr "Vurgulananları yönet %s"
 
+#. TRANSLATORS: %s is the singular and the second %s the plural of the package type, for example "plugin" and "plugins".
 #, python-format
 msgid "Manage the highlighted %s / list of %s"
 msgstr "Vurgulanan %s / %s listesi yönetimi"
@@ -12130,20 +12278,17 @@ msgstr "Filmi işaretle / işaretini kaldır"
 msgid "Mark As Dedicated 3D Service"
 msgstr "Özel 3D Kanalı Olarak İşaretle"
 
-msgid "Mark as unwatched"
-msgstr "İzlenmemiş olarak işaretle"
+msgid "Mark as unwatched and reset position"
+msgstr ""
 
 msgid "Mark as watched"
 msgstr "İzlendi olarak işaretle"
 
+msgid "Mark movie"
+msgstr ""
+
 msgid "Mark new recordings"
 msgstr "Yeni kayıtları işaretle"
-
-msgid "Mark selected movies as unwatched"
-msgstr "Filmleri izlenmemiş olarak işaretle"
-
-msgid "Mark selected movies as watched"
-msgstr "Filmleri izlendi olarak işaretle"
 
 msgid "Mark unwatched recordings from the last 24 hours or since the previous visit. Returning from playback keeps the same visit."
 msgstr "Son 24 saat içinde veya bir önceki ziyaretten bu yana gerçekleşen, henüz izlenmemiş kayıtları işaretleyin. Kayıt oynatımından geri dönüldüğünde, aynı ziyaret süreci devam eder."
@@ -12192,6 +12337,9 @@ msgstr "Maxdown -"
 msgid "Maxdown: "
 msgstr "Maxdown: "
 
+msgid "Maximum CPU frequency"
+msgstr "Maksimum CPU frekansı"
+
 #, python-format
 msgid "Maximum minutes to jump %d!"
 msgstr "%d atlamak için maksimum dakika!"
@@ -12204,9 +12352,6 @@ msgstr "EPG için maksimum gün sayısı"
 
 msgid "Maximum space used (MB)"
 msgstr "Kullanılan maksimum alan (MB)"
-
-msgid "Maximum time to wait for the first descrambling key (CW) before starting the decoder. 'Disabled' starts the decoder immediately without waiting."
-msgstr "Kod çözücüyü başlatmadan önce ilk şifre çözme anahtarı (CW) için beklenecek maksimum süre. 'Devre dışı' seçeneği kod çözücüyü beklemeden hemen başlatır."
 
 msgid "Mayotte"
 msgstr "Mayotte"
@@ -12372,6 +12517,9 @@ msgstr "MiniTV ve PiP"
 
 msgid "MiniTV with OSD"
 msgstr "Ekranda Gösterim özellikli MiniTV"
+
+msgid "Minimum CPU frequency"
+msgstr "Minimum CPU frekansı"
 
 #, python-format
 msgid "Minimum age %d years"
@@ -12574,12 +12722,14 @@ msgid "Move"
 msgstr "Taşı"
 
 #, python-format
-msgid "Move %d selected movies and their companion files to the trashcan?"
-msgstr "Seçili %d film ve bunların tamamlayıcı dosyaları çöp kutusuna taşınsın mı?"
+msgid "Move %d selected movie and its companion files to the trashcan?"
+msgid_plural "Move %d selected movies and their companion files to the trashcan?"
+msgstr[0] ""
 
 #, python-format
-msgid "Move %d selected watched movies and their companion files to the trashcan?"
-msgstr "Seçilen %d adet izlenen filmi ve bunlara eşlik eden dosyaları çöp kutusuna taşınsın mı?"
+msgid "Move %d selected watched movie and its companion files to the trashcan?"
+msgid_plural "Move %d selected watched movies and their companion files to the trashcan?"
+msgstr[0] ""
 
 #, python-format
 msgid "Move '%s' and its companion files to the trashcan?"
@@ -12821,6 +12971,9 @@ msgstr "Önceki öğeye geç"
 msgid "Move to the previous item in list"
 msgstr "Listede bir önceki öğeye geç"
 
+msgid "Move to trashcan"
+msgstr ""
+
 msgid "Move up"
 msgstr "Yukarı çık"
 
@@ -12906,6 +13059,12 @@ msgstr "Film Seçimi"
 msgid "Movie Selection Actions"
 msgstr "Film Seçim İşlemleri"
 
+msgid "Movie Selection Context Menu Actions"
+msgstr ""
+
+msgid "Movie Selection Context Menu Navigation Actions"
+msgstr ""
+
 msgid "Movie Selection Settings"
 msgstr "Film Seçim Ayarları"
 
@@ -12947,9 +13106,6 @@ msgstr "Film kütüphanesi"
 
 msgid "Movie maintenance"
 msgstr "Film bakımı"
-
-msgid "Movie play queue"
-msgstr "Film oynatma sırası"
 
 msgid "Movie playback may not use an invalid/inappropriate directory."
 msgstr "Film oynatımında geçersiz/uygunsuz bir klasör kullanılmamalıdır."
@@ -13051,6 +13207,9 @@ msgstr "Multimedya Paketleri"
 #
 msgid "Multiple service support"
 msgstr "Çoklu kanal desteği"
+
+msgid "Multiple transponders"
+msgstr "Birden fazla aktarıcı"
 
 #
 msgid "Multisat"
@@ -13177,7 +13336,7 @@ msgstr "Ulusal Müzik"
 msgid "Native"
 msgstr "Doğal"
 
-msgid "Native name (Ascdending)"
+msgid "Native name (Ascending)"
 msgstr "Yerel isim (Artan)"
 
 msgid "Native name (Descending)"
@@ -13390,7 +13549,7 @@ msgstr "Ağ testi..."
 msgid "Network-ID"
 msgstr "Ağ Kimliği"
 
-msgid "Neutrino  (keymap.ntr)"
+msgid "Neutrino (keymap.ntr)"
 msgstr "Neutrino  (keymap.ntr)"
 
 #
@@ -13580,10 +13739,7 @@ msgstr "İnternet bağlantısı yok!"
 msgid "No Name"
 msgstr "İsim Yok"
 
-msgid ""
-"No Settings loaded !!\n"
-"\n"
-"Please install first a settinglist"
+msgid "No settings loaded!\n\nPlease install a settings list first."
 msgstr ""
 "Ayarlar yüklenmedi !!\n"
 "\n"
@@ -13699,8 +13855,11 @@ msgstr "Eşleşen yer adı bulunamadı"
 msgid "No movie description is available to create an EIT file."
 msgstr "EIT dosyası oluşturmak için herhangi bir film açıklaması mevcut değil."
 
-msgid "No movies found. Select files and folders from View to see unscanned recordings."
-msgstr "Film bulunamadı. Taranmamış kayıtları görmek için Görünüm kısmından dosya ve klasörler seçin."
+msgid "No movies found."
+msgstr "Film bulunamadı."
+
+msgid "No movies found. Scan them in the movie database plugin."
+msgstr "Film bulunamadı. Bunları film veritabanı eklentisi üzerinden taratın."
 
 msgid "No network adapters enabled/available!"
 msgstr "Hiçbir ağ bağdaştırıcısı etkin/kullanılabilir değil!"
@@ -13756,6 +13915,9 @@ msgstr "Bekleme yok"
 
 msgid "No storage or hard disks detected."
 msgstr "Herhangi bir depolama aygıtı veya sabit disk algılanmadı."
+
+msgid "No suitable MultiBoot slots are available for flashing."
+msgstr "Yükleme işlemi için uygun MultiBoot yuvası bulunmuyor."
 
 msgid "No suitable backup locations found!"
 msgstr "Uygun yedekleme konumu bulunamadı!"
@@ -13984,6 +14146,9 @@ msgstr "Yeterli disk alanı yok. Lütfen gerekli disk alanını açın ve tekrar
 msgid "Not enough free space for this swap file."
 msgstr "Bu takas dosyası için yeterli boş alan yok."
 
+msgid "Not enough free space to install the channel list. Please free up space and try again."
+msgstr "Kanal listesini yüklemek için yeterli boş alan yok. Lütfen biraz yer açın ve tekrar deneyin."
+
 msgid "Not found"
 msgstr "Bulunamadı"
 
@@ -14004,6 +14169,9 @@ msgstr "Ayarlanmadı"
 
 msgid "Not tested:"
 msgstr "Test edilmedi:"
+
+msgid "Not yet measured"
+msgstr "Henüz ölçülmedi"
 
 msgid "Nothing"
 msgstr "Yok"
@@ -14472,6 +14640,9 @@ msgstr "Dosya sıralama menüsünü aç"
 msgid "Open selected movie or series"
 msgstr "Seçili film veya diziyi aç"
 
+msgid "Open selected movie or series / Mark or unmark movie"
+msgstr "Seçili filmi veya diziyi aç / Filmi işaretle ya da işaretini kaldır"
+
 msgid "Open service list and select next service"
 msgstr "Kanal listesini aç ve sonraki kanalı seç"
 
@@ -14495,6 +14666,9 @@ msgstr "Yazılım bilgilerini aç"
 
 msgid "Open the Mount Context Menu"
 msgstr "Bağlantı İçerik Menüsünü Aç"
+
+msgid "Open the Movie Selection Settings screen"
+msgstr ""
 
 msgid "Open the Network Adapter Settings for the selected item"
 msgstr "Seçilen öğe için Ağ Bağdaştırıcısı Ayarlarını açın"
@@ -14808,9 +14982,11 @@ msgstr "Paketler"
 msgid "Packages and associated locales"
 msgstr "Paketler ve ilişkili yerel ayarlar"
 
+#. TRANSLATORS: %(page)d is the page number and %(count)d the number of entries on this page.
 #, python-format
-msgid "Page %(page)d · %(count)d entries"
-msgstr "Sayfa %(page)d · %(count)d kayıt"
+msgid "Page %(page)d · %(count)d entry"
+msgid_plural "Page %(page)d · %(count)d entries"
+msgstr[0] ""
 
 msgid "Page down"
 msgstr "Sayfa aşağı"
@@ -14952,7 +15128,7 @@ msgstr "Oynatmayı Duraklat/Devam Et"
 msgid "Pausing"
 msgstr "Duraklatma"
 
-msgid "Peak load (max queued requests per workerthread)"
+msgid "Peak load (max queued requests per worker thread)"
 msgstr "En yüksek yük (işlemci başına sıraya alınmış maksimum istek sayısı)"
 
 msgid "Percentage"
@@ -14986,12 +15162,14 @@ msgid "Period and space '. '"
 msgstr "Nokta ve boşluk '. '"
 
 #, python-format
-msgid "Permanently delete %d selected movies and their companion files?"
-msgstr "Seçilen %d filmi ve bunlara eşlik eden dosyaları kalıcı olarak silinsin mi?"
+msgid "Permanently delete %d selected movie and its companion files?"
+msgid_plural "Permanently delete %d selected movies and their companion files?"
+msgstr[0] ""
 
 #, python-format
-msgid "Permanently delete %d selected orphaned companion files?"
-msgstr "Seçilen %d adet sahipsiz eşlik dosyası kalıcı olarak silinsin mi?"
+msgid "Permanently delete %d selected orphaned companion file?"
+msgid_plural "Permanently delete %d selected orphaned companion files?"
+msgstr[0] ""
 
 #, python-format
 msgid "Permanently delete '%s' and its companion files?"
@@ -15244,8 +15422,9 @@ msgid "Play queue cleared"
 msgstr "Çalma sırası temizlendi"
 
 #, python-format
-msgid "Play queue: %d movies (maximum 1024)"
-msgstr "Çalma sırası: %d film (en fazla 1024)"
+msgid "Play queue: %d movie (maximum 1024)"
+msgid_plural "Play queue: %d movies (maximum 1024)"
+msgstr[0] ""
 
 msgid "Play selected movies"
 msgstr "Seçili filmleri oynat"
@@ -15282,6 +15461,9 @@ msgstr "Oynatma Süresi:"
 
 msgid "Playback changed. Select the movie again before deleting it."
 msgstr "Oynatma durumu değişti. Filmi silmeden önce yeniden seçin."
+
+msgid "Playback status and markers"
+msgstr ""
 
 msgid "Playback, Recording & Time Shift"
 msgstr "Oynatma, Kayıt & Zaman Kaydırma"
@@ -15973,8 +16155,8 @@ msgstr "Ön izleme menüsü"
 msgid "Preview offset (seconds)"
 msgstr "Önizleme sapması (saniye)"
 
-msgid "Preview series filenames from the movie database"
-msgstr "Film veritabanından dizi dosya adlarını önizleyin"
+msgid "Preview series filenames"
+msgstr ""
 
 msgid "Preview starting point"
 msgstr "Önizleme başlangıç noktası"
@@ -16057,8 +16239,9 @@ msgid "Processing"
 msgstr "İşleniyor"
 
 #, python-format
-msgid "Processing %d movies in the background"
-msgstr "Arka planda %d film işleniyor"
+msgid "Processing %d movie in the background"
+msgid_plural "Processing %d movies in the background"
+msgstr[0] ""
 
 msgid "Processor information"
 msgstr "İşlemci bilgisi"
@@ -16076,7 +16259,7 @@ msgstr "Profil: Yerel alıcı"
 msgid "Program '%s' needs to be installed to perform this action. Do you want to install the '%s' package to install the program?"
 msgstr "Bu işlemi gerçekleştirmek için '%s' programının yüklenmesi gerekiyor. Programı yüklemek için '%s' paketini yüklemek istiyor musunuz?"
 
-msgid "Programme type (PTY)"
+msgid "Program type (PTY)"
 msgstr "Program türü (PTY)"
 
 msgid "Programmlisten History"
@@ -16446,6 +16629,7 @@ msgstr "Yayıncı tarafından belirlenen reyting - %d"
 msgid "Rating undefined"
 msgstr "Reyting belirtilmemiş"
 
+#. TRANSLATORS: %s is the rating from the movie database, for example 7.5.
 #, python-format
 msgid "Rating: %s"
 msgstr "Derecelendirme: %s"
@@ -16796,9 +16980,6 @@ msgstr "ZeroTier durum bilgilerini yenile"
 msgid "Refresh every"
 msgstr "Yenileme zamanı"
 
-msgid "Refresh library"
-msgstr "Kitaplığı yenile"
-
 msgid "Refresh list of RTL-SDR USB tuners"
 msgstr "RTL-SDR USB tuner listesini yenile"
 
@@ -16881,6 +17062,9 @@ msgstr "Kara listeyi yeniden yükle"
 
 msgid "Reload the skin without restarting the GUI when switching skins."
 msgstr "Arayüz değiştirirken, Kullanıcı Arayüzünü Yeniden Başlatmadan arayüzü yeniden yükleyin."
+
+msgid "Reload view"
+msgstr "Görünümü yeniden yükle"
 
 msgid "Reloading EPG Cache..."
 msgstr "EPG önbelleğini yeniden yüklüyor..."
@@ -17050,8 +17234,8 @@ msgstr "Tüm zamanlayıcı verilerini kaldır"
 msgid "Remove all user interface data"
 msgstr "Tüm kullanıcı arayüzü verilerini kaldır"
 
-msgid "Remove chapter markers (keep cuts and resume position)"
-msgstr "Bölüm işaretlerini kaldır (kesimleri ve kaldığın yeri koru)"
+msgid "Remove chapter markers"
+msgstr ""
 
 msgid "Remove completed timers after"
 msgstr "Biten zamanlayıcıları kaldır"
@@ -17122,8 +17306,9 @@ msgid "Rename"
 msgstr "Yeniden isimlendir"
 
 #, python-format
-msgid "Rename %(count)d movies with their companion files? %(skipped)d unchanged or incomplete entries were skipped."
-msgstr "%(count)d filmi tamamlayıcı dosyalarıyla yeniden adlandırılsın mı? %(skipped)d değiştirilmemiş veya eksik giriş atlandı."
+msgid "Rename %d movie with its companion files?"
+msgid_plural "Rename %d movies with their companion files?"
+msgstr[0] ""
 
 msgid "Rename Directory"
 msgstr "Dizini Yeniden İsimlendir"
@@ -17143,6 +17328,9 @@ msgstr "Dizini/dosyayı yeniden isimlendir"
 
 msgid "Rename failed!"
 msgstr "Yeniden isimlendirme başarısız oldu!"
+
+msgid "Rename folder"
+msgstr ""
 
 msgid "Rename movie file and companion files"
 msgstr "Film dosyasını ve ilişkili dosyaları yeniden adlandır"
@@ -17232,6 +17420,10 @@ msgstr ""
 
 msgid "Replace the static radio background with pictures transmitted by the current DAB+ station."
 msgstr "Statik radyo arka planını, mevcut DAB+ istasyonu tarafından iletilen resimlerle değiştirin."
+
+#, python-format
+msgid "Repository: %s"
+msgstr "Depo: %s"
 
 msgid "Require a PIN code before resetting the receiver configuration."
 msgstr "Alıcının yapılandırmasını sıfırlamadan önce bir PIN kodu gerektirir."
@@ -17346,9 +17538,6 @@ msgstr "Ağ yapılandırmasını sıfırla"
 msgid "Reset persistent PIN code"
 msgstr "Kalıcı PIN kodunu sıfırla"
 
-msgid "Reset playback position"
-msgstr "Çalma konumunu sıfırla"
-
 msgid "Reset sort order"
 msgstr "Sıralama düzenini sıfırla"
 
@@ -17417,7 +17606,7 @@ msgstr "Yeniden başlatma gerekli, yeniden başlatmak için OK tuşuna basın"
 msgid "Restart network and remount connections"
 msgstr "Ağı yeniden başlatın ve bağlantıları yeniden kurun"
 
-msgid "Restart network to with current setup"
+msgid "Restart network with current setup"
 msgstr "Geçerli kurulumla ağı yeniden başlat"
 
 #
@@ -17760,6 +17949,7 @@ msgstr "SCR zamanlama ayarı, SCR soketi ile birlikte ve birkaç SCR cihazının
 msgid "SD"
 msgstr "SD"
 
+#. TRANSLATORS: %s is the slot number, the second %s the optional device name.
 #, python-format
 msgid "SDcard slot %s%s"
 msgstr "SD kart yuvası %s%s"
@@ -17986,6 +18176,9 @@ msgstr "Çıkışta sağ dizini kaydet"
 msgid "Save settings and EPG data."
 msgstr "Ayarları ve EPG verilerini kaydedin."
 
+msgid "Save sorting for this folder"
+msgstr ""
+
 msgid "Save the commands and output to the log file?"
 msgstr "Komutları ve çıktıyı günlük dosyasına kaydetmek ister misiniz?"
 
@@ -18063,6 +18256,7 @@ msgstr "Tarama"
 msgid "Scan "
 msgstr "Tara "
 
+#. TRANSLATORS: %s is a modulation, for example QAM16.
 #, python-format
 msgid "Scan %s"
 msgstr "%s tara"
@@ -18206,8 +18400,8 @@ msgstr "Bilimkurgu/Fantezi/Korku"
 msgid "Scope"
 msgstr "Kapsam"
 
-msgid "Screen layout"
-msgstr "Ekran düzeni"
+msgid "Screen layout for this list"
+msgstr ""
 
 msgid "Screen saver mode"
 msgstr "Ekran koruyucu modu"
@@ -18285,6 +18479,7 @@ msgstr "Yerel yazılımlar aranıyor, lütfen bekleyin..."
 msgid "Searching west ..."
 msgstr "Batı aranıyor..."
 
+#. TRANSLATORS: %(season)s is the season number and %(episode)s the episode number.
 #, python-format
 msgid "Season %(season)s · Episode %(episode)s"
 msgstr "%(season)s. Sezon · %(episode)s. Bölüm"
@@ -18731,8 +18926,8 @@ msgstr "Geçerli listeden bir softcam seçin."
 msgid "Select a bouquet"
 msgstr "Bir buket seç"
 
-msgid "Select a connected HDD or USB device for the picons."
-msgstr "Pikonlar için bağlı bir HDD veya USB aygıtı seçin."
+msgid "Select a connected disk or SD card for the picons."
+msgstr "Pikonlar için bağlı bir disk veya SD kart seçin."
 
 msgid "Select a debug log file to view:"
 msgstr "Görüntülemek için bir hata ayıklama günlük dosyası seçin:"
@@ -18895,8 +19090,9 @@ msgid "Select default File Commander directory:"
 msgstr "Varsayılan File Commander dizinini seçin:"
 
 #, python-format
-msgid "Select destination for %d movies"
-msgstr "%d film için hedef seçin"
+msgid "Select destination for %d movie"
+msgid_plural "Select destination for %d movies"
+msgstr[0] ""
 
 msgid "Select destination for:"
 msgstr "Hedefi seçin:"
@@ -18943,9 +19139,6 @@ msgstr "Antenin uydular arasında ne kadar hızlı hareket etmesi gerektiğini s
 
 msgid "Select how the arrow buttons 'UP', 'DOWN', 'LEFT' or 'RIGHT' will act during seek actions."
 msgstr "Arama işlemleri sırasında ‘YUKARI’, ‘AŞAĞI’, ‘SOL’ veya ‘SAĞ’ tuşlarının nasıl çalışacağını seçin."
-
-msgid "Select how the descrambled data stream is processed. 'Automatic' uses asynchronous writes (lower CPU usage) with automatic fallback to synchronous if kernel AIO is not supported. 'Synchronous' forces blocking writes (stable, most compatible)."
-msgstr "Şifresi çözülmüş veri akışının nasıl işleneceğini seçin. 'Otomatik' seçeneği, çekirdek AIO desteklenmiyorsa otomatik olarak senkron yazmaya geri dönen, eşzamansız yazmaları (daha düşük CPU kullanımı) kullanır. 'Senkron' seçeneği, engelleyici yazma işlemini zorlar (kararlı, en uyumlu)."
 
 msgid "Select how the number buttons will act during seek actions."
 msgstr "Arama işlemleri sırasında sayı tuşlarının nasıl çalışacağını seçin."
@@ -19031,9 +19224,8 @@ msgstr "En son görüntülenen kanalı seç"
 msgid "Select maintenance candidates"
 msgstr "Bakım adaylarını seçin"
 
-#
-msgid "Select movie"
-msgstr "Bir film seçin"
+msgid "Select movie / Mark or unmark movie"
+msgstr "Film seç / Filmi işaretle veya işaretini kaldır"
 
 msgid "Select movie information or artwork for the receiver display. Small displays fall back to a text layout."
 msgstr "Alıcı ekranı için film bilgilerini veya resmi seçin. Küçük ekranlar bir metin düzenine geri döner."
@@ -19399,6 +19591,9 @@ msgstr "Kaydı saklamak istediğiniz konumu seçin:"
 
 msgid "Select the location where the picon files will be installed."
 msgstr "Pikon dosyalarının kurulacağı hedef konumu seçin."
+
+msgid "Select the lowest frequency these CPU cores may run at."
+msgstr "Bu CPU çekirdeklerinin çalışabileceği en düşük frekansı seçin."
 
 msgid "Select the lowest frequency these CPU cores may run at. This frequency is also used in standby."
 msgstr "Bu CPU çekirdeklerinin çalışabileceği en düşük frekansı seçin. Bu frekans bekleme modunda da kullanılır."
@@ -19847,7 +20042,7 @@ msgid "Sensibility skips"
 msgstr "Atlama hassasiyeti"
 
 #
-msgid "Seperate titles with a main menu"
+msgid "Separate titles with a main menu"
 msgstr "Ana menü ile başlıkları ayır"
 
 #
@@ -20385,7 +20580,7 @@ msgstr "Ağ Hizmetleri Kurulumu (Samba, Ftp, NFS, ...)"
 msgid "Setup Plugin Browser"
 msgstr "Eklentiler Listesi Ayarları Yapılandırması"
 
-msgid "Setup PluginBrowser. Here you can select which Plugins are showed in the PluginBrowser"
+msgid "Set up the Plugin Browser. Here you can select which plugins are shown in the Plugin Browser."
 msgstr "Eklentiler Listesi ayarlarını yapılandırın. Burada Eklentiler Listesinde hangi eklentilerin gösterileceğini seçebilirsiniz"
 
 msgid "Setup Plugins"
@@ -20601,6 +20796,9 @@ msgstr "CCcam Bilgilerini Göster"
 
 msgid "Show CI messages"
 msgstr "CI mesajları göster"
+
+msgid "Show CW notifications"
+msgstr "CW bildirimlerini göster"
 
 msgid "Show Capabilities"
 msgstr "Yetenekleri Göster"
@@ -21337,11 +21535,14 @@ msgstr "Şov dünyası"
 msgid "Showiframe"
 msgstr "Çerçeveyi göster"
 
-msgid "Shows Plugins Browser. Here you can setup installed Plugin"
+msgid "Shows the Plugin Browser. Here you can set up installed plugins."
 msgstr "Eklentiler Listesini gösterir. Burada yüklü eklentileri ayarlayabilirsiniz"
 
 msgid "Shows a QR code to open the online manual on your phone or PC"
 msgstr "Telefonunuzda veya bilgisayarınızda çevrimiçi kullanım kılavuzunu açmak için bir QR kodu gösterir"
+
+msgid "Shows a short message on screen when a descrambling key (CW) arrives too late or does not open the channel. The details are always written to the debug log."
+msgstr "Şifre çözme anahtarı (CW) çok geç ulaştığında veya kanalı açamadığında ekranda kısa bir mesaj gösterir. Ayrıntılar her zaman hata ayıklama günlüğüne yazılır."
 
 msgid "Shows available plugins. Here you can download and install them"
 msgstr "Geçerli eklentileri gösterir. Buradan indirebilir ve yükleyebilirsiniz"
@@ -21558,6 +21759,7 @@ msgstr "'%s' tuşu için atlama süresi"
 msgid "Skip time for '%s'/'%s' buttons"
 msgstr "'%s'/‘%s’ tuşları için atlama süresi"
 
+#. TRANSLATORS: Both %s are the number key 1 to 9. "%s0%%" becomes 10% to 90% and "%s%%" adds 1% to 9%.
 #, python-format
 msgid "Skip to %s0%% position (Add %s%% on second press)"
 msgstr "%s0%% konumuna atla (İkinci basışta %s%% ekle)"
@@ -21671,10 +21873,12 @@ msgstr "Yuva %s: %s (Geçerli yazılım)"
 msgid "Slot %s: %s as USB Recovery"
 msgstr "Yuva %s: %s USB Kurtarma olarak"
 
+#. TRANSLATORS: %s is the slot number and the second %s the slot type such as eMMC or USB.
 #, python-format
 msgid "Slot '%s' %s"
 msgstr "Yuva '%s' %s"
 
+#. TRANSLATORS: Slot number, slot type, image name and an optional marker for the current image.
 #, python-format
 msgid "Slot '%s' %s: %s%s"
 msgstr "Yuva '%s' %s: %s%s"
@@ -21695,7 +21899,7 @@ msgid "Slot count"
 msgstr "Yuva sayısı"
 
 #, python-format
-msgid "Slots have been extended by %d..\n"
+msgid "Slots have been extended by %d.\n"
 msgstr "Yuvalar %d oranında genişletildi.\n"
 
 msgid "Slovak"
@@ -21797,9 +22001,6 @@ msgstr "Hafif Rock"
 msgid "Soft mount"
 msgstr "Esnek Bağlantı"
 
-msgid "SoftCSA"
-msgstr "SoftCSA"
-
 msgid "SoftCSA Settings"
 msgstr "SoftCSA Ayarları"
 
@@ -21896,7 +22097,7 @@ msgstr "Üzgünüz MiniDLNA Yapılandırması Eksik"
 msgid "Sorry feeds are down for maintenance, please try again later."
 msgstr "Üzgünüz kaynaklar bakım nedeniyle geçici olarak durduruldu, lütfen daha sonra tekrar deneyin."
 
-msgid "Sorry it is only possible to record 2 channels at once!"
+msgid "Sorry, it is only possible to record 2 channels at once!"
 msgstr "Üzgünüz aynı anda sadece 2 kanal kaydedilebilir!"
 
 msgid "Sorry no backups found!"
@@ -22192,6 +22393,9 @@ msgstr "Çevrimdışı kod çözmeyi başlat"
 
 msgid "Start or Stop service"
 msgstr "Kanalı başlat veya durdur"
+
+msgid "Start or end multi selection"
+msgstr "Çoklu seçimi başlatın veya sonlandırın"
 
 msgid "Start or stop the selected swap"
 msgstr "Seçili takası başlatın veya durdurun"
@@ -22776,8 +22980,14 @@ msgstr "Yapılandırma değiştir"
 msgid "Switch movie and file information"
 msgstr "Film ve dosya bilgilerini değiştir"
 
+msgid "Switch off HDMI sound when listening through an optical receiver."
+msgstr "Optik bir alıcı üzerinden dinleme yaparken HDMI sesini kapatın."
+
 msgid "Switch off the TV to correct input"
 msgstr "Giriş sorununu düzeltmek için TV'yi kapat"
+
+msgid "Switch the fan on at"
+msgstr "Fanı şu saatte çalıştır"
 
 msgid "Switch to 720p video"
 msgstr "720p görüntüye geç"
@@ -22866,9 +23076,6 @@ msgstr "Saat senkronizasyon yöntemi"
 
 msgid "Synchronize system time using transponder or Internet."
 msgstr "Sistem saatini aktarıcı veya internet kullanarak senkronize edin."
-
-msgid "Synchronous"
-msgstr "Senkron"
 
 msgid "Syrian Arab Republic"
 msgstr "Suriye Arap Cumhuriyeti"
@@ -22984,6 +23191,9 @@ msgstr "Slogan"
 #
 msgid "Tags"
 msgstr "Etiketler"
+
+msgid "Tags can only be edited for recordings with a .meta file."
+msgstr ""
 
 #
 msgid "Tahitian"
@@ -23123,9 +23333,6 @@ msgstr "Geçici olarak %s gibi bağlayın"
 msgid "Temporary directory"
 msgstr "Geçici dizin"
 
-msgid "Temporary layout and sorting"
-msgstr "Geçici düzen ve sıralama"
-
 #
 msgid "Tennis"
 msgstr "Tenis"
@@ -23214,7 +23421,7 @@ msgid "The %s %s stores the EPG data every selected number of hours."
 msgstr "%s %s alıcınız seçilen saat aralıklarında EPG verilerini kaydeder."
 
 #, python-format
-msgid "The %s %s will reboot within 1 seconds."
+msgid "The %s %s will reboot within 1 second."
 msgstr "%s %s alıcınız 1 saniye içinde yeniden başlatılacak."
 
 #, python-format
@@ -23396,6 +23603,9 @@ msgstr "Filmin tamamı hedef konumda bulunuyor, ancak bazı kaynak dosyalar kald
 msgid "The continuation recording could not be identified safely. Both recordings have been kept and will not be merged."
 msgstr "Devam kaydı güvenli bir şekilde tanımlanamadı. Her iki kayıt da saklandı ve birleştirilmeyecek."
 
+msgid "The control word received does not open this channel"
+msgstr "Alınan kontrol sözcüğü bu kanalı açmıyor"
+
 msgid "The current time shift buffer is no longer available."
 msgstr "Geçerli zaman kaydırma arabelleği artık mevcut değil."
 
@@ -23441,6 +23651,10 @@ msgstr ""
 "Enerji zamanlayıcısı, %s %s öğesini %s olarak ayarlamak istiyor.\n"
 "\n"
 "%s %s ile devam etmek için OK tuşuna basın."
+
+#, python-format
+msgid "The fan switches on when the SoC or the RAM reaches this temperature and off again %d °C below it."
+msgstr "SoC veya RAM bu sıcaklığa ulaştığında fan devreye girer; bu sıcaklığın %d °C altına düştüğünde ise tekrar kapanır."
 
 #, python-format
 msgid "The file '%s' has been changed. Do you want to discard the changes?"
@@ -23521,6 +23735,7 @@ msgstr "Film şu anda kaydediliyor."
 msgid "The movie or its playback position changed since the maintenance scan. Scan again."
 msgstr "Film veya filmin oynatılma konumu, bakım taramasından bu yana değişti. Yeniden tarayın."
 
+#. TRANSLATORS: %s is a comma separated list of file paths.
 #, python-format
 msgid "The operation failed. Some files remain at the destination: %s"
 msgstr "İşlem başarısız oldu. Hedef konumda bazı dosyalar kaldı: %s"
@@ -23531,36 +23746,43 @@ msgstr "Orijinal konum bilinmiyor. Bir hedef seçmek için Taşı komutunu kulla
 msgid "The panic channel was not found. Please select it again in Channel Selection Settings."
 msgstr "Panik kanalı bulunamadı. Lütfen Kanal Seçimi Ayarlarını kullanarak kanalı yeniden seçin."
 
+msgid "The picon destination has too few free file entries (inodes). Select a smaller picon package or another storage device."
+msgstr "Pikon hedefinde çok az sayıda boş dosya girişi (inode) bulunuyor. Daha küçük bir pikon paketi seçin veya başka bir depolama aygıtı kullanın."
+
+msgid "The picon destination is read-only or does not have enough free space."
+msgstr "Pikon hedefi salt okunurdur veya yeterli boş alana sahip değildir."
+
 msgid "The picon destination must be outside the existing picon directory."
 msgstr "Pikon hedefi mevcut pikon dizininin dışında olmalıdır."
 
-msgid ""
-"The picon package could not be installed. Connect an HDD or USB device and select it as the picon install location in Plugin Browser settings. Check that the device is mounted and writable.\n"
-"\n"
-"Internal flash only allows small packages with up to 1,000 files and 10 MiB, with enough free space and file entries remaining."
-msgstr ""
+msgid "The picon package could not be installed. Check the install location, free space and available file entries (inodes) on the image and the destination."
+msgstr "Pikon paketi kurulamadı. Kurulum konumunu, boş alanı ve yazılım ile hedef dizindeki kullanılabilir dosya girişlerini (inode'ları) kontrol edin."
 
 #, python-format
 msgid "The picon path '%s' is not a directory."
-msgstr ""
+msgstr "'%s' pikon yolu bir dizin değildir."
 
 msgid "The picon storage device is read-only or full."
-msgstr ""
+msgstr "Pikon depolama aygıtı salt okunurdur ya da doludur."
 
 msgid "The play queue is empty"
+msgstr "Çalma sırası boş"
+
+#, python-format
+msgid "The playlist '%s' already exists. Do you want to replace it?"
 msgstr ""
 
 msgid "The playlist contains too many movies."
-msgstr ""
+msgstr "Oynatma listesi çok fazla film içeriyor."
 
 msgid "The playlist is too large."
-msgstr ""
+msgstr "Çalma listesi çok büyük."
 
 msgid "The positioner tuner is currently unavailable. Stop recordings or other services using this tuner and try again."
 msgstr "Konumlandırıcı tuner şu anda kullanılamıyor. Bu tuneri kullanan kayıtları veya diğer hizmetleri durdurun ve tekrar deneyin."
 
 msgid "The preview shows the first 20 filenames."
-msgstr ""
+msgstr "Önizleme, ilk 20 dosya adını gösterir."
 
 msgid "The previous mount point is already in use."
 msgstr "Önceki bağlantı noktası zaten kullanımda."
@@ -23570,16 +23792,16 @@ msgid "The process will take approximately %d minutes to complete."
 msgstr "İşlemin tamamlanması yaklaşık %d dakika sürecektir."
 
 msgid "The recording changed while the operation was running."
-msgstr ""
+msgstr "İşlem devam ederken kayıt değişti."
 
 msgid "The recording end time has already passed."
 msgstr "Kayıt bitiş zamanı çoktan geçti."
 
 msgid "The recording is still running. Switch to its live channel?"
-msgstr ""
+msgstr "Kayıt hâlâ devam ediyor. Canlı kanalına geçilsin mi?"
 
 msgid "The recording metadata is too large; it was left unchanged."
-msgstr ""
+msgstr "Kayıt meta verileri çok büyük; bu nedenle değiştirilmeden bırakıldı."
 
 msgid "The requested recording conflicts with other timers. What do you want to do?"
 msgstr "İstenen kayıt, diğer zamanlayıcılarla çakışıyor. Ne yapmak istiyorsunuz?"
@@ -23604,11 +23826,17 @@ msgstr "Üretici STARTUP dosyasındaki kök alt dizin güvenli bir şekilde geni
 msgid "The running Enigma2 version cannot safely save an active time shift buffer."
 msgstr "Çalışan Enigma2 sürümü etkin bir zaman kaydırma arabelleğini güvenli bir şekilde kaydedemez."
 
+msgid "The running image slot could not be identified. Nothing was flashed."
+msgstr "Çalışan yazılım yuvası tanımlanamadı. Hiçbir şey yüklenmedi."
+
 msgid "The running system's file system cannot be checked."
 msgstr "Çalışan sistemin dosya sistemi denetlenemez."
 
 msgid "The saved PIN was cleared."
 msgstr "Kaydedilen PIN kodu silindi."
+
+msgid "The selected MultiBoot slot is unavailable. Nothing was flashed."
+msgstr "Seçilen MultiBoot yuvası kullanılamıyor. Herhangi bir yazılım yüklemesi gerçekleştirilmedi."
 
 msgid ""
 "The selected channel doesn't support VPS for manually programmed timers!\n"
@@ -23623,8 +23851,15 @@ msgstr "Seçilen aygıt, desteklenen bir çıkarılabilir blok aygıtı değildi
 msgid "The selected device is too small. At least 3 GB is required."
 msgstr "Seçilen aygıt çok küçük. En az 2561 MiB gerekiyor."
 
+#. TRANSLATORS: %(count)d is the number of movies being recorded and %(total)d the number of selected movies.
+msgid "The selected movie is being recorded."
+msgstr ""
+
 msgid "The selected storage device is no longer available."
 msgstr "Seçili depolama aygıtı artık kullanılabilir durumda değil."
+
+msgid "The selection has changed. Please open the menu again."
+msgstr ""
 
 msgid "The service list is reloaded."
 msgstr "Kanal listesi yeniden yükleniyor."
@@ -23684,19 +23919,19 @@ msgid "The timer file '%s' is corrupt and could not be loaded."
 msgstr "'%s' zamanlayıcı dosyası bozuk ve yüklenemedi."
 
 msgid "The trash index is damaged."
-msgstr ""
+msgstr "Çöp dizini hasarlı."
 
 msgid "The trash index is too large."
-msgstr ""
+msgstr "Çöp dizini çok büyük."
 
 msgid "The trash index must not be a symbolic link."
-msgstr ""
+msgstr "Çöp dizini sembolik bir link olmamalıdır."
 
 msgid "The trashcan and the movie must be on the same mounted filesystem. No files were copied."
-msgstr ""
+msgstr "Çöp kutusu ve film aynı bağlı dosya sisteminde olmalıdır. Hiçbir dosya kopyalanmadı."
 
 msgid "The trashcan must be a directory on the movie's filesystem."
-msgstr ""
+msgstr "Çöp kutusu, filmin bulunduğu dosya sisteminde bir dizin olmalıdır."
 
 msgid ""
 "The unicable connection setting is wrong.\n"
@@ -23808,7 +24043,7 @@ msgid "This device has multiple mount points. Unmount them before checking the f
 msgstr "Bu cihazın birden fazla bağlantı noktası vardır. Dosya sistemini kontrol etmeden önce bunların bağlantısını kesin."
 
 msgid "This directory is locked for movie file changes."
-msgstr ""
+msgstr "Bu dizin, film dosyası değişikliklerine karşı kilitlenmiştir."
 
 #, python-format
 msgid "This field allows you to search an additional symbol rate up to %s."
@@ -23847,7 +24082,7 @@ msgid "This menu offers options related managing the software on the %s %s."
 msgstr "Bu menü %s %s üzerindeki yazılımın yönetilmesiyle ilgili seçenekler sunar."
 
 msgid "This movie is currently unavailable. Check its storage device or network mount."
-msgstr ""
+msgstr "Bu film şu anda kullanılamıyor. Depolama aygıtını veya ağ bağlantısını kontrol edin."
 
 msgid "This offset will only be used if the channel does not have its own volume offset."
 msgstr "Bu ayar yalnızca kanalın kendi ses seviyesi ayarı yoksa kullanılacaktır."
@@ -23993,7 +24228,7 @@ msgstr "Bu seçenek stereo ses izlerinin genel ses gecikmesini yapılandırır."
 msgid "This option set the level of suppression of mosquito noise (Mosquito Noise is random aliasing as a result of strong compression). Obviously this goes at the cost of picture details."
 msgstr "Bu seçenek sivrisinek gürültüsünün (sivrisinek gürültüsü, güçlü sıkıştırma sonucu oluşan rastgele kenar yumuşatmadır) bastırılma seviyesini ayarlar. Açıkçası bu, görüntü ayrıntılarının kaybına neden olur."
 
-msgid "This option sets  the picture contrast."
+msgid "This option sets the picture contrast."
 msgstr "Bu seçenek görüntü kontrastını ayarlar."
 
 msgid "This option sets the picture brightness."
@@ -24021,16 +24256,16 @@ msgid "This option sets up the picture sharpness, used when the picture is being
 msgstr "Bu seçenek resim büyütülürken kullanılan resim keskinliğini ayarlar."
 
 msgid "This playlist contains unsupported files. Play queues support video and audio files; open DVD images individually."
-msgstr ""
+msgstr "Bu oynatma listesi desteklenmeyen dosyalar içeriyor. Oynatma sıraları video ve ses dosyalarını destekler; DVD görüntülerini ayrı olarak açın."
 
 msgid "This provider supplies movie information but no browsable library."
-msgstr ""
+msgstr "Bu sağlayıcı film bilgileri sunar ancak göz atılabilir bir kütüphane sağlamaz."
 
 msgid "This recording has already ended."
 msgstr "Bu kayıt zaten sona erdi."
 
 msgid "This service is not a local movie file."
-msgstr ""
+msgstr "Bu hizmet, yerel bir film dosyası değildir."
 
 #
 msgid "This service is protected by a parental control PIN!"
@@ -24094,7 +24329,7 @@ msgid "Tigrinya"
 msgstr "Tigrinya Dili"
 
 msgid "Tiles"
-msgstr ""
+msgstr "Karolar"
 
 #
 msgid "Time"
@@ -24306,10 +24541,10 @@ msgid "Title"
 msgstr "Başlık"
 
 msgid "Title (A–Z)"
-msgstr ""
+msgstr "Başlık (A–Z)"
 
 msgid "Title (Z–A)"
-msgstr ""
+msgstr "Başlık (Z–A)"
 
 #
 msgid "Title properties"
@@ -24415,7 +24650,7 @@ msgid "Toggle selections"
 msgstr "Seçimleri değiştir"
 
 msgid "Toggle series grouping for this folder"
-msgstr ""
+msgstr "Bu klasör için seri gruplandırmasını aç/kapat"
 
 msgid "Toggle service name display"
 msgstr "Kanal ismi ekranını aç/kapat"
@@ -24451,16 +24686,16 @@ msgid "Tonga"
 msgstr "Tonga"
 
 msgid "Too many candidates. Scan a smaller movie folder."
-msgstr ""
+msgstr "Çok fazla aday var. Daha küçük bir film klasörünü tara."
 
 msgid "Too many entries. Scan a smaller movie folder."
-msgstr ""
+msgstr "Çok fazla girdi var. Daha küçük bir film klasörünü tarayın."
 
 msgid "Too many movies. Scan a smaller movie folder."
-msgstr ""
+msgstr "Çok fazla film var. Daha küçük bir film klasörünü tarayın."
 
 msgid "Too many pending movie database changes. Reconnect the database first."
-msgstr ""
+msgstr "Bekleyen çok fazla film veritabanı değişikliği var. Öncelikle veritabanına yeniden bağlanın."
 
 msgid "Top"
 msgstr "Üst"
@@ -24507,7 +24742,7 @@ msgid "Track"
 msgstr "İz"
 
 msgid "Track language"
-msgstr ""
+msgstr "Dil takibi"
 
 msgid "Traditional"
 msgstr "Geleneksel"
@@ -24526,7 +24761,7 @@ msgid "Transcoding"
 msgstr "Kod dönüştürme"
 
 msgid "Transfer characteristics"
-msgstr ""
+msgstr "Aktarım karakteristikleri"
 
 msgid "Translate Subs On This Service"
 msgstr "Bu Kanalda Altyazıları Çevir"
@@ -24802,9 +25037,6 @@ msgstr "Kontrol LED'ini açın"
 msgid "Turn on the power LED"
 msgstr "Güç LED'ini açın"
 
-msgid "Turn the software descrambling of CSA-ALT services on or off."
-msgstr ""
-
 msgid "Turning step size"
 msgstr "Çevirme adım boyutu"
 
@@ -24878,7 +25110,7 @@ msgstr "YUKARI/AŞAĞI tuş modu"
 msgid "UP/DOWN buttons also for 'all up/down'"
 msgstr "YUKARI/AŞAĞI tuşları aynı zamanda 'TÜMÜNÜ YUKARI/AŞAĞI' işlevi görür"
 
-msgid "UP80  (keymap.u80)"
+msgid "UP80 (keymap.u80)"
 msgstr "UP80  (keymap.u80)"
 
 msgid "URL"
@@ -24944,8 +25176,12 @@ msgstr "Ukrayna"
 msgid "Ukrainian"
 msgstr "Ukraynaca"
 
+#, python-format
+msgid "Unable to access '%s'."
+msgstr "'%s' öğesine erişilemiyor."
+
 msgid "Unable to access the script directory."
-msgstr ""
+msgstr "Betik dizinine erişilemiyor."
 
 #, python-format
 msgid ""
@@ -24957,7 +25193,7 @@ msgstr ""
 
 #, python-format
 msgid "Unable to change the picon storage location: %s"
-msgstr ""
+msgstr "Pikon depolama konumu değiştirilemiyor: %s"
 
 #, python-format
 msgid "Unable to check HDD replacement: %s"
@@ -24981,7 +25217,7 @@ msgid "Unable to load package information!"
 msgstr "Paket bilgileri yüklenemedi!"
 
 msgid "Unable to move the movie without overwriting existing files."
-msgstr ""
+msgstr "Mevcut dosyaların üzerine yazmadan filmi taşıyamazsınız."
 
 #, python-format
 msgid "Unable to open tuner (%d)"
@@ -24989,7 +25225,7 @@ msgstr "Tuner (%d) açılamadı"
 
 #, python-format
 msgid "Unable to prepare picon storage: %s"
-msgstr ""
+msgstr "Pikon depolama alanı hazırlanamadı: %s"
 
 msgid "Unable to prepare the bouquet update. The scan will continue without updating bouquets."
 msgstr "Buket güncellemesi hazırlanamadı. Tarama, buketleri güncellemeden devam edecek."
@@ -25042,11 +25278,8 @@ msgstr "Zaman kaydırma arabelleği güncellenemiyor."
 msgid "Unable to validate the Unicable position for LNB %d: %s!"
 msgstr "LNB %d için Unicable konumunu doğrulayamadı: %s!"
 
-msgid "Unable to write the time shift event information."
-msgstr "Zaman kaydırma etkinlik bilgileri yazılamıyor."
-
 msgid "Unassigned / pending recordings"
-msgstr ""
+msgstr "Atanmamış / bekleyen kayıtlar"
 
 msgid "Unattended upgrade without GUI"
 msgstr "Kullanıcı Arayüzü olmadan gözetimsiz yükseltme"
@@ -25056,7 +25289,7 @@ msgstr "Mevcut değil"
 
 #, python-format
 msgid "Unavailable: %s"
-msgstr ""
+msgstr "Mevcut değil: %s"
 
 #
 msgid "Undefined"
@@ -25166,10 +25399,13 @@ msgid "Unless set to 'disabled' you get a preview of channels inside the EPG lis
 msgstr "'Devre dışı' olarak ayarlanmadığı sürece, EPG listesindeki kanalların ön izlemesini görürsünüz."
 
 msgid "Unlimited"
-msgstr ""
+msgstr "Sınırsız"
 
 msgid "Unmark As Dedicated 3D Service"
 msgstr "3D Kanalı Olarak İşaretlemeyi Kaldır"
+
+msgid "Unmark movie"
+msgstr ""
 
 msgid "Unmount"
 msgstr "Bağlantı noktasını kaldır"
@@ -25203,7 +25439,7 @@ msgid "Unused %s"
 msgstr "Kullanılmayan %s"
 
 msgid "Unwatched"
-msgstr ""
+msgstr "İzlenmemiş"
 
 msgid "Unzipping Image"
 msgstr "Yazılım Çıkarılıyor"
@@ -25215,7 +25451,7 @@ msgid "Up / Active"
 msgstr "Açık / Aktif"
 
 msgid "Up to 256 folders can be hidden."
-msgstr ""
+msgstr "256 adede kadar klasör gizlenebilir."
 
 msgid "Up to 50 Mbps"
 msgstr "50 Mbps'ye kadar"
@@ -25247,14 +25483,14 @@ msgstr "Güncelleme başarısız oldu!"
 msgid "Update finished!"
 msgstr "Güncelleme tamamlandı!"
 
-msgid "Update folder movie counts and sizes"
+msgid "Update folder statistics"
+msgstr ""
+
+msgid "Update latest recordings"
 msgstr ""
 
 msgid "Update movie folder snapshot"
-msgstr ""
-
-msgid "Update movie folder snapshot / latest recordings"
-msgstr ""
+msgstr "Film klasörü anlık görüntüsünü güncelle"
 
 msgid "Update outdated bouquet entries"
 msgstr "Güncelliğini yitirmiş buket girişlerini güncelle"
@@ -25289,10 +25525,10 @@ msgid "Updating"
 msgstr "Güncelleniyor"
 
 msgid "Updating library index..."
-msgstr ""
+msgstr "Kütüphane dizini güncelleniyor..."
 
 msgid "Updating movie folder snapshot in Tasks"
-msgstr ""
+msgstr "Görevler kısmında film klasörü anlık görüntüsü güncelleniyor"
 
 msgid "Updating package list."
 msgstr "Paket listesi güncelleniyor."
@@ -25452,7 +25688,7 @@ msgid "Use a DNS cache to locally store recent DNS lookups to improve performanc
 msgstr "Performansı artırmak, gecikmeyi azaltmak ve giden trafiği düşürmek için son DNS sorgularını yerel olarak depolamak üzere bir DNS önbelleği kullanın."
 
 msgid "Use an absolute filename ending in .m3u or .m3u8."
-msgstr ""
+msgstr ".m3u veya .m3u8 ile biten mutlak bir dosya adı kullanın."
 
 msgid "Use an alternative smaller screen."
 msgstr "Alternatif daha küçük bir ekran kullanın."
@@ -25482,7 +25718,7 @@ msgid "Use circular LNB"
 msgstr "Circular LNB kullan"
 
 msgid "Use configured defaults"
-msgstr ""
+msgstr "Yapılandırılmış varsayılanları kullan"
 
 msgid "Use defaults"
 msgstr "Varsayılanları kullan"
@@ -25524,7 +25760,7 @@ msgid "Use legacy navigation"
 msgstr "Eski navigasyonu kullanın"
 
 msgid "Use normal end-of-movie action"
-msgstr ""
+msgstr "Film sonundaki olağan eylemi kullanın"
 
 msgid "Use official channel numbering"
 msgstr "Yetkili kanal numaralandırmasını kullanın"
@@ -25552,10 +25788,10 @@ msgid "Use power measurement"
 msgstr "Güç ölçümü kullan"
 
 msgid "Use relative dates or the configured system date format, with or without the time."
-msgstr ""
+msgstr "Göreceli tarihleri veya yapılandırılmış sistem tarih biçimini; saat bilgisi dahil olacak ya da olmayacak şekilde kullanın."
 
 msgid "Use selected sorting"
-msgstr ""
+msgstr "Seçili sıralamayı kullan"
 
 msgid "Use skin default"
 msgstr "Varsayılan arayüzü kullan"
@@ -25615,22 +25851,22 @@ msgid "Use the current selection and exit"
 msgstr "Geçerli seçimi kullan ve çık"
 
 msgid "Use the database title when available, the original recording title, or the filename. Title cleanup applies after this choice. Grouped series keep their series title."
-msgstr ""
+msgstr "Mevcut olduğunda veritabanı başlığını, orijinal kayıt başlığını ya da dosya adını kullanın. Başlık düzenleme işlemi, bu seçim yapıldıktan sonra uygulanır. Gruplandırılmış seriler, kendi seri başlıklarını korur."
 
 msgid "Use the existing default playback location. Press OK to select a folder."
-msgstr ""
+msgstr "Mevcut varsayılan oynatma konumunu kullanın. Bir klasör seçmek için Tamam'a basın."
 
 msgid "Use the extended List"
 msgstr "Genişletilmiş Listeyi kullanın"
 
 msgid "Use the normal end action, ask, or switch to the recording channel when playback catches up with a local recording that is still running."
-msgstr ""
+msgstr "Oynatma, hâlihazırda devam eden bir yerel kayda yetiştiğinde; normal bitiş eylemini kullanın, bir soru yöneltin veya kayıt kanalına geçiş yapın."
 
 msgid "Use the selected sort order, keep folders first, or sort folders together with movie files."
-msgstr ""
+msgstr "Seçili sıralama düzenini kullanın; klasörleri başta tutun ya da klasörleri film dosyalarıyla birlikte sıralayın."
 
 msgid "Use the title before this separator as the virtual folder name. An empty separator groups identical titles."
-msgstr ""
+msgstr "Bu ayırıcıdan önceki başlığı sanal klasör adı olarak kullanın. Boş bir ayırıcı aynı başlıkları gruplandırır."
 
 msgid "Use the wizard to set up basic features"
 msgstr "Temel özellikleri ayarlamak için sihirbazı kullanın"
@@ -25671,7 +25907,7 @@ msgstr "Kullanılan:"
 msgid "Used: %s"
 msgstr "Kullanılan: %s"
 
-msgid "User  (keymap.usr)"
+msgid "User (keymap.usr)"
 msgstr "Kullanıcı (keymap.usr)"
 
 msgid "User - Bouquets"
@@ -25928,6 +26164,7 @@ msgstr "Görüntü kırpma"
 msgid "Video clipping setup"
 msgstr "Görüntü kırpma ayarı"
 
+#. TRANSLATORS: Width x height, "i" or "p" for interlaced or progressive and the frame rate.
 #, python-format
 msgid "Video content: %ix%i%s %iHz"
 msgstr "Görüntü içeriği: %ix%i%s %iHz"
@@ -26028,7 +26265,7 @@ msgid "View as list"
 msgstr "Liste görünümü"
 
 msgid "View for this movie list only"
-msgstr ""
+msgstr "Yalnızca bu film listesi için görüntüle"
 
 msgid "View mode"
 msgstr "Görünüm modu"
@@ -26083,13 +26320,13 @@ msgid "Virtual Keyboard Text:"
 msgstr "Sanal Klavye Metni:"
 
 msgid "Virtual collections"
-msgstr ""
+msgstr "Sanal koleksiyonlar"
 
 msgid "Virtual folder — movie files stay in their original locations."
-msgstr ""
+msgstr "Sanal klasör — film dosyaları kendi özgün konumlarında kalır."
 
 msgid "Virtual folders before movies"
-msgstr ""
+msgstr "Filmlerden önce sanal klasörler"
 
 msgid "Visual impaired commentary"
 msgstr "Görme engelli yorumu"
@@ -26141,7 +26378,7 @@ msgid "Volume/Mute display timer"
 msgstr "Ses Seviyesi/Sessiz görüntüleme zamanlayıcısı"
 
 msgid "Votes"
-msgstr ""
+msgstr "Oylar"
 
 msgid "Vu+ MultiBoot"
 msgstr "Vu+ Çoklu Önyükleme"
@@ -26176,7 +26413,7 @@ msgid "Wait for timesync at startup"
 msgstr "Başlangıçta zaman senkronizasyonunu bekleyin"
 
 msgid "Wait this long after moving the selection before starting a preview."
-msgstr ""
+msgstr "Önizlemeyi başlatmadan önce, seçimi taşıdıktan sonra bu kadar süre bekleyin."
 
 #
 msgid "Waiting"
@@ -26187,6 +26424,9 @@ msgstr "IP adresi bekleniyor..."
 
 msgid "Waiting for partition"
 msgstr "Bölümlendirme bekleniyor"
+
+msgid "Waiting for recording to stop..."
+msgstr "Kaydın durması bekleniyor..."
 
 msgid "Wake from Shutdown allowed"
 msgstr "Kapatma modundan uyandırmaya izin verildi"
@@ -26264,10 +26504,10 @@ msgid "Watch movies..."
 msgstr "Film izle..."
 
 msgid "Watched"
-msgstr ""
+msgstr "İzlendi"
 
 msgid "Watched from (%)"
-msgstr ""
+msgstr "İzlenme oranı (%)"
 
 msgid "Water sport"
 msgstr "Su sporları"
@@ -26407,7 +26647,7 @@ msgid "When 'Enabled', the timer view will show the free space on the target dev
 msgstr "'Etkinleştirildiğinde', zamanlayıcı görünümü hedef cihazdaki boş alanı gösterecektir. Bu, cihazı uyku modundan çıkaracaktır."
 
 msgid "When disabled, skip recordings already indexed by E2MDB with the same title and descriptions. If the database is unavailable or the match is uncertain, record normally."
-msgstr ""
+msgstr "Devre dışı bırakıldığında, E2MDB tarafından halihazırda dizine eklenmiş olan ve aynı başlık ile açıklamalara sahip kayıtlar atlanır. Veritabanına ulaşılamadığı veya eşleşmenin kesin olmadığı durumlarda ise kayıt işlemi normal şekilde gerçekleştirilir."
 
 msgid "When enabled, AIT data will be included in http streams. This allows a client receiver to use HbbTV."
 msgstr "Bu özellik etkinleştirildiğinde, AIT verileri HTTP akışlarına dahil edilecektir. Bu, istemci alıcısının HbbTV kullanmasına olanak tanır."
@@ -26619,6 +26859,9 @@ msgstr "Bu özellik etkinleştirildiğinde, bu ayar 'Tercih edilen tuner' ayarı
 msgid "When enabled, time shift starts automatically in background after the selected time."
 msgstr "Etkinleştirildiğinde, zaman kaydırma seçilen sürenin ardından arka planda otomatik olarak başlar."
 
+msgid "When enabled, turn on the software descrambling of CSA-ALT services. Takes effect with the next channel switch."
+msgstr "Etkinleştirildiğinde, CSA-ALT hizmetlerinin yazılımsal şifre çözme işlemini açar. Bir sonraki kanal değişiminde geçerli olur."
+
 msgid "When enabled, unused time shift buffers are deleted when changing services. When disabled, the buffers are managed as normal. Keeping temporary buffers does not create permanent recordings. Saved recordings are not affected."
 msgstr "Etkinleştirildiğinde, kanal değiştirilirken kullanılmayan zaman kaydırma arabellekleri silinir. Devre dışı bırakıldığında arabellekler normal şekilde yönetilir. Geçici arabelleklerin tutulması kalıcı kayıtlar oluşturmaz. Kaydedilen kayıtlar etkilenmez."
 
@@ -26629,7 +26872,7 @@ msgid "When enabled, your receiver will detect activity on the VCR SCART input."
 msgstr "Bu özellik etkinleştirildiğinde, alıcınız VCR SCART girişindeki etkinliği algılayacaktır."
 
 msgid "When movie information is displayed"
-msgstr ""
+msgstr "Film bilgileri görüntülendiğinde"
 
 msgid "When nonzero, a recording will start the nominated period before the starting time indicated in the EPG."
 msgstr "Sıfırdan farklı bir değer alındığında, kayıt EPG'de belirtilen başlangıç zamanından önce, seçilen süre boyunca başlayacaktır."
@@ -26653,10 +26896,10 @@ msgid "When set to 'Yes' a specific Softcam can be assigned to each encrypted se
 msgstr "'Evet' olarak ayarlandığında, her şifreli kanala belirli bir Softcam atanabilir."
 
 msgid "When starting a movie, keep its previous playback position as a chapter marker. Existing chapter markers remain available."
-msgstr ""
+msgstr "Bir film başlatıldığında, önceki oynatma konumu bir bölüm işareti olarak saklanır. Mevcut bölüm işaretleri de kullanılabilir durumda kalır."
 
 msgid "When starting from the beginning, skip the recording lead-in using an early chapter marker. Resume positions and cut boundaries are respected."
-msgstr ""
+msgstr "Baştan başlarken, bir bölüm işareti kullanarak kaydın giriş kısmını atlayın. Kaldığınız yerler ve kesim sınırları dikkate alınır."
 
 msgid "When the content has an aspect ratio of 16:9, choose whether to scale/stretch the picture."
 msgstr "Görüntünün en boy oranı 16:9 olduğunda, görüntü ölçeklendirmeyi/genişletmeyi seçin."
@@ -27063,7 +27306,7 @@ msgstr ""
 msgid "Your current collection will get lost!"
 msgstr "Geçerli koleksiyonunuz kaybolacak!"
 
-msgid "Your email address is used to login to IceTV services."
+msgid "Your email address is used to log in to IceTV services."
 msgstr "E-posta adresiniz IceTV servislerine giriş yapmak için kullanılır."
 
 msgid "Your existing IceTV password."
@@ -27385,6 +27628,7 @@ msgstr "devre dışı"
 msgid "eMMC"
 msgstr "eMMC"
 
+#. TRANSLATORS: %s is the slot number, the second %s the optional device name.
 #, python-format
 msgid "eMMC slot %s%s"
 msgstr "eMMC yuvası %s%s"
@@ -27930,6 +28174,174 @@ msgstr "evet (kaynakları tut)"
 
 msgid "®"
 msgstr "®"
+
+#, python-format
+#~ msgid "Page %(page)d · %(count)d entries"
+#~ msgstr "Sayfa %(page)d · %(count)d kayıt"
+
+#, python-format
+#~ msgid "%d movies"
+#~ msgstr "%d film"
+
+#, python-format
+#~ msgid "%d of %d selected movies are being recorded."
+#~ msgstr "Seçilen %d filmden %d tanesi kaydediliyor."
+
+#, python-format
+#~ msgid "Apply '%(action)s' to %(count)d selected movies?"
+#~ msgstr "Seçilen %(count)d filme '%(action)s' uygulansın mı?"
+
+#~ msgid "Chapter markers and playback position"
+#~ msgstr "Bölüm işaretleri ve oynatma konumu"
+
+#, python-format
+#~ msgid "Completed: %(done)d of %(total)d movies"
+#~ msgstr "Tamamlandı: %(total)d filmden %(done)d tanesi"
+
+#, python-format
+#~ msgid "Edit play queue (%d movies)"
+#~ msgstr "Oynatma sırasını düzenle (%d film)"
+
+#~ msgid "List or grid style"
+#~ msgstr "Liste veya ızgara stili"
+
+#, python-format
+#~ msgid "Maintenance scan finished: %d candidates. Review them from Movie maintenance in the context menu."
+#~ msgstr "Bakım taraması tamamlandı: %d aday bulundu. Bunları, içerik menüsündeki \"Film bakımı\" bölümünden inceleyebilirsiniz."
+
+#~ msgid "Mark as unwatched"
+#~ msgstr "İzlenmemiş olarak işaretle"
+
+#~ msgid "Mark selected movies as unwatched"
+#~ msgstr "Filmleri izlenmemiş olarak işaretle"
+
+#~ msgid "Mark selected movies as watched"
+#~ msgstr "Filmleri izlendi olarak işaretle"
+
+#, python-format
+#~ msgid "Move %d selected movies and their companion files to the trashcan?"
+#~ msgstr "Seçili %d film ve bunların tamamlayıcı dosyaları çöp kutusuna taşınsın mı?"
+
+#, python-format
+#~ msgid "Move %d selected watched movies and their companion files to the trashcan?"
+#~ msgstr "Seçilen %d adet izlenen filmi ve bunlara eşlik eden dosyaları çöp kutusuna taşınsın mı?"
+
+#~ msgid "Movie play queue"
+#~ msgstr "Film oynatma sırası"
+
+#, python-format
+#~ msgid "Permanently delete %d selected movies and their companion files?"
+#~ msgstr "Seçilen %d filmi ve bunlara eşlik eden dosyaları kalıcı olarak silinsin mi?"
+
+#, python-format
+#~ msgid "Permanently delete %d selected orphaned companion files?"
+#~ msgstr "Seçilen %d adet sahipsiz eşlik dosyası kalıcı olarak silinsin mi?"
+
+#, python-format
+#~ msgid "Play queue: %d movies (maximum 1024)"
+#~ msgstr "Çalma sırası: %d film (en fazla 1024)"
+
+#~ msgid "Preview series filenames from the movie database"
+#~ msgstr "Film veritabanından dizi dosya adlarını önizleyin"
+
+#, python-format
+#~ msgid "Processing %d movies in the background"
+#~ msgstr "Arka planda %d film işleniyor"
+
+#~ msgid "Remove chapter markers (keep cuts and resume position)"
+#~ msgstr "Bölüm işaretlerini kaldır (kesimleri ve kaldığın yeri koru)"
+
+#, python-format
+#~ msgid "Rename %(count)d movies with their companion files? %(skipped)d unchanged or incomplete entries were skipped."
+#~ msgstr "%(count)d filmi tamamlayıcı dosyalarıyla yeniden adlandırılsın mı? %(skipped)d değiştirilmemiş veya eksik giriş atlandı."
+
+#~ msgid "Reset playback position"
+#~ msgstr "Çalma konumunu sıfırla"
+
+#~ msgid "Screen layout"
+#~ msgstr "Ekran düzeni"
+
+#, python-format
+#~ msgid "Select destination for %d movies"
+#~ msgstr "%d film için hedef seçin"
+
+#~ msgid "Temporary layout and sorting"
+#~ msgstr "Geçici düzen ve sıralama"
+
+#~ msgid "Update folder movie counts and sizes"
+#~ msgstr "Klasör film sayılarını ve boyutlarını güncelle"
+
+#~ msgid "Update movie folder snapshot / latest recordings"
+#~ msgstr "Film klasörü anlık görüntüsünü / en son kayıtları güncelle"
+
+#, python-format
+#~ msgid "%d movies selected"
+#~ msgstr "%d film seçildi"
+
+#~ msgid "Compensates for descrambling keys (CW) that arrive too late by delaying playback. 'Automatic' starts at a tenth of a second and raises the delay when a key came too late, up to five seconds. A fixed value delays every channel switch by that much instead. Takes effect with the next channel switch."
+#~ msgstr "Şifre çözme anahtarlarının (CW) çok geç ulaşması durumunu, oynatmayı geciktirerek telafi eder. 'Otomatik' ayarı, gecikmeyi saniyenin onda biri kadar bir süreyle başlatır; bir anahtarın çok geç gelmesi durumunda ise bu gecikme süresini beş saniyeye kadar artırır. Sabit bir değer belirlendiğinde ise, her kanal değişiminde belirtilen süre kadar gecikme uygulanır. Yapılan değişiklik, bir sonraki kanal değişiminden itibaren geçerli olur."
+
+#~ msgid "No movies found. Select files and folders from View to see unscanned recordings."
+#~ msgstr "Film bulunamadı. Taranmamış kayıtları görmek için Görünüm kısmından dosya ve klasörler seçin."
+
+#~ msgid "Refresh library"
+#~ msgstr "Kitaplığı yenile"
+
+#~ msgid "Unable to write the time shift event information."
+#~ msgstr "Zaman kaydırma etkinlik bilgileri yazılamıyor."
+
+#~ msgid "Aggressive"
+#~ msgstr "Agresif"
+
+#
+#~ msgid "Back"
+#~ msgstr "Geri"
+
+#~ msgid "Decoder release strategy"
+#~ msgstr "Kod çözücü devre dışı bırakma stratejisi"
+
+#~ msgid "Decoder start timeout"
+#~ msgstr "Kod çözücü başlatma zaman aşımı"
+
+#~ msgid "Enable SoftCSA"
+#~ msgstr "SoftCSA'yı Etkinleştir"
+
+#~ msgid "How to release the hardware decoder when switching to software descrambling. 'Quick' releases immediately (faster zapping). 'Normal' performs a clean shutdown first (more stable on some boxes). 'Aggressive' performs a full descrambler reset between encrypted channels."
+#~ msgstr "Yazılım tabanlı şifre çözmeye geçildiğinde donanım kod çözücüsünün nasıl devre dışı bırakılacağı aşağıda açıklanmıştır. 'Hızlı' seçeneği anında devre dışı bırakır (daha hızlı kanal değiştirme). 'Normal' seçeneği önce temiz bir kapatma işlemi gerçekleştirir (bazı cihazlarda daha kararlı). 'Agresif' seçeneği ise şifreli kanallar arasında tam bir şifre çözücü sıfırlaması yapar."
+
+#~ msgid "Maximum time to wait for the first descrambling key (CW) before starting the decoder. 'Disabled' starts the decoder immediately without waiting."
+#~ msgstr "Kod çözücüyü başlatmadan önce ilk şifre çözme anahtarı (CW) için beklenecek maksimum süre. 'Devre dışı' seçeneği kod çözücüyü beklemeden hemen başlatır."
+
+#~ msgid "Select how the descrambled data stream is processed. 'Automatic' uses asynchronous writes (lower CPU usage) with automatic fallback to synchronous if kernel AIO is not supported. 'Synchronous' forces blocking writes (stable, most compatible)."
+#~ msgstr "Şifresi çözülmüş veri akışının nasıl işleneceğini seçin. 'Otomatik' seçeneği, çekirdek AIO desteklenmiyorsa otomatik olarak senkron yazmaya geri dönen, eşzamansız yazmaları (daha düşük CPU kullanımı) kullanır. 'Senkron' seçeneği, engelleyici yazma işlemini zorlar (kararlı, en uyumlu)."
+
+#
+#~ msgid "Select movie"
+#~ msgstr "Bir film seçin"
+
+#~ msgid "Synchronous"
+#~ msgstr "Senkron"
+
+#~ msgid "When enabled, turn on the software descrambling of CSA-ALT services."
+#~ msgstr "Etkinleştirildiğinde, CSA-ALT hizmetlerinin yazılımsal şifre çözme işlemini açın."
+
+#~ msgid "Select a connected HDD or USB device for the picons."
+#~ msgstr "Pikonlar için bağlı bir HDD veya USB aygıtı seçin."
+
+#~ msgid "SoftCSA"
+#~ msgstr "SoftCSA"
+
+#~ msgid ""
+#~ "The picon package could not be installed. Connect an HDD or USB device and select it as the picon install location in Plugin Browser settings. Check that the device is mounted and writable.\n"
+#~ "\n"
+#~ "Internal flash only allows small packages with up to 1,000 files and 10 MiB, with enough free space and file entries remaining."
+#~ msgstr ""
+#~ "Pikon paketi yüklenemedi. Bir HDD veya USB cihazı bağlayın ve bunu Eklenti Tarayıcı ayarlarında pikon kurulum konumu olarak seçin. Cihazın monte edildiğini ve yazılabilir olduğunu kontrol edin.\n"
+#~ "\n"
+#~ "Dahili flaş yalnızca 1.000'e kadar dosya ve 10 MiB'ye kadar yeterli boş alan ve dosya girişleri kalan küçük paketlere izin verir."
+
+#~ msgid "Turn the software descrambling of CSA-ALT services on or off."
+#~ msgstr "CSA-ALT hizmetlerinin yazılımsal şifre çözme işlemini açın veya kapatın."
 
 #, python-format
 #~ msgid "%d minutes"

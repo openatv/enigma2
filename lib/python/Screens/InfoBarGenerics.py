@@ -910,6 +910,7 @@ class SeekBar(Screen):
 
 		def percentageHelp(button):
 			if button:
+				# TRANSLATORS: Both %s are the number key 1 to 9. "%s0%%" becomes 10% to 90% and "%s%%" adds 1% to 9%.
 				helpText = _("Skip to %s0%% position (Add %s%% on second press)") % (button, button)
 			else:
 				# helpText = _("Skip to 0% (start) position (Skip to 100% on second press)")  # Make 00 equal to 100%.
@@ -1400,6 +1401,8 @@ class InfoBarSeek:
 				# print("resolved to PLAY")
 				self.activityTimer.start(int(config.seek.withjumps_repeat_ms.getValue()), False)
 				pauseable.unpause()
+		# Also when a new service starts playing after a pause.
+		BoxInfo.setMutableItem("StatePlayPause", self.seekstate == self.SEEK_STATE_PAUSE)
 		for c in self.onPlayStateChanged:
 			c(self.seekstate)
 		self.checkSkipShowHideLock()
@@ -4241,7 +4244,7 @@ class InfoBarInstantRecord:
 		# Keep the existing platform-specific limit; tuner conflicts
 		# on all boxes are checked by TimerSanityCheck, not by counting recordings.
 		if len(self.getInstantRecordings()) >= 2 and BoxInfo.getItem("ChipsetString") in ("meson-6", "meson-64"):
-			Notifications.AddNotification(MessageBox, _("Sorry it is only possible to record 2 channels at once!"), MessageBox.TYPE_ERROR, timeout=5)
+			Notifications.AddNotification(MessageBox, _("Sorry, it is only possible to record 2 channels at once!"), MessageBox.TYPE_ERROR, timeout=5)
 			return None
 		# Check the record path in a thread, a sleeping HDD would block the GUI until spin-up.
 		self.prepareInstantRecordingPath(recording)
@@ -5631,6 +5634,7 @@ class InfoBarHandleBsod:
 				crashText += _("(Attention: There will be a restart after %d crashes.)") % bsodMax
 				if writeLog:
 					crashText += f"\n{"-" * 80}\n"
+					# TRANSLATORS: The first %s is the word "not" or empty and the second %s the crash log folder.
 					crashText += _("A crash log was %s created in '%s'") % ((_("not"), "")[int(writeLog)], config.crash.debug_path.value)
 				if bsodOccurences >= bsodMax:
 					crashText += f"\n{"-" * 80}\n"

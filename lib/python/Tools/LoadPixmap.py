@@ -5,7 +5,7 @@ from enigma import RT_HALIGN_CENTER, detectImageType, loadGIF, loadJPG, loadPNG,
 # Split alpha channel JPGs are never cached as the C++ layer's caching is based on
 # a single file per image in the cache
 def LoadPixmap(path, desktop=None, cached=None, width=0, height=0, scaletoFit=0, align=RT_HALIGN_CENTER, autoDetect=False):
-	extension = path[-4:]
+	extension = f".{path.rpartition('.')[2].lower()}"  # Unlike splitext() this also accepts a bare ".png".
 	if autoDetect:
 		detection = {
 			0: ".png",

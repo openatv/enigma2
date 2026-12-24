@@ -87,7 +87,7 @@ def readMoviePlaylist(path):
 	return items
 
 
-def writeMoviePlaylist(path, items):
+def writeMoviePlaylist(path, items, overwrite=False):
 	if not isabs(path) or not path.lower().endswith((".m3u", ".m3u8")):
 		raise ValueError(_("Use an absolute filename ending in .m3u or .m3u8."))
 	lines = ["#EXTM3U"]
@@ -95,12 +95,14 @@ def writeMoviePlaylist(path, items):
 		if any(character in item["path"] for character in ("\n", "\r", "\0")):
 			raise ValueError(_("A movie filename cannot be represented in M3U format."))
 		lines.extend((f"#EXTINF:-1,{item.get('title', '').replace(chr(10), ' ').replace(chr(13), ' ')}", item["path"]))
-	# Saving never replaces an existing user playlist.
+	text = "\n".join(lines) + "\n"
+	if overwrite:
+		return writeMovieText(path, text)
 	created = False
 	try:
 		with open(path, "x", encoding="utf-8") as stream:
 			created = True
-			stream.write("\n".join(lines) + "\n")
+			stream.write(text)
 			stream.flush()
 			fsync(stream.fileno())
 	except Exception:

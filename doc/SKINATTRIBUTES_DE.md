@@ -106,6 +106,7 @@ Basis-Referenzwert
 #### borderColor=
 Rahmenfarbe des Widgets
 - Werte: `#AARRGGBB` oder Farbname
+- eSlider mit `orientation="orCircular"`: Farbe der Spur (voller Ring hinter dem Bogen). Ohne Angabe wird keine Spur gezeichnet.
 
 #### borderWidth=
 Rahmenbreite des Widgets
@@ -171,6 +172,7 @@ Verkleinert die Schriftart (ausgehend von der `font`-Größe) nur so weit wie n�
 Text-/Inhaltsfarbe
 - Einzelfarbe: `#AARRGGBB` oder Farbname
 - Farbverlauf: `Startfarbe[,Mittelfarbe],Endfarbe,Richtung[,alphaBlend]`
+- eSlider mit `orientation="orCircular"`: Farbe des Bogens. Nur Einzelfarben, halbtransparente Farben werden überblendet.
 
 #### foregroundColorSelected=
 Farbe für ausgewählten Text
@@ -314,6 +316,13 @@ Widget-Ausrichtung (für eSlider)
   - `orVertical`/`orTopToBottom`: Vertikal / Oben nach Unten
   - `orRightToLeft`: Rechts nach Links
   - `orBottomToTop`: Unten nach Oben
+  - `orCircular`/`orClockwise`: Kantengeglätteter Ring, füllt sich im Uhrzeigersinn ab 12 Uhr
+  - `orCounterClockwise`: Ring, füllt sich gegen den Uhrzeigersinn ab 12 Uhr
+- Der Ring nimmt die kleinere Seite des Widgets als Durchmesser und wird im Widget zentriert.
+- Die Bogenenden sind rund. Ist der Ring so dick, dass der Innenradius kleiner als die halbe Ringbreite ist, sind die Enden gerade (Tortenstück).
+- Zugehörig für den Ring: `foregroundColor` (Bogen), `borderColor` (Spur), `ringWidth` (Strichbreite).
+- Python kann die Ring-Unterstützung mit `hasattr(eSlider, "orCircular")` prüfen.
+- Beispiel: `<widget name="progress" position="20,100" size="90,90" orientation="orCircular" foregroundColor="yellow" borderColor="#00404040" ringWidth="12" transparent="1" />`
 
 #### OverScan=
 **(Veraltet - nutze overScan)**
@@ -353,6 +362,11 @@ Widget-Position
 #### resolution=
 Bildschirmauflösung
 - Werte: `Breite,Höhe`
+
+#### ringWidth=
+Strichbreite eines eSlider mit `orientation="orCircular"`
+- Werte: Ganzzahl in Pixeln (wird mit dem Skin-Auflösungsfaktor skaliert)
+- Standard: ein Zehntel des Ringdurchmessers. Der Wert wird auf den halben Durchmesser begrenzt (volle Scheibe / Torte).
 
 ### S
 

@@ -1,5 +1,5 @@
 from functools import partial
-from os.path import basename, dirname, getmtime, join, normpath, splitext
+from os.path import basename, dirname, getmtime, isfile, join, normpath, splitext
 from re import sub
 from time import monotonic, time
 from twisted.internet import reactor
@@ -12,18 +12,22 @@ from Components.config import ConfigText, ConfigYesNo, config, getConfigListEntr
 from Components.FileList import AUDIO_EXTENSIONS, DVD_EXTENSIONS, MOVIE_EXTENSIONS
 from Components.MovieLibrary import MovieLibraryClient, movieLibrary
 from Components.MovieListSettings import movieListSettings
+from Components.PluginComponent import plugins
+from Components.SystemInfo import BoxInfo
 from Components.Task import job_manager
 from Components.Sources.StaticText import StaticText
+from Plugins.Plugin import PluginDescriptor
 from Screens.ChoiceBox import ChoiceBox
 from Screens.LocationBox import MovieLocationBox
 from Screens.MessageBox import MessageBox
 from Screens.MovieLibrary import MovieFolderView
 from Screens.Setup import Setup
+from Screens.TagEditor import TagEditor
 from Screens.VirtualKeyBoard import VirtualKeyBoard
 from Tools.MovieFileOperations import MovieFileJob
 from Tools.MovieMaintenance import MovieCatalogueJob, MovieMaintenanceJob, MovieOrphanJob, movieMaintenanceState
 from Tools.MoviePlaylist import moviePlayQueue, readMoviePlaylist, writeMoviePlaylist
-from Tools.Notifications import AddNotification
+from Tools.Notifications import showError, showInfo
 from Tools.Trashcan import TRASHCAN
 
 
@@ -88,6 +92,7 @@ class MovieMetadataEditor(Setup):
 		self.movieTitle = ConfigText(default=title, fixed_size=False)
 		self.movieDescription = ConfigText(default=description, fixed_size=False)
 		Setup.__init__(self, session, setup="")
+		self.setImage("MovieSelection", "setup")
 		self.setTitle(_("Edit recording information"))
 
 	def createSetup(self):
@@ -104,6 +109,7 @@ class MovieMaintenanceReview(Setup):
 	def __init__(self, session, candidates):
 		self.candidates = [(candidate, ConfigYesNo(default=False)) for candidate in candidates]
 		Setup.__init__(self, session, setup="")
+		self.setImage("MovieSelection", "setup")
 		self.setTitle(_("Select maintenance candidates"))
 		self["key_green"].setText(_("Continue"))
 
@@ -179,7 +185,7 @@ class MoviePlayerFileActions:
 			else:
 				self.screen.is_closing = False
 		if not result.get("success") or result.get("warning"):
-			AddNotification(MessageBox, result.get("error") or result.get("warning"), type=MessageBox.TYPE_ERROR)
+			showError(result.get("error") or result.get("warning"), timeout=10)
 
 
 class MovieSelectionActions:
@@ -225,10 +231,127 @@ class MovieSelectionActions:
 	def updateMarks(self):
 		count = len(self.screen.list.markedPaths)
 		selectionStatus = self.screen["MovieSelectionStatus"]
-		selectionStatus.text = _("%d movies selected") % count if count else ""
+		selectionStatus.text = ngettext("%d movie selected", "%d movies selected", count) % count if count else ""
 		self.screen.list.l.invalidate()
 		if not selectionStatus.downstream_elements:
 			self.screen.showActionFeedback(selectionStatus.text)
+
+	def contextMenu(self):
+		# Returns (title, entries) with entries as (text, key, action); a list action opens a submenu.
+		def movieTitle(item):
+			return movieList.movieMetadata.get(item[0].getPath(), {}).get("title") or (item[1].getName(item[0]) if item[1] is not None else basename(normpath(item[0].getPath())))
+
+		def addGroup(label, key, entries):
+			# Keys follow the full list, so a hidden entry does not shift the others; destructive entries never get a direct key.
+			keys = iter("1234567890")
+			entries = [x for x in [(text, "bullet" if danger else next(keys, "bullet"), action) for text, action, danger in entries] if x[2]]
+			if entries:
+				menu.append((f"{label}...", key, entries))
+
+		screen = self.screen
+		library = screen.libraryActive
+		movieList = screen.list
+		marks = movieList.markedPaths
+		physical = getattr(screen, "physical", True)
+		current = screen.getCurrentSelection()
+		path = current[0].getPath() if current else ""
+		currentMedia = physical and self.isMediaItem(current)
+		targets = self.selectedItems()
+		services = tuple(x[0] for x in targets)
+		count = len(targets)
+		single = count == 1
+		# Keep file actions for images without making them markable movies.
+		localItem = not library and not marks and current is not None and current[1] is not None and path.startswith("/")
+		folder = localItem and bool(current[0].flags & eServiceReference.mustDescent)
+		trashcan = config.usage.movielist_trashcan.value
+		inTrash = TRASHCAN in normpath(services[0].getPath() if targets else path).split("/") if targets or localItem else False
+		trashFolder = folder and trashcan and basename(normpath(path)) == TRASHCAN
+		deleteLabel = _("Move to trashcan") if trashcan and not inTrash else _("Delete permanently")
+		if marks:
+			title = movieTitle(targets[0]) if single else ngettext("%d movie selected", "%d movies selected", count) % count
+		elif current is not None and current[1] is not None:
+			title = movieTitle(current)
+		else:
+			title = screen.getTitle()
+		menu = [(_("Settings"), "menu", screen.configure)]
+		if marks:
+			menu.append((_("Play selected movies"), "bullet", self.playSelected))
+		if library and not physical and current is not None:
+			menu.append((_("Open selected movie or series"), "bullet", screen.libraryView.openItem))
+		if inTrash and not trashFolder and (targets or folder):
+			menu.append((_("Restore to original location"), "bullet", self.restore))
+		if targets:
+			edit = [
+				(_("Edit title and description"), single and self.edit, False),
+				(_("Rename movie file and companion files"), single and self.rename, False),
+				(_("Preview series filenames"), movieLibrary.getProvider() is not None and self.renameSeries, False),
+				(_("Edit Tags"), single and self.editTags, False),
+				(_("Start offline decode"), single and BoxInfo.getItem("CanOfflineDecode") and partial(screen.do_decode, targets[0]), False)
+			]
+			addGroup(_("Edit"), "3", edit)
+			addGroup(_("Playback status and markers"), "4", [
+				(_("Mark as watched"), partial(self.setWatched, True), False),
+				(_("Mark as unwatched and reset position"), partial(self.setWatched, False), False),
+				(_("Restore previous playback position"), partial(self.markers, "restoreResume", _("Restore previous playback position")), False),
+				(_("Remove chapter markers"), partial(self.markers, "clearMarkers", _("Remove chapter markers")), False)
+			])
+			menu.extend(((f"{_("Move")}...", "5", partial(self.transfer, "move")), (f"{_("Copy")}...", "6", partial(self.transfer, "copy")), (deleteLabel, "bullet", self.delete)))
+			extensions = [(action["label"], partial(action["callback"], screen.session, services), False) for name, action in sorted(movieLibrary.actions.items()) if action["multiple"] or single]
+			# Classic plugins only get one service, so offer them only when the target is the cursor row.
+			if single and currentMedia and services[0].getPath() == path:
+				extensions.extend((plugin.description, partial(plugin, screen.session, services[0]), False) for plugin in plugins.getPlugins(PluginDescriptor.WHERE_MOVIELIST))
+			addGroup(_("Extensions"), "bullet", extensions)
+		elif localItem and not trashFolder:
+			menu.extend(((_("Rename folder") if folder else _("Rename"), "3", screen.do_rename), (f"{_("Move")}...", "5", screen.do_move), (f"{_("Copy")}...", "6", screen.do_copy), (deleteLabel, "bullet", screen.do_delete)))
+		queued = len(moviePlayQueue.items)
+		addGroup(_("Play queue / playlists"), "7", [
+			(_("Add selected movies to the play queue"), targets and self.queueAdd, False),
+			(ngettext("Edit play queue (%d movie)", "Edit play queue (%d movies)", queued) % queued, self.queueEdit, False),
+			(_("Play queue"), queued and self.queuePlay, False),
+			(_("Load M3U playlist"), partial(self.queueFile, False), False),
+			(_("Save queue as M3U playlist"), queued and partial(self.queueFile, True), False),
+			(_("Clear play queue"), queued and self.queueClear, True)
+		])
+		if trashFolder:  # Kept below the first entry, so it never gets the initial focus.
+			menu.append((_("Permanently remove all deleted items"), "bullet", screen.purgeAll))
+		provider = movieLibrary.providers.get(movieLibrary.getProvider(), (0, None))[1]
+		view = [
+			(f"{_("View")}...", (library or "browse" in getattr(provider, "capabilities", ())) and screen.selectMovieView, False),
+			(_("Screen layout for this list"), partial(self.temporaryStyle, "screenStyle"), False),
+			(_("List or grid style for this list"), partial(self.temporaryStyle, "widgetStyle"), False),
+			(_("Sort this movie list"), self.temporarySort, False),
+			(_("Save sorting for this folder") if config.movielist.settings_per_directory.value else _("Change sorting for all folders"), not library and screen.selectSortby, False),
+			(_("Toggle series grouping for this folder"), not library and config.movielist.virtualGrouping.value != "off" and not screen.folderView.active and screen.folderView.toggleGrouping, False),
+			(_("Use configured defaults"), any(x is not None for x in (self.screenStyle, self.widgetStyle, self.sortType, self.librarySort)) and self.resetTemporaryView, False),
+			(_("Reload view"), screen.libraryView.load, False) if library else (_("Refresh movie folder"), screen.refreshMovieFolder, False)
+		]
+		addGroup(_("Design"), "info", view)
+		folderList = not library and not screen.folderView.active and TRASHCAN not in normpath(screen.current_ref.getPath()).split("/")
+		addGroup(_("Folders and collections") if library else _("Folders and bookmarks"), "8", [
+			(_("Create Directory"), folderList and screen.do_createdir, False),
+			(_("Remove Bookmark") if folderList and screen.exist_bookmark() else _("Add Bookmark"), folderList and screen.do_addbookmark, False),
+			(_("Hide this folder"), folderList and folder and not trashFolder and self.hideFolder, False),
+			(_("Hidden folders"), self.hiddenFolders, False),
+			(_("Virtual collections"), screen.folderView.collections, False),
+			(_("Device mounts"), not library and screen.showDeviceMounts, False),
+			(_("Network mounts"), not library and screen.showNetworkMounts, False)
+		])
+		addGroup(_("Movie maintenance"), "9", [
+			(ngettext("Create missing EIT file for %d movie", "Create missing EIT files for %d movies", count) % count, targets and config.movielist.eitMode.value != "off" and self.createEit, False),
+			(_("Review last maintenance scan"), movieMaintenanceState.scan is not None and self.reviewMaintenance, False),
+			(_("Update latest recordings"), self.scanCatalogue, False),
+			(_("Update folder statistics"), partial(self.maintenance, "statistics"), False),
+			(_("Find orphaned movie companion files"), partial(self.maintenance, "orphans"), False),
+			(_("Find old watched movies"), partial(self.maintenance, "watched"), False)
+		])
+		if currentMedia:
+			menu.append((_("Unmark movie") if path in marks else _("Mark movie"), "1", self.toggleMark))
+		markable = sum(1 for x in movieList.list if self.isMediaItem(x)) if physical else 0
+		if markable > len(marks):
+			menu.append((_("Select all movies on this page") if library else _("Select all movies in this list"), "2", self.markAll))
+		if marks:
+			menu.append((_("Clear movie selection"), "bullet", self.clearMarks))
+		return title, menu
 
 	def hideFolder(self):
 		item = self.screen.getCurrentSelection()
@@ -250,7 +373,7 @@ class MovieSelectionActions:
 				self.screen.reloadList()
 
 		choices = [(path, path) for path in config.movielist.hiddenFolders.value]
-		self.screen.session.openWithCallback(unhideFolder, ChoiceBox, title=_("Select a folder to show again. This does not change database scan paths."), list=choices or [(_("No hidden folders"), None)])
+		self.screen.session.openWithCallback(unhideFolder, ChoiceBox, text=_("Select a folder to show again. This does not change database scan paths."), choiceList=choices or [(_("No hidden folders"), None)], windowTitle=_("Hidden folders"))
 
 	def toggleMark(self):
 		item = self.screen.getCurrentSelection()
@@ -294,7 +417,7 @@ class MovieSelectionActions:
 		return [{"action": action, "path": item[0].getPath(), "reference": item[0].toString()} for item in self.selectedItems()]
 
 	def temporaryView(self):
-		choices = [(_("Files or database"), self.screen.selectMovieView), (_("Screen layout"), partial(self.temporaryStyle, "screenStyle")), (_("List or grid style"), partial(self.temporaryStyle, "widgetStyle")), (_("Sort by"), self.temporarySort), (_("Use configured defaults"), self.resetTemporaryView)]
+		choices = [(_("Files or database"), self.screen.selectMovieView), (_("Screen layout for this list"), partial(self.temporaryStyle, "screenStyle")), (_("List or grid style for this list"), partial(self.temporaryStyle, "widgetStyle")), (_("Sort by"), self.temporarySort), (_("Use configured defaults"), self.resetTemporaryView)]
 		self.screen.session.openWithCallback(lambda choice: choice[1]() if choice else None, ChoiceBox, title=_("View for this movie list only"), list=choices)
 
 	def temporaryStyle(self, name):
@@ -340,17 +463,23 @@ class MovieSelectionActions:
 				self.screen.session.open(MessageBox, _("Open DVD images individually with the DVD player."), type=MessageBox.TYPE_INFO)
 			else:
 				self.clearMarks()
-				self.screen.playServices(services)
+				self.playServices(services)
 
-	def markers(self):
-		def markersSelected(choice):
-			if choice:
-				operations = [dict(x, mode=choice[1]) for x in self.operations("markers")]
-				if operations:
-					self.screen.session.openWithCallback(lambda confirmed: self.run(operations) if confirmed else None, MessageBox, _("Apply '%(action)s' to %(count)d selected movies?") % {"action": choice[0], "count": len(operations)}, type=MessageBox.TYPE_YESNO, default=False)
+	def playServices(self, services, index=0):
+		# Library playback goes through the library view, so STOP returns to the same page.
+		if self.screen.libraryActive:
+			self.screen.libraryView.playServices(services, index)
+		else:
+			self.screen.playServices(services, index)
 
-		choices = [(_("Remove chapter markers (keep cuts and resume position)"), "clearMarkers"), (_("Restore previous playback position"), "restoreResume")]
-		self.screen.session.openWithCallback(markersSelected, ChoiceBox, title=_("Chapter markers and playback position"), list=choices)
+	def markers(self, mode, label):
+		operations = [dict(x, mode=mode) for x in self.operations("markers")]
+		if operations:
+			# TRANSLATORS: %(action)s is the name of the menu action and %(count)d the number of selected movies.
+			message = ngettext("Apply '%(action)s' to %(count)d selected movie?", "Apply '%(action)s' to %(count)d selected movies?", len(operations)) % {"action": label, "count": len(operations)}
+			if mode == "clearMarkers":
+				message = f"{message}\n{_("Cuts and the resume position are kept.")}"
+			self.screen.session.openWithCallback(lambda confirmed: self.run(operations) if confirmed else None, MessageBox, message, type=MessageBox.TYPE_YESNO, default=False)
 
 	def createEit(self):
 		self.eitPending = []
@@ -358,7 +487,8 @@ class MovieSelectionActions:
 		for service, info, *data in self.selectedItems():
 			metadata = dict(self.screen.list.movieMetadata.get(service.getPath(), {}))
 			if info is not None:
-				metadata.setdefault("title", info.getName(service))
+				name = info.getName(service)
+				metadata.setdefault("title", splitext(name)[0] if name == basename(service.getPath()) else name)  # Files without metadata return their filename.
 				event = info.getEvent(service)
 				if not metadata.get("description"):
 					metadata["description"] = event.getExtendedDescription() if event else info.getInfoString(service, iServiceInformation.sDescription)
@@ -400,7 +530,7 @@ class MovieSelectionActions:
 
 		operations = self.operations(action)
 		if operations:
-			self.screen.selectMovieLocation(_("Select destination for %d movies") % len(operations), transferDestination)
+			self.screen.selectMovieLocation(ngettext("Select destination for %d movie", "Select destination for %d movies", len(operations)) % len(operations), transferDestination, autoAdd=False)
 
 	def delete(self):
 		def recordingChoice(choice):
@@ -444,7 +574,11 @@ class MovieSelectionActions:
 			choices = [(_("Cancel"), None), (_("Stop recording and delete"), "stop")]
 			if len(timers) < len(operations):
 				choices.append((_("Delete only movies not being recorded"), "skip"))
-			self.screen.session.openWithCallback(recordingChoice, ChoiceBox, title=f"{_("Recording in progress!")}\n{_("%d of %d selected movies are being recorded.") % (len(timers), len(operations))}", list=choices)
+			count = len(timers)
+			total = len(operations)
+			# TRANSLATORS: %(count)d is the number of movies being recorded and %(total)d the number of selected movies.
+			message = _("The selected movie is being recorded.") if total == 1 else ngettext("%(count)d of %(total)d selected movies is being recorded.", "%(count)d of %(total)d selected movies are being recorded.", count) % {"count": count, "total": total}
+			self.screen.session.openWithCallback(recordingChoice, ChoiceBox, title=f"{_("Recording in progress!")}\n{message}", list=choices)
 		else:
 			self.confirmDelete(operations)
 
@@ -456,7 +590,8 @@ class MovieSelectionActions:
 			if not ask or not config.usage.movielistTrashcanConfirm.value:
 				self.run(operations)
 				return
-		message = (_("Move %d selected movies and their companion files to the trashcan?") if trash else _("Permanently delete %d selected movies and their companion files?")) % len(operations)
+		count = len(operations)
+		message = (ngettext("Move %d selected movie and its companion files to the trashcan?", "Move %d selected movies and their companion files to the trashcan?", count) if trash else ngettext("Permanently delete %d selected movie and its companion files?", "Permanently delete %d selected movies and their companion files?", count)) % count
 		self.screen.session.openWithCallback(lambda confirmed: self.run(operations) if confirmed else None, MessageBox, message, type=MessageBox.TYPE_YESNO, default=False)
 
 	def setWatched(self, watched):
@@ -472,13 +607,13 @@ class MovieSelectionActions:
 
 	def restore(self):
 		item = self.screen.getCurrentSelection()
-		if item and item[1] is not None and item[0].flags & eServiceReference.mustDescent:
+		if not self.screen.list.markedPaths and item and item[1] is not None and item[0].flags & eServiceReference.mustDescent:
 			self.run([{"action": "restore", "path": normpath(item[0].getPath()), "reference": item[0].toString()}])
 		else:
 			self.run(self.operations("restore"))
 
 	def edit(self):
-		def edited(values):
+		def edited(values=None):
 			if values:
 				operation.update(title=values[0], description=values[1])
 				self.run([operation])
@@ -510,13 +645,22 @@ class MovieSelectionActions:
 		operation = operations[0]
 		self.screen.session.openWithCallback(renamed, VirtualKeyBoard, title=_("New movie filename (without extension)"), text=splitext(basename(operation["path"]))[0])
 
+	def editTags(self):
+		items = self.selectedItems()
+		if len(items) == 1:
+			service = items[0][0]
+			if isfile(f"{service.getPath()}.meta"):
+				self.screen.session.open(TagEditor, service=service)
+			else:
+				self.screen.session.open(MessageBox, _("Tags can only be edited for recordings with a .meta file."), type=MessageBox.TYPE_INFO)
+
 	def run(self, operations):
 		if not operations or self.screen is None:
 			return
 		providers = [name for name, (priority, provider) in movieLibrary.providers.items() if "changes" in getattr(provider, "capabilities", ())]
 		job = MovieFileJob(_("Movie file operations"), operations, partial(movieOperationGuard, self.screen.session), providers)
 		job_manager.AddJob(job, onSuccess=self.finished)
-		self.screen.showActionFeedback(_("Processing %d movies in the background") % len(operations))
+		self.screen.showActionFeedback(ngettext("Processing %d movie in the background", "Processing %d movies in the background", len(operations)) % len(operations))
 
 	def finished(self, job):
 		paths = movieMaintenanceState.applyChanges(job.results)
@@ -528,41 +672,39 @@ class MovieSelectionActions:
 		failures = [f"{basename(result['path'])}: {result.get('error') or result.get('warning')}" for result in job.results if not result.get("success") or result.get("warning")]
 		if self.screen is not None:
 			self.clearMarks()
-			self.screen.reloadList()
-			self.screen.showActionFeedback(_("Completed: %(done)d of %(total)d movies") % {"done": sum(bool(result.get("success")) for result in job.results), "total": len(job.results)})
+			self.screen.reloadList(self.neighbor(job.results))
+			# TRANSLATORS: %(done)d is the number of finished movies and %(total)d the number of movies in the job.
+			self.screen.showActionFeedback(ngettext("Completed: %(done)d of %(total)d movie", "Completed: %(done)d of %(total)d movies", len(job.results)) % {"done": sum(bool(result.get("success")) for result in job.results), "total": len(job.results)})
 		if failures:
-			AddNotification(MessageBox, "\n".join(failures), type=MessageBox.TYPE_ERROR)
+			showError("\n".join(failures), timeout=10)
 
-	def maintenance(self):
-		def maintenanceSelected(choice):
-			if not choice or self.screen is None:
+	def neighbor(self, results):
+		# Keeps the cursor next to a movie that left the list.
+		removed = {x["path"] for x in results if x.get("success") and x["action"] in ("move", "trash", "delete", "restore")}
+		items = self.screen.list.list
+		index = self.screen.list.getCurrentIndex()
+		neighbor = None
+		if 0 <= index < len(items) and items[index][0].getPath() in removed:
+			neighbor = next((x[0] for x in items[index + 1:] + items[:index][::-1] if x[0].getPath() not in removed), None)
+		return neighbor
+
+	def maintenance(self, mode):
+		def startMaintenance(root):
+			if not root or self.screen is None:
 				return
-			if choice[1] == "review":
-				self.reviewMaintenance()
-			elif choice[1] == "catalogue":
-				self.scanCatalogue()
-			elif movieMaintenanceState.running:
-				self.screen.session.open(MessageBox, _("A movie maintenance scan is already running. Its progress is shown in Tasks."), type=MessageBox.TYPE_INFO)
-			else:
-				def startMaintenance(root):
-					if not root or self.screen is None:
-						return
-					# Copy the live resume cache on the GUI thread; the worker only receives plain data.
-					from Screens import InfoBarGenerics
-					resumes = {eServiceReference(reference).getPath(): list(value) for reference, value in InfoBarGenerics.resumePointCache.items()}
-					job = MovieMaintenanceJob(root, choice[1], resumes, config.movielist.watchedPercent.value, config.movielist.maintenanceAge.value)
-					movieMaintenanceState.running = True
-					job_manager.AddJob(job, onSuccess=self.maintenanceScanned, onFail=self.maintenanceFailed)
-					self.screen.showActionFeedback(_("Scanning movie folders in the background"))
+			# Copy the live resume cache on the GUI thread; the worker only receives plain data.
+			from Screens import InfoBarGenerics
+			resumes = {eServiceReference(reference).getPath(): list(value) for reference, value in InfoBarGenerics.resumePointCache.items()}
+			job = MovieMaintenanceJob(root, mode, resumes, config.movielist.watchedPercent.value, config.movielist.maintenanceAge.value)
+			movieMaintenanceState.running = True
+			job_manager.AddJob(job, onSuccess=self.maintenanceScanned, onFail=self.maintenanceFailed)
+			self.screen.showActionFeedback(_("Scanning movie folders in the background"))
 
-				root = config.movielist.last_videodir.value if self.screen.libraryActive else self.screen.current_ref.getPath()
-				self.screen.session.openWithCallback(startMaintenance, MovieLocationBox, _("Select the movie folder to scan, including subfolders"), root)
-
-		choices = [(_("Update folder movie counts and sizes"), "statistics"), (_("Find orphaned movie companion files"), "orphans"), (_("Find old watched movies"), "watched")]
-		choices.insert(0, (_("Update movie folder snapshot / latest recordings"), "catalogue"))
-		if movieMaintenanceState.scan is not None:
-			choices.insert(0, (_("Review last maintenance scan"), "review"))
-		self.screen.session.openWithCallback(maintenanceSelected, ChoiceBox, title=_("Movie maintenance"), list=choices)
+		if movieMaintenanceState.running:
+			self.screen.session.open(MessageBox, _("A movie maintenance scan is already running. Its progress is shown in Tasks."), type=MessageBox.TYPE_INFO)
+			return
+		root = config.movielist.last_videodir.value if self.screen.libraryActive else self.screen.current_ref.getPath()
+		self.screen.session.openWithCallback(startMaintenance, MovieLocationBox, _("Select the movie folder to scan, including subfolders"), root, autoAdd=False)
 
 	def scanCatalogue(self):
 		if self.screen is None or movieMaintenanceState.catalogueRunning:
@@ -601,17 +743,24 @@ class MovieSelectionActions:
 	def maintenanceScanned(self, job):
 		movieMaintenanceState.running = False
 		movieMaintenanceState.update(job.root, job.statistics)
-		movieMaintenanceState.scan = {"mode": job.mode, "candidates": job.candidates} if job.mode != "statistics" else None
+		count = len(job.candidates)
+		movieMaintenanceState.scan = {"mode": job.mode, "candidates": job.candidates} if job.mode != "statistics" and count else None
 		if self.screen is not None:
 			self.screen.reloadList()
-		message = _("Folder movie counts and sizes updated.") if job.mode == "statistics" else _("Maintenance scan finished: %d candidates. Review them from Movie maintenance in the context menu.") % len(job.candidates)
-		AddNotification(MessageBox, message, type=MessageBox.TYPE_INFO, timeout=10)
+		if job.mode == "statistics":
+			message = _("Folder movie counts and sizes updated.")
+		elif count:
+			message = ngettext("Maintenance scan finished: %d candidate. Review it from Movie maintenance in the context menu.", "Maintenance scan finished: %d candidates. Review them from Movie maintenance in the context menu.", count) % count
+		else:
+			message = _("Maintenance scan finished: no candidates found.")
+		showInfo(message, timeout=10)
 
 	def reviewMaintenance(self):
-		def maintenanceReviewed(candidates):
+		def maintenanceReviewed(candidates=None):
 			if candidates and self.screen is not None:
-				message = _("Permanently delete %d selected orphaned companion files?") if job["mode"] == "orphans" else _("Move %d selected watched movies and their companion files to the trashcan?")
-				self.screen.session.openWithCallback(partial(self.maintenanceConfirmed, job, candidates), MessageBox, message % len(candidates), type=MessageBox.TYPE_YESNO, default=False)
+				count = len(candidates)
+				message = ngettext("Permanently delete %d selected orphaned companion file?", "Permanently delete %d selected orphaned companion files?", count) if job["mode"] == "orphans" else ngettext("Move %d selected watched movie and its companion files to the trashcan?", "Move %d selected watched movies and their companion files to the trashcan?", count)
+				self.screen.session.openWithCallback(partial(self.maintenanceConfirmed, job, candidates), MessageBox, message % count, type=MessageBox.TYPE_YESNO, default=False)
 
 		job = movieMaintenanceState.scan
 		if job is not None:
@@ -637,13 +786,15 @@ class MovieSelectionActions:
 
 	def orphansFinished(self, job):
 		failures = [f"{basename(result['path'])}: {result.get('error', '')}" for result in job.results if not result["success"]]
-		message = "\n".join(failures) if failures else _("Orphaned companion files removed.")
-		AddNotification(MessageBox, message, type=MessageBox.TYPE_ERROR if failures else MessageBox.TYPE_INFO)
+		if failures:
+			showError("\n".join(failures), timeout=10)
+		else:
+			showInfo(_("Orphaned companion files removed."))
 
 	def renameMenu(self):
 		choices = [(_("Edit title and description"), self.edit), (_("Rename movie file and companion files"), self.rename)]
 		if movieLibrary.getProvider() is not None:
-			choices.append((_("Preview series filenames from the movie database"), self.renameSeries))
+			choices.append((_("Preview series filenames"), self.renameSeries))
 		self.screen.session.openWithCallback(lambda choice: choice[1]() if choice else None, ChoiceBox, title=_("Edit movie"), list=choices)
 
 	def renameSeries(self):
@@ -666,7 +817,9 @@ class MovieSelectionActions:
 				self.screen.session.open(MessageBox, _("No unambiguous series filenames are available. A series name, season and episode are required."), type=MessageBox.TYPE_INFO)
 				return
 			preview = "\n".join(f"{basename(operation['path'])}\n→ {basename(operation['target'])}" for operation in proposals[:20])
-			preview += "\n\n" + _("Rename %(count)d movies with their companion files? %(skipped)d unchanged or incomplete entries were skipped.") % {"count": len(proposals), "skipped": self.seriesSkipped}
+			preview += "\n\n" + ngettext("Rename %d movie with its companion files?", "Rename %d movies with their companion files?", len(proposals)) % len(proposals)
+			if self.seriesSkipped:
+				preview += " " + ngettext("%d unchanged or incomplete entry was skipped.", "%d unchanged or incomplete entries were skipped.", self.seriesSkipped) % self.seriesSkipped
 			if len(proposals) > 20:
 				preview += "\n" + _("The preview shows the first 20 filenames.")
 			self.screen.session.openWithCallback(lambda confirmed: self.run(proposals) if confirmed else None, MessageBox, preview, type=MessageBox.TYPE_YESNO, default=False)
@@ -694,14 +847,10 @@ class MovieSelectionActions:
 				self.seriesSkipped += 1
 		self.loadSeriesBatch()
 
-	def queueMenu(self):
-		def queueClear():
-			moviePlayQueue.items.clear()
-			moviePlayQueue.changed()
-			self.screen.showActionFeedback(_("Play queue cleared"))
-
-		choices = [(_("Add selected movies to the play queue"), self.queueAdd), (_("Edit play queue (%d movies)") % len(moviePlayQueue.items), self.queueEdit), (_("Play queue"), self.queuePlay), (_("Load M3U playlist"), partial(self.queueFile, False)), (_("Save queue as M3U playlist"), partial(self.queueFile, True)), (_("Clear play queue"), queueClear)]
-		self.screen.session.openWithCallback(lambda choice: choice[1]() if choice else None, ChoiceBox, title=_("Movie play queue"), list=choices)
+	def queueClear(self):
+		moviePlayQueue.items.clear()
+		moviePlayQueue.changed()
+		self.screen.showActionFeedback(_("Play queue cleared"))
 
 	def queueAdd(self):
 		items = []
@@ -714,7 +863,7 @@ class MovieSelectionActions:
 			items.append({"path": path, "title": title})
 		moviePlayQueue.add(items)
 		self.clearMarks()
-		self.screen.showActionFeedback(_("Play queue: %d movies (maximum 1024)") % len(moviePlayQueue.items))
+		self.screen.showActionFeedback(ngettext("Play queue: %d movie (maximum 1024)", "Play queue: %d movies (maximum 1024)", len(moviePlayQueue.items)) % len(moviePlayQueue.items))
 
 	def queueEdit(self):
 		def queueSelected(choice):
@@ -744,16 +893,26 @@ class MovieSelectionActions:
 			service.setName(item.get("title", ""))
 			services.append(service)
 		if services:
-			self.screen.playServices(services, index)
+			self.playServices(services, index)
 
 	def queueFile(self, saving):
 		path = config.movielist.lastPlaylistPath.value or join(config.movielist.last_videodir.value, "playlist.m3u8")
 		self.screen.session.openWithCallback(partial(self.queueFilename, saving), VirtualKeyBoard, title=_("Playlist filename (.m3u or .m3u8)"), text=path)
 
 	def queueFilename(self, saving, path):
+		def queueOverwrite(answer):
+			if answer:
+				self.queueFileStart(saving, path, True)
+
 		if path:
-			arguments = (path, [dict(item) for item in moviePlayQueue.items]) if saving else (path,)
-			deferToThreadPool(reactor, movieLibrary.getPool(), writeMoviePlaylist if saving else readMoviePlaylist, *arguments).addBoth(self.queueFileDone, saving, path)
+			if saving and isfile(path):
+				self.screen.session.openWithCallback(queueOverwrite, MessageBox, _("The playlist '%s' already exists. Do you want to replace it?") % basename(path), type=MessageBox.TYPE_YESNO, default=False)
+			else:
+				self.queueFileStart(saving, path)
+
+	def queueFileStart(self, saving, path, overwrite=False):
+		arguments = (path, [dict(item) for item in moviePlayQueue.items], overwrite) if saving else (path,)
+		deferToThreadPool(reactor, movieLibrary.getPool(), writeMoviePlaylist if saving else readMoviePlaylist, *arguments).addBoth(self.queueFileDone, saving, path)
 
 	def queueFileDone(self, result, saving, path=None):
 		if self.screen is not None:

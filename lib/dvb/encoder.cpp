@@ -35,6 +35,23 @@
 #define DREAMSOURCE_PIPE_SIZE (1024 * 1024)
 #endif
 
+/* the H.264 encoder of Cedrus on the Allwinner H6 and its stream server worker */
+#define SUNXI_H6_TRANSCODE "/usr/bin/h6-transcode"
+#define SUNXI_H6_ENCODER_NAME "cedrus-enc"
+
+static bool sunxi_h6_encoder_available()
+{
+	for (int index = 0; index < 16; index++)
+	{
+		char filename[64];
+
+		snprintf(filename, sizeof(filename), "/sys/class/video4linux/video%d/name", index);
+		if (CFile::contains_word(filename, SUNXI_H6_ENCODER_NAME))
+			return true;
+	}
+	return false;
+}
+
 #ifdef DREAMNEXTGEN
 #define AMVENC_AVC_IOC_MAGIC 'E'
 #define AMVENC_AVC_IOC_GET_DEVINFO _IOW(AMVENC_AVC_IOC_MAGIC, 0xf0, uint32_t)
@@ -942,6 +959,17 @@ eEncoder::eEncoder()
 		}
 #endif
 
+		/*
+		 * Allwinner H6: like on the GTX, a worker takes the plain stream of the
+		 * service from port 8001 and encodes it on the H.264 encoder of Cedrus.
+		 */
+		if (encoder.empty() && access(SUNXI_H6_TRANSCODE, X_OK) == 0 && sunxi_h6_encoder_available())
+		{
+			eDebug("[eEncoder] registering Allwinner H6 encoder backend");
+			encoder.emplace_back(nullptr, nullptr);
+			encoder.back().backend = EncoderContext::backend_sunxi_h6;
+		}
+
 #ifdef DREAMNEXTGEN
 		if(encoder.empty() && access("/dev/amvenc_avc", R_OK | W_OK) == 0 && access("/dev/videograbber", R_OK | W_OK) == 0)
 		{
@@ -1055,6 +1083,44 @@ int eEncoder::allocateEncoder(const std::string &serviceref, int &buffersize,
 		return slot.encoder_fd;
 	}
 #endif
+
+	if (encoder[encoder_index].backend == EncoderContext::backend_sunxi_h6)
+	{
+		EncoderContext &slot = encoder[encoder_index];
+
+		if (serviceref.compare(0, 2, "1:") || (!vcodec.empty() && vcodec != "h264") ||
+			(!acodec.empty() && acodec != "aac") || width < 64 || width > 1920 ||
+			height < 64 || height > 1080 || bitrate < 64000 || bitrate > 20000000)
+		{
+			eWarning("[eEncoder] H6 transcoder: unsupported request");
+			return -1;
+		}
+		if (framerate > 0 && framerate <= 60)
+			framerate *= 1000;
+		if (framerate < 1000 || framerate > 30000)
+		{
+			eWarning("[eEncoder] H6 transcoder: unsupported frame rate %d", framerate);
+			return -1;
+		}
+		std::string w = std::to_string(width & ~15);
+		std::string h = std::to_string(height & ~1);
+		std::string fps = std::to_string(framerate), bps = std::to_string(bitrate);
+		const char *args[] = { SUNXI_H6_TRANSCODE, serviceref.c_str(), "h264",
+			w.c_str(), h.c_str(), fps.c_str(), bps.c_str(), nullptr };
+		GError *error = nullptr;
+		if (!g_spawn_async_with_pipes(nullptr, const_cast<char **>(args), nullptr, G_SPAWN_CLOEXEC_PIPES,
+			nullptr, nullptr, nullptr, &slot.output_fd, &slot.encoder_fd, nullptr, &error))
+		{
+			eWarning("[eEncoder] H6 transcoder: %s", error->message);
+			g_error_free(error);
+			return -1;
+		}
+		eDebug("[eEncoder] H6 transcoder: %sx%s %s/1000 fps %s bit/s", w.c_str(), h.c_str(), fps.c_str(), bps.c_str());
+		slot.vcodec = "h264";
+		slot.state = EncoderContext::state_running;
+		buffersize = 188 * 256;
+		return slot.encoder_fd;
+	}
 
 	if(encoder[encoder_index].backend == EncoderContext::backend_dreamsource)
 	{
@@ -1530,6 +1596,17 @@ void eEncoder::freeEncoder(int encoderfd)
 		return;
 	}
 #endif
+
+	if (encoder[encoder_index].backend == EncoderContext::backend_sunxi_h6)
+	{
+		EncoderContext &slot = encoder[encoder_index];
+
+		close(slot.output_fd); // end of file on its stdin stops the worker and its raw 8001 stream
+		close(slot.encoder_fd);
+		slot.output_fd = slot.encoder_fd = -1;
+		slot.state = EncoderContext::state_idle;
+		return;
+	}
 
 	if(encoder[encoder_index].backend == EncoderContext::backend_dreamsource)
 	{

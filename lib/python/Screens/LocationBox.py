@@ -535,7 +535,7 @@ class LocationBox(Screen, NumericalTextInput):
 
 
 class MovieLocationBox(LocationBox):
-	def __init__(self, session, text, currDir, minFree=None):
+	def __init__(self, session, text, currDir, minFree=None, autoAdd=True):
 		LocationBox.__init__(
 			self,
 			session,
@@ -545,7 +545,7 @@ class MovieLocationBox(LocationBox):
 			bookmarks=config.movielist.videodirs,
 			windowTitle=_("Select Media Location"),
 			minFree=minFree,
-			autoAdd=True,
+			autoAdd=autoAdd,
 			editDir=True,
 			inhibitDirs=DEFAULT_INHIBIT_DIRECTORIES,
 			# inhibitMounts=None

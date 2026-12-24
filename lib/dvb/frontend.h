@@ -7,6 +7,7 @@
 
 #include <map>
 #include <array>
+#include <chrono>
 #include <memory>
 #include <lib/dvb/idvb.h>
 #include <lib/dvb/frontendparms.h>
@@ -163,6 +164,18 @@ private:
 	bool setSecSequencePos(int steps);
 	int calculateSignalPercentage(int signalqualitydb);
 	void calculateSignalQuality(int snr, int &signalquality, int &signalqualitydb);
+
+	struct SignalStats
+	{
+		std::chrono::steady_clock::time_point time;
+		bool valid = false;
+		int qualityDb = 0;
+		int quality = 0;
+		int strength = 0;
+		int missing = 0; // consecutive replies without DTV_STAT data, reset on tune
+	} m_signalStats;
+	bool m_signalStatsSeparate = false; // the driver rejects the combined DTV_STAT request, kept across tunes
+	bool readSignalStats();
 
 	static int PriorityOrder;
 	static int PreferredFrontendIndex;

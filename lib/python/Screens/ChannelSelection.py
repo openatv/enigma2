@@ -553,9 +553,8 @@ class ChannelSelectionBase(Screen):
 		self.setRoot(ref, justSet)
 
 	def getBouquetNumOffset(self, bouquet):
-		if not config.usage.multibouquet.value:
+		if bouquet is None or not config.usage.multibouquet.value:  # The root is None while the channel list is being rebuilt.
 			return 0
-		bStr = bouquet.toString()  # TODO Do we need this?  # noqa F841
 		offset = 0
 		if "userbouquet." in bouquet.toCompareString():
 			serviceHandler = eServiceCenter.getInstance()
@@ -1481,6 +1480,7 @@ class ChannelSelectionEdit:
 				direction = _("W")
 			else:
 				direction = _("E")
+			# TRANSLATORS: Orbital position of the satellite, for example 19.2°E.
 			messageText = _("Are you sure to remove all %d.%d%s%s services?") % (unsigned_orbpos / 10, unsigned_orbpos % 10, "\u00B0", direction)
 		self.session.openWithCallback(self.removeSatelliteServicesCallback, MessageBox, messageText)
 

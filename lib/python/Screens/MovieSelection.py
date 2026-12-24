@@ -8,6 +8,7 @@ from enigma import eRCInput, eServiceCenter, eServiceReference, eServiceReferenc
 import NavigationInstance
 from RecordTimer import AFTEREVENT, RecordTimerEntry
 from Components.ActionMap import HelpableActionMap, NumberActionMap
+from Components.ChoiceList import ChoiceEntryComponent, ChoiceList
 from Components.config import ConfigDictionarySet, ConfigLocations, ConfigSelection, ConfigSelectionNumber, ConfigSet, ConfigSubsection, ConfigText, ConfigYesNo, config
 from Components.DiskInfo import DiskInfo
 from Components.Harddisk import harddiskmanager
@@ -20,7 +21,6 @@ from Components.MovieListStyle import movieListStyles
 from Components.Pixmap import MultiPixmap, Pixmap
 from Components.PluginComponent import plugins
 from Components.ServiceEventTracker import InfoBarBase, ServiceEventTracker
-from Components.SystemInfo import BoxInfo
 from Components.UsageConfig import preferredTimerPath
 from Components.Sources.Progress import Progress
 from Components.Sources.ServiceEvent import ServiceEvent
@@ -38,7 +38,6 @@ from Screens.ParentalControlSetup import ProtectedScreen
 from Screens.Playback import PlaybackSettings
 from Screens.Screen import Screen, ScreenSummary
 from Screens.Setup import Setup
-from Screens.TagEditor import TagEditor
 from Screens.VirtualKeyBoard import VirtualKeyBoard
 from Tools.BoundFunction import boundFunction
 from Tools.CopyFiles import copyFiles, deleteFiles, moveFiles
@@ -277,6 +276,12 @@ class MovieSelection(Screen, SelectionEventInfo, InfoBarBase, ProtectedScreen):
 		movieLibrary.invalidate()
 		provider = movieLibrary.providers.get(movieLibrary.getProvider(), (0, None))[1]
 		self.libraryActive = config.movielist.startView.value == "library" and "browse" in getattr(provider, "capabilities", ())
+		libraryState = MovieLibraryView.returnState
+		MovieLibraryView.returnState = None
+		if selectedmovie is None or not libraryState or libraryState[2] != selectedmovie.getPath():
+			libraryState = None
+		else:
+			self.libraryActive = True
 		if selectedmovie is None and movieListSettings.useHome():
 			config.movielist.last_videodir.value = config.usage.default_path.value
 			config.movielist.last_videodir.save()
@@ -330,6 +335,8 @@ class MovieSelection(Screen, SelectionEventInfo, InfoBarBase, ProtectedScreen):
 		self.okState = None  # Tracks the OK key: None, "pressed" or "long".
 		self.folderView = MovieFolderView(self)
 		self.libraryView = MovieLibraryView(self)
+		if libraryState:  # Return to the library page that started the playback.
+			self.libraryView.parameters, self.libraryView.history, self.libraryView.restorePath = libraryState
 		self.autoPreviewTimer = eTimer()
 		self.autoPreviewTimer.callback.append(self.autoPreview)
 		self.recordingLengthTimer = eTimer()
@@ -1188,94 +1195,20 @@ class MovieSelection(Screen, SelectionEventInfo, InfoBarBase, ProtectedScreen):
 			self.close(current)
 
 	def doContext(self):
-		def buildMenu(service):
-			menu = [(_("Settings") + "...", self.configure)]
-			if self.libraryActive:
-				menu.extend(self.libraryView.getMenu())
-			else:
-				menu.extend([
-					(_("View") + "...", self.selectMovieView),
-					(_("Temporary layout and sorting"), self.movieActions.temporaryView),
-					(_("Refresh movie folder"), self.refreshMovieFolder),
-					(_("Play queue / playlists"), self.movieActions.queueMenu),
-					(_("Sort by") + "...", self.selectSortby)
-				])
-				if config.movielist.virtualGrouping.value != "off":
-					menu.append((_("Toggle series grouping for this folder"), self.folderView.toggleGrouping))
-				if not service or not service.getPath().startswith("aml://"):
-					menu.append((_("Remove Bookmark") if self.exist_bookmark() else _("Add Bookmark"), self.do_addbookmark))
-					if service:
-						inTrash = TRASHCAN in normpath(service.getPath()).split("/")
-						if service.flags & eServiceReference.mustDescent:
-							if isTrashFolder(service):
-								menu.append((_("Permanently remove all deleted items"), self.purgeAll))
-							else:
-								if inTrash:
-									menu.append((_("Restore to original location"), self.movieActions.restore))
-								menu.extend([
-									(_("Delete"), self.do_delete),
-									(_("Move"), self.do_move),
-									(_("Copy"), self.do_copy),
-									(_("Rename"), self.do_rename),
-									(_("Hide this folder"), self.movieActions.hideFolder)
-								])
-						else:
-							menu.extend([
-								(_("Select all movies in this list"), self.movieActions.markAll),
-								(_("Clear movie selection"), self.movieActions.clearMarks),
-								(_("Play selected movies"), self.movieActions.playSelected),
-								(_("Chapter markers and playback position"), self.movieActions.markers),
-								(_("Mark selected movies as watched"), boundFunction(self.movieActions.setWatched, True)),
-								(_("Mark selected movies as unwatched"), boundFunction(self.movieActions.setWatched, False))
-							])
-							selected = tuple(x[0] for x in self.movieActions.selectedItems())
-							if config.movielist.eitMode.value != "off":
-								menu.append((_("Create missing EIT files"), self.movieActions.createEit))
-							menu.extend((action["label"], boundFunction(action["callback"], self.session, selected)) for name, action in sorted(movieLibrary.actions.items()) if action["multiple"] or len(selected) == 1)
-							if inTrash:
-								menu.append((_("Restore to original location"), self.movieActions.restore))
-							menu.extend([
-								(_("Delete"), self.do_delete),
-								(_("Move"), self.do_move),
-								(_("Copy"), self.do_copy),
-								(_("Reset playback position"), self.do_reset),
-								(_("Rename"), self.do_rename),
-								(_("Mark / unmark movie"), self.movieActions.toggleMark)
-							])
-							if BoxInfo.getItem("CanOfflineDecode"):
-								menu.append((_("Start offline decode"), self.do_decode))
-							if isfile(f"{service.getPath().rstrip("/")}.meta"):
-								menu.append((_("Edit Tags"), self.do_tageditor))
-							# Plugins expect a valid selection, so only include them if we selected a non-directory.
-							menu.extend([(x.description, boundFunction(x, self.session, service)) for x in plugins.getPlugins(PluginDescriptor.WHERE_MOVIELIST)])
-				menu.extend([
-					(_("Create Directory"), self.do_createdir),
-					(_("Hidden folders"), self.movieActions.hiddenFolders),
-					(_("Virtual collections"), self.folderView.collections),
-					(_("Movie maintenance"), self.movieActions.maintenance),
-					(_("Device mounts") + "...", self.showDeviceMounts),
-					(_("Network mounts") + "...", self.showNetworkMounts)
-				])
-			return menu
+		def menuSelection():
+			current = self.getCurrent()
+			return self.libraryActive, self.physical, current.getPath() if current is not None else None, frozenset(self.list.markedPaths)
 
-		def menuClosed(answer):
-			if answer:
-				answer[1]()
+		def menuClosed(callback=None):
+			if callback:
+				# A background job can clear the marks or move the cursor while a submenu is open.
+				if callback != self.configure and menuSelection() != selection:
+					self.showActionFeedback(_("The selection has changed. Please open the menu again."))
+				else:
+					callback()
 
-		def openMenu():
-			self.session.openWithCallback(menuClosed, ChoiceBox, choiceList=buildMenu(self.getCurrent() or None), buttonList=["menu", "info", "1", "2", "3", "4", "5", "6", "7", "8", "9", "0", "red", "green", "yellow", "blue", "text"], windowTitle=_("Movie Selection Settings"))
-
-		def pinEntered(answer):
-			if answer:
-				self.protectContextMenu = False
-				openMenu()
-			elif answer is not None:
-				self.session.open(MessageBox, _("The PIN code entered is incorrect!"), MessageBox.TYPE_ERROR)
-
-		if self.protectContextMenu and config.ParentalControl.setuppinactive.value and config.ParentalControl.config_sections.context_menus.value:
-			self.session.openWithCallback(pinEntered, PinInput, pinList=[x.value for x in config.ParentalControl.servicepin], triesEntry=config.ParentalControl.retries.servicepin, title=_("Please enter the correct pin code"), windowTitle=_("Enter pin code"))
-		else:
-			openMenu()
+		selection = menuSelection()
+		self.session.openWithCallback(menuClosed, MovieSelectionContextMenu, self)
 
 	def can_library(self, item):
 		return True
@@ -1370,12 +1303,16 @@ class MovieSelection(Screen, SelectionEventInfo, InfoBarBase, ProtectedScreen):
 			self.close(service)
 
 	def saveLocalSettings(self):
-		try:
-			path = join(config.movielist.last_videodir.value, ".e2settings.pkl")
-			with open(path, "wb") as fd:
-				dump(self.settings, fd, protocol=5)
-		except OSError as err:
-			print(f"[MovieSelection] Error {err.errno}: Failed to save settings to '{path}'!  ({err.strerror})")
+		if config.movielist.settings_per_directory.value:  # The file is only read with per folder settings.
+			try:
+				path = join(config.movielist.last_videodir.value, ".e2settings.pkl")
+				with open(path, "wb") as fd:
+					dump(self.settings, fd, protocol=5)
+				folder = normpath(config.movielist.last_videodir.value)
+				if folder in movieMaintenanceState.directorySettings:
+					movieMaintenanceState.directorySettings[folder] = dict(self.settings)
+			except OSError as err:
+				print(f"[MovieSelection] Error {err.errno}: Failed to save settings to '{path}'!  ({err.strerror})")
 		# Also set config items, in case the user has a read-only disk.
 		config.movielist.moviesort.value = self.settings["moviesort"]
 		config.movielist.description.value = self.settings["description"]
@@ -1430,6 +1367,7 @@ class MovieSelection(Screen, SelectionEventInfo, InfoBarBase, ProtectedScreen):
 	def sortBy(self, newType):
 		print(f"[MovieSelection] Sort by '{newType}'.")
 		self.settings["moviesort"] = newType
+		self.movieActions.sortType = None  # A saved sort order replaces the temporary one.
 		self.saveLocalSettings()
 		self.setSortType(newType)
 		self.reloadList()
@@ -1563,7 +1501,7 @@ class MovieSelection(Screen, SelectionEventInfo, InfoBarBase, ProtectedScreen):
 	def setCurrentRef(self, path):
 		self.current_ref = eServiceReference(eServiceReference.idFile, eServiceReference.noFlags, eServiceReferenceFS.directory)
 		self.current_ref.setPath(path)
-		self.current_ref.setName("16384:jpg 16384:png 16384:gif 16384:bmp")  # Magic: This sets extra things to show.
+		self.current_ref.setName("16384:jpg 16384:jpeg 16384:jpe 16384:png 16384:gif 16384:bmp 16384:svg 16384:webp")  # Magic: This sets extra things to show.
 
 	def reloadList(self, sel=None, home=False):
 		if self.libraryActive:
@@ -1580,6 +1518,16 @@ class MovieSelection(Screen, SelectionEventInfo, InfoBarBase, ProtectedScreen):
 		movieLibrary.invalidate([x[0].getPath() for x in self.list.list])
 		self.reloadList()
 
+	def updateTitle(self):
+		title = ""
+		if config.usage.setup_level.index >= 2:  # Expert+.
+			title += config.movielist.last_videodir.value
+		if self.selected_tags:
+			title += " - {", ".join(self.selected_tags)}"
+		caption = _("Advance Movie List") if movieLibrary.getProvider() is not None else _("Movie Selection")
+		title = f"{caption} · {title}" if title else caption
+		self.setTitle(self.folderView.groups[self.folderView.active]["title"] if self.folderView.active else title)
+
 	def reloadWithDelay(self):
 		if self.libraryActive:
 			return
@@ -1595,25 +1543,20 @@ class MovieSelection(Screen, SelectionEventInfo, InfoBarBase, ProtectedScreen):
 			self["TrashcanSize"].update(config.movielist.last_videodir.value)
 		if self.reload_sel is None:
 			self.reload_sel = self.getCurrent()
-		if cached and normpath(self.current_ref.getPath()) in movieMaintenanceState.directorySettings:
-			self.applyConfigSettings(movieMaintenanceState.directorySettings[normpath(self.current_ref.getPath())])
+		folder = normpath(self.current_ref.getPath())
+		perDirectory = config.movielist.settings_per_directory.value
+		if perDirectory and cached and folder in movieMaintenanceState.directorySettings:
+			self.applyConfigSettings(movieMaintenanceState.directorySettings[folder])
 		else:
 			self.loadLocalSettings()
-			if config.movielist.fileListCache.value != "off":
-				movieMaintenanceState.directorySettings[normpath(self.current_ref.getPath())] = dict(self.settings)
+			if perDirectory and config.movielist.fileListCache.value != "off":
+				movieMaintenanceState.directorySettings[folder] = dict(self.settings)
 		self["list"].reload(self.current_ref, self.selected_tags)
 		self.folderView.load()
 		self.list.markedPaths.intersection_update(item[0].getPath() for item in self.list.list)
-		self["MovieSelectionStatus"].text = _("%d movies selected") % len(self.list.markedPaths) if self.list.markedPaths else ""
+		self["MovieSelectionStatus"].text = ngettext("%d movie selected", "%d movies selected", len(self.list.markedPaths)) % len(self.list.markedPaths) if self.list.markedPaths else ""
 		self.updateTags()
-		title = ""
-		if config.usage.setup_level.index >= 2:  # Expert+.
-			title += config.movielist.last_videodir.value
-		if self.selected_tags:
-			title += " - {", ".join(self.selected_tags)}"
-		caption = _("Advance Movie List") if movieLibrary.getProvider() is not None else _("Movie Selection")
-		title = f"{caption} · {title}" if title else caption
-		self.setTitle(self.folderView.groups[self.folderView.active]["title"] if self.folderView.active else title)
+		self.updateTitle()
 		self.displayMovieOffStatus()
 		self.displaySortStatus()
 		if not (self.reload_sel and self["list"].moveTo(self.reload_sel)) and self.reload_home:
@@ -1712,11 +1655,12 @@ class MovieSelection(Screen, SelectionEventInfo, InfoBarBase, ProtectedScreen):
 	def showTagWarning(self):
 		self.session.open(MessageBox, _("No tags are set on these movies."), MessageBox.TYPE_ERROR, windowTitle=self.getTitle())
 
-	def selectMovieLocation(self, title, callback):
+	def selectMovieLocation(self, title, callback, autoAdd=True):
 		bookmarks = [(f"({_("Other")}...)", None)]
 		buildMovieLocationList(bookmarks)
 		self.onMovieSelected = callback
 		self.movieSelectTitle = title
+		self.movieSelectAutoAdd = autoAdd
 		self.session.openWithCallback(self.gotMovieLocation, ChoiceBox, title=title, list=bookmarks)
 
 	def gotMovieLocation(self, choice):
@@ -1726,7 +1670,7 @@ class MovieSelection(Screen, SelectionEventInfo, InfoBarBase, ProtectedScreen):
 			return
 		if isinstance(choice, tuple):
 			if choice[1] is None:  # Display full browser, which returns string.
-				self.session.openWithCallback(self.gotMovieLocation, MovieLocationBox, self.movieSelectTitle, config.movielist.last_videodir.value)
+				self.session.openWithCallback(self.gotMovieLocation, MovieLocationBox, self.movieSelectTitle, config.movielist.last_videodir.value, autoAdd=self.movieSelectAutoAdd)
 				return
 			choice = choice[1]
 		choice = normpath(choice)
@@ -1805,14 +1749,6 @@ class MovieSelection(Screen, SelectionEventInfo, InfoBarBase, ProtectedScreen):
 		if msg:
 			self.session.open(MessageBox, msg, type=MessageBox.TYPE_ERROR, timeout=5, windowTitle=self.getTitle())
 
-	def do_tageditor(self):
-		item = self.getCurrentSelection()
-		if not isFolder(item):
-			self.session.openWithCallback(self.tageditorCallback, TagEditor, service=item[0])
-
-	def tageditorCallback(self, tags):
-		return
-
 	def do_rename(self):
 		if self.movieActions.selectedItems():
 			self.movieActions.renameMenu()
@@ -1836,9 +1772,9 @@ class MovieSelection(Screen, SelectionEventInfo, InfoBarBase, ProtectedScreen):
 			title=_("Rename"),
 			text=name)
 
-	def do_decode(self):
+	def do_decode(self, item=None):
 		from ServiceReference import ServiceReference
-		item = self.getCurrentSelection()
+		item = item or self.getCurrentSelection()
 		info = item[1]
 		serviceref = ServiceReference(None, reftype=eServiceReference.idDVB, path=item[0].getPath())
 		name = f"{info.getName(item[0])} - decoded"
@@ -1948,6 +1884,7 @@ class MovieSelection(Screen, SelectionEventInfo, InfoBarBase, ProtectedScreen):
 					inlist.append(d)
 			self.onMovieSelected = self.gotMoveMovieDest
 			self.movieSelectTitle = title
+			self.movieSelectAutoAdd = False  # A move destination is no bookmark.
 			self.session.openWithCallback(self.gotMovieLocation, ChoiceBox, title=title, list=bookmarks)
 
 	def gotMoveMovieDest(self, choice):
@@ -1978,7 +1915,7 @@ class MovieSelection(Screen, SelectionEventInfo, InfoBarBase, ProtectedScreen):
 			if info is None:  # Special case.
 				return
 			name = info and info.getName(current) or _("this recording")
-			self.selectMovieLocation(title=f"{_("Select copy destination for:")} {name}", callback=self.gotCopyMovieDest)
+			self.selectMovieLocation(title=f"{_("Select copy destination for:")} {name}", callback=self.gotCopyMovieDest, autoAdd=False)
 
 	def gotCopyMovieDest(self, choice):
 		if not choice:
@@ -2140,7 +2077,7 @@ class MovieSelection(Screen, SelectionEventInfo, InfoBarBase, ProtectedScreen):
 		recordings = self.session.nav.getRecordings(False, pNavigation.isRealRecording)
 		nextRecordingTime = -1 if recordings else self.session.nav.RecordTimer.getNextRecordingTime()
 		msg = f"\n\n{_("Recording(s) are in progress or coming up in few seconds!")}" if recordings or (nextRecordingTime > 0 and (nextRecordingTime - int(time())) < 120) else ""
-		self.session.openWithCallback(self.purgeConfirmed, MessageBox, f"{_("Permanently delete all recordings in the trashcan?")}{msg}", windowTitle=self.getTitle())
+		self.session.openWithCallback(self.purgeConfirmed, MessageBox, f"{_("Permanently delete all recordings in the trashcan?")}{msg}", default=False, windowTitle=self.getTitle())
 
 	def purgeConfirmed(self, confirmed):
 		if not confirmed:
@@ -2282,6 +2219,71 @@ class MovieSelection(Screen, SelectionEventInfo, InfoBarBase, ProtectedScreen):
 					self.session.open(SubsSearch, E2SubsSeeker(self.session, settings), settings, filepath=path, searchTitles=[name], standAlone=True)
 				except Exception as err:
 					print(f"[MovieSelection] Error: Start SubsSupport plugin failed!  ({str(err)})")
+
+
+class MovieSelectionContextMenu(Screen):
+	def __init__(self, session, csel, menu=None, title=None):
+		Screen.__init__(self, session, enableHelp=True)
+		self.skinName = ["MovieSelectionContextMenu", "ChannelContextMenu"]
+		self.csel = csel
+		if menu is None:
+			title, menu = csel.movieActions.contextMenu()
+			if self.isProtected():
+				self.onFirstExecBegin.append(boundFunction(self.session.openWithCallback, self.protectResult, PinInput, pinList=[x.value for x in config.ParentalControl.servicepin], triesEntry=config.ParentalControl.retries.servicepin, title=_("Please enter the correct pin code"), windowTitle=_("Enter pin code")))
+		self.setTitle(title)
+		self.shortcuts = {key: (text, action) for text, key, action in menu if key not in ("bullet", "menu")}
+		self["key_red"] = StaticText(_("Cancel"))
+		self["key_green"] = StaticText(_("Select"))
+		self["key_yellow"] = StaticText()
+		self["key_blue"] = StaticText()
+		self["key_menu"] = StaticText("MENU")
+		self["menu"] = ChoiceList([ChoiceEntryComponent(key, (text, action)) for text, key, action in menu])
+		self["actions"] = HelpableActionMap(self, ["SelectCancelActions", "MenuActions"], {
+			"cancel": (self.keyCancel, _("Cancel and exit the context menu")),
+			"select": (self.keySelect, _("Select the currently highlighted action")),
+			"menu": (boundFunction(self.close, csel.configure), _("Open the Movie Selection Settings screen"))
+		}, prio=0, description=_("Movie Selection Context Menu Actions"))
+		if self.shortcuts:
+			self["shortcutActions"] = HelpableActionMap(self, ["NumberActions", "InfoActions"], {x: (boundFunction(self.runAction, *self.shortcuts[x]), self.shortcuts[x][0]) for x in self.shortcuts}, prio=0, description=_("Movie Selection Context Menu Actions"))
+		self["navigationActions"] = HelpableActionMap(self, ["NavigationActions"], {
+			"top": (self["menu"].goTop, _("Move to the first line / screen")),
+			"pageUp": (self["menu"].goPageUp, _("Move up a screen")),
+			"up": (self["menu"].goLineUp, _("Move up a line")),
+			"down": (self["menu"].goLineDown, _("Move down a line")),
+			"pageDown": (self["menu"].goPageDown, _("Move down a screen")),
+			"bottom": (self["menu"].goBottom, _("Move to the last line / screen"))
+		}, prio=0, description=_("Movie Selection Context Menu Navigation Actions"))
+		self.onLayoutFinish.append(self.layoutFinished)
+
+	def isProtected(self):
+		return self.csel.protectContextMenu and config.ParentalControl.setuppinactive.value and config.ParentalControl.config_sections.context_menus.value
+
+	def protectResult(self, answer):
+		if answer:
+			self.csel.protectContextMenu = False
+		elif answer is not None:
+			self.session.openWithCallback(self.keyCancel, MessageBox, _("The PIN code entered is incorrect!"), MessageBox.TYPE_ERROR)
+		else:
+			self.keyCancel()
+
+	def layoutFinished(self):
+		self["menu"].enableAutoNavigation(False)
+
+	def keyCancel(self, *args):
+		self.close()
+
+	def keySelect(self):
+		self.runAction(*self["menu"].getCurrent()[0])
+
+	def runAction(self, text, action):
+		def submenuClosed(callback=None):
+			if callback:  # EXIT in a submenu returns to this menu.
+				self.close(callback)
+
+		if isinstance(action, list):
+			self.session.openWithCallback(submenuClosed, MovieSelectionContextMenu, self.csel, action, text.removesuffix("..."))
+		else:
+			self.close(action)
 
 
 class MovieSelectionSummary(ScreenSummary):
