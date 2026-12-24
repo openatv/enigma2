@@ -445,11 +445,15 @@ class choicesList:
 			default = next(iter(choices.keys()))
 		return default
 
+	def find(self, value):  # Return the index of the value, or None if the value is not in the list.
+		value = str(value)
+		for index, choice in enumerate(self.__list__()):
+			if str(choice) == value:
+				return index
+		return None
+
 	def index(self, value):
-		try:
-			return list(map(str, self.__list__())).index(str(value))
-		except (ValueError, IndexError):  # Occurs, for example, when default is not in list.
-			return 0  # DEBUG: Is it appropriate to return the first item if the index is invalid?
+		return self.find(value) or 0  # DEBUG: Is it appropriate to return the first item if the index is invalid?
 
 	def updateItemDescription(self, index, descr):  # This is only used in nimmanager.py / connectedToChanged.
 		if self.type == choicesList.TYPE_LIST:
@@ -957,7 +961,8 @@ class ConfigSelection(ConfigElement):
 	def setValue(self, value):
 		prev = self._value
 		self._descr = None
-		self._value = self.choices[self.choices.index(value)] if str(value) in map(str, self.choices) else self.default
+		index = self.choices.find(value)
+		self._value = self.default if index is None else self.choices[index]
 		if self._value != prev:
 			self.changed()
 
@@ -1030,7 +1035,11 @@ class ConfigSelectionInteger(ConfigSelection):
 		self.step = step
 		self.wrap = wrap
 		self.units = units
-		ConfigSelection.__init__(self, choices=[(x, (ngettext(units[0], units[1], x) % x if units and isinstance(units, (list, tuple)) else str(x))) for x in range(first, last + 1, step)], default=default)
+		if units and isinstance(units, (list, tuple)):
+			choices = [(x, ngettext(units[0], units[1], x) % x) for x in range(first, last + 1, step)]
+		else:
+			choices = [(x, str(x)) for x in range(first, last + 1, step)]
+		ConfigSelection.__init__(self, choices=choices, default=default)
 
 	def handleKey(self, key, callback=None):
 		if not self.wrap:
