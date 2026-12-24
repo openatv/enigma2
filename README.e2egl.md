@@ -459,6 +459,8 @@ row changed by a spec-less repaint shows its old content until the bar arrives.
 | `config.misc.animation.speed` | 15, range 15-30 (5-30 on dreamone/dreamtwo) | `setAnimation_speed()` |
 | `config.misc.animation.toast_speed` | 10, range 5-30 | `setAnimation_toast_speed()` |
 | `config.misc.animation.listbox` | off | `setAnimation_current_listbox()` |
+| `config.misc.animation.eventBased` | off, on with `E2EGL_EVENT_ANIMATION=1`; expert level | `setAnimation_event()` |
+| `config.misc.animation.vsync` | off, on with `E2EGL_VSYNC_PACING=1`; expert level, only with a vsync source and event based animations | `setAnimation_event()` |
 | `config.misc.animation.profiles` | on | `setAnimation_profiles()` |
 | `config.misc.animation.dialog` / `popup` / `toast` | 18 / 16 / 17 | `setAnimation_profiles()` |
 
@@ -550,7 +552,8 @@ All variables are read once at first use.
 | --- | --- | --- |
 | `E2EGL_ANIMATION_DAMAGE` | on | Unset, empty or anything but `0`: listbox selection transitions and the synchronous window fallback without a scene FBO but with preserved swap redraw only the damaged area per frame. `0` redraws the full frame. |
 | `E2EGL_DREAMBCM_WINDOW` | unset | Dreambox BCM: unset, empty, `0`, `none` or `null` passes a null native window to `eglCreateWindowSurface` (driver default window); any other value passes an `fbdev_window` with the surface size. |
-| `E2EGL_EVENT_ANIMATION` | off | A value starting with `1`: window and listbox animations are driven from the render thread instead of running synchronously; compact window snapshots are captured for this path. Windows need a scene FBO; listbox selections also run on a preserved surface without one. Otherwise synchronous. |
+| `E2EGL_VSYNC_PACING` | off | Default of `config.misc.animation.vsync`, on with a value starting with `1`. Dreambox BCM, dreamone/dreamtwo and SDL host builds with event based animations: starts event animation frames a few ms before the vsync after the previous one. Dreambox BCM times it from swaps that block until a vsync and the period of `/proc/stb/video/videomode`, dreamone/dreamtwo from the OSD vsync timestamps and the HDMI rate in `/sys/class/display/vinfo`, SDL host builds from swaps that block and the refresh rate SDL reports. Otherwise fixed 16 ms and listbox delays. |
+| `E2EGL_EVENT_ANIMATION` | off | Default of `config.misc.animation.eventBased`, on with a value starting with `1`: window and listbox animations are driven from the render thread instead of running synchronously; compact window snapshots are captured for this path. Windows need a scene FBO; listbox selections also run on a preserved surface without one. Otherwise synchronous. |
 | `E2EGL_GPIXMAP_GLES` | on | A value starting with `0`, `n`, `N`, `f` or `F` disables the GPU path for `gPixmap` offscreen drawing. |
 | `E2EGL_NXPL_RELEASE_NXPL` | off | NXPL: non-empty and not starting with `0` destroys the native window, unregisters the display and leaves the platform at shutdown; otherwise teardown is skipped. |
 | `E2EGL_NXPL_UNINIT_NEXUS` | off | NXPL: with `E2EGL_NXPL_RELEASE_NXPL` on and a join via `NxClient_Join`, also calls `NxClient_Uninit` at shutdown; otherwise the client stays joined. |

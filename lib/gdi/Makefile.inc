@@ -80,6 +80,8 @@ gdiinclude_HEADERS += \
 	gdi/egl/ganimationstyles.h \
 	gdi/egl/gselectionanimation.h \
 	gdi/egl/gselectiongesture.h \
+	gdi/egl/gswapvsyncsource.h \
+	gdi/egl/gvsyncclock.h \
 	gdi/egl/inative_window_provider.h \
 	gdi/egl/shader/gadvanced_shader.h \
 	gdi/egl/shader/gshader.h \
@@ -95,7 +97,8 @@ if DREAMNEXTGEN
 gdi_libenigma_gdi_a_SOURCES += \
 	gdi/egl/platform/amlogic/amlogic_fb_output.cpp
 gdiinclude_HEADERS += \
-	gdi/egl/platform/amlogic/amlogic_fb_output.h
+	gdi/egl/platform/amlogic/amlogic_fb_output.h \
+	gdi/egl/platform/amlogic/amlogic_vsync_source.h
 endif
 
 if AML_DVB_AV
@@ -149,6 +152,7 @@ if HAVE_LIBSDL
 gdi_libenigma_gdi_a_SOURCES += \
 	gdi/egl/platform/sdl/sdl_window_provider.cpp
 gdiinclude_HEADERS += \
+	gdi/egl/platform/sdl/sdl_vsync_source.h \
 	gdi/egl/platform/sdl/sdl_window_provider.h
 endif
 endif

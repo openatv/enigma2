@@ -52,6 +52,7 @@ bool SdlWindowProvider::init(int width, int height) {
 		return false;
 	}
 
+	updateRefreshRate();
 	SDL_RaiseWindow(m_window);
 #if SDL_VERSION_ATLEAST(2, 0, 5)
 	SDL_SetWindowInputFocus(m_window);
@@ -68,6 +69,15 @@ bool SdlWindowProvider::init(int width, int height) {
 	return true;
 }
 
+// SDL video calls belong to the thread that initialised SDL; others read refreshRate().
+void SdlWindowProvider::updateRefreshRate() {
+	SDL_DisplayMode mode;
+	const int display = SDL_GetWindowDisplayIndex(m_window);
+	const int rate = display >= 0 && SDL_GetCurrentDisplayMode(display, &mode) == 0 ? mode.refresh_rate : 0;
+	if (m_refresh_rate.exchange(rate) != rate)
+		eDebug("[SdlWindowProvider] display %d refresh rate %d Hz", display, rate);
+}
+
 void SdlWindowProvider::pollInput() {
 	SDL_Event event;
 	while (SDL_PollEvent(&event)) {
@@ -76,6 +86,15 @@ void SdlWindowProvider::pollInput() {
 			case SDL_KEYUP:
 				if (eSDLInputDriver *driver = eSDLInputDriver::getInstance())
 					driver->keyPressed(&event.key);
+				break;
+			case SDL_WINDOWEVENT:
+				// The window may have moved to another display.
+				if (event.window.event == SDL_WINDOWEVENT_MOVED
+#if SDL_VERSION_ATLEAST(2, 0, 18)
+					|| event.window.event == SDL_WINDOWEVENT_DISPLAY_CHANGED
+#endif
+				)
+					updateRefreshRate();
 				break;
 			case SDL_QUIT: {
 				extern void quitMainloop(int exitCode);

@@ -35,6 +35,12 @@
 #if defined(DREAMNEXTGEN) || defined(HAVE_AMLOGIC_FBDEV)
 #include <lib/gdi/egl/platform/amlogic/amlogic_window_provider.h>
 #endif
+#ifdef HAVE_DREAMBCM_EGL
+#include <lib/gdi/egl/gswapvsyncsource.h>
+#endif
+#ifdef DREAMNEXTGEN
+#include <lib/gdi/egl/platform/amlogic/amlogic_vsync_source.h>
+#endif
 #ifdef HAVE_VUPLUS_EGL
 #include <lib/gdi/egl/platform/vuplus/vuplus_window_provider.h>
 #endif
@@ -54,6 +60,7 @@
 #include <lib/gdi/egl/platform/dreambcm/dreambcm_window_provider.h>
 #endif
 #ifdef HAVE_LIBSDL
+#include <lib/gdi/egl/platform/sdl/sdl_vsync_source.h>
 #include <lib/gdi/egl/platform/sdl/sdl_window_provider.h>
 #endif
 
@@ -460,6 +467,9 @@ static int s_egl_animation_popup = 16;
 static int s_egl_animation_toast = 17;
 static int s_egl_animation_toast_speed = 10;
 static bool s_egl_animation_listbox = false;
+// Read by the render thread when an animation starts.
+static std::atomic<bool> s_egl_animation_event{false};
+static std::atomic<bool> s_egl_animation_vsync{false};
 static const int E2EGL_WINDOW_ANIMATION_MAX = gWindowAnimationPresetCount - 1;
 
 static int clampInt(int value, int min_value, int max_value) {
@@ -756,6 +766,12 @@ void gEGLDCSetToastAnimationSpeed(int speed) {
 void gEGLDCSetAnimationListbox(int animation) {
 	s_egl_animation_listbox = animation != 0;
 	eDebug("[gEGLDC] smooth list selection %s", s_egl_animation_listbox ? "enabled" : "disabled");
+}
+
+void gEGLDCSetAnimationEvent(int enabled, int vsync) {
+	s_egl_animation_event = enabled != 0;
+	s_egl_animation_vsync = enabled && vsync;
+	eDebug("[gEGLDC] event based animations %s, vsync pacing %s", enabled ? "enabled" : "disabled", enabled && vsync ? "enabled" : "disabled");
 }
 
 bool gEGLDC::supportsListboxAnimations() const {
@@ -2943,7 +2959,10 @@ bool gEGLDC::swapWindowFramebuffer() {
 	}
 #endif
 
-	m_frame_stats.swap_us += e2eglNowUs() - swap_start_us;
+	const unsigned long long swap_end_us = e2eglNowUs();
+	if (m_vsync_source)
+		m_vsync_source->presented(swap_start_us, swap_end_us);
+	m_frame_stats.swap_us += swap_end_us - swap_start_us;
 	if (m_flip_count < 8) {
 		++m_flip_count;
 		eDebug("[gEGLDC] swap #%d at %dx%d logical=%dx%d", m_flip_count, surfaceWidth(), surfaceHeight(), m_width, m_height);
@@ -3296,9 +3315,8 @@ void gEGLDC::queueWindowAnimation(const gAnimationSpec& spec) {
 		}
 		bool compactReady = m_compactOld != 0;
 #ifndef SYNC_PAINT
-		const char* eventEnabled = getenv("E2EGL_EVENT_ANIMATION");
 		if (!compactReady && !m_pending_window_animation.active && !m_scene_animation_old_valid && explicitStyle &&
-			eventEnabled && eventEnabled[0] == '1' && windowAnimationIsCompact(animation) &&
+			s_egl_animation_event && windowAnimationIsCompact(animation) &&
 			rectPixels(rect) * 2 < (unsigned long long)m_width * m_height)
 			compactReady = captureSceneTexture(m_compactOld, rect);
 #endif
@@ -3804,8 +3822,7 @@ bool gEGLDC::updateSelectionTarget(gSelectionSpec& next, gAnimationToken complet
 	m_event_animation.newFrame = m_scene_frame_texture;
 	m_selection.clearRepaint();
 	m_event_animation.selection->retarget(next, e2eglNowUs());
-	m_animation_deadline = e2eglNowUs();
-	renderEventFrame();
+	presentEventUpdate();
 	return true;
 }
 
@@ -3842,8 +3859,7 @@ bool gEGLDC::selectionDamageAllowed() const {
 #ifdef SYNC_PAINT
 	return false;
 #else
-	const char* enabled = getenv("E2EGL_EVENT_ANIMATION");
-	return enabled && enabled[0] == '1' && s_egl_animation_listbox && m_preserved_swap &&
+	return s_egl_animation_event && s_egl_animation_listbox && m_preserved_swap &&
 		!sceneFramebufferActive() && e2eglAnimationDamageEnabled();
 #endif
 }
@@ -3969,8 +3985,7 @@ bool gEGLDC::updateSelectionDamageTarget(gSelectionSpec& next, gAnimationToken c
 			m_selection.bounds().x(), m_selection.bounds().y(), m_selection.bounds().width(), m_selection.bounds().height(),
 			m_selection.damage().x(), m_selection.damage().y(), m_selection.damage().width(), m_selection.damage().height());
 	m_event_animation.selection->retarget(next, e2eglNowUs());
-	m_animation_deadline = e2eglNowUs();
-	renderEventFrame();
+	presentEventUpdate();
 	return true;
 }
 
@@ -3979,8 +3994,7 @@ bool gEGLDC::startEventAnimation(GLuint oldFrame, GLuint newFrame, bool scene, c
 #ifdef SYNC_PAINT
 	return false;
 #else
-	const char* enabled = getenv("E2EGL_EVENT_ANIMATION");
-	if (!enabled || enabled[0] != '1')
+	if (!s_egl_animation_event)
 		return false;
 	if (!scene && !(effect && effect->isSelection() && selectionDamageAllowed()))
 		return false;
@@ -3991,6 +4005,10 @@ bool gEGLDC::startEventAnimation(GLuint oldFrame, GLuint newFrame, bool scene, c
 	}
 	m_event_animation.completion = completion;
 	m_event_animation.frames = 0;
+	m_event_animation.workMaxUs = 0;
+	// Read per gesture: the video mode and the setting can change between gestures.
+	if (m_vsync_source && m_vsync.setPeriod(s_egl_animation_vsync ? m_vsync_source->periodUs() : 0))
+		m_vsync_source->reset();
 	m_event_animation.effect = std::move(effect);
 	m_event_animation.is_selection = m_event_animation.effect && m_event_animation.effect->isSelection();
 	m_event_animation.compact = compact;
@@ -4093,6 +4111,22 @@ void gEGLDC::abortEventAnimation()
 			animation.is_selection, animation.frames, elapsed_us);
 }
 
+// Retarget, captures and token handoff have already happened. With vsync
+// pacing the frame at the pending deadline shows them, so a burst of updates
+// within one period costs one frame; otherwise present now.
+void gEGLDC::presentEventUpdate() {
+	const unsigned long long due = m_animation_deadline.load();
+	if (!due)
+		return;
+	const unsigned long long now = e2eglNowUs();
+	if (m_vsync.period()) {
+		if (due > now)
+			return;
+	} else if (m_event_animation.selection)
+		m_animation_deadline = now;
+	renderEventFrame();
+}
+
 bool gEGLDC::canStepAnimationBetweenOpcodes() const
 {
 	if (eventAnimationCanStep())
@@ -4131,6 +4165,7 @@ void gEGLDC::renderEventFrame()
 		return;
 	}
 	const unsigned long long started = e2eglNowUs();
+	m_vsync.frameStarted(m_animation_deadline, started);
 	EventAnimation& animation = m_event_animation;
 	// Velocity model: done when the bar reaches the target, not on progress.
 	if (animation.selection && animation.selection->reached()) {
@@ -4175,15 +4210,27 @@ void gEGLDC::renderEventFrame()
 	if (damage_frame)
 		glDisable(GL_SCISSOR_TEST);
 	glDisable(GL_BLEND);
-	m_frame_stats.draw_us += e2eglNowUs() - started;
+	const unsigned int draw_us = (unsigned int)(e2eglNowUs() - started);
+	m_frame_stats.draw_us += draw_us;
 	if (damage_frame ? swapWindowFramebuffer() : presentAnimationFrame())
 		logAndResetFrameStats();
 	++animation.frames;
-	/* Next slot from this frame; late states are skipped by time-based progress. */
+	m_animation_deadline = eventFrameDeadline(started, draw_us, (unsigned int)(e2eglNowUs() - started));
+}
+
+// Late states are skipped by time-based progress, so a frame never waits for a missed one.
+unsigned long long gEGLDC::eventFrameDeadline(unsigned long long started, unsigned int drawUs, unsigned int presentedUs) {
+	EventAnimation& animation = m_event_animation;
+	if (m_vsync.period()) {
+		if (const unsigned long long vsync = m_vsync_source->lastVsyncUs())
+			m_vsync.observe(vsync);
+		animation.workMaxUs = std::max(animation.workMaxUs, m_vsync_source->presentInLead() ? presentedUs : drawUs);
+		if (const unsigned long long deadline = m_vsync.nextStart(e2eglNowUs(), started, animation.workMaxUs, m_vsync_source->presentInLead()))
+			return deadline;
+	}
 	if (animation.selection)
-		m_animation_deadline = started + (unsigned long long)(animation.selection->nextFrameDelayMs() * 1000.0f);
-	else
-		m_animation_deadline = started + 16000ULL;
+		return started + (unsigned long long)(animation.selection->nextFrameDelayMs() * 1000.0f);
+	return started + 16000ULL;
 }
 
 eRect gEGLDC::currentSpinnerRect() const {
@@ -4842,7 +4889,7 @@ void gEGLDC::exec(const gOpcode* opcode) {
 					else
 						m_event_animation.newFrame = m_compactNew;
 				}
-				renderEventFrame();
+				presentEventUpdate();
 				gDC::exec(opcode);
 				break;
 			}
@@ -4854,8 +4901,7 @@ void gEGLDC::exec(const gOpcode* opcode) {
 					// Present even an empty flush through the effect; a plain flip shows the final row.
 					m_event_animation.newFrame = m_scene_frame_texture;
 					m_selection.clearRepaint();
-					m_animation_deadline = e2eglNowUs();
-					renderEventFrame();
+					presentEventUpdate();
 				} else if (m_selection.repaintPending() && selectionDamageGesture()) {
 					// Fold the repainted part of the list into the after-frame.
 					GLuint* after = frameTextureSlot(m_event_animation.newFrame);
@@ -4868,9 +4914,11 @@ void gEGLDC::exec(const gOpcode* opcode) {
 							eDebug("[e2egl:listbox] capture reason=repaint rect=%d,%d %dx%d",
 								dirty.x(), dirty.y(), dirty.width(), dirty.height());
 						m_selection.clearRepaint();
-						m_animation_deadline = e2eglNowUs();
-						renderEventFrame();
+						presentEventUpdate();
 					}
+				} else if (m_vsync.period() && selectionDamageGesture()) {
+					// A deferred update may have left the bar erased; a plain flip would show that.
+					presentEventUpdate();
 				} else {
 					if (m_selection.repaintPending())
 						finishEventAnimation(false);
@@ -5334,6 +5382,11 @@ bool gEGLDC::applyPendingOSDPosition()
 gEGLDC::gEGLDC(INativeWindowProvider* window_provider, int width, int height) : gMainDC(), m_fb(nullptr) {
 	int xres = width, yres = height, bpp = 32;
 	gles::startErrorReports();
+#if defined(HAVE_DREAMBCM_EGL)
+	m_vsync_source = std::make_unique<gStbVsyncSource>();
+#elif defined(DREAMNEXTGEN)
+	m_vsync_source = std::make_unique<gAmlogicVsyncSource>(m_fb_output);
+#endif
 
 #ifdef DREAMNEXTGEN
 	setenv("DREAM_GE2D_SURFACE_ACCEL", "1", 0);
@@ -5393,7 +5446,9 @@ gEGLDC::gEGLDC(INativeWindowProvider* window_provider, int width, int height) : 
 #elif defined(HAVE_DREAMBCM_EGL)
 		window_provider = new DreamBcmWindowProvider(width, height);
 #elif defined(HAVE_LIBSDL)
-		window_provider = new SdlWindowProvider();
+		auto* sdl_provider = new SdlWindowProvider();
+		window_provider = sdl_provider;
+		m_vsync_source = std::make_unique<gSdlVsyncSource>(*sdl_provider);
 #endif
 	}
 

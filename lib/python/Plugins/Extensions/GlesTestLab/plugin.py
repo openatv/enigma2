@@ -33,7 +33,8 @@ class RenderMeasurements:
 		self.runId = f"{strftime('%Y%m%d-%H%M%S')}-{getpid()}"
 		self.metadata = {"schema": self.VERSION, "pid": getpid(), "desktop": [width, height], "runId": self.runId, "gpuTiming": "not measured", "scanoutTiming": "not measured", "intervalMeaning": "renderer completion intervals, including idle; not GPU duration", "cpuMeaning": "whole Enigma2 process including television and plugin", "visualVerdicts": self.verdicts}
 		self.metadata["platform"] = list(uname())
-		self.metadata["environment"] = {x: getenv(x) for x in ("E2EGL_AML_NATIVE_TARGET", "E2EGL_DREAMBCM_ION_TARGET", "E2EGL_DREAMBCM_ION_UPLOAD", "E2EGL_DREAMBCM_ION_VERIFY", "E2EGL_EVENT_ANIMATION", "E2EGL_FONT_ATLAS_START")}
+		self.metadata["environment"] = {x: getenv(x) for x in ("E2EGL_AML_NATIVE_TARGET", "E2EGL_DREAMBCM_ION_TARGET", "E2EGL_DREAMBCM_ION_UPLOAD", "E2EGL_DREAMBCM_ION_VERIFY", "E2EGL_EVENT_ANIMATION", "E2EGL_VSYNC_PACING", "E2EGL_FONT_ATLAS_START")}
+		self.metadata["animations"] = {"eventBased": config.misc.animation.eventBased.value, "vsync": config.misc.animation.vsync.value}
 		self.metadata["memoryMeaning"] = "nativeBytes samples retained native backing at frame boundaries; contentBytes is a conservative reservation, not total GPU memory; peaks are maxima of these samples"
 		self.metadata["skin"] = config.skin.primary_skin.value
 		self.metadata["resultDirectory"] = self.resultDirectory

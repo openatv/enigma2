@@ -8,15 +8,16 @@
 #include <GLES2/gl2.h>
 #include <GLES2/gl2ext.h>
 #endif
+#include <lib/gdi/egl/ganimationeffects.h>
+#include <lib/gdi/egl/gselectionanimation.h>
+#include <lib/gdi/egl/gselectiongesture.h>
 #include <lib/gdi/egl/gtexture_manager.h>
+#include <lib/gdi/egl/gvsyncclock.h>
 #include <lib/gdi/egl/inative_window_provider.h>
 #include <lib/gdi/egl/shader/gadvanced_shader.h>
 #include <lib/gdi/egl/shader/gshader.h>
 #include <lib/gdi/egl/shader/gtext_shader.h>
 #include <lib/gdi/egl/shader/gtexture_shader.h>
-#include <lib/gdi/egl/ganimationeffects.h>
-#include <lib/gdi/egl/gselectionanimation.h>
-#include <lib/gdi/egl/gselectiongesture.h>
 #include <lib/gdi/gfont_atlas.h>
 #include <lib/gdi/gmaindc.h>
 #ifdef DREAMNEXTGEN
@@ -24,6 +25,7 @@
 #endif
 #include <atomic>
 #include <functional>
+#include <memory>
 #include <mutex>
 #include <pthread.h>
 #include <vector>
@@ -130,6 +132,8 @@ private:
 		int durationMs = 0;
 		int style = 0;
 		int frames = 0;
+		// Slowest frame of the gesture up to the point the vsync has to follow.
+		unsigned int workMaxUs = 0;
 		// Collected only with E2EGL_TRACE_GL; dispatch timestamp, not queue wait.
 		unsigned long long first_seen_us = 0;
 		int queued_opcodes = 0;
@@ -138,6 +142,12 @@ private:
 		gSelectionAnimation* selection = nullptr;
 	} m_event_animation;
 	std::atomic<unsigned long long> m_animation_deadline{0};
+	// Without a source, or with vsync pacing off, frames keep fixed delays.
+	std::unique_ptr<gVsyncSource> m_vsync_source;
+	gVsyncClock m_vsync;
+	// presentedUs: frame start until the present returned.
+	unsigned long long eventFrameDeadline(unsigned long long started, unsigned int drawUs, unsigned int presentedUs);
+	void presentEventUpdate();
 	gSelectionGesture m_selection;
 	bool selectionDamageAllowed() const;
 	bool selectionDamageGesture() const;
@@ -469,6 +479,7 @@ public:
 	int getGraphicsEGLMinor() const override { return m_egl_minor; }
 	int getGraphicsGLESVersion() const override { return m_gles_version; }
 	bool getGraphicsPreservedSwap() const override;
+	bool getGraphicsVsyncSupported() const override { return m_vsync_source != nullptr; }
 #ifdef GEGLDC_CHECK_STATE
 	static unsigned int s_tracked_state_mismatches;
 #endif
@@ -488,4 +499,6 @@ void gEGLDCSetAnimationCurrent(int animation);
 void gEGLDCSetAnimationSpeed(int speed);
 void gEGLDCSetToastAnimationSpeed(int speed);
 void gEGLDCSetAnimationListbox(int animation);
+// Take effect with the next animation; pacing needs event based animations.
+void gEGLDCSetAnimationEvent(int enabled, int vsync);
 void gEGLDCSetAnimationProfiles(int enabled, int dialog, int popup, int toast);

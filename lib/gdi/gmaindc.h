@@ -34,6 +34,7 @@ public:
 	virtual int getGraphicsEGLMinor() const { return 0; }
 	virtual int getGraphicsGLESVersion() const { return 0; }
 	virtual bool getGraphicsPreservedSwap() const { return false; }
+	virtual bool getGraphicsVsyncSupported() const { return false; }
 	virtual bool getGraphicsHardwareAccelerated() const { return isHardwareAccelerated(); }
 	virtual bool getGraphicsAnimationsSupported() const { return supportsShowHideAnimations(); }
 	virtual std::string getOSDAxis() const;

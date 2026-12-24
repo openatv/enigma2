@@ -32,6 +32,8 @@ public:
 
 	// Reuse only after a VSync timestamp confirms the pan away from this page.
 	bool waitBackPage();
+	// CLOCK_MONOTONIC ns of the latest vsync, 0 before the first.
+	int64_t lastVsyncNs() const { return observedVsync.load(); }
 
 	void clearPages();
 	// Waits for the GPU, shows the back page and moves on to the next one.

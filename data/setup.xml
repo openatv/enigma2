@@ -1547,6 +1547,8 @@
 			<item level="1" text="Toast animation speed" requires="!e2egl" description="Select the speed of e2egl toast fade in and fade out. Lower values are faster; the Toast timeout still controls how long the text stays readable." conditional="str(config.misc.animation.toast.value) != '0'">config.misc.animation.toast_speed</item>
 			<item level="1" text="Toast fade duration (ms)" requires="e2egl" description="Duration for the explicit toast notification profile." conditional="str(config.misc.animation.toast.value) != '0'">config.misc.animation.toastDuration</item>
 		</if>
+		<item level="2" text="Event based animations" description="Draw window and list animations step by step in the render thread, so key presses and screen updates are not held up until an animation has finished.">config.misc.animation.eventBased</item>
+		<item level="2" text="Synchronize animations with the TV" requires="AnimationVsync" description="Time each animation frame to the refresh of the TV instead of fixed delays. Needs event based animations." conditional="config.misc.animation.eventBased.value">config.misc.animation.vsync</item>
 	</setup>
 	<setup key="UserInterface" title="OSD Settings" showOpenWebif="yes">
 		<item level="0" text="OSD renderer" description="Choose how Enigma2 draws menus and skins. Select the classic framebuffer to disable GLES and its animations. The change takes effect after restarting the GUI." requires="HasEGLRenderer" restart="gui">config.usage.osdRenderer</item>
