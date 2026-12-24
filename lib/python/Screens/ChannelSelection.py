@@ -216,23 +216,24 @@ def getParentBouquetFilenames(filename):
 	return parents
 
 
-def getDeletedBouquetLinks():
-	"""Return the file names of all bouquets below the deleted user bouquets ("userbouquet.*.del"), which can be restored."""
+def getDeletedBouquetLinks(loaded):
+	"""Return the file names of all bouquets below the user bouquets that are not loaded, or None if a file can't be read."""
+	# These are the deleted user bouquets ("userbouquet.*.del"), which can be restored, and user bouquets that eDVBDB
+	# neither loads nor renames because bouquets.tv or bouquets.radio has a damaged line.
 	linked = set()
-	pending = [join(BOUQUET_DIR, x) for x in listdir(BOUQUET_DIR) if x.startswith(USER_BOUQUET_PREFIX) and x.endswith(".del")]
-	while pending:
-		path = pending.pop()
-		try:
-			with open(path, encoding="UTF-8", errors="ignore") as file:
+	try:
+		pending = [join(BOUQUET_DIR, x) for x in listdir(BOUQUET_DIR) if x.startswith("userbouquet") and x.endswith((".del", ".tv", ".radio")) and x not in loaded]
+		while pending:
+			with open(pending.pop(), encoding="UTF-8", errors="ignore") as file:
 				filenames = {match.group(1) for match in (search(r"^#SERVICE.*FROM BOUQUET \"([^\"]+)\"", line) for line in file) if match}
-		except OSError as err:
-			print(f"[ChannelSelection] Error: Read '{path}' failed! ({err})")
-			continue
-		for filename in filenames - linked:
-			linked.add(filename)
-			path = getBouquetFilePath(filename)
-			if path:
-				pending.append(path)
+			for filename in filenames - linked:
+				linked.add(filename)
+				path = getBouquetFilePath(filename)
+				if path:
+					pending.append(path)
+	except OSError as err:
+		print(f"[ChannelSelection] Error: Read the links of the deleted bouquets failed! ({err})")
+		return None
 	return linked
 
 
@@ -1317,6 +1318,9 @@ class ChannelSelectionEdit:
 		blacklist = parentalControl.blacklist
 		protectionEdited = oldCompare in blacklist or destination.toCompareString() in blacklist
 		protectionRenamed = newFilename != filename and TYPE_BOUQUET in blacklist.get(oldCompare, [])
+		# An inherited protection is only released if the bouquet leaves a protected bouquet. If it is moved from a free one,
+		# the protection was kept on purpose, see rebuildBlacklist().
+		protectionLost = TYPE_BOUQUETSERVICE in blacklist.get(oldCompare, []) and source.toCompareString() in blacklist
 
 		def rollback(message, renamed=True, added=True, destinationSaved=False):
 			if added:  # An add fails if the destination already links the bouquet, that link has to stay.
@@ -1355,12 +1359,17 @@ class ChannelSelectionEdit:
 				print(f"[ChannelSelection] Restore '{ref.toString()}' in '{sourceFilename}' failed!")
 			return rollback(f"Save '{sourceFilename}' failed!", destinationSaved=True)
 		eDVBDB.getInstance().reloadBouquets()
-		self.updateSavedRoots(filename, newRef, destination)
+		self.updateSavedRoots(filename, newRef, destination, sourceFilename)
+		if newFilename != filename:
+			for protection in blacklist.pop(oldCompare, []):
+				parentalControl.addServiceToList(newCompare, protection, blacklist)
 		if protectionRenamed:
-			parentalControl.removeServiceFromList(oldCompare, TYPE_BOUQUET, blacklist)
 			parentalControl.save()  # If this fails, the file still has both names.
 		if protectionEdited:
-			parentalControl.rebuildBlacklist()  # The bouquet can have a new inherited protection now, or it has lost the old one.
+			movedServices = {}
+			if protectionLost:
+				parentalControl.serviceMethodWrapper(newCompare, parentalControl.addServiceToList, movedServices)
+			parentalControl.rebuildBlacklist(movedServices)  # The bouquet can have a new inherited protection now.
 		self.servicePath[:] = servicePath  # The parental control can have opened the list of the current service.
 		self.setRoot(source)
 		self.servicelist.moveToIndex(index)
@@ -1371,20 +1380,21 @@ class ChannelSelectionEdit:
 		self.session.showError(_("Moving the bouquet failed!"))  # A toast, a modal MessageBox can't be opened while the menus close.
 		return False
 
-	def updateSavedRoots(self, filename, newRef, destination):
+	def updateSavedRoots(self, filename, newRef, destination, sourceFilename):
 		# A saved root is a list of references from the top level down to a bouquet ("root;bouquet;sub-bouquet;").
 		# Entries from the moved bouquet on get the path of its new parent, the entries below it stay unchanged.
+		# If another bouquet links the moved bouquet too, a saved root with this other bouquet is still valid.
 		destinationPath = [] if destination == self.bouquet_root else getBouquetPath(self.bouquet_root, getBouquetFilename(destination))
 		if destinationPath is None:
 			print(f"[ChannelSelection] The path to '{getBouquetFilename(destination)}' was not found!")
 			return
+		renamed = getBouquetFilename(newRef) != filename  # No other bouquet links it then, and the old name does not exist any more.
 		for item in (config.tv.lastroot, config.radio.lastroot, config.servicelist.startuproot):
-			entries = [x for x in item.value.split(";") if x]
-			for index, entry in enumerate(entries):
-				match = search(r"FROM BOUQUET \"([^\"]+)\"", entry)
-				if index and match and match.group(1) == filename:
-					entries = [entries[0]] + [x.toString() for x in destinationPath] + [newRef.toString()] + entries[index + 1:]
-					item.value = f"{';'.join(entries)};"
+			entries = [eServiceReference(x) for x in item.value.split(";") if x]
+			for index in range(1, len(entries)):
+				if getBouquetFilename(entries[index]) == filename and (renamed or getBouquetFilename(entries[index - 1]) == sourceFilename):
+					entries[1:index + 1] = destinationPath + [newRef]
+					item.value = f"{';'.join(x.toString() for x in entries)};"
 					item.save()
 					break
 
@@ -1396,8 +1406,13 @@ class ChannelSelectionEdit:
 		# A deleted user bouquet can be restored, so its sub-bouquets are kept until it is purged.
 		# No reloadBouquets() here: it would invalidate a mutable list that move mode still holds.
 		# The parent is already saved at this point, so a file that can't be deleted only stays as an unreachable file.
+		loaded = getLinkedBouquetFilenames()
+		deletedLinks = getDeletedBouquetLinks(loaded)
+		if deletedLinks is None:  # Nobody knows if a deleted user bouquet still needs these files.
+			self.session.showError(_("Removing the bouquet files failed!"))
+			return False
 		failed = []
-		for filename in sorted({x for x in candidates if x.startswith(SUB_BOUQUET_PREFIX)} - getLinkedBouquetFilenames() - getDeletedBouquetLinks()):
+		for filename in sorted({x for x in candidates if x.startswith(SUB_BOUQUET_PREFIX)} - loaded - deletedLinks):
 			for path in [join(BOUQUET_DIR, x, filename) for x in BOUQUET_SEARCH_DIRS] + [join(BOUQUET_DIR, f"{filename}.del")]:
 				if isfile(path):
 					print(f"[ChannelSelection] Remove sub-bouquet file '{path}'.")
@@ -2182,7 +2197,11 @@ class ChannelContextMenu(Screen):
 
 	def purgeDeletedBouquetsCallback(self, answer):
 		if answer:
-			subBouquets = getDeletedBouquetLinks()
+			subBouquets = getDeletedBouquetLinks(getLinkedBouquetFilenames())
+			if subBouquets is None:  # Keep all files, so the next try can find the sub-bouquets too.
+				self.session.showError(_("Removing the bouquet files failed!"))
+				self.close()
+				return
 			failed = False
 			for file in listdir("/etc/enigma2/"):
 				if file.startswith("userbouquet") and file.endswith(".del"):

@@ -263,18 +263,19 @@ class ParentalControl:
 			return serviceList.getContent("CN", True)  # (ServiceCompareString, Name)
 		return []
 
-	# Read the services of the protected bouquets again, for example after a bouquet was moved. This does not
-	# use the blacklist file, so the protection can't get lost if the file can't be written or read.
+	# Read the services of the protected bouquets again after a bouquet was moved. Only movedServices can lose their
+	# inherited protection. Other services can still be protected although no protected bouquet contains them any more,
+	# because the PIN is not needed to remove a service from a bouquet. This does not use the blacklist file, so the
+	# protection can't get lost if the file can't be written or read.
 	#
-	def rebuildBlacklist(self):
-		oldBlacklist = self.blacklist
-		blacklist = {}
-		for service, types in oldBlacklist.items():
-			if TYPE_SERVICE in types or TYPE_BOUQUET in types:
-				self.serviceMethodWrapper(service, self.addServiceToList, blacklist)
-		self.blacklist = blacklist
-		for service, types in oldBlacklist.items():
-			self.unhideService(service, types)
+	def rebuildBlacklist(self, movedServices):
+		movedServices = [x for x in movedServices if TYPE_BOUQUETSERVICE in self.blacklist.get(x, [])]
+		for service in movedServices:
+			self.removeServiceFromList(service, TYPE_BOUQUETSERVICE, self.blacklist)
+		for bouquet in [ref for ref, types in self.blacklist.items() if TYPE_BOUQUET in types]:
+			self.serviceMethodWrapper(bouquet, self.addServiceToList, self.blacklist)
+		for service in movedServices:
+			self.unhideService(service, TYPE_BOUQUETSERVICE)
 		self.hideBlacklist()
 
 	def save(self):
