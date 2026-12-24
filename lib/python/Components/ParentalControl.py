@@ -309,22 +309,29 @@ class ParentalControl:
 
 	# Older versions used FLAG_DONT_SHOW to hide the protected services and the direct members of the protected
 	# bouquets. It is saved in the lamedb, so these services would stay hidden when the PIN was entered. This is
-	# only done once, because the flag can also be set for a service that was hidden for another reason.
+	# only done once, and only with the settings that hide the services at startup. With other settings the older
+	# versions removed the flag again, so it belongs to a service that was hidden for another reason.
 	#
 	def migrateServiceFlags(self):
-		services = []
-		for service, types in self.blacklist.items():
-			if TYPE_SERVICE in types:
-				services.append(service)
-			elif TYPE_BOUQUET in types:
-				services.extend(ref[0] for ref in self.readServicesFromBouquet(service, "C"))
-		database = eDVBDB.getInstance()
-		services = [ref for ref in map(eServiceReference, services) if database.getFlag(ref) & FLAG_DONT_SHOW]
-		for service in services:
-			database.removeFlag(service, FLAG_DONT_SHOW)
-		if not services or database.flush() == 0:  # Try it again after the next start if the lamedb can't be saved.
-			config.ParentalControl.serviceFlagsMigrated.value = True
-			config.ParentalControl.serviceFlagsMigrated.save()
+		settings = config.ParentalControl
+		if settings.servicepinactive.value and settings.storeservicepin.value != "never" and settings.hideBlacklist.value:
+			services = set()
+			for service, types in self.blacklist.items():
+				if TYPE_SERVICE in types:
+					services.add(service)
+				elif TYPE_BOUQUET in types:
+					services.update(ref[0] for ref in self.readServicesFromBouquet(service, "C"))
+			database = eDVBDB.getInstance()
+			hidden = [ref for ref in map(eServiceReference, services) if database.getFlag(ref) & FLAG_DONT_SHOW]
+			for service in hidden:
+				database.removeFlag(service, FLAG_DONT_SHOW)
+			if hidden and database.flush() != 0:
+				for service in hidden:
+					database.addFlag(service, FLAG_DONT_SHOW)
+				print(f"[{MODULE_NAME}] Unable to save the migrated service flags. This is tried again at the next start.")
+				return
+		settings.serviceFlagsMigrated.value = True
+		settings.serviceFlagsMigrated.save()
 
 	# FLAG_IS_PARENTAL_PROTECTED is not saved in the lamedb, so a service that is no longer protected can not
 	# stay hidden after a restart. FLAG_DONT_SHOW is not changed, it belongs to services that are hidden for
