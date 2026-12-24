@@ -169,7 +169,8 @@ private:
 
 	void thread();  // thread function
 	std::string cacheFileName(bool useDefault = false);
-	void loadCache(const std::string &filename);
+	struct LoadedCache;  // what was read from the cache file
+	bool loadCache(const std::string &filename, LoadedCache *early = nullptr);
 	void saveCache(const std::string &filename);
 	bool canSaveCache() const;
 	bool writeCache(FILE *f, const char *filename);
@@ -184,6 +185,9 @@ private:
 	void submitEventData(const std::vector<int>& sids, const std::vector<eDVBChannelID>& chids, long start, long duration, const char* title, const char* short_summary, const char* long_description, char event_type, uint16_t event_id, int source);
 	void submitEventData(const std::vector<int>& sids, const std::vector<eDVBChannelID>& chids, long start, long duration, const char* title, const char* short_summary, const char* long_description, std::vector<uint8_t> event_types, std::vector<eit_parental_rating> parental_ratings, uint16_t event_id, int source);
 	void clearCompleteEPGCache();
+
+	void storeLoaded(LoadedCache &loaded);
+	bool loadEarly();
 
 	eServiceReference *m_timeQueryRef;
 	time_t m_timeQueryBegin;

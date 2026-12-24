@@ -3,10 +3,12 @@
 #undef EPG_DEBUG
 
 #include <lib/service/event.h>
+#include <atomic>
 #include <cerrno>
 #include <cstdlib>
 #include <fcntl.h>
 #include <fstream>
+#include <functional>
 #include <iterator>
 #include <optional>
 #include <regex>
@@ -69,7 +71,9 @@ struct eventData
 	static bool isCacheCorrupt;
 	eventData(const eit_event_struct* e = NULL, int size = 0, int type = 0, int tsidonid = 0);
 	~eventData();
-	static void load(FILE *);
+	static void load(FILE *, DescriptorMap &loaded, std::vector<uint32_t> &loadedIds, unsigned int &loadedSize, const std::function<void()> &eachDescriptor);
+	static void store(DescriptorMap &loaded, const std::vector<uint32_t> &loadedIds);
+	static void discard(eventData *event);
 	static void save(FILE *);
 	static void cacheCorrupt(const char* context);
 	const eit_event_struct* get() const;
@@ -362,7 +366,17 @@ eventData::~eventData()
 	CacheSize -= sizeof(*this) + n_crc * sizeof(uint32_t);
 }
 
-void eventData::load(FILE *f)
+// Frees an event that was read from the cache file and was not put into the cache. The
+// destructor must not run for it: it releases the descriptors and reduces CacheSize, and
+// neither was counted for this event.
+void eventData::discard(eventData *event)
+{
+	delete [] event->crc_list;
+	::operator delete(event);
+}
+
+// Reads the descriptors of the cache file. The cache does not know them until store() is called.
+void eventData::load(FILE *f, DescriptorMap &loaded, std::vector<uint32_t> &loadedIds, unsigned int &loadedSize, const std::function<void()> &eachDescriptor)
 {
 	int size = 0;
 	int id=0;
@@ -370,7 +384,7 @@ void eventData::load(FILE *f)
 	uint8_t header[2];
 	[[maybe_unused]] size_t ret; /* dummy value to store fread return values */
 	ret = fread(&size, sizeof(int), 1, f);
-	descriptors.rehash(size);
+	loaded.rehash(size);
 	while(size)
 	{
 		ret = fread(&id, sizeof(uint32_t), 1, f);
@@ -382,15 +396,46 @@ void eventData::load(FILE *f)
 		p.data[1] = header[1];
 		ret = fread(p.data+2, bytes-2, 1, f);
 		// make sure we are not leaking memory
-		DescriptorMap::iterator it = descriptors.find(id);
-		if (it != descriptors.end())
+		DescriptorMap::iterator it = loaded.find(id);
+		if (it != loaded.end())
 		{
-			CacheSize -= it->second.data[1] + 2;
+			loadedSize -= it->second.data[1] + 2;
 			delete [] it->second.data; // free descriptor memory
 		}
-		descriptors[id] = p;
-		CacheSize += bytes;
+		loaded[id] = p;
+		loadedIds.push_back(id);
+		loadedSize += bytes;
 		--size;
+		eachDescriptor();
+	}
+}
+
+// Puts the descriptors that load() has read into the cache. Their size is not added to
+// CacheSize here. epg cache needs to be locked(cache_lock) before calling the procedure
+void eventData::store(DescriptorMap &loaded, const std::vector<uint32_t> &loadedIds)
+{
+	if (descriptors.empty())
+	{
+		descriptors.swap(loaded);
+		return;
+	}
+	// The cache still has descriptors. Add the loaded ones in the order of the file, as it
+	// was when they were read into the cache one by one.
+	descriptors.rehash(loadedIds.size());
+	for (uint32_t id : loadedIds)
+	{
+		DescriptorMap::iterator it = loaded.find(id);
+		if (it == loaded.end())
+			continue;  // more than once in the file and done already
+		// make sure we are not leaking memory
+		DescriptorMap::iterator old = descriptors.find(id);
+		if (old != descriptors.end())
+		{
+			CacheSize -= old->second.data[1] + 2;
+			delete [] old->second.data; // free descriptor memory
+		}
+		descriptors[id] = it->second;
+		loaded.erase(it);
 	}
 }
 
@@ -432,6 +477,56 @@ static pthread_mutex_t cache_lock =
 static pthread_mutex_t file_lock = PTHREAD_MUTEX_INITIALIZER;
 // Only held while copying or changing the path, never during I/O.
 static pthread_mutex_t filename_lock = PTHREAD_MUTEX_INITIALIZER;
+
+// setCacheFile() starts the thread although the time is not known yet, so that the cache
+// file is read in the meantime. timeUpdated() or the destructor tell it how to go on.
+enum class EarlyStart { none, waiting, go, quit };
+static pthread_mutex_t earlyLock = PTHREAD_MUTEX_INITIALIZER;
+static pthread_cond_t earlyChanged = PTHREAD_COND_INITIALIZER;
+static std::atomic<EarlyStart> earlyState(EarlyStart::none);  // only changed with earlyLock set
+static std::string earlyFilename;  // while waiting: the cache file to read, at go: the cache file that is set then
+
+// What was read from the cache file. storeLoaded() hands it over to the cache, what is left
+// at the end is freed.
+struct eEPGCache::LoadedCache
+{
+	eventCache events;
+	std::vector<eventData *> allEvents;  // every event that was read, to free them if they are not used
+	std::unordered_set<uniqueEPGKey, hash_uniqueEPGKey> overlaps;
+	DescriptorMap descriptors;
+	std::vector<uint32_t> descriptorIds;  // in the order of the file
+	unsigned int size = 0;  // what the events and descriptors add to eventData::CacheSize
+#ifdef ENABLE_PRIVATE_EPG
+	contentMaps contentTimeTables;
+#endif
+	struct stat fileStat = {};
+	bool atFilename = false;  // the file is at its name again and can be compared with fileStat
+	bool stored = false;  // the time got known while the file was read, so it is in the cache already
+
+	LoadedCache() = default;
+	~LoadedCache() { clear(); }
+	// Owns the events and descriptors, a copy would free them twice.
+	LoadedCache(const LoadedCache &) = delete;
+	LoadedCache &operator=(const LoadedCache &) = delete;
+	void clear();
+};
+
+void eEPGCache::LoadedCache::clear()
+{
+	for (eventData *event : allEvents)
+		eventData::discard(event);
+	allEvents.clear();
+	events.clear();
+	overlaps.clear();
+	for (DescriptorMap::iterator it(descriptors.begin()); it != descriptors.end(); ++it)
+		delete [] it->second.data;
+	descriptors.clear();
+	descriptorIds.clear();
+	size = 0;
+#ifdef ENABLE_PRIVATE_EPG
+	contentTimeTables.clear();
+#endif
+}
 
 DEFINE_REF(eEPGCache)
 
@@ -485,17 +580,51 @@ void eEPGCache::setCacheFile(const char *path)
 		eDebug("[eEPGCache] EPG setCacheFile read/write data from/to '%s'.", path);
 		if (eDVBLocalTimeHandler::getInstance()->ready())
 			timeUpdated();
+		else if (load_epg && !m_running && *path)
+		{
+			// The time is not known yet. Read the cache file in the meantime, so that this
+			// does not have to be done at the moment when the time is set.
+			bool start = false;
+			{
+				singleLock lock(earlyLock);
+				if (earlyState == EarlyStart::none)
+				{
+					earlyState = EarlyStart::waiting;
+					earlyFilename = path;
+					start = true;
+				}
+			}
+			if (start && run())
+			{
+				singleLock lock(earlyLock);
+				earlyState = EarlyStart::none;
+			}
+		}
 	}
 }
 
 void eEPGCache::timeUpdated()
 {
-	if (!cacheFileName().empty())
+	const std::string filename = cacheFileName();
+	if (!filename.empty())
 	{
 		if (!m_running)
 		{
 			eDebug("[eEPGCache] Time updated, start EPG main loop.");
-			run();
+			bool waiting = false;
+			{
+				singleLock lock(earlyLock);
+				if (earlyState == EarlyStart::waiting)
+				{
+					earlyState = EarlyStart::go;
+					earlyFilename = filename;
+					waiting = true;
+				}
+			}
+			if (waiting)
+				pthread_cond_signal(&earlyChanged);  // the thread already runs, see setCacheFile()
+			else
+				run();
 			m_running = true;
 		} else
 			messages.send(Message(Message::timeChanged));
@@ -993,6 +1122,12 @@ void eEPGCache::cleanLoop()
 eEPGCache::~eEPGCache()
 {
 	m_running = false;
+	{
+		singleLock lock(earlyLock);
+		if (earlyState == EarlyStart::waiting)
+			earlyState = EarlyStart::quit;
+	}
+	pthread_cond_signal(&earlyChanged);
 	messages.send(Message::quit);
 	kill(); // waiting for thread shutdown
 	singleLock s(cache_lock);
@@ -1028,7 +1163,17 @@ void eEPGCache::thread()
 	{
 		eDebug("[eEPGCache] Thread failed to modify scheduling priority!  (%m)");
 	}
-	if (load_epg)
+	bool early;
+	{
+		singleLock lock(earlyLock);
+		early = earlyState != EarlyStart::none;
+	}
+	if (early)
+	{
+		if (!loadEarly())
+			return;  // quit before the time was known: nothing was started, nothing is to save
+	}
+	else if (load_epg)
 		loadCache(cacheFileName(true));
 	/*emit*/ epgCacheStarted();
 	cleanLoop();
@@ -1054,12 +1199,16 @@ void eEPGCache::load()
 	Py_END_ALLOW_THREADS;
 }
 
-void eEPGCache::loadCache(const std::string &filename)
+// Without 'early' the events go into the cache. With 'early' the file is only read, without
+// locking the cache, and storeLoaded() puts the events into the cache later. Returns whether
+// events were read.
+bool eEPGCache::loadCache(const std::string &filename, LoadedCache *early)
 {
 	singleLock lockfile(file_lock);
 	if(m_debug)
 		eDebug("[eEPGCache] Starting EPG cache load.");
 
+	bool result = false;
 	const char *EPGDAT = filename.c_str();
 	const std::string loading = filename + ".loading";
 	const char *EPGDATX = loading.c_str();
@@ -1069,6 +1218,8 @@ void eEPGCache::loadCache(const std::string &filename)
 	[[maybe_unused]] size_t ret; /* dummy value to store fread return values */
 	if (f == NULL)
 	{
+		if (early)
+			return false;  // load() looks for the file again when the time is known
 		/* No EPG on harddisk, so try internal flash */
 		eDebug("[eEPGCache] '%s' not found, try '%s'.", EPGDAT, EPGDAT_IN_FLASH);
 		EPGDAT = EPGDAT_IN_FLASH;
@@ -1076,47 +1227,76 @@ void eEPGCache::loadCache(const std::string &filename)
 		if (f == NULL)
 		{
 			eDebug("[eEPGCache] '%s' not found, giving up!", EPGDAT);
-			return;
+			return false;
 		}
 		renameResult = -1;
 	}
 	else
 	{
+		if (early && fstat(fileno(f), &early->fileStat))
+		{
+			fclose(f);
+			return false;
+		}
 		unlink(EPGDATX);
 		renameResult = rename(EPGDAT, EPGDATX);
 		if (renameResult) eDebug("[eEPGCache] Failed to rename '%s' to '%s'!  (%m)", EPGDAT, EPGDATX);
 	}
+	bool renamed = renameResult == 0;
 	{
 		int size=0;
 		int cnt=0;
 		unsigned int magic=0;
-		unlink(EPGDAT_IN_FLASH);/* Don't keep it around when in flash */
+		if (!early)
+			unlink(EPGDAT_IN_FLASH);/* Don't keep it around when in flash */
 		ret = fread( &magic, sizeof(int), 1, f);
 		if (magic != EPG_MAGIC)
 		{
 			eDebug("[eEPGCache] EPG file load failed magic test. Expected 0x%08X got 0x%08X.  (%m)", EPG_MAGIC, magic);
 			fclose(f);
-			return;
+			return false;
 		}
 		char text1[13];
 		ret = fread( text1, 13, 1, f);
 		if ( !memcmp( text1, "ENIGMA_EPG_V8", 13) )
 		{
-			singleLock s(cache_lock);
-			if (eventDB.size() > 0)
+			LoadedCache direct;
+			LoadedCache &loaded = early ? *early : direct;
+			std::optional<singleLock> s;
+			if (!early)
 			{
-				clearCompleteEPGCache();
+				s.emplace(cache_lock);
+				if (eventDB.size() > 0)
+				{
+					clearCompleteEPGCache();
+				}
 			}
-			std::unordered_set<uniqueEPGKey, hash_uniqueEPGKey > overlaps;
+			// load() has always locked the cache from the moment the time was known. So if
+			// the time gets known while the file is read early, lock the cache from then on.
+			bool watchTime = early != nullptr;
+			const std::function<void()> lockWhenTimeKnown = [&s, &watchTime, &filename]()
+			{
+				if (watchTime && earlyState == EarlyStart::go)
+				{
+					watchTime = false;
+					bool sameFile;
+					{
+						singleLock lock(earlyLock);
+						sameFile = filename == earlyFilename;
+					}
+					if (sameFile)
+						s.emplace(cache_lock);
+				}
+			};
 			ret = fread( &size, sizeof(int), 1, f);
-			eventDB.rehash(size); /* Reserve buckets in advance */
+			loaded.events.rehash(size); /* Reserve buckets in advance */
 			while(size--)
 			{
 				uniqueEPGKey key;
 				int size=0;
 				ret = fread( &key, sizeof(uniqueEPGKey), 1, f);
 				ret = fread( &size, sizeof(int), 1, f);
-				EventCacheItem& item = eventDB[key]; /* Constructs new entry */
+				EventCacheItem& item = loaded.events[key]; /* Constructs new entry */
 				bool overlap = false; // Actually overlaps, zero-length event or not time ordered
 				time_t last_end = 0;
 				if (!item.byTime.empty())
@@ -1141,7 +1321,8 @@ void eEPGCache::loadCache(const std::string &filename)
 						event->crc_list = new uint32_t[event->n_crc];
 						ret = fread( event->crc_list, sizeof(uint32_t), event->n_crc, f);
 					}
-					eventData::CacheSize += sizeof(eventData) + event->n_crc * sizeof(uint32_t);
+					loaded.allEvents.push_back(event);
+					loaded.size += sizeof(eventData) + event->n_crc * sizeof(uint32_t);
 					item.byEvent[event->getEventID()] = event;
 					item.byTime[event->getStartTime()] = event;
 					time_t this_start = event->getStartTime();
@@ -1154,9 +1335,10 @@ void eEPGCache::loadCache(const std::string &filename)
 					++cnt;
 				}
 				if (overlap)
-					overlaps.insert(key);
+					loaded.overlaps.insert(key);
+				lockWhenTimeKnown();
 			}
-			eventData::load(f);
+			eventData::load(f, loaded.descriptors, loaded.descriptorIds, loaded.size, lockWhenTimeKnown);
 			eDebug("[eEPGCache] %d events read from '%s'.", cnt, EPGDAT);
 #ifdef ENABLE_PRIVATE_EPG
 			char text2[11];
@@ -1170,7 +1352,7 @@ void eEPGCache::loadCache(const std::string &filename)
 					int size=0;
 					uniqueEPGKey key;
 					ret = fread( &key, sizeof(uniqueEPGKey), 1, f);
-					eventMap &evMap = eventDB[key].byEvent;
+					eventMap &evMap = loaded.events[key].byEvent;
 					ret = fread( &size, sizeof(int), 1, f);
 					while(size--)
 					{
@@ -1185,7 +1367,7 @@ void eEPGCache::loadCache(const std::string &filename)
 							ret = fread( &time1, sizeof(time_t), 1, f);
 							ret = fread( &time2, sizeof(time_t), 1, f);
 							ret = fread( &event_id, sizeof(uint16_t), 1, f);
-							content_time_tables[key][content_id][time1]=std::pair<time_t, uint16_t>(time2, event_id);
+							loaded.contentTimeTables[key][content_id][time1]=std::pair<time_t, uint16_t>(time2, event_id);
 							eventMap::iterator it =
 								evMap.find(event_id);
 							if (it != evMap.end())
@@ -1195,39 +1377,12 @@ void eEPGCache::loadCache(const std::string &filename)
 				}
 			}
 #endif // ENABLE_PRIVATE_EPG
-			for (std::unordered_set<uniqueEPGKey, hash_uniqueEPGKey >::iterator it = overlaps.begin();
-				it != overlaps.end();
-				it++)
+			if (s)
 			{
-				EventCacheItem &servicemap = eventDB[*it];
-				eventMap &eventmap = servicemap.byEvent;
-				timeMap &timemap = servicemap.byTime;
-				time_t last_end = 0;
-				for (timeMap::iterator It = timemap.begin(); It != timemap.end(); )
-				{
-					time_t start_time = It->second->getStartTime();
-					time_t end_time = start_time + It->second->getDuration();
-					if (start_time < last_end || start_time == end_time)
-					{
-						if(m_debug) {
-							eDebug("[eEPGCache] load: Service (%04X:%04X:%04X) delete overlapping/zero-length event %04X at time %ld.",
-								it->onid, it->tsid, it->sid,
-								It->second->getEventID(), (long)start_time);
-						}
-						if (eventmap.erase(It->second->getEventID()) == 0)
-						{
-							eDebug("[eEPGCache] Event %04X not found in time map at %lld.", It->second->getEventID(), (long long)start_time);
-						}
-						delete It->second;
-						timemap.erase(It++);
-					}
-					else
-					{
-						last_end = end_time;
-						++It;
-					}
-				}
+				storeLoaded(loaded);
+				loaded.stored = true;
 			}
+			result = true;
 		}
 		else
 			eDebug("[eEPGCache] Don't read old EPG database!");
@@ -1239,9 +1394,130 @@ void eEPGCache::loadCache(const std::string &filename)
 			renameResult = rename(EPGDATX, EPGDAT);
 			if (renameResult) eDebug("[eEPGCache] Failed to rename 'epg.dat' back.");
 		}
+		if (early)
+			early->atFilename = !renamed || renameResult == 0;
 	}
 	if(m_debug)
 		eDebug("[eEPGCache] Finishing loading EPG cache.");
+	return result;
+}
+
+// Puts into the cache what loadCache() has read.
+// epg cache needs to be locked(cache_lock) before calling the procedure
+void eEPGCache::storeLoaded(LoadedCache &loaded)
+{
+	if (eventDB.size() > 0)
+	{
+		clearCompleteEPGCache();
+	}
+	eventDB.swap(loaded.events);
+	loaded.allEvents.clear();
+	eventData::store(loaded.descriptors, loaded.descriptorIds);
+	loaded.descriptorIds.clear();
+	eventData::CacheSize += loaded.size;
+	loaded.size = 0;
+#ifdef ENABLE_PRIVATE_EPG
+	if (content_time_tables.empty())
+		content_time_tables.swap(loaded.contentTimeTables);
+	else
+	{
+		for (contentMaps::iterator a = loaded.contentTimeTables.begin(); a != loaded.contentTimeTables.end(); ++a)
+			for (contentMap::iterator i = a->second.begin(); i != a->second.end(); ++i)
+				for (contentTimeMap::iterator it(i->second.begin()); it != i->second.end(); ++it)
+					content_time_tables[a->first][i->first][it->first] = it->second;
+		loaded.contentTimeTables.clear();
+	}
+#endif // ENABLE_PRIVATE_EPG
+	for (std::unordered_set<uniqueEPGKey, hash_uniqueEPGKey >::iterator it = loaded.overlaps.begin();
+		it != loaded.overlaps.end();
+		it++)
+	{
+		EventCacheItem &servicemap = eventDB[*it];
+		eventMap &eventmap = servicemap.byEvent;
+		timeMap &timemap = servicemap.byTime;
+		time_t last_end = 0;
+		for (timeMap::iterator It = timemap.begin(); It != timemap.end(); )
+		{
+			time_t start_time = It->second->getStartTime();
+			time_t end_time = start_time + It->second->getDuration();
+			if (start_time < last_end || start_time == end_time)
+			{
+				if(m_debug) {
+					eDebug("[eEPGCache] load: Service (%04X:%04X:%04X) delete overlapping/zero-length event %04X at time %ld.",
+						it->onid, it->tsid, it->sid,
+						It->second->getEventID(), (long)start_time);
+				}
+				if (eventmap.erase(It->second->getEventID()) == 0)
+				{
+					eDebug("[eEPGCache] Event %04X not found in time map at %lld.", It->second->getEventID(), (long long)start_time);
+				}
+				delete It->second;
+				timemap.erase(It++);
+			}
+			else
+			{
+				last_end = end_time;
+				++It;
+			}
+		}
+	}
+	loaded.overlaps.clear();
+}
+
+// The thread was started by setCacheFile() before the time was known. Read the cache file,
+// then wait for the time. Returns false if the thread has to quit instead.
+bool eEPGCache::loadEarly()
+{
+	std::string filename;
+	{
+		singleLock lock(earlyLock);
+		filename = earlyFilename;
+	}
+	LoadedCache loaded;
+	bool usable = loadCache(filename, &loaded);
+	{
+		singleLock lock(earlyLock);
+		while (earlyState == EarlyStart::waiting)
+			pthread_cond_wait(&earlyChanged, &earlyLock);
+		if (earlyState == EarlyStart::quit)
+			return false;
+		// setCacheFile() may have set another file in the meantime
+		usable = usable && filename == earlyFilename;
+	}
+	if (loaded.stored)
+	{
+		unlink(EPGDAT_IN_FLASH);/* Don't keep it around when in flash */
+		return true;
+	}
+	if (usable)
+	{
+		singleLock lockfile(file_lock);
+		if (loaded.atFilename)
+		{
+			// The file may have been replaced or removed since it was read
+			struct stat now = {};
+			usable = !stat(filename.c_str(), &now)
+				&& now.st_dev == loaded.fileStat.st_dev && now.st_ino == loaded.fileStat.st_ino
+				&& now.st_size == loaded.fileStat.st_size
+				&& now.st_mtim.tv_sec == loaded.fileStat.st_mtim.tv_sec && now.st_mtim.tv_nsec == loaded.fileStat.st_mtim.tv_nsec;
+		}
+		if (usable)
+		{
+			unlink(EPGDAT_IN_FLASH);/* Don't keep it around when in flash */
+			singleLock s(cache_lock);
+			storeLoaded(loaded);
+		}
+	}
+	if (!usable)
+	{
+		// Do what was always done when the time became known
+		{
+			singleLock s(cache_lock);
+			loaded.clear();
+		}
+		loadCache(cacheFileName(true));
+	}
+	return true;
 }
 
 // Called from Python with the GIL held. Release it so the GUI can run while the file is written.
