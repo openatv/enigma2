@@ -133,6 +133,48 @@ void eWindowStyleSkinned::drawFrame(gPainter &painter, const eRect &frame, int w
 	drawBorder(painter, frame, m_border[bs], bpAll, gPainter::BT_ALPHABLEND);
 }
 
+/* The edges of a border are filled by repeating the edge pixmap. Skins use
+   pixmaps as small as 2x2 pixels for that, which takes hundreds of blits for
+   a single listbox entry. Repeat such a pixmap once into a longer strip and
+   draw the edge from the strip, the result is the same. Only 32 bit pixmaps
+   are handled that way. */
+static constexpr int tiledStripLength = 256;
+
+gPixmap *eWindowStyleSkinned::tiledEdge(struct borderSet &border, int index, bool horizontal)
+{
+	ePtr<gPixmap> &tile = border.m_pixmap[index];
+	ePtr<gPixmap> &strip = border.m_tiled[index];
+	if (strip)
+		return strip;
+	strip = tile; /* in case no strip can be created */
+
+	const gUnmanagedSurface *src = tile->surface;
+	if (!src || !src->data || src->x <= 0 || src->y <= 0 || src->bypp <= 0)
+		return strip;
+	/* An indexed pixmap can still have a palette merge queued on the render thread. */
+	if (src->bpp != 32)
+		return strip;
+	const int count = tiledStripLength / (horizontal ? src->x : src->y);
+	if (count < 2)
+		return strip;
+
+	ePtr<gPixmap> pixmap = new gPixmap(horizontal ? eSize(src->x * count, src->y) : eSize(src->x, src->y * count), src->bpp, gPixmap::accelNever);
+	gUnmanagedSurface *dst = pixmap->surface;
+	if (!dst || !dst->data || dst->bypp != src->bypp)
+		return strip;
+	dst->transparent = src->transparent;
+	const int rowBytes = src->x * src->bypp;
+	for (int y = 0; y < dst->y; ++y)
+	{
+		const uint8_t *from = static_cast<const uint8_t*>(src->data) + (y % src->y) * src->stride;
+		uint8_t *to = static_cast<uint8_t*>(dst->data) + y * dst->stride;
+		for (int n = 0; n < (horizontal ? count : 1); ++n)
+			memcpy(to + n * rowBytes, from, rowBytes);
+	}
+	strip = pixmap;
+	return strip;
+}
+
 void eWindowStyleSkinned::drawBorder(gPainter &painter, const eRect &pos, struct borderSet &border, int what, int flags)
 {
 	int x = pos.left(), xm = pos.right();
@@ -161,10 +203,11 @@ void eWindowStyleSkinned::drawBorder(gPainter &painter, const eRect &pos, struct
 
 	if (t)
 	{
+		gPixmap *strip = tiledEdge(border, bpiTop, true);
 		while (x < xm)
 		{
-			painter.blit(t, ePoint(x, pos.top()), eRect(x, pos.top(), xm - x, pos.height()), flags);
-			x += t->size().width();
+			painter.blit(strip, ePoint(x, pos.top()), eRect(x, pos.top(), xm - x, pos.height()), flags);
+			x += strip->size().width();
 		}
 	}
 
@@ -185,10 +228,11 @@ void eWindowStyleSkinned::drawBorder(gPainter &painter, const eRect &pos, struct
 
 	if (b)
 	{
+		gPixmap *strip = tiledEdge(border, bpiBottom, true);
 		while (x < xm)
 		{
-			painter.blit(b, ePoint(x, pos.bottom()-b->size().height()), eRect(x, pos.bottom()-b->size().height(), xm - x, pos.height()), flags);
-			x += b->size().width();
+			painter.blit(strip, ePoint(x, pos.bottom()-b->size().height()), eRect(x, pos.bottom()-b->size().height(), xm - x, pos.height()), flags);
+			x += strip->size().width();
 		}
 	}
 
@@ -204,10 +248,11 @@ void eWindowStyleSkinned::drawBorder(gPainter &painter, const eRect &pos, struct
 
 	if (l)
 	{
+		gPixmap *strip = tiledEdge(border, bpiLeft, false);
 		while (y < ym)
 		{
-			painter.blit(l, ePoint(pos.left(), y), eRect(pos.left(), y, pos.width(), ym - y), flags);
-			y += l->size().height();
+			painter.blit(strip, ePoint(pos.left(), y), eRect(pos.left(), y, pos.width(), ym - y), flags);
+			y += strip->size().height();
 		}
 	}
 
@@ -224,10 +269,11 @@ void eWindowStyleSkinned::drawBorder(gPainter &painter, const eRect &pos, struct
 
 	if (r)
 	{
+		gPixmap *strip = tiledEdge(border, bpiRight, false);
 		while (y < ym)
 		{
-			painter.blit(r, ePoint(pos.right() - r->size().width(), y), eRect(pos.right()-r->size().width(), y, r->size().width(), ym - y), flags);
-			y += r->size().height();
+			painter.blit(strip, ePoint(pos.right() - r->size().width(), y), eRect(pos.right()-r->size().width(), y, r->size().width(), ym - y), flags);
+			y += strip->size().height();
 		}
 	}
 }
@@ -278,7 +324,10 @@ void eWindowStyleSkinned::setPixmap(int bs, int bp, gPixmap &pixmap)
 	for (int b = 1; b < bpMax; b <<= 1, ++i)
 	{
 		if ((bp & b) && !(m_border[bs].m_color_set & b))
+		{
 			m_border[bs].m_pixmap[i] = &pixmap;
+			m_border[bs].m_tiled[i] = nullptr;
+		}
 	}
 	recalcBorder(bs);
 }
@@ -310,6 +359,7 @@ void eWindowStyleSkinned::setBorderColor(int bs, int bp, const gRGB &color, int 
 		}
 		surface->transparent = color.a != 0; // Opaque colors use the plain copy blit.
 		m_border[bs].m_pixmap[i] = pixmap;
+		m_border[bs].m_tiled[i] = nullptr;
 		m_border[bs].m_color_set |= b;
 	}
 	recalcBorder(bs);
