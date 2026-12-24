@@ -52,6 +52,7 @@ private:
 	GLint currentPremultipliedLocation, previousPremultipliedLocation;
 
 	GLint m_rect_size_location;
+	GLint m_rect_scale_location;
 	GLint m_radius_location;
 	GLint m_edges_location;
 
@@ -95,7 +96,10 @@ public:
 	bool drawFrameCopy(GLuint texture_id, int origin_x, int origin_y);
 	// Copies texels unblended where both shapes of the clip are fully covered.
 	bool drawClippedCopy(const eRect& dest, GLuint texture_id, float u0, float v0, float u1, float v1, const gRoundedClip& clip);
+	// The mask starts at mask_x, mask_y on the screen. Its size and the radius are in its own
+	// pixels, mask_scale_x, mask_scale_y of them per screen pixel.
 	void drawTexture(float x, float y, float width, float height, GLuint texture_id, float global_alpha = 1.0f, float radius = 0.0f, uint8_t edges = 0, float u0 = 0.0f, float v0 = 0.0f,
 					 float u1 = 1.0f, float v1 = 1.0f, int alpha_test = alphaTestOff, bool luma_texture = false, float mask_x = 0.0f, float mask_y = 0.0f, float mask_width = -1.0f,
-					 float mask_height = -1.0f, bool output_bgra = false, GLuint previousTexture = 0, float transition = 1.0f, bool currentPremultiplied = false, bool previousPremultiplied = false);
+					 float mask_height = -1.0f, bool output_bgra = false, GLuint previousTexture = 0, float transition = 1.0f, bool currentPremultiplied = false, bool previousPremultiplied = false,
+					 float mask_scale_x = 1.0f, float mask_scale_y = 1.0f);
 };

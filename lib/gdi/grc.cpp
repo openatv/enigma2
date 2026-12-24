@@ -899,23 +899,20 @@ void gPainter::startAnimation(gAnimationSpec spec)
 
 void gPainter::sendShow(ePoint point, eSize size, int animation, int durationMs)
 {
-	sendWindowAnimation(true, point, size, animation, durationMs, {});
+	sendWindowAnimation({.rect = eRect(point, size), .show = true, .style = animation, .durationMs = durationMs}, {});
 }
 
 void gPainter::sendHide(ePoint point, eSize size, int animation, int durationMs)
 {
-	sendWindowAnimation(false, point, size, animation, durationMs, {});
+	sendWindowAnimation({.rect = eRect(point, size), .show = false, .style = animation, .durationMs = durationMs}, {});
 }
 
-void gPainter::sendWindowAnimation(bool show, ePoint point, eSize size, int animation, int durationMs, gAnimationToken completion)
+void gPainter::sendWindowAnimation(const gAnimationWindowSpec& window, gAnimationToken completion)
 {
 	gAnimationSpec spec;
 	spec.kind = gAnimationKind::Window;
 	spec.completion = completion;
-	spec.window.rect = eRect(point, size);
-	spec.window.show = show;
-	spec.window.style = animation;
-	spec.window.durationMs = durationMs;
+	spec.window = window;
 	startAnimation(std::move(spec));
 }
 

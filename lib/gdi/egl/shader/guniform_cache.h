@@ -28,6 +28,12 @@ public:
 		if (changed(location, 1, &v0))
 			glUniform1f(location, v0);
 	}
+	void uniform2f(GLint location, GLfloat v0, GLfloat v1)
+	{
+		const GLfloat v[2] = {v0, v1};
+		if (changed(location, 2, v))
+			glUniform2f(location, v0, v1);
+	}
 	void uniform4f(GLint location, GLfloat v0, GLfloat v1, GLfloat v2, GLfloat v3)
 	{
 		const GLfloat v[4] = {v0, v1, v2, v3};
