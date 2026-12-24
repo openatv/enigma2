@@ -685,46 +685,46 @@
 		<item level="0" text="Locale list sort order" description="Sort order for the language list.">config.locales.localesSortBy</item>
 	</setup>
 	<setup key="Logs" title="Logs Settings" level="2" showOpenWebif="yes">
-		<item level="2" text="Crash Handling" />
+		<item level="2" text="Debug Log Content" />
 		<item level="2" text="Logs location" description="Choose the location for crash and debug logs." indent="1">config.crash.debug_path</item>
+		<item level="2" text="Limit debug log size (MB)" description="Allows you to set the maximum size of the Debug log size (MB). When that size is reached, a new file will be created." indent="1">config.crash.debugloglimit</item>
+		<item level="2" text="Maximum space used (MB)" description="If logs are using the set maximum space used the eldest will be deleted." indent="1">config.crash.sizeloglimit</item>
+		<item level="2" text="Maximum no of days" description="Logs older then the set no of days will be deleted." indent="1">config.crash.daysloglimit</item>
+		<item level="2" text="Enable debug log *" description="Allows you to enable the debug log. They contain very detailed information of everything the system does." indent="1">config.crash.debugLevel</item>
+		<item level="2" text="Debug log time format *" description="This sets the prefix for each line in the debug log. The 'Boot time' is the number of seconds since your %s %s was last booted." indent="1">config.crash.debugTimeFormat</item>
+		<!-- <if conditional="config.crash.debugLevel.value"> -->
+		<item level="2" text="Include action map data" description="Enable this option to add action map / remote control mapping data to the debug log file." indent="1">config.crash.debugActionMaps</item>
+		<item level="2" text="Include bouquet DB data" description="Enable this option to add bouquet database information to the debug log file." restart="gui" indent="1">config.crash.debugDVBDB</item>
+		<item level="2" text="Include DAB+ data" description="Enable this option to add detailed DAB+ receiver, packet, MOT and SPI information to the debug log file." restart="gui" indent="1">config.crash.debugDAB</item>
+		<item level="2" text="Include DVB details" description="Enable this option to add extra DVB details to the debug log file." restart="gui" indent="1">config.crash.debugDVB</item>
+		<item level="2" text="Include DVB scan data" description="Enable this option to add extra DVB scan data to the debug log file." restart="gui" indent="1">config.crash.debugDVBScan</item>
+		<item level="2" text="Include DVB timesync data" description="Enable this option to add extra DVB time sync data to the debug log file." restart="gui" indent="1">config.crash.debugDVBTime</item>
+		<item level="2" text="Include EPG data" description="Enable this option to add extra EPG data to the debug log file." indent="1">config.crash.debugEPG</item>
+		<item level="2" text="Include international data *" description="Enable this option to add international language and country load information detected during system boot to the debug log file." indent="1">config.crash.debugInternational</item>
+		<item level="2" text="Include keyboard data" description="Enable this option to add keyboard key map data to the debug log file." indent="1">config.crash.debugKeyboards</item>
+		<item level="2" text="Include MultiBoot data *" description="Enable this option to add MultiBoot information detected during system boot to the debug log file." indent="1">config.crash.debugMultiBoot</item>
+		<item level="2" text="Include network data" description="Enable this option to add network information to the debug log file." restart="gui" indent="1">config.crash.debugNetwork</item>
+		<item level="2" text="Include opkg output data" description="Enable this option to add opkg output data to the debug log file." indent="1">config.crash.debugOpkg</item>
+		<item level="2" text="Include remote control data" description="Enable this option to add remote control data to the debug log file." indent="1">config.crash.debugRemoteControls</item>
+		<item level="2" text="Include screen load data" description="Enable this option to add screen names and resolution data to the debug log file." indent="1">config.crash.debugScreens</item>
+		<item level="2" text="Include SEC/DiSEqC data" description="Enable this option to add verbose SEC/DiSEqC debug data to the debug log file." indent="1">config.crash.debugSec</item>
+		<item level="2" text="Include seek data" description="Enable this option to add seek/time shift debugging data to the debug log file." indent="1">config.crash.debugSeek</item>
+		<item level="2" text="Include storage device data" description="Enable this option to add storage device information detected during system boot and hot plug events to the debug log file." indent="1">config.crash.debugStorage</item>
+		<item level="2" text="Include teletext details" description="Enable this option to add extra teletext details to the debug log file." restart="gui" indent="1">config.crash.debugTeletext</item>
+		<item level="2" text="Include text encoding data" description="Enable this option to add text encoding information to the debug log file." restart="gui" indent="1">config.crash.debugTextEncoding</item>
+		<item level="2" text="Include timer data" description="Enable this option to add timer debugging data to the debug log file." indent="1">config.crash.debugTimers</item>
+		<!-- </if> -->
+		<item level="2" text="Show Log Manager in Extension Menu" description="Allows you to show/hide Log Manager in the Extension Menu screen (BLUE button)." indent="1">config.logmanager.showinextensions</item>
+		<item level="2" text="Crash Handling" />
 		<item level="2" text="Handle Python crashes" description="Try to prevent reboots for software errors and maintain of the availability for the receiver." indent="1">config.crash.bsodpython</item>
 		<item level="2" text="Show crash info on screen and write crash log for x times" description="If 'never', will write crash log despite that for the first crash." requires="config.crash.bsodpython" indent="1">config.crash.bsodhide</item>
 		<item level="2" text="Restart GUI after x crashes" description="If 'never', will force restart despite that after 100 crashes." requires="config.crash.bsodpython" indent="1">config.crash.bsodmax</item>
-		<item level="2" text="Debug Log Content" />
-		<item level="2" text="Enable debug log *" description="Allows you to enable the debug log. They contain very detailed information of everything the system does." indent="1">config.crash.debugLevel</item>
-		<item level="2" text="Include international data *" description="Enable this option to add international language and country load information detected during system boot to the debug log file." indent="1">config.crash.debugInternational</item>
-		<item level="2" text="Include MultiBoot data *" description="Enable this option to add MultiBoot information detected during system boot to the debug log file." indent="1">config.crash.debugMultiBoot</item>
-		<item level="2" text="Include keyboard data" description="Enable this option to add keyboard key map data to the debug log file." indent="1">config.crash.debugKeyboards</item>
-		<item level="2" text="Include remote control data" description="Enable this option to add remote control data to the debug log file." indent="1">config.crash.debugRemoteControls</item>
-		<item level="2" text="Include action map data" description="Enable this option to add action map / remote control mapping data to the debug log file." indent="1">config.crash.debugActionMaps</item>
-		<item level="2" text="Include screen load data" description="Enable this option to add screen names and resolution data to the debug log file." indent="1">config.crash.debugScreens</item>
-		<item level="2" text="Include opkg output data" description="Enable this option to add opkg output data to the debug log file." indent="1">config.crash.debugOpkg</item>
-		<item level="2" text="Include timer data" description="Enable this option to add timer debugging data to the debug log file." indent="1">config.crash.debugTimers</item>
-		<item level="2" text="Include seek data" description="Enable this option to add seek/time shift debugging data to the debug log file." indent="1">config.crash.debugSeek</item>
-		<item level="2" text="Include EPG data" description="Enable this option to add extra EPG data to the debug log file." indent="1">config.crash.debugEPG</item>
-		<item level="2" text="Include DAB+ data" description="Enable this option to add detailed DAB+ receiver, packet, MOT and SPI information to the debug log file." restart="gui" indent="1">config.crash.debugDAB</item>
-		<item level="2" text="Include DVB scan data" description="Enable this option to add extra DVB scan data to the debug log file." restart="gui" indent="1">config.crash.debugDVBScan</item>
-		<item level="2" text="Include DVB timesync data" description="Enable this option to add extra DVB time sync data to the debug log file." restart="gui" indent="1">config.crash.debugDVBTime</item>
-		<item level="2" text="Include DVB details" description="Enable this option to add extra DVB details to the debug log file." restart="gui" indent="1">config.crash.debugDVB</item>
-		<item level="2" text="Include teletext details" description="Enable this option to add extra teletext details to the debug log file." restart="gui" indent="1">config.crash.debugTeletext</item>
-		<item level="2" text="Include storage device data" description="Enable this option to add storage device information detected during system boot and hot plug events to the debug log file." indent="1">config.crash.debugStorage</item>
-		<item level="2" text="Include bouquet DB data" description="Enable this option to add bouquet database information to the debug log file." restart="gui" indent="1">config.crash.debugDVBDB</item>
-		<item level="2" text="Include text encoding data" description="Enable this option to add text encoding information to the debug log file." restart="gui" indent="1">config.crash.debugTextEncoding</item>
-		<item level="2" text="Include network data" description="Enable this option to add network information to the debug log file." restart="gui" indent="1">config.crash.debugNetwork</item>
-		<item level="2" text="Include SEC/DiSEqC data" description="Enable this option to add verbose SEC/DiSEqC debug data to the debug log file." indent="1">config.crash.debugSec</item>
-		<item level="2" text="Log Retention And Access" />
-		<item level="2" text="Limit debug log size (MB)" description="Allows you to set the maximum size of the Debug log size (MB). When that size is reached, a new file will be created." indent="1">config.crash.debugloglimit</item>
-		<item level="2" text="Show Log Manager in Extension Menu" description="Allows you to show/hide Log Manager in the Extension Menu screen (BLUE button)." indent="1">config.logmanager.showinextensions</item>
-		<item level="2" text="Maximum no of days" description="Logs older then the set no of days will be deleted." indent="1">config.crash.daysloglimit</item>
-		<item level="2" text="Maximum space used (MB)" description="If logs are using the set maximum space used the eldest will be deleted." indent="1">config.crash.sizeloglimit</item>
 		<item level="2" text="Advanced Diagnostics" />
-		<item level="2" text="Crash at skin error for debug reasons" description="Select 'No' to only write a log message to the debug log file." indent="1">config.crash.skin_error_crash</item>
 		<item level="2" text="Log python stack trace on spinner" description="Set to yes for debugging the root cause of a spinner." indent="1">config.crash.pystackonspinner</item>
-		<item level="2" text="Debug log time format *" description="This sets the prefix for each line in the debug log. The 'Boot time' is the number of seconds since your %s %s was last booted." indent="1">config.crash.debugTimeFormat</item>
 		<item level="2" text="Enable GStreamer debug log *" description="Allows you to enable the GStreamer debug log. They contain very detailed information of everything the GStreamer system does." indent="1">config.crash.gstdebug</item>
 		<if conditional="config.crash.gstdebug.value">
-			<item level="2" text="GStreamer debug log category *" description="Only log debug information of GStreamer category. * means all categories." indent="1">config.crash.gstdebugcategory</item>
-			<item level="2" text="GStreamer debug log level *" description="Detail of GStreamer log." indent="1">config.crash.gstdebuglevel</item>
+			<item level="2" text="GStreamer debug log category *" description="Only log debug information of GStreamer category. * means all categories." indent="2">config.crash.gstdebugcategory</item>
+			<item level="2" text="GStreamer debug log level *" description="Detail of GStreamer log." indent="2">config.crash.gstdebuglevel</item>
 		</if>
 		<item level="2" text="Enable GStreamer pipeline graphs *" description="Allows you to enable the GStreamer pipeline graphs. These are .dot files that describe the topology of your pipeline, along with the caps negotiated in each link." indent="1">config.crash.gstdot</item>
 		<item level="2" text="Enable core dumps *" description="Core dumps are helpful for developers in case of a FATAL SIGNAL crash in the C++ code. Typical core dump size is 110 MB so adjust maximum space used and choose proper location." indent="1">config.crash.coredump</item>
