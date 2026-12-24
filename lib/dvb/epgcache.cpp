@@ -6,6 +6,7 @@
 #include <fcntl.h>
 #include <fstream>
 #include <iterator>
+#include <optional>
 #include <regex>
 #include <sys/vfs.h> // for statfs
 #include <lib/base/encoding.h>
@@ -19,6 +20,8 @@
 #include <dvbsi++/content_identifier_descriptor.h>
 #include <dvbsi++/descriptor_tag.h>
 #include <algorithm>
+#include <array>
+#include <limits>
 #include <unordered_set>
 
 
@@ -1591,6 +1594,7 @@ RESULT eEPGCache::startTimeQuery(const eServiceReference &service, time_t begin,
 	m_timeQueryBegin = begin;
 	m_timeQueryMinutes = minutes;
 	m_timeQueryCount = 0;
+	m_timeQueryEventIds.clear();
 
 	eventCache::iterator It = eventDB.find(*m_timeQueryRef);
 	if ( It != eventDB.end() && !It->second.byTime.empty() )
@@ -1622,41 +1626,54 @@ RESULT eEPGCache::startTimeQuery(const eServiceReference &service, time_t begin,
 	return -1;
 }
 
+/* Does the event before "next" still run at the given time? */
+static bool previousEventRunsAt(const timeMap &timemap, const timeMap::const_iterator &next, time_t when)
+{
+	if (next == timemap.end() || next == timemap.begin() || next->first == when)
+		return false;
+	const auto previous = std::prev(next);
+	return when < previous->first + previous->second->getDuration();
+}
+
+/* Returns the next event of the running time query, or timemap_end if there is none. Needs
+   cache_lock. Events were counted from the start of the query on every call, now the search
+   continues behind the start time of the event that was returned last. */
+timeMap::iterator eEPGCache::nextTimeQueryEvent(timeMap &timemap, const timeMap::iterator &timemap_end)
+{
+	auto timemap_it = m_timeQueryCount ? timemap.upper_bound(m_timeQueryLast) : timemap.lower_bound(m_timeQueryBegin);
+	// the first event is the one that is already running at m_timeQueryBegin
+	if (!m_timeQueryCount && previousEventRunsAt(timemap, timemap_it, m_timeQueryBegin))
+		--timemap_it;
+
+	// The lock is released between two calls. An update in the meantime can move an event
+	// that was already returned behind m_timeQueryLast, skip it then.
+	const time_t query_end = m_timeQueryMinutes == -1 ? std::numeric_limits<time_t>::max() : m_timeQueryBegin + m_timeQueryMinutes * 60;
+	for (; timemap_it != timemap.end() && timemap_it->first < query_end; ++timemap_it)
+	{
+		const uint16_t id = timemap_it->second->getEventID();
+		if (const auto pos = std::ranges::lower_bound(m_timeQueryEventIds, id); pos == m_timeQueryEventIds.end() || *pos != id)
+		{
+			m_timeQueryEventIds.insert(pos, id);
+			m_timeQueryLast = timemap_it->first;
+			return timemap_it;
+		}
+	}
+	return timemap_end;
+}
+
 RESULT eEPGCache::getNextTimeEntry(Event *&result)
 {
 	singleLock s(cache_lock);
 	eventCache::iterator It = eventDB.find(*m_timeQueryRef);
 	if ( It != eventDB.end() && !It->second.byTime.empty() )
 	{
-		timeMap::iterator timemap_it = It->second.byTime.lower_bound(m_timeQueryBegin);
-		if ( timemap_it != It->second.byTime.end() )
-		{
-			if ( timemap_it->first != m_timeQueryBegin && timemap_it != It->second.byTime.begin() )
-			{
-				timeMap::iterator x = timemap_it;
-				--x;
-				if ( x != It->second.byTime.end() )
-				{
-					time_t start_time = x->first;
-					if ( m_timeQueryBegin > start_time && m_timeQueryBegin < (start_time+x->second->getDuration()))
-						timemap_it = x;
-				}
-			}
-		}
-
 		timeMap::iterator timemap_end;
 		if (m_timeQueryMinutes != -1)
 			timemap_end = It->second.byTime.lower_bound(m_timeQueryBegin + m_timeQueryMinutes * 60);
 		else
 			timemap_end = It->second.byTime.end();
 
-		for (int i = 0; i < m_timeQueryCount; i++)
-		{
-			if ( timemap_it == timemap_end )
-				return -1;
-			else
-				timemap_it++;
-		}
+		auto timemap_it = nextTimeQueryEvent(It->second.byTime, timemap_end);
 		if ( timemap_it != timemap_end )
 		{
 			result = new Event((uint8_t*)timemap_it->second->get());
@@ -1673,35 +1690,13 @@ RESULT eEPGCache::getNextTimeEntry(ePtr<eServiceEvent> &result)
 	eventCache::iterator It = eventDB.find(*m_timeQueryRef);
 	if ( It != eventDB.end() && !It->second.byTime.empty() )
 	{
-		timeMap::iterator timemap_it = It->second.byTime.lower_bound(m_timeQueryBegin);
-		if ( timemap_it != It->second.byTime.end() )
-		{
-			if ( timemap_it->first != m_timeQueryBegin && timemap_it != It->second.byTime.begin() )
-			{
-				timeMap::iterator x = timemap_it;
-				--x;
-				if ( x != It->second.byTime.end() )
-				{
-					time_t start_time = x->first;
-					if ( m_timeQueryBegin > start_time && m_timeQueryBegin < (start_time+x->second->getDuration()))
-						timemap_it = x;
-				}
-			}
-		}
-
 		timeMap::iterator timemap_end;
 		if (m_timeQueryMinutes != -1)
 			timemap_end = It->second.byTime.lower_bound(m_timeQueryBegin + m_timeQueryMinutes * 60);
 		else
 			timemap_end = It->second.byTime.end();
 
-		for (int i = 0; i < m_timeQueryCount; i++)
-		{
-			if ( timemap_it == timemap_end )
-				return -1;
-			else
-				timemap_it++;
-		}
+		auto timemap_it = nextTimeQueryEvent(It->second.byTime, timemap_end);
 		if ( timemap_it != timemap_end )
 		{
 			Event ev((uint8_t*)timemap_it->second->get());
@@ -2724,7 +2719,79 @@ struct epgSearchHit
 	}
 	bool operator<(const epgSearchHit &other) const
 	{
-		return start < other.start;
+		// by service for the same start time, so the order doesn't depend on
+		// the layout of the hash table
+		if (start != other.start)
+			return start < other.start;
+		return service < other.service;
+	}
+};
+
+/*
+ * Search text for the EPG search, prepared once per search and then applied to
+ * every cached descriptor.
+ */
+class epgSearchPattern
+{
+	const char *m_text;
+	int m_length;
+	int m_casetype;
+	std::array<uint8_t, 256> m_fold{};
+	std::optional<std::regex> m_regex;
+	bool m_regex_failed = false;
+
+	// an expression that is invalid or too complex matches nothing
+	bool matchRegex(const char *data, int length)
+	{
+		if (m_regex_failed)
+			return false;
+		try
+		{
+			if (!m_regex)
+				m_regex.emplace(m_text);
+			return std::regex_search(data, data + length, *m_regex);
+		}
+		catch (const std::regex_error &e)
+		{
+			eDebug("[eEPGCache] search: regular expression '%s' failed: %s", m_text, e.what());
+			m_regex_failed = true;
+			return false;
+		}
+	}
+public:
+	epgSearchPattern(const char *text, int length, int casetype)
+		:m_text(text), m_length(length), m_casetype(casetype)
+	{
+		for (size_t i = 0; i < m_fold.size(); ++i)
+			m_fold[i] = static_cast<uint8_t>(::tolower(static_cast<int>(i))); // same mapping as strncasecmp
+	}
+
+	bool match(const char *data, int length)
+	{
+		if (m_casetype != eEPGCache::REGEX_CHECK && length < m_length)
+			return false;
+		switch (m_casetype)
+		{
+			case eEPGCache::CASE_CHECK:
+				return memmem(data, length, m_text, m_length) != nullptr;
+			case eEPGCache::NO_CASE_CHECK:
+			{
+				if (!m_length)
+					return true;
+				const uint8_t first = m_fold[static_cast<uint8_t>(m_text[0])];
+				for (const char *end = data + length - m_length; data <= end; ++data)
+				{
+					// only look closer where the first character fits
+					if (m_fold[static_cast<uint8_t>(*data)] == first && !strncasecmp(data, m_text, m_length))
+						return true;
+				}
+				return false;
+			}
+			case eEPGCache::REGEX_CHECK:
+				return matchRegex(data, length);
+			default:
+				return false;
+		}
 	}
 };
 
@@ -2867,6 +2934,7 @@ PyObject *eEPGCache::search(ePyObject arg)
 					Py_BEGIN_ALLOW_THREADS; /* No Python code in this section, so other threads can run */
 					{
 						singleLock s(cache_lock);
+						epgSearchPattern pattern(str, textlen, casetype);
 						std::string title;
 						for (DescriptorMap::iterator it(eventData::descriptors.begin());
 							it != eventData::descriptors.end(); ++it)
@@ -2929,41 +2997,8 @@ PyObject *eEPGCache::search(ePyObject arg)
 									title_len = textlen;
 								}
 
-								if (casetype == NO_CASE_CHECK)
-								{
-									while (title_len >= textlen)
-									{
-										if (!strncasecmp(titleptr, str, textlen))
-										{
-											descr.push_back(it->first);
-											break;
-										}
-										title_len--;
-										titleptr++;
-									}
-								}
-								else if (casetype == CASE_CHECK)
-								{
-									while (title_len >= textlen)
-									{
-										if (!memcmp(titleptr, str, textlen))
-										{
-											descr.push_back(it->first);
-											break;
-										}
-										title_len--;
-										titleptr++;
-									}
-								}
-								else if (casetype == REGEX_CHECK)
-								{
-									std::regex pattern(str);
-									std::string input(titleptr,title_len);
-									if (regex_search(input.begin(),input.end(),pattern))
-									{
-										descr.push_back(it->first);
-									}
-								}
+								if (pattern.match(titleptr, title_len))
+									descr.push_back(it->first);
 							}
 						}
 					}
@@ -2984,12 +3019,12 @@ PyObject *eEPGCache::search(ePyObject arg)
 					int casetype = PyLong_AsLong(PyTuple_GET_ITEM(arg, 4));
 					ssize_t textlen;
 					const char *str = PyUnicode_AsUTF8AndSize(obj, &textlen);
-					int lloop=0;
 					const char *ctype = casetypestr(casetype);
 					eDebug("[eEPGCache] Lookup events with '%s' in description (%s).", str, ctype);
 					Py_BEGIN_ALLOW_THREADS; /* No Python code in this section, so other threads can run */
 					{
 						singleLock s(cache_lock);
+						epgSearchPattern pattern(str, textlen, casetype);
 						std::string content;
 						for (DescriptorMap::iterator it(eventData::descriptors.begin());
 							it != eventData::descriptors.end(); ++it)
@@ -3029,81 +3064,11 @@ PyObject *eEPGCache::search(ePyObject arg)
 									contentptr = content.data();
 									content_len = content.length();
 								}
-								#ifdef DEBUG
-								int dbglen=content_len;
-								#endif
 								if (content_len < textlen)
 									/*Doesn't fit, so cannot match anything */
 									continue;
-								if (casetype == NO_CASE_CHECK)
-								{
-									while (content_len >= textlen)
-									{
-										if (!strncasecmp(contentptr, str, textlen))
-										{
-											descr.push_back(it->first);
-											#ifdef DEBUG
-#pragma GCC diagnostic push
-#pragma GCC diagnostic ignored "-Wformat-security"
-											eDebug("[eEPGCache] IC Debug: Content length %X, Content %s.",content_len,contentptr);
-											char buff[1000]={0};
-											eDebug("[eEPGCache] EIT data:\n");
-			 								std::string tmp="";
-			 								int z=0;
-											for (lloop=0x0;lloop<(dbglen+EIT_EXTENDED_EVENT_DESCRIPTOR_SIZE+2);lloop++)
-											{
-												if ((lloop>0) && (lloop%16==0)) { eDebug(buff); z=0; }
-												snprintf(&buff[z*3], sizeof(buff), "%02X ", data[lloop]); //NOSONAR
-												z++;
-											}
-											if (z>1) { eDebug(buff);}
-#pragma GCC diagnostic pop
-											#endif
-											break;
-										}
-										content_len--;
-										contentptr++;
-									}
-								}
-								else if (casetype == CASE_CHECK)
-								{
-									while (content_len >= textlen)
-									{
-										if (!memcmp(contentptr, str, textlen))
-										{
-											descr.push_back(it->first);
-											#ifdef DEBUG
-#pragma GCC diagnostic push
-#pragma GCC diagnostic ignored "-Wformat-security"
-											eDebug("[eEPGCache] CC Debug: Content length %X, Content %s.",content_len,contentptr);
-											char buff[1000]={0};
-											eDebug("[eEPGCache] EIT data:\n");
-			 								std::string tmp="";
-			 								int z=0;
-											for (lloop=0x0;lloop<(dbglen+EIT_EXTENDED_EVENT_DESCRIPTOR_SIZE+2);lloop++)
-											{
-												if ((lloop>0) && (lloop%16==0)) { eDebug(buff); z=0; }
-												snprintf(&buff[z*3], sizeof(buff), "%02X ", data[lloop]); //NOSONAR
-												z++;
-											}
-											if (z>1) { eDebug(buff);}
-#pragma GCC diagnostic pop
-											#endif
-											break;
-										}
-										content_len--;
-										contentptr++;
-									}
-								}
-								else if (casetype == REGEX_CHECK)
-								{
-									std::regex pattern(str);
-									std::string input(contentptr,content_len);
-									if (regex_search(input.begin(),input.end(),pattern))
-									{
-										descr.push_back(it->first);
-									}
-								}
+								if (pattern.match(contentptr, content_len))
+									descr.push_back(it->first);
 							}
 						}
 					}
@@ -3150,6 +3115,11 @@ PyObject *eEPGCache::search(ePyObject arg)
 		// without the early abort the descriptor list is walked for every cached
 		// event, so look the crcs up by hash instead of scanning them
 		std::unordered_set<uint32_t> descrset(descr.begin(), descr.end());
+		// Nearly all descriptors of all events are no match. The lower half of the crc
+		// is enough to sort out most of them without touching the hash table.
+		std::vector<bool> candidates(0x10000);
+		for (const uint32_t crc : descrset)
+			candidates[crc & 0xffff] = true;
 		for (eventCache::iterator cit(eventDB.begin()); cit != eventDB.end(); ++cit)
 		{
 			timeMap &evmap = cit->second.byTime;
@@ -3166,7 +3136,8 @@ PyObject *eEPGCache::search(ePyObject arg)
 				unsigned int cnt = 0;
 				for (uint8_t i = 0; i < evit->second->n_crc; ++i)
 				{
-					if (descrset.contains(evit->second->crc_list[i]))  // found...
+					const uint32_t crc = evit->second->crc_list[i];
+					if (candidates[crc & 0xffff] && descrset.contains(crc))  // found...
 					{
 						++cnt;
 						if (querytype)

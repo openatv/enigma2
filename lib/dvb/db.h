@@ -247,6 +247,9 @@ protected:
 public:
 	eDVBDBQueryBase(eDVBDB *db, const eServiceReference &source, eDVBChannelQuery *query);
 	virtual int compareLessEqual(const eServiceReferenceDVB &a, const eServiceReferenceDVB &b);
+	/* Same result as list.sort() with compareLessEqual(), but looks up each service only once
+	   instead of twice per comparison. Returns false if the list isn't to be sorted by name. */
+	virtual bool sortByName(std::list<eServiceReference> &list);
 };
 
 class eDVBDBQuery: public eDVBDBQueryBase
@@ -275,6 +278,7 @@ public:
 	eDVBDBListQuery(eDVBDB *db, const eServiceReference &source, eDVBChannelQuery *query);
 	RESULT getNextResult(eServiceReferenceDVB &ref);
 	int compareLessEqual(const eServiceReferenceDVB &a, const eServiceReferenceDVB &b);
+	bool sortByName(std::list<eServiceReference> &) override { return false; }
 };
 
 class eDVBDBSatellitesQuery: public eDVBDBListQuery

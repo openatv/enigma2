@@ -81,7 +81,10 @@ struct hash_uniqueEPGKey
 {
 	inline size_t operator()( const uniqueEPGKey &x) const
 	{
-		return (x.onid << 16) | x.tsid;
+		// All services of a transponder share onid and tsid, so without the sid
+		// they would end up in one and the same bucket.
+		const size_t transponder = (static_cast<size_t>(x.onid & 0xffff) << 16) | (x.tsid & 0xffff);
+		return transponder * 31 + (x.sid & 0xffff);
 	}
 };
 
@@ -178,7 +181,10 @@ private:
 	eServiceReference *m_timeQueryRef;
 	time_t m_timeQueryBegin;
 	int m_timeQueryMinutes;
-	int m_timeQueryCount;  // counts the returned events; getNextTimeEntry returns always the m_timeQueryCount'th event
+	int m_timeQueryCount;  // counts the returned events
+	time_t m_timeQueryLast = 0;  // start time of the event returned last, getNextTimeEntry continues behind it
+	std::vector<uint16_t> m_timeQueryEventIds;  // ids of the returned events, sorted
+	timeMap::iterator nextTimeQueryEvent(timeMap &timemap, const timeMap::iterator &timemap_end);
 #else
 	eEPGCache();
 	~eEPGCache();
