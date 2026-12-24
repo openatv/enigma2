@@ -23,8 +23,8 @@ msgstr ""
 "Project-Id-Version: OpenATV Enigma2\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-12-21 11:43+0000\n"
-"PO-Revision-Date: 2026-12-21 13:28+0000\n"
-"Last-Translator: jbleyel <jbleyel@users.noreply.hosted.weblate.org>\n"
+"PO-Revision-Date: 2026-12-23 03:53+0000\n"
+"Last-Translator: VfBFan <vfbfan@users.noreply.hosted.weblate.org>\n"
 "Language-Team: German <https://hosted.weblate.org/projects/openatv/enigma2-7-0-po/de/>\n"
 "Language: de\n"
 "MIME-Version: 1.0\n"
@@ -119,8 +119,8 @@ msgstr "# = Neustart erforderlich"
 #, python-format
 msgid "%(count)d of %(total)d selected movies is being recorded."
 msgid_plural "%(count)d of %(total)d selected movies are being recorded."
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "%(count)d der %(total)d ausgewählten Filme wird gerade aufgenommen."
+msgstr[1] "%(count)d der %(total)d ausgewählten Filme werden gerade aufgenommen."
 
 #. TRANSLATORS: Virtual folder title, %(title)s is the folder name and %(count)d the number of movies.
 #, python-format
@@ -1956,7 +1956,7 @@ msgid "Allows the TV remote to be used to control the receiver."
 msgstr "Den Receiver mit der Fernbedienung des Fernsehers steuern."
 
 msgid "Allows you to adjust how long the resolution information is displayed on screen."
-msgstr "Die Anzeige der Bildschirmeinblendung bei Auflösungsänderungen einstellen."
+msgstr "Die Anzeigedauer der Bildschirmeinblendung bei Auflösungsänderungen einstellen."
 
 msgid "Allows you to enable the GStreamer debug log. They contain very detailed information of everything the GStreamer system does."
 msgstr "Ein aktiviertes GStreamer-Debug-Log enthält detaillierte Informationen zu allen Vorgängen des GStreamer-Systems."
@@ -2158,8 +2158,8 @@ msgstr "Blende F Nummer"
 #, python-format
 msgid "Apply '%(action)s' to %(count)d selected movie?"
 msgid_plural "Apply '%(action)s' to %(count)d selected movies?"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "'%(action)s' auf %(count)d ausgewählten Film anwenden?"
+msgstr[1] "'%(action)s' auf %(count)d ausgewählte Filme anwenden?"
 
 msgid "Apply any changes to the active locale/language and exit"
 msgstr "Änderungen anwenden, um die aktive Sprache zu aktivieren und zu beenden."
@@ -2946,12 +2946,11 @@ msgstr "Sperrliste"
 msgid "Blank screen"
 msgstr "Schwarzer Bildschirm"
 
-#, fuzzy
 msgid "Blink the display while recording"
-msgstr "Displayblinken während der Aufnahme"
+msgstr "Display während der Aufnahme blinken lassen"
 
 msgid "Blink the entire front panel display during recordings. This does not affect the REC symbol or the clock separator."
-msgstr ""
+msgstr "Das gesamte Display auf der Vorderseite während Aufnahmen blinken lassen. Das Aufnahmesymbol und der Uhr-Separator sind davon ausgenommen."
 
 msgid "Blink the power LED while recording"
 msgstr "Power-LED blinkt bei Aufnahmen"
@@ -3899,7 +3898,7 @@ msgid "Channel Selection Context Menu"
 msgstr "Senderliste-Kontextmenü"
 
 msgid "Channel Selection Context Menu Actions"
-msgstr "Senderliste-Kontextmenüaktionen"
+msgstr "Senderliste-Kontextmenü-Aktionen"
 
 msgid "Channel Selection Context Menu Navigation Actions"
 msgstr "Senderliste-Kontextmenü-Navigationsaktionen"
@@ -4044,7 +4043,7 @@ msgid "Checking file system..."
 msgstr "Dateisystem wird überprüft …"
 
 msgid "Checking storage directory..."
-msgstr "Speicherordner wird überprüft …"
+msgstr "Speicherverzeichnis wird überprüft …"
 
 #, python-format
 msgid ""
@@ -4519,7 +4518,7 @@ msgid "Compact list"
 msgstr "Kompakte Liste"
 
 msgid "Companion files are shared by multiple media files. Rename or move the variants separately after resolving their companion files."
-msgstr "Begleitdateien werden von mehreren Mediendateien gemeinsam genutzt. Die Varianten separat umbenennen oder verschieben, nachdem die Begleitdateien zugeordnet wurden."
+msgstr "Die Begleitdateien werden von mehreren Mediendateien gemeinsam genutzt. Die Varianten separat umbenennen oder verschieben, nachdem die Begleitdateien zugeordnet wurden."
 
 msgid "Compatibility And Emulation"
 msgstr "Kompatibilität und Emulation"
@@ -4539,8 +4538,8 @@ msgstr "Vollständige Sicherung"
 #, python-format
 msgid "Completed: %(done)d of %(total)d movie"
 msgid_plural "Completed: %(done)d of %(total)d movies"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "Abgeschlossen: %(done)d von %(total)d Film"
+msgstr[1] "Abgeschlossen: %(done)d von %(total)d Filmen"
 
 #
 msgid "Complex (allows mixing audio tracks and aspects)"
@@ -6353,11 +6352,11 @@ msgid "Delete only movies not being recorded"
 msgstr "Nur Filme löschen, die nicht gerade aufgenommen werden"
 
 msgid "Delete permanently"
-msgstr "Dauerhaft Löschen"
+msgstr "Dauerhaft löschen"
 
 #
 msgid "Delete play list entry"
-msgstr "Playlist-Eintrag löschen"
+msgstr "Playlisteintrag löschen"
 
 # Mediaplayer playlist Menue
 msgid "Delete saved play list"
@@ -6490,9 +6489,7 @@ msgstr "Nur markierte Datei abwählen"
 
 #, python-format
 msgid "Deselected packages usually occur because those packages are incompatible with existing packages. While this is mostly harmless it is possible that your %s %s may experience issues."
-msgstr ""
-"Die Abwahl von Paketen erfolgt in der Regel, weil die Pakete mit bestehenden Paketen nicht kompatibel sind.\n"
-"Dies ist meist harmlos, aber es kann sein, dass %s %s Probleme bekommt."
+msgstr "Die Abwahl von Paketen erfolgt in der Regel, weil die Pakete mit bestehenden Paketen nicht kompatibel sind. Dies ist meist harmlos, aber es kann sein, dass bei %s %s Probleme auftreten."
 
 msgid "Design"
 msgstr "Aussehen"
@@ -7469,8 +7466,8 @@ msgstr "Wiedergabeliste bearbeiten"
 #, python-format
 msgid "Edit play queue (%d movie)"
 msgid_plural "Edit play queue (%d movies)"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "Wiedergabeliste bearbeiten (%d Film)"
+msgstr[1] "Wiedergabeliste bearbeiten (%d Filme)"
 
 msgid "Edit recording information"
 msgstr "Aufnahmeinformationen bearbeiten"
@@ -9434,7 +9431,7 @@ msgid "Follow changes to the EPG start and end times, keeping the recording marg
 msgstr "Änderungen der Start- und Endzeiten im EPG werden berücksichtigt, wobei die Nachlaufzeiten beibehalten werden. Bei fehlenden EPG-Daten oder Timer-Konflikten bleiben die Zeiten unverändert."
 
 msgid "Follow linked folders in snapshots"
-msgstr "Verknüpfte Verzeichnisse in Snapshots folgen"
+msgstr "Verknüpften Verzeichnissen in Snapshots folgen"
 
 msgid "Follow symbolic links during the read-only movie snapshot task. Loops and duplicate directory targets are skipped. Cleanup tasks never follow symbolic links."
 msgstr "Bei der Erstellung des schreibgeschützten Film-Snapshots symbolischen Links folgen. Schleifen und mehrfach vorhandene Verzeichnisziele werden übersprungen. Bereinigungsaufgaben folgen niemals symbolischen Links."
@@ -9948,7 +9945,7 @@ msgid "Group"
 msgstr "Gruppe"
 
 msgid "Group recordings into virtual folders"
-msgstr "Aufnahmen in virtuelle Verzeichnisse gruppieren"
+msgstr "Aufnahmen in virtuellen Verzeichnissen gruppieren"
 
 msgid "Grow drop"
 msgstr "Von oben fallend"
@@ -11129,7 +11126,7 @@ msgid "Internal flash"
 msgstr "Interner Flash"
 
 msgid "Internal flash allows up to 8,000 files and 10 MiB per picon package. Select a disk or SD card in Plugin Browser settings for larger packages."
-msgstr "Der interne Flashspeicher ermöglicht bis zu 8.000 Dateien sowie 10 MB Speicher pro Picon-Paket. In den Einstellungen des Plugin-Browsers ein Speichermedium oder eine SD-Karte auswählen, falls größere Pakete verwendet werden sollen."
+msgstr "Der interne Flashspeicher ermöglicht bis zu 8.000 Dateien sowie 10 MB Speicher pro Piconpaket. In den Einstellungen des Plugin-Browsers ein Speichermedium oder eine SD-Karte auswählen, falls größere Pakete verwendet werden sollen."
 
 msgid "Internal flash only allows small picon packages."
 msgstr "Interner Flash erlaubt nur kleine Piconpakete."
@@ -12238,11 +12235,11 @@ msgstr "Das MultiBoot-Gerät verwalten."
 #, python-format
 msgid "Maintenance scan finished: %d candidate. Review it from Movie maintenance in the context menu."
 msgid_plural "Maintenance scan finished: %d candidates. Review them from Movie maintenance in the context menu."
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "Wartungsscan abgeschlossen: %d Kandidat. Diesen über die Filmwartung im Kontextmenü überprüfen."
+msgstr[1] "Wartungsscan abgeschlossen: %d Kandidaten. Diese über die Filmwartung im Kontextmenü überprüfen."
 
 msgid "Maintenance scan finished: no candidates found."
-msgstr "Wartungsscan beendet: keine Kandidaten gefunden."
+msgstr "Wartungsscan abgeschlossen: keine Kandidaten gefunden."
 
 msgid "Make"
 msgstr "Marke"
@@ -12391,7 +12388,7 @@ msgid "Mark As Dedicated 3D Service"
 msgstr "Als 3D-Sender markieren"
 
 msgid "Mark as unwatched and reset position"
-msgstr ""
+msgstr "Als ungesehen markieren und Position zurücksetzen"
 
 msgid "Mark as watched"
 msgstr "Als angesehen markieren"
@@ -12842,14 +12839,14 @@ msgstr "Verschieben"
 #, python-format
 msgid "Move %d selected movie and its companion files to the trashcan?"
 msgid_plural "Move %d selected movies and their companion files to the trashcan?"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "%d ausgewählten Film und die Begleitdateien in den Papierkorb verschieben?"
+msgstr[1] "%d ausgewählte Filme und die Begleitdateien in den Papierkorb verschieben?"
 
 #, python-format
 msgid "Move %d selected watched movie and its companion files to the trashcan?"
 msgid_plural "Move %d selected watched movies and their companion files to the trashcan?"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "%d ausgewählten, bereits angesehenen Film und die Begleitdateien in den Papierkorb verschieben?"
+msgstr[1] "%d ausgewählte, bereits angesehene Filme und die Begleitdateien in den Papierkorb verschieben?"
 
 #, python-format
 msgid "Move '%s' and its companion files to the trashcan?"
@@ -13184,13 +13181,11 @@ msgstr "Filmauswahl"
 msgid "Movie Selection Actions"
 msgstr "Filmauswahlaktionen"
 
-#, fuzzy
 msgid "Movie Selection Context Menu Actions"
-msgstr "Filmauswahl Kontext Menü Aktionen"
+msgstr "Filmauswahl-Kontextmenü-Aktionen"
 
-#, fuzzy
 msgid "Movie Selection Context Menu Navigation Actions"
-msgstr "Senderliste-Kontextmenü-Navigationsaktionen"
+msgstr "Filmauswahl-Kontextmenü-Navigationsaktionen"
 
 msgid "Movie Selection Settings"
 msgstr "Filmauswahleinstellungen"
@@ -13876,7 +13871,10 @@ msgstr "Keine Internetverbindung verfügbar!"
 msgid "No Name"
 msgstr "Unbenannt"
 
-msgid "No settings loaded!\n\nPlease install a settings list first."
+msgid ""
+"No settings loaded!\n"
+"\n"
+"Please install a settings list first."
 msgstr ""
 "!! Keine Programmliste geladen !!\n"
 "\n"
@@ -15150,8 +15148,8 @@ msgstr "Pakete und zugehörige Sprachregionen"
 #, python-format
 msgid "Page %(page)d · %(count)d entry"
 msgid_plural "Page %(page)d · %(count)d entries"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "Seite %(page)d · %(count)d Eintrag"
+msgstr[1] "Seite %(page)d · %(count)d Einträge"
 
 msgid "Page down"
 msgstr "Seite zurück"
@@ -15331,14 +15329,14 @@ msgstr "Punkt und Leerzeichen '. '"
 #, python-format
 msgid "Permanently delete %d selected movie and its companion files?"
 msgid_plural "Permanently delete %d selected movies and their companion files?"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "%d ausgewählten Film und die Begleitdateien endgültig löschen?"
+msgstr[1] "%d ausgewählte Filme und die Begleitdateien endgültig löschen?"
 
 #, python-format
 msgid "Permanently delete %d selected orphaned companion file?"
 msgid_plural "Permanently delete %d selected orphaned companion files?"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "%d ausgewählte verwaiste Begleitdatei endgültig löschen?"
+msgstr[1] "%d ausgewählte verwaiste Begleitdateien endgültig löschen?"
 
 #, python-format
 msgid "Permanently delete '%s' and its companion files?"
@@ -15598,8 +15596,8 @@ msgstr "Wiedergabeliste gelöscht"
 #, python-format
 msgid "Play queue: %d movie (maximum 1024)"
 msgid_plural "Play queue: %d movies (maximum 1024)"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "Wiedergabeliste: %d Film (maximal 1024)"
+msgstr[1] "Wiedergabeliste: %d Filme (maximal 1024)"
 
 msgid "Play selected movies"
 msgstr "Ausgewählte Filme abspielen"
@@ -16341,7 +16339,7 @@ msgid "Preview offset (seconds)"
 msgstr "Vorschauoffset (Sekunden)"
 
 msgid "Preview series filenames"
-msgstr "Dateinamen der Serie anzeigen"
+msgstr "Vorschau der Serien-Dateinamen"
 
 msgid "Preview starting point"
 msgstr "Startpunkt der Vorschau"
@@ -16428,8 +16426,8 @@ msgstr "Bearbeitung läuft"
 #, python-format
 msgid "Processing %d movie in the background"
 msgid_plural "Processing %d movies in the background"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "%d Film wird im Hintergrund bearbeitet"
+msgstr[1] "%d Filme werden im Hintergrund bearbeitet"
 
 msgid "Processor information"
 msgstr "Prozessorinformationen"
@@ -17500,8 +17498,8 @@ msgstr "Umbenennen"
 #, python-format
 msgid "Rename %d movie with its companion files?"
 msgid_plural "Rename %d movies with their companion files?"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "%d Film mit den Begleitdateien umbenennen?"
+msgstr[1] "%d Filme mit den Begleitdateien umbenennen?"
 
 msgid "Rename Directory"
 msgstr "Verzeichnis umbenennen"
@@ -17523,7 +17521,7 @@ msgid "Rename failed!"
 msgstr "Umbenennen fehlgeschlagen!"
 
 msgid "Rename folder"
-msgstr "Verzeichnis Umbenennen"
+msgstr "Verzeichnis umbenennen"
 
 msgid "Rename movie file and companion files"
 msgstr "Filmdatei oder Begleitdateien umbenennen"
@@ -18867,7 +18865,7 @@ msgid "Select 'Yes' to enable new Zap timers to have an end time turned on and d
 msgstr "Bei 'Ja' bekommen neue Umschalttimer die per Voreinstellung festgelegte Endzeit."
 
 msgid "Select 'Yes' to enable preview of channels while in the EPG list."
-msgstr "Wenn aktiviert, wird mit OK im Hintergrund auf den markierten Sender umgeschaltet. Ein zweites OK beendet den EPG und zeigt diesen Sender, EXIT dagegen beendet den EPG und schaltet zum ursprünglichen Sender zurück."
+msgstr "Bei 'Ja' wird die Vorschau von Sendern innerhalb der EPG-Liste aktiviert."
 
 msgid "Select 'Yes' to enable preview of channels while in the EPG list. Press 'OK' to preview the currently selected channel. Press 'OK' again to exit the EPG and zap to the selected channel. Press 'EXIT' to exit the EPG and return to the previously selected channel."
 msgstr "Bei 'Ja' wird in der Senderliste mit OK im Hintergrund auf den markierten Sender umgeschaltet. Ein zweites OK beendet die Senderliste und zeigt diesen Sender, EXIT dagegen beendet die Senderliste und schaltet zum ursprünglichen Sender zurück."
@@ -18913,7 +18911,7 @@ msgid "Select 'Yes' to remove all other files and directories not covered by the
 msgstr "'Ja' auswählen, um alle anderen Dateien und Verzeichnisse zu entfernen, die nicht von den oben genannten Optionen abgedeckt werden."
 
 msgid "Select 'Yes' to remove all plugin configuration data. Selecting this option will remove all plugin configuration data that is stored in the Enigma2 configuration folder. This will cause all affected plugins to return to their default settings. This could cause some plugins to not function until configured."
-msgstr "'Ja' auswählen, um alle Plugin-Konfigurationsdaten zu entfernen. Es werden alle Plugin-Konfigurationsdaten, die im Enigma2-Konfigurationsordner gespeichert sind, gelöscht und alle betroffenen Plugins auf die Standardeinstellungen zurückgesetzt. Dies kann dazu führen, dass einige Plugins erst nach dem Konfigurieren wieder funktionieren."
+msgstr "'Ja' auswählen, um alle Plugin-Konfigurationsdaten zu entfernen. Es werden alle Plugin-Konfigurationsdaten, die im Enigma2-Konfigurationsverzeichnis gespeichert sind, gelöscht und alle betroffenen Plugins auf die Standardeinstellungen zurückgesetzt. Dies kann dazu führen, dass einige Plugins erst nach dem Konfigurieren wieder funktionieren."
 
 msgid "Select 'Yes' to remove all settings, tuning data, timers, resume pointers etc. Selecting this option will restore the configuration to the initial settings before any configuration settings were applied. This is the most reliable form of Factory Reset."
 msgstr "'Ja' auswählen, um alle Einstellungen, Empfangsdaten, Timer, Fortsetzungszeiger usw. zu entfernen. Die Konfiguration wird auf die ursprünglichen Einstellungen zurückgesetzt. Dies ist die zuverlässigste Form für die Werkseinstellungen."
@@ -19312,8 +19310,8 @@ msgstr "File-Commander-Standardverzeichnis auswählen:"
 #, python-format
 msgid "Select destination for %d movie"
 msgid_plural "Select destination for %d movies"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "Speicherort für %d Film auswählen"
+msgstr[1] "Speicherort für %d Filme auswählen"
 
 msgid "Select destination for:"
 msgstr "Speicherort auswählen:"
@@ -19855,7 +19853,7 @@ msgid "Select the mountpoint for the device."
 msgstr "Einhängepunkt für das Gerät auswählen."
 
 msgid "Select the movie folder to scan, including subfolders"
-msgstr "Das Filmverzeichnis einschließlich Unterverzeichnisse zum Durchsuchen auswählen"
+msgstr "Das Filmverzeichnis einschließlich Unterverzeichnissen zum Durchsuchen auswählen"
 
 #
 msgid "Select the movie path"
@@ -21782,7 +21780,7 @@ msgid "Show vertical Program Guide"
 msgstr "Vertikalen EPG anzeigen"
 
 msgid "Show virtual folders first, or sort them among movies by the current title or recording date order."
-msgstr "Virtuelle Verzeichnisse zuerst anzeigen oder sie, basierend auf der aktuellen Sortierung, nach Titel oder Aufnahmedatum, in die Liste der Filme einordnen."
+msgstr "Virtuelle Verzeichnisse zuerst anzeigen oder sie, basierend auf der aktuellen Sortierung, nach Titel oder Aufnahmedatum in die Liste der Filme einordnen."
 
 # data/setup.xml
 msgid "Show warning before restart"
@@ -22944,7 +22942,7 @@ msgstr "Datenträger nicht beschreibbar!"
 
 #, python-format
 msgid "Storage directory '%s' is unavailable or not writable."
-msgstr "Der Speicherordner '%s' ist nicht verfügbar oder nicht beschreibbar."
+msgstr "Das Speicherverzeichnis '%s' ist nicht verfügbar oder nicht beschreibbar."
 
 #
 msgid "Store position"
@@ -23464,7 +23462,7 @@ msgid "Tags"
 msgstr "Tags"
 
 msgid "Tags can only be edited for recordings with a .meta file."
-msgstr "Tags können nur für Aufnahmen mit einer .meta-Datei bearbeitet werden."
+msgstr "Tags können nur für Aufnahmen mit einer '.meta'-Datei bearbeitet werden."
 
 msgid "Tahitian"
 msgstr "Tahitianisch"
@@ -24021,7 +24019,7 @@ msgid "The panic channel was not found. Please select it again in Channel Select
 msgstr "Der Paniksender wurde nicht gefunden. Bitte erneut in den Einstellungen der Senderliste auswählen."
 
 msgid "The picon destination has too few free file entries (inodes). Select a smaller picon package or another storage device."
-msgstr "Das Picon-Ziel verfügt über zu wenige freie Dateieinträge (Inodes). Ein kleineres Picon-Paket oder ein anderes Speichermedium auswählem."
+msgstr "Das Picon-Ziel verfügt über zu wenige freie Dateieinträge (Inodes). Ein kleineres Piconpaket oder ein anderes Speichermedium auswählem."
 
 msgid "The picon destination is read-only or does not have enough free space."
 msgstr "Das Picon-Ziel ist schreibgeschützt oder verfügt nicht über genügend freien Speicherplatz."
@@ -24030,7 +24028,7 @@ msgid "The picon destination must be outside the existing picon directory."
 msgstr "Das Picon-Ziel muss außerhalb des vorhandenen Picon-Verzeichnisses liegen."
 
 msgid "The picon package could not be installed. Check the install location, free space and available file entries (inodes) on the image and the destination."
-msgstr "Das Picon-Paket konnte nicht installiert werden! Den Installationsort, den freien Speicherplatz sowie die Anzahl der verfügbaren Dateieinträge (Inodes) auf dem Image und dem Zielspeicherort überprüfen."
+msgstr "Das Piconpaket konnte nicht installiert werden! Den Installationsort, den freien Speicherplatz sowie die Anzahl der verfügbaren Dateieinträge (Inodes) auf dem Image und dem Zielspeicherort überprüfen."
 
 #, python-format
 msgid "The picon path '%s' is not a directory."
@@ -24042,9 +24040,9 @@ msgstr "Das Picon-Speichergerät ist schreibgeschützt oder voll."
 msgid "The play queue is empty"
 msgstr "Wiedergabeliste ist leer"
 
-#, fuzzy, python-format
+#, python-format
 msgid "The playlist '%s' already exists. Do you want to replace it?"
-msgstr "Die Wiedergabeliste '%s' existiert bereits. Willst Sie diese ersetzen?"
+msgstr "Die Playlist '%s' existiert bereits. Diese ersetzen?"
 
 msgid "The playlist contains too many movies."
 msgstr "Die Playlist enthält zu viele Filme."
@@ -24129,7 +24127,7 @@ msgstr "Das ausgewählte Gerät ist zu klein. Es werden mindestens 3 GB benötig
 
 #. TRANSLATORS: %(count)d is the number of movies being recorded and %(total)d the number of selected movies.
 msgid "The selected movie is being recorded."
-msgstr "Der ausgewählte Film wird aufgezeichnet."
+msgstr "Der ausgewählte Film wird aufgenommen."
 
 msgid "The selected storage device is no longer available."
 msgstr "Das ausgewählte Speichergerät ist nicht mehr verfügbar."
@@ -25711,7 +25709,7 @@ msgid "Unmark As Dedicated 3D Service"
 msgstr "3D-Markierung entfernen"
 
 msgid "Unmark movie"
-msgstr "Film Markierung entfernen"
+msgstr "Filmmarkierung entfernen"
 
 msgid "Unmount"
 msgstr "Aushängen"
@@ -25792,10 +25790,10 @@ msgid "Update folder statistics"
 msgstr "Verzeichnisstatistik aktualisieren"
 
 msgid "Update latest recordings"
-msgstr "Aktualisieren der neuesten Aufnahmen"
+msgstr "Neueste Aufnahmen aktualisieren"
 
 msgid "Update movie folder snapshot"
-msgstr "Aktualisierung des Filmverzeichnis-Snapshots"
+msgstr "Filmverzeichnis-Snapshot aktualisieren"
 
 msgid "Update outdated bouquet entries"
 msgstr "Veraltete Bouquet-Einträge aktualisieren"

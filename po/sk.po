@@ -13,7 +13,7 @@ msgstr ""
 "Project-Id-Version: OpenATV Enigma2\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-12-21 11:43+0000\n"
-"PO-Revision-Date: 2026-12-21 01:27+0000\n"
+"PO-Revision-Date: 2026-12-23 03:53+0000\n"
 "Last-Translator: Marián Hikaník <marian-sk@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Slovak <https://hosted.weblate.org/projects/openatv/enigma2-7-0-po/sk/>\n"
 "Language: sk\n"
@@ -108,9 +108,9 @@ msgstr "# = Ak sa táto položka zmení, je potrebný reštart."
 #, python-format
 msgid "%(count)d of %(total)d selected movies is being recorded."
 msgid_plural "%(count)d of %(total)d selected movies are being recorded."
-msgstr[0] ""
-msgstr[1] ""
-msgstr[2] ""
+msgstr[0] "Nahráva sa %(count)d z %(total)d vybraných filmov."
+msgstr[1] "Nahrávajú sa %(count)d z %(total)d vybraných filmov."
+msgstr[2] "Nahráva sa %(count)d z %(total)d vybraných filmov."
 
 #. TRANSLATORS: Virtual folder title, %(title)s is the folder name and %(count)d the number of movies.
 #, python-format
@@ -357,9 +357,9 @@ msgstr "Počet nahratých minút: %d"
 #, python-format
 msgid "%d movie"
 msgid_plural "%d movies"
-msgstr[0] ""
-msgstr[1] ""
-msgstr[2] ""
+msgstr[0] "%d film"
+msgstr[1] "%d filmy"
+msgstr[2] "%d filmov"
 
 #, python-format
 msgid "%d movie selected"
@@ -530,9 +530,9 @@ msgstr "%d krát"
 #, python-format
 msgid "%d unchanged or incomplete entry was skipped."
 msgid_plural "%d unchanged or incomplete entries were skipped."
-msgstr[0] ""
-msgstr[1] ""
-msgstr[2] ""
+msgstr[0] "Bola preskočená %d nezmenená alebo nekompletná položka."
+msgstr[1] "Boli preskočené %d nezmenené alebo nekompletné položky."
+msgstr[2] "Bolo preskočených %d nezmenených alebo nekompletných položiek."
 
 #, python-format
 msgid "%d.%03d GB"
@@ -2080,9 +2080,9 @@ msgstr "Clonové číslo F"
 #, python-format
 msgid "Apply '%(action)s' to %(count)d selected movie?"
 msgid_plural "Apply '%(action)s' to %(count)d selected movies?"
-msgstr[0] ""
-msgstr[1] ""
-msgstr[2] ""
+msgstr[0] "Použiť '%(action)s' na %(count)d vybraný film?"
+msgstr[1] "Použiť '%(action)s' na %(count)d vybrané filmy?"
+msgstr[2] "Použiť '%(action)s' na %(count)d vybraných filmov?"
 
 msgid "Apply any changes to the active locale/language and exit"
 msgstr "Aplikovať všetky zmeny do aktívneho miestneho nastavenia/jazyka a ukončiť"
@@ -2830,10 +2830,10 @@ msgid "Blank screen"
 msgstr "Prázdna obrazovka"
 
 msgid "Blink the display while recording"
-msgstr ""
+msgstr "Blikajúci displej počas nahrávania"
 
 msgid "Blink the entire front panel display during recordings. This does not affect the REC symbol or the clock separator."
-msgstr ""
+msgstr "Blikajúci celý displej na prednom paneli počas nahrávania. Netýka sa symbolu REC alebo oddeľovača hodín."
 
 msgid "Blink the power LED while recording"
 msgstr "Blikanie LED diódy napájania počas nahrávania"
@@ -3694,7 +3694,7 @@ msgid "Change slots"
 msgstr "Zmeniť sloty"
 
 msgid "Change sorting for all folders"
-msgstr ""
+msgstr "Zmeniť zoraďovanie pre všetky priečinky"
 
 msgid "Change step size"
 msgstr "Zmeniť veľkosť kroku"
@@ -4368,9 +4368,9 @@ msgstr "Úplná záloha"
 #, python-format
 msgid "Completed: %(done)d of %(total)d movie"
 msgid_plural "Completed: %(done)d of %(total)d movies"
-msgstr[0] ""
-msgstr[1] ""
-msgstr[2] ""
+msgstr[0] "Dokončený: %(done)d z počtu filmov: %(total)d"
+msgstr[1] "Dokončené: %(done)d z počtu filmov: %(total)d"
+msgstr[2] "Dokončených: %(done)d z počtu filmov: %(total)d"
 
 msgid "Complex (allows mixing audio tracks and aspects)"
 msgstr "Komplexné (umožňuje miešanie rôznych zvukových a obrazových stôp a formátov)"
@@ -5198,9 +5198,9 @@ msgstr "Vytvoriť chýbajúci súbor EIT"
 #, python-format
 msgid "Create missing EIT file for %d movie"
 msgid_plural "Create missing EIT files for %d movies"
-msgstr[0] ""
-msgstr[1] ""
-msgstr[2] ""
+msgstr[0] "Vytvoriť chýbajúci súbor EIT pre %d film"
+msgstr[1] "Vytvoriť chýbajúce súbory EIT pre %d filmy"
+msgstr[2] "Vytvoriť chýbajúce súbory EIT pre %d filmov"
 
 msgid "Create missing EIT files"
 msgstr "Vytvoriť chýbajúce súbory EIT"
@@ -5504,7 +5504,7 @@ msgid "Cutlist editor..."
 msgstr "Editor strihov..."
 
 msgid "Cuts and the resume position are kept."
-msgstr ""
+msgstr "Pozícia strihu a pokračovania sa zachová."
 
 msgid "Cyan"
 msgstr "Azúrová"
@@ -5820,7 +5820,7 @@ msgid "Default"
 msgstr "Predvolené"
 
 msgid "Default (keymap.xml)"
-msgstr "Predvolené  (keymap.xml)"
+msgstr "Predvolené (keymap.xml)"
 
 msgid "Default 'After event' *"
 msgstr "Predvolene 'Po udalosti' *"
@@ -6127,7 +6127,7 @@ msgid "Delete only movies not being recorded"
 msgstr "Vymazať iba filmy, ktoré nie sú nahrávané"
 
 msgid "Delete permanently"
-msgstr ""
+msgstr "Vymazať natrvalo"
 
 msgid "Delete play list entry"
 msgstr "Vymazať položku playlistu"
@@ -6263,7 +6263,7 @@ msgid "Deselected packages usually occur because those packages are incompatible
 msgstr "Zrušené balíčky sa objavujú zvyčajne preto, že tieto balíčky nie sú kompatibilné s existujúcimi balíčkami. Hoci to obvykle nevyvoláva problémy, je možné, že sa u vášho %s %s vyskytnú problémy."
 
 msgid "Design"
-msgstr ""
+msgstr "Dizajn"
 
 msgid "Destination of fallback remote receiver for ATSC"
 msgstr "Cieľ záložného vzdialeného prijímača pre ATSC"
@@ -7182,9 +7182,9 @@ msgstr "Upraviť frontu prehrávania"
 #, python-format
 msgid "Edit play queue (%d movie)"
 msgid_plural "Edit play queue (%d movies)"
-msgstr[0] ""
-msgstr[1] ""
-msgstr[2] ""
+msgstr[0] "Upraviť frontu prehrávania (%d film)"
+msgstr[1] "Upraviť frontu prehrávania (%d filmy)"
+msgstr[2] "Upraviť frontu prehrávania (%d filmov)"
 
 msgid "Edit recording information"
 msgstr "Upraviť informáciu o nahrávaní"
@@ -9061,10 +9061,10 @@ msgid "Folders"
 msgstr "Priečinky"
 
 msgid "Folders and bookmarks"
-msgstr ""
+msgstr "Priečinky a záložky"
 
 msgid "Folders and collections"
-msgstr ""
+msgstr "Priečinky a zbierky"
 
 msgid "Folders first"
 msgstr "Najskôr priečinky"
@@ -11456,7 +11456,7 @@ msgid "List of storage devices"
 msgstr "Zoznam úložných zariadení"
 
 msgid "List or grid style for this list"
-msgstr ""
+msgstr "Štýl zoznamu alebo mriežky pre tento zoznam"
 
 msgid "List style"
 msgstr "Štýl zoznam"
@@ -11770,12 +11770,12 @@ msgstr "Spravujte vaše multiboot zariadenie."
 #, python-format
 msgid "Maintenance scan finished: %d candidate. Review it from Movie maintenance in the context menu."
 msgid_plural "Maintenance scan finished: %d candidates. Review them from Movie maintenance in the context menu."
-msgstr[0] ""
-msgstr[1] ""
-msgstr[2] ""
+msgstr[0] "Údržbové skenovanie bolo dokončené: %d kandidát. Skontrolujte to zo sekcie pre údržbu filmov v kontextovom menu."
+msgstr[1] "Údržbové skenovanie bolo dokončené: %d kandidáti. Skontrolujte to zo sekcie pre údržbu filmov v kontextovom menu."
+msgstr[2] "Údržbové skenovanie bolo dokončené: %d kandidátov. Skontrolujte to zo sekcie pre údržbu filmov v kontextovom menu."
 
 msgid "Maintenance scan finished: no candidates found."
-msgstr ""
+msgstr "Údržbové skenovanie bolo dokončené: nenašli sa žiadni kandidáti."
 
 msgid "Make"
 msgstr "Vykonať"
@@ -11915,13 +11915,13 @@ msgid "Mark As Dedicated 3D Service"
 msgstr "Označiť stanicu ako 3D"
 
 msgid "Mark as unwatched and reset position"
-msgstr ""
+msgstr "Označiť ako nepozreté a resetovať pozíciu"
 
 msgid "Mark as watched"
 msgstr "Označiť ako pozretý"
 
 msgid "Mark movie"
-msgstr ""
+msgstr "Označiť film"
 
 msgid "Mark new recordings"
 msgstr "Označiť nové nahrávky"
@@ -12343,16 +12343,16 @@ msgstr "Presunúť"
 #, python-format
 msgid "Move %d selected movie and its companion files to the trashcan?"
 msgid_plural "Move %d selected movies and their companion files to the trashcan?"
-msgstr[0] ""
-msgstr[1] ""
-msgstr[2] ""
+msgstr[0] "Presunúť %d vybraný film a súbory s ním súvisiace do koša?"
+msgstr[1] "Presunúť %d vybrané filmy a súbory s nimi súvisiace do koša?"
+msgstr[2] "Presunúť %d vybraných filmov a súbory s nimi súvisiace do koša?"
 
 #, python-format
 msgid "Move %d selected watched movie and its companion files to the trashcan?"
 msgid_plural "Move %d selected watched movies and their companion files to the trashcan?"
-msgstr[0] ""
-msgstr[1] ""
-msgstr[2] ""
+msgstr[0] "Presunúť %d vybraný pozretý film a súbory s ním súvisiace do koša?"
+msgstr[1] "Presunúť %d vybrané pozreté filmy a súbory s nimi súvisiace do koša?"
+msgstr[2] "Presunúť %d vybraných pozretých filmov a súbory s nimi súvisiace do koša?"
 
 #, python-format
 msgid "Move '%s' and its companion files to the trashcan?"
@@ -12588,7 +12588,7 @@ msgid "Move to the previous item in list"
 msgstr "Presunúť na predchádzajúcu položku v zozname"
 
 msgid "Move to trashcan"
-msgstr ""
+msgstr "Presunúť do koša"
 
 msgid "Move up"
 msgstr "Presunúť nahor"
@@ -12666,10 +12666,10 @@ msgid "Movie Selection Actions"
 msgstr "Akcie pre zoznam filmov"
 
 msgid "Movie Selection Context Menu Actions"
-msgstr ""
+msgstr "Akcie kontextového menu pre výber filmu"
 
 msgid "Movie Selection Context Menu Navigation Actions"
-msgstr ""
+msgstr "Navigačné akcie kontextového menu pre výber filmu"
 
 msgid "Movie Selection Settings"
 msgstr "Nastavenie zoznamu filmov"
@@ -13139,7 +13139,7 @@ msgid "Network-ID"
 msgstr "ID siete"
 
 msgid "Neutrino (keymap.ntr)"
-msgstr "Neutrino  (keymap.ntr)"
+msgstr "Neutrino (keymap.ntr)"
 
 msgid "Never"
 msgstr "Nikdy"
@@ -13319,11 +13319,14 @@ msgstr "Nie je k dispozícii pripojenie na internet!"
 msgid "No Name"
 msgstr "Bez názvu"
 
-msgid "No settings loaded!\n\nPlease install a settings list first."
+msgid ""
+"No settings loaded!\n"
+"\n"
+"Please install a settings list first."
 msgstr ""
 "Nie sú načítané žiadne nastavenia!\n"
 "\n"
-"Najskôr nainštalujte zoznam so settingom, prosím"
+"Najskôr nainštalujte zoznam so settingom, prosím."
 
 msgid "No TS recorder available"
 msgstr "Nie je dostupný žiadny TS rekordér"
@@ -14206,7 +14209,7 @@ msgid "Open the Mount Context Menu"
 msgstr "Otvoriť kontextové menu pre pripojenie"
 
 msgid "Open the Movie Selection Settings screen"
-msgstr ""
+msgstr "Otvoriť obrazovku pre nastavenia výberu filmov"
 
 msgid "Open the Network Adapter Settings for the selected item"
 msgstr "Otvoriť nastavenia sieťového adaptéra pre vybranú položku"
@@ -14519,9 +14522,9 @@ msgstr "Balíčky a súvisiace miestne nastavenia"
 #, python-format
 msgid "Page %(page)d · %(count)d entry"
 msgid_plural "Page %(page)d · %(count)d entries"
-msgstr[0] ""
-msgstr[1] ""
-msgstr[2] ""
+msgstr[0] "Strana %(page)d · %(count)d záznam"
+msgstr[1] "Strana %(page)d · %(count)d záznamy"
+msgstr[2] "Strana %(page)d · %(count)d záznamov"
 
 msgid "Page down"
 msgstr "Strana dolu"
@@ -14692,20 +14695,20 @@ msgstr "Bodka a medzera '. '"
 #, python-format
 msgid "Permanently delete %d selected movie and its companion files?"
 msgid_plural "Permanently delete %d selected movies and their companion files?"
-msgstr[0] ""
-msgstr[1] ""
-msgstr[2] ""
+msgstr[0] "Natrvalo vymazať %d vybraný film a súbory s ním súvisiace?"
+msgstr[1] "Natrvalo vymazať %d vybrané filmy a súbory s nimi súvisiace?"
+msgstr[2] "Natrvalo vymazať %d vybraných filmov a súbory s nimi súvisiace?"
 
 #, python-format
 msgid "Permanently delete %d selected orphaned companion file?"
 msgid_plural "Permanently delete %d selected orphaned companion files?"
-msgstr[0] ""
-msgstr[1] ""
-msgstr[2] ""
+msgstr[0] "Natrvalo vymazať %d vybraný osamotený súvisiaci súbor?"
+msgstr[1] "Natrvalo vymazať %d vybrané osamotené súvisiace súbory?"
+msgstr[2] "Natrvalo vymazať %d vybraných osamotených súvisiacich súborov?"
 
 #, python-format
 msgid "Permanently delete '%s' and its companion files?"
-msgstr "Chcete natrvalo vymazať '%s' a jeho sprievodné súbory?"
+msgstr "Natrvalo vymazať '%s' a súbory s ním súvisiace?"
 
 msgid "Permanently delete all recordings in the trashcan?"
 msgstr "Natrvalo vymazať všetky nahrávky z koša?"
@@ -14945,9 +14948,9 @@ msgstr "Fronta prehrávania bola vyčistená"
 #, python-format
 msgid "Play queue: %d movie (maximum 1024)"
 msgid_plural "Play queue: %d movies (maximum 1024)"
-msgstr[0] ""
-msgstr[1] ""
-msgstr[2] ""
+msgstr[0] "Fronta prehrávania: %d film (maximum je 1024)"
+msgstr[1] "Fronta prehrávania: %d filmy (maximum je 1024)"
+msgstr[2] "Fronta prehrávania: %d filmov (maximum je 1024)"
 
 msgid "Play selected movies"
 msgstr "Prehrať vybrané filmy"
@@ -14986,7 +14989,7 @@ msgid "Playback changed. Select the movie again before deleting it."
 msgstr "Prehrávanie bolo zmenené. Pred vymazaním vyberte súbor ešte raz."
 
 msgid "Playback status and markers"
-msgstr ""
+msgstr "Stav prehrávania a značky"
 
 msgid "Playback, Recording & Time Shift"
 msgstr "Prehrávanie, nahrávanie a timeshift"
@@ -15634,7 +15637,7 @@ msgid "Preview offset (seconds)"
 msgstr "Posun náhľadu (sek.)"
 
 msgid "Preview series filenames"
-msgstr ""
+msgstr "Náhľad názvu súborov pre seriály"
 
 msgid "Preview starting point"
 msgstr "Náhľad bodu začiatku"
@@ -15718,9 +15721,9 @@ msgstr "Spracováva sa"
 #, python-format
 msgid "Processing %d movie in the background"
 msgid_plural "Processing %d movies in the background"
-msgstr[0] ""
-msgstr[1] ""
-msgstr[2] ""
+msgstr[0] "Na pozadí sa spracováva %d film"
+msgstr[1] "Na pozadí sa spracovávajú %d filmy"
+msgstr[2] "Na pozadí sa spracováva %d filmov"
 
 msgid "Processor information"
 msgstr "Informácie o procesore"
@@ -16674,7 +16677,7 @@ msgid "Remove all user interface data"
 msgstr "Odstrániť všetky údaje použ. rozhrania"
 
 msgid "Remove chapter markers"
-msgstr ""
+msgstr "Odstrániť značky kapitoly"
 
 msgid "Remove completed timers after"
 msgstr "Dokončené časovače odstraňovať po"
@@ -16742,9 +16745,9 @@ msgstr "Premenovať"
 #, python-format
 msgid "Rename %d movie with its companion files?"
 msgid_plural "Rename %d movies with their companion files?"
-msgstr[0] ""
-msgstr[1] ""
-msgstr[2] ""
+msgstr[0] "Premenovať %d film a súbory s ním súvisiace?"
+msgstr[1] "Premenovať %d filmy a súbory s nimi súvisiace?"
+msgstr[2] "Premenovať %d filmov a súbory s nimi súvisiace?"
 
 msgid "Rename Directory"
 msgstr "Premenovať priečinok"
@@ -16765,7 +16768,7 @@ msgid "Rename failed!"
 msgstr "Premenovanie neúspešné!"
 
 msgid "Rename folder"
-msgstr ""
+msgstr "Premenovať priečinok"
 
 msgid "Rename movie file and companion files"
 msgstr "Premenovať súbor s filmom a sprievodné súbory"
@@ -17565,7 +17568,7 @@ msgid "Save settings and EPG data."
 msgstr "Uložiť nastavenia a údaje EPG."
 
 msgid "Save sorting for this folder"
-msgstr ""
+msgstr "Uložiť zoraďovanie pre tento priečinok"
 
 msgid "Save the commands and output to the log file?"
 msgstr "Uložiť príkazy a výstup do súboru?"
@@ -17788,7 +17791,7 @@ msgid "Scope"
 msgstr "Rozsah"
 
 msgid "Screen layout for this list"
-msgstr ""
+msgstr "Rozloženie obrazovky pre tento zoznam"
 
 msgid "Screen saver mode"
 msgstr "Režim šetriča obrazovky"
@@ -18467,9 +18470,9 @@ msgstr "Vyberte predvolený priečinok Správcu súborov:"
 #, python-format
 msgid "Select destination for %d movie"
 msgid_plural "Select destination for %d movies"
-msgstr[0] ""
-msgstr[1] ""
-msgstr[2] ""
+msgstr[0] "Vybrať úložisko pre %d film"
+msgstr[1] "Vybrať úložisko pre %d filmy"
+msgstr[2] "Vybrať úložisko pre %d filmov"
 
 msgid "Select destination for:"
 msgstr "Vyberte umiestnenie pre:"
@@ -19932,7 +19935,7 @@ msgid "Setup Plugin Browser"
 msgstr "Nastavenie prehliadača pluginov"
 
 msgid "Set up the Plugin Browser. Here you can select which plugins are shown in the Plugin Browser."
-msgstr "Nastavenie prehliadača pluginov. Tu si môžete vybrať, ktoré nastavenia sa zobrazia v prehliadači pluginov"
+msgstr "Nastavenie prehliadača pluginov. Tu si môžete vybrať, ktoré pluginy sa zobrazia v prehliadači pluginov."
 
 msgid "Setup Plugins"
 msgstr "Nastavenie pluginov"
@@ -20862,7 +20865,7 @@ msgid "Showiframe"
 msgstr "Zobraziť iframe"
 
 msgid "Shows the Plugin Browser. Here you can set up installed plugins."
-msgstr "Zobrazenie prehliadača pluginov. Tu môžete nastaviť nainštalované pluginy"
+msgstr "Zobrazenie prehliadača pluginov. Tu môžete nastaviť nainštalované pluginy."
 
 msgid "Shows a QR code to open the online manual on your phone or PC"
 msgstr "Zobrazí sa QR kód na otvorenie online manuálu na vašom telefóne alebo PC"
@@ -22451,7 +22454,7 @@ msgid "Tags"
 msgstr "Tagy"
 
 msgid "Tags can only be edited for recordings with a .meta file."
-msgstr ""
+msgstr "Tagy je možné upravovať len pri nahrávkach so súborom .meta."
 
 msgid "Tahitian"
 msgstr "Tahitčina"
@@ -23019,7 +23022,7 @@ msgstr "Fronta prehrávania je prázdna"
 
 #, python-format
 msgid "The playlist '%s' already exists. Do you want to replace it?"
-msgstr ""
+msgstr "Playlist '%s' už existuje. Chcete ho nahradiť?"
 
 msgid "The playlist contains too many movies."
 msgstr "Playlist obsahuje priveľa filmov."
@@ -23101,13 +23104,13 @@ msgstr "Vybrané zariadenie je príliš malé. Vyžaduje sa aspoň 2561 MiB."
 
 #. TRANSLATORS: %(count)d is the number of movies being recorded and %(total)d the number of selected movies.
 msgid "The selected movie is being recorded."
-msgstr ""
+msgstr "Vybraný film sa nahráva."
 
 msgid "The selected storage device is no longer available."
 msgstr "Vybrané úložné zariadenie už nie je dostupné."
 
 msgid "The selection has changed. Please open the menu again."
-msgstr ""
+msgstr "Výber sa zmenil. Prosím otvorte menu ešte raz."
 
 msgid "The service list is reloaded."
 msgstr "Zoznam staníc je načítaný."
@@ -24309,7 +24312,7 @@ msgid "UP/DOWN buttons also for 'all up/down'"
 msgstr "Tlačidlá HORE/DOLU aj pre 'všetko nahor/nadol'"
 
 msgid "UP80 (keymap.u80)"
-msgstr "UP80  (keymap.u80)"
+msgstr "UP80 (keymap.u80)"
 
 msgid "URL"
 msgstr "URL"
@@ -24595,7 +24598,7 @@ msgid "Unmark As Dedicated 3D Service"
 msgstr "Odobrať označenie 3D stanice"
 
 msgid "Unmark movie"
-msgstr ""
+msgstr "Odznačiť film"
 
 msgid "Unmount"
 msgstr "Odpojiť"
@@ -24671,10 +24674,10 @@ msgid "Update finished!"
 msgstr "Aktualizácia je dokončená!"
 
 msgid "Update folder statistics"
-msgstr ""
+msgstr "Aktualizovať štatistiku priečinka"
 
 msgid "Update latest recordings"
-msgstr ""
+msgstr "Aktualizovať posledné nahrávky"
 
 msgid "Update movie folder snapshot"
 msgstr "Aktualizovať okamžitú snímku priečinka s filmami"
@@ -25088,7 +25091,7 @@ msgid "Used: %s"
 msgstr "Použité: %s"
 
 msgid "User (keymap.usr)"
-msgstr "Používateľ  (keymap.usr)"
+msgstr "Používateľ (keymap.usr)"
 
 msgid "User - Bouquets"
 msgstr "Používateľské prehľady"

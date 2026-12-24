@@ -5,7 +5,7 @@ msgstr ""
 "Project-Id-Version: OpenATV Enigma2\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-12-21 11:43+0000\n"
-"PO-Revision-Date: 2026-12-21 01:27+0000\n"
+"PO-Revision-Date: 2026-12-23 03:53+0000\n"
 "Last-Translator: tomppaa <tomzza@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Finnish <https://hosted.weblate.org/projects/openatv/enigma2-7-0-po/fi/>\n"
 "Language: fi\n"
@@ -100,8 +100,8 @@ msgstr "# Uudelleen käynnistys tarvitaan."
 #, python-format
 msgid "%(count)d of %(total)d selected movies is being recorded."
 msgid_plural "%(count)d of %(total)d selected movies are being recorded."
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "%(count)d of %(total)d ohjelma nauhoitetaan."
+msgstr[1] "%(count)d of %(total)d ohjelmasta nauhoitetaan."
 
 #. TRANSLATORS: Virtual folder title, %(title)s is the folder name and %(count)d the number of movies.
 #, python-format
@@ -331,8 +331,8 @@ msgstr "%d min tallennettu"
 #, python-format
 msgid "%d movie"
 msgid_plural "%d movies"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "%d elokuva"
+msgstr[1] "%d elokuvaa"
 
 #, python-format
 msgid "%d movie selected"
@@ -484,8 +484,8 @@ msgstr "%d ajat"
 #, python-format
 msgid "%d unchanged or incomplete entry was skipped."
 msgid_plural "%d unchanged or incomplete entries were skipped."
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "%dMuuttumattomaton tai epätäydelliset merkintä jätettiin pois."
+msgstr[1] "%d Muuttumattomat tai epätäydelliset merkinnät jätettiin pois."
 
 #, python-format
 msgid "%d.%03d GB"
@@ -2045,8 +2045,8 @@ msgstr "Aukon F numero"
 #, python-format
 msgid "Apply '%(action)s' to %(count)d selected movie?"
 msgid_plural "Apply '%(action)s' to %(count)d selected movies?"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "Suoritetaanko '%(action)s %(count)d valitulle elokuvalle?"
+msgstr[1] "Suoritetaanko '%(action)s %(count)d valituille elokuville?"
 
 msgid "Apply any changes to the active locale/language and exit"
 msgstr "Hyväksy mikä tahansa muutos ja aktivoi kieli ja poistu"
@@ -2794,10 +2794,10 @@ msgid "Blank screen"
 msgstr "Musta ruutu"
 
 msgid "Blink the display while recording"
-msgstr ""
+msgstr "Vilkutta näyttöä tallennuksen aikana"
 
 msgid "Blink the entire front panel display during recordings. This does not affect the REC symbol or the clock separator."
-msgstr ""
+msgstr "Vilkuta koko etupaneelin näyttöä tallennusten aikana. Tämä ei vaikuta REC symboliin eikä kellon aikaan."
 
 msgid "Blink the power LED while recording"
 msgstr "Vilkkuva LED nauhoituksessa"
@@ -3659,7 +3659,7 @@ msgid "Change slots"
 msgstr "Muuta paikkoja"
 
 msgid "Change sorting for all folders"
-msgstr ""
+msgstr "Muuta lajittelua kaikille kansioille"
 
 msgid "Change step size"
 msgstr "Muuta askelkokoa"
@@ -4331,8 +4331,8 @@ msgstr "Täydellinen varmuuskopio"
 #, python-format
 msgid "Completed: %(done)d of %(total)d movie"
 msgid_plural "Completed: %(done)d of %(total)d movies"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "Valmis: %(done)d/%(total)d elokuva"
+msgstr[1] "Valmis: %(done)d/%(total)d elokuvaa"
 
 msgid "Complex (allows mixing audio tracks and aspects)"
 msgstr "Laajennettu (useita ääniraitoja ja kuvasuhteita)"
@@ -5160,8 +5160,8 @@ msgstr "Luo puuttuva EIT tiedosto"
 #, python-format
 msgid "Create missing EIT file for %d movie"
 msgid_plural "Create missing EIT files for %d movies"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "Luo puuttuva EIT tiedosto %d elokuvalle"
+msgstr[1] "Luo puuttuvat EIT tiedostot %d elokuville"
 
 msgid "Create missing EIT files"
 msgstr "Luo puuttuvat EIT tiedostot"
@@ -5465,7 +5465,7 @@ msgid "Cutlist editor..."
 msgstr "Määritä leikkauskohdat..."
 
 msgid "Cuts and the resume position are kept."
-msgstr ""
+msgstr "Leikkaukset ja edellinen kohta säilytetään."
 
 msgid "Cyan"
 msgstr "Syaani"
@@ -6088,7 +6088,7 @@ msgid "Delete only movies not being recorded"
 msgstr "Poista vain elokuvat joita ei tallenneta"
 
 msgid "Delete permanently"
-msgstr ""
+msgstr "Poista pysyvästi"
 
 msgid "Delete play list entry"
 msgstr "Poista soittolistan valittu kohde"
@@ -6224,7 +6224,7 @@ msgid "Deselected packages usually occur because those packages are incompatible
 msgstr "Valitsematta jätetyt paketit eivät ole yhteensopivia olemassa olevien pakettien kanssa. Vaikka tämä on enimmäkseen vaaratonta, on mahdollista, että %s %s voi esiintyä ongelmia."
 
 msgid "Design"
-msgstr ""
+msgstr "Muotoilu"
 
 msgid "Destination of fallback remote receiver for ATSC"
 msgstr "Etävastaanottimen kohde"
@@ -7142,8 +7142,8 @@ msgstr "Muokkaa toistojonoa"
 #, python-format
 msgid "Edit play queue (%d movie)"
 msgid_plural "Edit play queue (%d movies)"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "Muokkaa toistojonoa (%d elokuvaa)"
+msgstr[1] "Muokkaa toistojonoa (%d elokuvaa)"
 
 msgid "Edit recording information"
 msgstr "Muokkaa tallenteen tietoja"
@@ -7646,10 +7646,10 @@ msgid "Enigmalight"
 msgstr "Enigmalight"
 
 msgid "Ensemble"
-msgstr ""
+msgstr "Yhdessä"
 
 msgid "Ensemble ID (EID)"
-msgstr ""
+msgstr "Ensemble ID (EID)"
 
 msgid "Enter"
 msgstr "Hyväksy"
@@ -7674,7 +7674,7 @@ msgid "Enter a directory or process a file (play/view/edit/install/extract/run)"
 msgstr "Syötä hakemisto tai käsitelty tiedosto (toisto/katselu/muokkaus/asennus/poisto/ajo)"
 
 msgid "Enter a movie title."
-msgstr ""
+msgstr "Anna elokuvan nimi."
 
 msgid "Enter a name for this timer."
 msgstr "Anna tälle ajastukselle nimi."
@@ -7746,7 +7746,7 @@ msgid "Enter the network hostname to be used to identify this receiver."
 msgstr "Anna verkkotunnisteena käytettävä nimi tälle vastaanottimelle."
 
 msgid "Enter the new four-digit PIN code."
-msgstr ""
+msgstr "Anna uusi nelinumeroinen PIN koodi."
 
 msgid "Enter the number of NFS server threads to be allocated/used. Higher values improve performance with multiple clients but uses more memory."
 msgstr "Syötä NFS palvelin määrä jaettavaksi/käytettäväksi. Korkeammat arvot parantavat suorituskykyä useilla asiakkailla, mutta lisää muistia."
@@ -7773,7 +7773,7 @@ msgid "Enter the remote share name (SMB) or exported path (NFS) on the server."
 msgstr "Anna palvelimella olevan etäjaon nimi (SMB) tai viety polku (NFS)."
 
 msgid "Enter the same PIN code again to confirm it."
-msgstr ""
+msgstr "Anna sama PIN koodi uudelleen vahvistaaksesi sen."
 
 msgid "Enter the secondary IPv4 DNS server for this adapter. (Optional)"
 msgstr "Anna tämän verkkosovittimen toissijainen IPv4 DNS palvelin. (Valinnainen)"
@@ -7961,7 +7961,7 @@ msgid "Error code"
 msgstr "Virhekoodi"
 
 msgid "Error creating the channel backup on the remote receiver!"
-msgstr ""
+msgstr "Virhe luotaessa kanavien varmuuskopiota etävastaanottimelle!"
 
 #, python-format
 msgid "Error downloading image '%s'!"
@@ -7971,7 +7971,7 @@ msgid "Error executing plugin"
 msgstr "Virhe plugin lisäosan suorittamisessa"
 
 msgid "Error extracting the channel backup!"
-msgstr ""
+msgstr "Virhe puretussa kanavien varmuuskopiossa!"
 
 #, python-format
 msgid ""
@@ -7988,7 +7988,7 @@ msgid "Error opening recording file"
 msgstr "Virhe tallennustiedoston avaamisessa\""
 
 msgid "Error overwriting the channel files on the local receiver!"
-msgstr ""
+msgstr "Virhe ylikirjoitettaessa kanavatiedostoja paikallisella vastaanottimella!"
 
 msgid "Error reading webpage!"
 msgstr "Virhe luettaessa web-sivua!"
@@ -7997,7 +7997,7 @@ msgid "Error retrieving 'epg.dat' from the remote receiver!"
 msgstr "Virhe haettaessa epg.dat tiedostoa etävastaanottimelta!"
 
 msgid "Error retrieving the channel backup from the remote receiver!"
-msgstr ""
+msgstr "Virhe haettaessa kanavien varmuuskopiota etävastaanottimelta!"
 
 msgid "Error text:"
 msgstr "Virheteksti:"
@@ -8137,26 +8137,26 @@ msgid "Error: There was an issue in the reset of the feeds! Please reboot the %s
 msgstr "Virhe: Syötteen resetoinnissa oli ongelmia! Käynnistä %s %s ja tarkista tiedostojärjestelmä virheistä, ennen kuin kokeilet tätä komentoa uudelleen."
 
 msgid "Error: Unable to check existing mounts so the HDD replacement has not been changed!"
-msgstr ""
+msgstr "Virhe: Olemassa olevia liitoksia ei voitu tarkistaa, joten HDD ei ole muutettu!"
 
 msgid "Error: Unable to create the additional STARTUP files!"
-msgstr ""
+msgstr "Virhe: käynnistysosion luominen epäonnistui!"
 
 msgid "Error: Unable to create the new manufacturer STARTUP files!"
-msgstr ""
+msgstr "Virhe: Valmistajan uuden käynnistysosion luominen epäonnistui!"
 
 msgid "Error: Unable to create the required directories on the target device (e.g. USB stick or hard disk)! Please verify device and try again."
 msgstr "Virhe: Tarvittavia kansioita ei voi luoda kohdelaitteeseen (esim. USB-tikku tai kiintolevy)! Tarkista laite ja yritä uudelleen."
 
 msgid "Error: Unable to read the UUID of the new MultiBoot partition so the STARTUP files have not been changed!"
-msgstr ""
+msgstr "Virhe: Uuden MultiBoot käynnistysosion UUID ei voitu lukea, joten käynnistysosio tiedostoja ei ole muutettu!"
 
 #, python-format
 msgid "Error: Unable to rename directory '%s' to '%s'!"
 msgstr "Virhe: Ei voida nimetä hakemistoa '%s' uudelleen muotoon '%s'!"
 
 msgid "Error: Unable to select the nominated audio channel!"
-msgstr ""
+msgstr "Virhe: Valittua äänikanavaa ei voitu valita!"
 
 #, python-format
 msgid "Error: Unable to write log file '%s'!"
@@ -8303,7 +8303,7 @@ msgid "Exit Movie Selection"
 msgstr "Poistu tallenneluettelosta"
 
 msgid "Exit Movie Selection / Clear movie selection"
-msgstr ""
+msgstr "Poista elokuvan valinta / Puhdista elokuva valinta"
 
 msgid "Exit Quad Channel Selection"
 msgstr "Poistu neljän kanavan valinnasta"
@@ -8497,7 +8497,7 @@ msgid "FFmpeg is not installed so '.mvi' file actions are not available!"
 msgstr "FFmpeg ei ole asennettu, joten '.mvi' tiedostot eivät ole käytettävissä!"
 
 msgid "FIC quality"
-msgstr ""
+msgstr "FIC laatu"
 
 msgid "FIFO"
 msgstr "FIFO"
@@ -8589,7 +8589,7 @@ msgstr "Tuuletin %d"
 
 #, python-format
 msgid "Fan: %s"
-msgstr ""
+msgstr "Tuuletin: %s"
 
 msgid "Fantasy"
 msgstr "Fantasia"
@@ -8625,13 +8625,13 @@ msgid "Fast Scan"
 msgstr "Nopea haku"
 
 msgid "Fast Scan Actions"
-msgstr ""
+msgstr "Pikahaun toiminnot"
 
 #, python-format
 msgid "Fast Scan version %d: Found %d channel."
 msgid_plural "Fast Scan version %d: Found %d channels."
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "Pikahaku valmis %d: löyty %d kanava."
+msgstr[1] "Pikahaku valmis %d: löytyi %d kanavaa."
 
 msgid "Fast Skin Reload"
 msgstr "Teeman nopea uudelleen lataus"
@@ -8646,7 +8646,7 @@ msgid "Fast forward speeds"
 msgstr "Kelausnopeudet eteenpäin"
 
 msgid "Fast scan may rename existing services and prevent them from being updated by a regular scan. Fast scan updates still work. Disabling this option will not restore the original names or regular scan updates. To restore them, scan the services again with 'Clear before scan' set to 'Yes'."
-msgstr ""
+msgstr "Pikahaku voi nimetä olemassa olevia kanavia uudelleen ja estää niiden päivittymisen tavallisella haulla. Pikahaun päivitykset toimivat edelleen. Asetuksen poistaminen käytöstä ei palauta alkuperäisiä nimiä eikä tavallisen haun päivityksiä. Palauttaaksesi ne hae kanavat uudelleen asetuksella 'Tyhjennä ennen hakua' = 'Kyllä'."
 
 msgid "Favorite Edit"
 msgstr "[Suosikkien lisäys ja poisto]"
@@ -8791,13 +8791,13 @@ msgid "File compression"
 msgstr "Tiedostopakkaus"
 
 msgid "File information"
-msgstr ""
+msgstr "Tiedoston tiedot"
 
 msgid "File name"
-msgstr ""
+msgstr "Tiedoston nimi"
 
 msgid "File operations require a regular movie file."
-msgstr ""
+msgstr "Tiedosto toiminnot edellyttävät tavallista elokuvatiedostoa."
 
 msgid "File sorting mode"
 msgstr "Tiedoston lajittelutila"
@@ -8818,10 +8818,10 @@ msgid "Files And Directories"
 msgstr "Tiedostot ja hakemistot"
 
 msgid "Files and folders"
-msgstr ""
+msgstr "Tiedostot ja kansiot"
 
 msgid "Files or database"
-msgstr ""
+msgstr "Tiedostot tai tietokanta"
 
 msgid "Files/folders to exclude from backup"
 msgstr "Poistot varmuuskopioinnista"
@@ -8836,7 +8836,7 @@ msgid "Film/Cinema"
 msgstr "elokuva"
 
 msgid "Filter"
-msgstr ""
+msgstr "Suodatin"
 
 msgid "Filter extensions"
 msgstr "Suodattimen laajennukset"
@@ -8857,7 +8857,7 @@ msgid "Finance"
 msgstr "Rahoitus"
 
 msgid "Finance/Business"
-msgstr ""
+msgstr "Talous/liiketoiminta"
 
 msgid "Find Currently Playing Service"
 msgstr "Etsi nykyinen kanava kanavalistasta"
@@ -8866,10 +8866,10 @@ msgid "Find connected events"
 msgstr "Etsitään yhdistettyjä tapahtumia"
 
 msgid "Find old watched movies"
-msgstr ""
+msgstr "Etsi vanhat katsotut elokuvat"
 
 msgid "Find orphaned movie companion files"
-msgstr ""
+msgstr "Etsi yksittäiset elokuvien oheistiedostot"
 
 #, python-format
 msgid "Find out more at %s"
@@ -8903,13 +8903,13 @@ msgid "Finnish"
 msgstr "Suomi"
 
 msgid "First chapter marker"
-msgstr ""
+msgstr "Ensimmäinen kappale merkki"
 
 msgid "First playable time shift file!"
 msgstr "Olet ensimmäisen toistettavan aikasiirtotiedoston alussa!"
 
 msgid "First separator"
-msgstr ""
+msgstr "Ensimmäinen erotin"
 
 msgid "Fishing"
 msgstr "Kalastus"
@@ -9005,28 +9005,28 @@ msgid "Flush Cache and Rescan"
 msgstr "Tyhjennä välimuisti ja hae uudelleen"
 
 msgid "Folder movie counts and sizes updated."
-msgstr ""
+msgstr "Kansioiden elokuvamäärät ja koot päivitetty."
 
 msgid "Folder movie information"
-msgstr ""
+msgstr "Kansion elokuvatiedot"
 
 msgid "Folder sorting"
-msgstr ""
+msgstr "Kansioiden lajittelu"
 
 msgid "Folders"
-msgstr ""
+msgstr "Kansiot"
 
 msgid "Folders and bookmarks"
-msgstr ""
+msgstr "Kansiot ja kirjanmerkit"
 
 msgid "Folders and collections"
-msgstr ""
+msgstr "Kansiot ja kokoelmat"
 
 msgid "Folders first"
-msgstr ""
+msgstr "Kansiot ensin"
 
 msgid "Folk Music"
-msgstr ""
+msgstr "Kansanmusiikki"
 
 msgid "Folk and Country"
 msgstr "Kansanmusiikki ja Country"
@@ -9035,13 +9035,13 @@ msgid "Folk/Traditional music"
 msgstr "kansan-/perinteinen musiikki"
 
 msgid "Follow changes to the EPG start and end times, keeping the recording margins. Missing EPG data or timer conflicts leave the times unchanged."
-msgstr ""
+msgstr "Seuraa EPG:n alku ja loppuaikojen muutoksia säilyttäen tallennusmarginaalit. Puuttuvat EPG tiedot tai ajastusristiriidat jättävät ajat ennalleen."
 
 msgid "Follow linked folders in snapshots"
-msgstr ""
+msgstr "Seuraa linkitettyjä kansioita tilannekuvissa"
 
 msgid "Follow symbolic links during the read-only movie snapshot task. Loops and duplicate directory targets are skipped. Cleanup tasks never follow symbolic links."
-msgstr ""
+msgstr "Seuraa symbolisia linkkejä vain luku tilaisessa elokuvien tilannekuvatehtävässä. Silmukat ja päällekkäiset hakemistokohteet ohitetaan. Siivous tehtävät eivät koskaan seuraa symbolisia linkkejä."
 
 msgid "Font size"
 msgstr "Tekstikoko"
@@ -9092,13 +9092,13 @@ msgid "Force enabled"
 msgstr "päällä"
 
 msgid "Force progressive for streams and files"
-msgstr ""
+msgstr "Pakota progressiivinen kuva suoratoistoille ja tiedostoille"
 
 msgid "Forced"
-msgstr ""
+msgstr "Pakotettu"
 
 msgid "Foreign Language"
-msgstr ""
+msgstr "Vieraskielinen"
 
 msgid "Foreign countries/Expeditions"
 msgstr "ulkomaat/tutkimusmatkat"
@@ -9119,7 +9119,7 @@ msgid "Forward Error Correction (FEC)"
 msgstr "Virheiden korjaus (FEC)"
 
 msgid "Forward slash '/'"
-msgstr ""
+msgstr "Vinoviiva '/'"
 
 msgid "Forward volume keys"
 msgstr "Välitä äänenvoimakkuusnäppäimet"
@@ -9144,7 +9144,7 @@ msgstr "Vapaa muisti"
 
 #, python-format
 msgid "Free space: %s"
-msgstr ""
+msgstr "Vapaa levytila: %s"
 
 msgid "Free swap"
 msgstr "Vapaa swappi"
@@ -9171,7 +9171,7 @@ msgid "Frequency bands"
 msgstr "Taajuusalueet"
 
 msgid "Frequency correction offset"
-msgstr ""
+msgstr "Taajuuskorjauksen siirtymä"
 
 msgid "Frequency range"
 msgstr "Taajuusalue"
@@ -9195,7 +9195,7 @@ msgid "From :"
 msgstr "Mistä :"
 
 msgid "From the context menu"
-msgstr ""
+msgstr "Konteksti valikosta"
 
 msgid "Front"
 msgstr "Edessä"
@@ -9222,16 +9222,16 @@ msgid "Full Stretch"
 msgstr "Kokoruutu"
 
 msgid "Full day name"
-msgstr ""
+msgstr "Koko päivän nimi"
 
 msgid "Full factory reset"
 msgstr "Täydellinen tehdasasetusten palautus"
 
 msgid "Full month name"
-msgstr ""
+msgstr "Koko kuukauden nimi"
 
 msgid "Full path of the existing swap file"
-msgstr ""
+msgstr "Olemassa olevan swap tiedoston polku"
 
 msgid "Full range (no clipping)"
 msgstr "Täydellinen (ei leikata)"
@@ -9276,7 +9276,7 @@ msgid "Gaelic"
 msgstr "Gaelic"
 
 msgid "Gain steps"
-msgstr ""
+msgstr "Vahvistus askeleet"
 
 msgid "Galicia (Spain)"
 msgstr "Galicia (Espanja)"
@@ -9526,7 +9526,7 @@ msgid "Group"
 msgstr "Ryhmä"
 
 msgid "Group recordings into virtual folders"
-msgstr ""
+msgstr "Ryhmittele tallenteet virtuaali kansioihin"
 
 msgid "Grow drop"
 msgstr "Kasvava pudotus"
@@ -9589,7 +9589,7 @@ msgid "HDMI Recording Settings"
 msgstr "HDMI tallennus"
 
 msgid "HDMI audio output"
-msgstr ""
+msgstr "HDMI ääni ulostulo"
 
 msgid "HDMI color depth"
 msgstr "HDMI Värisyvyys"
@@ -9664,7 +9664,7 @@ msgid "Harddisk Setup"
 msgstr "Kiintolevyn asetukset"
 
 msgid "Hardware AAC"
-msgstr ""
+msgstr "Laitteisto AAC"
 
 msgid "Hardware MultiBoot device"
 msgstr "Ohjelmisto sijainti"
@@ -9685,7 +9685,7 @@ msgid "Hardware type"
 msgstr "Laitteen tyyppi"
 
 msgid "Hardware video mode"
-msgstr ""
+msgstr "Laitteisto video tila"
 
 msgid "Hausa"
 msgstr "Hausa"
@@ -9697,7 +9697,7 @@ msgid "Heard Island and McDonald Islands"
 msgstr "Heard saari ja McDonald saari"
 
 msgid "Hearing impaired"
-msgstr ""
+msgstr "Kuulovammaiset"
 
 msgid "Hebrew"
 msgstr "Heprea"
@@ -9718,7 +9718,7 @@ msgid "Help Screen Information"
 msgstr "Ohje näytön tiedot"
 
 msgid "Help and support"
-msgstr ""
+msgstr "Ohje ja tuki"
 
 msgid "Help animation speed"
 msgstr "Animaationopeus ohje näkymässä"
@@ -9766,7 +9766,7 @@ msgid "HiSilicon specific information not found."
 msgstr "HiSilikonia koskevia tietoja ei löydy."
 
 msgid "Hidden folders"
-msgstr ""
+msgstr "Piilotetut kansiot"
 
 msgid "Hidden network"
 msgstr "Piilotettu verkko"
@@ -9781,7 +9781,7 @@ msgid "Hide InfoBar"
 msgstr "Piilota tietopalkki aina"
 
 msgid "Hide OSD after"
-msgstr ""
+msgstr "Piilota kuvaruutunäyttö kun aika on kulunut"
 
 msgid "Hide VBI Line For This Service"
 msgstr "Piilota yläreunan pistejuova tältä kanavalta"
@@ -9808,7 +9808,7 @@ msgid "Hide player"
 msgstr "Piilota soitin"
 
 msgid "Hide protected services while the service PIN is not remembered."
-msgstr ""
+msgstr "Piilota suojatut kanavat, kun kanavan PIN koodia ei ole tallennettu muistiin."
 
 msgid "Hide softcam servername"
 msgstr "Piilota softcam Palvelin nimi"
@@ -9820,10 +9820,10 @@ msgid "Hide the InfoBar"
 msgstr "Piilota Tietopalkki"
 
 msgid "Hide the OSD after a period without key presses. Screens and background jobs keep running. The first key press only restores the OSD, and newly opened dialogs make it visible again. Hold 0 to pause until the next GUI restart, or hold 0 again to resume."
-msgstr ""
+msgstr "Piilota kuvaruutunäyttö, kun näppäimiä ei ole painettu tietyn ajan kuluessa. Näytöt ja taustatehtävät jatkavat toimintaansa. Ensimmäinen näppäinpainallus palauttaa vain kuvaruutunäytön. Pidä 0 painettuna keskeyttääksesi seuraavaan uudelleenkäynnistykseen asti tai pidä 0 uudelleen painettuna jatkaaksesi."
 
 msgid "Hide this folder"
-msgstr ""
+msgstr "Piilota tämä kansio"
 
 msgid "Hide zap errors"
 msgstr "Piilota kanavanvaihdon virheilmoitukset"
@@ -9958,7 +9958,7 @@ msgid "Hotkey Settings"
 msgstr "Pikanäppäimet"
 
 msgid "Hour display style"
-msgstr ""
+msgstr "Tunnin esitystapa"
 
 msgid "Hourly"
 msgstr "Joka tunti"
@@ -9985,7 +9985,7 @@ msgid "Hybrid Tuner"
 msgstr "Hybridi viritin"
 
 msgid "Hyphen '-'"
-msgstr ""
+msgstr "Yhdysmerkki '-'"
 
 msgid "Hz"
 msgstr "Hz"
@@ -10244,10 +10244,10 @@ msgid "Ignore Standby"
 msgstr "Ohita valmiustila"
 
 msgid "Ignore services on satellites that are not configured in the tuner settings."
-msgstr ""
+msgstr "Ohita kanavat satelliiteilla, joita ei ole määritetty virittimen asetuksissa."
 
 msgid "Ignore the resume position when the configured watched percentage has been reached."
-msgstr ""
+msgstr "Ohita jatkamiskohta, kun määritetty katsottu prosenttiosuus on saavutettu."
 
 msgid "Ignore unexpectedly wake up and stay in Standby"
 msgstr "Ohita odottamaton herätys ja pysy valmiustilassa"
@@ -10327,10 +10327,10 @@ msgid "In progress"
 msgstr "Käynnissä"
 
 msgid "In progress from (%)"
-msgstr ""
+msgstr "Kesken alkaen (%)"
 
 msgid "In use by DAB+"
-msgstr ""
+msgstr "Käytössä DAB+"
 
 msgid "Inaccessible"
 msgstr "Pääsy kielletty"
@@ -10354,7 +10354,7 @@ msgid "Include CI assignment"
 msgstr "SIsällytä CI määritys"
 
 msgid "Include DAB+ data"
-msgstr ""
+msgstr "Sisältää DAB+ datan"
 
 msgid "Include DVB details"
 msgstr "DVB yksityiskohtaiset tiedot"
@@ -10381,7 +10381,7 @@ msgid "Include SDT and BAT in http streams"
 msgstr "Sisällytä SDT, BAT http striimeihin"
 
 msgid "Include SEC/DiSEqC data"
-msgstr ""
+msgstr "Sisällytä SEC/DiSEqC tiedot"
 
 msgid "Include action map data"
 msgstr "Sisällytä ohjelmiston toiminta tiedot"
@@ -10420,7 +10420,7 @@ msgid "Include text encoding data"
 msgstr "Sisältää tekstin koodaustiedot"
 
 msgid "Include this configured satellite position in the DAB+ scan. Disable it to skip the position."
-msgstr ""
+msgstr "Sisällytä tämä määritetty satelliitti paikka DAB+ hakuun. Poista käytöstä ohittaaksesi satelliitti."
 
 msgid "Include timer data"
 msgstr "Sisällytä ajastimen tiedot"
@@ -10498,7 +10498,7 @@ msgid "Information"
 msgstr "Tietoja"
 
 msgid "Information list"
-msgstr ""
+msgstr "Tietolista"
 
 msgid "Informational/Educational/School programs"
 msgstr "tiedotus/koulutus/kouluohjelma"
@@ -10673,10 +10673,10 @@ msgid "Internal flash"
 msgstr "Sisäinen muisti"
 
 msgid "Internal flash allows up to 8,000 files and 10 MiB per picon package. Select a disk or SD card in Plugin Browser settings for larger packages."
-msgstr ""
+msgstr "Sisäinen muisit mahdollistaa jopa 8000 tiedostoa ja 10 MiB per kanavalogo paketti. Valitse levy tai SD kortti Lisäosien valinta asetuksissa suurempiin pakkauksiin."
 
 msgid "Internal flash only allows small picon packages."
-msgstr ""
+msgstr "Sisäinen muisti sallii vain pienet kanava logo paketit."
 
 #, python-format
 msgid "Internal flash:  %s %s "
@@ -10705,16 +10705,16 @@ msgid "Invalid Help Page"
 msgstr "Virheellinen ohjesivu"
 
 msgid "Invalid filename."
-msgstr ""
+msgstr "Virheellinen tiedostonimi."
 
 msgid "Invalid location!"
 msgstr "Virheellinen sijainti!"
 
 msgid "Invalid original movie location."
-msgstr ""
+msgstr "Virheellinen alkuperäinen elokuva sijainti."
 
 msgid "Invalid swap file size."
-msgstr ""
+msgstr "Virheellinen swap tiedoston koko."
 
 msgid "Invalid transponder data"
 msgstr "Epäkelpo transponderin tieto"
@@ -10804,7 +10804,7 @@ msgid "Joined"
 msgstr "Liitetty"
 
 msgid "Joint stereo"
-msgstr ""
+msgstr "Yhdistetty stereo"
 
 msgid "Jordan"
 msgstr "Jordan"
@@ -10894,16 +10894,16 @@ msgid "Kazakhstan"
 msgstr "Kazakhstan"
 
 msgid "Keep previous playback position as chapter marker"
-msgstr ""
+msgstr "Säilytä aiempi toistokohta kohta merkintä"
 
 msgid "Keep service"
 msgstr "Säilytä kanava"
 
 msgid "Keep the newest recordings up to this limit before applying the selected display order."
-msgstr ""
+msgstr "Säilytä uusimmat tallenteet tähän rajaan asti ennen valitun näyttö järjestyksen käyttöä."
 
 msgid "Keep the play queue across GUI restarts. The queue is stored in the receiver configuration without accessing movie storage."
-msgstr ""
+msgstr "Säilytä toistojono uudelleenkäynnistysten yli. Jono tallennetaan vastaanottimen asetuksiin ilman elokuva tallennustilan käyttöä."
 
 msgid "Keep warning"
 msgid_plural "Keep warnings"
@@ -10920,7 +10920,7 @@ msgid "Kernel Packages"
 msgstr "Kernel Paketit"
 
 msgid "Kernel driver"
-msgstr ""
+msgstr "Ytimen ajuri"
 
 msgid "Kernel file"
 msgstr "Kerneli tiedosto"
@@ -11145,19 +11145,19 @@ msgid "Large"
 msgstr "Suuri"
 
 msgid "Large tiles"
-msgstr ""
+msgstr "Suuret ruudut"
 
 msgid "Last 24 hours"
-msgstr ""
+msgstr "Viimeiset 24 tuntia"
 
 msgid "Last 30 days"
-msgstr ""
+msgstr "Viimeiset 30 päivää"
 
 msgid "Last 7 days"
-msgstr ""
+msgstr "Viimeiset 7 päivää"
 
 msgid "Last 90 days"
-msgstr ""
+msgstr "Viimeiset 90 päivää"
 
 msgid "Last config"
 msgstr "Aiemmat arvot"
@@ -11166,10 +11166,10 @@ msgid "Last flash"
 msgstr "Ohjelmisto päivitetty"
 
 msgid "Last folder"
-msgstr ""
+msgstr "Viimeinen kansio"
 
 msgid "Last playback position"
-msgstr ""
+msgstr "Viimeisin toistokohta"
 
 msgid "Last speed"
 msgstr "Aikaisempi nopeus"
@@ -11191,22 +11191,22 @@ msgid "Later"
 msgstr "Myöhemmin"
 
 msgid "Latest recordings"
-msgstr ""
+msgstr "Uusimmat tallenteet"
 
 msgid "Latest recordings collection"
-msgstr ""
+msgstr "Viimeisimmät tallenteet"
 
 msgid "Latest recordings folders"
-msgstr ""
+msgstr "Viimeisimmät tallenteet"
 
 msgid "Latest recordings maximum"
-msgstr ""
+msgstr "Uusimpien tallenteiden enimmäismäärä"
 
 msgid "Latest recordings period"
-msgstr ""
+msgstr "Viimeisimmät tallenteet"
 
 msgid "Latest recordings sorting"
-msgstr ""
+msgstr "Uusimpien tallenteiden lajittelu"
 
 msgid "Latin"
 msgstr "Latina"
@@ -11224,10 +11224,10 @@ msgid "Layout And Fonts"
 msgstr "Asettelu ja fontit"
 
 msgid "Learn the USB tuner's frequency offset from a stable DAB+ signal and apply it the next time the tuner starts. Disable this to use a manual offset."
-msgstr ""
+msgstr "Opi USB viritimen taajuus offset vakaasta DAB+ signaalista ja käytä sitä seuraavan kerran, kun haku alkaa. Poista tämä käyttämällä manuaalista kompensaatiota."
 
 msgid "Learned frequency correction"
-msgstr ""
+msgstr "Opitun taajuuden korjaus"
 
 msgid "Leave"
 msgstr "Poistu"
@@ -11281,7 +11281,7 @@ msgid "Legacy mode"
 msgstr "Legacy tila"
 
 msgid "Leisure"
-msgstr ""
+msgstr "Vapaa-aika"
 
 msgid "Leisure hobbies"
 msgstr "Vapaa-ajan harrastukset"
@@ -11290,10 +11290,10 @@ msgid "Lesotho"
 msgstr "Lesotho"
 
 msgid "Let other programs set the CPU frequency."
-msgstr ""
+msgstr "Anna muiden ohjelmien asettaa suorittimen taajuus."
 
 msgid "Let the tuner select its RF gain automatically."
-msgstr ""
+msgstr "Anna virittimen valita RF vahvistus automaattisesti."
 
 msgid "LetterBox zoom"
 msgstr "Letterbox suurennus"
@@ -11321,7 +11321,7 @@ msgid "Lifestyle"
 msgstr "Elämäntapa"
 
 msgid "Light Classical"
-msgstr ""
+msgstr "Kevyt klassinen"
 
 msgid "Light Grey"
 msgstr "Vaaleanharmaa"
@@ -11336,7 +11336,7 @@ msgid "Lime"
 msgstr "Lime"
 
 msgid "Limit a DAB+ USB scan to the frequency blocks defined for this region in the 'dab.xml' file."
-msgstr ""
+msgstr "Rajoita DAB+ USB hakua tälle alueelle määritellyille taajuuksille Dab.xml tiedostossa."
 
 msgid "Limit character set for recording filenames"
 msgstr "Rajoita tallenteiden merkistöä"
@@ -11349,7 +11349,7 @@ msgstr "Raja itään"
 
 #, python-format
 msgid "Limit instant recording until %s"
-msgstr ""
+msgstr "Rajoita pikatallennus %s asti"
 
 msgid "Limit the characters that can be used in recording filenames to (7 bit) ASCII. This ensures compatibility with operating systems or file systems with limited character sets."
 msgstr "Rajoita mahdollisia tallennuksien tiedostonimissä käytettäviä merkkejä (7 bit ascii). Tämä varmistaa yhteensopivuuden rajoitetulla merkistöllä olevien käyttöjärjestelmien tai tiedostojärjestelmien kanssa."
@@ -11416,10 +11416,10 @@ msgid "List of storage devices"
 msgstr "Tallennuslaitteet"
 
 msgid "List or grid style for this list"
-msgstr ""
+msgstr "Luettelo tai grid tyyli tälle listalle"
 
 msgid "List style"
-msgstr ""
+msgstr "Listatyyli"
 
 msgid "Lists reloaded!"
 msgstr "Listat ladattu!"
@@ -11449,7 +11449,7 @@ msgid "Load EPG Cache"
 msgstr "Lataa EPG välimuisti"
 
 msgid "Load M3U playlist"
-msgstr ""
+msgstr "Lataa M3U toistolista"
 
 msgid "Load play list"
 msgstr "Lataa soittolista"
@@ -11462,13 +11462,13 @@ msgstr "Lataa linkittämättömät suosikkilistat"
 
 #, python-format
 msgid "Load: %s %%"
-msgstr ""
+msgstr "Kuormitus: %s %%"
 
 msgid "Loading information, please wait..."
 msgstr "Ladataan tietoja, odota..."
 
 msgid "Loading movie library..."
-msgstr ""
+msgstr "Ladataan elokuva kirjastoa..."
 
 msgid "Loading skin..."
 msgstr "Lataa teemaa..."
@@ -11685,7 +11685,7 @@ msgid "MORE"
 msgstr "Lisää"
 
 msgid "MSC audio frame quality"
-msgstr ""
+msgstr "MSC ääni kehyksen laatu"
 
 msgid "MTD boot"
 msgstr "MTD käynnistys"
@@ -11730,11 +11730,11 @@ msgstr "Ylläpidä multiboot image paikkoja."
 #, python-format
 msgid "Maintenance scan finished: %d candidate. Review it from Movie maintenance in the context menu."
 msgid_plural "Maintenance scan finished: %d candidates. Review them from Movie maintenance in the context menu."
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "Ylläpitotarkistus valmis: %d Tarkista ne kontekstivalikon kohdasta Elokuvien ylläpito."
+msgstr[1] "Ylläpitotarkistus valmis: %d ehdokasta. Tarkista ne kontekstivalikon kohdasta Elokuvien ylläpito."
 
 msgid "Maintenance scan finished: no candidates found."
-msgstr ""
+msgstr "Haku päättyi: ei löytynyt."
 
 msgid "Make"
 msgstr "Tee"
@@ -11808,7 +11808,7 @@ msgid "Manage the highlighted %s / list of %s"
 msgstr "Hallitse korostettua %s tai lista %s"
 
 msgid "Manage timer conflicts"
-msgstr ""
+msgstr "Hallitse ajastus ristiriitoja"
 
 msgid "Manage your online update files"
 msgstr "Hallinnoi internet päivitys päivitystiedostojasi"
@@ -11823,7 +11823,7 @@ msgid "Manual Service Searching"
 msgstr "Manuaalinen kanavahaku"
 
 msgid "Manual resolution"
-msgstr ""
+msgstr "Manuaalinen resoluutio"
 
 msgid "Manual scan for services"
 msgstr "Manuaalinen kanavahaku"
@@ -11838,13 +11838,13 @@ msgid "Manufacturer"
 msgstr "Valmistaja"
 
 msgid "Manufacturer slot 1 does not provide suitable STARTUP files."
-msgstr ""
+msgstr "Valmistajan paikka 1 ei sisällä sopivia Käynnistys osiota."
 
 msgid "Manufacturer slot 1 has no usable STARTUP command with a kernel device."
-msgstr ""
+msgstr "Valmistajan paikassa 1 ei ole käyttökelpoista Käynnistys komentoa ydin laitteella."
 
 msgid "Manufacturer slot 1 was not found and cannot be used as the shared kernel template."
-msgstr ""
+msgstr "Valmistajan paikkaa 1 ei löytynyt, eikä sitä voi käyttää jaettuna ydin mallina."
 
 msgid "Manx"
 msgstr "Manx"
@@ -11868,25 +11868,25 @@ msgid "Margin before zap"
 msgstr "Lisäaika ennen vaihtoa"
 
 msgid "Mark / unmark movie"
-msgstr ""
+msgstr "Merkitse elokuva / poista merkintä"
 
 msgid "Mark As Dedicated 3D Service"
 msgstr "Merkitse kanava 3D:ksi"
 
 msgid "Mark as unwatched and reset position"
-msgstr ""
+msgstr "Merkitse katsomattomaksi ja palauta kohta"
 
 msgid "Mark as watched"
-msgstr ""
+msgstr "Merkitse katsotuksi"
 
 msgid "Mark movie"
-msgstr ""
+msgstr "Merkitse elokuva"
 
 msgid "Mark new recordings"
-msgstr ""
+msgstr "Merkitse uudet tallenteet"
 
 msgid "Mark unwatched recordings from the last 24 hours or since the previous visit. Returning from playback keeps the same visit."
-msgstr ""
+msgstr "Merkitse katsomattomat tallenteet viimeisen 24 tunnin ajalta tai edellisestä käynnistä alkaen. Toistosta palaaminen säilyttää saman kohdan."
 
 msgid "Marker Actions"
 msgstr "Merkkitoiminnot"
@@ -11931,7 +11931,7 @@ msgid "Maxdown: "
 msgstr "Maxdown: "
 
 msgid "Maximum CPU frequency"
-msgstr ""
+msgstr "Suurin CPU taajuus"
 
 #, python-format
 msgid "Maximum minutes to jump %d!"
@@ -11968,7 +11968,7 @@ msgid "Media Stream"
 msgstr "Media Toisto"
 
 msgid "Media information is currently unavailable."
-msgstr ""
+msgstr "Media tietoja eivät ole tällä hetkellä saatavilla."
 
 msgid "Media playback Remaining/Elapsed as"
 msgstr "Näytä tallenteen jäljellä oleva/kulunut aika muodossa"
@@ -11992,7 +11992,7 @@ msgid "Medicine/Physiology/Psychology"
 msgstr "lääketiede/fysiologia/psykologia"
 
 msgid "Medium"
-msgstr ""
+msgstr "Keskikokoinen"
 
 msgid "Medium is not a writeable DVD!"
 msgstr "Levy ei ole kirjoitettava DVD!"
@@ -12056,7 +12056,7 @@ msgid "Merging time shift files"
 msgstr "Ajansiirtotiedostojen yhdistäminen"
 
 msgid "Meridiem (AM/PM) display"
-msgstr ""
+msgstr "Keskipäivä (AM/PM) näyttö"
 
 msgid "Merlin EPG Center"
 msgstr "Merlin EPG Keskus"
@@ -12107,26 +12107,26 @@ msgid "MiniTV with OSD"
 msgstr "MiniTV ja kuvaruutu"
 
 msgid "Minimum CPU frequency"
-msgstr ""
+msgstr "Pienin CPU taajuus"
 
 #, python-format
 msgid "Minimum age %d years"
 msgstr "Minimi-ikä %d vuotta"
 
 msgid "Minimum age for watched movie maintenance (days)"
-msgstr ""
+msgstr "Katsottujen elokuvien ylläpidon vähimmäisaika (päivää)"
 
 msgid "Minimum difference between idle and moving current."
 msgstr "Pienin ero joutokäynti ja liikkuvan laitteen virran välillä."
 
 msgid "Minimum playback percentage for the in-progress status. A movie without a playback position remains unwatched."
-msgstr ""
+msgstr "Vähimmäistoisto prosentteja kesken jääneelle elokuvalla, ilman toisto kohtaa, elokuva pysyy katsomattomana."
 
 msgid "Minimum playback percentage for the watched status, watched-movie restart and manual maintenance."
-msgstr ""
+msgstr "Vähimmäistoisto prosentti katsottu tilalle, katsotun elokuvan uudelleen aloitukselle ja manuaaliselle ylläpidolle."
 
 msgid "Minimum recordings per virtual folder"
-msgstr ""
+msgstr "Tallenteiden vähimmäismäärä virtuaali kansiota kohden"
 
 msgid "Minimum send interval"
 msgstr "Minimi lähestysjakso"
@@ -12212,13 +12212,13 @@ msgid "Mongolian"
 msgstr "Mongolia"
 
 msgid "Mono"
-msgstr ""
+msgstr "Mono"
 
 msgid "Montenegro"
 msgstr "Montenegro"
 
 msgid "Month display style"
-msgstr ""
+msgstr "Kuukauden esitystapa"
 
 msgid "Monthly"
 msgstr "Kuukausittain"
@@ -12285,7 +12285,7 @@ msgstr "Liitäntä"
 
 #, python-format
 msgid "Mount point: %s"
-msgstr ""
+msgstr "Liitoskohta: %s"
 
 msgid "Mount root file system."
 msgstr "Liitä järjestelmätiedosto."
@@ -12302,18 +12302,18 @@ msgstr "Siirrä"
 #, python-format
 msgid "Move %d selected movie and its companion files to the trashcan?"
 msgid_plural "Move %d selected movies and their companion files to the trashcan?"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "Siirretäänkö %d valittu elokuva ja sen oheistiedostot roskakoriin?"
+msgstr[1] "Siirretäänkö %d valitut elokuvat ja niiden oheistiedostot roskakoriin?"
 
 #, python-format
 msgid "Move %d selected watched movie and its companion files to the trashcan?"
 msgid_plural "Move %d selected watched movies and their companion files to the trashcan?"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "Siirretäänkö %d valittu katsottu elokuva ja niiden oheistiedostot roskakoriin?"
+msgstr[1] "Siirretäänkö %d valitut katsotut elokuvat ja niiden oheistiedostot roskakoriin?"
 
 #, python-format
 msgid "Move '%s' and its companion files to the trashcan?"
-msgstr ""
+msgstr "Siirretäänkö '%s' ja sen oheistiedostot roskakoriin?"
 
 msgid "Move Down"
 msgstr "Liiku alas"
@@ -12349,7 +12349,7 @@ msgid "Move directory/file to target directory"
 msgstr "Kopioi hakemisto/tiedosto kohdehakemistoon"
 
 msgid "Move down"
-msgstr ""
+msgstr "Siirrä alas"
 
 msgid "Move down a line"
 msgstr "Siirry alaspäin yhdellä rivillä"
@@ -12411,7 +12411,7 @@ msgid "Move job queued."
 msgstr "Siirrä työ jonoon."
 
 msgid "Move left / Move up a screen"
-msgstr ""
+msgstr "Siirrä vasemmalle / siirrä näyttö ylös"
 
 msgid "Move left a item"
 msgstr "Siirrä kohde vasen"
@@ -12420,7 +12420,7 @@ msgid "Move only highlighted file"
 msgstr "Kopioi vain korostettu tiedosto"
 
 msgid "Move right / Move down a screen"
-msgstr ""
+msgstr "Siirrä oikealle / siirrä näyttö alas"
 
 msgid "Move right a item"
 msgstr "Siirrä kohde oikealle"
@@ -12547,10 +12547,10 @@ msgid "Move to the previous item in list"
 msgstr "Siirry edelliseen kategoriaan listalla"
 
 msgid "Move to trashcan"
-msgstr ""
+msgstr "Siirry roskakoriin"
 
 msgid "Move up"
-msgstr ""
+msgstr "Siirrä ylös"
 
 msgid "Move up a line"
 msgstr "Siirry ylöspäin yhdellä rivillä"
@@ -12625,67 +12625,67 @@ msgid "Movie Selection Actions"
 msgstr "Tallenteen valinta"
 
 msgid "Movie Selection Context Menu Actions"
-msgstr ""
+msgstr "Elokuvien valinta Valikko toiminnot"
 
 msgid "Movie Selection Context Menu Navigation Actions"
-msgstr ""
+msgstr "Kanavalistan konteksti valikon Navigointi Toiminnot"
 
 msgid "Movie Selection Settings"
 msgstr "Tallenneluettelon asetukset"
 
 msgid "Movie artwork"
-msgstr ""
+msgstr "Elokuvan kansikuva"
 
 msgid "Movie count"
-msgstr ""
+msgstr "Elokuvien määrä"
 
 msgid "Movie count and size"
-msgstr ""
+msgstr "Elokuvien määrä ja koko"
 
 msgid "Movie count, size and new movies"
-msgstr ""
+msgstr "Elokuvien määrä, koko ja uudet elokuvat"
 
 msgid "Movie database"
-msgstr ""
+msgstr "Elokuvatietokanta"
 
 msgid "Movie database unavailable"
-msgstr ""
+msgstr "Elokuvatietokanta ei ole saatavilla"
 
 msgid "Movie database unavailable. Select files and folders from View in the menu."
-msgstr ""
+msgstr "Elokuvatietokanta ei ole saatavilla. Valitse Tiedostot ja kansiot valikon Näytä kohdasta."
 
 msgid "Movie date format"
-msgstr ""
+msgstr "Elokuvan päivämäärä muoto"
 
 msgid "Movie file operations"
-msgstr ""
+msgstr "Elokuvatiedostojen toiminnot"
 
 msgid "Movie front display"
-msgstr ""
+msgstr "Elokuvan päänäyttö"
 
 msgid "Movie information"
-msgstr ""
+msgstr "Elokuvan tiedot"
 
 msgid "Movie library"
-msgstr ""
+msgstr "Elokuvakirjasto"
 
 msgid "Movie maintenance"
-msgstr ""
+msgstr "Elokuvien ylläpito"
 
 msgid "Movie playback may not use an invalid/inappropriate directory."
 msgstr "Toisto ei välttämättä käytä virheellistä/sopimatonta hakemistoa."
 
 msgid "Movie player style"
-msgstr ""
+msgstr "Elokuvasoittimen tyyli"
 
 msgid "Movie playlists support local files and mounted storage only."
-msgstr ""
+msgstr "Elokuva toistolistat tukevat vain paikallisia tiedostoja ja liitettyä tallennustilaa."
 
 msgid "Movie preview"
-msgstr ""
+msgstr "Elokuvan esikatselu"
 
 msgid "Movie size"
-msgstr ""
+msgstr "Elokuvan koko"
 
 msgid "Movie/Drama"
 msgstr "Elokuva/draama"
@@ -12697,7 +12697,7 @@ msgid "Movies"
 msgstr "Elokuvat"
 
 msgid "Movies and series"
-msgstr ""
+msgstr "Elokuvat ja sarjat"
 
 msgid "Moving"
 msgstr "Siirretään"
@@ -12709,7 +12709,7 @@ msgid "Moving files"
 msgstr "Siirretään tiedostoja"
 
 msgid "Moving rotor and tuning DAB+ satellite feed..."
-msgstr ""
+msgstr "Siirretään kääntömoottoria ja viritetään DAB+ satelliittiä."
 
 msgid "Moving to position"
 msgstr "Siirrytään sijaintiin"
@@ -12766,7 +12766,7 @@ msgid "Multiple service support"
 msgstr "Usean kanavan tuki"
 
 msgid "Multiple transponders"
-msgstr ""
+msgstr "Useita transpondereja"
 
 msgid "Multisat"
 msgstr "Usea satelliitti"
@@ -12855,10 +12855,10 @@ msgid "Name"
 msgstr "Nimi"
 
 msgid "Name (A-Z)"
-msgstr ""
+msgstr "Nimi (A–Ö)"
 
 msgid "Name (Z-A)"
-msgstr ""
+msgstr "Nimi (Ö–A)"
 
 msgid "Name ascending"
 msgstr "Nimi nouseva"
@@ -12883,7 +12883,7 @@ msgid "Narration"
 msgstr "Kuvaus"
 
 msgid "National Music"
-msgstr ""
+msgstr "Kansallinen musiikki"
 
 msgid "Native"
 msgstr "Alkuperäinen"
@@ -12916,7 +12916,7 @@ msgid "Navigation And Time Range"
 msgstr "Navigointi ja aikaväli"
 
 msgid "Ndebele"
-msgstr ""
+msgstr "Ndebele"
 
 msgid "Ndonga"
 msgstr "Tonga"
@@ -13146,10 +13146,10 @@ msgid "New media"
 msgstr "uusi media"
 
 msgid "New movie filename (without extension)"
-msgstr ""
+msgstr "Elokuvan uusi nimi (ilman tiedostopäätettä)"
 
 msgid "New movies"
-msgstr ""
+msgstr "Uudet elokuvat"
 
 msgid "New movies: update folder statistics"
 msgstr ""
@@ -13278,7 +13278,10 @@ msgstr ""
 msgid "No Name"
 msgstr "Ei nimeä"
 
-msgid "No settings loaded!\n\nPlease install a settings list first."
+msgid ""
+"No settings loaded!\n"
+"\n"
+"Please install a settings list first."
 msgstr ""
 "Ei ohjelmalistaa ladattu !!\n"
 "\n"

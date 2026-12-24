@@ -9,7 +9,7 @@ msgstr ""
 "Project-Id-Version: OpenATV Enigma2\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-12-21 11:43+0000\n"
-"PO-Revision-Date: 2026-12-20 08:55+0000\n"
+"PO-Revision-Date: 2026-12-24 08:00+0000\n"
 "Last-Translator: Mark Stone <mstone@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Chinese (Simplified Han script) <https://hosted.weblate.org/projects/openatv/enigma2-7-0-po/zh_Hans/>\n"
 "Language: zh_CN\n"
@@ -106,8 +106,8 @@ msgstr "# = 如果更改此项，则需要重新启动。"
 #, python-format
 msgid "%(count)d of %(total)d selected movies is being recorded."
 msgid_plural "%(count)d of %(total)d selected movies are being recorded."
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "%(count)d 部（共 %(total)d 部）所选影片正在录制中。"
+msgstr[1] "%(count)d 部（共 %(total)d 部）所选影片正在录制中。"
 
 #. TRANSLATORS: Virtual folder title, %(title)s is the folder name and %(count)d the number of movies.
 #, python-format
@@ -337,8 +337,8 @@ msgstr "已录制 %d 分钟"
 #, python-format
 msgid "%d movie"
 msgid_plural "%d movies"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "%d 部影片"
+msgstr[1] "%d 部影片"
 
 #, python-format
 msgid "%d movie selected"
@@ -490,8 +490,8 @@ msgstr "%d 次"
 #, python-format
 msgid "%d unchanged or incomplete entry was skipped."
 msgid_plural "%d unchanged or incomplete entries were skipped."
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "已跳过 %d 个未更改或不完整的条目。"
+msgstr[1] "已跳过 %d 个未更改或不完整的条目。"
 
 #, python-format
 msgid "%d.%03d GB"
@@ -2039,8 +2039,8 @@ msgstr "光圈值"
 #, python-format
 msgid "Apply '%(action)s' to %(count)d selected movie?"
 msgid_plural "Apply '%(action)s' to %(count)d selected movies?"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "要对 %(count)d 部所选影片执行“%(action)s”吗？"
+msgstr[1] "要对 %(count)d 部所选影片执行“%(action)s”吗？"
 
 msgid "Apply any changes to the active locale/language and exit"
 msgstr "对活动区域设置/语言应用任何更改并退出"
@@ -2788,10 +2788,10 @@ msgid "Blank screen"
 msgstr "空白屏幕"
 
 msgid "Blink the display while recording"
-msgstr ""
+msgstr "录制时闪烁显示屏"
 
 msgid "Blink the entire front panel display during recordings. This does not affect the REC symbol or the clock separator."
-msgstr ""
+msgstr "在录制期间让整个前面板显示屏闪烁。这不会影响 REC 符号或时钟分隔符。"
 
 msgid "Blink the power LED while recording"
 msgstr "录制时闪烁电源指示灯"
@@ -3652,7 +3652,7 @@ msgid "Change slots"
 msgstr "更改槽位"
 
 msgid "Change sorting for all folders"
-msgstr ""
+msgstr "更改所有文件夹的排序"
 
 msgid "Change step size"
 msgstr "更改步长"
@@ -4324,8 +4324,8 @@ msgstr "完整备份"
 #, python-format
 msgid "Completed: %(done)d of %(total)d movie"
 msgid_plural "Completed: %(done)d of %(total)d movies"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "已完成：%(done)d/%(total)d 部影片"
+msgstr[1] "已完成：%(done)d/%(total)d 部影片"
 
 msgid "Complex (allows mixing audio tracks and aspects)"
 msgstr "复合模式（可混音音频轨道与画面比例）"
@@ -5153,8 +5153,8 @@ msgstr "创建缺失的 EIT 文件"
 #, python-format
 msgid "Create missing EIT file for %d movie"
 msgid_plural "Create missing EIT files for %d movies"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "为 %d 部影片创建缺失的 EIT 文件"
+msgstr[1] "为 %d 部影片创建缺失的 EIT 文件"
 
 msgid "Create missing EIT files"
 msgstr "创建缺失的 EIT 文件"
@@ -5458,7 +5458,7 @@ msgid "Cutlist editor..."
 msgstr "剪辑列表编辑器..."
 
 msgid "Cuts and the resume position are kept."
-msgstr ""
+msgstr "剪切点和续播位置均会保留。"
 
 msgid "Cyan"
 msgstr "青色"
@@ -6081,7 +6081,7 @@ msgid "Delete only movies not being recorded"
 msgstr "仅删除未在录制的影片"
 
 msgid "Delete permanently"
-msgstr ""
+msgstr "永久删除"
 
 msgid "Delete play list entry"
 msgstr "删除播放列表条目"
@@ -6217,7 +6217,7 @@ msgid "Deselected packages usually occur because those packages are incompatible
 msgstr "取消选择的包通常是因为这些包与现有包不兼容。虽然这基本上是无害的，但您的 %s %s 可能会遇到问题。"
 
 msgid "Design"
-msgstr ""
+msgstr "设计"
 
 msgid "Destination of fallback remote receiver for ATSC"
 msgstr "ATSC 备用远程接收机的目的地"
@@ -7135,8 +7135,8 @@ msgstr "编辑播放队列"
 #, python-format
 msgid "Edit play queue (%d movie)"
 msgid_plural "Edit play queue (%d movies)"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "编辑播放队列（%d 部影片）"
+msgstr[1] "编辑播放队列（%d 部影片）"
 
 msgid "Edit recording information"
 msgstr "编辑录制信息"
@@ -9010,10 +9010,10 @@ msgid "Folders"
 msgstr "文件夹"
 
 msgid "Folders and bookmarks"
-msgstr ""
+msgstr "文件夹和书签"
 
 msgid "Folders and collections"
-msgstr ""
+msgstr "文件夹和合集"
 
 msgid "Folders first"
 msgstr "文件夹优先"
@@ -11404,7 +11404,7 @@ msgid "List of storage devices"
 msgstr "存贮设备列表"
 
 msgid "List or grid style for this list"
-msgstr ""
+msgstr "此列表的列表或网格样式"
 
 msgid "List style"
 msgstr "列表样式"
@@ -11718,11 +11718,11 @@ msgstr "维护您的多重引导设备。"
 #, python-format
 msgid "Maintenance scan finished: %d candidate. Review it from Movie maintenance in the context menu."
 msgid_plural "Maintenance scan finished: %d candidates. Review them from Movie maintenance in the context menu."
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "维护扫描完成：%d 个候选对象。请通过上下文菜单中的“影片维护”查看。"
+msgstr[1] "维护扫描完成：%d 个候选对象。请通过上下文菜单中的“影片维护”查看。"
 
 msgid "Maintenance scan finished: no candidates found."
-msgstr ""
+msgstr "维护扫描完成：未找到候选对象。"
 
 msgid "Make"
 msgstr "制作"
@@ -11862,13 +11862,13 @@ msgid "Mark As Dedicated 3D Service"
 msgstr "标记为专用 3D 频道"
 
 msgid "Mark as unwatched and reset position"
-msgstr ""
+msgstr "标记为未观看并重置位置"
 
 msgid "Mark as watched"
 msgstr "标记为已观看"
 
 msgid "Mark movie"
-msgstr ""
+msgstr "标记影片"
 
 msgid "Mark new recordings"
 msgstr "标记新录制"
@@ -12290,14 +12290,14 @@ msgstr "移动"
 #, python-format
 msgid "Move %d selected movie and its companion files to the trashcan?"
 msgid_plural "Move %d selected movies and their companion files to the trashcan?"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "要将 %d 部所选影片及其关联文件移入回收站吗？"
+msgstr[1] "要将 %d 部所选影片及其关联文件移入回收站吗？"
 
 #, python-format
 msgid "Move %d selected watched movie and its companion files to the trashcan?"
 msgid_plural "Move %d selected watched movies and their companion files to the trashcan?"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "要将 %d 部所选已观看影片及其关联文件移入回收站吗？"
+msgstr[1] "要将 %d 部所选已观看影片及其关联文件移入回收站吗？"
 
 #, python-format
 msgid "Move '%s' and its companion files to the trashcan?"
@@ -12533,7 +12533,7 @@ msgid "Move to the previous item in list"
 msgstr "移至列表中的上一项"
 
 msgid "Move to trashcan"
-msgstr ""
+msgstr "移入回收站"
 
 msgid "Move up"
 msgstr "上移"
@@ -12611,10 +12611,10 @@ msgid "Movie Selection Actions"
 msgstr "影片列表操作"
 
 msgid "Movie Selection Context Menu Actions"
-msgstr ""
+msgstr "影片选择上下文菜单操作"
 
 msgid "Movie Selection Context Menu Navigation Actions"
-msgstr ""
+msgstr "影片选择上下文菜单导航操作"
 
 msgid "Movie Selection Settings"
 msgstr "影片列表设置"
@@ -13084,7 +13084,7 @@ msgid "Network-ID"
 msgstr "网络 ID"
 
 msgid "Neutrino (keymap.ntr)"
-msgstr "Neutrino  (keymap.ntr)"
+msgstr "Neutrino（keymap.ntr）"
 
 msgid "Never"
 msgstr "从不"
@@ -13264,11 +13264,14 @@ msgstr "无可用互联网连接！"
 msgid "No Name"
 msgstr "无名"
 
-msgid "No settings loaded!\n\nPlease install a settings list first."
-msgstr ""
-"没有加载的设置 !!\n"
+msgid ""
+"No settings loaded!\n"
 "\n"
-"请先安装设置列表"
+"Please install a settings list first."
+msgstr ""
+"没有加载的设置!\n"
+"\n"
+"请先安装设置列表。"
 
 msgid "No TS recorder available"
 msgstr "没有可用的 TS 记录器"
@@ -14151,7 +14154,7 @@ msgid "Open the Mount Context Menu"
 msgstr "打开挂载的上下文菜单"
 
 msgid "Open the Movie Selection Settings screen"
-msgstr ""
+msgstr "打开“影片选择”设置界面"
 
 msgid "Open the Network Adapter Settings for the selected item"
 msgstr "打开选中项目的网络适配器设置"
@@ -14464,8 +14467,8 @@ msgstr "软件包和相关区域设置"
 #, python-format
 msgid "Page %(page)d · %(count)d entry"
 msgid_plural "Page %(page)d · %(count)d entries"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "第 %(page)d 页 · 共 %(count)d 项"
+msgstr[1] "第 %(page)d 页 · 共 %(count)d 项"
 
 msgid "Page down"
 msgstr "下一页"
@@ -14636,14 +14639,14 @@ msgstr "句点和空格“。 ”"
 #, python-format
 msgid "Permanently delete %d selected movie and its companion files?"
 msgid_plural "Permanently delete %d selected movies and their companion files?"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "要永久删除 %d 部所选影片及其关联文件吗？"
+msgstr[1] "要永久删除 %d 部所选影片及其关联文件吗？"
 
 #, python-format
 msgid "Permanently delete %d selected orphaned companion file?"
 msgid_plural "Permanently delete %d selected orphaned companion files?"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "要永久删除 %d 个所选孤立关联文件吗？"
+msgstr[1] "要永久删除 %d 个所选孤立关联文件吗？"
 
 #, python-format
 msgid "Permanently delete '%s' and its companion files?"
@@ -14887,8 +14890,8 @@ msgstr "播放队列已清空"
 #, python-format
 msgid "Play queue: %d movie (maximum 1024)"
 msgid_plural "Play queue: %d movies (maximum 1024)"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "播放队列：%d 部影片（最多 1024 部）"
+msgstr[1] "播放队列：%d 部影片（最多 1024 部）"
 
 msgid "Play selected movies"
 msgstr "播放所选影片"
@@ -14927,7 +14930,7 @@ msgid "Playback changed. Select the movie again before deleting it."
 msgstr "播放内容已变更。请重新选择影片后再删除。"
 
 msgid "Playback status and markers"
-msgstr ""
+msgstr "播放状态和标记"
 
 msgid "Playback, Recording & Time Shift"
 msgstr "播放 / 录制 / 时移"
@@ -15573,7 +15576,7 @@ msgid "Preview offset (seconds)"
 msgstr "预览偏移（秒）"
 
 msgid "Preview series filenames"
-msgstr ""
+msgstr "预览剧集文件名"
 
 msgid "Preview starting point"
 msgstr "预览起点"
@@ -15657,8 +15660,8 @@ msgstr "处理中"
 #, python-format
 msgid "Processing %d movie in the background"
 msgid_plural "Processing %d movies in the background"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "正在后台处理 %d 部影片"
+msgstr[1] "正在后台处理 %d 部影片"
 
 msgid "Processor information"
 msgstr "处理器信息"
@@ -16612,7 +16615,7 @@ msgid "Remove all user interface data"
 msgstr "删除所有用户界面数据"
 
 msgid "Remove chapter markers"
-msgstr ""
+msgstr "移除章节标记"
 
 msgid "Remove completed timers after"
 msgstr "多久后移除已结束的定时器"
@@ -16680,8 +16683,8 @@ msgstr "重命名"
 #, python-format
 msgid "Rename %d movie with its companion files?"
 msgid_plural "Rename %d movies with their companion files?"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "要将 %d 部影片及其关联文件重命名吗？"
+msgstr[1] "要将 %d 部影片及其关联文件重命名吗？"
 
 msgid "Rename Directory"
 msgstr "重命名目录"
@@ -16702,7 +16705,7 @@ msgid "Rename failed!"
 msgstr "重命名失败！"
 
 msgid "Rename folder"
-msgstr ""
+msgstr "重命名文件夹"
 
 msgid "Rename movie file and companion files"
 msgstr "重命名影片文件及关联文件"
@@ -17502,7 +17505,7 @@ msgid "Save settings and EPG data."
 msgstr "保存设置和 EPG 数据。"
 
 msgid "Save sorting for this folder"
-msgstr ""
+msgstr "保存此文件夹的排序"
 
 msgid "Save the commands and output to the log file?"
 msgstr "是否将命令和输出保存到日志文件？"
@@ -17722,7 +17725,7 @@ msgid "Scope"
 msgstr "作用域"
 
 msgid "Screen layout for this list"
-msgstr ""
+msgstr "此列表的屏幕布局"
 
 msgid "Screen saver mode"
 msgstr "屏幕保护程序模式"
@@ -18401,8 +18404,8 @@ msgstr "选择文件指挥官默认的目录："
 #, python-format
 msgid "Select destination for %d movie"
 msgid_plural "Select destination for %d movies"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "为 %d 部影片选择目标位置"
+msgstr[1] "为 %d 部影片选择目标位置"
 
 msgid "Select destination for:"
 msgstr "选择目的地为："
@@ -19865,7 +19868,7 @@ msgid "Setup Plugin Browser"
 msgstr "设置插件浏览器"
 
 msgid "Set up the Plugin Browser. Here you can select which plugins are shown in the Plugin Browser."
-msgstr "设置插件浏览器。在这里，您可以选择插件浏览器中显示的插件"
+msgstr "设置插件浏览器。在此处可选择哪些插件显示在插件浏览器中。"
 
 msgid "Setup Plugins"
 msgstr "设置插件"
@@ -20795,7 +20798,7 @@ msgid "Showiframe"
 msgstr "展示架"
 
 msgid "Shows the Plugin Browser. Here you can set up installed plugins."
-msgstr "显示插件浏览器。可在此设置已安装的插件"
+msgstr "显示插件浏览器。可在此设置已安装的插件。"
 
 msgid "Shows a QR code to open the online manual on your phone or PC"
 msgstr "显示二维码，可在手机或电脑上打开在线手册"
@@ -22380,7 +22383,7 @@ msgid "Tags"
 msgstr "标签"
 
 msgid "Tags can only be edited for recordings with a .meta file."
-msgstr ""
+msgstr "仅能为具有 .meta 文件的录制编辑标签。"
 
 msgid "Tahitian"
 msgstr "塔希提语"
@@ -22948,7 +22951,7 @@ msgstr "播放队列为空"
 
 #, python-format
 msgid "The playlist '%s' already exists. Do you want to replace it?"
-msgstr ""
+msgstr "播放列表“%s”已存在。是否要替换？"
 
 msgid "The playlist contains too many movies."
 msgstr "播放列表包含的影片过多。"
@@ -23030,13 +23033,13 @@ msgstr "所选设备容量太小。至少需要 2561 MiB。"
 
 #. TRANSLATORS: %(count)d is the number of movies being recorded and %(total)d the number of selected movies.
 msgid "The selected movie is being recorded."
-msgstr ""
+msgstr "所选影片正在录制中。"
 
 msgid "The selected storage device is no longer available."
 msgstr "所选存储设备不再可用。"
 
 msgid "The selection has changed. Please open the menu again."
-msgstr ""
+msgstr "选择已发生变化。请重新打开菜单。"
 
 msgid "The service list is reloaded."
 msgstr "频道列表被重新加载。"
@@ -24237,7 +24240,7 @@ msgid "UP/DOWN buttons also for 'all up/down'"
 msgstr "UP/DOWN 按钮同样用于“全部向上/向下”功能"
 
 msgid "UP80 (keymap.u80)"
-msgstr "UP80  (keymap.u80)"
+msgstr "UP80（keymap.u80）"
 
 msgid "URL"
 msgstr "地址"
@@ -24523,7 +24526,7 @@ msgid "Unmark As Dedicated 3D Service"
 msgstr "取消标记为专用 3D 频道"
 
 msgid "Unmark movie"
-msgstr ""
+msgstr "取消标记影片"
 
 msgid "Unmount"
 msgstr "卸载"
@@ -24599,10 +24602,10 @@ msgid "Update finished!"
 msgstr "更新完成！"
 
 msgid "Update folder statistics"
-msgstr ""
+msgstr "更新文件夹统计信息"
 
 msgid "Update latest recordings"
-msgstr ""
+msgstr "更新最新录制"
 
 msgid "Update movie folder snapshot"
 msgstr "更新影片文件夹快照"
