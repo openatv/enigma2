@@ -61,6 +61,7 @@ class Navigation:
 		self.currentlyPlayingServiceOrGroup = None
 		self.currentlyPlayingService = None
 		self.originalPlayingServiceReference = None
+		self.groupServices = None  # Set by ChannelSelection for the next call of playService(), if the service of a group was already checked.
 		Screens.Standby.TVstate()
 		self.skipWakeup = False
 		self.skipTVWakeup = False
@@ -438,7 +439,7 @@ class Navigation:
 		playref = getBestPlayableServiceReference(ref, ref)
 		return playref, playref or getBestPlayableServiceReference(ref, eServiceReference(), True)
 
-	def playService(self, ref, checkParentalControl=True, forceRestart=False, adjust=True, ignoreStreamRelay=False, event=None, dvbiFallback=False, dvbiTarget=None, streamRetry=False, groupServices=None):
+	def playService(self, ref, checkParentalControl=True, forceRestart=False, adjust=True, ignoreStreamRelay=False, event=None, dvbiFallback=False, dvbiTarget=None, streamRetry=False):
 
 		if exists("/proc/stb/lcd/symbol_signal"):
 			signal = "1" if config.lcd.mode.value and ref and "0:0:0:0:0:0:0:0:0" not in ref.toString() else "0"
@@ -467,7 +468,8 @@ class Navigation:
 		if InfoBarInstance:
 			currentServiceSource = InfoBarInstance.session.screen["CurrentService"]
 
-		playref, alternativeref = groupServices or self.getGroupService(ref)  # Select the service only once, so the service that is checked is the one that is played.
+		playref, alternativeref = self.groupServices or self.getGroupService(ref)  # Select the service only once, so the service that is checked is the one that is played.
+		self.groupServices = None
 
 		if not checkParentalControl or parentalControl.isServicePlayable(ref, boundFunction(self.playService, checkParentalControl=False, forceRestart=forceRestart, adjust=adjust, dvbiTarget=dvbiTarget), groupService=alternativeref):
 			self.cancelDVBIFailure()
