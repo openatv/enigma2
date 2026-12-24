@@ -1842,13 +1842,13 @@ msgstr "Consente di usare il telecomando TV per controllare il ricevitore."
 msgid "Allows you to adjust how long the resolution information is displayed on screen."
 msgstr "Consente di regolare la quantità di tempo in cui le informazioni sulla risoluzione vengono visualizzate sullo schermo."
 
-msgid "Allows you to enable the GStreamer debug log. They contain very detailed information of everything the GStreamer system does."
+msgid "When enabled, GStreamer debug log files will be created. GStreamer log files contain detailed information documenting most of the GStreamer actions and functions. These logs can assist the developers to find and fix issues in GStreamer."
 msgstr "Consente di abilitare il registro di debug di GStreamer. Contiene informazioni molto dettagliate su tutto quello che fa il sistema GStreamer."
 
-msgid "Allows you to enable the GStreamer pipeline graphs. These are .dot files that describe the topology of your pipeline, along with the caps negotiated in each link."
+msgid "When enabled, GStreamer pipeline graph files will be created for software decoded media files. These are '.dot' files that describe the topology of the media playback pipeline, along with the capabilities negotiated in each link."
 msgstr "Consente di abilitare i grafici della pipeline GStreamer. Si tratta di file .dot che descrivono la topologia della pipeline, insieme alle caratteristiche negoziate in ogni collegamento."
 
-msgid "Allows you to enable the debug log. They contain very detailed information of everything the system does."
+msgid "When enabled, log files will be created. Log files contain detailed information documenting most of the system actions and functions. These logs can assist the developers to find and fix issues in the system."
 msgstr "Consente di attivare-disattivare il registro di debug. Contiene info molto dettagliate su tutta l'attività del sistema."
 
 msgid "Allows you to enable/disable displaying icons on the front panel."
@@ -1857,10 +1857,11 @@ msgstr "Consente di abilitare o disabilitare la visualizzazione icone sul pannel
 msgid "Allows you to hide the extensions of known file types."
 msgstr "Consente di nascondere le estensioni dei file conosciuti."
 
-msgid "Allows you to set the maximum size of the Debug log size (MB). When that size is reached, a new file will be created."
+#, fuzzy
+msgid "Select the maximum size of any single log file. Larger files are trimmed regularly by removing the oldest entries."
 msgstr "Consente di impostare la dimensione massima del registro di debug (MB). Raggiunta tale dimensione, viene creato un nuovo file."
 
-msgid "Allows you to show/hide Log Manager in the Extension Menu screen (BLUE button)."
+msgid "When enabled, show the Log Manager option in the Extensions screen."
 msgstr "Consente di mostrare/nascondere Log Manager nelle estensioni (tasto BLU)."
 
 msgid "Allows you to show/hide OScam/CCcam in the Extension Menu screen (BLUE button)."
@@ -3940,7 +3941,7 @@ msgstr "Scegli ordinamento predefinito per questa raccolta. Il menu visualizzazi
 msgid "Choose the fallback font."
 msgstr "Scegli il carattere di fallback."
 
-msgid "Choose the location for crash and debug logs."
+msgid "Choose the location for crash and debug log files."
 msgstr "Scegli la posizione per i registri dei crash e di debug."
 
 msgid "Choose the location where the EPG data will be stored when the %s %s is shut down. The location must be available at boot time."
@@ -4993,7 +4994,7 @@ msgstr "Copiare queste cartelle/file %d?"
 msgid "Copying files"
 msgstr "Copia di file"
 
-msgid "Core dumps are helpful for developers in case of a FATAL SIGNAL crash in the C++ code. Typical core dump size is 110 MB so adjust maximum space used and choose proper location."
+msgid "When enabled, core dump files will be created. Core dumps are helpful for developers in case of a FATAL SIGNAL crash in the C++ code. Core dump files can be large so adjust the log space quota and select an appropriate log file location."
 msgstr "I core dump sono utili per gli sviluppatori in caso di crash FATAL SIGNAL nel codice C++. La dimensione tipica del core dump è di 110 MB, quindi regola lo spazio massimo usato e scegli la posizione corretta."
 
 msgid "Cornish"
@@ -5746,7 +5747,7 @@ msgstr "Debug %d/%d"
 msgid "Debug Information"
 msgstr "Informazioni di debug"
 
-msgid "Debug Log Content"
+msgid "Debug Log Files"
 msgstr "Contenuto log di debug"
 
 msgid "Debug Log Information"
@@ -5758,8 +5759,8 @@ msgstr "Azioni sulle informazioni del registro di debug"
 msgid "Debug Logs"
 msgstr "Registro di debug"
 
-msgid "Debug log time format *"
-msgstr "Formato dell'ora del registro debug *"
+msgid "Debug log time format"
+msgstr "Formato dell'ora del registro debug"
 
 msgid "Decoder start delay"
 msgstr "Ritardo di avvio del decoder"
@@ -6231,7 +6232,7 @@ msgstr "Destinazione ricevitore remoto fallback per DVB-T"
 msgid "Destination of fallback remote receiver."
 msgstr "Destinazione ricevitore remoto fallback."
 
-msgid "Detail of GStreamer log."
+msgid "Select the level of detail to be added to the GStreamer log files."
 msgstr "Dettaglio registro di GStreamer"
 
 msgid "Details"
@@ -7274,11 +7275,11 @@ msgstr "Abilita animazione messa a fuoco"
 msgid "Enable FreeSat EPG"
 msgstr "Abilita FreeSat EPG"
 
-msgid "Enable GStreamer debug log *"
-msgstr "Abilita registro di debug di GStreamer *"
+msgid "Enable GStreamer debug log"
+msgstr "Abilita registro di debug di GStreamer"
 
-msgid "Enable GStreamer pipeline graphs *"
-msgstr "Abilita grafici della pipeline di GStreamer *"
+msgid "Enable GStreamer pipeline graphs"
+msgstr "Abilita grafici della pipeline di GStreamer"
 
 msgid "Enable IceTV"
 msgstr "Abilita IceTV"
@@ -7377,8 +7378,8 @@ msgstr "Abilita supporto capitoli per i file video"
 msgid "Enable command line function"
 msgstr "Abilita funzione riga di comando"
 
-msgid "Enable core dumps *"
-msgstr "Abilita core dump *"
+msgid "Enable core dumps"
+msgstr "Abilita core dump"
 
 msgid "Enable cut file support for audio files"
 msgstr "Abilita supporto per tagliare i file audio"
@@ -7394,9 +7395,6 @@ msgstr "Abilita supporto per tagliare i file non *.ts (ad es. mp4)"
 
 msgid "Enable debug log"
 msgstr "Abilita registro debug"
-
-msgid "Enable debug log *"
-msgstr "Abilita registro debug *"
 
 msgid "Enable digital downmix"
 msgstr "Abilita downmix digitale"
@@ -7458,64 +7456,64 @@ msgstr "Abilita cache televideo"
 msgid "Enable the advanced HDMI-CEC setting options."
 msgstr "Abilita opzioni avanzate di impostazione HDMI-CEC."
 
-msgid "Enable this option to add MultiBoot information detected during system boot to the debug log file."
+msgid "When enabled, MultiBoot information detected during system boot will be added to the debug log file."
 msgstr "Abilita questa opzione per aggiungere le informazioni MultiBoot rilevate durante l'avvio del sistema al file di registro di debug."
 
-msgid "Enable this option to add action map / remote control mapping data to the debug log file."
+msgid "When enabled, action map data will be added to the debug log file."
 msgstr "Abilita questa opzione per aggiungere dati di mappatura delle azioni/controllo remoto al file di registro di debug."
 
-msgid "Enable this option to add bouquet database information to the debug log file."
+msgid "When enabled, bouquet database information will be added to the debug log file."
 msgstr "Abilita questa opzione per aggiungere le informazioni del database bouquet al file di registro di debug."
 
-msgid "Enable this option to add detailed DAB+ receiver, packet, MOT and SPI information to the debug log file."
+msgid "When enabled, detailed DAB+ receiver, packet, MOT and SPI information will be added to the debug log file."
 msgstr "Abilita questa opzione per aggiungere informazioni dettagliate su ricevitore DAB+, pacchetti, MOT e SPI al file di log di debug."
 
-msgid "Enable this option to add extra DVB details to the debug log file."
+msgid "When enabled, extra DVB details will be added to the debug log file."
 msgstr "Abilita questa opzione per aggiungere ulteriori dettagli DVB al file di registro di debug."
 
-msgid "Enable this option to add extra DVB scan data to the debug log file."
+msgid "When enabled, extra DVB scan data will be added to the debug log file."
 msgstr "Abilita questa opzione per aggiungere dati di scansione DVB extra al file di registro di debug."
 
-msgid "Enable this option to add extra DVB time sync data to the debug log file."
+msgid "When enabled, extra DVB time sync data will be added to the debug log file."
 msgstr "Abilita questa opzione per aggiungere ulteriori dati di sincronizzazione temporale DVB al file di registro di debug."
 
-msgid "Enable this option to add extra EPG data to the debug log file."
+msgid "When enabled, extra EPG data will be added to the debug log file."
 msgstr "Abilita questa opzione per aggiungere dati EPG extra al file di registro di debug."
 
-msgid "Enable this option to add extra teletext details to the debug log file."
+msgid "When enabled, extra teletext details will be added to the debug log file."
 msgstr "Abilita questa opzione per aggiungere ulteriori dettagli del teletext al file di registro di debug."
 
-msgid "Enable this option to add international language and country load information detected during system boot to the debug log file."
+msgid "When enabled, international language and country information detected during system boot will be added to the debug log file."
 msgstr "Abilita questa opzione per aggiungere al file di registro di debug le informazioni sul caricamento della lingua internazionale e del paese rilevate durante l'avvio del sistema."
 
-msgid "Enable this option to add keyboard key map data to the debug log file."
+msgid "When enabled, available keyboard key map file details will be added to the debug log file."
 msgstr "Abilita questa opzione per aggiungere dati della mappa dei tasti della tastiera al file di registro di debug."
 
-msgid "Enable this option to add network information to the debug log file."
+msgid "When enabled, network information will be added to the debug log file."
 msgstr "Abilita questa opzione per aggiungere informazioni di rete al file di log di debug."
 
-msgid "Enable this option to add opkg output data to the debug log file."
+msgid "When enabled, opkg package manager output data will be added to the debug log file."
 msgstr "Abilita questa opzione per aggiungere dati di output di opkg al file di registro di debug."
 
-msgid "Enable this option to add remote control data to the debug log file."
+msgid "When enabled, remote control definition and mapping data will be added to the debug log file."
 msgstr "Abilita questa opzione per aggiungere dati del controllo remoto al file di registro di debug."
 
-msgid "Enable this option to add screen names and resolution data to the debug log file."
+msgid "When enabled, screen names and resolution data will be added to the debug log file."
 msgstr "Abilita questa opzione per aggiungere nomi di schermate e dati di risoluzione al file di registro di debug."
 
-msgid "Enable this option to add seek/time shift debugging data to the debug log file."
+msgid "When enabled, seek/time shift debugging data will be added to the debug log file."
 msgstr "Abilita questa opzione per aggiungere i dati di debug relativi alla ricerca/spostamento temporale al file di log di debug."
 
-msgid "Enable this option to add storage device information detected during system boot and hot plug events to the debug log file."
+msgid "When enabled, storage device information detected during system boot and hot plug events will be added to the debug log file."
 msgstr "Abilita questa opzione per aggiungere al file di registro di debug le informazioni sul dispositivo di archiviazione rilevato durante l'avvio del sistema e gli eventi di hot plug."
 
-msgid "Enable this option to add text encoding information to the debug log file."
+msgid "When enabled, text encoding information will be added to the debug log file."
 msgstr "Abilita questa opzione per aggiungere informazioni sulla codifica del testo al file di registro di debug."
 
-msgid "Enable this option to add timer debugging data to the debug log file."
+msgid "When enabled, timer debugging data will be added to the debug log file."
 msgstr "Abilita questa opzione per aggiungere dati di debug del timer al file di registro di debug."
 
-msgid "Enable this option to add verbose SEC/DiSEqC debug data to the debug log file."
+msgid "When enabled, SEC/DiSEqC debug data will be added to the debug log file."
 msgstr "Abilita questa opzione per aggiungere dati di debug dettagliati SEC/DiSEqC al file di log di debug."
 
 msgid "Enable this option to show all the available Information screens in the Information menu item list."
@@ -9253,11 +9251,11 @@ msgstr "Tasto VERDE"
 msgid "GREEN (Long press)"
 msgstr "VERDE lungo"
 
-msgid "GStreamer debug log category *"
-msgstr "Categoria del registro di debug di GStreamer *"
+msgid "GStreamer debug log category"
+msgstr "Categoria del registro di debug di GStreamer"
 
-msgid "GStreamer debug log level *"
-msgstr "Livello del registro di debug di GStreamer *"
+msgid "GStreamer debug log level"
+msgstr "Livello del registro di debug di GStreamer"
 
 msgid "GUI Skin"
 msgstr "Skin GUI"
@@ -10141,10 +10139,10 @@ msgstr "Tempo di inattività"
 msgid "Ido"
 msgstr "Ido"
 
-msgid "If 'never', will force restart despite that after 100 crashes."
+msgid "Select the number of crashes for which a recovery will be attempted before a GUI restart is forced. If 'Never' is selected a GUI restart will be forced after 100 crashes."
 msgstr "Se 'mai', sarà comunque forzato il riavvio dopo 100 crash."
 
-msgid "If 'never', will write crash log despite that for the first crash."
+msgid "Select the number of Python crashes that will show the crash screen and write a crash log. Later crashes are hidden until the restart limit has been reached. If 'Never' is selected the first crash will still be logged."
 msgstr "Se \"mai\", sarà comunque scritto il registro dei crash per il primo crash."
 
 msgid "If EPG available"
@@ -10174,7 +10172,7 @@ msgstr "Se abilitato, usa una finestra temporale per rilevare una riattivazione 
 msgid "If enabled, the new GStreamer playback engine will be used."
 msgstr "Se abilitato, verrà usato il nuovo motore di riproduzione GStreamer."
 
-msgid "If logs are using the set maximum space used the eldest will be deleted."
+msgid "When the sum of the log file sizes exceeds the selected quota the oldest log files will be deleted until the quota limit is restored."
 msgstr "Se i registri usano lo spazio massimo impostato usato, il più vecchio verrà eliminato."
 
 msgid "If the Deep Standby workaround is enabled wait until the system time is synchronized. Depending on the requirement the device wake up will continuing after a maximum of 2 minutes."
@@ -10362,8 +10360,8 @@ msgstr "Includi EIT nei flussi http"
 msgid "Include EPG data"
 msgstr "Includi dati EPG"
 
-msgid "Include MultiBoot data *"
-msgstr "Includi dati MultiBoot *"
+msgid "Include MultiBoot data"
+msgstr "Includi dati MultiBoot"
 
 msgid "Include SDT and BAT in http streams"
 msgstr "Includi SDT, BAT nei flussi http"
@@ -10377,10 +10375,10 @@ msgstr "Includi dati della mappa delle azioni"
 msgid "Include bouquet DB data"
 msgstr "Includi dati del database bouquet"
 
-msgid "Include international data *"
-msgstr "Includi dati internazionali *"
+msgid "Include international data"
+msgstr "Includi dati internazionali"
 
-msgid "Include keyboard data"
+msgid "Include keyboard key map data"
 msgstr "Includi dati della tastiera"
 
 msgid "Include network data"
@@ -11329,8 +11327,8 @@ msgstr "Limita una scansione USB DAB+ ai blocchi di frequenza definiti per quest
 msgid "Limit character set for recording filenames"
 msgstr "Limita set di caratteri per i nomi dei file di registrazione"
 
-msgid "Limit debug log size (MB)"
-msgstr "Limita dimensione del registro di debug (MB)"
+msgid "Log file size limit"
+msgstr "Limita dimensione del registro di debug"
 
 msgid "Limit east"
 msgstr "Limite est"
@@ -11584,10 +11582,10 @@ msgstr "Logo"
 msgid "Logs Settings"
 msgstr "Impostazioni registri"
 
-msgid "Logs location"
+msgid "Log file location"
 msgstr "Posizione registri"
 
-msgid "Logs older then the set no of days will be deleted."
+msgid "Log files older than the retention period will be deleted."
 msgstr "I registri più vecchi del numero di giorni impostato verranno eliminati."
 
 msgid "Long <</>>"
@@ -11925,14 +11923,14 @@ msgstr "Frequenza massima CPU"
 msgid "Maximum minutes to jump %d!"
 msgstr "Minuti massimi di un salto %d!"
 
-msgid "Maximum no of days"
+msgid "Log file retention"
 msgstr "Numero massimo di giorni:"
 
 msgid "Maximum number of days in EPG"
 msgstr "Numero massimo di giorni in EPG"
 
-msgid "Maximum space used (MB)"
-msgstr "Spazio massimo usato (MB)"
+msgid "Log file quota"
+msgstr "Spazio massimo usato"
 
 msgid "Mayotte"
 msgstr "Mayotte"
@@ -13940,7 +13938,7 @@ msgstr "Solo in standby"
 msgid "Only include recordings made during this period."
 msgstr "Includi solo registrazioni fatte in questo periodo."
 
-msgid "Only log debug information of GStreamer category. * means all categories."
+msgid "Select the GStreamer categories to be logged."
 msgstr "Registra solo le informazioni di debug della categoria GStreamer. * indica tutte le categorie."
 
 msgid "Only move the dish quickly after this hour."
@@ -19788,7 +19786,7 @@ msgstr "Imposta su 'Abilitato' per decodificare le registrazioni criptate in cod
 msgid "Set to 'Yes' to enable sending the same TV commands for Deep Standby as for regular Standby."
 msgstr "Se impostato su 'Sì', gli stessi comandi verranno inviati alla TV per gli eventi di spegnimento che vengono inviati durante i normali eventi di standby."
 
-msgid "Set to yes for debugging the root cause of a spinner."
+msgid "When enabled, extra information will be added to the log file to try and explain the reason why the spinner is being displayed."
 msgstr "Imposta su sì per eseguire il debug della causa principale dello spinner."
 
 msgid "Set up network"
@@ -20159,7 +20157,7 @@ msgstr "Mostra la diretta nella MiniTV"
 msgid "Show Log"
 msgstr "Mostra registro"
 
-msgid "Show Log Manager in Extension Menu"
+msgid "Show Log Manager in Extensions"
 msgstr "Mostra gestore registro nel menu Estensioni"
 
 msgid "Show M2k packages"
@@ -20349,7 +20347,7 @@ msgstr "Mostra colonne"
 msgid "Show commit log information"
 msgstr "Mostra informazioni del registro commit"
 
-msgid "Show crash info on screen and write crash log for x times"
+msgid "Number of crashes to show and log"
 msgstr "Mostra crash sullo schermo e scrivili nel registro x volte"
 
 msgid "Show crypto icons"
@@ -23447,7 +23445,7 @@ msgstr "Questo servizio non è un file di registrazione locale."
 msgid "This service is protected by a parental control PIN!"
 msgstr "Questo servizio è protetto dal PIN del controllo genitori!"
 
-msgid "This sets the prefix for each line in the debug log. The 'Boot time' is the number of seconds since your %s %s was last booted."
+msgid "Set the time prefix for each line in the log file. The 'Boot time' is the number of seconds since your %s %s was last booted."
 msgstr "Questo imposta il prefisso per ogni riga nel registro di debug. Il 'Tempo di avvio' è il numero di secondi dall'ultimo avvio di %s %s."
 
 msgid "This setting allows the tuner configuration to be a duplication of another configured tuner."
@@ -24011,7 +24009,7 @@ msgstr "Prova a cercare transponder usati sulla rete via cavo. Attendi..."
 msgid "Try to find used transponders in terrestrial network.. please wait..."
 msgstr "Prova a cercare transponder usati sulla rete terrestre... Attendi..."
 
-msgid "Try to prevent reboots for software errors and maintain of the availability for the receiver."
+msgid "When enabled, try to prevent restarts for recoverable software errors so as to maintain the availability of the receiver."
 msgstr "Cerca di prevenire i riavvii per errori software e di mantenere la disponibilità per il ricevitore."
 
 msgid "Try to send repeated commands if not all commands were executed (e.g. TV wake up, but not switched to correct input)."

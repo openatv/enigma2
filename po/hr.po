@@ -1880,13 +1880,13 @@ msgstr "Dopustite da se daljinski kontrolor TV koristi za upravljanje tunerom."
 msgid "Allows you to adjust how long the resolution information is displayed on screen."
 msgstr "Omogućuje vam postavljanje vremena prikaza razlučivosti zaslona."
 
-msgid "Allows you to enable the GStreamer debug log. They contain very detailed information of everything the GStreamer system does."
+msgid "When enabled, GStreamer debug log files will be created. GStreamer log files contain detailed information documenting most of the GStreamer actions and functions. These logs can assist the developers to find and fix issues in GStreamer."
 msgstr "Omogućuje vam uključivanje zapisnika za otklanjanje pogrešaka GStreamer. Sadrži vrlo detaljne informacije o svemu što GStreamer sustav radi."
 
-msgid "Allows you to enable the GStreamer pipeline graphs. These are .dot files that describe the topology of your pipeline, along with the caps negotiated in each link."
+msgid "When enabled, GStreamer pipeline graph files will be created for software decoded media files. These are '.dot' files that describe the topology of the media playback pipeline, along with the capabilities negotiated in each link."
 msgstr "Omogućuje vam uključivanje grafike GStreamer kanala. To je .dot datoteka, koja opisuje topologiju vašeg kanala, kao i ograničenja dogovorena u svakoj vezi."
 
-msgid "Allows you to enable the debug log. They contain very detailed information of everything the system does."
+msgid "When enabled, log files will be created. Log files contain detailed information documenting most of the system actions and functions. These logs can assist the developers to find and fix issues in the system."
 msgstr "Omogućuje zapise. Sadrži detaljne informacije o svemu što sustav radi."
 
 msgid "Allows you to enable/disable displaying icons on the front panel."
@@ -1895,10 +1895,11 @@ msgstr "Omogućuje vam otvaranje/zatvaranje prikaza ikona na prednjoj ploči."
 msgid "Allows you to hide the extensions of known file types."
 msgstr "Omogućuje skrivanje oznaka vrsta datoteka za poznate vrste datoteka."
 
-msgid "Allows you to set the maximum size of the Debug log size (MB). When that size is reached, a new file will be created."
+#, fuzzy
+msgid "Select the maximum size of any single log file. Larger files are trimmed regularly by removing the oldest entries."
 msgstr "Dopušta maksimalnu veličinu (MB) za zapise zapisnika. Kada se dosegne ta veličina, stvorit će se nova datoteka."
 
-msgid "Allows you to show/hide Log Manager in the Extension Menu screen (BLUE button)."
+msgid "When enabled, show the Log Manager option in the Extensions screen."
 msgstr "Omogućuje prikaz/skrivanje upravljačkog programa dnevnika na zaslonu menu proširenja (plavo dugme)."
 
 msgid "Allows you to show/hide OScam/CCcam in the Extension Menu screen (BLUE button)."
@@ -3979,7 +3980,7 @@ msgstr "Odaberi zadano sortiranje za ovu kolekciju. Privremeni prikaz može ga n
 msgid "Choose the fallback font."
 msgstr "Odaberite rezervni font."
 
-msgid "Choose the location for crash and debug logs."
+msgid "Choose the location for crash and debug log files."
 msgstr "Odaberite mjesto za zapisnike rušenja i otklanjanja pogrešaka."
 
 msgid "Choose the location where the EPG data will be stored when the %s %s is shut down. The location must be available at boot time."
@@ -5035,7 +5036,7 @@ msgstr "Kopirati ove %d direktorije/datoteke?"
 msgid "Copying files"
 msgstr "Kopiranje datoteka"
 
-msgid "Core dumps are helpful for developers in case of a FATAL SIGNAL crash in the C++ code. Typical core dump size is 110 MB so adjust maximum space used and choose proper location."
+msgid "When enabled, core dump files will be created. Core dumps are helpful for developers in case of a FATAL SIGNAL crash in the C++ code. Core dump files can be large so adjust the log space quota and select an appropriate log file location."
 msgstr "Osnovni dumpovi korisni su za programere u slučaju pada FATAL SIGNALA u C++ kodu. Tipična veličina izbacivanja jezgre je 110 MB pa prilagodite maksimalni iskorišteni prostor i odaberite odgovarajuću lokaciju."
 
 msgid "Cornish"
@@ -5789,7 +5790,7 @@ msgstr "Otklanjanje grešaka %d/%d"
 msgid "Debug Information"
 msgstr "Info o otklanjanju grešaka"
 
-msgid "Debug Log Content"
+msgid "Debug Log Files"
 msgstr "Sadržaj dnevnika pogrešaka"
 
 msgid "Debug Log Information"
@@ -5801,8 +5802,8 @@ msgstr "Radnja o evidenciji otklanjanja grešaka"
 msgid "Debug Logs"
 msgstr "Evidencija otklanjanja grešaka"
 
-msgid "Debug log time format *"
-msgstr "Format vremena otklanjanja grešaka *"
+msgid "Debug log time format"
+msgstr "Format vremena otklanjanja grešaka"
 
 msgid "Decoder start delay"
 msgstr "Kašnjenje pokretanja dekodera"
@@ -6274,7 +6275,7 @@ msgstr "Odredište rezervnog daljinskog tunera za DVB-T"
 msgid "Destination of fallback remote receiver."
 msgstr "Odredište rezervnog daljinskog tunera."
 
-msgid "Detail of GStreamer log."
+msgid "Select the level of detail to be added to the GStreamer log files."
 msgstr "Detalji GStreamer dnevnika."
 
 msgid "Details"
@@ -7319,11 +7320,11 @@ msgstr "Omogući Animaciju Fokusa"
 msgid "Enable FreeSat EPG"
 msgstr "Omogući FreeSat EPG"
 
-msgid "Enable GStreamer debug log *"
-msgstr "Omogući GStreamer debug log *"
+msgid "Enable GStreamer debug log"
+msgstr "Omogući GStreamer debug log"
 
-msgid "Enable GStreamer pipeline graphs *"
-msgstr "Omogući GStreamer grafikone cjevovoda *"
+msgid "Enable GStreamer pipeline graphs"
+msgstr "Omogući GStreamer grafikone cjevovoda"
 
 msgid "Enable IceTV"
 msgstr "Omogući IceTV"
@@ -7422,8 +7423,8 @@ msgstr "Omogućite podršku za poglavlja za video datoteke"
 msgid "Enable command line function"
 msgstr "Omogući funkciju naredbenog retka"
 
-msgid "Enable core dumps *"
-msgstr "Omogućivanje izvatka jezgre *"
+msgid "Enable core dumps"
+msgstr "Omogućivanje izvatka jezgre"
 
 msgid "Enable cut file support for audio files"
 msgstr "Omogućite podršku za izrezane datoteke za audio datoteke"
@@ -7438,10 +7439,7 @@ msgid "Enable cut file support for non *.ts files, e.g. mp4."
 msgstr "Omogućite podršku za izrezanje datoteka koje nisu *.ts, npr. mp4."
 
 msgid "Enable debug log"
-msgstr "Omogući dnevnik otklanjanja pogrešaka *"
-
-msgid "Enable debug log *"
-msgstr "Omogući dnevnik otklanjanja pogrešaka *"
+msgstr "Omogući dnevnik otklanjanja pogrešaka"
 
 msgid "Enable digital downmix"
 msgstr "Omogući digital downmix"
@@ -7503,64 +7501,64 @@ msgstr "Omogućivanje predmemoriranja teleteksta"
 msgid "Enable the advanced HDMI-CEC setting options."
 msgstr "Omogućite napredne opcije postavki HDMI-CEC."
 
-msgid "Enable this option to add MultiBoot information detected during system boot to the debug log file."
+msgid "When enabled, MultiBoot information detected during system boot will be added to the debug log file."
 msgstr "Omogućite ovu mogućnost da biste dodali MultiBoot informacije otkrivene tijekom pokretanja sustava u datoteku zapisnika otklanjanja pogrešaka."
 
-msgid "Enable this option to add action map / remote control mapping data to the debug log file."
+msgid "When enabled, action map data will be added to the debug log file."
 msgstr "Omogućite ovu opciju da biste dodali podatke mape radnji / daljinskog kontrolora u datoteku dnevnika otklanjanja pogrešaka."
 
-msgid "Enable this option to add bouquet database information to the debug log file."
+msgid "When enabled, bouquet database information will be added to the debug log file."
 msgstr "Omogućite ovu opciju za dodavanje informacija iz baze buketa u datoteku zapisnika za otklanjanje pogrešaka."
 
-msgid "Enable this option to add detailed DAB+ receiver, packet, MOT and SPI information to the debug log file."
+msgid "When enabled, detailed DAB+ receiver, packet, MOT and SPI information will be added to the debug log file."
 msgstr "Omogući ovu opciju kako bi se u datoteku zapisnika za otklanjanje pogrešaka dodale detaljne informacije o DAB+ prijamniku, paketima, MOT i SPI."
 
-msgid "Enable this option to add extra DVB details to the debug log file."
+msgid "When enabled, extra DVB details will be added to the debug log file."
 msgstr "Omogućite ovu opciju da biste dodali dodatne DVB detalje u datoteku dnevnika otklanjanja pogrešaka."
 
-msgid "Enable this option to add extra DVB scan data to the debug log file."
+msgid "When enabled, extra DVB scan data will be added to the debug log file."
 msgstr "Omogućite ovu opciju da biste dodali dodatne podatke DVB skeniranja u datoteku dnevnika otklanjanja pogrešaka."
 
-msgid "Enable this option to add extra DVB time sync data to the debug log file."
+msgid "When enabled, extra DVB time sync data will be added to the debug log file."
 msgstr "Omogućite ovu opciju da biste dodali dodatne podatke o sinkronizaciji DVB u datoteku dnevnika otklanjanja pogrešaka."
 
-msgid "Enable this option to add extra EPG data to the debug log file."
+msgid "When enabled, extra EPG data will be added to the debug log file."
 msgstr "Omogućite ovu mogućnost da biste dodali dodatne EPG podatke u datoteku zapisnika otklanjanja pogrešaka."
 
-msgid "Enable this option to add extra teletext details to the debug log file."
+msgid "When enabled, extra teletext details will be added to the debug log file."
 msgstr "Omogućite ovu opciju da bi dodali dodatne detalje teleteksta u datoteku dnevnika otklanjanja grešaka."
 
-msgid "Enable this option to add international language and country load information detected during system boot to the debug log file."
+msgid "When enabled, international language and country information detected during system boot will be added to the debug log file."
 msgstr "Omogućite ovu mogućnost da biste dodali informacije o učitavanju međunarodnog jezika i zemlje otkrivene tijekom pokretanja sustava u datoteku dnevnika otklanjanja pogrešaka."
 
-msgid "Enable this option to add keyboard key map data to the debug log file."
+msgid "When enabled, available keyboard key map file details will be added to the debug log file."
 msgstr "Omogućite ovu mogućnost da biste dodali podatke mape tipki tipkovnice u datoteku zapisnika otklanjanja pogrešaka."
 
-msgid "Enable this option to add network information to the debug log file."
+msgid "When enabled, network information will be added to the debug log file."
 msgstr "Omogući ovu opciju za dodavanje informacija o mreži u datoteku zapisnika za otklanjanje pogrešaka."
 
-msgid "Enable this option to add opkg output data to the debug log file."
+msgid "When enabled, opkg package manager output data will be added to the debug log file."
 msgstr "Omogućite ovu opciju za dodavanje opkg izlaznih podataka u datoteku dnevnika otklanjanja pogrešaka."
 
-msgid "Enable this option to add remote control data to the debug log file."
+msgid "When enabled, remote control definition and mapping data will be added to the debug log file."
 msgstr "Omogućite ovu mogućnost da biste dodali podatke daljinskog kontrolora u datoteku zapisnika otklanjanja pogrešaka."
 
-msgid "Enable this option to add screen names and resolution data to the debug log file."
+msgid "When enabled, screen names and resolution data will be added to the debug log file."
 msgstr "Omogućite ovu mogućnost da biste dodali nazive zaslona i podatke o razlučivosti u datoteku zapisnika otklanjanja pogrešaka."
 
-msgid "Enable this option to add seek/time shift debugging data to the debug log file."
+msgid "When enabled, seek/time shift debugging data will be added to the debug log file."
 msgstr "Omogući ovu opciju kako bi se dodali podaci za otklanjanje pogrešaka pretraživanja/pomaka vremena u datoteku dnevnika za otklanjanje pogrešaka."
 
-msgid "Enable this option to add storage device information detected during system boot and hot plug events to the debug log file."
+msgid "When enabled, storage device information detected during system boot and hot plug events will be added to the debug log file."
 msgstr "Omogućite ovu opciju da bi dodali info o uređaju za skladištenje otkriveni tokom pokretanja sistema i događaja hot plug u datoteku dnevnika debug."
 
-msgid "Enable this option to add text encoding information to the debug log file."
+msgid "When enabled, text encoding information will be added to the debug log file."
 msgstr "Omogućite ovu opciju za dodavanje informacija o kodiranju teksta u datoteku dnevnika za otklanjanje pogrešaka."
 
-msgid "Enable this option to add timer debugging data to the debug log file."
+msgid "When enabled, timer debugging data will be added to the debug log file."
 msgstr "Omogućite ovu mogućnost da biste dodali podatke o otklanjanju pogrešaka mjerača vremena u datoteku zapisnika otklanjanja pogrešaka."
 
-msgid "Enable this option to add verbose SEC/DiSEqC debug data to the debug log file."
+msgid "When enabled, SEC/DiSEqC debug data will be added to the debug log file."
 msgstr "Omogući ovu opciju da dodaš detaljne SEC/DiSEqC podatke za ispravljanje pogrešaka u datoteku dnevnika."
 
 msgid "Enable this option to show all the available Information screens in the Information menu item list."
@@ -9301,11 +9299,11 @@ msgstr "ZELENO dugme"
 msgid "GREEN (Long press)"
 msgstr "ZELENA dugo"
 
-msgid "GStreamer debug log category *"
-msgstr "Kategorija dnevnika otklanjanja pogrešaka GStreamer *"
+msgid "GStreamer debug log category"
+msgstr "Kategorija dnevnika otklanjanja pogrešaka GStreamer"
 
-msgid "GStreamer debug log level *"
-msgstr "GStreamer razina dnevnika otklanjanja pogrešaka *"
+msgid "GStreamer debug log level"
+msgstr "GStreamer razina dnevnika otklanjanja pogrešaka"
 
 msgid "GUI Skin"
 msgstr "GUI Skin"
@@ -10189,10 +10187,10 @@ msgstr "Vrijeme mirovanja: "
 msgid "Ido"
 msgstr "Ido"
 
-msgid "If 'never', will force restart despite that after 100 crashes."
+msgid "Select the number of crashes for which a recovery will be attempted before a GUI restart is forced. If 'Never' is selected a GUI restart will be forced after 100 crashes."
 msgstr "Ako 'nikad', prisilit će ponovno pokretanje unatoč tome nakon 100 rušenja."
 
-msgid "If 'never', will write crash log despite that for the first crash."
+msgid "Select the number of Python crashes that will show the crash screen and write a crash log. Later crashes are hidden until the restart limit has been reached. If 'Never' is selected the first crash will still be logged."
 msgstr "Ako 'nikad', napisat će dnevnik pada unatoč tome za prvi pad."
 
 msgid "If EPG available"
@@ -10222,7 +10220,7 @@ msgstr "Ako je omogućeno, koristi se vremenski prozor za detekciju buđenja iz 
 msgid "If enabled, the new GStreamer playback engine will be used."
 msgstr "Ako je omogućeno, koristit će se novi GStreamer mehanizam za reprodukciju."
 
-msgid "If logs are using the set maximum space used the eldest will be deleted."
+msgid "When the sum of the log file sizes exceeds the selected quota the oldest log files will be deleted until the quota limit is restored."
 msgstr "Ako evidencije koriste postavljeni maksimalni korišteni prostor, najstariji će biti izbrisan."
 
 msgid "If the Deep Standby workaround is enabled wait until the system time is synchronized. Depending on the requirement the device wake up will continuing after a maximum of 2 minutes."
@@ -10410,8 +10408,8 @@ msgstr "Uključiti EIT u http strim"
 msgid "Include EPG data"
 msgstr "Uključiti EPG podatke"
 
-msgid "Include MultiBoot data *"
-msgstr "Uključiti MultiBoot podatke *"
+msgid "Include MultiBoot data"
+msgstr "Uključiti MultiBoot podatke"
 
 msgid "Include SDT and BAT in http streams"
 msgstr "Uključiti SDT, BAT u http streams"
@@ -10425,10 +10423,10 @@ msgstr "Uključiti akciju map podataka"
 msgid "Include bouquet DB data"
 msgstr "Uključi podatke iz baze podataka o buketima"
 
-msgid "Include international data *"
-msgstr "Uključiti internacionalne podatke *"
+msgid "Include international data"
+msgstr "Uključiti internacionalne podatke"
 
-msgid "Include keyboard data"
+msgid "Include keyboard key map data"
 msgstr "Uključivanje podataka tipkovnice"
 
 msgid "Include network data"
@@ -11378,8 +11376,8 @@ msgstr "Ograniči DAB+ USB skeniranje na frekvencijske blokove definirane za ovu
 msgid "Limit character set for recording filenames"
 msgstr "Ograničite skup znakova za snimanje naziva datoteka"
 
-msgid "Limit debug log size (MB)"
-msgstr "Ograničite veličinu zapisnika za otklanjanje pogrešaka (MB)"
+msgid "Log file size limit"
+msgstr "Ograničite veličinu zapisnika za otklanjanje pogrešaka"
 
 msgid "Limit east"
 msgstr "Ograničite istok"
@@ -11633,10 +11631,10 @@ msgstr "Logotip"
 msgid "Logs Settings"
 msgstr "Podešavanje Evidencije"
 
-msgid "Logs location"
+msgid "Log file location"
 msgstr "Lokacija evidencije"
 
-msgid "Logs older then the set no of days will be deleted."
+msgid "Log files older than the retention period will be deleted."
 msgstr "Evidencije starije od zadanog broja dana će biti izbrisane."
 
 msgid "Long <</>>"
@@ -11975,14 +11973,14 @@ msgstr "Maksimalna frekvencija CPU-a"
 msgid "Maximum minutes to jump %d!"
 msgstr "Maksimim minuta za preskakanje %d!"
 
-msgid "Maximum no of days"
+msgid "Log file retention"
 msgstr "Maksimalni broj dana"
 
 msgid "Maximum number of days in EPG"
 msgstr "Maksimalni broj dana u EPG"
 
-msgid "Maximum space used (MB)"
-msgstr "Maksimalno iskorišćen prostor (MB)"
+msgid "Log file quota"
+msgstr "Maksimalno iskorišćen prostor"
 
 msgid "Mayotte"
 msgstr "Mayotte"
@@ -13992,7 +13990,7 @@ msgstr "Samo u stanju pripravnosti"
 msgid "Only include recordings made during this period."
 msgstr "Uključi samo snimke napravljene u ovom razdoblju."
 
-msgid "Only log debug information of GStreamer category. * means all categories."
+msgid "Select the GStreamer categories to be logged."
 msgstr "Bilježite samo informacije o otklanjanju pogrešaka kategorije GStreamer. * znači sve kategorije."
 
 msgid "Only move the dish quickly after this hour."
@@ -19852,7 +19850,7 @@ msgstr "Postavite na 'Omogućeno' za dešifriranje redom raspoređenih šifriran
 msgid "Set to 'Yes' to enable sending the same TV commands for Deep Standby as for regular Standby."
 msgstr "Postavite na 'Da' da omogućite slanje istih TV naredbi za Duboki pripravni način kao i za redovni pripravni način."
 
-msgid "Set to yes for debugging the root cause of a spinner."
+msgid "When enabled, extra information will be added to the log file to try and explain the reason why the spinner is being displayed."
 msgstr "Postavite na da za otklanjanje grešaka osnovnog uzorka potenciometra."
 
 msgid "Set up network"
@@ -20223,7 +20221,7 @@ msgstr "Pokaži Uživo u MiniTV"
 msgid "Show Log"
 msgstr "Pokaži log"
 
-msgid "Show Log Manager in Extension Menu"
+msgid "Show Log Manager in Extensions"
 msgstr "Prikaži Log Upravitelja u Proširenom menu"
 
 msgid "Show M2k packages"
@@ -20413,7 +20411,7 @@ msgstr "Pokaži kolone"
 msgid "Show commit log information"
 msgstr "Pokaži info o evidenciji log"
 
-msgid "Show crash info on screen and write crash log for x times"
+msgid "Number of crashes to show and log"
 msgstr "Pokaži info o padu na zaslonu i piši evidenciju pada x puta"
 
 msgid "Show crypto icons"
@@ -23516,7 +23514,7 @@ msgstr "Ova usluga nije lokalna filmska datoteka."
 msgid "This service is protected by a parental control PIN!"
 msgstr "Ova je usluga zaštićena PIN-om za roditeljski nadzor!"
 
-msgid "This sets the prefix for each line in the debug log. The 'Boot time' is the number of seconds since your %s %s was last booted."
+msgid "Set the time prefix for each line in the log file. The 'Boot time' is the number of seconds since your %s %s was last booted."
 msgstr "Time se postavlja prefiks za svaki redak u zapisniku za otklanjanje pogrešaka. 'Vrijeme pokretanja' je broj sekundi od posljednjeg pokretanja %s %s."
 
 msgid "This setting allows the tuner configuration to be a duplication of another configured tuner."
@@ -24080,7 +24078,7 @@ msgstr "Pokušajte pronaći rabljene transpondere u kabelskoj mreži. Molim te �
 msgid "Try to find used transponders in terrestrial network.. please wait..."
 msgstr "Pokušajte pronaći rabljene transpondere u zemaljskoj mreži. Molim te čekaj..."
 
-msgid "Try to prevent reboots for software errors and maintain of the availability for the receiver."
+msgid "When enabled, try to prevent restarts for recoverable software errors so as to maintain the availability of the receiver."
 msgstr "Pokušajte spriječiti ponovno pokretanje softverskih pogrešaka i održavati dostupnost za tuner."
 
 msgid "Try to send repeated commands if not all commands were executed (e.g. TV wake up, but not switched to correct input)."

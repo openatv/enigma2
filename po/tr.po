@@ -1891,13 +1891,13 @@ msgstr "TV kumandasının alıcıyı kontrol etmek için kullanılmasını sağl
 msgid "Allows you to adjust how long the resolution information is displayed on screen."
 msgstr "Ekran üzerinde çözünürlük bilgisinin görüntülenme süresini ayarlamanıza olanak tanır."
 
-msgid "Allows you to enable the GStreamer debug log. They contain very detailed information of everything the GStreamer system does."
+msgid "When enabled, GStreamer debug log files will be created. GStreamer log files contain detailed information documenting most of the GStreamer actions and functions. These logs can assist the developers to find and fix issues in GStreamer."
 msgstr "GStreamer hata ayıklama günlüğünü etkinleştirmenizi sağlar. Bu günlükler, GStreamer sisteminin yaptığı her şey hakkında çok detaylı bilgiler içerir."
 
-msgid "Allows you to enable the GStreamer pipeline graphs. These are .dot files that describe the topology of your pipeline, along with the caps negotiated in each link."
+msgid "When enabled, GStreamer pipeline graph files will be created for software decoded media files. These are '.dot' files that describe the topology of the media playback pipeline, along with the capabilities negotiated in each link."
 msgstr "GStreamer ardışık düzen grafiklerini etkinleştirmenizi sağlar. Bunlar, her bağlantıda üzerinde anlaşmaya varılan büyük harflerle birlikte işlem hattınızın topolojisini açıklayan .dot dosyalarıdır."
 
-msgid "Allows you to enable the debug log. They contain very detailed information of everything the system does."
+msgid "When enabled, log files will be created. Log files contain detailed information documenting most of the system actions and functions. These logs can assist the developers to find and fix issues in the system."
 msgstr "Hata ayıklama günlüğünü etkinleştirmenizi sağlar. Bu günlükler, sistemin yaptığı her şey hakkında çok detaylı bilgiler içerir."
 
 msgid "Allows you to enable/disable displaying icons on the front panel."
@@ -1906,10 +1906,11 @@ msgstr "Ön panelde simgelerin görüntülenmesini etkinleştirmenizi/devre dı�
 msgid "Allows you to hide the extensions of known file types."
 msgstr "Bilinen dosya türlerinin uzantılarını gizlemenizi sağlar."
 
-msgid "Allows you to set the maximum size of the Debug log size (MB). When that size is reached, a new file will be created."
+#, fuzzy
+msgid "Select the maximum size of any single log file. Larger files are trimmed regularly by removing the oldest entries."
 msgstr "Hata ayıklama günlüğünün maksimum boyutunu (MB) ayarlamanıza olanak tanır. Bu boyuta ulaşıldığında yeni bir dosya oluşturulacaktır."
 
-msgid "Allows you to show/hide Log Manager in the Extension Menu screen (BLUE button)."
+msgid "When enabled, show the Log Manager option in the Extensions screen."
 msgstr "Uzantı Menüsü ekranında (MAVİ tuş) Günlük Yöneticisini göstermenizi/gizlemenizi sağlar."
 
 msgid "Allows you to show/hide OScam/CCcam in the Extension Menu screen (BLUE button)."
@@ -4062,7 +4063,7 @@ msgstr "Bu koleksiyon için varsayılan sıralamayı seçin. Geçici görünüm 
 msgid "Choose the fallback font."
 msgstr "Yedek yazı tipini seçin."
 
-msgid "Choose the location for crash and debug logs."
+msgid "Choose the location for crash and debug log files."
 msgstr "Kilitlenme ve hata ayıklama günlükleri için konum seçin."
 
 msgid "Choose the location where the EPG data will be stored when the %s %s is shut down. The location must be available at boot time."
@@ -5144,7 +5145,7 @@ msgstr "Bu %d dizinleri/dosyaları kopyalamak istiyor musunuz?"
 msgid "Copying files"
 msgstr "Dosyalar kopyalanıyor"
 
-msgid "Core dumps are helpful for developers in case of a FATAL SIGNAL crash in the C++ code. Typical core dump size is 110 MB so adjust maximum space used and choose proper location."
+msgid "When enabled, core dump files will be created. Core dumps are helpful for developers in case of a FATAL SIGNAL crash in the C++ code. Core dump files can be large so adjust the log space quota and select an appropriate log file location."
 msgstr "Çekirdek dökümleri, C++ kodunda bir FATAL SIGNAL çökmesi durumunda geliştiriciler için yararlıdır. Tipik çekirdek dökümü boyutu 110 MB'dir, bu nedenle kullanılan maksimum alanı ayarlayın ve uygun konumu seçin."
 
 #
@@ -5920,7 +5921,7 @@ msgstr "Hata Ayıklama %d/%d"
 msgid "Debug Information"
 msgstr "Hata Ayıklama Bilgisi"
 
-msgid "Debug Log Content"
+msgid "Debug Log Files"
 msgstr "Hata Ayıklama Günlüğü İçeriği"
 
 msgid "Debug Log Information"
@@ -5932,8 +5933,8 @@ msgstr "Hata Ayıklama Günlüğü Bilgi İşlemleri"
 msgid "Debug Logs"
 msgstr "Hata Ayıklama Günlükleri"
 
-msgid "Debug log time format *"
-msgstr "Hata ayıklama günlüğü zaman formatı *"
+msgid "Debug log time format"
+msgstr "Hata ayıklama günlüğü zaman formatı"
 
 msgid "Decoder start delay"
 msgstr "Kod çözücü başlatma gecikmesi"
@@ -6422,7 +6423,7 @@ msgstr "DVB-T için yedek uzak alıcının hedefi"
 msgid "Destination of fallback remote receiver."
 msgstr "Yedek uzak alıcının konumu."
 
-msgid "Detail of GStreamer log."
+msgid "Select the level of detail to be added to the GStreamer log files."
 msgstr "GStreamer günlüğünün detayı."
 
 msgid "Details"
@@ -7517,11 +7518,11 @@ msgstr "Odak Animasyonunu Etkinleştir"
 msgid "Enable FreeSat EPG"
 msgstr "Freesat EPG etkinleştir"
 
-msgid "Enable GStreamer debug log *"
-msgstr "GStreamer hata ayıklama günlüğünü etkinleştir *"
+msgid "Enable GStreamer debug log"
+msgstr "GStreamer hata ayıklama günlüğünü etkinleştir"
 
-msgid "Enable GStreamer pipeline graphs *"
-msgstr "GStreamer ardışık düzen grafiklerini etkinleştir *"
+msgid "Enable GStreamer pipeline graphs"
+msgstr "GStreamer ardışık düzen grafiklerini etkinleştir"
 
 msgid "Enable IceTV"
 msgstr "IceTV'yi etkinleştir"
@@ -7622,8 +7623,8 @@ msgstr "Video dosyaları için bölüm desteğini etkinleştir"
 msgid "Enable command line function"
 msgstr "Komut satırı işlevini etkinleştir"
 
-msgid "Enable core dumps *"
-msgstr "Çekirdek dökümlerini etkinleştir *"
+msgid "Enable core dumps"
+msgstr "Çekirdek dökümlerini etkinleştir"
 
 msgid "Enable cut file support for audio files"
 msgstr "Ses dosyaları için kesim dosyası desteğini etkinleştir"
@@ -7639,9 +7640,6 @@ msgstr "*.ts uzantısına sahip olmayan dosyalar (örneğin mp4) için kesim dos
 
 msgid "Enable debug log"
 msgstr "Hata ayıklama günlüğünü etkinleştir"
-
-msgid "Enable debug log *"
-msgstr "Hata ayıklama günlüğünü etkinleştir *"
 
 msgid "Enable digital downmix"
 msgstr "Dijital downmix'i etkinleştir"
@@ -7704,64 +7702,64 @@ msgstr "Teletext önbelleğini etkinleştir"
 msgid "Enable the advanced HDMI-CEC setting options."
 msgstr "Gelişmiş HDMI-CEC ayar seçeneklerini etkinleştirin."
 
-msgid "Enable this option to add MultiBoot information detected during system boot to the debug log file."
+msgid "When enabled, MultiBoot information detected during system boot will be added to the debug log file."
 msgstr "Sistem önyüklemesi sırasında algılanan Çoklu Önyükleme bilgilerini hata ayıklama günlük dosyasına eklemek için bu seçeneği etkinleştirin."
 
-msgid "Enable this option to add action map / remote control mapping data to the debug log file."
+msgid "When enabled, action map data will be added to the debug log file."
 msgstr "Hata ayıklama günlük dosyasına eylem haritası / uzaktan kumanda eşleme verileri eklemek için bu seçeneği etkinleştirin."
 
-msgid "Enable this option to add bouquet database information to the debug log file."
+msgid "When enabled, bouquet database information will be added to the debug log file."
 msgstr "Hata ayıklama günlüğü dosyasına buket veri tabanı bilgilerini eklemek için bu seçeneği etkinleştirin."
 
-msgid "Enable this option to add detailed DAB+ receiver, packet, MOT and SPI information to the debug log file."
+msgid "When enabled, detailed DAB+ receiver, packet, MOT and SPI information will be added to the debug log file."
 msgstr "Hata ayıklama günlüğü dosyasına ayrıntılı DAB+ alıcı, paket, MOT ve SPI bilgilerini eklemek için bu seçeneği etkinleştirin."
 
-msgid "Enable this option to add extra DVB details to the debug log file."
+msgid "When enabled, extra DVB details will be added to the debug log file."
 msgstr "Hata ayıklama günlüğü dosyasına ek DVB ayrıntıları eklemek için bu seçeneği etkinleştirin."
 
-msgid "Enable this option to add extra DVB scan data to the debug log file."
+msgid "When enabled, extra DVB scan data will be added to the debug log file."
 msgstr "Hata ayıklama günlük dosyasına ekstra DVB tarama verileri eklemek için bu seçeneği etkinleştirin."
 
-msgid "Enable this option to add extra DVB time sync data to the debug log file."
+msgid "When enabled, extra DVB time sync data will be added to the debug log file."
 msgstr "Hata ayıklama günlüğü dosyasına ek DVB zaman senkronizasyon verileri eklemek için bu seçeneği etkinleştirin."
 
-msgid "Enable this option to add extra EPG data to the debug log file."
+msgid "When enabled, extra EPG data will be added to the debug log file."
 msgstr "Hata ayıklama günlük dosyasına ekstra EPG verileri eklemek için bu seçeneği etkinleştirin."
 
-msgid "Enable this option to add extra teletext details to the debug log file."
+msgid "When enabled, extra teletext details will be added to the debug log file."
 msgstr "Hata ayıklama günlüğü dosyasına ek teletext ayrıntıları eklemek için bu seçeneği etkinleştirin."
 
-msgid "Enable this option to add international language and country load information detected during system boot to the debug log file."
+msgid "When enabled, international language and country information detected during system boot will be added to the debug log file."
 msgstr "Sistem önyüklemesi sırasında algılanan uluslararası dil ve ülke yükleme bilgilerini hata ayıklama günlük dosyasına eklemek için bu seçeneği etkinleştirin."
 
-msgid "Enable this option to add keyboard key map data to the debug log file."
+msgid "When enabled, available keyboard key map file details will be added to the debug log file."
 msgstr "Hata ayıklama günlük dosyasına klavye tuş haritası verilerini eklemek için bu seçeneği etkinleştirin."
 
-msgid "Enable this option to add network information to the debug log file."
+msgid "When enabled, network information will be added to the debug log file."
 msgstr "Ağ bilgilerini hata ayıklama günlük dosyasına eklemek için bu seçeneği etkinleştirin."
 
-msgid "Enable this option to add opkg output data to the debug log file."
+msgid "When enabled, opkg package manager output data will be added to the debug log file."
 msgstr "Hata ayıklama günlük dosyasına opkg çıktı verileri eklemek için bu seçeneği etkinleştirin."
 
-msgid "Enable this option to add remote control data to the debug log file."
+msgid "When enabled, remote control definition and mapping data will be added to the debug log file."
 msgstr "Hata ayıklama günlük dosyasına uzaktan kontrol verileri eklemek için bu seçeneği etkinleştirin."
 
-msgid "Enable this option to add screen names and resolution data to the debug log file."
+msgid "When enabled, screen names and resolution data will be added to the debug log file."
 msgstr "Hata ayıklama günlük dosyasına ekran adları ve çözünürlük verileri eklemek için bu seçeneği etkinleştirin."
 
-msgid "Enable this option to add seek/time shift debugging data to the debug log file."
+msgid "When enabled, seek/time shift debugging data will be added to the debug log file."
 msgstr "Hata ayıklama günlüğü dosyasına arama/zaman kaydırma hata ayıklama verilerini eklemek için bu seçeneği etkinleştirin."
 
-msgid "Enable this option to add storage device information detected during system boot and hot plug events to the debug log file."
+msgid "When enabled, storage device information detected during system boot and hot plug events will be added to the debug log file."
 msgstr "Sistem önyükleme ve çalışırken takma olayları sırasında algılanan depolama aygıtı bilgilerini hata ayıklama günlük dosyasına eklemek için bu seçeneği etkinleştirin."
 
-msgid "Enable this option to add text encoding information to the debug log file."
+msgid "When enabled, text encoding information will be added to the debug log file."
 msgstr "Hata ayıklama günlüğü dosyasına metin kodlama bilgilerini eklemek için bu seçeneği etkinleştirin."
 
-msgid "Enable this option to add timer debugging data to the debug log file."
+msgid "When enabled, timer debugging data will be added to the debug log file."
 msgstr "Zamanlayıcı hata ayıklama verilerini hata ayıklama günlük dosyasına eklemek için bu seçeneği etkinleştirin."
 
-msgid "Enable this option to add verbose SEC/DiSEqC debug data to the debug log file."
+msgid "When enabled, SEC/DiSEqC debug data will be added to the debug log file."
 msgstr "Hata ayıklama günlüğü dosyasına ayrıntılı SEC/DiSEqC hata ayıklama verileri eklemek için bu seçeneği etkinleştirin."
 
 msgid "Enable this option to show all the available Information screens in the Information menu item list."
@@ -9562,11 +9560,11 @@ msgstr "YEŞİL tuş"
 msgid "GREEN (Long press)"
 msgstr "YEŞİL uzun"
 
-msgid "GStreamer debug log category *"
-msgstr "GStreamer hata ayıklama günlüğü kategorisi *"
+msgid "GStreamer debug log category"
+msgstr "GStreamer hata ayıklama günlüğü kategorisi"
 
-msgid "GStreamer debug log level *"
-msgstr "GStreamer hata ayıklama günlüğü düzeyi *"
+msgid "GStreamer debug log level"
+msgstr "GStreamer hata ayıklama günlüğü düzeyi"
 
 msgid "GUI Skin"
 msgstr "Kullanıcı Arayüzü"
@@ -10485,10 +10483,10 @@ msgstr "Atıl Zaman: "
 msgid "Ido"
 msgstr "Ido Dili"
 
-msgid "If 'never', will force restart despite that after 100 crashes."
+msgid "Select the number of crashes for which a recovery will be attempted before a GUI restart is forced. If 'Never' is selected a GUI restart will be forced after 100 crashes."
 msgstr "'Asla' seçeneği seçilirse, 100 çökmeden sonra bile yeniden başlatmaya zorlanacaktır."
 
-msgid "If 'never', will write crash log despite that for the first crash."
+msgid "Select the number of Python crashes that will show the crash screen and write a crash log. Later crashes are hidden until the restart limit has been reached. If 'Never' is selected the first crash will still be logged."
 msgstr "'Asla' seçeneği işaretlenirse, ilk çökme için bile çökme günlüğü yazılacaktır."
 
 msgid "If EPG available"
@@ -10518,7 +10516,7 @@ msgstr "Etkinleştirildiğinde zamanlayıcı tarafından tetiklenen Derin Beklem
 msgid "If enabled, the new GStreamer playback engine will be used."
 msgstr "Etkinleştirildiğinde yeni GStreamer oynatma motoru kullanılacaktır."
 
-msgid "If logs are using the set maximum space used the eldest will be deleted."
+msgid "When the sum of the log file sizes exceeds the selected quota the oldest log files will be deleted until the quota limit is restored."
 msgstr "Günlük dosyaları belirlenen maksimum alan kullanımını aşıyorsa, en eski olan silinecektir."
 
 msgid "If the Deep Standby workaround is enabled wait until the system time is synchronized. Depending on the requirement the device wake up will continuing after a maximum of 2 minutes."
@@ -10710,8 +10708,8 @@ msgstr "EIT'yi http akışına dahil et"
 msgid "Include EPG data"
 msgstr "EPG verilerini dahil et"
 
-msgid "Include MultiBoot data *"
-msgstr "Çoklu Önyükleme verilerini dahil et *"
+msgid "Include MultiBoot data"
+msgstr "Çoklu Önyükleme verilerini dahil et"
 
 msgid "Include SDT and BAT in http streams"
 msgstr "SDT ve BAT'ı http akışlarına dahil et"
@@ -10725,10 +10723,10 @@ msgstr "Eylem haritası verilerini dahil et"
 msgid "Include bouquet DB data"
 msgstr "Buket DB verilerini dahil et"
 
-msgid "Include international data *"
-msgstr "Uluslararası verileri dahil et *"
+msgid "Include international data"
+msgstr "Uluslararası verileri dahil et"
 
-msgid "Include keyboard data"
+msgid "Include keyboard key map data"
 msgstr "Klavye verilerini dahil et"
 
 msgid "Include network data"
@@ -11720,8 +11718,8 @@ msgstr "DAB+ USB taramasını 'dab.xml' dosyasında bu bölge için tanımlanan 
 msgid "Limit character set for recording filenames"
 msgstr "Kayıt dosya isimleri için karakter sayısını sınırla"
 
-msgid "Limit debug log size (MB)"
-msgstr "Hata ayıklama günlük boyutunu sınırla (MB)"
+msgid "Log file size limit"
+msgstr "Hata ayıklama günlük boyutunu sınırla"
 
 #
 msgid "Limit east"
@@ -11989,10 +11987,10 @@ msgstr "Logo"
 msgid "Logs Settings"
 msgstr "Günlük Ayarları"
 
-msgid "Logs location"
+msgid "Log file location"
 msgstr "Günlükler konumu"
 
-msgid "Logs older then the set no of days will be deleted."
+msgid "Log files older than the retention period will be deleted."
 msgstr "Belirtilen gün sayısından daha eski günlükler silinecektir."
 
 msgid "Long <</>>"
@@ -12344,14 +12342,14 @@ msgstr "Maksimum CPU frekansı"
 msgid "Maximum minutes to jump %d!"
 msgstr "%d atlamak için maksimum dakika!"
 
-msgid "Maximum no of days"
+msgid "Log file retention"
 msgstr "Maksimum gün sayısı"
 
 msgid "Maximum number of days in EPG"
 msgstr "EPG için maksimum gün sayısı"
 
-msgid "Maximum space used (MB)"
-msgstr "Kullanılan maksimum alan (MB)"
+msgid "Log file quota"
+msgstr "Kullanılan maksimum alan"
 
 msgid "Mayotte"
 msgstr "Mayotte"
@@ -14452,7 +14450,7 @@ msgstr "Yalnızca Bekleme modunda"
 msgid "Only include recordings made during this period."
 msgstr "Yalnızca bu dönemde yapılmış kayıtları dahil edin."
 
-msgid "Only log debug information of GStreamer category. * means all categories."
+msgid "Select the GStreamer categories to be logged."
 msgstr "Yalnızca GStreamer kategorisinin hata ayıklama bilgilerini günlüğe kaydedin. * tüm kategorileri ifade eder."
 
 msgid "Only move the dish quickly after this hour."
@@ -20500,7 +20498,7 @@ msgstr "Bekleme modunda sıraya alınmış şifrelenmiş kayıtların şifresini
 msgid "Set to 'Yes' to enable sending the same TV commands for Deep Standby as for regular Standby."
 msgstr "Derin Bekleme modunda da normal Bekleme modundakiyle aynı TV komutlarının gönderilmesini sağlamak için 'Evet' olarak ayarlayın."
 
-msgid "Set to yes for debugging the root cause of a spinner."
+msgid "When enabled, extra information will be added to the log file to try and explain the reason why the spinner is being displayed."
 msgstr "Spinner simgesinin temel nedenini hata ayıklamak için \"evet\" olarak ayarlayın."
 
 msgid "Set up network"
@@ -20882,7 +20880,7 @@ msgstr "MiniTV'de Canlı Yayınları Göster"
 msgid "Show Log"
 msgstr "Günlüğü göster"
 
-msgid "Show Log Manager in Extension Menu"
+msgid "Show Log Manager in Extensions"
 msgstr "Uzantı Menüsünde Günlük Yöneticisini Göster"
 
 msgid "Show M2k packages"
@@ -21076,7 +21074,7 @@ msgstr "Sütunları göster"
 msgid "Show commit log information"
 msgstr "Taahhüt günlüğü bilgilerini göster"
 
-msgid "Show crash info on screen and write crash log for x times"
+msgid "Number of crashes to show and log"
 msgstr "Ekran üzerinde çökme bilgilerini göster ve çökme günlüğünü x defa yaz"
 
 msgid "Show crypto icons"
@@ -24274,7 +24272,7 @@ msgstr "Bu hizmet, yerel bir film dosyası değildir."
 msgid "This service is protected by a parental control PIN!"
 msgstr "Bu kanal ebeveyn kontrolü PIN kodu ile korunmaktadır!"
 
-msgid "This sets the prefix for each line in the debug log. The 'Boot time' is the number of seconds since your %s %s was last booted."
+msgid "Set the time prefix for each line in the log file. The 'Boot time' is the number of seconds since your %s %s was last booted."
 msgstr "Bu hata ayıklama günlüğündeki her satırın önekini ayarlar. 'Önyükleme süresi', %s %s cihazınızın en son başlatılmasından bu yana geçen saniye sayısıdır."
 
 msgid "This setting allows the tuner configuration to be a duplication of another configured tuner."
@@ -24864,7 +24862,7 @@ msgstr "Kullanılan aktarıcılar kablolu yayınlarda aranıyor.. lütfen bekley
 msgid "Try to find used transponders in terrestrial network.. please wait..."
 msgstr "Kullanılan aktarıcılar karasal yayınlarda aranıyor.. lütfen bekleyin..."
 
-msgid "Try to prevent reboots for software errors and maintain of the availability for the receiver."
+msgid "When enabled, try to prevent restarts for recoverable software errors so as to maintain the availability of the receiver."
 msgstr "Yazılım hataları için yeniden başlatmaları önlemeye çalışın ve alıcı için kullanılabilirliği koruyun."
 
 msgid "Try to send repeated commands if not all commands were executed (e.g. TV wake up, but not switched to correct input)."

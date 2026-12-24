@@ -1842,13 +1842,13 @@ msgstr "允许使用电视遥控器控制接收机。"
 msgid "Allows you to adjust how long the resolution information is displayed on screen."
 msgstr "允许您调整屏幕上显示分辨率信息的时间量。"
 
-msgid "Allows you to enable the GStreamer debug log. They contain very detailed information of everything the GStreamer system does."
+msgid "When enabled, GStreamer debug log files will be created. GStreamer log files contain detailed information documenting most of the GStreamer actions and functions. These logs can assist the developers to find and fix issues in GStreamer."
 msgstr "允许您启用 GStreamer 调试日志。 它们包含 GStreamer 系统所做的一切非常详细的信息。"
 
-msgid "Allows you to enable the GStreamer pipeline graphs. These are .dot files that describe the topology of your pipeline, along with the caps negotiated in each link."
+msgid "When enabled, GStreamer pipeline graph files will be created for software decoded media files. These are '.dot' files that describe the topology of the media playback pipeline, along with the capabilities negotiated in each link."
 msgstr "允许您启用 GStreamer 管道图。 这些是描述管道拓扑的 .dot 文件，以及每个链接中协商的上限。"
 
-msgid "Allows you to enable the debug log. They contain very detailed information of everything the system does."
+msgid "When enabled, log files will be created. Log files contain detailed information documenting most of the system actions and functions. These logs can assist the developers to find and fix issues in the system."
 msgstr "允许您启用调试日志。它们包含系统所做的一切非常详细的的信息。"
 
 msgid "Allows you to enable/disable displaying icons on the front panel."
@@ -1857,10 +1857,11 @@ msgstr "允许您在前端面板上启用/禁用图标显示。"
 msgid "Allows you to hide the extensions of known file types."
 msgstr "允许您隐藏已知文件类型的扩展名。"
 
-msgid "Allows you to set the maximum size of the Debug log size (MB). When that size is reached, a new file will be created."
+#, fuzzy
+msgid "Select the maximum size of any single log file. Larger files are trimmed regularly by removing the oldest entries."
 msgstr "允许您设置调试日志最大尺寸 （MB） 。当容量达到时，将创建一个新的文件。"
 
-msgid "Allows you to show/hide Log Manager in the Extension Menu screen (BLUE button)."
+msgid "When enabled, show the Log Manager option in the Extensions screen."
 msgstr "允许您在扩展菜单屏幕中显示/隐藏日志管理器（蓝键）。"
 
 msgid "Allows you to show/hide OScam/CCcam in the Extension Menu screen (BLUE button)."
@@ -3940,7 +3941,7 @@ msgstr "选择此合集的默认排序方式。临时视图菜单可将其覆盖
 msgid "Choose the fallback font."
 msgstr "选择备用字体。"
 
-msgid "Choose the location for crash and debug logs."
+msgid "Choose the location for crash and debug log files."
 msgstr "选择崩溃和调试日志的位置。"
 
 msgid "Choose the location where the EPG data will be stored when the %s %s is shut down. The location must be available at boot time."
@@ -4993,7 +4994,7 @@ msgstr "复制这 %d 个目录/文件？"
 msgid "Copying files"
 msgstr "正在复制文件"
 
-msgid "Core dumps are helpful for developers in case of a FATAL SIGNAL crash in the C++ code. Typical core dump size is 110 MB so adjust maximum space used and choose proper location."
+msgid "When enabled, core dump files will be created. Core dumps are helpful for developers in case of a FATAL SIGNAL crash in the C++ code. Core dump files can be large so adjust the log space quota and select an appropriate log file location."
 msgstr "在 C++ 代码中发生致命信号崩溃时，核心转储对开发人员很有帮助。 典型的核心转储大小为 110 MB，因此请调整使用的最大空间并选择适当的位置。"
 
 msgid "Cornish"
@@ -5746,7 +5747,7 @@ msgstr "调试 %d/%d"
 msgid "Debug Information"
 msgstr "调试信息"
 
-msgid "Debug Log Content"
+msgid "Debug Log Files"
 msgstr "调试日志内容"
 
 msgid "Debug Log Information"
@@ -5758,8 +5759,8 @@ msgstr "调试日志信息操作"
 msgid "Debug Logs"
 msgstr "调试日志"
 
-msgid "Debug log time format *"
-msgstr "调试日志时间格式 *"
+msgid "Debug log time format"
+msgstr "调试日志时间格式"
 
 msgid "Decoder start delay"
 msgstr "解码器启动延迟"
@@ -6231,7 +6232,7 @@ msgstr "DVB-T 备用远程接收机的目的地"
 msgid "Destination of fallback remote receiver."
 msgstr "备用远程接收机的目标地址。"
 
-msgid "Detail of GStreamer log."
+msgid "Select the level of detail to be added to the GStreamer log files."
 msgstr "GStreamer 日志的详细信息。"
 
 msgid "Details"
@@ -7274,11 +7275,11 @@ msgstr "启用焦点动画"
 msgid "Enable FreeSat EPG"
 msgstr "启用 Freesat EPG"
 
-msgid "Enable GStreamer debug log *"
-msgstr "启用 GStreamer 调试日志 *"
+msgid "Enable GStreamer debug log"
+msgstr "启用 GStreamer 调试日志"
 
-msgid "Enable GStreamer pipeline graphs *"
-msgstr "启用 GStreamer 管道图 *"
+msgid "Enable GStreamer pipeline graphs"
+msgstr "启用 GStreamer 管道图"
 
 msgid "Enable IceTV"
 msgstr "启用 IceTV"
@@ -7377,8 +7378,8 @@ msgstr "启用视频文件章节支持"
 msgid "Enable command line function"
 msgstr "启用命令行功能"
 
-msgid "Enable core dumps *"
-msgstr "启用核心转储*"
+msgid "Enable core dumps"
+msgstr "启用核心转储"
 
 msgid "Enable cut file support for audio files"
 msgstr "启用音频文件的剪切文件支持"
@@ -7394,9 +7395,6 @@ msgstr "启用对非 *.ts 文件的剪切文件支持，例如mp4。"
 
 msgid "Enable debug log"
 msgstr "启用调试日志"
-
-msgid "Enable debug log *"
-msgstr "启用调试日志 *"
 
 msgid "Enable digital downmix"
 msgstr "启用数字缩混"
@@ -7458,64 +7456,64 @@ msgstr "启用图文电视缓存"
 msgid "Enable the advanced HDMI-CEC setting options."
 msgstr "启用高级 HDMI-CEC 设置选项。"
 
-msgid "Enable this option to add MultiBoot information detected during system boot to the debug log file."
+msgid "When enabled, MultiBoot information detected during system boot will be added to the debug log file."
 msgstr "启用此选项可将系统启动期间检测到的多系统启动信息添加到调试日志文件中。"
 
-msgid "Enable this option to add action map / remote control mapping data to the debug log file."
+msgid "When enabled, action map data will be added to the debug log file."
 msgstr "启用此选项可将操作映射/远程控制映射数据添加到调试日志文件。"
 
-msgid "Enable this option to add bouquet database information to the debug log file."
+msgid "When enabled, bouquet database information will be added to the debug log file."
 msgstr "启用此选项，可将频道分组数据库信息添加到调试日志文件中。"
 
-msgid "Enable this option to add detailed DAB+ receiver, packet, MOT and SPI information to the debug log file."
+msgid "When enabled, detailed DAB+ receiver, packet, MOT and SPI information will be added to the debug log file."
 msgstr "启用此选项可将详细的DAB+接收器、数据包、MOT和SPI信息添加到调试日志文件中。"
 
-msgid "Enable this option to add extra DVB details to the debug log file."
+msgid "When enabled, extra DVB details will be added to the debug log file."
 msgstr "启用此选项可将额外的 DVB 详细信息添加到调试日志文件中。"
 
-msgid "Enable this option to add extra DVB scan data to the debug log file."
+msgid "When enabled, extra DVB scan data will be added to the debug log file."
 msgstr "启用此选项可将额外的 DVB 扫描数据添加到调试日志文件。"
 
-msgid "Enable this option to add extra DVB time sync data to the debug log file."
+msgid "When enabled, extra DVB time sync data will be added to the debug log file."
 msgstr "启用此选项可将额外的 DVB 时间同步数据添加到调试日志文件。"
 
-msgid "Enable this option to add extra EPG data to the debug log file."
+msgid "When enabled, extra EPG data will be added to the debug log file."
 msgstr "启用此选项可将额外的 EPG 数据添加到调试日志文件。"
 
-msgid "Enable this option to add extra teletext details to the debug log file."
+msgid "When enabled, extra teletext details will be added to the debug log file."
 msgstr "启用此选项可将额外的图文电视详细信息添加到调试日志文件中。"
 
-msgid "Enable this option to add international language and country load information detected during system boot to the debug log file."
+msgid "When enabled, international language and country information detected during system boot will be added to the debug log file."
 msgstr "启用此选项可将系统引导期间检测到的国际语言和国家/地区负载信息添加到调试日志文件。"
 
-msgid "Enable this option to add keyboard key map data to the debug log file."
+msgid "When enabled, available keyboard key map file details will be added to the debug log file."
 msgstr "启用此选项可将键盘键映射数据添加到调试日志文件中。"
 
-msgid "Enable this option to add network information to the debug log file."
+msgid "When enabled, network information will be added to the debug log file."
 msgstr "启用此选项可将网络信息添加到调试日志文件中。"
 
-msgid "Enable this option to add opkg output data to the debug log file."
+msgid "When enabled, opkg package manager output data will be added to the debug log file."
 msgstr "启用此选项可将 opkg 输出数据添加到调试日志文件。"
 
-msgid "Enable this option to add remote control data to the debug log file."
+msgid "When enabled, remote control definition and mapping data will be added to the debug log file."
 msgstr "启用此选项可将远程控制数据添加到调试日志文件中。"
 
-msgid "Enable this option to add screen names and resolution data to the debug log file."
+msgid "When enabled, screen names and resolution data will be added to the debug log file."
 msgstr "启用此选项可将屏幕名称和分辨率数据添加到调试日志文件中。"
 
-msgid "Enable this option to add seek/time shift debugging data to the debug log file."
+msgid "When enabled, seek/time shift debugging data will be added to the debug log file."
 msgstr "启用此选项，可将跳转/时移调试数据添加到调试日志文件中。"
 
-msgid "Enable this option to add storage device information detected during system boot and hot plug events to the debug log file."
+msgid "When enabled, storage device information detected during system boot and hot plug events will be added to the debug log file."
 msgstr "启用此选项，可将系统启动期间检测到的存储设备信息以及热插拔事件添加到调试日志文件中。"
 
-msgid "Enable this option to add text encoding information to the debug log file."
+msgid "When enabled, text encoding information will be added to the debug log file."
 msgstr "启用此选项可将文本编码信息添加到调试日志文件中。"
 
-msgid "Enable this option to add timer debugging data to the debug log file."
+msgid "When enabled, timer debugging data will be added to the debug log file."
 msgstr "启用此选项可将定时器调试数据添加到调试日志文件。"
 
-msgid "Enable this option to add verbose SEC/DiSEqC debug data to the debug log file."
+msgid "When enabled, SEC/DiSEqC debug data will be added to the debug log file."
 msgstr "启用此选项可将详细的SEC/DiSEqC调试数据添加到调试日志文件中。"
 
 msgid "Enable this option to show all the available Information screens in the Information menu item list."
@@ -9253,11 +9251,11 @@ msgstr "绿键"
 msgid "GREEN (Long press)"
 msgstr "长按绿键"
 
-msgid "GStreamer debug log category *"
-msgstr "GStreamer 调试日志类别 *"
+msgid "GStreamer debug log category"
+msgstr "GStreamer 调试日志类别"
 
-msgid "GStreamer debug log level *"
-msgstr "GStreamer 调试日志级别*"
+msgid "GStreamer debug log level"
+msgstr "GStreamer 调试日志级别"
 
 msgid "GUI Skin"
 msgstr "图形界面皮肤"
@@ -10141,10 +10139,10 @@ msgstr "空闲时间："
 msgid "Ido"
 msgstr "消失了"
 
-msgid "If 'never', will force restart despite that after 100 crashes."
+msgid "Select the number of crashes for which a recovery will be attempted before a GUI restart is forced. If 'Never' is selected a GUI restart will be forced after 100 crashes."
 msgstr "如为 '从不'，将在100次崩溃后强行重启。"
 
-msgid "If 'never', will write crash log despite that for the first crash."
+msgid "Select the number of Python crashes that will show the crash screen and write a crash log. Later crashes are hidden until the restart limit has been reached. If 'Never' is selected the first crash will still be logged."
 msgstr "如为 '从不'，将写入崩溃日志，尽管是第一次崩溃。"
 
 msgid "If EPG available"
@@ -10174,7 +10172,7 @@ msgstr "如果启用，则使用时间窗口检测定时器从深度待机中唤
 msgid "If enabled, the new GStreamer playback engine will be used."
 msgstr "如果启用，将使用新的 GStreamer 播放引擎。"
 
-msgid "If logs are using the set maximum space used the eldest will be deleted."
+msgid "When the sum of the log file sizes exceeds the selected quota the oldest log files will be deleted until the quota limit is restored."
 msgstr "当所有日志达到最大空间时，最旧的将被删除。"
 
 msgid "If the Deep Standby workaround is enabled wait until the system time is synchronized. Depending on the requirement the device wake up will continuing after a maximum of 2 minutes."
@@ -10362,8 +10360,8 @@ msgstr "http 串流中包含 EIT（事件信息表）"
 msgid "Include EPG data"
 msgstr "包含 EPG 数据"
 
-msgid "Include MultiBoot data *"
-msgstr "包括多系统启动数据*"
+msgid "Include MultiBoot data"
+msgstr "包括多系统启动数据"
 
 msgid "Include SDT and BAT in http streams"
 msgstr "http 串流中包含 SDT，BAT数据"
@@ -10377,10 +10375,10 @@ msgstr "包含动作映射数据"
 msgid "Include bouquet DB data"
 msgstr "包含频道分组数据库数据"
 
-msgid "Include international data *"
-msgstr "包括国际数据*"
+msgid "Include international data"
+msgstr "包括国际数据"
 
-msgid "Include keyboard data"
+msgid "Include keyboard key map data"
 msgstr "包含键盘数据"
 
 msgid "Include network data"
@@ -11329,8 +11327,8 @@ msgstr "将DAB+ USB扫描限制在'dab.xml'文件中为此区域定义的频率�
 msgid "Limit character set for recording filenames"
 msgstr "限制录制文件名称的字符集"
 
-msgid "Limit debug log size (MB)"
-msgstr "限制调试日志大小 （MB）"
+msgid "Log file size limit"
+msgstr "限制调试日志大小"
 
 msgid "Limit east"
 msgstr "东极限位置"
@@ -11584,10 +11582,10 @@ msgstr "Logo"
 msgid "Logs Settings"
 msgstr "日志设置"
 
-msgid "Logs location"
+msgid "Log file location"
 msgstr "日志位置"
 
-msgid "Logs older then the set no of days will be deleted."
+msgid "Log files older than the retention period will be deleted."
 msgstr "比指定的天数早的日志将被删除。"
 
 msgid "Long <</>>"
@@ -11925,14 +11923,14 @@ msgstr "CPU 最高频率"
 msgid "Maximum minutes to jump %d!"
 msgstr "跳转 %d 的最大分钟数！"
 
-msgid "Maximum no of days"
+msgid "Log file retention"
 msgstr "最长天数"
 
 msgid "Maximum number of days in EPG"
 msgstr "EPG 最大天数"
 
-msgid "Maximum space used (MB)"
-msgstr "使用的最大空间（MB）"
+msgid "Log file quota"
+msgstr "使用的最大空间"
 
 msgid "Mayotte"
 msgstr "马约特岛"
@@ -13940,7 +13938,7 @@ msgstr "只在待机"
 msgid "Only include recordings made during this period."
 msgstr "仅包含此期间内制作的录制内容。"
 
-msgid "Only log debug information of GStreamer category. * means all categories."
+msgid "Select the GStreamer categories to be logged."
 msgstr "仅记录 GStreamer 类别的调试信息。 * 表示所有类别。"
 
 msgid "Only move the dish quickly after this hour."
@@ -19788,7 +19786,7 @@ msgstr "设为'启用'，可在待机模式下对已排队的加扰内容执行�
 msgid "Set to 'Yes' to enable sending the same TV commands for Deep Standby as for regular Standby."
 msgstr "如果设置为“是”，那么对于深度待机事件，将向电视发送相同的命令，就像在常规待机事件期间发送的一样。"
 
-msgid "Set to yes for debugging the root cause of a spinner."
+msgid "When enabled, extra information will be added to the log file to try and explain the reason why the spinner is being displayed."
 msgstr "设置为“是”， 以调试出现旋转器的根本原因。"
 
 msgid "Set up network"
@@ -20159,7 +20157,7 @@ msgstr "在小窗电视中显示直播"
 msgid "Show Log"
 msgstr "显示日志"
 
-msgid "Show Log Manager in Extension Menu"
+msgid "Show Log Manager in Extensions"
 msgstr "在扩展菜单中显示日志管理器"
 
 msgid "Show M2k packages"
@@ -20349,7 +20347,7 @@ msgstr "显示列"
 msgid "Show commit log information"
 msgstr "显示提交日志信息"
 
-msgid "Show crash info on screen and write crash log for x times"
+msgid "Number of crashes to show and log"
 msgstr "在屏幕上显示崩溃信息并写入崩溃日志 x 次"
 
 msgid "Show crypto icons"
@@ -23447,7 +23445,7 @@ msgstr "该节目不是本地影片文件。"
 msgid "This service is protected by a parental control PIN!"
 msgstr "此频道由家长控制密码保护！"
 
-msgid "This sets the prefix for each line in the debug log. The 'Boot time' is the number of seconds since your %s %s was last booted."
+msgid "Set the time prefix for each line in the log file. The 'Boot time' is the number of seconds since your %s %s was last booted."
 msgstr "这将为调试日志中的每一行设置前缀。“启动时间”是自上次启动 %s%s 以来的秒数。"
 
 msgid "This setting allows the tuner configuration to be a duplication of another configured tuner."
@@ -24011,7 +24009,7 @@ msgstr "尝试查找有线网络中使用的转发器。请稍等..."
 msgid "Try to find used transponders in terrestrial network.. please wait..."
 msgstr "尝试查找地面波网络中使用的转发器。请稍等..."
 
-msgid "Try to prevent reboots for software errors and maintain of the availability for the receiver."
+msgid "When enabled, try to prevent restarts for recoverable software errors so as to maintain the availability of the receiver."
 msgstr "软件错误尽量防止重新启动并保持接收机的可用性。"
 
 msgid "Try to send repeated commands if not all commands were executed (e.g. TV wake up, but not switched to correct input)."

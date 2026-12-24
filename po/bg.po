@@ -1834,13 +1834,13 @@ msgstr "Позволява дистанционното на телевизор�
 msgid "Allows you to adjust how long the resolution information is displayed on screen."
 msgstr "Позволява ви да регулирате времето, когато информацията за разделителната способност се показва на екрана."
 
-msgid "Allows you to enable the GStreamer debug log. They contain very detailed information of everything the GStreamer system does."
+msgid "When enabled, GStreamer debug log files will be created. GStreamer log files contain detailed information documenting most of the GStreamer actions and functions. These logs can assist the developers to find and fix issues in GStreamer."
 msgstr "Позволява ви да активирате дневника за отстраняване на грешки на GStreamer. Те съдържат много подробна информация за всичко, което прави системата GStreamer."
 
-msgid "Allows you to enable the GStreamer pipeline graphs. These are .dot files that describe the topology of your pipeline, along with the caps negotiated in each link."
+msgid "When enabled, GStreamer pipeline graph files will be created for software decoded media files. These are '.dot' files that describe the topology of the media playback pipeline, along with the capabilities negotiated in each link."
 msgstr "Позволява ви да активирате графиките на конвейера GStreamer. Това са .dot файлове, които описват топологията на вашия тръбопровод, заедно с ограниченията, договорени във всяка връзка."
 
-msgid "Allows you to enable the debug log. They contain very detailed information of everything the system does."
+msgid "When enabled, log files will be created. Log files contain detailed information documenting most of the system actions and functions. These logs can assist the developers to find and fix issues in the system."
 msgstr "Позволява ви да активирате debug log. То съдържа много подробна информация на всичко, което системата прави."
 
 msgid "Allows you to enable/disable displaying icons on the front panel."
@@ -1849,10 +1849,11 @@ msgstr "Позволява ви да активирате/деактивират
 msgid "Allows you to hide the extensions of known file types."
 msgstr "Позволява ви да скриете разширенията на известни типове файлове."
 
-msgid "Allows you to set the maximum size of the Debug log size (MB). When that size is reached, a new file will be created."
+#, fuzzy
+msgid "Select the maximum size of any single log file. Larger files are trimmed regularly by removing the oldest entries."
 msgstr "Позволява ви да зададете максималния размер на Debug log (MB). Когато се достигне този размер, ще бъде създаден нов фаил."
 
-msgid "Allows you to show/hide Log Manager in the Extension Menu screen (BLUE button)."
+msgid "When enabled, show the Log Manager option in the Extensions screen."
 msgstr "Позволява ви да показвате/скривате Log Manager в разширенията (син бутон)."
 
 msgid "Allows you to show/hide OScam/CCcam in the Extension Menu screen (BLUE button)."
@@ -3928,7 +3929,7 @@ msgstr ""
 msgid "Choose the fallback font."
 msgstr ""
 
-msgid "Choose the location for crash and debug logs."
+msgid "Choose the location for crash and debug log files."
 msgstr "Избиране на мястото за Crash и debuglogs."
 
 msgid "Choose the location where the EPG data will be stored when the %s %s is shut down. The location must be available at boot time."
@@ -4976,7 +4977,7 @@ msgstr ""
 msgid "Copying files"
 msgstr "Копиране на файлове"
 
-msgid "Core dumps are helpful for developers in case of a FATAL SIGNAL crash in the C++ code. Typical core dump size is 110 MB so adjust maximum space used and choose proper location."
+msgid "When enabled, core dump files will be created. Core dumps are helpful for developers in case of a FATAL SIGNAL crash in the C++ code. Core dump files can be large so adjust the log space quota and select an appropriate log file location."
 msgstr ""
 
 msgid "Cornish"
@@ -5715,7 +5716,7 @@ msgstr ""
 msgid "Debug Information"
 msgstr ""
 
-msgid "Debug Log Content"
+msgid "Debug Log Files"
 msgstr ""
 
 msgid "Debug Log Information"
@@ -5727,8 +5728,8 @@ msgstr ""
 msgid "Debug Logs"
 msgstr "Дневници за отстраняване на грешки"
 
-msgid "Debug log time format *"
-msgstr "Формат на времето на дневника за отстраняване на грешки *"
+msgid "Debug log time format"
+msgstr "Формат на времето на дневника за отстраняване на грешки"
 
 msgid "Decoder start delay"
 msgstr ""
@@ -6198,7 +6199,7 @@ msgstr "Въведете URL на резервния приемник за DVB-T
 msgid "Destination of fallback remote receiver."
 msgstr "Въведете URL на резервния приемник"
 
-msgid "Detail of GStreamer log."
+msgid "Select the level of detail to be added to the GStreamer log files."
 msgstr "Подробности от дневника на GStreamer"
 
 msgid "Details"
@@ -7236,11 +7237,11 @@ msgstr "Разрешаване на анимацията за фокусиран
 msgid "Enable FreeSat EPG"
 msgstr "Разрешаване на freesat EPG"
 
-msgid "Enable GStreamer debug log *"
-msgstr "Разрешаване на дневника за отстраняване на грешки на GStreamer *"
+msgid "Enable GStreamer debug log"
+msgstr "Разрешаване на дневника за отстраняване на грешки на GStreamer"
 
-msgid "Enable GStreamer pipeline graphs *"
-msgstr "Разрешаване на GStreamer тръбопроводни графики *"
+msgid "Enable GStreamer pipeline graphs"
+msgstr "Разрешаване на GStreamer тръбопроводни графики"
 
 msgid "Enable IceTV"
 msgstr "Разрешаване на IceTV"
@@ -7339,7 +7340,7 @@ msgstr "Разрешаване на поддръжка за глави за ви
 msgid "Enable command line function"
 msgstr "Разрешаване на функцията на командния ред"
 
-msgid "Enable core dumps *"
+msgid "Enable core dumps"
 msgstr ""
 
 msgid "Enable cut file support for audio files"
@@ -7356,9 +7357,6 @@ msgstr "Разрешаване на поддръжката на изрязани
 
 msgid "Enable debug log"
 msgstr "Разрешаване на дневника за отстраняване грешки"
-
-msgid "Enable debug log *"
-msgstr "Разрешаване на дневника за отстраняване грешки *"
 
 msgid "Enable digital downmix"
 msgstr "Разрешаване на цифрово смесване"
@@ -7420,64 +7418,64 @@ msgstr "Разрешаване на телетекст кеширане"
 msgid "Enable the advanced HDMI-CEC setting options."
 msgstr "Разрешаване на разширените опции за настройка на HDMI-CEC."
 
-msgid "Enable this option to add MultiBoot information detected during system boot to the debug log file."
+msgid "When enabled, MultiBoot information detected during system boot will be added to the debug log file."
 msgstr ""
 
-msgid "Enable this option to add action map / remote control mapping data to the debug log file."
+msgid "When enabled, action map data will be added to the debug log file."
 msgstr "Разрешаване на тази опция, за да добавите карта за действие/картографиране на данни от дистанционното управление към регистрационния файл за отстраняване на грешки."
 
-msgid "Enable this option to add bouquet database information to the debug log file."
+msgid "When enabled, bouquet database information will be added to the debug log file."
 msgstr ""
 
-msgid "Enable this option to add detailed DAB+ receiver, packet, MOT and SPI information to the debug log file."
+msgid "When enabled, detailed DAB+ receiver, packet, MOT and SPI information will be added to the debug log file."
 msgstr ""
 
-msgid "Enable this option to add extra DVB details to the debug log file."
+msgid "When enabled, extra DVB details will be added to the debug log file."
 msgstr ""
 
-msgid "Enable this option to add extra DVB scan data to the debug log file."
+msgid "When enabled, extra DVB scan data will be added to the debug log file."
 msgstr ""
 
-msgid "Enable this option to add extra DVB time sync data to the debug log file."
+msgid "When enabled, extra DVB time sync data will be added to the debug log file."
 msgstr ""
 
-msgid "Enable this option to add extra EPG data to the debug log file."
+msgid "When enabled, extra EPG data will be added to the debug log file."
 msgstr ""
 
-msgid "Enable this option to add extra teletext details to the debug log file."
+msgid "When enabled, extra teletext details will be added to the debug log file."
 msgstr ""
 
-msgid "Enable this option to add international language and country load information detected during system boot to the debug log file."
+msgid "When enabled, international language and country information detected during system boot will be added to the debug log file."
 msgstr ""
 
-msgid "Enable this option to add keyboard key map data to the debug log file."
+msgid "When enabled, available keyboard key map file details will be added to the debug log file."
 msgstr "Разрешете тази опция, за да добавите данни за клавиатурата към регистрационния файл за отстраняване на грешки."
 
-msgid "Enable this option to add network information to the debug log file."
+msgid "When enabled, network information will be added to the debug log file."
 msgstr ""
 
-msgid "Enable this option to add opkg output data to the debug log file."
+msgid "When enabled, opkg package manager output data will be added to the debug log file."
 msgstr "Разрешете тази опция, за да добавите изходни данни opkg към регистрационния файл за отстраняване на грешки."
 
-msgid "Enable this option to add remote control data to the debug log file."
+msgid "When enabled, remote control definition and mapping data will be added to the debug log file."
 msgstr "Разрешете тази опция, за да добавите данни за дистанционно управление към регистрационния файл за отстраняване на грешки."
 
-msgid "Enable this option to add screen names and resolution data to the debug log file."
+msgid "When enabled, screen names and resolution data will be added to the debug log file."
 msgstr "Разрешаване на тази опция, за да добавите екранни имена и данни за разделителна способност към регистрационния файл за отстраняване на грешки."
 
-msgid "Enable this option to add seek/time shift debugging data to the debug log file."
+msgid "When enabled, seek/time shift debugging data will be added to the debug log file."
 msgstr ""
 
-msgid "Enable this option to add storage device information detected during system boot and hot plug events to the debug log file."
+msgid "When enabled, storage device information detected during system boot and hot plug events will be added to the debug log file."
 msgstr ""
 
-msgid "Enable this option to add text encoding information to the debug log file."
+msgid "When enabled, text encoding information will be added to the debug log file."
 msgstr ""
 
-msgid "Enable this option to add timer debugging data to the debug log file."
+msgid "When enabled, timer debugging data will be added to the debug log file."
 msgstr ""
 
-msgid "Enable this option to add verbose SEC/DiSEqC debug data to the debug log file."
+msgid "When enabled, SEC/DiSEqC debug data will be added to the debug log file."
 msgstr ""
 
 msgid "Enable this option to show all the available Information screens in the Information menu item list."
@@ -9213,11 +9211,11 @@ msgstr "Зелен бутон"
 msgid "GREEN (Long press)"
 msgstr "Зелено дълго"
 
-msgid "GStreamer debug log category *"
-msgstr "Категория на дневника за отстраняване на грешки в GStreamer *"
+msgid "GStreamer debug log category"
+msgstr "Категория на дневника за отстраняване на грешки в GStreamer"
 
-msgid "GStreamer debug log level *"
-msgstr "Ниво на дневника за отстраняване на грешки в GStreamer *"
+msgid "GStreamer debug log level"
+msgstr "Ниво на дневника за отстраняване на грешки в GStreamer"
 
 msgid "GUI Skin"
 msgstr ""
@@ -10098,10 +10096,10 @@ msgstr "Време на престой: "
 msgid "Ido"
 msgstr ""
 
-msgid "If 'never', will force restart despite that after 100 crashes."
+msgid "Select the number of crashes for which a recovery will be attempted before a GUI restart is forced. If 'Never' is selected a GUI restart will be forced after 100 crashes."
 msgstr "Ако „никога“, ще се рестартира принудително въпреки това след 100 срива."
 
-msgid "If 'never', will write crash log despite that for the first crash."
+msgid "Select the number of Python crashes that will show the crash screen and write a crash log. Later crashes are hidden until the restart limit has been reached. If 'Never' is selected the first crash will still be logged."
 msgstr "Ако 'never', ще напише дневник на сривовете въпреки това за първия срив."
 
 msgid "If EPG available"
@@ -10131,7 +10129,7 @@ msgstr "Ако е активирано, използване на времеви
 msgid "If enabled, the new GStreamer playback engine will be used."
 msgstr ""
 
-msgid "If logs are using the set maximum space used the eldest will be deleted."
+msgid "When the sum of the log file sizes exceeds the selected quota the oldest log files will be deleted until the quota limit is restored."
 msgstr "Ако дневницитеи зползват определеното максимално използвано пространство, най-старите ще бъдат изтрити."
 
 msgid "If the Deep Standby workaround is enabled wait until the system time is synchronized. Depending on the requirement the device wake up will continuing after a maximum of 2 minutes."
@@ -10319,7 +10317,7 @@ msgstr "Включете EIT в HTTP потоци"
 msgid "Include EPG data"
 msgstr ""
 
-msgid "Include MultiBoot data *"
+msgid "Include MultiBoot data"
 msgstr ""
 
 msgid "Include SDT and BAT in http streams"
@@ -10334,10 +10332,10 @@ msgstr "Включете данни от картата за действие"
 msgid "Include bouquet DB data"
 msgstr ""
 
-msgid "Include international data *"
+msgid "Include international data"
 msgstr ""
 
-msgid "Include keyboard data"
+msgid "Include keyboard key map data"
 msgstr "Включете данни от клавиатурата"
 
 msgid "Include network data"
@@ -11286,8 +11284,8 @@ msgstr ""
 msgid "Limit character set for recording filenames"
 msgstr "Ограничение на знаците за записване на имената на файлове"
 
-msgid "Limit debug log size (MB)"
-msgstr "Ограничете размера на дневника за отстраняване на грешки (MB)"
+msgid "Log file size limit"
+msgstr "Ограничете размера на дневника за отстраняване на грешки"
 
 msgid "Limit east"
 msgstr "Източен лимит"
@@ -11541,10 +11539,10 @@ msgstr ""
 msgid "Logs Settings"
 msgstr "Настройки за дневниците"
 
-msgid "Logs location"
+msgid "Log file location"
 msgstr "Местоположение дневници"
 
-msgid "Logs older then the set no of days will be deleted."
+msgid "Log files older than the retention period will be deleted."
 msgstr "Дневниците, по-стари, след зададените дни ще бъдат изтрити."
 
 msgid "Long <</>>"
@@ -11882,14 +11880,14 @@ msgstr ""
 msgid "Maximum minutes to jump %d!"
 msgstr "Максимум минути за скок %d!"
 
-msgid "Maximum no of days"
+msgid "Log file retention"
 msgstr "Максимален брой дни"
 
 msgid "Maximum number of days in EPG"
 msgstr "Максимален брой дни в EPG"
 
-msgid "Maximum space used (MB)"
-msgstr "Максимално използвано пространство (MB):"
+msgid "Log file quota"
+msgstr "Максимално използвано пространство"
 
 msgid "Mayotte"
 msgstr ""
@@ -13890,7 +13888,7 @@ msgstr "само в Standby"
 msgid "Only include recordings made during this period."
 msgstr ""
 
-msgid "Only log debug information of GStreamer category. * means all categories."
+msgid "Select the GStreamer categories to be logged."
 msgstr "Регистрирайте само информация за отстраняване на грешки в категорията GStreamer. * означава всички категории."
 
 msgid "Only move the dish quickly after this hour."
@@ -19731,7 +19729,7 @@ msgstr ""
 msgid "Set to 'Yes' to enable sending the same TV commands for Deep Standby as for regular Standby."
 msgstr "Ако е зададено на „Да“, същите команди ще бъдат изпращани към телевизора за събития в режим на дълбока готовност, както се изпращат по време на редовни събития в режим на готовност."
 
-msgid "Set to yes for debugging the root cause of a spinner."
+msgid "When enabled, extra information will be added to the log file to try and explain the reason why the spinner is being displayed."
 msgstr "Задайте \"да\" за отстраняване на грешки в основната причина за спинера."
 
 msgid "Set up network"
@@ -20099,7 +20097,7 @@ msgstr "Показване на живо в MiniTV"
 msgid "Show Log"
 msgstr "Показване на дневника"
 
-msgid "Show Log Manager in Extension Menu"
+msgid "Show Log Manager in Extensions"
 msgstr "Показване на Log Manager в списъка с разширения"
 
 msgid "Show M2k packages"
@@ -20289,7 +20287,7 @@ msgstr "Показване на колони"
 msgid "Show commit log information"
 msgstr ""
 
-msgid "Show crash info on screen and write crash log for x times"
+msgid "Number of crashes to show and log"
 msgstr "Показване на информация за сривовете на екрана и записване на регистрационния файл за сривове за x пъти"
 
 msgid "Show crypto icons"
@@ -23362,7 +23360,7 @@ msgstr ""
 msgid "This service is protected by a parental control PIN!"
 msgstr "този сервиз е защитен с ПИН за родителски контрол"
 
-msgid "This sets the prefix for each line in the debug log. The 'Boot time' is the number of seconds since your %s %s was last booted."
+msgid "Set the time prefix for each line in the log file. The 'Boot time' is the number of seconds since your %s %s was last booted."
 msgstr "Това задава префикса за всеки ред в дневника за отстраняване на грешки. „Време за зареждане“ е броят секунди от последното зареждане на %s %s."
 
 msgid "This setting allows the tuner configuration to be a duplication of another configured tuner."
@@ -23924,7 +23922,7 @@ msgstr "Опитайте се да намерите използвани тра�
 msgid "Try to find used transponders in terrestrial network.. please wait..."
 msgstr "Опитайте се да намерите използвани транспондери в наземната мрежа.. моля изчакайте..."
 
-msgid "Try to prevent reboots for software errors and maintain of the availability for the receiver."
+msgid "When enabled, try to prevent restarts for recoverable software errors so as to maintain the availability of the receiver."
 msgstr "Опитайте се да предотвратите рестартиране за софтуерни грешки и поддържайте наличността на приемника."
 
 msgid "Try to send repeated commands if not all commands were executed (e.g. TV wake up, but not switched to correct input)."
