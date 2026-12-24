@@ -63,8 +63,7 @@ eRect eListbox::itemSelectionRect(int index)
 	// Entries end at the scrollbar. On the left or top its space stays reserved while it is hidden.
 	if (m_orientation == orVertical && m_style.m_selection_zoom <= 1.0)
 	{
-		const bool left = m_scrollbar_mode == showLeftOnDemand || m_scrollbar_mode == showLeftAlways;
-		width -= (m_scrollbar && left) ? m_scrollbar_width + m_scrollbar_offset : getScrollbarListOffset();
+		width -= scrollbarOnLeft() ? m_scrollbar_width + m_scrollbar_offset : getScrollbarListOffset();
 	}
 	else if (m_orientation == orHorizontal && m_style.m_selection_zoom <= 1.0)
 	{
@@ -458,12 +457,12 @@ int eListbox::setScrollbarPosition()
 
 	if (m_scrollbar_mode == showTopAlways || m_scrollbar_mode == showTopOnDemand)
 	{
-		m_scrollbar->move(ePoint(x, y));
+		m_scrollbar->move(ePoint(x, 0));
 		m_scrollbar->resize(eSize(width, m_scrollbar_height));
 	}
 	else if (m_scrollbar_mode == showLeftOnDemand || m_scrollbar_mode == showLeftAlways)
 	{
-		m_scrollbar->move(ePoint(x, y));
+		m_scrollbar->move(ePoint(0, y));
 		m_scrollbar->resize(eSize(m_scrollbar_width, height));
 	}
 	else if (m_orientation == orHorizontal)
@@ -506,7 +505,7 @@ void eListbox::updateScrollBar()
 		{
 			m_content->setSize(eSize(m_itemwidth, height - m_scrollbar_height - m_scrollbar_offset));
 			m_scrollbar_calcsize = setScrollbarPosition();
-			if (entries > m_max_columns || m_scrollbar_mode == showLeftAlways)
+			if (entries > m_max_columns || m_scrollbar_mode == showTopAlways)
 			{
 				m_scrollbar->show();
 				scrollbarvisible = true;
@@ -855,7 +854,7 @@ int eListbox::event(int event, void *data, void *data2)
 		// draw selected item last for horizontal/grid orientations
 		if (m_selected == m_content->cursorGet() && m_content->size() && m_selection_enabled && m_orientation != orVertical)
 		{
-			if (m_content)
+			if (m_orientation != orGrid || m_max_items > 0)
 				m_content->paint(painter, *style, getItemPostion(m_selected), 1);
 		}
 
@@ -970,6 +969,9 @@ void eListbox::recalcSize()
 			yscrollBar = (m_orientation == orHorizontal) ? (m_scrollbar->size().height() + m_scrollbar_offset) : 0;
 		}
 	}
+	// On the left its space stays reserved while it is hidden.
+	if (m_orientation == orGrid && scrollbarOnLeft())
+		xscrollBar = m_scrollbar_width + m_scrollbar_offset;
 
 	if (m_orientation == orVertical)
 	{
@@ -1018,6 +1020,9 @@ void eListbox::recalcSize()
 		const bool reserveOuterXSpacing = (m_item_alignment & (itemHorizontalAlignCenter | itemHorizontalAlignRight)) && !(m_item_alignment & itemHorizontalAlignJustify);
 		const bool reserveOuterYSpacing = (m_item_alignment & (itemVerticalAlignMiddle | itemVerticalAlignBottom)) && !(m_item_alignment & itemVerticalAlignJustify);
 		m_max_columns = listboxMaxItemsForSpace(w, m_itemwidth, m_spacing.x(), reserveOuterXSpacing);
+		// Rather clip a single column than show none because of the scrollbar.
+		if (m_max_columns <= 0 && m_itemwidth > 0 && size().width() >= m_itemwidth)
+			m_max_columns = 1;
 		m_max_rows = listboxMaxItemsForSpace(h, m_itemheight, m_spacing.y(), reserveOuterYSpacing);
 
 		if (m_style.m_selection_zoom > 1.0)
@@ -1056,10 +1061,13 @@ void eListbox::recalcSize()
 
 void eListbox::recalcSizeAlignment(bool scrollbarVisible)
 {
+	if (m_orientation != orHorizontal && scrollbarOnLeft())
+		xOffset = m_scrollbar_width + m_scrollbar_offset;
+
 	if (m_orientation != orVertical && m_item_alignment != itemAlignLeftTop)
 	{
 
-		int xscrollBar = (m_orientation == orGrid) ? ((scrollbarVisible) ? m_scrollbar->size().width() + m_scrollbar_offset : 0) : 0;
+		int xscrollBar = (m_orientation == orGrid) ? ((scrollbarVisible || scrollbarOnLeft()) ? m_scrollbar_width + m_scrollbar_offset : 0) : 0;
 		int yscrollBar = (m_orientation == orHorizontal) ? ((scrollbarVisible) ? m_scrollbar->size().height() + m_scrollbar_offset : 0) : 0;
 		int xfullSpace = size().width() - xscrollBar;
 		int yfullSpace = size().height() - yscrollBar;
@@ -1095,7 +1103,7 @@ void eListbox::recalcSizeAlignment(bool scrollbarVisible)
 			}
 		}
 
-		int scrollbarLeftSpace = (m_scrollbar_mode == showLeftOnDemand || m_scrollbar_mode == showLeftAlways) ? xscrollBar : 0;
+		int scrollbarLeftSpace = scrollbarOnLeft() ? xscrollBar : 0;
 		int scrollbarTopSpace = (m_scrollbar_mode == showTopOnDemand || m_scrollbar_mode == showTopAlways) ? yscrollBar : 0;
 
 		m_spacing = m_defined_spacing;
@@ -1136,13 +1144,7 @@ void eListbox::recalcSizeAlignment(bool scrollbarVisible)
 		{
 			if (m_scrollbar_mode == showTopOnDemand || m_scrollbar_mode == showTopAlways)
 			{
-				yOffset = m_scrollbar->size().height() + m_scrollbar_offset;
-			}
-		}
-		else {
-			if (m_scrollbar_mode == showLeftOnDemand || m_scrollbar_mode == showLeftAlways)
-			{
-				xOffset = m_scrollbar->size().width() + m_scrollbar_offset;
+				yOffset = m_scrollbar_height + m_scrollbar_offset;
 			}
 		}
 	}
@@ -1290,6 +1292,8 @@ void eListbox::entryRemoved(int index)
 
 void eListbox::entryChanged(int index)
 {
+	if (m_orientation == orGrid && (m_max_rows <= 0 || m_max_columns <= 0))
+		return;
 	gRegion inv = eRect(getItemPostion(index), eSize(m_itemwidth, m_itemheight));
 	invalidate(inv);
 }
