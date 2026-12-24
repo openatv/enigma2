@@ -590,6 +590,7 @@ private:
 	/* row count available for scrolling; one less than m_max_rows when the first row is locked */
 	int effectiveMaxRows() const { return (m_lock_first_row && m_orientation == orVertical && m_max_rows > 1) ? m_max_rows - 1 : m_max_rows; }
 	int setScrollbarPosition();
+	bool scrollbarOnLeft() const { return m_scrollbar && (m_scrollbar_mode == showLeftOnDemand || m_scrollbar_mode == showLeftAlways); }
 	void setItemCornerRadiusInternal(uint8_t index, int radius, uint8_t edges);
 	void setItemGradientInternal(uint8_t index, const gRGB &startcolor, const gRGB &midcolor, const gRGB &endcolor, uint8_t direction, bool alphablend);
 
@@ -644,8 +645,8 @@ private:
 	int m_item_alignment = 0;
 	int xOffset = 0;
 	int yOffset = 0;
-	int m_x_itemSpace;
-	int m_y_itemSpace;
+	int m_x_itemSpace = 0;
+	int m_y_itemSpace = 0;
 
 	bool m_native_keys_bound = false;
 	int m_first_selectable_item = -1;

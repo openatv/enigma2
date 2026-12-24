@@ -236,10 +236,14 @@ void gSelectionAnimation::compose(gEGLDC& dc, const gAnimationFrame& frame) cons
 	dc.drawCopiedFrameTexture(frame.before, m_spec.to, m_spec.to, 1.0f, false);
 	dc.drawBar(moving, m_spec.bar);
 	// Inside the old and new row, copy from the frame showing it selected: text stays above the bar.
-	const eRect movingFrom = moving & m_spec.from;
-	const eRect movingTo = moving & m_spec.to;
-	if (!movingFrom.empty())
-		dc.drawCopiedFrameTexture(frame.before, movingFrom, movingFrom, 1.0f, false);
-	if (!movingTo.empty())
-		dc.drawCopiedFrameTexture(frame.after, movingTo, movingTo, 1.0f, false);
+	// Rounded rows are cut to the bar's outline and to their own, or their corners would show in the bar.
+	const bool rounded = m_spec.bar.radius > 0 && m_spec.bar.radius_edges && !m_spec.bar.pixmap;
+	const auto copyRow = [&](GLuint texture, const eRect& row) {
+		const eRect area = moving & row;
+		const gRoundedClip clip{moving, row, m_spec.bar.radius, m_spec.bar.radius_edges};
+		if (!area.empty())
+			dc.drawCopiedFrameTexture(texture, area, area, 1.0f, false, rounded ? &clip : nullptr);
+	};
+	copyRow(frame.before, m_spec.from);
+	copyRow(frame.after, m_spec.to);
 }
