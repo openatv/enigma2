@@ -278,12 +278,7 @@ def standbyCounterChanged(configElement):
 
 
 def InitLcd():
-	if MACHINEBUILD in ("gbx34k", "force4", "viperslim", "lunix", "lunix4k", "purehdse", "vipert2c", "evoslimse", "evoslimt2c", "valalinux", "tmtwin4k", "tmnanom3", "mbmicrov2", "revo4k", "force3uhd", "force2nano", "evoslim", "ultrabox", "novaip", "dm520", "dm525", "purehd", "mutant11", "xpeedlxpro", "zgemmai55", "sf98", "et7x00mini", "xpeedlxcs2", "xpeedlxcc", "e4hd", "e4hdhybrid", "mbmicro", "beyonwizt2", "dynaspark", "gb800se", "gb800solo", "gb800seplus", "gbultrase", "gbipbox", "tmsingle", "tmnano2super", "iqonios300hd", "iqonios300hdv2", "optimussos1plus", "optimussos1", "vusolo", "et4x00", "et5x00", "et6x00", "et7000", "et7100", "gbx1", "gbx2", "gbx3", "gbx3h"):
-		detected = False
-	elif MACHINEBUILD in ("pulse4kmini", "ustym4kpro"):
-		detected = True
-	else:
-		detected = eDBoxLCD.getInstance().detected()
+	detected = eDBoxLCD.getInstance().detected()
 	BoxInfo.setItem("Display", detected)
 	BoxInfo.setItem("DisplayRecordingBlink", detected and BoxInfo.getItem("model") in ("h7", "h17") and exists("/proc/stb/power/vfd"))
 	config.lcd = ConfigSubsection()
@@ -441,26 +436,15 @@ def InitLcd():
 		if exists("/proc/stb/fp/power4x7suspend"):
 			config.usage.lcd_power4x7suspend.addNotifier(setPower4x7Suspend)
 
-		if MACHINEBUILD in ('dm900', 'dm920', 'e4hdultra', 'protek4k'):
-			standby_default = 4
-		elif MACHINEBUILD in ("spycat4kmini", "osmega"):
-			standby_default = 10
-		else:
-			standby_default = 1
+		lcd = eDBoxLCD.getInstance()
+		standby_default = lcd.getStandbyBrightness()
+		max_limit = lcd.getMaxBrightness()
+		default_bright = lcd.getDefaultBrightness()
 		if not ilcd.isOled():
 			config.lcd.contrast = ConfigSlider(default=5, limits=(0, 20))
 			config.lcd.contrast.addNotifier(setLCDcontrast)
 		else:
 			config.lcd.contrast = ConfigNothing()
-
-		max_limit = 10
-		default_bright = 10
-
-		if MACHINEBUILD in ('novatwin', 'novacombo', 'zgemmas2s', 'zgemmash1', 'zgemmash2', 'zgemmass', 'zgemmahs', 'zgemmah2s', 'zgemmah2h', 'spycat'):
-			max_limit = 4
-			default_bright = 4
-		elif MACHINEBUILD not in ("spycat4kmini", "osmega"):
-			default_bright = BoxInfo.getItem("DefaultDisplayBrightness")
 
 		config.lcd.standby = ConfigSlider(default=standby_default, limits=(0, max_limit))
 		config.lcd.dimbright = ConfigSlider(default=standby_default, limits=(0, max_limit))
