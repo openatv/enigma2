@@ -702,6 +702,17 @@ int eListbox::event(int event, void *data, void *data2)
 				selection.gradientOrientation = m_style.m_gradient_direction[1];
 				selection.gradientAlphaBlend = m_style.m_gradient_alphablend[1];
 			}
+			// A gradient without the selection color below blends over the listbox itself.
+			const bool fills = m_content->fillsBelowSelection();
+			selection.filled = !isTransparent() && (fills || selection.gradientAlphaBlend);
+			if (fills)
+				selection.baseColor = selectionColor;
+			else if (m_style.is_set.spacing_color)
+				selection.baseColor = m_style.m_spacing_color;
+			else if (m_style.is_set.background_color)
+				selection.baseColor = m_style.m_background_color;
+			else
+				selection.baseColor = style->getColor(eWindowStyleSkinned::colListboxBackground);
 			selection.radius = m_style.cornerRadius(1);
 			selection.radiusEdges = m_style.cornerRadiusEdges(1);
 			selection.selectionPixmap = m_style.m_selection;

@@ -413,7 +413,7 @@ small per-window snapshots instead of a full-frame capture.
 
 The listbox animation draws the new frame, restores the target row from the
 old frame and moves the selection bar (selection pixmap or advanced shader
-rect) with 0.82 alpha. Inside the old and the new row the bar is taken from
+rect), painted like a selected row at rest. Inside the old and the new row the bar is taken from
 the frame that shows that row selected, so the row text stays above it.
 Windows in front of the listbox are drawn over the bar again: hidden parts
 come from the new frame, translucent modal windows from their composition

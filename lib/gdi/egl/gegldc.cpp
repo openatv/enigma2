@@ -3610,6 +3610,8 @@ bool gEGLDC::queueSelectionTransition(gAnimationSpec& spec) {
 				selection_spec.bar.gradient = std::move(info.gradientColors);
 				selection_spec.bar.gradient_orientation = info.gradientOrientation;
 				selection_spec.bar.gradient_alpha_blend = info.gradientAlphaBlend;
+				selection_spec.bar.filled = info.filled;
+				selection_spec.bar.base = info.baseColor;
 				selection_spec.bar.radius = info.radius;
 				selection_spec.bar.radius_edges = info.radiusEdges;
 				selection_spec.bar.pixmap = info.selectionPixmap;
@@ -3642,10 +3644,9 @@ void gEGLDC::drawBar(const eRect& area, const gBarStyle& bar) {
 	if (area.empty())
 		return;
 
-	glEnable(GL_BLEND);
-	glBlendFuncSeparate(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA, GL_ONE, GL_ONE_MINUS_SRC_ALPHA);
-
 	if (bar.pixmap) {
+		glEnable(GL_BLEND);
+		glBlendFuncSeparate(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA, GL_ONE, GL_ONE_MINUS_SRC_ALPHA);
 		GLuint texture = m_texture_manager.getTexture(bar.pixmap);
 		if (texture) {
 			const eSize pixmap_size = bar.pixmap->size();
@@ -3653,13 +3654,25 @@ void gEGLDC::drawBar(const eRect& area, const gBarStyle& bar) {
 			const int height = std::min(area.height(), pixmap_size.height());
 			const eRect dest(area.x() + (area.width() - width) / 2, area.y() + (area.height() - height) / 2, width, height);
 			m_texture_manager.setTextureFiltering(texture, false);
-			m_texture_shader.drawTexture(dest.x(), dest.y(), dest.width(), dest.height(), texture, gBarStyle::animationAlpha,
+			m_texture_shader.drawTexture(dest.x(), dest.y(), dest.width(), dest.height(), texture, 1.0f,
 				0.0f, 0, 0.0f, 0.0f, (float)width / (float)pixmap_size.width(), (float)height / (float)pixmap_size.height(), false);
 		}
 	} else {
-		m_advanced_shader.drawAdvancedRect(area.x(), area.y(), area.width(), area.height(), bar.radius,
-			bar.radius_edges, bar.gradient, bar.gradient_orientation, true, 0,
-			colorAlpha(bar.color), bar.color);
+		// Like a selected row at rest: replace what is below, only alpha gradients blend.
+		const auto draw = [&](const gRGB& color, const std::vector<gRGB>& gradient, bool replace) {
+			m_advanced_shader.drawAdvancedRect(area.x(), area.y(), area.width(), area.height(), bar.radius,
+				bar.radius_edges, gradient, bar.gradient_orientation, !replace, 0,
+				colorAlpha(color), color, 0, gRGB(), replace);
+		};
+		const bool blend = !bar.gradient.empty() && bar.gradient_alpha_blend;
+		// Below rounded rows the base shows in the smoothed edge.
+		if (bar.filled && (blend || bar.radius > 0))
+			draw(bar.base, {}, true);
+		if (blend) {
+			glEnable(GL_BLEND);
+			glBlendFuncSeparate(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA, GL_ONE, GL_ONE_MINUS_SRC_ALPHA);
+		}
+		draw(bar.color, bar.gradient, !blend);
 	}
 
 	glDisable(GL_BLEND);

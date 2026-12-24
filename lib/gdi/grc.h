@@ -77,6 +77,9 @@ struct gAnimationSelectionSpec : gSelectionMove {
 	std::vector<gRGB> gradientColors;
 	uint8_t gradientOrientation = 0;
 	bool gradientAlphaBlend = false;
+	// Selected rows have baseColor below their gradient and rounded shape.
+	bool filled = false;
+	gRGB baseColor;
 	int radius = 0;
 	uint8_t radiusEdges = 0;
 	ePtr<gPixmap> selectionPixmap;
