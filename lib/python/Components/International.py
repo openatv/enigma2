@@ -1,6 +1,7 @@
 # -*- coding: UTF-8 -*-
 
-from gettext import bindtextdomain, install, textdomain, translation
+import gettext as gettextModule
+from gettext import NullTranslations, bindtextdomain, install, textdomain, translation
 from locale import Error as LocaleError, LC_ALL, LC_COLLATE, LC_CTYPE, LC_MESSAGES, LC_MONETARY, LC_NUMERIC, LC_TIME, setlocale
 from os import environ, listdir
 from os.path import isdir
@@ -22,6 +23,70 @@ except UnicodeDecodeError:
 	install("enigma2", "/", names=("ngettext", "pgettext"))
 bindtextdomain("enigma2", languagePath)
 textdomain("enigma2")
+
+
+# The functions "gettext()", "dgettext()" and their relatives of the gettext module search
+# the file system for the catalog of the domain on every single call and copy the catalog
+# that they find. Plugins translate each of their texts that way, which takes seconds when
+# Enigma2 starts. The functions below keep the catalogs instead and replace the ones of the
+# gettext module. The language and the directory of the domain are part of the key, so a
+# change of either of them is noticed. The parameters have the names of the gettext module,
+# because callers may pass them by name.
+#
+class CatalogCache:
+	def __init__(self):
+		self.catalogs = {}
+		self.language = None
+		self.bindTextDomain = bindtextdomain
+
+	def catalog(self, domain):
+		for name in ("LANGUAGE", "LC_ALL", "LC_MESSAGES", "LANG"):  # The gettext module takes the first of these that is set.
+			language = environ.get(name)
+			if language:
+				break
+		if language != self.language:
+			self.catalogs = {}
+			self.language = language
+		key = (domain, self.bindTextDomain(domain))
+		catalog = self.catalogs.get(key)
+		if catalog is None:
+			try:
+				catalog = self.catalogs[key] = translation(domain, key[1], fallback=True)
+			except OSError:  # The catalog is damaged. Like the gettext module, return the texts untranslated. Nothing is kept, so a repaired catalog is found.
+				return NullTranslations()
+		return catalog
+
+	def bindtextdomain(self, domain, localedir=None):
+		if localedir is not None:  # The catalog may have been installed or replaced.
+			for key in [x for x in self.catalogs if x[0] == domain]:
+				del self.catalogs[key]
+		return self.bindTextDomain(domain, localedir)
+
+	def gettext(self, message):
+		return self.catalog(textdomain()).gettext(message)
+
+	def dgettext(self, domain, message):
+		return self.catalog(domain).gettext(message)
+
+	def ngettext(self, msgid1, msgid2, n):
+		return self.catalog(textdomain()).ngettext(msgid1, msgid2, n)
+
+	def dngettext(self, domain, msgid1, msgid2, n):
+		return self.catalog(domain).ngettext(msgid1, msgid2, n)
+
+	def pgettext(self, context, message):
+		return self.catalog(textdomain()).pgettext(context, message)
+
+	def dpgettext(self, domain, context, message):
+		return self.catalog(domain).pgettext(context, message)
+
+	def install(self):
+		for name in ("bindtextdomain", "gettext", "dgettext", "ngettext", "dngettext", "pgettext", "dpgettext"):
+			setattr(gettextModule, name, getattr(self, name))
+
+
+catalogCache = CatalogCache()
+catalogCache.install()
 
 
 class International:
