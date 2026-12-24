@@ -7,6 +7,8 @@
 #include <fcntl.h>
 
 #include <stdio.h>
+#include <utility>
+#include <vector>
 
 static const int m_maxrange = 256*1024;
 
@@ -599,6 +601,65 @@ int eDVBTSTools::getOffset(off_t &offset, pts_t &pts, int marg)
 int eDVBTSTools::getNextAccessPoint(pts_t &ts, const pts_t &start, int direction)
 {
 	return m_streaminfo.getNextAccessPoint(ts, start, direction);
+}
+
+int eDVBTSTools::getNextAccessPointFromStructure(pts_t &ts, off_t &offset, const pts_t &start, int direction)
+{
+	/* no .ap file (yet): build the access points around 'start' from the .sc file, like the recorder does */
+	if (direction == 0 || m_streaminfo.hasAccessPoints() || !m_streaminfo.hasStructure())
+		return -1;
+
+	/* GOPs are a few seconds at most, an access point further away means the structure data has a gap */
+	const pts_t max_distance = 10 * 90000LL * ((direction < 0) ? -direction : direction);
+	const int needed_after = (direction > 0) ? direction : 1;
+	pts_t from = (start > max_distance) ? start - max_distance : 0;
+	off_t pos;
+	unsigned long long entry;
+	if (getOffset(pos, from, 0) || m_streaminfo.getStructureEntryFirst(pos, entry) != 0)
+		return -1;
+
+	std::vector<std::pair<off_t, pts_t> > aps;
+	int after = 0;
+	pts_t last_raw = -1;
+	bool more = true;
+	/* one pass over at most 10000 entries, about 20 s of 60 fps video */
+	int scanned = 0;
+	while (scanned < 10000 && more && after < needed_after)
+	{
+		++scanned;
+		unsigned int data = (unsigned int)entry;
+		/* MPEG-2 sequence header, H.264 I-frame AUD, H.265 I-frame AUD or IRAP, with a PTS */
+		if (pts_t raw = entry >> 31; (entry & 0x1000000ULL) && raw != 0 && raw != last_raw &&
+		    ((data & 0xFF) == 0xB3 || (data & 0xE0FF) == 0x0009 || (data & 0xE07E) == 0x0046 || isHEVCIrapStructureEntry(data)))
+		{
+			pts_t ap_pts = raw;
+			last_raw = raw;
+			bool valid = fixupPTS(pos, ap_pts) == 0;
+			if (valid && ap_pts > start + max_distance)
+				more = false;
+			if (valid && ap_pts >= start - max_distance && ap_pts <= start + max_distance)
+			{
+				aps.push_back(std::make_pair(pos, ap_pts));
+				if (ap_pts > start)
+					++after;
+			}
+		}
+		more = more && m_streaminfo.getStructureEntryNext(pos, entry, 1) == 0;
+	}
+
+	int i = -1;
+	for (int n = 0; n < (int)aps.size() && aps[n].second <= start; ++n)
+		i = n;
+	i += direction;
+	if (i < 0 || i >= (int)aps.size())
+	{
+		eTrace("[eDVBTSTools] getNextAccessPointFromStructure: no access point %d from %lld", direction, start);
+		return -1;
+	}
+	offset = aps[i].first;
+	ts = aps[i].second;
+	eTrace("[eDVBTSTools] getNextAccessPointFromStructure: %d from %lld is %lld at %jd", direction, start, ts, (intmax_t)offset);
+	return 0;
 }
 
 void eDVBTSTools::calcBegin()

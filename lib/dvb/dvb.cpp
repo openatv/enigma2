@@ -2559,30 +2559,57 @@ void eDVBChannel::getNextSourceSpan(off_t current_offset, size_t bytes_read, off
 			if (pts < 0)
 				pts = 0;
 
+		off_t offset = 0;
+		bool have_offset = false;
+		const bool forward_ap_seek = relative == 2 && pts > 0; /* pts is overwritten below */
+
 		if (relative == 2) /* AP relative */
 		{
 			eDebug("[eDVBChannel] AP relative seeking: %lld, at %lld", pts, now);
 			pts_t nextap;
 			eSingleLocker l(m_tstools_lock);
-			if (m_tstools.getNextAccessPoint(nextap, now, pts))
-			{
-				pts = now - 90000; /* approx. 1s */
-				eDebug("[eDVBChannel] AP relative seeking failed!");
-			} else
+			if (m_tstools.getNextAccessPoint(nextap, now, pts) == 0)
 			{
 				pts = nextap;
 				eDebug("[eDVBChannel] next ap is %llu\n", pts);
 			}
+			else if (m_tstools.getNextAccessPointFromStructure(nextap, offset, now, pts) == 0)
+			{
+				pts = nextap;
+				have_offset = true;
+				eTrace("[eDVBChannel] next ap from structure data is %llu", pts);
+			} else
+			{
+				pts_t len;
+				bool forward = pts > 0;
+				pts = forward ? now + 90000 : now - 90000; /* approx. 1s */
+				if (forward && m_tstools.calcLen(len) == 0 && pts > len)
+					pts = len; /* not beyond the data written so far */
+				eDebug("[eDVBChannel] AP relative seeking failed!");
+				if (forward && pts <= now)
+					continue; /* nothing written after the current position yet */
+			}
 		}
 
-		off_t offset = 0;
 		m_tstools_lock.lock();
-		int r = m_tstools.getOffset(offset, pts, -1);
+		int r = have_offset ? 0 : m_tstools.getOffset(offset, pts, -1);
 		m_tstools_lock.unlock();
 		if (r)
 		{
 			eDebug("[eDVBChannel] get offset for pts=%llu failed!", pts);
 			continue;
+		}
+
+		if (forward_ap_seek && m_source_span.empty() && m_source)
+		{
+			/* The .sc data can be ahead of the recorded file and the pts->offset estimate can be
+			   too high. The length is negative when it is unknown (network streams). */
+			const off_t end = m_source->length();
+			if (end >= 0 && align(offset, blocksize) >= align(end, blocksize))
+			{
+				eDebug("[eDVBChannel] step forward to %jd is beyond the end of the data at %jd, ignored", (intmax_t)offset, (intmax_t)end);
+				continue;
+			}
 		}
 
 		eDebug("[eDVBChannel] ok, resolved skip (rel: %d, diff %lld), now at %16jx", relative, pts, (intmax_t)offset);
