@@ -3,12 +3,16 @@
 #undef EPG_DEBUG
 
 #include <lib/service/event.h>
+#include <cerrno>
+#include <cstdlib>
 #include <fcntl.h>
 #include <fstream>
 #include <iterator>
 #include <optional>
 #include <regex>
-#include <sys/vfs.h> // for statfs
+#include <sys/stat.h>
+#include <sys/vfs.h>
+#include <unistd.h>
 #include <lib/base/encoding.h>
 #include <lib/base/estring.h>
 #include <lib/base/esimpleconfig.h>
@@ -414,8 +418,9 @@ void eventData::cacheCorrupt(const char* context)
 	if (!isCacheCorrupt)
 	{
 		isCacheCorrupt = true;
-		if (!eEPGCache::instance->m_filename.empty())
-			unlink(eEPGCache::instance->m_filename.c_str()); // Remove corrupt EPG data
+		const std::string filename = eEPGCache::instance->cacheFileName();
+		if (!filename.empty())
+			unlink(filename.c_str()); // Remove corrupt EPG data
 	}
 }
 
@@ -423,6 +428,10 @@ void eventData::cacheCorrupt(const char* context)
 eEPGCache* eEPGCache::instance;
 static pthread_mutex_t cache_lock =
 	PTHREAD_RECURSIVE_MUTEX_INITIALIZER_NP;
+// Only one load or save of the cache file at a time. Always take it before cache_lock.
+static pthread_mutex_t file_lock = PTHREAD_MUTEX_INITIALIZER;
+// Only held while copying or changing the path, never during I/O.
+static pthread_mutex_t filename_lock = PTHREAD_MUTEX_INITIALIZER;
 
 DEFINE_REF(eEPGCache)
 
@@ -455,13 +464,25 @@ eEPGCache::eEPGCache()
 	instance = this;
 }
 
+std::string eEPGCache::cacheFileName(bool useDefault)
+{
+	singleLock lock(filename_lock);
+	if (useDefault && m_filename.empty())
+		m_filename = "/hdd/epg.dat";
+	return m_filename;
+}
+
 void eEPGCache::setCacheFile(const char *path)
 {
-	bool inited = !m_filename.empty();
-	m_filename = path;
+	bool inited;
+	{
+		singleLock lock(filename_lock);
+		inited = !m_filename.empty();
+		m_filename = path;
+	}
 	if (!inited)
 	{
-		eDebug("[eEPGCache] EPG setCacheFile read/write data from/to '%s'.", m_filename.c_str());
+		eDebug("[eEPGCache] EPG setCacheFile read/write data from/to '%s'.", path);
 		if (eDVBLocalTimeHandler::getInstance()->ready())
 			timeUpdated();
 	}
@@ -469,7 +490,7 @@ void eEPGCache::setCacheFile(const char *path)
 
 void eEPGCache::timeUpdated()
 {
-	if (!m_filename.empty())
+	if (!cacheFileName().empty())
 	{
 		if (!m_running)
 		{
@@ -1007,11 +1028,12 @@ void eEPGCache::thread()
 	{
 		eDebug("[eEPGCache] Thread failed to modify scheduling priority!  (%m)");
 	}
-	if (load_epg) { load(); }
+	if (load_epg)
+		loadCache(cacheFileName(true));
 	/*emit*/ epgCacheStarted();
 	cleanLoop();
 	runLoop();
-	save();
+	saveCache(cacheFileName());
 }
 
 static const char* EPGDAT_IN_FLASH = "/epg.dat";
@@ -1023,21 +1045,24 @@ void eEPGCache::clear()
 
 const static unsigned int EPG_MAGIC = 0x98765432;
 
+// Only Python callers hold the GIL. The EPG thread calls loadCache() directly.
 void eEPGCache::load()
 {
+	const std::string filename = cacheFileName(true);
+	Py_BEGIN_ALLOW_THREADS;
+	loadCache(filename);
+	Py_END_ALLOW_THREADS;
+}
+
+void eEPGCache::loadCache(const std::string &filename)
+{
+	singleLock lockfile(file_lock);
 	if(m_debug)
 		eDebug("[eEPGCache] Starting EPG cache load.");
 
-	if (m_filename.empty())
-		m_filename = "/hdd/epg.dat";
-
-	std::vector<char> vEPGDAT(m_filename.begin(), m_filename.end());
-	vEPGDAT.push_back('\0');
-	const char* EPGDAT = &vEPGDAT[0];
-	std::string filenamex = m_filename + ".loading";
-	std::vector<char> vEPGDATX(filenamex.begin(), filenamex.end());
-	vEPGDATX.push_back('\0');
-	const char* EPGDATX = &vEPGDATX[0];
+	const char *EPGDAT = filename.c_str();
+	const std::string loading = filename + ".loading";
+	const char *EPGDATX = loading.c_str();
 
 	FILE *f = fopen(EPGDAT, "rb");
 	int renameResult;
@@ -1219,77 +1244,151 @@ void eEPGCache::load()
 		eDebug("[eEPGCache] Finishing loading EPG cache.");
 }
 
+// Called from Python with the GIL held. Release it so the GUI can run while the file is written.
 void eEPGCache::save()
 {
-	if(m_debug)
-		eDebug("[eEPGCache] Starting EPG cache save.");
+	// Copy the name first, setCacheFile() can change it once the GIL is released.
+	const std::string filename = cacheFileName();
+	Py_BEGIN_ALLOW_THREADS;
+	saveCache(filename);
+	Py_END_ALLOW_THREADS;
+}
 
-	if (m_saveepg)
+// Called with cache_lock held.
+bool eEPGCache::canSaveCache() const
+{
+	return m_saveepg && !eventData::isCacheCorrupt && eventData::CacheSize && !eventDB.empty();
+}
+
+// Create the temporary file beside the target so rename() stays on the same filesystem.
+static FILE *openCacheTemp(std::string &target, std::string &temporary)
+{
+	struct stat info = {};
+	if (lstat(target.c_str(), &info) == 0)
 	{
-		if (eventData::isCacheCorrupt)
-			return;
-		// only save epg.dat if it is not empty
-		if (eventData::CacheSize < 1)
-			return;
-
-		std::vector<char> vEPGDAT(m_filename.begin(), m_filename.end());
-		vEPGDAT.push_back('\0');
-		const char* EPGDAT = &vEPGDAT[0];
-
-		/* create empty file */
-		FILE *f = fopen(EPGDAT, "wb");
-		if (!f)
+		if (S_ISLNK(info.st_mode))
 		{
-			eDebug("[eEPGCache] Failed to open '%s'!  (%m)", EPGDAT);
-			EPGDAT = EPGDAT_IN_FLASH;
-			f = fopen(EPGDAT, "wb");
-			if (!f)
-			{
-				eDebug("[eEPGCache] Failed to open '%s'!  (%m)", EPGDAT);
+			char *resolved = realpath(target.c_str(), nullptr);
+			if (!resolved)
+				return nullptr;
+			target = resolved;
+			free(resolved);
+			if (stat(target.c_str(), &info) < 0)
+				return nullptr;
+		}
+		if (!S_ISREG(info.st_mode))
+		{
+			errno = EINVAL;
+			return nullptr;
+		}
+	}
+	else if (errno != ENOENT)
+		return nullptr;
+
+	// A fixed name is safe with file_lock and reuses a file left behind by a crash.
+	temporary = target + ".saving";
+	int fd = open(temporary.c_str(), O_WRONLY | O_CREAT | O_TRUNC | O_NOFOLLOW | O_CLOEXEC, 0666);
+	if (fd < 0)
+		return nullptr;
+	if (info.st_mode && fchmod(fd, info.st_mode & 0777) < 0)
+		eDebug("[eEPGCache] Cannot preserve permissions for '%s'. (%m)", target.c_str());
+	FILE *f = fdopen(fd, "wb");
+	if (!f)
+	{
+		const int error = errno;
+		close(fd);
+		unlink(temporary.c_str());
+		errno = error;
+	}
+	return f;
+}
+
+// Must not use the Python API, the GIL is not held here.
+void eEPGCache::saveCache(const std::string &filename)
+{
+	singleLock lockfile(file_lock);
+	{
+		singleLock lock(cache_lock);
+		if (!canSaveCache())
+			return;
+	}
+
+	std::string target = filename.empty() ? EPGDAT_IN_FLASH : filename;
+	std::string temporary;
+	FILE *f = openCacheTemp(target, temporary);
+	if (!f && target != EPGDAT_IN_FLASH)
+	{
+		eDebug("[eEPGCache] Cannot create temporary file for '%s', trying flash. (%m)", target.c_str());
+		target = EPGDAT_IN_FLASH;
+		f = openCacheTemp(target, temporary);
+	}
+	if (!f)
+	{
+		eDebug("[eEPGCache] Cannot create temporary file for '%s'. (%m)", target.c_str());
+		return;
+	}
+
+	// writeCache releases cache_lock before flushing, syncing or replacing the file.
+	if (m_debug)
+		eDebug("[eEPGCache] Saving EPG cache to '%s'.", target.c_str());
+	bool ok = writeCache(f, target.c_str());
+	if (ok && (fflush(f) != 0 || fsync(fileno(f)) != 0))
+	{
+		eDebug("[eEPGCache] Failed to flush or sync '%s'. (%m)", temporary.c_str());
+		ok = false;
+	}
+	if (fclose(f) != 0)
+	{
+		eDebug("[eEPGCache] Failed to close '%s'. (%m)", temporary.c_str());
+		ok = false;
+	}
+	if (ok)
+	{
+		// cacheCorrupt() removes the file, don't bring it back.
+		singleLock lock(cache_lock);
+		if (!eventData::isCacheCorrupt)
+		{
+			if (rename(temporary.c_str(), target.c_str()) == 0)
 				return;
-			}
+			eDebug("[eEPGCache] Failed to replace '%s'. (%m)", target.c_str());
 		}
+	}
+	unlink(temporary.c_str());
+}
 
-		char* buf = realpath(EPGDAT, NULL);
-		if (!buf)
+bool eEPGCache::writeCache(FILE *f, const char *filename)
+{
+	struct statfs st = {};
+	if (fstatfs(fileno(f), &st) < 0)
+	{
+		eDebug("[eEPGCache] Cannot check free space for '%s'. (%m)", filename);
+		return false;
+	}
+	struct stat old = {};
+	const uint64_t reclaimable = stat(filename, &old) == 0 ? static_cast<uint64_t>(old.st_blocks) * 512 : 0;
+
+	// A clear or import may have run while opening the file or checking free space.
+	singleLock lock(cache_lock);
+	if (canSaveCache())
+	{
+		const uint64_t available = static_cast<uint64_t>(st.f_bfree) * st.f_bsize;
+		const uint64_t required = static_cast<uint64_t>(eventData::CacheSize) * 12 / 10;
+		if (available + reclaimable < required)
 		{
-			eDebug("[eEPGCache] Applying realpath to '%s' failed in save!  (%m)", EPGDAT);
-			fclose(f);
-			return;
+			eDebug("[eEPGCache] Not enough space for '%s': %ju bytes available, %ju needed.", filename, static_cast<uintmax_t>(available + reclaimable), static_cast<uintmax_t>(required));
+			return false;
 		}
-
-		if(m_debug)
-			eDebug("[eEPGCache] Store EPG to realpath '%s'.", buf);
-
-		struct statfs st = {};
-		off64_t tmp;
-		if (statfs(buf, &st) < 0) {
-			eDebug("[eEPGCache] Applying statfs '%s' failed in save!  (%m)", buf);
-			fclose(f);
-			free(buf);
-			return;
-		}
-
-		// check for enough free space on storage
-		tmp=st.f_bfree;
-		tmp*=st.f_bsize;
-		if ( tmp < (eventData::CacheSize*12)/10 ) // 20% overhead
+		// Not enough space for both files, so remove the old one first.
+		if (available < required && unlink(filename) < 0)
 		{
-			eDebug("[eEPGCache] Not enough free space at '%s' %jd bytes available but %u needed!", buf, (intmax_t)tmp, (eventData::CacheSize*12)/10);
-			fclose(f);
-			free(buf);
-			return;
+			eDebug("[eEPGCache] Failed to remove '%s'. (%m)", filename);
+			return false;
 		}
-
-		free(buf);
-
-		singleLock lockcache(cache_lock);
 
 		int cnt=0;
 		unsigned int magic = EPG_MAGIC;
 		fwrite(&magic, sizeof(int), 1, f);
-		const char *text = "UNFINISHED_V8";
-		fwrite( text, 13, 1, f );
+		fwrite("ENIGMA_EPG_V8", 13, 1, f);
 		int size = eventDB.size();
 		fwrite( &size, sizeof(int), 1, f );
 		for (eventCache::iterator service_it(eventDB.begin()); service_it != eventDB.end(); ++service_it)
@@ -1308,9 +1407,6 @@ void eEPGCache::save()
 				++cnt;
 			}
 		}
-
-		if(m_debug)
-			eDebug("[eEPGCache] %d events written to %s.", cnt, EPGDAT);
 
 		eventData::save(f);
 #ifdef ENABLE_PRIVATE_EPG
@@ -1339,13 +1435,16 @@ void eEPGCache::save()
 			}
 		}
 #endif
-		// write version string after binary data
-		// has been written to disk.
-		fsync(fileno(f));
-		fseek(f, sizeof(int), SEEK_SET);
-		fwrite("ENIGMA_EPG_V8", 13, 1, f);
-		fclose(f);
+		if (ferror(f))
+		{
+			eDebug("[eEPGCache] Failed to write EPG data for '%s'. (%m)", filename);
+			return false;
+		}
+		if (m_debug)
+			eDebug("[eEPGCache] Serialized %d events for '%s'.", cnt, filename);
+		return cnt > 0;
 	}
+	return false;
 }
 
 /** @copydoc eEPGCache::lookupEventTime

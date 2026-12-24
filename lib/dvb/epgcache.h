@@ -11,6 +11,8 @@
 
 #ifndef SWIG
 
+#include <atomic>
+#include <cstdio>
 #include <vector>
 #include <tr1/unordered_map>
 
@@ -157,8 +159,8 @@ private:
 	ePtr<eTimer> cleanTimer;
 	bool load_epg;
 	PSignal0<void> epgCacheStarted;
-	bool m_debug;
-	bool m_saveepg;
+	std::atomic<bool> m_debug;
+	std::atomic<bool> m_saveepg;
 	bool m_icetv_enabled;
 
 #ifdef ENABLE_PRIVATE_EPG
@@ -166,6 +168,11 @@ private:
 #endif
 
 	void thread();  // thread function
+	std::string cacheFileName(bool useDefault = false);
+	void loadCache(const std::string &filename);
+	void saveCache(const std::string &filename);
+	bool canSaveCache() const;
+	bool writeCache(FILE *f, const char *filename);
 
 #ifdef ENABLE_PRIVATE_EPG
 	void privateSectionRead(const uniqueEPGKey &, const uint8_t *);
