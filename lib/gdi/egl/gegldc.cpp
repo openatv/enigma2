@@ -2537,8 +2537,7 @@ eRect gEGLDC::logicalToSceneRect(const eRect& rect) const {
 }
 
 bool gEGLDC::currentFramebufferIsScene() const {
-	return m_bound_framebuffer && sceneFramebufferActive() &&
-		(m_bound_framebuffer == m_scene_framebuffer || m_bound_framebuffer == m_scene_spare_framebuffer);
+	return m_bound_framebuffer && sceneFramebufferActive() && m_bound_framebuffer == m_scene_framebuffer;
 }
 
 #ifdef GEGLDC_CHECK_STATE
@@ -2760,13 +2759,6 @@ bool gEGLDC::ensureSceneFramebuffer() {
 	return true;
 }
 
-bool gEGLDC::ensureSpareSceneFramebuffer() {
-	if (!ensureSceneFramebuffer())
-		return false;
-	return ensureSceneFramebufferObject(m_scene_spare_frame_texture, m_scene_spare_framebuffer, m_scene_spare_frame_valid,
-		m_scene_frame_width, m_scene_frame_height, "scene-spare");
-}
-
 void gEGLDC::deleteSceneFramebuffer() {
 	completeAnimation(m_event_animation.completion);
 	m_animation_deadline = 0;
@@ -2775,43 +2767,36 @@ void gEGLDC::deleteSceneFramebuffer() {
 	m_event_animation.selection = nullptr;
 	m_selection.reset();
 	m_scene_viewport_set = false;
-	if (!m_scene_framebuffer && !m_scene_frame_texture && !m_scene_spare_framebuffer && !m_scene_spare_frame_texture) {
+	if (!m_scene_framebuffer && !m_scene_frame_texture && !m_scene_spare_frame_texture) {
 		m_scene_frame_width = 0;
 		m_scene_frame_height = 0;
 		m_scene_frame_valid = false;
-		m_scene_spare_frame_valid = false;
 		m_scene_animation_old_texture = 0;
 		m_scene_animation_old_valid = false;
 		return;
 	}
 
 	if (isInitialized()) {
-		if (m_bound_framebuffer &&
-			(m_bound_framebuffer == m_scene_framebuffer || m_bound_framebuffer == m_scene_spare_framebuffer))
+		if (m_bound_framebuffer && m_bound_framebuffer == m_scene_framebuffer)
 			bindFramebuffer(0);
 		if (m_scene_framebuffer)
 			glDeleteFramebuffers(1, &m_scene_framebuffer);
 		if (m_scene_frame_texture)
 			glDeleteTextures(1, &m_scene_frame_texture);
-		if (m_scene_spare_framebuffer)
-			glDeleteFramebuffers(1, &m_scene_spare_framebuffer);
 		if (m_scene_spare_frame_texture)
 			glDeleteTextures(1, &m_scene_spare_frame_texture);
 	} else {
 		m_scene_framebuffer = 0;
 		m_scene_frame_texture = 0;
-		m_scene_spare_framebuffer = 0;
 		m_scene_spare_frame_texture = 0;
 	}
 
 	m_scene_framebuffer = 0;
 	m_scene_frame_texture = 0;
-	m_scene_spare_framebuffer = 0;
 	m_scene_spare_frame_texture = 0;
 	m_scene_frame_width = 0;
 	m_scene_frame_height = 0;
 	m_scene_frame_valid = false;
-	m_scene_spare_frame_valid = false;
 	m_scene_animation_old_texture = 0;
 	m_scene_animation_old_valid = false;
 }
@@ -2921,37 +2906,19 @@ bool gEGLDC::beginSceneFramebufferAnimation() {
 		return false;
 
 	flushTextBatch();
-	if (!ensureSpareSceneFramebuffer())
+	// Copy the old picture out and keep drawing into the scene. Drawing on into
+	// a copy would add the copy's rounding to the scene with every animation.
+	if (!bindSceneFramebuffer() || !captureSceneTexture(m_scene_spare_frame_texture, eRect(0, 0, m_width, m_height)))
 		return false;
-
-	const GLuint old_texture = m_scene_frame_texture;
-	const eRect full_frame(0, 0, m_width, m_height);
-
-	bindFramebuffer(m_scene_spare_framebuffer);
-	glViewport(0, 0, m_scene_frame_width, m_scene_frame_height);
-	m_scene_viewport_set = true;
-	glDisable(GL_SCISSOR_TEST);
-	glClearColor(0.0f, 0.0f, 0.0f, 0.0f);
-	glClear(GL_COLOR_BUFFER_BIT);
-	drawCopiedFrameTexture(old_texture, full_frame, full_frame, 1.0f, false);
-	glDisable(GL_BLEND);
-	m_scene_spare_frame_valid = true;
-
-	std::swap(m_scene_frame_texture, m_scene_spare_frame_texture);
-	std::swap(m_scene_framebuffer, m_scene_spare_framebuffer);
-	std::swap(m_scene_frame_valid, m_scene_spare_frame_valid);
 
 	m_scene_animation_old_texture = m_scene_spare_frame_texture;
-	m_scene_animation_old_valid = m_scene_animation_old_texture != 0 && m_scene_spare_frame_valid;
-	if (!m_scene_animation_old_valid)
-		return false;
+	m_scene_animation_old_valid = true;
 
 	static int scene_animation_log_count = 0;
 	if (scene_animation_log_count < 4) {
 		++scene_animation_log_count;
-		eDebug("[gEGLDC] scene animation zero-copy old=%u new=%u", m_scene_animation_old_texture, m_scene_frame_texture);
+		eDebug("[gEGLDC] scene animation old=%u new=%u", m_scene_animation_old_texture, m_scene_frame_texture);
 	}
-	bindSceneFramebuffer();
 	return true;
 }
 
@@ -3260,7 +3227,7 @@ void gEGLDC::deleteCompactTextures()
 	m_compactOld = m_compactNew = 0;
 }
 
-bool gEGLDC::captureCompactTexture(GLuint& texture, const eRect& source)
+bool gEGLDC::captureSceneTexture(GLuint& texture, const eRect& source)
 {
 	if (!sceneFramebufferActive() || !m_scene_frame_valid)
 		return false;
@@ -3271,7 +3238,7 @@ bool gEGLDC::captureCompactTexture(GLuint& texture, const eRect& source)
 		return false;
 
 	// Attribute errors to the capture, including its framebuffer bind.
-	gles::takeErrors("before compact capture");
+	gles::takeErrors("before scene capture");
 	bindFramebuffer(m_scene_framebuffer);
 	const bool existing = texture != 0;
 	if (!existing) glGenTextures(1, &texture);
@@ -3286,7 +3253,7 @@ bool gEGLDC::captureCompactTexture(GLuint& texture, const eRect& source)
 		glCopyTexImage2D(GL_TEXTURE_2D, 0, GL_RGBA, rect.x(), m_scene_frame_height - rect.bottom(), rect.width(), rect.height(), 0);
 	}
 	glBindTexture(GL_TEXTURE_2D, 0);
-	if (gles::takeErrors("compact capture") != GL_NO_ERROR) {
+	if (gles::takeErrors("scene capture") != GL_NO_ERROR) {
 		glDeleteTextures(1, &texture);
 		texture = 0;
 		return false;
@@ -3332,7 +3299,7 @@ void gEGLDC::queueWindowAnimation(const gAnimationSpec& spec) {
 		if (!compactReady && !m_pending_window_animation.active && !m_scene_animation_old_valid && explicitStyle &&
 			eventEnabled && eventEnabled[0] == '1' && windowAnimationIsCompact(animation) &&
 			rectPixels(rect) * 2 < (unsigned long long)m_width * m_height)
-			compactReady = captureCompactTexture(m_compactOld, rect);
+			compactReady = captureSceneTexture(m_compactOld, rect);
 #endif
 		const bool scene_animation_ready = !compactReady && (m_scene_animation_old_valid || beginSceneFramebufferAnimation());
 		if (!compactReady && !scene_animation_ready)
@@ -3367,16 +3334,14 @@ bool gEGLDC::runPendingWindowAnimation() {
 	m_pending_window_animation.active = false;
 	if (m_compactOld) {
 		const PendingWindowAnimation& pending = m_pending_window_animation;
-		if (captureCompactTexture(m_compactNew, pending.rect)) {
+		if (captureSceneTexture(m_compactNew, pending.rect)) {
 #ifdef HAVE_DREAMBCM_EGL
 			glFinish();
 #endif
 			const int duration = pending.durationMs > 0 ? clampInt(pending.durationMs, 60, 1500) : windowAnimationDurationMs(pending.rect, m_width, m_height);
 			// Retire an unused full-scene spare instead of retaining it beside the small layers.
-			if (m_scene_spare_framebuffer) glDeleteFramebuffers(1, &m_scene_spare_framebuffer);
 			if (m_scene_spare_frame_texture) glDeleteTextures(1, &m_scene_spare_frame_texture);
-			m_scene_spare_framebuffer = m_scene_spare_frame_texture = 0;
-			m_scene_spare_frame_valid = false;
+			m_scene_spare_frame_texture = 0;
 			eDebug("[e2egl:compact-animation] snapshot_bytes=%llu full_scene_bytes=%llu rect=%d,%d %dx%d",
 				rectPixels(logicalToSceneRect(pending.rect)) * 8ULL, (unsigned long long)m_scene_frame_width * m_scene_frame_height * 4ULL,
 				pending.rect.x(), pending.rect.y(), pending.rect.width(), pending.rect.height());
@@ -4858,7 +4823,7 @@ void gEGLDC::exec(const gOpcode* opcode) {
 			draw_time_recorded = true;
 			if (liveWindowAnimation && m_animation_deadline) {
 				if (m_event_animation.compact && m_event_animation.show) {
-					if (!captureCompactTexture(m_compactNew, m_event_animation.source))
+					if (!captureSceneTexture(m_compactNew, m_event_animation.source))
 						finishEventAnimation(true);
 					else
 						m_event_animation.newFrame = m_compactNew;
@@ -5465,7 +5430,6 @@ gEGLDC::gEGLDC(INativeWindowProvider* window_provider, int width, int height) : 
 	m_scene_frame_texture = 0;
 	m_scene_framebuffer = 0;
 	m_scene_spare_frame_texture = 0;
-	m_scene_spare_framebuffer = 0;
 	m_scene_animation_old_texture = 0;
 	m_last_frame_valid = false;
 	m_frame_restore_pending = false;
@@ -5476,7 +5440,6 @@ gEGLDC::gEGLDC(INativeWindowProvider* window_provider, int width, int height) : 
 	m_scene_frame_width = 0;
 	m_scene_frame_height = 0;
 	m_scene_frame_valid = false;
-	m_scene_spare_frame_valid = false;
 	m_scene_animation_old_valid = false;
 	m_scene_framebuffer_unavailable = false;
 	m_spinner_background_valid = false;
@@ -5568,12 +5531,10 @@ void gEGLDC::cleanupEGL() {
 	m_scene_frame_texture = 0;
 	m_scene_framebuffer = 0;
 	m_scene_spare_frame_texture = 0;
-	m_scene_spare_framebuffer = 0;
 	m_scene_animation_old_texture = 0;
 	m_scene_frame_width = 0;
 	m_scene_frame_height = 0;
 	m_scene_frame_valid = false;
-	m_scene_spare_frame_valid = false;
 	m_scene_animation_old_valid = false;
 	m_scene_framebuffer_unavailable = false;
 	m_last_frame_texture = 0;

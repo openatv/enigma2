@@ -156,7 +156,7 @@ private:
 	void abortEventAnimation();
 	GLuint m_compactOld = 0;
 	GLuint m_compactNew = 0;
-	bool captureCompactTexture(GLuint& texture, const eRect& source);
+	bool captureSceneTexture(GLuint& texture, const eRect& source);
 	void deleteCompactTextures();
 	void drawCompactTexture(GLuint texture, const eRect& dest, float alpha, bool blend);
 	GLuint m_last_frame_texture;
@@ -171,7 +171,6 @@ private:
 	void checkTrackedState();
 #endif
 	GLuint m_scene_spare_frame_texture;
-	GLuint m_scene_spare_framebuffer;
 	GLuint m_scene_animation_old_texture;
 	// Complete frame, usable for a full-screen restore.
 	bool m_last_frame_valid;
@@ -187,7 +186,6 @@ private:
 	int m_scene_frame_width;
 	int m_scene_frame_height;
 	bool m_scene_frame_valid;
-	bool m_scene_spare_frame_valid;
 	bool m_scene_animation_old_valid;
 	bool m_scene_framebuffer_unavailable;
 	bool m_spinner_background_valid;
@@ -358,7 +356,6 @@ private:
 	bool currentFramebufferIsScene() const;
 	bool ensureSceneFramebufferObject(GLuint& texture, GLuint& framebuffer, bool& valid, int width, int height, const char* label);
 	bool ensureSceneFramebuffer();
-	bool ensureSpareSceneFramebuffer();
 	void deleteSceneFramebuffer();
 	void markSurfaceLost();
 	bool bindSceneFramebuffer();
