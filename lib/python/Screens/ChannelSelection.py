@@ -147,7 +147,7 @@ def isUserBouquetRef(ref):
 
 
 def isSubBouquetRef(ref):
-	return bool(ref and ref.flags & eServiceReference.isDirectory and (getBouquetFilename(ref) or "").startswith(SUB_BOUQUET_PREFIX))
+	return bool(ref and ref.flags & eServiceReference.canDescent and not ref.flags & eServiceReference.isGroup and (getBouquetFilename(ref) or "").startswith(SUB_BOUQUET_PREFIX))
 
 
 def isFixedUserBouquetRef(ref):
@@ -230,17 +230,21 @@ def readBouquetLinks(path):
 					yield None if filename in ("", ".", "..") or "FROM BOUQUET" in filename or "\ufffd" in filename else filename
 
 
-def getDeletedBouquetLinks(loaded, skipDamaged=False):
-	"""Return the file names of all bouquets below the user bouquets that are not loaded, or None if they can't be read completely."""
+def getDeletedBouquetLinks(loaded, skipDamaged=False, moved=None):
+	"""Return the file names of all bouquets below the user bouquets that are not loaded, or None if they can't be read completely.
+
+	moved is an optional tuple (source, filename): also search for other links to this loaded bouquet than the one in source."""
 	# These are the deleted user bouquets ("userbouquet.*.del"), which can be restored, and user bouquets that eDVBDB
 	# neither loads nor renames because bouquets.tv or bouquets.radio has a damaged line. Nobody knows which bouquet
 	# this line links, so bouquets.tv and bouquets.radio are checked as well.
 	linked = set()
 	try:
 		pending = [join(BOUQUET_DIR, x) for x in listdir(BOUQUET_DIR) if x in ("bouquets.tv", "bouquets.radio") or x.startswith("userbouquet") and x.endswith((".del", ".tv", ".radio")) and x not in loaded]
+		movedSource, movedFilename = moved or (None, None)
 		while pending:
 			path = pending.pop()
-			for filename in set(readBouquetLinks(path)) - linked - loaded:
+			ignored = loaded if path == join(BOUQUET_DIR, movedSource or "") else loaded - {movedFilename}
+			for filename in set(readBouquetLinks(path)) - linked - ignored:
 				if filename:
 					linked.add(filename)
 					linkedPath = getBouquetFilePath(filename)
@@ -1312,6 +1316,9 @@ class ChannelSelectionEdit:
 				return False
 			if getParentBouquetFilenames(filename) - {getBouquetFilename(source)}:  # The other link would point to a missing file.
 				return self.moveBouquetFailed(f"The bouquet '{filename}' is linked from another bouquet too, so it can't be renamed!")
+			deletedLinks = getDeletedBouquetLinks(getLinkedBouquetFilenames(), moved=(getBouquetFilename(source), filename))
+			if deletedLinks is None or filename in deletedLinks:  # It would be missing after the deleted bouquet is restored.
+				return self.moveBouquetFailed(f"The bouquet '{filename}' is or can be linked from a deleted bouquet, so it can't be renamed!")
 			bouquetID, extension = filename[len(USER_BOUQUET_PREFIX):].rsplit(".", 1)
 			newFilename = self.getFreeBouquetFilename(SUB_BOUQUET_PREFIX, bouquetID, f".{extension}")
 		oldPath = getBouquetFilePath(filename)
@@ -1602,6 +1609,8 @@ class ChannelSelectionEdit:
 
 	def doMark(self):
 		ref = self.servicelist.getCurrent()
+		if ref.flags & eServiceReference.canDescent and not ref.flags & eServiceReference.isGroup:  # A bouquet is not a service.
+			return
 		if self.servicelist.isMarked(ref):
 			self.servicelist.removeMarked(ref)
 		else:
@@ -1973,7 +1982,7 @@ class ChannelContextMenu(Screen):
 						appendWhenValid(current, menu, (_("Edit Alternatives"), self.editAlternativeServices), level=2)
 						appendWhenValid(current, menu, (_("Show Alternatives"), self.showAlternativeServices), level=2)
 						appendWhenValid(current, menu, (_("Remove All Alternatives"), self.removeAlternativeServices), level=2)
-					elif not current_sel_flags & (eServiceReference.isMarker | eServiceReference.isDirectory):  # No alternatives for a sub-bouquet.
+					elif not current_sel_flags & (eServiceReference.isMarker | eServiceReference.isDirectory | eServiceReference.canDescent):  # No alternatives for a sub-bouquet.
 						appendWhenValid(current, menu, (_("Add Alternatives"), self.addAlternativeServices), level=2)
 			else:
 				if csel.bouquet_mark_edit == EDIT_BOUQUET:
