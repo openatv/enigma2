@@ -3154,10 +3154,12 @@ int eDVBDBQueryBase::compareLessEqual(const eServiceReferenceDVB &a, const eServ
 
 	if ((sortmode == eDVBChannelQuery::tName) || (sortmode == eDVBChannelQuery::tProvider))
 	{
-		if (a.name.empty() && m_db->getService(a, a_service))
-			return 1;
-		if (b.name.empty() && m_db->getService(b, b_service))
-			return 1;
+		// A service that is not found is neither less than a known one nor less than another
+		// unknown one. So the unknown ones end up behind the known ones and keep their order.
+		bool a_unknown = a.name.empty() && m_db->getService(a, a_service);
+		bool b_unknown = b.name.empty() && m_db->getService(b, b_service);
+		if (a_unknown || b_unknown)
+			return !a_unknown && b_unknown;
 	}
 
 	switch (sortmode)
@@ -3230,7 +3232,9 @@ bool eDVBDBQueryBase::sortByName(std::list<eServiceReference> &list)
 	// has to return the same as compareLessEqual() in every case
 	entries.sort([](const sortEntry &a, const sortEntry &b)
 	{
-		return !a.name || !b.name || *a.name < *b.name;
+		if (!a.name || !b.name)
+			return a.name && !b.name;
+		return *a.name < *b.name;
 	});
 
 	for (const sortEntry &entry : entries)
