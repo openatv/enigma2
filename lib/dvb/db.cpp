@@ -1250,7 +1250,8 @@ RESULT eDVBDB::writeServicelist(const std::string &filename)
 				fprintf(g, ",C:%x", *ca);
 		}
 
-		int sflags = i->second->m_flags &= ~eDVBService::dxIntIsinBouquet; // ignore in bouquet flag
+		// these flags are only for internal use, don't save them and don't change them
+		const int sflags = i->second->m_flags & ~(eDVBService::dxIntIsinBouquet | eDVBService::dxIsParentalProtected);
 
 		if (sflags) {
 			fprintf(f, ",f:%x", sflags);

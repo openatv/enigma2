@@ -33,6 +33,7 @@ config.ParentalControl.servicepin = ConfigSubList()
 config.ParentalControl.servicepin.append(ConfigPIN(default=0))
 config.ParentalControl.age = ConfigSelection(default=18, choices=[(0, _("No age block"))] + [(x, "%d+" % x) for x in range(3, 19)])
 config.ParentalControl.hideBlacklist = ConfigYesNo(default=False)
+config.ParentalControl.serviceFlagsMigrated = ConfigYesNo(default=False)
 config.ParentalControl.config_sections = ConfigSubsection()
 config.ParentalControl.config_sections.main_menu = ConfigYesNo(default=False)
 config.ParentalControl.config_sections.configuration = ConfigYesNo(default=False)
@@ -145,16 +146,16 @@ class ParentalControl:
 
 	def unProtectService(self, service):
 		if service in self.blacklist:
-			oldBlacklist = list(self.blacklist)
+			oldBlacklist = self.blacklist.copy()
 			self.serviceMethodWrapper(service, self.removeServiceFromList, self.blacklist)
 			self.updateBlacklist(release=True)  # The PIN was entered. A service can be in more than one protected bouquet.
-			self.unhideServices(oldBlacklist)
+			for oldService, types in oldBlacklist.items():
+				self.unhideService(oldService, types)
 			refreshServiceList()
 
-	def unhideServices(self, services):  # A service that is no longer protected must not stay hidden by hideBlacklist.
-		for service in services:
-			if TYPE_BOUQUET not in service and service not in self.blacklist:
-				eDVBDB.getInstance().removeFlag(eServiceReference(service), FLAG_IS_PARENTAL_PROTECTED | FLAG_DONT_SHOW)
+	def unhideService(self, service, type):  # A service that is no longer protected must not stay hidden by hideBlacklist.
+		if TYPE_BOUQUET not in service and service not in self.blacklist:
+			eDVBDB.getInstance().removeFlag(eServiceReference(service), FLAG_IS_PARENTAL_PROTECTED)
 
 	# Read the services of the protected bouquets again. Services are only released on request,
 	# because the PIN is not needed to delete a protected bouquet or to remove services from it.
@@ -294,7 +295,10 @@ class ParentalControl:
 	def open(self):
 		oldBlacklist = self.blacklist if self.filesOpened else {}
 		self.blacklist = self.openListFromFile(LIST_BLACKLIST)
-		self.unhideServices(oldBlacklist)
+		if not self.filesOpened and not config.ParentalControl.serviceFlagsMigrated.value:
+			self.migrateServiceFlags()
+		for service, types in oldBlacklist.items():
+			self.unhideService(service, types)
 		self.hideBlacklist()
 		if oldBlacklist and not self.blacklist:  # Without protected services hideBlacklist does not refresh the service list.
 			refreshServiceList()
@@ -303,22 +307,39 @@ class ParentalControl:
 			self.filesOpened = True
 			refreshServiceList()
 
-	# FLAG_IS_PARENTAL_PROTECTED is not loaded from the lamedb, so a service that is no longer protected can
-	# not stay hidden after a restart. Older versions used FLAG_DONT_SHOW, which is loaded. It is replaced
-	# here, otherwise the services of an existing installation would stay hidden when the PIN was entered.
+	# Older versions used FLAG_DONT_SHOW to hide the protected services and the direct members of the protected
+	# bouquets. It is saved in the lamedb, so these services would stay hidden when the PIN was entered. This is
+	# only done once, because the flag can also be set for a service that was hidden for another reason.
+	#
+	def migrateServiceFlags(self):
+		services = []
+		for service, types in self.blacklist.items():
+			if TYPE_SERVICE in types:
+				services.append(service)
+			elif TYPE_BOUQUET in types:
+				services.extend(ref[0] for ref in self.readServicesFromBouquet(service, "C"))
+		database = eDVBDB.getInstance()
+		services = [ref for ref in map(eServiceReference, services) if database.getFlag(ref) & FLAG_DONT_SHOW]
+		for service in services:
+			database.removeFlag(service, FLAG_DONT_SHOW)
+		if not services or database.flush() == 0:  # Try it again after the next start if the lamedb can't be saved.
+			config.ParentalControl.serviceFlagsMigrated.value = True
+			config.ParentalControl.serviceFlagsMigrated.save()
+
+	# FLAG_IS_PARENTAL_PROTECTED is not saved in the lamedb, so a service that is no longer protected can not
+	# stay hidden after a restart. FLAG_DONT_SHOW is not changed, it belongs to services that are hidden for
+	# another reason.
 	#
 	def hideBlacklist(self, refresh=True):
 		if self.blacklist:
 			if config.ParentalControl.servicepinactive.value and config.ParentalControl.storeservicepin.value != "never" and config.ParentalControl.hideBlacklist.value and not self.sessionPinCached:
 				for ref in self.blacklist:
 					if TYPE_BOUQUET not in ref:
-						service = eServiceReference(ref)
-						eDVBDB.getInstance().addFlag(service, FLAG_IS_PARENTAL_PROTECTED)
-						eDVBDB.getInstance().removeFlag(service, FLAG_DONT_SHOW)
+						eDVBDB.getInstance().addFlag(eServiceReference(ref), FLAG_IS_PARENTAL_PROTECTED)
 			else:
 				for ref in self.blacklist:
 					if TYPE_BOUQUET not in ref:
-						eDVBDB.getInstance().removeFlag(eServiceReference(ref), FLAG_IS_PARENTAL_PROTECTED | FLAG_DONT_SHOW)
+						eDVBDB.getInstance().removeFlag(eServiceReference(ref), FLAG_IS_PARENTAL_PROTECTED)
 			if refresh:
 				refreshServiceList()
 
