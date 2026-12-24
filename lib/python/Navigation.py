@@ -61,7 +61,7 @@ class Navigation:
 		self.currentlyPlayingServiceOrGroup = None
 		self.currentlyPlayingService = None
 		self.originalPlayingServiceReference = None
-		self.groupServices = None  # Set by ChannelSelection for the next call of playService(), if the service of a group was already checked.
+		self.groupServices = None  # Set for the next call of playService(), if the parental control was already checked for the service of a group.
 		Screens.Standby.TVstate()
 		self.skipWakeup = False
 		self.skipTVWakeup = False
@@ -468,10 +468,23 @@ class Navigation:
 		if InfoBarInstance:
 			currentServiceSource = InfoBarInstance.session.screen["CurrentService"]
 
-		playref, alternativeref = self.groupServices or self.getGroupService(ref)  # Select the service only once, so the service that is checked is the one that is played.
-		self.groupServices = None
+		checkedServices, self.groupServices = self.groupServices, None
+		services = checkedServices or self.getGroupService(ref)  # Select the service only once, so the service that is checked is the one that is played.
+		playref, alternativeref = services
 
-		if not checkParentalControl or parentalControl.isServicePlayable(ref, boundFunction(self.playService, checkParentalControl=False, forceRestart=forceRestart, adjust=adjust, dvbiTarget=dvbiTarget), groupService=alternativeref):
+		def retryPlayService():
+			# The tuner of the previous service is free now, so another service of the group can be the best one. But the
+			# zap is already saved, so do not ask for a PIN any more. If the new service needs it, play the checked one.
+			newServices = self.getGroupService(ref)
+			if checkParentalControl and newServices[1] and not parentalControl.isServicePlayable(newServices[1], None):
+				newServices = services
+			self.groupServices = newServices
+			try:
+				self.playService(ref, checkParentalControl, forceRestart, adjust)
+			finally:
+				self.groupServices = None
+
+		if checkedServices or not checkParentalControl or parentalControl.isServicePlayable(ref, boundFunction(self.playService, checkParentalControl=False, forceRestart=forceRestart, adjust=adjust, dvbiTarget=dvbiTarget), groupService=alternativeref):
 			self.cancelDVBIFailure()
 			self.cancelStreamRetry(reset=not streamRetry)
 
@@ -519,7 +532,7 @@ class Navigation:
 							if oldref and ("://" in oldref.getPath() or streamrelay.checkService(oldref)):
 								print("[Navigation] Streaming was active, try again.")  # Use timer to give the stream server the time to deallocate the tuner.
 								self.retryServicePlayTimer = eTimer()
-								self.retryServicePlayTimer.callback.append(boundFunction(self.playService, ref, checkParentalControl, forceRestart, adjust))
+								self.retryServicePlayTimer.callback.append(retryPlayService)
 								self.retryServicePlayTimer.start(500, True)
 						else:
 							print(f"[Navigation] Alternative ref as simulate is '{alternativeref.toString()}'.")
@@ -589,7 +602,7 @@ class Navigation:
 					self.retryServicePlayCount = 1  # Pre-arm retry cycle in case play fails after delay.
 					print("[Navigation] Stream relay was active, delay the zap till tuner is freed.")
 					self.retryServicePlayTimer = eTimer()
-					self.retryServicePlayTimer.callback.append(boundFunction(self.playService, ref, checkParentalControl, forceRestart, adjust))
+					self.retryServicePlayTimer.callback.append(retryPlayService)
 					delay = 2000 if self.firstStart else config.misc.softcam_streamrelay_delay.value
 					self.firstStart = False
 					self.retryServicePlayTimer.start(delay, True)
@@ -610,7 +623,7 @@ class Navigation:
 					if self.retryServicePlayCount > 0 and self.retryServicePlayCount <= 20:
 						print(f"[Navigation] Streaming was active, try again (attempt {self.retryServicePlayCount}).")  # Use timer to give the stream server the time to deallocate the tuner.
 						self.retryServicePlayTimer = eTimer()
-						self.retryServicePlayTimer.callback.append(boundFunction(self.playService, ref, checkParentalControl, forceRestart, adjust))
+						self.retryServicePlayTimer.callback.append(retryPlayService)
 						self.retryServicePlayTimer.start(500, True)
 						self.retryServicePlayCount += 1
 					elif self.retryServicePlayCount > 20:

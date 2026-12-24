@@ -93,8 +93,7 @@ class ParentalControl:
 
 	# For a group (alternatives), groupService is the service that is going to be played. It is checked as well.
 	#
-	def isServicePlayable(self, ref, callback, session=None, groupService=None):
-		self.session = session
+	def isServicePlayable(self, ref, callback, session=None, groupService=None):  # Without a callback the PIN is not asked.
 		if not config.ParentalControl.servicepinactive.value:
 			return True
 		# Check if configuration has already been read or if the significant values have changed.
@@ -116,6 +115,9 @@ class ParentalControl:
 		if (age and age >= config.ParentalControl.age.value) or service and service in self.blacklist:
 			if self.sessionPinCached:  # Check if the session PIN is cached.
 				return True
+			if callback is None:
+				return False
+			self.session = session
 			self.callback = callback
 			title = "FROM BOUQUET \"userbouquet." in service and _("This bouquet is protected by a parental control PIN!") or _("This service is protected by a parental control PIN!")
 			if session:
