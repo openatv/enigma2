@@ -438,7 +438,7 @@ class Navigation:
 		playref = getBestPlayableServiceReference(ref, ref)
 		return playref, playref or getBestPlayableServiceReference(ref, eServiceReference(), True)
 
-	def playService(self, ref, checkParentalControl=True, forceRestart=False, adjust=True, ignoreStreamRelay=False, event=None, dvbiFallback=False, dvbiTarget=None, streamRetry=False):
+	def playService(self, ref, checkParentalControl=True, forceRestart=False, adjust=True, ignoreStreamRelay=False, event=None, dvbiFallback=False, dvbiTarget=None, streamRetry=False, groupServices=None):
 
 		if exists("/proc/stb/lcd/symbol_signal"):
 			signal = "1" if config.lcd.mode.value and ref and "0:0:0:0:0:0:0:0:0" not in ref.toString() else "0"
@@ -467,7 +467,7 @@ class Navigation:
 		if InfoBarInstance:
 			currentServiceSource = InfoBarInstance.session.screen["CurrentService"]
 
-		playref, alternativeref = self.getGroupService(ref)  # Select the service only once, so the service that is checked is the one that is played.
+		playref, alternativeref = groupServices or self.getGroupService(ref)  # Select the service only once, so the service that is checked is the one that is played.
 
 		if not checkParentalControl or parentalControl.isServicePlayable(ref, boundFunction(self.playService, checkParentalControl=False, forceRestart=forceRestart, adjust=adjust, dvbiTarget=dvbiTarget), groupService=alternativeref):
 			self.cancelDVBIFailure()
