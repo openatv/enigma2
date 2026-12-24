@@ -46,6 +46,9 @@ private:
 	void unbindVAO();
 
 public:
+	// Two equal last stops make a gradient of two colors.
+	static bool sameGradientStop(const gRGB& a, const gRGB& b);
+
 	gAdvancedShader();
 	~gAdvancedShader();
 

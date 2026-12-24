@@ -246,11 +246,40 @@ void gSelectionAnimation::compose(gEGLDC& dc, const gAnimationFrame& frame) cons
 	// Inside the old and new row, copy from the frame showing it selected: text stays above the bar.
 	// Rounded rows are cut to the bar's outline and to their own, or their corners would show in the bar.
 	const bool rounded = m_spec.bar.radius > 0 && m_spec.bar.radius_edges && !m_spec.bar.pixmap;
+	// A gradient along the way moves with the bar, so the rows' own one stays out.
+	const gBarStyle& bar = m_spec.bar;
+	gGradientFill fill{bar.gradient, bar.gradient_orientation == 1, bar.gradient_alpha_blend, bar.base, 0, eRect()};
+	const bool replaceable = bar.gradient.size() > 1 && !bar.pixmap && (bar.filled || !bar.gradient_alpha_blend);
 	const auto copyRow = [&](GLuint texture, const eRect& row) {
 		const eRect area = moving & row;
+		const bool shifted = fill.vertical ? moving.y() != row.y() : moving.x() != row.x();
+		const bool contentOnly = shifted && replaceable;
 		const gRoundedClip clip{moving, row, m_spec.bar.radius, m_spec.bar.radius_edges};
-		if (!area.empty())
+		if (area.empty())
+			return;
+		if (!contentOnly) {
 			dc.drawCopiedFrameTexture(texture, area, area, 1.0f, false, rounded ? &clip : nullptr);
+			return;
+		}
+		const auto copyContent = [&](const gRegion& part) {
+			for (const eRect& rect : part.rects)
+				dc.drawCopiedFrameTexture(texture, rect, rect, 1.0f, false, &clip, &fill);
+		};
+		// Below each window in front the gradient looks different.
+		gRegion rest(area);
+		if (m_spec.windows) {
+			for (const gWindowCover& window : *m_spec.windows) {
+				const gRegion part = rest & gRegion(window.rect);
+				if (!window.picture || part.empty())
+					continue;
+				fill.window = dc.m_texture_manager.getTexture(window.picture);
+				fill.window_rect = window.rect;
+				copyContent(part);
+				rest -= part;
+			}
+		}
+		fill.window = 0;
+		copyContent(rest);
 	};
 	copyRow(frame.before, m_spec.from);
 	copyRow(frame.after, m_spec.to);

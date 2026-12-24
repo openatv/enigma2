@@ -3095,7 +3095,7 @@ void gEGLDC::copiedTextureSize(GLuint texture, int& width, int& height) const {
 	}
 }
 
-void gEGLDC::drawCopiedFrameTexture(GLuint texture, const eRect& dest, const eRect& source, float alpha, bool blend, const gRoundedClip* clip, const gWindowCorners& corners) {
+void gEGLDC::drawCopiedFrameTexture(GLuint texture, const eRect& dest, const eRect& source, float alpha, bool blend, const gRoundedClip* clip, const gGradientFill* fill, const gWindowCorners& corners) {
 	e2eglScopedTimer timer(m_frame_stats.copy_us);
 	if (!texture || dest.empty() || source.empty())
 		return;
@@ -3128,7 +3128,7 @@ void gEGLDC::drawCopiedFrameTexture(GLuint texture, const eRect& dest, const eRe
 		glDisable(GL_BLEND);
 	}
 
-	if (!clip || !m_texture_shader.drawClippedCopy(dest, texture, u0, v0, u1, v1, *clip))
+	if (!clip || !m_texture_shader.drawClippedCopy(dest, texture, u0, v0, u1, v1, *clip, fill))
 		drawWindowTexture(texture, dest, source, clampFloat(alpha, 0.0f, 1.0f), corners, u0, v0, u1, v1);
 	++m_frame_stats.frame_copy_draws;
 	m_frame_stats.frame_copy_pixels += rectPixels(dest);
@@ -3161,7 +3161,7 @@ void gEGLDC::drawStripedWindowTexture(GLuint texture, const eRect& source, float
 		eRect strip_dest = strip_source;
 		const int offset = (int)((1.0f - local) * source.height() * 0.18f);
 		strip_dest.moveBy(0, (i & 1) ? offset : -offset);
-		drawCopiedFrameTexture(texture, strip_dest, strip_source, local, true, nullptr, corners);
+		drawCopiedFrameTexture(texture, strip_dest, strip_source, local, true, nullptr, nullptr, corners);
 	}
 }
 
@@ -3254,7 +3254,7 @@ void gEGLDC::drawAnimatedWindowTexture(GLuint texture, const eRect& source, floa
 
 	float alpha = visible_progress;
 	eRect dest = animatedWindowDestRect(source, visible_progress, show, animation, &alpha);
-	drawCopiedFrameTexture(texture, dest, source, alpha, true, nullptr, corners);
+	drawCopiedFrameTexture(texture, dest, source, alpha, true, nullptr, nullptr, corners);
 }
 
 void gEGLDC::deleteCompactTextures()

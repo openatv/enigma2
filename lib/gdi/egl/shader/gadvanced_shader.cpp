@@ -347,7 +347,7 @@ static int channelDistance(unsigned char a, unsigned char b) {
 	return a > b ? a - b : b - a;
 }
 
-static bool nearlySameGradientStop(const gRGB& a, const gRGB& b) {
+bool gAdvancedShader::sameGradientStop(const gRGB& a, const gRGB& b) {
 	return a.a == b.a && channelDistance(a.r, b.r) <= 1 && channelDistance(a.g, b.g) <= 1 && channelDistance(a.b, b.b) <= 1;
 }
 
@@ -490,7 +490,7 @@ void gAdvancedShader::drawAdvancedRect(float x, float y, float width, float heig
 
 	if (gradient_colors.size() > 0) {
 		int stops_count = gradient_colors.size() > 16 ? 16 : gradient_colors.size();
-		const bool collapse_tail_stop = stops_count > 2 && nearlySameGradientStop(gradient_colors[1], gradient_colors[2]);
+		const bool collapse_tail_stop = stops_count > 2 && sameGradientStop(gradient_colors[1], gradient_colors[2]);
 		if (collapse_tail_stop)
 			stops_count = 2;
 		m_uniforms.uniform1i(m_num_stops_location, stops_count);

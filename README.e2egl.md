@@ -411,15 +411,16 @@ small per-window snapshots instead of a full-frame capture.
 
 ### Listbox selection
 
-The listbox animation draws the new frame, restores the target row from the
-old frame and moves the selection bar (selection pixmap or advanced shader
-rect), painted like a selected row at rest. Inside the old and the new row the bar is taken from
-the frame that shows that row selected, so the row text stays above it.
-Windows in front of the listbox are drawn over the bar again: hidden parts
-come from the new frame, translucent modal windows from their composition
-buffer. Because the listbox repaints both rows around the opcode, the
-presented frame is captured on flips outside a running animation while listbox
-animations are on and used as the old frame.
+The listbox animation draws the new frame, restores the target row from the old
+frame and moves the selection bar (selection pixmap or advanced shader rect),
+painted like a selected row at rest. Inside the old and the new row the bar is
+taken from the frame that shows that row selected, so the row text stays above
+it. A gradient along the movement is left out there and moves with the bar.
+Windows in front of the listbox are drawn over the bar again: hidden parts come
+from the new frame, translucent modal windows from their composition buffer.
+Because the listbox repaints both rows around the opcode, the presented frame
+is captured on flips outside a running animation while listbox animations are
+on and used as the old frame.
 
 Event renderer: a key repeat is one gesture. A spec during a gesture only
 moves the target; the gesture ends when the bar reaches it. A wrap (the
