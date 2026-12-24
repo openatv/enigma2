@@ -503,7 +503,7 @@ void eListbox::updateScrollBar()
 		m_content_changed = false;
 		if (m_scrollbar_mode == showTopAlways || m_scrollbar_mode == showTopOnDemand)
 		{
-			m_content->setSize(eSize(m_itemwidth, height - m_scrollbar_height - m_scrollbar_offset));
+			m_content->setSize(eSize(m_itemwidth, std::min(m_itemheight, height - m_scrollbar_height - m_scrollbar_offset)));
 			m_scrollbar_calcsize = setScrollbarPosition();
 			if (entries > m_max_columns || m_scrollbar_mode == showTopAlways)
 			{
@@ -540,7 +540,7 @@ void eListbox::updateScrollBar()
 		{
 			if (m_orientation == orHorizontal)
 			{
-				m_content->setSize(eSize(m_itemwidth, height - m_scrollbar_height - m_scrollbar_offset));
+				m_content->setSize(eSize(m_itemwidth, std::min(m_itemheight, height - m_scrollbar_height - m_scrollbar_offset)));
 			}
 			else if (m_orientation == orVertical)
 			{
@@ -557,7 +557,7 @@ void eListbox::updateScrollBar()
 		else
 		{
 			if (m_orientation == orHorizontal)
-				m_content->setSize(eSize(m_itemwidth, height));
+				m_content->setSize(eSize(m_itemwidth, std::min(m_itemheight, height)));
 			else if (m_orientation == orVertical)
 				m_content->setSize(eSize(width, m_itemheight));
 			else
