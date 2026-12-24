@@ -3156,8 +3156,11 @@ int eDVBDBQueryBase::compareLessEqual(const eServiceReferenceDVB &a, const eServ
 	{
 		// A service that is not found is neither less than a known one nor less than another
 		// unknown one. So the unknown ones end up behind the known ones and keep their order.
-		bool a_unknown = a.name.empty() && m_db->getService(a, a_service);
-		bool b_unknown = b.name.empty() && m_db->getService(b, b_service);
+		// The provider is only known from the service list, so that sort mode looks up every
+		// service, also one that has a name of its own.
+		const bool by_provider = sortmode == eDVBChannelQuery::tProvider;
+		const bool a_unknown = (by_provider || a.name.empty()) && m_db->getService(a, a_service);
+		const bool b_unknown = (by_provider || b.name.empty()) && m_db->getService(b, b_service);
 		if (a_unknown || b_unknown)
 			return !a_unknown && b_unknown;
 	}
