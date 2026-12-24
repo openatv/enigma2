@@ -181,7 +181,7 @@ def getSubBouquetFilenames(bouquet, visited=None):
 	visited = set() if visited is None else visited
 	serviceList = eServiceCenter.getInstance().list(bouquet)
 	for ref in (serviceList and serviceList.getContent("R")) or []:
-		if ref.flags & eServiceReference.isDirectory and not ref.flags & eServiceReference.isGroup:
+		if ref.flags & eServiceReference.canDescent and not ref.flags & eServiceReference.isGroup:  # The links that eDVBDB follows.
 			filename = getBouquetFilename(ref)
 			if filename and filename not in visited:
 				visited.add(filename)
@@ -206,7 +206,7 @@ def getParentBouquetFilenames(filename):
 		bouquet = pending.pop()
 		serviceList = eServiceCenter.getInstance().list(bouquet)
 		for ref in (serviceList and serviceList.getContent("R")) or []:
-			if ref.flags & eServiceReference.isDirectory and not ref.flags & eServiceReference.isGroup:
+			if ref.flags & eServiceReference.canDescent and not ref.flags & eServiceReference.isGroup:
 				refFilename = getBouquetFilename(ref)
 				if refFilename == filename:
 					parents.add(getBouquetFilename(bouquet))
@@ -216,21 +216,39 @@ def getParentBouquetFilenames(filename):
 	return parents
 
 
-def getDeletedBouquetLinks(loaded):
-	"""Return the file names of all bouquets below the user bouquets that are not loaded, or None if a file can't be read."""
+def readBouquetLinks(path):
+	"""Yield the file name of each bouquet that is linked in this bouquet file, or None for a line that can't be interpreted."""
+	with open(path, encoding="UTF-8", errors="replace") as file:
+		for line in file:
+			if search(r"^#SERVICE(?!:? \d+:0:)", line):  # A normal service has no flags.
+				ref = eServiceReference(line[10 if line.startswith("#SERVICE:") else 9:].rstrip("\r\n"))
+				if not ref.valid():
+					yield None
+				elif ref.flags & eServiceReference.canDescent:
+					# Like eDVBDB::loadBouquet(), also accept a file name or path without "FROM BOUQUET".
+					filename = (getBouquetFilename(ref) or ref.getPath()).rsplit("/", 1)[-1]
+					yield None if filename in ("", ".", "..") or "FROM BOUQUET" in filename or "\ufffd" in filename else filename
+
+
+def getDeletedBouquetLinks(loaded, skipDamaged=False):
+	"""Return the file names of all bouquets below the user bouquets that are not loaded, or None if they can't be read completely."""
 	# These are the deleted user bouquets ("userbouquet.*.del"), which can be restored, and user bouquets that eDVBDB
-	# neither loads nor renames because bouquets.tv or bouquets.radio has a damaged line.
+	# neither loads nor renames because bouquets.tv or bouquets.radio has a damaged line. Nobody knows which bouquet
+	# this line links, so bouquets.tv and bouquets.radio are checked as well.
 	linked = set()
 	try:
-		pending = [join(BOUQUET_DIR, x) for x in listdir(BOUQUET_DIR) if x.startswith("userbouquet") and x.endswith((".del", ".tv", ".radio")) and x not in loaded]
+		pending = [join(BOUQUET_DIR, x) for x in listdir(BOUQUET_DIR) if x in ("bouquets.tv", "bouquets.radio") or x.startswith("userbouquet") and x.endswith((".del", ".tv", ".radio")) and x not in loaded]
 		while pending:
-			with open(pending.pop(), encoding="UTF-8", errors="ignore") as file:
-				filenames = {match.group(1) for match in (search(r"^#SERVICE.*FROM BOUQUET \"([^\"]+)\"", line) for line in file) if match}
-			for filename in filenames - linked:
-				linked.add(filename)
-				path = getBouquetFilePath(filename)
-				if path:
-					pending.append(path)
+			path = pending.pop()
+			for filename in set(readBouquetLinks(path)) - linked - loaded:
+				if filename:
+					linked.add(filename)
+					linkedPath = getBouquetFilePath(filename)
+					if linkedPath:
+						pending.append(linkedPath)
+				elif not skipDamaged:
+					print(f"[ChannelSelection] Error: A link in '{path}' is damaged!")
+					return None
 	except OSError as err:
 		print(f"[ChannelSelection] Error: Read the links of the deleted bouquets failed! ({err})")
 		return None
@@ -2197,7 +2215,8 @@ class ChannelContextMenu(Screen):
 
 	def purgeDeletedBouquetsCallback(self, answer):
 		if answer:
-			subBouquets = getDeletedBouquetLinks(getLinkedBouquetFilenames())
+			# A damaged line must not block the purge for ever. Nobody knows which bouquet it links, so that file just stays.
+			subBouquets = getDeletedBouquetLinks(getLinkedBouquetFilenames(), skipDamaged=True)
 			if subBouquets is None:  # Keep all files, so the next try can find the sub-bouquets too.
 				self.session.showError(_("Removing the bouquet files failed!"))
 				self.close()
