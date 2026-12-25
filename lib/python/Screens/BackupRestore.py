@@ -69,7 +69,7 @@ class BackupScreen(ConfigListScreen, Screen):
 		self.backuppath = getBackupPath()  # Used in ImageWizard
 		ConfigListScreen.__init__(self, self.list)  # Used in ImageWizard
 		if runBackup:
-			self.callLater(self.doBackup)
+			self.onFirstExecBegin.append(self.doBackup)
 
 	def doBackup(self):
 		def backuplocationCB(path):
