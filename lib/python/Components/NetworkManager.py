@@ -502,13 +502,10 @@ class NetworkManager:
 		adapter = self.adapters.get(interface)
 		if adapter is None:
 			return interface
-		wifiAdapters = sorted(name for name, other in self.adapters.items() if other.isWiFi)
-		lanAdapters = sorted(name for name, other in self.adapters.items() if not other.isWiFi)
-		if adapter.isWiFi:
-			idx = wifiAdapters.index(interface) if interface in wifiAdapters else 0
-			return f"{_("Wi-Fi connection")} {idx + 1 if idx else ""}"
-		idx = lanAdapters.index(interface) if interface in lanAdapters else 0
-		return f"{_("LAN connection")} {idx + 1 if idx else ""}"
+		label = _("Wi-Fi connection") if adapter.isWiFi else _("LAN connection")
+		names = sorted(x for x, other in self.getAdapters().items() if other.isWiFi == adapter.isWiFi)
+		index = names.index(interface) if interface in names else 0
+		return f"{label} {index + 1}" if index else label
 
 	# Compatibility shim – returns a short adapter description.
 	def getFriendlyAdapterDescription(self, interface: str) -> str:
