@@ -522,6 +522,8 @@ class NetworkShares(Screen):
 		self.shareState = {}  # address -> "loading" | "done" | "empty".
 		self.pendingProtocols = {}  # address -> {"nfs", "smb"} remaining.
 		self.smbVersions = {}  # address -> negotiated dialect as a mount "vers=" value.
+		self.devices = {}  # address -> device, see DiscoveryManager.getDevices().
+		self.noIPv6 = set()  # Addresses of hosts whose SMB server isn't usable by IPv6.
 		self.smbGuestCallback = {}  # address -> one-shot callback run once the guest SMB probe below finishes.
 		self.savedMount = None
 		self.configuredMounts = {}  # (server, remotePath) -> mount, for shares that are already configured.
@@ -554,19 +556,15 @@ class NetworkShares(Screen):
 				"smb": "SMB",
 				"nfs": "NFS"
 			}
-			hosts = {}
-			for host in discoveryManager.hosts.values():
-				key = (host["hostname"] or host["address"], ":" in host["address"])
-				known = hosts.get(key)
-				if known is None or host["address"] < known["address"]:
-					hosts[key] = host
-			for host in sorted(hosts.values(), key=sortKeyByIP if config.network.browserSortByIP.value else sortKeyByName):
+			self.devices = discoveryManager.getDevices()
+			for host in sorted(self.devices.values(), key=sortKeyByIP if config.network.browserSortByIP.value else sortKeyByName):
 				address = host["address"]
 				name = host["hostname"] or address
 				username, password = self.repository.credentialsGet(self.hostnameFor(address))
 				if username is None or username == NetworkCredentials.GUEST_USERNAME:
 					username = NetworkCredentials.GUEST_TRANSLATED
-				entries.append((self.TEMPLATE_HOST, self.GLYPH_HOST, 0, address, "", name, "", "", username, f"{name} ({username})", {"kind": "host", "address": address}))
+				shownAddress = "" if address == name or ":" in address else address  # An IPv6 address is too long for this column.
+				entries.append((self.TEMPLATE_HOST, self.GLYPH_HOST, 0, shownAddress, "", name, "", "", username, f"{name} ({username})", {"kind": "host", "address": address}))
 				if address not in self.expanded:
 					continue
 				state = self.shareState.get(address)
@@ -586,17 +584,24 @@ class NetworkShares(Screen):
 					glyphColor = self.COLOR_MOUNTED if localPath else self.COLOR_NOT_MOUNTED
 					entries.append((self.TEMPLATE_SHARE, glyph, glyphColor, "", typeLabel, share["name"], localPath or "", share.get("description") or "", "", "", dict(share, kind="share")))
 			self["list"].setList(entries)
-			count = len(discoveryManager.hosts)
+			count = len(self.devices)
 			self["description"].setText((ngettext("%d host found.", "%d hosts found.", count) % count) if count else _("No hosts found yet - still scanning..."))
 			self.selectionChanged()
 
 	def hostnameFor(self, address):
-		host = discoveryManager.hosts.get(address) or {}
+		host = self.devices.get(address) or {}
 		return host.get("hostname") or address
+
+	# Prefer IPv6 if it works. An open port doesn't tell whether an NFS server
+	# exports to this address as well, so keep to IPv4 there.
+	def addressFor(self, address, protocol):
+		host = self.devices.get(address) or {}
+		return host.get("address6", {}).get("smb", address) if protocol == "smb" and address not in self.noIPv6 else address
 
 	def configuredMount(self, address, hostname, remotePath):
 		path = remotePath.lstrip("/")
-		return self.configuredMounts.get((address, path)) or (self.configuredMounts.get((hostname, path)) if hostname else None)
+		host = self.devices.get(address) or {}
+		return next((self.configuredMounts[(x, path)] for x in (address, *host.get("address6", {}).values(), hostname) if x and (x, path) in self.configuredMounts), None)
 
 	# Discovery only runs while this screen is open, so it stops as soon as
 	# the user leaves instead of scanning the network in the background.
@@ -650,7 +655,7 @@ class NetworkShares(Screen):
 		if username:
 			self.startShareEnumeration(address)
 			return
-		host = discoveryManager.hosts.get(address) or {}
+		host = self.devices.get(address) or {}
 		if "smb" in host.get("protocols", set()):
 			self.smbGuestCallback[address] = lambda: onGuestSmbDone(address, hostname)
 		self.startShareEnumeration(address)
@@ -659,7 +664,7 @@ class NetworkShares(Screen):
 		if self.shareState.get(address) == "loading":
 			return
 		self.shareState[address] = "loading"
-		host = discoveryManager.hosts.get(address) or {}
+		host = self.devices.get(address) or {}
 		# print(f"[{MODULE_NAME}] DEBUG: startShareEnumeration '{address}' protocols='{host.get("protocols")}' avahiShares='{host.get("avahiShares")}'.")
 		self.shares[address] = [{
 			"address": address,
@@ -735,7 +740,7 @@ class NetworkShares(Screen):
 			if "list" in self:
 				data = data or ""
 				if retVal and not data.strip():
-					self.finishProtocol(address, "smb")
+					self.retryWithoutIPv6(address)
 					return
 				if self.smbNegotiateRejected(data):
 					self.enumerateSmb(address, step + 1)
@@ -747,8 +752,11 @@ class NetworkShares(Screen):
 						self.mergeShare(address, "smb", parts[1], parts[1], parts[2])
 				self.finishProtocol(address, "smb")
 
-		if not exists(self.SMB_SMBCLIENT_BIN) or step >= len(self.SMB_DIALECTS):
+		if not exists(self.SMB_SMBCLIENT_BIN):
 			self.finishProtocol(address, "smb")
+			return
+		if step >= len(self.SMB_DIALECTS):
+			self.retryWithoutIPv6(address)
 			return
 		dialect = self.SMB_DIALECTS[step][0]
 		username, password = self.repository.credentialsGet(self.hostnameFor(address))
@@ -761,9 +769,16 @@ class NetworkShares(Screen):
 			authArgs = ("-A", credentialFile.name)
 		else:
 			authArgs = ("-N",)
-		cmd = (self.SMB_SMBCLIENT_BIN, self.SMB_SMBCLIENT_BIN, f"--option=clientminprotocol={dialect}", "-m", dialect, "-g", *authArgs, "-L", address)
+		cmd = (self.SMB_SMBCLIENT_BIN, self.SMB_SMBCLIENT_BIN, f"--option=clientminprotocol={dialect}", "-m", dialect, "-g", *authArgs, "-L", self.addressFor(address, "smb"))
 		credentialPath = credentialFile.name if credentialFile else None
 		self.console.ePopen(cmd, callback=lambda data, retVal, extra=None: smbCallback(address, step, data, retVal, credentialPath))
+
+	def retryWithoutIPv6(self, address):  # The server may only allow IPv4 networks.
+		if self.addressFor(address, "smb") == address:
+			self.finishProtocol(address, "smb")
+		else:
+			self.noIPv6.add(address)
+			self.enumerateSmb(address)
 
 	@staticmethod
 	def smbNegotiateRejected(data):
@@ -781,7 +796,7 @@ class NetworkShares(Screen):
 			else:
 				self.buildList()
 
-		host = discoveryManager.hosts.get(share["address"]) or {}
+		host = self.devices.get(share["address"]) or {}
 		hostname = host.get("hostname") or ""
 		existing = self.configuredMount(share["address"], hostname, share["path"])
 		if existing:
@@ -803,7 +818,7 @@ class NetworkShares(Screen):
 			if username and username != NetworkCredentials.GUEST_USERNAME:
 				mount["username"] = username
 				mount["password"] = password
-		self.session.openWithCallback(mountSetupCallback, NetworkMountSetup, mount=mount, onSaved=self.mountSaved, address=share["address"], hostname=hostname)
+		self.session.openWithCallback(mountSetupCallback, NetworkMountSetup, mount=mount, onSaved=self.mountSaved, address=self.addressFor(share["address"], share["protocol"]), hostname=hostname)
 
 	def mountSaved(self, mount):
 		self.savedMount = mount
@@ -872,6 +887,7 @@ class NetworkShares(Screen):
 					self["description"].setText(_("Error: Rescan failed!"))
 
 		self.expanded = set()
+		self.noIPv6 = set()
 		self.shares = {}
 		self.shareState = {}
 		self.smbVersions = {}

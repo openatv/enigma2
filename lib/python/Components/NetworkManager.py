@@ -2357,6 +2357,9 @@ class AvahiProvider:
 class NetscanProvider:
 	PORTS = {445: "smb", 2049: "nfs"}
 	MIN_RESCAN_MS = 1000
+	MIN_TIMEOUT_MS = 10000
+	MAX_HOSTS = 5120  # The daemon doesn't scan more than this, see NETSCAN_MAX_HOSTS there.
+	CONNECT_MS = 8  # Per host and port, see NETSCAN_DISPATCH_US in the daemon.
 
 	def __init__(self):
 		self.started = False
@@ -2380,6 +2383,11 @@ class NetscanProvider:
 				return f"{iface['ip4']}/{iface['prefix4']}"
 		return None
 
+	@classmethod
+	def scanTimeout(cls, cidr: str) -> int:
+		hosts = min(2 ** (32 - int(cidr.split("/")[1])), cls.MAX_HOSTS)
+		return max(cls.MIN_TIMEOUT_MS, 2 * hosts * len(cls.PORTS) * cls.CONNECT_MS + 15000)  # The scan at boot time may still be running and has to finish first.
+
 	def rescan(self, callback: Callable | None = None):
 		cidr = self.defaultRouteCidr()
 		if not cidr:
@@ -2395,7 +2403,7 @@ class NetscanProvider:
 		self.rescanOk = None
 		self.rescanCallback = callback
 		self.rescanTimer.start(self.MIN_RESCAN_MS, True)
-		ServiceAction.netscan(cidr, list(self.PORTS), done)
+		ServiceAction.netscan(cidr, list(self.PORTS), done, self.scanTimeout(cidr))
 
 	def onRescanTimerDone(self):
 		self.finishRescan()
@@ -2425,6 +2433,7 @@ class NetscanProvider:
 				"source": "netscan",
 				"protocol": protocol,
 				"address": entry.get("address"),
+				"address6": entry.get("address6"),
 				"hostname": entry.get("hostname") or "",
 			}
 			for callback in self.onObservation:
@@ -2488,7 +2497,40 @@ class DiscoveryManager:
 
 	@staticmethod
 	def newHost(address, source):
-		return {"address": address, "hostname": "", "hostnameSource": None, "protocols": set(), "source": source, "avahiShares": {}}
+		return {"address": address, "address6": {}, "hostname": "", "hostnameSource": None, "protocols": set(), "openProtocols": set(), "source": source, "avahiShares": {}}
+
+	@staticmethod
+	def isUsable(address):  # Link-local addresses (fe80::/10, 169.254.0.0/16) can't be used for a mount.
+		try:
+			address = ip_address(address)
+		except ValueError:
+			return False
+		return not (address.is_link_local or address.is_loopback or address.is_unspecified)
+
+	# Avahi reports every address of a host separately and the scan may know the
+	# same host as well. The addresses decide whether it is the same one, the
+	# name is only used if they don't help.
+	def getDevices(self):
+		devices = {}
+		known = {}
+		for host in sorted(self.hosts.values(), key=lambda x: (":" in x["address"], not x["address6"], x["address"])):
+			addresses = [host["address"], *host["address6"].values()]
+			name = host["hostname"].split(".")[0].casefold()
+			device = next((known[x] for x in (*addresses, name) if x and x in known), None)
+			if device is None:
+				device = dict(host, address6=dict(host["address6"]), protocols=set(host["protocols"]), avahiShares=dict(host["avahiShares"]))
+				devices[device["address"]] = device
+			else:
+				device["hostname"] = device["hostname"] or host["hostname"]
+				device["protocols"] |= host["protocols"]
+				device["avahiShares"].update(host["avahiShares"])
+				if ":" in host["address"] and ":" not in device["address"]:
+					for protocol in host["openProtocols"]:  # Avahi doesn't tell whether the port is open.
+						device["address6"].setdefault(protocol, host["address"])
+			for key in (*addresses, name):
+				if key:
+					known.setdefault(key, device)
+		return devices
 
 	@staticmethod
 	def parseAvahiShareName(name):
@@ -2501,7 +2543,7 @@ class DiscoveryManager:
 		hostname = observation.get("hostname") or ""
 		name = observation.get("name") or ""
 		changed = False
-		for address in observation.get("addresses") or []:
+		for address in filter(self.isUsable, observation.get("addresses") or []):
 			host = self.hosts.get(address)
 			if host is None:
 				host = self.hosts[address] = self.newHost(address, "avahi")
@@ -2535,7 +2577,7 @@ class DiscoveryManager:
 	def onNetscanObservation(self, observation):
 		if self.started:
 			address = observation.get("address")
-			if address:
+			if address and self.isUsable(address):
 				host = self.hosts.setdefault(address, self.newHost(address, "netscan"))
 				if host["source"] != "avahi":
 					host["source"] = "netscan"
@@ -2544,6 +2586,11 @@ class DiscoveryManager:
 					host["hostname"] = hostname
 					host["hostnameSource"] = "netscan"
 				host["protocols"].add(observation["protocol"])
+				host["openProtocols"].add(observation["protocol"])
+				if observation.get("address6"):
+					host["address6"][observation["protocol"]] = observation["address6"]
+				else:
+					host["address6"].pop(observation["protocol"], None)
 
 	def notify(self):
 		for callback in self.onChanged:
