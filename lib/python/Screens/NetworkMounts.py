@@ -266,6 +266,7 @@ class NetworkMountsOverview(Screen):
 
 	def keyYellow(self):
 		def onMountResult(unmounting, data, retVal, extra=None):
+			self.repository.removeUnusedCredentialsFiles(created)
 			action = "umount" if unmounting else "mount"
 			print(f"[{MODULE_NAME}] keyYellow: {action.capitalize()} '{mountPoint!r}' finished, retVal='{retVal}', output='{data!r}'.")
 			if retVal:
@@ -277,13 +278,19 @@ class NetworkMountsOverview(Screen):
 
 		current = self["mountList"].getCurrent()
 		if current:
+			created = {}
 			mount = current[self.LIST_DATA]
 			mountPoint = self.repository.mountPointFor(mount)
 			if self.repository.isMounted(mount):
 				print(f"[{MODULE_NAME}] keyYellow: Unmounting '{mountPoint!r}'.")
 				self.console.ePopen((self.UMOUNT, self.UMOUNT, "-l", mountPoint), lambda data, retVal, extra=None: onMountResult(True, data, retVal, extra))
 			else:
-				argv, mountPoint = self.repository.buildMountCommand(mount)
+				try:
+					argv, mountPoint = self.repository.buildMountCommand(mount, created)
+				except OSError as err:
+					self.repository.removeUnusedCredentialsFiles(created)
+					self.session.showError(str(err))
+					return
 				loggedArgv = sub(r"pass=[^,]*", "pass=***", " ".join(argv))
 				print(f"[{MODULE_NAME}] keyYellow: Mounting '{loggedArgv!r}'.")
 				self.console.ePopen(argv, lambda data, retVal, extra=None: onMountResult(False, data, retVal, extra))
@@ -739,11 +746,15 @@ class NetworkShares(Screen):
 					pass
 			if "list" in self:
 				data = data or ""
-				if retVal and not data.strip():
-					self.retryWithoutIPv6(address)
-					return
 				if self.smbNegotiateRejected(data):
 					self.enumerateSmb(address, step + 1)
+					return
+				# Listing the shares of an IPv6 address always returns 1, because there is no workgroup listing for IPv6.
+				if retVal and not any(line.startswith(("Disk|", "IPC|")) for line in data.splitlines()):
+					if "NT_STATUS_LOGON_FAILURE" in data or "NT_STATUS_WRONG_PASSWORD" in data:
+						self.finishProtocol(address, "smb")
+					else:
+						self.retryWithoutIPv6(address)
 					return
 				self.smbVersions[address] = self.SMB_DIALECTS[step][1]
 				for line in data.splitlines():

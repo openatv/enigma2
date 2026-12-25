@@ -1643,9 +1643,8 @@ class NetworkMountRepository:
 	AUTOFS_PATH = "/media/autofs"
 	MOUNTS_PATH = "/proc/mounts"
 	HDD_AUTOFS_PREFIX = "# enigma2-autofs-hdd: "
-	CREDENTIALS_DIRECTORY = "/etc/enigma2"
-	CREDENTIALS_PREFIX = "mount-"
-	CREDENTIALS_SUFFIX = ".credentials"
+	CREDENTIALS_DIRECTORY = "/etc/enigma2/mount-credentials"
+	CREDENTIALS_NAME = compile(r"[0-9a-f]{32}\.credentials")
 
 	@staticmethod
 	def escapeFstab(text):
@@ -1673,39 +1672,55 @@ class NetworkMountRepository:
 		return (found.group(1), found.group(2).lstrip("/")) if found else ("", "")
 
 	# A comma separates the mount options and can't be escaped there. Quotes and outer spaces get lost as well.
-	def cifsLoginOptions(self, mount):
+	def cifsLoginOptions(self, mount, created=None):
 		username = mount.get("username") or ""
 		password = mount.get("password") or ""
 		if not username and not password and any(x.split("=")[0].strip() in ("credentials", "cred") for x in (mount.get("options") or "").split(",")):
 			return ""
 		if not any(x in f"{username}{password}" for x in ",\"") and all(x == x.strip() for x in (username, password)):
 			return f"user={username},pass={password},"
-		path = join(self.CREDENTIALS_DIRECTORY, f"{self.CREDENTIALS_PREFIX}{mount.get('mode')}-{mount.get('shareName')}{self.CREDENTIALS_SUFFIX}")
-		with open(path, "w", opener=lambda path, flags: osOpen(path, flags, 0o600)) as fd:
-			fd.write(f"username={username}\npassword={password}\n")
+		lines = [f"username={username}", f"password={password}"]
+		path = mount.get("credentialsFile")
+		if path and self.isOwnCredentialsFile(path) and fileReadLines(path, source=MODULE_NAME) == lines:
+			return f"credentials={path},"
+		# Keep the old login usable until both mount files and the HDD replacement are saved.
+		makedirs(self.CREDENTIALS_DIRECTORY, mode=0o700, exist_ok=True)
+		path = join(self.CREDENTIALS_DIRECTORY, f"{uuid4().hex}.credentials")
+		with open(path, "x", opener=lambda path, flags: osOpen(path, flags, 0o600)) as fd:
+			if created is not None:
+				created[path] = mount
+			fd.write("\n".join(lines) + "\n")
+		if created is None:
+			mount["credentialsFile"] = path
 		return f"credentials={path},"
 
 	def isOwnCredentialsFile(self, path):
-		name = basename(path)
-		return dirname(path) == self.CREDENTIALS_DIRECTORY and name.startswith(self.CREDENTIALS_PREFIX) and name.endswith(self.CREDENTIALS_SUFFIX)
+		return dirname(path) == self.CREDENTIALS_DIRECTORY and self.CREDENTIALS_NAME.fullmatch(basename(path)) is not None and not islink(path)
 
 	def readCredentialsFile(self, options):
 		for token in options.split(","):
 			key, _separator, path = token.partition("=")
 			if key == "credentials" and self.isOwnCredentialsFile(path):
-				values = dict(line.split("=", 1) for line in fileReadLines(path, default=[], source=MODULE_NAME) if "=" in line)
-				return {"username": values.get("username", ""), "password": values.get("password", "")}, ",".join(x for x in options.split(",") if x != token)
+				lines = fileReadLines(path, default=[], source=MODULE_NAME)
+				if len(lines) == 2 and lines[0].startswith("username=") and lines[1].startswith("password="):
+					login = {"credentialsFile": path, "username": lines[0].partition("=")[2], "password": lines[1].partition("=")[2]}
+					return login, ",".join(x for x in options.split(",") if x != token)
 		return {}, options
 
-	def removeUnusedCredentialsFiles(self):
-		used = "\n".join(line for path in (self.AUTO_NETWORK_PATH, self.FSTAB_PATH) for line in fileReadLines(path, default=[], source=MODULE_NAME))
-		try:
-			for name in listdir(self.CREDENTIALS_DIRECTORY):
-				path = join(self.CREDENTIALS_DIRECTORY, name)
-				if self.isOwnCredentialsFile(path) and self.escapeAutofs(path) not in used and self.escapeFstab(path) not in used:
+	def removeUnusedCredentialsFiles(self, candidates):
+		if not candidates:
+			return
+		autoNetwork = fileReadLines(self.AUTO_NETWORK_PATH, source=MODULE_NAME)
+		fstab = fileReadLines(self.FSTAB_PATH, source=MODULE_NAME)
+		if autoNetwork is None or fstab is None:
+			return
+		used = "\n".join(autoNetwork + fstab)
+		for path in candidates:
+			if self.isOwnCredentialsFile(path) and path not in used:
+				try:
 					remove(path)
-		except OSError as err:
-			print(f"[{MODULE_NAME}] Error {err.errno}: Unable to remove unused credentials files!  ({err.strerror})")
+				except OSError as err:
+					print(f"[{MODULE_NAME}] Error {err.errno}: Unable to remove unused credentials file!  ({err.strerror})")
 
 	def hddLink(self):
 		# Do not resolve/stat the destination: that would wake an offline NAS.
@@ -1977,14 +1992,14 @@ class NetworkMountRepository:
 					if protocol == "nfs":
 						options, location = self.buildNfsOptions(mount), f"{self.nfsSource(server, '')}{self.escapeAutofs(remotePath)}"
 					else:
-						options, location = f"{self.cifsLoginOptions(mount)}{self.buildCifsOptions(mount)}", f"://{self.escapeAutofs(f'{server}/{remotePath}')}"
+						options, location = f"{self.cifsLoginOptions(mount, created)}{self.buildCifsOptions(mount)}", f"://{self.escapeAutofs(f'{server}/{remotePath}')}"
 					autoNetworkLines.append(f"{prefix}{shareName} -fstype={protocol},{self.escapeAutofs(options)} {location}")
 				elif mode == "fstab":
 					path = self.mountPointFor(mount)
 					if protocol == "nfs":
 						device, options = self.nfsSource(server, remotePath), f"_netdev,{self.buildNfsOptions(mount)}"
 					else:
-						device, options = f"//{server}/{remotePath}", f"{self.cifsLoginOptions(mount)}_netdev,{self.buildCifsOptions(mount)}"
+						device, options = f"//{server}/{remotePath}", f"{self.cifsLoginOptions(mount, created)}_netdev,{self.buildCifsOptions(mount)}"
 					fstabLines.append(f"{prefix}{self.escapeFstab(device)}\t{self.escapeFstab(path)}\t{protocol}\t{self.escapeFstab(options)}\t0 0")
 
 			# print("[{MODULE_NAME}] NetworkMountRepository autoNetworkLines:", autoNetworkLines)
@@ -2006,6 +2021,7 @@ class NetworkMountRepository:
 		if error:
 			return error
 		originals = {path: fileReadLines(path, default=[], source=MODULE_NAME) for path in (self.AUTO_NETWORK_PATH, self.FSTAB_PATH)}
+		created = {}
 		try:
 			if not writeMountFiles(effective):
 				error = _("Unable to save network mount configuration!")
@@ -2016,7 +2032,11 @@ class NetworkMountRepository:
 		if error:
 			for path, lines in originals.items():
 				fileWriteLines(path, lines, source=MODULE_NAME)
-		self.removeUnusedCredentialsFiles()
+			self.removeUnusedCredentialsFiles(created)
+		else:
+			for path, mount in created.items():
+				mount["credentialsFile"] = path
+			self.removeUnusedCredentialsFiles({x["credentialsFile"] for x in previous if x.get("credentialsFile")})
 		return error
 
 	NFS_RESERVED_OPTION_KEYS = frozenset(("ro", "rw", "nolock", "lock", "proto", "nfsvers", "rsize", "wsize", "timeo", "soft", "hard"))
@@ -2118,7 +2138,7 @@ class NetworkMountRepository:
 		parts = ["ro" if mount.get("accessMode") == "ro" else "rw"]
 		if not mount.get("nfsLocking", True):
 			parts.append("nolock")
-		parts.append("proto=tcp")
+		parts.append("proto=tcp6" if ":" in (mount.get("server") or "") else "proto=tcp")  # "tcp" is IPv4 only.
 		version = mount.get("nfsVersion") or ""
 		if version and version != "auto":
 			parts.append(f"nfsvers={version}")
@@ -2171,7 +2191,7 @@ class NetworkMountRepository:
 				print(f"[{MODULE_NAME}] ensureMountPoint create dir '{mountPoint}'")
 				makedirs(mountPoint, exist_ok=True)
 
-	def buildMountCommand(self, mount):
+	def buildMountCommand(self, mount, created=None):
 		mountPoint = self.mountPointFor(mount)
 		self.ensureMountPoint(mount)
 		protocol = mount.get("protocol") or "nfs"
@@ -2182,7 +2202,7 @@ class NetworkMountRepository:
 			options = self.buildNfsOptions(mount)
 		else:
 			source = f"//{server}/{remotePath}"
-			options = f"{self.cifsLoginOptions(mount)}{self.buildCifsOptions(mount)}"
+			options = f"{self.cifsLoginOptions(mount, created)}{self.buildCifsOptions(mount)}"
 		return (self.MOUNT_BIN, self.MOUNT_BIN, "-t", protocol, source, mountPoint, "-o", options), mountPoint
 
 	@staticmethod
@@ -2513,13 +2533,25 @@ class DiscoveryManager:
 	def getDevices(self):
 		devices = {}
 		known = {}
+		byName = {}
 		for host in sorted(self.hosts.values(), key=lambda x: (":" in x["address"], not x["address6"], x["address"])):
 			addresses = [host["address"], *host["address6"].values()]
-			name = host["hostname"].split(".")[0].casefold()
-			device = next((known[x] for x in (*addresses, name) if x and x in known), None)
+			name = host["hostname"].rstrip(".").casefold()
+			shortName = name.partition(".")[0]
+			device = next((known[x] for x in addresses if x in known), None)
+			# Only pair an otherwise unmatched IPv6 address with an unambiguous IPv4 host.
+			if device is None and name and ":" in host["address"]:
+				candidates = byName.get(shortName, [])
+				matches = [x for x in candidates if x["hostname"].rstrip(".").casefold() == name]
+				if len(matches) == 1:
+					device = matches[0]
+				elif len(candidates) == 1 and (name == shortName or "." not in candidates[0]["hostname"].rstrip(".")):
+					device = candidates[0]
 			if device is None:
 				device = dict(host, address6=dict(host["address6"]), protocols=set(host["protocols"]), avahiShares=dict(host["avahiShares"]))
 				devices[device["address"]] = device
+				if name:
+					byName.setdefault(shortName, []).append(device)
 			else:
 				device["hostname"] = device["hostname"] or host["hostname"]
 				device["protocols"] |= host["protocols"]
@@ -2527,9 +2559,8 @@ class DiscoveryManager:
 				if ":" in host["address"] and ":" not in device["address"]:
 					for protocol in host["openProtocols"]:  # Avahi doesn't tell whether the port is open.
 						device["address6"].setdefault(protocol, host["address"])
-			for key in (*addresses, name):
-				if key:
-					known.setdefault(key, device)
+			for address in addresses:
+				known.setdefault(address, device)
 		return devices
 
 	@staticmethod
@@ -2587,8 +2618,9 @@ class DiscoveryManager:
 					host["hostnameSource"] = "netscan"
 				host["protocols"].add(observation["protocol"])
 				host["openProtocols"].add(observation["protocol"])
-				if observation.get("address6"):
-					host["address6"][observation["protocol"]] = observation["address6"]
+				address6 = observation.get("address6")
+				if address6 and ":" in address6 and self.isUsable(address6):
+					host["address6"][observation["protocol"]] = address6
 				else:
 					host["address6"].pop(observation["protocol"], None)
 
