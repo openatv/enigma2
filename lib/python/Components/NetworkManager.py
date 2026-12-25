@@ -4,7 +4,7 @@ from dataclasses import dataclass, field
 from enum import StrEnum
 from ipaddress import ip_address
 from json import JSONDecodeError, loads
-from os import chmod, listdir, makedirs, readlink, remove, replace, rmdir, symlink
+from os import chmod, listdir, makedirs, open as osOpen, readlink, remove, replace, rmdir, symlink
 from os.path import abspath, basename, dirname, exists, isdir, islink, ismount, join, lexists, realpath
 from pickle import dump as pickleDump, load as pickleLoad
 from re import compile, match, sub
@@ -1643,6 +1643,69 @@ class NetworkMountRepository:
 	AUTOFS_PATH = "/media/autofs"
 	MOUNTS_PATH = "/proc/mounts"
 	HDD_AUTOFS_PREFIX = "# enigma2-autofs-hdd: "
+	CREDENTIALS_DIRECTORY = "/etc/enigma2"
+	CREDENTIALS_PREFIX = "mount-"
+	CREDENTIALS_SUFFIX = ".credentials"
+
+	@staticmethod
+	def escapeFstab(text):
+		return sub(r"[\s\\]", lambda x: f"\\{ord(x.group()):03o}", text)
+
+	@staticmethod
+	def unescapeFstab(text):
+		return sub(r"\\([0-3][0-7]{2})", lambda x: chr(int(x.group(1), 8)), text)
+
+	@staticmethod
+	def escapeAutofs(text):  # The map also expands "&" and "$" and replaces colons in the location.
+		return sub(r"([\s\\\"&$#:])", r"\\\1", text)
+
+	@staticmethod
+	def unescapeAutofs(text):
+		return sub(r"\\(.)|\"", lambda x: x.group(1) or "", text)
+
+	@staticmethod
+	def nfsSource(server, remotePath):
+		return f"[{server}]:/{remotePath}" if ":" in server else f"{server}:/{remotePath}"
+
+	@staticmethod
+	def splitNfsSource(source):
+		found = match(r"\[([^\]]+)\]:(.*)$", source) or match(r"([^:]+):(.*)$", source)
+		return (found.group(1), found.group(2).lstrip("/")) if found else ("", "")
+
+	# A comma separates the mount options and can't be escaped there. Quotes and outer spaces get lost as well.
+	def cifsLoginOptions(self, mount):
+		username = mount.get("username") or ""
+		password = mount.get("password") or ""
+		if not username and not password and any(x.split("=")[0].strip() in ("credentials", "cred") for x in (mount.get("options") or "").split(",")):
+			return ""
+		if not any(x in f"{username}{password}" for x in ",\"") and all(x == x.strip() for x in (username, password)):
+			return f"user={username},pass={password},"
+		path = join(self.CREDENTIALS_DIRECTORY, f"{self.CREDENTIALS_PREFIX}{mount.get('mode')}-{mount.get('shareName')}{self.CREDENTIALS_SUFFIX}")
+		with open(path, "w", opener=lambda path, flags: osOpen(path, flags, 0o600)) as fd:
+			fd.write(f"username={username}\npassword={password}\n")
+		return f"credentials={path},"
+
+	def isOwnCredentialsFile(self, path):
+		name = basename(path)
+		return dirname(path) == self.CREDENTIALS_DIRECTORY and name.startswith(self.CREDENTIALS_PREFIX) and name.endswith(self.CREDENTIALS_SUFFIX)
+
+	def readCredentialsFile(self, options):
+		for token in options.split(","):
+			key, _separator, path = token.partition("=")
+			if key == "credentials" and self.isOwnCredentialsFile(path):
+				values = dict(line.split("=", 1) for line in fileReadLines(path, default=[], source=MODULE_NAME) if "=" in line)
+				return {"username": values.get("username", ""), "password": values.get("password", "")}, ",".join(x for x in options.split(",") if x != token)
+		return {}, options
+
+	def removeUnusedCredentialsFiles(self):
+		used = "\n".join(line for path in (self.AUTO_NETWORK_PATH, self.FSTAB_PATH) for line in fileReadLines(path, default=[], source=MODULE_NAME))
+		try:
+			for name in listdir(self.CREDENTIALS_DIRECTORY):
+				path = join(self.CREDENTIALS_DIRECTORY, name)
+				if self.isOwnCredentialsFile(path) and self.escapeAutofs(path) not in used and self.escapeFstab(path) not in used:
+					remove(path)
+		except OSError as err:
+			print(f"[{MODULE_NAME}] Error {err.errno}: Unable to remove unused credentials files!  ({err.strerror})")
 
 	def hddLink(self):
 		# Do not resolve/stat the destination: that would wake an offline NAS.
@@ -1763,14 +1826,15 @@ class NetworkMountRepository:
 		fields = line.split()
 		if len(fields) < 4:
 			return None
-		device, mountpoint, fstype, options = fields[0], fields[1], fields[2], fields[3]
+		device, mountpoint, fstype, options = (self.unescapeFstab(x) for x in fields[:4])
+		credentials = {}
 		if fstype in ("nfs", "nfs4") and ":" in device:
 			protocol = "nfs"
-			server, remotePath = device.split(":", 1)
-			remotePath = remotePath.lstrip("/")
+			server, remotePath = self.splitNfsSource(device)
 		elif fstype == "cifs" and device.startswith("//") and "/" in device[2:]:
 			protocol = "cifs"
 			server, remotePath = device[2:].split("/", 1)
+			credentials, options = self.readCredentialsFile(options)
 		else:
 			return None
 		if not server or not remotePath:
@@ -1787,6 +1851,7 @@ class NetworkMountRepository:
 			"remotePath": remotePath,
 			"unmanaged": True,
 			**self.splitOptions(options, protocol),
+			**credentials,
 		}
 
 	def parseAutoNetworkLine(self, line):
@@ -1799,19 +1864,20 @@ class NetworkMountRepository:
 			line = line[len(self.DISABLED_PREFIX):].strip()
 		elif line.startswith("#"):
 			return None
-		fields = line.split(None, 2)
-		if len(fields) < 3 or not fields[1].startswith("-fstype="):
+		fields = match(r"(\S+)\s+-fstype=((?:\\.|[^\s\\])+)\s+(.+)", line)
+		if fields is None:
 			return None
-		shareName, location = fields[0], fields[2]
-		typeAndOptions = fields[1][len("-fstype="):].split(",")
+		shareName, location = fields.group(1), self.unescapeAutofs(fields.group(3))
+		typeAndOptions = self.unescapeAutofs(fields.group(2)).split(",")
+		credentials = {}
 		fstype, options = typeAndOptions[0], ",".join(typeAndOptions[1:])
 		if fstype == "nfs" and ":" in location:
 			protocol = "nfs"
-			server, remotePath = location.split(":", 1)
-			remotePath = remotePath.lstrip("/")
+			server, remotePath = self.splitNfsSource(location)
 		elif fstype == "cifs" and location.startswith("://") and "/" in location[3:]:
 			protocol = "cifs"
 			server, remotePath = location[3:].split("/", 1)
+			credentials, options = self.readCredentialsFile(options)
 		else:
 			return None
 		if not server or not remotePath:
@@ -1827,6 +1893,7 @@ class NetworkMountRepository:
 			"remotePath": remotePath,
 			"unmanaged": True,
 			**self.splitOptions(options, protocol),
+			**credentials,
 		}
 
 	def load(self):
@@ -1908,19 +1975,17 @@ class NetworkMountRepository:
 					if mount.get("hddReplacement"):
 						fstabLines.append(f"{self.HDD_AUTOFS_PREFIX}{shareName}")
 					if protocol == "nfs":
-						autoNetworkLines.append(f"{prefix}{shareName} -fstype=nfs,{self.buildNfsOptions(mount)} {server}:/{remotePath}")
+						options, location = self.buildNfsOptions(mount), f"{self.nfsSource(server, '')}{self.escapeAutofs(remotePath)}"
 					else:
-						username = (mount.get("username") or "").replace(" ", "\\ ")
-						password = (mount.get("password") or "").replace(" ", "\\ ")
-						autoNetworkLines.append(f"{prefix}{shareName} -fstype=cifs,user={username},pass={password},{self.buildCifsOptions(mount)} ://{server}/{remotePath}")
+						options, location = f"{self.cifsLoginOptions(mount)}{self.buildCifsOptions(mount)}", f"://{self.escapeAutofs(f'{server}/{remotePath}')}"
+					autoNetworkLines.append(f"{prefix}{shareName} -fstype={protocol},{self.escapeAutofs(options)} {location}")
 				elif mode == "fstab":
 					path = self.mountPointFor(mount)
 					if protocol == "nfs":
-						fstabLines.append(f"{prefix}{server}:/{remotePath}\t{path}\tnfs\t_netdev,{self.buildNfsOptions(mount)}\t0 0")
+						device, options = self.nfsSource(server, remotePath), f"_netdev,{self.buildNfsOptions(mount)}"
 					else:
-						username = mount.get("username") or ""
-						password = mount.get("password") or ""
-						fstabLines.append(f"{prefix}//{server}/{remotePath}\t{path}\tcifs\tuser={username},pass={password},_netdev,{self.buildCifsOptions(mount)}\t0 0")
+						device, options = f"//{server}/{remotePath}", f"{self.cifsLoginOptions(mount)}_netdev,{self.buildCifsOptions(mount)}"
+					fstabLines.append(f"{prefix}{self.escapeFstab(device)}\t{self.escapeFstab(path)}\t{protocol}\t{self.escapeFstab(options)}\t0 0")
 
 			# print("[{MODULE_NAME}] NetworkMountRepository autoNetworkLines:", autoNetworkLines)
 			# print("[{MODULE_NAME}] NetworkMountRepository fstabLines:", fstabLines)
@@ -1951,6 +2016,7 @@ class NetworkMountRepository:
 		if error:
 			for path, lines in originals.items():
 				fileWriteLines(path, lines, source=MODULE_NAME)
+		self.removeUnusedCredentialsFiles()
 		return error
 
 	NFS_RESERVED_OPTION_KEYS = frozenset(("ro", "rw", "nolock", "lock", "proto", "nfsvers", "rsize", "wsize", "timeo", "soft", "hard"))
@@ -2112,13 +2178,11 @@ class NetworkMountRepository:
 		server = mount.get("server") or ""
 		remotePath = mount.get("remotePath") or ""
 		if protocol == "nfs":
-			source = f"{server}:/{remotePath}"
+			source = self.nfsSource(server, remotePath)
 			options = self.buildNfsOptions(mount)
 		else:
-			username = mount.get("username") or ""
-			password = mount.get("password") or ""
 			source = f"//{server}/{remotePath}"
-			options = f"user={username},pass={password},{self.buildCifsOptions(mount)}"
+			options = f"{self.cifsLoginOptions(mount)}{self.buildCifsOptions(mount)}"
 		return (self.MOUNT_BIN, self.MOUNT_BIN, "-t", protocol, source, mountPoint, "-o", options), mountPoint
 
 	@staticmethod
