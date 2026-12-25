@@ -3095,6 +3095,29 @@ void gEGLDC::copiedTextureSize(GLuint texture, int& width, int& height) const {
 	}
 }
 
+// Copies an area to the same place, texel for texel where possible: the interpolated mediump
+// coordinates of drawCopiedFrameTexture blend in some of the next line on Mali.
+void gEGLDC::copyFrameArea(GLuint texture, const eRect& area) {
+	const eRect dst = osdDestinationSurface();
+	int width, height;
+	copiedTextureSize(texture, width, height);
+	if (texture && !area.empty() && !currentFramebufferIsScene() && dst.width() == width && dst.height() == height) {
+		e2eglScopedTimer timer(m_frame_stats.copy_us);
+		glDisable(GL_BLEND);
+		glEnable(GL_SCISSOR_TEST);
+		setGlScissor(area);
+		const bool copied = m_top_down ? m_texture_shader.drawFrameCopy(texture, dst.x(), dst.y(), height)
+									   : m_texture_shader.drawFrameCopy(texture, dst.x(), surfaceHeight() - dst.bottom());
+		glDisable(GL_SCISSOR_TEST);
+		if (copied) {
+			++m_frame_stats.frame_copy_draws;
+			m_frame_stats.frame_copy_pixels += rectPixels(area);
+			return;
+		}
+	}
+	drawCopiedFrameTexture(texture, area, area, 1.0f, false);
+}
+
 void gEGLDC::drawCopiedFrameTexture(GLuint texture, const eRect& dest, const eRect& source, float alpha, bool blend, const gRoundedClip* clip, const gGradientFill* fill, const gWindowCorners& corners) {
 	e2eglScopedTimer timer(m_frame_stats.copy_us);
 	if (!texture || dest.empty() || source.empty())

@@ -237,7 +237,7 @@ void gSelectionAnimation::compose(gEGLDC& dc, const gAnimationFrame& frame) cons
 	const eRect base = frame.damage.empty() ? fullFrame : frame.damage;
 	dc.drawCopiedFrameTexture(frame.after, base, base, 1.0f, false);
 	// Target row unselected from the before-frame, then the bar.
-	dc.drawCopiedFrameTexture(frame.before, m_spec.to, m_spec.to, 1.0f, false);
+	dc.copyFrameArea(frame.before, m_spec.to);
 	dc.drawBar(moving, m_spec.bar);
 	if (m_spec.windows) {
 		for (auto window = m_spec.windows->rbegin(); window != m_spec.windows->rend(); ++window)
@@ -258,7 +258,10 @@ void gSelectionAnimation::compose(gEGLDC& dc, const gAnimationFrame& frame) cons
 		if (area.empty())
 			return;
 		if (!contentOnly) {
-			dc.drawCopiedFrameTexture(texture, area, area, 1.0f, false, rounded ? &clip : nullptr);
+			if (rounded)
+				dc.drawCopiedFrameTexture(texture, area, area, 1.0f, false, &clip);
+			else
+				dc.copyFrameArea(texture, area);
 			return;
 		}
 		const auto copyContent = [&](const gRegion& part) {
@@ -287,6 +290,6 @@ void gSelectionAnimation::compose(gEGLDC& dc, const gAnimationFrame& frame) cons
 	for (const eRect& rect : m_spec.covered.rects) {
 		const eRect area = rect & base & (moving | m_spec.to);
 		if (!area.empty())
-			dc.drawCopiedFrameTexture(frame.after, area, area, 1.0f, false);
+			dc.copyFrameArea(frame.after, area);
 	}
 }

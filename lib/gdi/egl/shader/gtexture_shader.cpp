@@ -105,10 +105,11 @@ static const char *copy_vertex_shader_es3 = R"(#version 300 es
 static const char *copy_fragment_shader_es3 = R"(#version 300 es
     precision mediump float;
     uniform mediump sampler2D u_texture; // samplers default to lowp
-    uniform ivec2 u_origin;
+    uniform ivec2 u_offset;
+    uniform ivec2 u_direction;
     out vec4 frag_color;
     void main() {
-        frag_color = texelFetch(u_texture, ivec2(gl_FragCoord.xy) - u_origin, 0);
+        frag_color = texelFetch(u_texture, ivec2(gl_FragCoord.xy) * u_direction + u_offset, 0);
     }
 )";
 
@@ -275,7 +276,7 @@ static const char *clip_fragment_shader_es2 = R"(#version 100
 
 // ---------------------------------------------------------------------------
 
-gTextureShader::gTextureShader() : m_program_id(0), m_vbo(0), m_copy_program_id(0), m_copy_origin_location(-1)
+gTextureShader::gTextureShader() : m_program_id(0), m_vbo(0), m_copy_program_id(0), m_copy_offset_location(-1), m_copy_direction_location(-1)
 {
 }
 
@@ -528,7 +529,8 @@ void gTextureShader::initCopyProgram()
         glGetProgramiv(program, GL_LINK_STATUS, &linked);
         if (linked) {
             m_copy_program_id = program;
-            m_copy_origin_location = glGetUniformLocation(program, "u_origin");
+            m_copy_offset_location = glGetUniformLocation(program, "u_offset");
+            m_copy_direction_location = glGetUniformLocation(program, "u_direction");
             glUseProgram(program);
             glUniform1i(glGetUniformLocation(program, "u_texture"), 0);
         } else
@@ -543,13 +545,14 @@ void gTextureShader::initCopyProgram()
 #endif
 }
 
-bool gTextureShader::drawFrameCopy(GLuint texture_id, int origin_x, int origin_y)
+bool gTextureShader::drawFrameCopy(GLuint texture_id, int origin_x, int origin_y, int top_down_height)
 {
 #if defined(HAVE_GLES3)
     if (!m_copy_program_id)
         return false;
     glUseProgram(m_copy_program_id);
-    glUniform2i(m_copy_origin_location, origin_x, origin_y);
+    glUniform2i(m_copy_offset_location, -origin_x, top_down_height ? origin_y + top_down_height - 1 : -origin_y);
+    glUniform2i(m_copy_direction_location, 1, top_down_height ? -1 : 1);
     glActiveTexture(GL_TEXTURE0);
     glBindTexture(GL_TEXTURE_2D, texture_id);
     glDrawArrays(GL_TRIANGLES, 0, 3);
@@ -558,6 +561,7 @@ bool gTextureShader::drawFrameCopy(GLuint texture_id, int origin_x, int origin_y
     (void)texture_id;
     (void)origin_x;
     (void)origin_y;
+    (void)top_down_height;
     return false;
 #endif
 }

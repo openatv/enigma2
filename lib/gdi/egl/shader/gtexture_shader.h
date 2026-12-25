@@ -76,7 +76,8 @@ private:
 	GLint m_edges_br_location;
 
 	GLuint m_copy_program_id;
-	GLint m_copy_origin_location;
+	GLint m_copy_offset_location;
+	GLint m_copy_direction_location;
 	void initCopyProgram();
 
 	struct ClipProgram {
@@ -113,8 +114,9 @@ public:
 	void setResolution(float width, float height);
 	void setFramebufferResolution(float width, float height);
 	// Copies a texture exactly the viewport's size, opaque, with no scaling.
+	// top_down_height: the texture's height where the target is drawn top-down.
 	// Returns false where the copy program is unavailable (GLES2).
-	bool drawFrameCopy(GLuint texture_id, int origin_x, int origin_y);
+	bool drawFrameCopy(GLuint texture_id, int origin_x, int origin_y, int top_down_height = 0);
 	// Copies texels unblended where both shapes of the clip are fully covered.
 	bool drawClippedCopy(const eRect& dest, GLuint texture_id, float u0, float v0, float u1, float v1, const gRoundedClip& clip, const gGradientFill* fill = nullptr);
 	// The mask starts at mask_x, mask_y on the screen. Its size and the radius are in its own
