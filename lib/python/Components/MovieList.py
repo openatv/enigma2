@@ -5,7 +5,7 @@ from os.path import islink, join, normpath, realpath, split, splitext
 from random import shuffle
 from struct import Struct
 
-from enigma import BT_KEEP_ASPECT_RATIO, BT_SCALE, RT_HALIGN_LEFT, RT_HALIGN_RIGHT, RT_VALIGN_CENTER, eListbox, eListboxPythonMultiContent, eServiceCenter, eServiceReference, eServiceReferenceFS, eSize, eTimer, gFont, iServiceInformation, loadPNG
+from enigma import BT_KEEP_ASPECT_RATIO, BT_SCALE, RT_HALIGN_LEFT, RT_HALIGN_RIGHT, RT_VALIGN_CENTER, eListbox, eListboxPythonMultiContent, eServiceCenter, eServiceFactoryFS, eServiceReference, eServiceReferenceFS, eSize, eTimer, gFont, iServiceInformation, loadPNG
 
 import NavigationInstance
 from ServiceReference import ServiceReference
@@ -823,11 +823,12 @@ class MovieList(GUIComponent):
 				item["recordingTitle"] = item["title"]
 				if serviceref.flags & eServiceReference.mustDescent:
 					item["title"] = split(normpath(path))[1]
+					idle = eServiceFactoryFS.isIdleAutomount(path)  # Looking into it would mount the share or wait for a server that is off.
 					try:
-						item["recordedAt"] = int(stat(path).st_mtime)
+						item["recordedAt"] = 0 if idle else int(stat(path).st_mtime)
 					except OSError:
 						continue
-					if not item["symlink"] or config.movielist.showSymlinks.value:
+					if not idle and (not item["symlink"] or config.movielist.showSymlinks.value):
 						item.update(MovieStructure.detect(path, config.movielist.recognizeDVD.value, config.movielist.recognizeBluray.value, config.movielist.recognizeMovieFolders.value))
 				elif lifetime:
 					item.update(description=info.getInfoString(serviceref, iServiceInformation.sDescription), serviceReference=info.getInfoString(serviceref, iServiceInformation.sServiceref), tags=info.getInfoString(serviceref, iServiceInformation.sTags))
@@ -1006,15 +1007,7 @@ class MovieList(GUIComponent):
 
 	def buildBeginTimeSortKey(self, x):
 		ref = x[0]  # x = ref, info, begin, ...
-		if ref.flags & eServiceReference.mustDescent:
-			begin = 0
-			if x[1]:
-				try:
-					begin = -stat(ref.getPath()).st_mtime
-				except OSError as error:
-					print(f"[MovieList] Unable to read directory modification time for '{ref.getPath()}': {error}")
-			return 0, "", begin
-		return 1, "", -x[2]
+		return 0 if ref.flags & eServiceReference.mustDescent else 1, "", -x[2]
 
 	def buildGroupwiseSortkey(self, x):  # Sort recordings by date, sort MP3 and stuff by name.
 		ref = x[0]  # x = ref, info, begin, ...

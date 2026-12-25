@@ -1,7 +1,16 @@
 #include <lib/base/eerror.h>
 #include <lib/base/object.h>
+#include <algorithm>
+#include <array>
+#include <chrono>
+#include <fstream>
+#include <map>
+#include <optional>
+#include <set>
+#include <sstream>
 #include <string>
 #include <errno.h>
+#include <limits.h>
 #include <lib/service/servicefs.h>
 #include <lib/service/service.h>
 #include <lib/service/servicedvb.h>
@@ -10,7 +19,134 @@
 #include <dirent.h>
 #include <sys/types.h>
 #include <sys/stat.h>
+#include <sys/sysmacros.h>
 #include <unistd.h>
+
+namespace {
+
+class MountTable
+{
+	enum { None, Direct, Indirect };
+	std::map<std::string, int, std::less<>> m_mounts; // The last file system mounted on a path is the visible one.
+	std::set<std::string, std::less<>> m_mfsymlinks; // Devices (major:minor)
+	bool m_automounts = false;
+	std::optional<std::chrono::steady_clock::time_point> m_time;
+
+	static std::string unescape(const std::string &text)
+	{
+		std::string result;
+		size_t i = 0;
+		while (i < text.length())
+		{
+			bool escaped = text[i] == '\\' && i + 3 < text.length();
+			result += escaped ? static_cast<char>(strtol(text.substr(i + 1, 3).c_str(), nullptr, 8)) : text[i];
+			i += escaped ? 4 : 1;
+		}
+		return result;
+	}
+
+	void read()
+	{
+		m_mounts.clear();
+		m_mfsymlinks.clear();
+		m_automounts = false;
+		std::ifstream file("/proc/self/mountinfo");
+		std::string line;
+		while (std::getline(file, line))
+		{
+			// id parent major:minor root mountpoint options [fields] - fstype source superoptions
+			std::istringstream fields(line);
+			std::string id, parent, device, root, mountpoint, field, fstype, source, options;
+			fields >> id >> parent >> device >> root >> mountpoint;
+			while (fields >> field && field != "-");
+			fields >> fstype >> source >> options;
+			options = "," + options + ",";
+			int type = None;
+			if (fstype == "autofs")
+			{
+				type = options.find(",indirect,") != std::string::npos ? Indirect : Direct;
+				m_automounts = true;
+			}
+			else if (options.find(",mfsymlinks,") != std::string::npos)
+				m_mfsymlinks.insert(device);
+			m_mounts[unescape(mountpoint)] = type;
+		}
+	}
+
+	bool isIdle(const std::string &path) const
+	{
+		auto it = m_mounts.find(path);
+		if (it != m_mounts.end())
+			return it->second == Direct;
+		// Below the root of an indirect map every directory without a mount is a trigger.
+		it = m_mounts.find(path.substr(0, path.rfind('/')));
+		return it != m_mounts.end() && it->second == Indirect;
+	}
+
+public:
+	static MountTable &current()
+	{
+		// Reused for a moment only, the table changes whenever the automounter mounts or expires something.
+		static thread_local MountTable table;
+		const auto now = std::chrono::steady_clock::now();
+		if (!table.m_time || now - *table.m_time >= std::chrono::seconds(1))
+		{
+			table.read();
+			table.m_time = now;
+		}
+		return table;
+	}
+
+	bool hasEmulatedLinks(dev_t device) const
+	{
+		return m_mfsymlinks.contains(std::to_string(major(device)) + ":" + std::to_string(minor(device)));
+	}
+
+	// Follows path one component at a time, so that nothing looks into an idle automount.
+	bool leadsToIdleAutomount(const std::string &path) const
+	{
+		if (!m_automounts || path.empty() || path[0] != '/')
+			return false;
+		std::string done, rest = path;
+		int links = 0;
+		while (!rest.empty())
+		{
+			size_t start = rest.find_first_not_of('/');
+			if (start == std::string::npos)
+				break;
+			size_t end = rest.find('/', start);
+			std::string name = rest.substr(start, end == std::string::npos ? std::string::npos : end - start);
+			rest = end == std::string::npos ? "" : rest.substr(end);
+			if (name == ".")
+				continue;
+			if (name == "..")
+			{
+				done.erase(done.empty() ? 0 : done.rfind('/'));
+				continue;
+			}
+			std::string next = done + "/" + name;
+			if (isIdle(next))
+				return true;
+			std::array<char, PATH_MAX> target;
+			ssize_t length = ::readlink(next.c_str(), target.data(), target.size());
+			if (length <= 0)
+			{
+				done = next;
+				continue;
+			}
+			if (++links > 40)
+				return false;
+			if (target[0] == '/')
+				done.clear();
+			rest = std::string(target.data(), length) + rest;
+			if (target[0] != '/')
+				rest = "/" + rest;
+		}
+		return false;
+	}
+};
+
+}
 
 class eStaticServiceFSInformation: public iStaticServiceInformation
 {
@@ -86,6 +222,11 @@ RESULT eServiceFactoryFS::offlineOperations(const eServiceReference &, ePtr<iSer
 	return -1;
 }
 
+bool eServiceFactoryFS::isIdleAutomount(const std::string &path)
+{
+	return MountTable::current().leadsToIdleAutomount(path);
+}
+
 // eServiceFS
 
 DEFINE_REF(eServiceFS);
@@ -159,6 +300,17 @@ int lower(char c)
 	return std::tolower(static_cast<unsigned char>(c));
 }
 
+int eServiceFS::getServiceTypeForFile(eServiceCenter *sc, const std::string &name)
+{
+	size_t e = name.rfind('.');
+	if (e == std::string::npos || e + 1 >= name.length())
+		return -1;
+	std::string extension = name.substr(e + 1);
+	std::transform(extension.begin(), extension.end(), extension.begin(), lower);
+	int type = getServiceTypeForExtension(extension);
+	return type != -1 ? type : sc->getServiceTypeForExtension(extension);
+}
+
 RESULT eServiceFS::getContent(std::list<eServiceReference> &list, bool sorted)
 {
 	DIR *d=opendir(path.c_str());
@@ -168,21 +320,34 @@ RESULT eServiceFS::getContent(std::list<eServiceReference> &list, bool sorted)
 	ePtr<eServiceCenter> sc;
 	eServiceCenter::getPrivInstance(sc);
 
+	// CIFS shares mounted with mfsymlinks report links as regular files.
+	struct stat ds = {};
+	bool trustFiles = ::fstat(dirfd(d), &ds) == 0 && !MountTable::current().hasEmulatedLinks(ds.st_dev);
+
 	while (dirent *e=readdir(d))
 	{
 		if (!(strcmp(e->d_name, ".") && strcmp(e->d_name, "..")))
 			continue;
 
-		std::string filename;
+		std::string filename = path + e->d_name;
+		int type = getServiceTypeForFile(sc, e->d_name);
+		bool isDirectory = e->d_type == DT_DIR;
 
-		filename = path;
-		filename += e->d_name;
+		// The type comes with the listing, only links and file systems without it need a stat().
+		if (!isDirectory && !(e->d_type == DT_REG && trustFiles))
+		{
+			if (e->d_type == DT_LNK && MountTable::current().leadsToIdleAutomount(filename))
+				isDirectory = type == -1;
+			else
+			{
+				struct stat s = {};
+				if (::stat(filename.c_str(), &s) < 0)
+					continue;
+				isDirectory = S_ISDIR(s.st_mode);
+			}
+		}
 
-		struct stat s = {};
-		if (::stat(filename.c_str(), &s) < 0)
-			continue;
-
-		if (S_ISDIR(s.st_mode) || S_ISLNK(s.st_mode))
+		if (isDirectory)
 		{
 			filename += "/";
 			eServiceReferenceFS service(eServiceFactoryFS::id,
@@ -192,29 +357,14 @@ RESULT eServiceFS::getContent(std::list<eServiceReference> &list, bool sorted)
 				filename);
 			service.data[0] = eServiceReferenceFS::directory;
 			list.push_back(service);
-		} else
+		}
+		else if (type != -1)
 		{
-			size_t e = filename.rfind('.');
-			if (e != std::string::npos && e+1 < filename.length())
-			{
-				std::string extension = filename.substr(e+1);
-				std::transform(extension.begin(), extension.end(), extension.begin(), lower);
-				int type = getServiceTypeForExtension(extension);
-
-				if (type == -1)
-				{
-					type = sc->getServiceTypeForExtension(extension);
-				}
-
-				if (type != -1)
-				{
-					eServiceReferenceFS service(type,
-						eServiceReferenceFS::noFlags,
-						filename);
-					service.data[0] = eServiceReferenceFS::file;
-					list.push_back(service);
-				}
-			}
+			eServiceReferenceFS service(type,
+				eServiceReferenceFS::noFlags,
+				filename);
+			service.data[0] = eServiceReferenceFS::file;
+			list.push_back(service);
 		}
 	}
 	closedir(d);
