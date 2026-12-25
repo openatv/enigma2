@@ -73,7 +73,7 @@ class NetworkCompat:
 
 	def getConfiguredAdapters(self) -> list[str]:
 		return [
-			iface for iface in networkManager.adapters
+			iface for iface in networkManager.getAdapters()
 			if any(x.enabled for x in networkManager.getConnections(iface))
 		]
 
