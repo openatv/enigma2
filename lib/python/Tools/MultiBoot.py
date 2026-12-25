@@ -287,7 +287,7 @@ class MultiBootClass():
 				return None, None  # The standalone C20 SD image has no internal slots.
 			bootOptions = "/dev/block/by-name/bootoptions"
 			bootDeviceList = (bootOptions, *(x for x in bootDeviceList if x != bootOptions))
-		elif model == "wetekplay2":
+		elif model in ("wetekplay2", "wetekhub"):
 			# The SD card and the eMMC can both carry STARTUP files. Take the boot partition (p1) of the disk with the running root first.
 			bootDevice = self.getWetekBootDevice()
 			if bootDevice:
