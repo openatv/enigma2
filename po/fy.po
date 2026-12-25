@@ -1952,13 +1952,13 @@ msgstr ""
 msgid "Allows you to adjust how long the resolution information is displayed on screen."
 msgstr ""
 
-msgid "Allows you to enable the GStreamer debug log. They contain very detailed information of everything the GStreamer system does."
+msgid "When enabled, GStreamer debug log files will be created. GStreamer log files contain detailed information documenting most of the GStreamer actions and functions. These logs can assist the developers to find and fix issues in GStreamer."
 msgstr ""
 
-msgid "Allows you to enable the GStreamer pipeline graphs. These are .dot files that describe the topology of your pipeline, along with the caps negotiated in each link."
+msgid "When enabled, GStreamer pipeline graph files will be created for software decoded media files. These are '.dot' files that describe the topology of the media playback pipeline, along with the capabilities negotiated in each link."
 msgstr ""
 
-msgid "Allows you to enable the debug log. They contain very detailed information of everything the system does."
+msgid "When enabled, log files will be created. Log files contain detailed information documenting most of the system actions and functions. These logs can assist the developers to find and fix issues in the system."
 msgstr ""
 
 msgid "Allows you to enable/disable displaying icons on the front panel."
@@ -1967,10 +1967,10 @@ msgstr ""
 msgid "Allows you to hide the extensions of known file types."
 msgstr ""
 
-msgid "Allows you to set the maximum size of the Debug log size (MB). When that size is reached, a new file will be created."
+msgid "Select the maximum size of any single log file. Larger files are trimmed regularly by removing the oldest entries."
 msgstr ""
 
-msgid "Allows you to show/hide Log Manager in the Extension Menu screen (BLUE button)."
+msgid "When enabled, show the Log Manager option in the Extensions screen."
 msgstr ""
 
 msgid "Allows you to show/hide OScam/CCcam in the Extension Menu screen (BLUE button)."
@@ -4167,7 +4167,7 @@ msgstr ""
 msgid "Choose the fallback font."
 msgstr ""
 
-msgid "Choose the location for crash and debug logs."
+msgid "Choose the location for crash and debug log files."
 msgstr ""
 
 msgid "Choose the location where the EPG data will be stored when the %s %s is shut down. The location must be available at boot time."
@@ -5260,7 +5260,7 @@ msgstr ""
 msgid "Copying files"
 msgstr "Bestânsysteem neisjen"
 
-msgid "Core dumps are helpful for developers in case of a FATAL SIGNAL crash in the C++ code. Typical core dump size is 110 MB so adjust maximum space used and choose proper location."
+msgid "When enabled, core dump files will be created. Core dumps are helpful for developers in case of a FATAL SIGNAL crash in the C++ code. Core dump files can be large so adjust the log space quota and select an appropriate log file location."
 msgstr ""
 
 #
@@ -6045,7 +6045,7 @@ msgstr ""
 msgid "Debug Information"
 msgstr ""
 
-msgid "Debug Log Content"
+msgid "Debug Log Files"
 msgstr ""
 
 msgid "Debug Log Information"
@@ -6057,7 +6057,7 @@ msgstr ""
 msgid "Debug Logs"
 msgstr ""
 
-msgid "Debug log time format *"
+msgid "Debug log time format"
 msgstr ""
 
 msgid "Decoder start delay"
@@ -6561,7 +6561,7 @@ msgstr ""
 msgid "Destination of fallback remote receiver."
 msgstr ""
 
-msgid "Detail of GStreamer log."
+msgid "Select the level of detail to be added to the GStreamer log files."
 msgstr ""
 
 msgid "Details"
@@ -7662,10 +7662,10 @@ msgstr ""
 msgid "Enable FreeSat EPG"
 msgstr ""
 
-msgid "Enable GStreamer debug log *"
+msgid "Enable GStreamer debug log"
 msgstr ""
 
-msgid "Enable GStreamer pipeline graphs *"
+msgid "Enable GStreamer pipeline graphs"
 msgstr ""
 
 #
@@ -7770,7 +7770,7 @@ msgstr ""
 msgid "Enable command line function"
 msgstr ""
 
-msgid "Enable core dumps *"
+msgid "Enable core dumps"
 msgstr ""
 
 msgid "Enable cut file support for audio files"
@@ -7786,9 +7786,6 @@ msgid "Enable cut file support for non *.ts files, e.g. mp4."
 msgstr ""
 
 msgid "Enable debug log"
-msgstr ""
-
-msgid "Enable debug log *"
 msgstr ""
 
 msgid "Enable digital downmix"
@@ -7854,64 +7851,64 @@ msgstr ""
 msgid "Enable the advanced HDMI-CEC setting options."
 msgstr ""
 
-msgid "Enable this option to add MultiBoot information detected during system boot to the debug log file."
+msgid "When enabled, MultiBoot information detected during system boot will be added to the debug log file."
 msgstr ""
 
-msgid "Enable this option to add action map / remote control mapping data to the debug log file."
+msgid "When enabled, action map data will be added to the debug log file."
 msgstr ""
 
-msgid "Enable this option to add bouquet database information to the debug log file."
+msgid "When enabled, bouquet database information will be added to the debug log file."
 msgstr ""
 
-msgid "Enable this option to add detailed DAB+ receiver, packet, MOT and SPI information to the debug log file."
+msgid "When enabled, detailed DAB+ receiver, packet, MOT and SPI information will be added to the debug log file."
 msgstr ""
 
-msgid "Enable this option to add extra DVB details to the debug log file."
+msgid "When enabled, extra DVB details will be added to the debug log file."
 msgstr ""
 
-msgid "Enable this option to add extra DVB scan data to the debug log file."
+msgid "When enabled, extra DVB scan data will be added to the debug log file."
 msgstr ""
 
-msgid "Enable this option to add extra DVB time sync data to the debug log file."
+msgid "When enabled, extra DVB time sync data will be added to the debug log file."
 msgstr ""
 
-msgid "Enable this option to add extra EPG data to the debug log file."
+msgid "When enabled, extra EPG data will be added to the debug log file."
 msgstr ""
 
-msgid "Enable this option to add extra teletext details to the debug log file."
+msgid "When enabled, extra teletext details will be added to the debug log file."
 msgstr ""
 
-msgid "Enable this option to add international language and country load information detected during system boot to the debug log file."
+msgid "When enabled, international language and country information detected during system boot will be added to the debug log file."
 msgstr ""
 
-msgid "Enable this option to add keyboard key map data to the debug log file."
+msgid "When enabled, available keyboard key map file details will be added to the debug log file."
 msgstr ""
 
-msgid "Enable this option to add network information to the debug log file."
+msgid "When enabled, network information will be added to the debug log file."
 msgstr ""
 
-msgid "Enable this option to add opkg output data to the debug log file."
+msgid "When enabled, opkg package manager output data will be added to the debug log file."
 msgstr ""
 
-msgid "Enable this option to add remote control data to the debug log file."
+msgid "When enabled, remote control definition and mapping data will be added to the debug log file."
 msgstr ""
 
-msgid "Enable this option to add screen names and resolution data to the debug log file."
+msgid "When enabled, screen names and resolution data will be added to the debug log file."
 msgstr ""
 
-msgid "Enable this option to add seek/time shift debugging data to the debug log file."
+msgid "When enabled, seek/time shift debugging data will be added to the debug log file."
 msgstr ""
 
-msgid "Enable this option to add storage device information detected during system boot and hot plug events to the debug log file."
+msgid "When enabled, storage device information detected during system boot and hot plug events will be added to the debug log file."
 msgstr ""
 
-msgid "Enable this option to add text encoding information to the debug log file."
+msgid "When enabled, text encoding information will be added to the debug log file."
 msgstr ""
 
-msgid "Enable this option to add timer debugging data to the debug log file."
+msgid "When enabled, timer debugging data will be added to the debug log file."
 msgstr ""
 
-msgid "Enable this option to add verbose SEC/DiSEqC debug data to the debug log file."
+msgid "When enabled, SEC/DiSEqC debug data will be added to the debug log file."
 msgstr ""
 
 msgid "Enable this option to show all the available Information screens in the Information menu item list."
@@ -9744,10 +9741,10 @@ msgstr ""
 msgid "GREEN (Long press)"
 msgstr ""
 
-msgid "GStreamer debug log category *"
+msgid "GStreamer debug log category"
 msgstr ""
 
-msgid "GStreamer debug log level *"
+msgid "GStreamer debug log level"
 msgstr ""
 
 msgid "GUI Skin"
@@ -10702,10 +10699,10 @@ msgstr ""
 msgid "Ido"
 msgstr ""
 
-msgid "If 'never', will force restart despite that after 100 crashes."
+msgid "Select the number of crashes for which a recovery will be attempted before a GUI restart is forced. If 'Never' is selected a GUI restart will be forced after 100 crashes."
 msgstr ""
 
-msgid "If 'never', will write crash log despite that for the first crash."
+msgid "Select the number of Python crashes that will show the crash screen and write a crash log. Later crashes are hidden until the restart limit has been reached. If 'Never' is selected the first crash will still be logged."
 msgstr ""
 
 msgid "If EPG available"
@@ -10735,7 +10732,7 @@ msgstr ""
 msgid "If enabled, the new GStreamer playback engine will be used."
 msgstr ""
 
-msgid "If logs are using the set maximum space used the eldest will be deleted."
+msgid "When the sum of the log file sizes exceeds the selected quota the oldest log files will be deleted until the quota limit is restored."
 msgstr ""
 
 msgid "If the Deep Standby workaround is enabled wait until the system time is synchronized. Depending on the requirement the device wake up will continuing after a maximum of 2 minutes."
@@ -10924,7 +10921,7 @@ msgstr ""
 msgid "Include EPG data"
 msgstr ""
 
-msgid "Include MultiBoot data *"
+msgid "Include MultiBoot data"
 msgstr ""
 
 msgid "Include SDT and BAT in http streams"
@@ -10939,12 +10936,12 @@ msgstr ""
 msgid "Include bouquet DB data"
 msgstr ""
 
-msgid "Include international data *"
+msgid "Include international data"
 msgstr ""
 
 #
 #, fuzzy
-msgid "Include keyboard data"
+msgid "Include keyboard key map data"
 msgstr "Toetseboerd Map"
 
 msgid "Include network data"
@@ -11980,7 +11977,7 @@ msgstr ""
 msgid "Limit character set for recording filenames"
 msgstr ""
 
-msgid "Limit debug log size (MB)"
+msgid "Log file size limit"
 msgstr ""
 
 #
@@ -12262,10 +12259,10 @@ msgstr ""
 msgid "Logs Settings"
 msgstr ""
 
-msgid "Logs location"
+msgid "Log file location"
 msgstr ""
 
-msgid "Logs older then the set no of days will be deleted."
+msgid "Log files older than the retention period will be deleted."
 msgstr ""
 
 msgid "Long <</>>"
@@ -12628,13 +12625,13 @@ msgstr ""
 msgid "Maximum minutes to jump %d!"
 msgstr ""
 
-msgid "Maximum no of days"
+msgid "Log file retention"
 msgstr ""
 
 msgid "Maximum number of days in EPG"
 msgstr ""
 
-msgid "Maximum space used (MB)"
+msgid "Log file quota"
 msgstr ""
 
 msgid "Mayotte"
@@ -14801,7 +14798,7 @@ msgstr ""
 msgid "Only include recordings made during this period."
 msgstr ""
 
-msgid "Only log debug information of GStreamer category. * means all categories."
+msgid "Select the GStreamer categories to be logged."
 msgstr ""
 
 msgid "Only move the dish quickly after this hour."
@@ -21005,7 +21002,7 @@ msgstr ""
 msgid "Set to 'Yes' to enable sending the same TV commands for Deep Standby as for regular Standby."
 msgstr ""
 
-msgid "Set to yes for debugging the root cause of a spinner."
+msgid "When enabled, extra information will be added to the log file to try and explain the reason why the spinner is being displayed."
 msgstr ""
 
 msgid "Set up network"
@@ -21397,7 +21394,7 @@ msgstr ""
 
 #
 #, fuzzy
-msgid "Show Log Manager in Extension Menu"
+msgid "Show Log Manager in Extensions"
 msgstr "lit útbreidingen sjen..."
 
 msgid "Show M2k packages"
@@ -21597,7 +21594,7 @@ msgstr ""
 msgid "Show commit log information"
 msgstr ""
 
-msgid "Show crash info on screen and write crash log for x times"
+msgid "Number of crashes to show and log"
 msgstr ""
 
 msgid "Show crypto icons"
@@ -24825,7 +24822,7 @@ msgstr ""
 msgid "This service is protected by a parental control PIN!"
 msgstr "dit kanaal is net beskikber troch it alderlik tasjoch."
 
-msgid "This sets the prefix for each line in the debug log. The 'Boot time' is the number of seconds since your %s %s was last booted."
+msgid "Set the time prefix for each line in the log file. The 'Boot time' is the number of seconds since your %s %s was last booted."
 msgstr ""
 
 msgid "This setting allows the tuner configuration to be a duplication of another configured tuner."
@@ -25434,7 +25431,7 @@ msgstr "Besykje brûkte transponders te finen yn kabel netwurk.. "
 msgid "Try to find used transponders in terrestrial network.. please wait..."
 msgstr ""
 
-msgid "Try to prevent reboots for software errors and maintain of the availability for the receiver."
+msgid "When enabled, try to prevent restarts for recoverable software errors so as to maintain the availability of the receiver."
 msgstr ""
 
 msgid "Try to send repeated commands if not all commands were executed (e.g. TV wake up, but not switched to correct input)."

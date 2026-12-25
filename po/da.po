@@ -1834,13 +1834,13 @@ msgstr ""
 msgid "Allows you to adjust how long the resolution information is displayed on screen."
 msgstr "Tillader dig at justere mængeden af tid opsøsningsinformationen vises på skærmen."
 
-msgid "Allows you to enable the GStreamer debug log. They contain very detailed information of everything the GStreamer system does."
+msgid "When enabled, GStreamer debug log files will be created. GStreamer log files contain detailed information documenting most of the GStreamer actions and functions. These logs can assist the developers to find and fix issues in GStreamer."
 msgstr ""
 
-msgid "Allows you to enable the GStreamer pipeline graphs. These are .dot files that describe the topology of your pipeline, along with the caps negotiated in each link."
+msgid "When enabled, GStreamer pipeline graph files will be created for software decoded media files. These are '.dot' files that describe the topology of the media playback pipeline, along with the capabilities negotiated in each link."
 msgstr ""
 
-msgid "Allows you to enable the debug log. They contain very detailed information of everything the system does."
+msgid "When enabled, log files will be created. Log files contain detailed information documenting most of the system actions and functions. These logs can assist the developers to find and fix issues in the system."
 msgstr "Tillader dig at aktivere fejlsøgningslogge. De indeholder en meget detaljeret information af alt hvad systemet gør."
 
 msgid "Allows you to enable/disable displaying icons on the front panel."
@@ -1849,10 +1849,11 @@ msgstr "Tillader dig at aktivere/deaktivere visning af ikoner på frontpladen."
 msgid "Allows you to hide the extensions of known file types."
 msgstr "Tillader dig at skjule filendelsen for kendte filtyper."
 
-msgid "Allows you to set the maximum size of the Debug log size (MB). When that size is reached, a new file will be created."
+#, fuzzy
+msgid "Select the maximum size of any single log file. Larger files are trimmed regularly by removing the oldest entries."
 msgstr "Tillader dig at sætte den maksimale størrelse på fejlsøgningsloggen (MB). Når den størrelse nås, oprettes der en ny fil."
 
-msgid "Allows you to show/hide Log Manager in the Extension Menu screen (BLUE button)."
+msgid "When enabled, show the Log Manager option in the Extensions screen."
 msgstr "Tillader dig at vise/skjule Log-håndtering i udvidelsesmenuen (blå knap)"
 
 msgid "Allows you to show/hide OScam/CCcam in the Extension Menu screen (BLUE button)."
@@ -3937,7 +3938,7 @@ msgstr ""
 msgid "Choose the fallback font."
 msgstr ""
 
-msgid "Choose the location for crash and debug logs."
+msgid "Choose the location for crash and debug log files."
 msgstr "Vælg placeringen for sammenbruds- og fejlsøgningslogge."
 
 msgid "Choose the location where the EPG data will be stored when the %s %s is shut down. The location must be available at boot time."
@@ -4986,7 +4987,7 @@ msgstr ""
 msgid "Copying files"
 msgstr "Kopiere filer"
 
-msgid "Core dumps are helpful for developers in case of a FATAL SIGNAL crash in the C++ code. Typical core dump size is 110 MB so adjust maximum space used and choose proper location."
+msgid "When enabled, core dump files will be created. Core dumps are helpful for developers in case of a FATAL SIGNAL crash in the C++ code. Core dump files can be large so adjust the log space quota and select an appropriate log file location."
 msgstr ""
 
 msgid "Cornish"
@@ -5726,7 +5727,7 @@ msgstr ""
 msgid "Debug Information"
 msgstr ""
 
-msgid "Debug Log Content"
+msgid "Debug Log Files"
 msgstr ""
 
 msgid "Debug Log Information"
@@ -5738,8 +5739,8 @@ msgstr ""
 msgid "Debug Logs"
 msgstr "Fejlsøgning logge"
 
-msgid "Debug log time format *"
-msgstr "Fejlsøgningslog tidsformat *"
+msgid "Debug log time format"
+msgstr "Fejlsøgningslog tidsformat"
 
 msgid "Decoder start delay"
 msgstr ""
@@ -6209,7 +6210,7 @@ msgstr "URL af fallback remote receiver"
 msgid "Destination of fallback remote receiver."
 msgstr "URL af fallback remote receiver"
 
-msgid "Detail of GStreamer log."
+msgid "Select the level of detail to be added to the GStreamer log files."
 msgstr ""
 
 msgid "Details"
@@ -7244,10 +7245,10 @@ msgstr "Aktiver Fokus-animation"
 msgid "Enable FreeSat EPG"
 msgstr "Aktiver freesat EPG"
 
-msgid "Enable GStreamer debug log *"
+msgid "Enable GStreamer debug log"
 msgstr ""
 
-msgid "Enable GStreamer pipeline graphs *"
+msgid "Enable GStreamer pipeline graphs"
 msgstr ""
 
 msgid "Enable IceTV"
@@ -7347,7 +7348,7 @@ msgstr "Aktiver kapitelunderstøttelse for videofiler"
 msgid "Enable command line function"
 msgstr "Aktiver kommandolinje funktion"
 
-msgid "Enable core dumps *"
+msgid "Enable core dumps"
 msgstr ""
 
 msgid "Enable cut file support for audio files"
@@ -7364,9 +7365,6 @@ msgstr "Aktiver klipfil understøttelse ikke*.ts filer (eks. mp4)"
 
 msgid "Enable debug log"
 msgstr "Aktiver fejlsøgningslog"
-
-msgid "Enable debug log *"
-msgstr "Aktiver fejlsøgningslog *"
 
 msgid "Enable digital downmix"
 msgstr "Aktiver digital downmix"
@@ -7428,64 +7426,64 @@ msgstr "Aktiver Tekst-TV mellemlagring"
 msgid "Enable the advanced HDMI-CEC setting options."
 msgstr ""
 
-msgid "Enable this option to add MultiBoot information detected during system boot to the debug log file."
+msgid "When enabled, MultiBoot information detected during system boot will be added to the debug log file."
 msgstr ""
 
-msgid "Enable this option to add action map / remote control mapping data to the debug log file."
+msgid "When enabled, action map data will be added to the debug log file."
 msgstr ""
 
-msgid "Enable this option to add bouquet database information to the debug log file."
+msgid "When enabled, bouquet database information will be added to the debug log file."
 msgstr ""
 
-msgid "Enable this option to add detailed DAB+ receiver, packet, MOT and SPI information to the debug log file."
+msgid "When enabled, detailed DAB+ receiver, packet, MOT and SPI information will be added to the debug log file."
 msgstr ""
 
-msgid "Enable this option to add extra DVB details to the debug log file."
+msgid "When enabled, extra DVB details will be added to the debug log file."
 msgstr ""
 
-msgid "Enable this option to add extra DVB scan data to the debug log file."
+msgid "When enabled, extra DVB scan data will be added to the debug log file."
 msgstr ""
 
-msgid "Enable this option to add extra DVB time sync data to the debug log file."
+msgid "When enabled, extra DVB time sync data will be added to the debug log file."
 msgstr ""
 
-msgid "Enable this option to add extra EPG data to the debug log file."
+msgid "When enabled, extra EPG data will be added to the debug log file."
 msgstr ""
 
-msgid "Enable this option to add extra teletext details to the debug log file."
+msgid "When enabled, extra teletext details will be added to the debug log file."
 msgstr ""
 
-msgid "Enable this option to add international language and country load information detected during system boot to the debug log file."
+msgid "When enabled, international language and country information detected during system boot will be added to the debug log file."
 msgstr ""
 
-msgid "Enable this option to add keyboard key map data to the debug log file."
+msgid "When enabled, available keyboard key map file details will be added to the debug log file."
 msgstr "Aktiver denne mulighed for at tilføje tastatur tastekort data til fejlsøgningslog filen."
 
-msgid "Enable this option to add network information to the debug log file."
+msgid "When enabled, network information will be added to the debug log file."
 msgstr ""
 
-msgid "Enable this option to add opkg output data to the debug log file."
+msgid "When enabled, opkg package manager output data will be added to the debug log file."
 msgstr ""
 
-msgid "Enable this option to add remote control data to the debug log file."
+msgid "When enabled, remote control definition and mapping data will be added to the debug log file."
 msgstr "Aktiver denne mulighed for at tilføje fjernbetjening data til fejlsøgningslog filen."
 
-msgid "Enable this option to add screen names and resolution data to the debug log file."
+msgid "When enabled, screen names and resolution data will be added to the debug log file."
 msgstr "Aktiver denne mulighed for at tilføje navne og opløsning data til fejlsøgningslog filen."
 
-msgid "Enable this option to add seek/time shift debugging data to the debug log file."
+msgid "When enabled, seek/time shift debugging data will be added to the debug log file."
 msgstr ""
 
-msgid "Enable this option to add storage device information detected during system boot and hot plug events to the debug log file."
+msgid "When enabled, storage device information detected during system boot and hot plug events will be added to the debug log file."
 msgstr ""
 
-msgid "Enable this option to add text encoding information to the debug log file."
+msgid "When enabled, text encoding information will be added to the debug log file."
 msgstr ""
 
-msgid "Enable this option to add timer debugging data to the debug log file."
+msgid "When enabled, timer debugging data will be added to the debug log file."
 msgstr ""
 
-msgid "Enable this option to add verbose SEC/DiSEqC debug data to the debug log file."
+msgid "When enabled, SEC/DiSEqC debug data will be added to the debug log file."
 msgstr ""
 
 msgid "Enable this option to show all the available Information screens in the Information menu item list."
@@ -9230,10 +9228,10 @@ msgstr "Grøn knap"
 msgid "GREEN (Long press)"
 msgstr "Grøn lang"
 
-msgid "GStreamer debug log category *"
+msgid "GStreamer debug log category"
 msgstr ""
 
-msgid "GStreamer debug log level *"
+msgid "GStreamer debug log level"
 msgstr ""
 
 msgid "GUI Skin"
@@ -10122,10 +10120,10 @@ msgstr "Inaktiv tid: "
 msgid "Ido"
 msgstr ""
 
-msgid "If 'never', will force restart despite that after 100 crashes."
+msgid "Select the number of crashes for which a recovery will be attempted before a GUI restart is forced. If 'Never' is selected a GUI restart will be forced after 100 crashes."
 msgstr "Hvis 'Aldrig', gennemtvinges genstart uanset dette efter 100 nedbrud."
 
-msgid "If 'never', will write crash log despite that for the first crash."
+msgid "Select the number of Python crashes that will show the crash screen and write a crash log. Later crashes are hidden until the restart limit has been reached. If 'Never' is selected the first crash will still be logged."
 msgstr "Hvis 'Aldrig', skrives en nedbrudslog uanset dette ved første nedbrud."
 
 msgid "If EPG available"
@@ -10155,7 +10153,7 @@ msgstr "Hvis aktiveret, bruger Timeren et tidsrum til at opdage en opvågning fr
 msgid "If enabled, the new GStreamer playback engine will be used."
 msgstr ""
 
-msgid "If logs are using the set maximum space used the eldest will be deleted."
+msgid "When the sum of the log file sizes exceeds the selected quota the oldest log files will be deleted until the quota limit is restored."
 msgstr "Hvis logge bruger den maksimale tilladte plads, vil den ældste blive slettet."
 
 msgid "If the Deep Standby workaround is enabled wait until the system time is synchronized. Depending on the requirement the device wake up will continuing after a maximum of 2 minutes."
@@ -10344,7 +10342,7 @@ msgstr "Inkluder EIT i http stream"
 msgid "Include EPG data"
 msgstr ""
 
-msgid "Include MultiBoot data *"
+msgid "Include MultiBoot data"
 msgstr ""
 
 msgid "Include SDT and BAT in http streams"
@@ -10360,11 +10358,11 @@ msgstr "Inkluder AIT i http stream"
 msgid "Include bouquet DB data"
 msgstr ""
 
-msgid "Include international data *"
+msgid "Include international data"
 msgstr ""
 
 #, fuzzy
-msgid "Include keyboard data"
+msgid "Include keyboard key map data"
 msgstr "Tastatur datapost"
 
 msgid "Include network data"
@@ -11328,8 +11326,8 @@ msgstr ""
 msgid "Limit character set for recording filenames"
 msgstr "Begræns tegnsæt i filnavne for optagelser"
 
-msgid "Limit debug log size (MB)"
-msgstr "Begræns fejlsøgningslog størrelse (MB)"
+msgid "Log file size limit"
+msgstr "Begræns fejlsøgningslog størrelse"
 
 msgid "Limit east"
 msgstr "Øst begrænsning"
@@ -11587,10 +11585,10 @@ msgstr ""
 msgid "Logs Settings"
 msgstr "Logge indstillinger"
 
-msgid "Logs location"
+msgid "Log file location"
 msgstr "Logge placering"
 
-msgid "Logs older then the set no of days will be deleted."
+msgid "Log files older than the retention period will be deleted."
 msgstr "Logge ældre end det fastsatte antal dage slettes."
 
 msgid "Long <</>>"
@@ -11941,14 +11939,14 @@ msgstr ""
 msgid "Maximum minutes to jump %d!"
 msgstr "Maksimum minutter der hoppes %d !"
 
-msgid "Maximum no of days"
+msgid "Log file retention"
 msgstr "Maksimal antal dage:"
 
 msgid "Maximum number of days in EPG"
 msgstr "Maksimal antal dage i EPG"
 
-msgid "Maximum space used (MB)"
-msgstr "Maksimal plads brugt (MB):"
+msgid "Log file quota"
+msgstr "Maksimal plads brugt"
 
 msgid "Mayotte"
 msgstr "Mayotte"
@@ -13971,7 +13969,7 @@ msgstr "Kun i Standby"
 msgid "Only include recordings made during this period."
 msgstr ""
 
-msgid "Only log debug information of GStreamer category. * means all categories."
+msgid "Select the GStreamer categories to be logged."
 msgstr ""
 
 msgid "Only move the dish quickly after this hour."
@@ -19850,7 +19848,7 @@ msgstr ""
 msgid "Set to 'Yes' to enable sending the same TV commands for Deep Standby as for regular Standby."
 msgstr ""
 
-msgid "Set to yes for debugging the root cause of a spinner."
+msgid "When enabled, extra information will be added to the log file to try and explain the reason why the spinner is being displayed."
 msgstr "Sæt til Ja for fejlsøgning af rodårsagen af en snurretop."
 
 msgid "Set up network"
@@ -20218,7 +20216,7 @@ msgstr "Vis Live i MiniTV"
 msgid "Show Log"
 msgstr "Vis log"
 
-msgid "Show Log Manager in Extension Menu"
+msgid "Show Log Manager in Extensions"
 msgstr "Vis Loghåndtering i udvidelser ?"
 
 msgid "Show M2k packages"
@@ -20409,7 +20407,7 @@ msgstr "Vis kolonner"
 msgid "Show commit log information"
 msgstr ""
 
-msgid "Show crash info on screen and write crash log for x times"
+msgid "Number of crashes to show and log"
 msgstr "Vis nedbrudsinfo på skærmen og skriv nedbrudslog for X gange"
 
 msgid "Show crypto icons"
@@ -23505,7 +23503,7 @@ msgstr ""
 msgid "This service is protected by a parental control PIN!"
 msgstr "denne kanal er beskyttet af forældrekontrol PIN"
 
-msgid "This sets the prefix for each line in the debug log. The 'Boot time' is the number of seconds since your %s %s was last booted."
+msgid "Set the time prefix for each line in the log file. The 'Boot time' is the number of seconds since your %s %s was last booted."
 msgstr "Dette sætter præfiks for hver linje i fejlsøgningsloggen. 'Boot time' er antal sekunder siden din %s %s sidst blev startet op."
 
 msgid "This setting allows the tuner configuration to be a duplication of another configured tuner."
@@ -24069,7 +24067,7 @@ msgstr "Prøver at finde brugte transpondere i kabelnetværk... vent venligst...
 msgid "Try to find used transponders in terrestrial network.. please wait..."
 msgstr "Prøver at finde brugte transpondere i DVB-T netværk... vent venligst..."
 
-msgid "Try to prevent reboots for software errors and maintain of the availability for the receiver."
+msgid "When enabled, try to prevent restarts for recoverable software errors so as to maintain the availability of the receiver."
 msgstr "Prøv at undgå genstart ved software-fejl og bevar tilgængeligheden af modtageren."
 
 msgid "Try to send repeated commands if not all commands were executed (e.g. TV wake up, but not switched to correct input)."

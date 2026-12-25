@@ -1842,13 +1842,13 @@ msgstr "Επιτρέπει τη χρήση του τηλεχειριστηρίο
 msgid "Allows you to adjust how long the resolution information is displayed on screen."
 msgstr "Σας επιτρέπει τη ρύθμιση του χρόνου εμφάνισης πληροφοριών ανάλυσης στην οθόνη."
 
-msgid "Allows you to enable the GStreamer debug log. They contain very detailed information of everything the GStreamer system does."
+msgid "When enabled, GStreamer debug log files will be created. GStreamer log files contain detailed information documenting most of the GStreamer actions and functions. These logs can assist the developers to find and fix issues in GStreamer."
 msgstr "Επιτρέπει την ενεργοποίηση των καταγραφών αποσφασμάλτωσης GStreamer. Περιέχουν πολύ αναλυτικές πληροφορίες για όλες τις διεργασίες του συστήματος GStreamer."
 
-msgid "Allows you to enable the GStreamer pipeline graphs. These are .dot files that describe the topology of your pipeline, along with the caps negotiated in each link."
+msgid "When enabled, GStreamer pipeline graph files will be created for software decoded media files. These are '.dot' files that describe the topology of the media playback pipeline, along with the capabilities negotiated in each link."
 msgstr "Επιτρέπει την ενεργοποίηση των γραφικών παραστάσεων του GStreamer. Πρόκειται για αρχεία .dot που περιγράφουν την τοπολογία της γραφικής παράστασής σας, μαζί με τα τυποαντικείμενα που καθορίζονται σε κάθε σύνδεση."
 
-msgid "Allows you to enable the debug log. They contain very detailed information of everything the system does."
+msgid "When enabled, log files will be created. Log files contain detailed information documenting most of the system actions and functions. These logs can assist the developers to find and fix issues in the system."
 msgstr "Επιτρέπει την ενεργοποίηση των καταγραφών αποσφασμάλτωσης. Περιέχουν πολύ αναλυτικές πληροφορίες για όλες τις διεργασίες του συστήματος."
 
 msgid "Allows you to enable/disable displaying icons on the front panel."
@@ -1857,10 +1857,11 @@ msgstr "Επιτρέπει ή όχι την εμφάνιση των εικονι
 msgid "Allows you to hide the extensions of known file types."
 msgstr "Επιτρέπει την απόκρυψη των επεκτάσεων γνωστών τύπων αρχείου."
 
-msgid "Allows you to set the maximum size of the Debug log size (MB). When that size is reached, a new file will be created."
+#, fuzzy
+msgid "Select the maximum size of any single log file. Larger files are trimmed regularly by removing the oldest entries."
 msgstr "Επιτρέπει τον ορισμό του μέγιστου μεγέθους του αρχείου καταγραφής (ΜΒ). Με το πέρας αυτού του μεγέθους, θα δημιουργηθεί ένα νέο αρχείο."
 
-msgid "Allows you to show/hide Log Manager in the Extension Menu screen (BLUE button)."
+msgid "When enabled, show the Log Manager option in the Extensions screen."
 msgstr "Επιτρέπει ή όχι την εμφάνιση της διαχείρισης καταγραφών στις επεκτάσεις (μπλε πλήκτρο)."
 
 msgid "Allows you to show/hide OScam/CCcam in the Extension Menu screen (BLUE button)."
@@ -3940,7 +3941,7 @@ msgstr "Επιλέξτε την προεπιλεγμένη σειρά ταξιν
 msgid "Choose the fallback font."
 msgstr "Επιλογή εφεδρικής γραμματοσειράς."
 
-msgid "Choose the location for crash and debug logs."
+msgid "Choose the location for crash and debug log files."
 msgstr "Επιλογή της τοποθεσίας καταγραφών κρασαρισμάτων και αποσφαλματώσεων."
 
 msgid "Choose the location where the EPG data will be stored when the %s %s is shut down. The location must be available at boot time."
@@ -4993,7 +4994,7 @@ msgstr "Αντιγραφή αυτών των %d φακέλων/αρχείων;"
 msgid "Copying files"
 msgstr "Αντιγραφή αρχείων"
 
-msgid "Core dumps are helpful for developers in case of a FATAL SIGNAL crash in the C++ code. Typical core dump size is 110 MB so adjust maximum space used and choose proper location."
+msgid "When enabled, core dump files will be created. Core dumps are helpful for developers in case of a FATAL SIGNAL crash in the C++ code. Core dump files can be large so adjust the log space quota and select an appropriate log file location."
 msgstr "Οι απορρίψεις πυρήνα είναι χρήσιμες για τους προγραμματιστές σε περίπτωση κρασαρίσματος τύπου FATAL SIGNAL στον κώδικα C++. Το τυπικό μέγεθος της απόρριψης πυρήνα είναι 110 MB, οπότε προσαρμόστε τον μέγιστο χρησιμοποιούμενο χώρο και επιλέξτε την κατάλληλη θέση."
 
 msgid "Cornish"
@@ -5746,7 +5747,7 @@ msgstr "Αποσφαλμάτωση %d/%d"
 msgid "Debug Information"
 msgstr "Πληροφορίες αποσφαλμάτωσης"
 
-msgid "Debug Log Content"
+msgid "Debug Log Files"
 msgstr "Περιεχόμενα καταγραφής αποσφαλμάτωσης"
 
 msgid "Debug Log Information"
@@ -5758,8 +5759,8 @@ msgstr "Ενέργειες πληροφοριών καταγραφής αποσ�
 msgid "Debug Logs"
 msgstr "Καταγραφές αποσφαλμάτωσης"
 
-msgid "Debug log time format *"
-msgstr "Μορφή ώρας καταγραφής αποσφαλμάτωσης *"
+msgid "Debug log time format"
+msgstr "Μορφή ώρας καταγραφής αποσφαλμάτωσης"
 
 msgid "Decoder start delay"
 msgstr "Εκκίνηση καθυστέρησης του αποκωδικοποιητή"
@@ -6231,7 +6232,7 @@ msgstr "Διεύθυνση απομακρυσμένου εφεδρικού δέ�
 msgid "Destination of fallback remote receiver."
 msgstr "Διεύθυνση του εφεδρικού απομακρυσμένου δέκτη."
 
-msgid "Detail of GStreamer log."
+msgid "Select the level of detail to be added to the GStreamer log files."
 msgstr "Λεπτομέρειες αρχείου καταγραφής GStreamer."
 
 msgid "Details"
@@ -7274,11 +7275,11 @@ msgstr "Ενεργοποίηση κίνησης εστίασης"
 msgid "Enable FreeSat EPG"
 msgstr "Ενεργοποίηση freesat EPG"
 
-msgid "Enable GStreamer debug log *"
-msgstr "Ενεργοποίηση των καταγραφών αποσφαλμάτωσης GStreamer *"
+msgid "Enable GStreamer debug log"
+msgstr "Ενεργοποίηση των καταγραφών αποσφαλμάτωσης GStreamer"
 
-msgid "Enable GStreamer pipeline graphs *"
-msgstr "Ενεργοποίηση των γραφικών παραστάσεων του GStreamer *"
+msgid "Enable GStreamer pipeline graphs"
+msgstr "Ενεργοποίηση των γραφικών παραστάσεων του GStreamer"
 
 msgid "Enable IceTV"
 msgstr "Ενεργοποίηση IceTV"
@@ -7377,8 +7378,8 @@ msgstr "Ενεργοποίηση υποστήριξης κεφάλαιων γι�
 msgid "Enable command line function"
 msgstr "Ενεργοποίηση λειτουργίας γραμμής εντολών"
 
-msgid "Enable core dumps *"
-msgstr "Ενεργοποίηση των απορρίψεων πυρήνα *"
+msgid "Enable core dumps"
+msgstr "Ενεργοποίηση των απορρίψεων πυρήνα"
 
 msgid "Enable cut file support for audio files"
 msgstr "Ενεργοποίηση υποστήριξης αποκοπών αρχείου για τα αρχεία ήχου"
@@ -7394,9 +7395,6 @@ msgstr "Ενεργοποίηση υποστήριξης αποκοπών αρχ�
 
 msgid "Enable debug log"
 msgstr "Ενεργοποίηση καταγραφής αποσφαλμάτωσης"
-
-msgid "Enable debug log *"
-msgstr "Ενεργοποίηση καταγραφής αποσφαλμάτωσης *"
 
 msgid "Enable digital downmix"
 msgstr "Ενεργοποίηση ψηφιακής μίξης"
@@ -7458,64 +7456,64 @@ msgstr "Ενεργοποίηση αποθήκευσης τηλεκειμένου
 msgid "Enable the advanced HDMI-CEC setting options."
 msgstr "Ενεργοποίηση των προχωρημένων επιλογών ρύθμισης HDMI-CEC."
 
-msgid "Enable this option to add MultiBoot information detected during system boot to the debug log file."
+msgid "When enabled, MultiBoot information detected during system boot will be added to the debug log file."
 msgstr "Η ενεργοποίηση αυτής της επιλογής προσθέτει τις πληροφορίες πολλαπλής εκκίνησης, που εντοπίζονται κατά την εκκίνηση του συστήματος, στο αρχείο καταγραφής αποσφαλμάτωσης."
 
-msgid "Enable this option to add action map / remote control mapping data to the debug log file."
+msgid "When enabled, action map data will be added to the debug log file."
 msgstr "Ενεργοποιήστε αυτή την επιλογή για την προσθήκη αντιστοίχισης εντολών / δεδομένων τηλεχειριστηρίου στο αρχείο καταγραφής αποσφαλμάτωσης."
 
-msgid "Enable this option to add bouquet database information to the debug log file."
+msgid "When enabled, bouquet database information will be added to the debug log file."
 msgstr "Ενεργοποιήστε αυτή την επιλογή για να προστεθούν οι πληροφορίες της βάσης δεδομένων των μπουκέτων στο αρχείο αποσφαλμάτωσης."
 
-msgid "Enable this option to add detailed DAB+ receiver, packet, MOT and SPI information to the debug log file."
+msgid "When enabled, detailed DAB+ receiver, packet, MOT and SPI information will be added to the debug log file."
 msgstr "Με αυτή την επιλογή ενεργή, θα προστίθενται λεπτομερείς πληροφορίες δέκτη DAB+, πακέτου, MOT και SPI στο αρχείο καταγραφής."
 
-msgid "Enable this option to add extra DVB details to the debug log file."
+msgid "When enabled, extra DVB details will be added to the debug log file."
 msgstr "Ενεργοποιήστε αυτή την επιλογή για να προστεθούν επιπλέον λεπτομέρειες DVB στο αρχείο αποσφαλμάτωσης."
 
-msgid "Enable this option to add extra DVB scan data to the debug log file."
+msgid "When enabled, extra DVB scan data will be added to the debug log file."
 msgstr "Ενεργοποιήστε αυτή την επιλογή για την προσθήκη πρόσθετων δεδομένων ανίχνευσης DVB στο αρχείο καταγραφής αποσφαλμάτωσης."
 
-msgid "Enable this option to add extra DVB time sync data to the debug log file."
+msgid "When enabled, extra DVB time sync data will be added to the debug log file."
 msgstr "Ενεργοποιήστε αυτή την επιλογή για να προστεθούν επιπλέον δεδομένα συγχρονισμού ώρας DVB στο αρχείο αποσφαλμάτωσης."
 
-msgid "Enable this option to add extra EPG data to the debug log file."
+msgid "When enabled, extra EPG data will be added to the debug log file."
 msgstr "Ενεργοποιήστε αυτή την επιλογή για την προσθήκη πρόσθετων δεδομένων EPG στο αρχείο καταγραφής αποσφαλμάτωσης."
 
-msgid "Enable this option to add extra teletext details to the debug log file."
+msgid "When enabled, extra teletext details will be added to the debug log file."
 msgstr "Ενεργοποιήστε αυτή την επιλογή για να προσθέσετε περαιτέρω λεπτομέρειες τηλεκειμένου στο αρχείο καταγραφής."
 
-msgid "Enable this option to add international language and country load information detected during system boot to the debug log file."
+msgid "When enabled, international language and country information detected during system boot will be added to the debug log file."
 msgstr "Ενεργοποιήστε αυτήν την επιλογή για να προσθέσετε πληροφορίες για τη διεθνή γλώσσα και τον φόρτο χώρας που ανιχνεύονται κατά την εκκίνηση του συστήματος στο αρχείο καταγραφής αποσφαλμάτωσης."
 
-msgid "Enable this option to add keyboard key map data to the debug log file."
+msgid "When enabled, available keyboard key map file details will be added to the debug log file."
 msgstr "Ενεργοποιήστε αυτή την επιλογή για την προσθήκη δεδομένων χάρτη πληκτρολογίου στο αρχείο καταγραφής αποσφαλμάτωσης."
 
-msgid "Enable this option to add network information to the debug log file."
+msgid "When enabled, network information will be added to the debug log file."
 msgstr "Με αυτή την επιλογή ενεργή, θα προστίθενται πληροφορίες δικτύου στο αρχείο καταγραφής."
 
-msgid "Enable this option to add opkg output data to the debug log file."
+msgid "When enabled, opkg package manager output data will be added to the debug log file."
 msgstr "Ενεργοποιήστε αυτή την επιλογή για την προσθήκη δεδομένων εξόδου opkg στο αρχείο καταγραφής αποσφαλμάτωσης."
 
-msgid "Enable this option to add remote control data to the debug log file."
+msgid "When enabled, remote control definition and mapping data will be added to the debug log file."
 msgstr "Ενεργοποιήστε αυτή την επιλογή για την προσθήκη δεδομένων τηλεχειριστηρίου στο αρχείο καταγραφής αποσφαλμάτωσης."
 
-msgid "Enable this option to add screen names and resolution data to the debug log file."
+msgid "When enabled, screen names and resolution data will be added to the debug log file."
 msgstr "Ενεργοποιήστε αυτή την επιλογή για την προσθήκη ονομάτων οθόνης και δεδομένων ανάλυσης εικόνας στο αρχείο καταγραφής αποσφαλμάτωσης."
 
-msgid "Enable this option to add seek/time shift debugging data to the debug log file."
+msgid "When enabled, seek/time shift debugging data will be added to the debug log file."
 msgstr "Με αυτή την επιλογή ενεργή, θα προστίθενται πληροφορίες αποσφαλμάτωσης ανίχνευσης/χρονομετατόπισης στο αρχείο καταγραφής."
 
-msgid "Enable this option to add storage device information detected during system boot and hot plug events to the debug log file."
+msgid "When enabled, storage device information detected during system boot and hot plug events will be added to the debug log file."
 msgstr "Ενεργοποιήστε αυτή την επιλογή για να προστεθούν οι πληροφορίες της συσκευής αποθήκευσης που ανιχνεύεται κατά την εκκίνηση του συστήματος και οι ενέργειες αυτόματης σύνδεσης στο αρχείο αποσφαλμάτωσης."
 
-msgid "Enable this option to add text encoding information to the debug log file."
+msgid "When enabled, text encoding information will be added to the debug log file."
 msgstr "Ενεργοποιήστε αυτή την επιλογή για να προστεθούν οι πληροφορίες κωδικοποίησης κειμένου στο αρχείο καταγραφής."
 
-msgid "Enable this option to add timer debugging data to the debug log file."
+msgid "When enabled, timer debugging data will be added to the debug log file."
 msgstr "Ενεργοποιήστε αυτή την επιλογή για την προσθήκη δεδομένων αποσφαλμάτωσης στο αρχείο καταγραφής."
 
-msgid "Enable this option to add verbose SEC/DiSEqC debug data to the debug log file."
+msgid "When enabled, SEC/DiSEqC debug data will be added to the debug log file."
 msgstr "Με αυτή την επιλογή ενεργή, θα προστίθενται λεπτομερείς πληροφορίες αποσφαλμάτωσης SEC/DiSEqC στο αρχείο καταγραφής."
 
 msgid "Enable this option to show all the available Information screens in the Information menu item list."
@@ -9253,11 +9251,11 @@ msgstr "Πράσινο πλήκτρο"
 msgid "GREEN (Long press)"
 msgstr "Πράσινο παρατεταμένο"
 
-msgid "GStreamer debug log category *"
-msgstr "Κατηγορία καταγραφής αποσφαλμάτωσης GStreamer *"
+msgid "GStreamer debug log category"
+msgstr "Κατηγορία καταγραφής αποσφαλμάτωσης GStreamer"
 
-msgid "GStreamer debug log level *"
-msgstr "Επίπεδο καταγραφής αποσφαλμάτωσης GStreamer *"
+msgid "GStreamer debug log level"
+msgstr "Επίπεδο καταγραφής αποσφαλμάτωσης GStreamer"
 
 msgid "GUI Skin"
 msgstr "Θέμα GUI"
@@ -10141,10 +10139,10 @@ msgstr "Χρόνος αδράνειας: "
 msgid "Ido"
 msgstr "Ίντο"
 
-msgid "If 'never', will force restart despite that after 100 crashes."
+msgid "Select the number of crashes for which a recovery will be attempted before a GUI restart is forced. If 'Never' is selected a GUI restart will be forced after 100 crashes."
 msgstr "Το 'ποτέ' θα εξαναγκάσει την επανεκκίνηση μετά από 100 κρασαρίσματα."
 
-msgid "If 'never', will write crash log despite that for the first crash."
+msgid "Select the number of Python crashes that will show the crash screen and write a crash log. Later crashes are hidden until the restart limit has been reached. If 'Never' is selected the first crash will still be logged."
 msgstr "Το 'ποτέ' θα εγγράψει το αρχείο καταγραφής για το πρώτο κρασάρισμα."
 
 msgid "If EPG available"
@@ -10174,7 +10172,7 @@ msgstr "Όταν είναι ενεργό, θα γίνεται χρήση ενό�
 msgid "If enabled, the new GStreamer playback engine will be used."
 msgstr "Αν ενεργοποιηθεί, θα χρησιμοποιηθεί ο νέος μηχανισμός αναπαραγωγής GStreamer."
 
-msgid "If logs are using the set maximum space used the eldest will be deleted."
+msgid "When the sum of the log file sizes exceeds the selected quota the oldest log files will be deleted until the quota limit is restored."
 msgstr "Αν οι καταγραφές χρησιμοποιούν το μέγιστο ορισμένο χώρο χρήσης, θα διαγράφονται οι παλαιότερες."
 
 msgid "If the Deep Standby workaround is enabled wait until the system time is synchronized. Depending on the requirement the device wake up will continuing after a maximum of 2 minutes."
@@ -10362,8 +10360,8 @@ msgstr "Συμπερίληψη του ΕΙΤ στις ροές http"
 msgid "Include EPG data"
 msgstr "Συμπερίληψη των δεδομένων EPG"
 
-msgid "Include MultiBoot data *"
-msgstr "Συμπερίληψη των δεδομένων πολλαπλής εκκίνησης *"
+msgid "Include MultiBoot data"
+msgstr "Συμπερίληψη των δεδομένων πολλαπλής εκκίνησης"
 
 msgid "Include SDT and BAT in http streams"
 msgstr "Συμπερίληψη των SDT, BAT στις ροές http"
@@ -10377,10 +10375,10 @@ msgstr "Συμπερίληψη των δεδομένων χάρτη εντολώ
 msgid "Include bouquet DB data"
 msgstr "Συμπερίληψη των δεδομένων βάσης μπουκέτων"
 
-msgid "Include international data *"
-msgstr "Συμπερίληψη διεθνών δεδομένων *"
+msgid "Include international data"
+msgstr "Συμπερίληψη διεθνών δεδομένων"
 
-msgid "Include keyboard data"
+msgid "Include keyboard key map data"
 msgstr "Συμπερίληψη των δεδομένων πληκτρολογίου"
 
 msgid "Include network data"
@@ -11329,8 +11327,8 @@ msgstr "Περιορίστε μία ανίχνευση DAB+ USB στις συχ�
 msgid "Limit character set for recording filenames"
 msgstr "Περιορισμένο πλήθος χαρακτήρων για ονόματα εγγραφών"
 
-msgid "Limit debug log size (MB)"
-msgstr "Περιορισμός μεγέθους καταγραφής αποσφαλμάτωσης (MB)"
+msgid "Log file size limit"
+msgstr "Περιορισμός μεγέθους καταγραφής αποσφαλμάτωσης"
 
 msgid "Limit east"
 msgstr "Ανατολικό όριο"
@@ -11584,10 +11582,10 @@ msgstr "Λογότυπο"
 msgid "Logs Settings"
 msgstr "Ρυθμίσεις καταγραφολογίου"
 
-msgid "Logs location"
+msgid "Log file location"
 msgstr "Τοποθεσία αρχείων καταγραφής"
 
-msgid "Logs older then the set no of days will be deleted."
+msgid "Log files older than the retention period will be deleted."
 msgstr "Καταγραφές παλιότερες του ορισμένου αριθμού ημερών θα διαγράφονται."
 
 msgid "Long <</>>"
@@ -11925,14 +11923,14 @@ msgstr "Μέγιστη συχνότητα CPU"
 msgid "Maximum minutes to jump %d!"
 msgstr "Μέγιστος χρόνος υπερπήδησης %d σε λεπτά !"
 
-msgid "Maximum no of days"
+msgid "Log file retention"
 msgstr "Μέγιστος αριθμός ημερών"
 
 msgid "Maximum number of days in EPG"
 msgstr "Μέγιστος αριθμός ημερών στο EPG"
 
-msgid "Maximum space used (MB)"
-msgstr "Μέγιστος χώρος σε χρήση (MB)"
+msgid "Log file quota"
+msgstr "Μέγιστος χώρος σε χρήση"
 
 msgid "Mayotte"
 msgstr "Μαγιότ"
@@ -13940,7 +13938,7 @@ msgstr "Μόνο στην αναμονή"
 msgid "Only include recordings made during this period."
 msgstr "Συμπερίληψη μόνο των εγγραφών που δημιουργήθηκαν κατά αυτή την περίοδο."
 
-msgid "Only log debug information of GStreamer category. * means all categories."
+msgid "Select the GStreamer categories to be logged."
 msgstr "Καταγραφή μόνο των πληροφοριών αποσφαλμάτωσης στην κατηγορία GStreamer. Το * σημαίνει όλες τις κατηγορίες."
 
 msgid "Only move the dish quickly after this hour."
@@ -19788,7 +19786,7 @@ msgstr "Επιλέξτε 'Ενεργό' για να γίνει η αποκρυπ
 msgid "Set to 'Yes' to enable sending the same TV commands for Deep Standby as for regular Standby."
 msgstr "Αν επιλεγεί το 'ναι', οι ίδιες εντολές που στέλνονται στην TV για την κοινή αναμονή, θα αποστέλλονται και για τη βαθιά αναμονή."
 
-msgid "Set to yes for debugging the root cause of a spinner."
+msgid "When enabled, extra information will be added to the log file to try and explain the reason why the spinner is being displayed."
 msgstr "Θέστε την επιλογή σε ναι για αποσφαλμάτωση της αιτίας πρόκλησης ενός spinner."
 
 msgid "Set up network"
@@ -20159,7 +20157,7 @@ msgstr "Εμφάνιση ζωντανής TV σε MiniTV"
 msgid "Show Log"
 msgstr "Εμφάνιση καταγραφής"
 
-msgid "Show Log Manager in Extension Menu"
+msgid "Show Log Manager in Extensions"
 msgstr "Εμφάνιση της διαχείρισης καταγραφών στη λίστα επεκτάσεων"
 
 msgid "Show M2k packages"
@@ -20349,7 +20347,7 @@ msgstr "Εμφάνιση στηλών"
 msgid "Show commit log information"
 msgstr "Εμφάνιση πληροφοριών καταγραφής υποβολής"
 
-msgid "Show crash info on screen and write crash log for x times"
+msgid "Number of crashes to show and log"
 msgstr "Εμφάνιση πληροφοριών κρασαρίσματος στην οθόνη και εγγραφή του αρχείου x φορές"
 
 msgid "Show crypto icons"
@@ -23447,7 +23445,7 @@ msgstr "Αυτή η υπηρεσία δεν είναι ένα τοπικό αρ�
 msgid "This service is protected by a parental control PIN!"
 msgstr "Αυτή η υπηρεσία προστατεύεται με γονικό pin!"
 
-msgid "This sets the prefix for each line in the debug log. The 'Boot time' is the number of seconds since your %s %s was last booted."
+msgid "Set the time prefix for each line in the log file. The 'Boot time' is the number of seconds since your %s %s was last booted."
 msgstr "Αυτό ορίζει την πρόθεση κάθε γραμμής στο αρχείο καταγραφής αποσφαλμάτωσης. Ο 'χρόνος εκκίνησης' είναι ο αριθμός δευτερολέπτων από την τελευταία εκκίνηση του %s %s σας."
 
 msgid "This setting allows the tuner configuration to be a duplication of another configured tuner."
@@ -24011,7 +24009,7 @@ msgstr "Αναζήτηση χρησιμοποιούμενων αναμεταδο
 msgid "Try to find used transponders in terrestrial network.. please wait..."
 msgstr "Προσπάθεια εύρεσης γνωστών αναμεταδοτών στο επίγειο δίκτυο.. παρακαλώ περιμένετε..."
 
-msgid "Try to prevent reboots for software errors and maintain of the availability for the receiver."
+msgid "When enabled, try to prevent restarts for recoverable software errors so as to maintain the availability of the receiver."
 msgstr "Προσπάθεια αποφυγής επανεκκινήσεων για σφάλματα λογισμικού και διατήρηση της λειτουργίας του δέκτη."
 
 msgid "Try to send repeated commands if not all commands were executed (e.g. TV wake up, but not switched to correct input)."
