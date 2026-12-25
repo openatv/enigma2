@@ -2960,6 +2960,8 @@ class ChannelSelection(ChannelSelectionBase, ChannelSelectionEdit, ChannelSelect
 		self.history = self.history_tv
 		self.history_pos = 0
 		self.delhistpoint = None
+		self.historyZapOptions = (None, True)
+		self.pipHistory = None
 		if config.servicelist.startupservice.value and config.servicelist.startuproot.value:
 			config.servicelist.lastmode.value = config.servicelist.startupmode.value
 			if config.servicelist.lastmode.value == "tv":
@@ -3224,6 +3226,7 @@ class ChannelSelection(ChannelSelectionBase, ChannelSelectionEdit, ChannelSelect
 			self.session.pip.inactive()
 
 	def zap(self, enable_pipzap=False, preview_zap=False, checkParentalControl=True, ref=None, doPlay=True, recordingHandoff=None):
+		pipHistory, self.pipHistory = self.pipHistory, None
 		if recordingHandoff and not recordingHandoff.isValid():
 			recordingHandoff.finish(False)
 			return
@@ -3237,28 +3240,32 @@ class ChannelSelection(ChannelSelectionBase, ChannelSelectionEdit, ChannelSelect
 		self.curRoot = self.startRoot
 		ref = self.session.nav.getCurrentlyPlayingServiceOrGroup()
 		if enable_pipzap and self.dopipzap:
+			self.retryServicePlayTimer = None  # This request replaces a delayed one.
 			ref = self.session.pip.getCurrentService()
 			if ref is None or ref != nref:
 				pipReference = weakrefRef(self.session.pip)
 
-				def zapAfterPin(ref, forceRestart=False):
+				def repeatZap(ref, forceRestart=False):
 					pip = pipReference()
 					if pip is not None and self.dopipzap and getattr(self.session, "pip", None) is pip:
-						self.zap(enable_pipzap=True, checkParentalControl=False, ref=ref)
+						self.zapWithPipHistory(pipHistory, enable_pipzap=True, checkParentalControl=False, ref=ref)
 
-				nref = self.session.pip.resolveAlternatePipService(nref)
-				if nref and (not checkParentalControl or parentalControl.isServicePlayable(nref, zapAfterPin)):
-					zap_res = self.session.pip.playService(nref, checkParentalControl=False)
+				pipref = self.session.pip.resolveAlternatePipService(nref)
+				if pipref and (not checkParentalControl or parentalControl.isServicePlayable(nref, repeatZap, groupService=pipref)):
+					zap_res = self.session.pip.playService(pipref, checkParentalControl=False)
 					if zap_res == 1:
 						self.__evServiceStart()
 						self.showPipzapMessage()
+						self.addPipToHistory(pipHistory)
 					elif zap_res == 2:
 						self.retryServicePlayTimer = eTimer()
-						self.retryServicePlayTimer.callback.append(boundFunction(self.zap, enable_pipzap=True, checkParentalControl=False))
+						self.retryServicePlayTimer.callback.append(boundFunction(repeatZap, pipref))
 						self.retryServicePlayTimer.start(config.misc.softcam_streamrelay_delay.value, True)
 				else:
 					self.setStartRoot(self.curRoot)
 					self.setCurrentSelection(ref)
+			else:
+				self.addPipToHistory(pipHistory)
 		elif ref is None or ref != nref:
 			if recordingHandoff:
 				callback = boundFunction(self.zapCheckTimeshiftCallback, enable_pipzap, preview_zap, nref, doPlay, recordingHandoff=recordingHandoff)
@@ -3266,8 +3273,8 @@ class ChannelSelection(ChannelSelectionBase, ChannelSelectionEdit, ChannelSelect
 					callback(True)
 				else:
 					Screens.InfoBar.InfoBar.instance.checkTimeshiftRunning(callback)
-			else:
-				Screens.InfoBar.InfoBar.instance.checkTimeshiftRunning(boundFunction(self.zapCheckTimeshiftCallback, enable_pipzap, preview_zap, nref, doPlay))
+			elif not (doPlay and checkParentalControl and self.waitForPin(nref, preview_zap and self.execing, self.session.nav.getGroupService(nref))):
+				Screens.InfoBar.InfoBar.instance.checkTimeshiftRunning(boundFunction(self.zapCheckTimeshiftCallback, enable_pipzap, preview_zap, nref, doPlay, checkParentalControl=checkParentalControl))
 		elif not preview_zap:
 			if recordingHandoff:
 				recordingHandoff.finish(True)  # The target is already the live service.
@@ -3281,14 +3288,75 @@ class ChannelSelection(ChannelSelectionBase, ChannelSelectionEdit, ChannelSelect
 			self.rootChanged = False
 			self.revertMode = None
 
-	def zapCheckTimeshiftCallback(self, enable_pipzap, preview_zap, nref, doPlay, answer, recordingHandoff=None):
+	# Ask for the PIN before anything is changed or saved. In preview mode the PIN dialog opens on top of the
+	# channel list. In all other cases it is a notification, and the list goes back to the current service.
+	#
+	def waitForPin(self, nref, preview_zap, groupServices):
+		if parentalControl.isServicePlayable(nref, boundFunction(self.zapAfterPin, preview_zap, self.mode, self.servicePath[:]), self.session if preview_zap else None, groupServices[1]):
+			return False
+		if not preview_zap:
+			self.restoreMode()
+			self.restoreRoot()
+			self.setCurrentSelection(self.session.nav.getCurrentlyPlayingServiceOrGroup() or eServiceReference(self.lastservice.value))
+		return True
+
+	def zapAfterPin(self, preview_zap, mode, servicePath, ref, forceRestart=False):  # 'forceRestart' is used in ParentalControl.
+		if self.mode != mode:
+			if mode == MODE_TV:
+				self.setModeTv()
+			else:
+				self.setModeRadio(force=True)
+		self.servicePath[:] = servicePath  # The PIN check reloads the list (restoreRoot), go back to the path the service was selected from.
+		self.setRoot(servicePath[-1])
+		self.selectAndZap(ref, preview_zap=preview_zap, checkParentalControl=False)
+		if not preview_zap:
+			self.startRoot = None
+
+	def selectAndZap(self, ref, **options):
+		self.setCurrentSelection(ref)
+		if self.getCurrentSelection() != ref:  # A hidden service is not in the list, do not zap to the entry that is selected instead.
+			options["ref"] = ref
+		self.zapWithPipHistory(self.servicePath + [ref], **options)
+
+	# Plugins replace zap(), setHistoryPath() and playService() with functions that don't know new parameters. So the
+	# next three functions pass additional values as attributes, which are only valid for this call:
+	# - pipHistory: This path is added to the history when the PiP plays the service.
+	# - historyZapOptions: See setHistoryPath().
+	# - groupServices: The service of a group (alternatives) that was checked is played, even if another one is available now.
+	#
+	def zapWithPipHistory(self, path, **options):
+		self.pipHistory = path
+		try:
+			self.zap(**options)
+		finally:
+			self.pipHistory = None
+
+	def zapToHistory(self, *args, oldState=None, checkParentalControl=True):
+		self.historyZapOptions = (oldState, checkParentalControl)
+		try:
+			self.setHistoryPath(*args)
+		finally:
+			self.historyZapOptions = (None, True)
+
+	def playCheckedService(self, ref, checkParentalControl, groupServices):
+		self.session.nav.groupServices = groupServices
+		try:
+			self.session.nav.playService(ref, checkParentalControl=checkParentalControl)
+		finally:
+			self.session.nav.groupServices = None
+
+	def zapCheckTimeshiftCallback(self, enable_pipzap, preview_zap, nref, doPlay, answer, recordingHandoff=None, checkParentalControl=True):
 		if recordingHandoff and not recordingHandoff.isValid():
 			recordingHandoff.finish(False)
 			return
 		if recordingHandoff and (not answer or not doPlay):
 			recordingHandoff.finish(False)
 			answer = False
-		if answer:
+		checkPin = answer and doPlay and checkParentalControl and not recordingHandoff
+		groupServices = self.session.nav.getGroupService(nref) if checkPin else None
+		if checkPin and self.waitForPin(nref, preview_zap and self.execing, groupServices):
+			pass  # This can change while the time shift question is open, for example if another service of a group is going to be played now.
+		elif answer:
 			self.new_service_played = True
 			if doPlay:
 				if recordingHandoff:
@@ -3301,7 +3369,7 @@ class ChannelSelection(ChannelSelectionBase, ChannelSelectionEdit, ChannelSelect
 					finally:
 						recordingHandoff.finish(True)
 				else:
-					self.session.nav.playService(nref)
+					self.playCheckedService(nref, checkParentalControl, groupServices)
 			if not preview_zap:
 				self.lastroot.value = ""  # Force save root.
 				self.saveRoot()
@@ -3352,7 +3420,21 @@ class ChannelSelection(ChannelSelectionBase, ChannelSelectionEdit, ChannelSelect
 				hlen -= 1
 			self.history_pos = hlen - 1
 
+	def addPipToHistory(self, path):  # After a PIN dialog or a delay the list can already show another bouquet.
+		if path:
+			servicePath = self.servicePath[:]
+			self.servicePath[:] = path[:-1]
+			self.addToHistory(path[-1])
+			self.servicePath[:] = servicePath
+
+	def getHistoryState(self):
+		return (self.history[:], self.history_pos, self.delhistpoint)
+
+	def setHistoryState(self, state):
+		self.history[:], self.history_pos, self.delhistpoint = state
+
 	def historyBack(self):
+		oldState = self.getHistoryState()
 		hlen = len(self.history)
 		currentPlayedRef = self.session.nav.getCurrentlyPlayingServiceOrGroup()
 		if hlen > 0 and currentPlayedRef and self.history[self.history_pos][-1] != currentPlayedRef:
@@ -3360,19 +3442,34 @@ class ChannelSelection(ChannelSelectionBase, ChannelSelectionEdit, ChannelSelect
 			hlen = len(self.history)
 		if hlen > 1 and self.history_pos > 0:
 			self.history_pos -= 1
-			self.setHistoryPath()
-		self.delhistpoint = self.history_pos + 1
+			self.delhistpoint = self.history_pos + 1
+			self.zapToHistory(oldState=oldState)
+		else:
+			self.delhistpoint = self.history_pos + 1
 
 	def historyNext(self):
+		oldState = self.getHistoryState()
 		self.delhistpoint = None
 		hlen = len(self.history)
 		if hlen > 1 and self.history_pos < hlen - 1:
 			self.history_pos += 1
-			self.setHistoryPath()
+			self.zapToHistory(oldState=oldState)
 
+	# Zap to the current entry of the history. If this needs the PIN, the history goes back to oldState until the PIN was entered.
+	#
 	def setHistoryPath(self, doZap=True):
+		oldState, checkParentalControl = self.historyZapOptions
+		self.historyZapOptions = (None, True)
 		path = self.history[self.history_pos][:]
 		ref = path.pop()
+		groupServices = None
+		if doZap and checkParentalControl and ref != self.session.nav.getCurrentlyPlayingServiceOrGroup():
+			newState = self.getHistoryState()
+			oldState = oldState or newState
+			groupServices = self.session.nav.getGroupService(ref)
+			if not parentalControl.isServicePlayable(ref, boundFunction(self.historyAfterPin, oldState, newState, self.mode), groupService=groupServices[1]):
+				self.setHistoryState(oldState)
+				return
 		if self.isSubservices(path[0]):
 			self.enterSubservices(ref)
 		else:
@@ -3385,12 +3482,20 @@ class ChannelSelection(ChannelSelectionBase, ChannelSelectionEdit, ChannelSelect
 			self.setRoot(root)
 		self.servicelist.setCurrent(ref)
 		if doZap:
-			self.session.nav.playService(ref)
+			self.playCheckedService(ref, checkParentalControl, groupServices)
 		if self.dopipzap:
 			self.setCurrentSelection(self.session.pip.getCurrentService())
 		else:
 			self.setCurrentSelection(ref)
 		self.saveChannel(ref)
+
+	def historyAfterPin(self, oldState, newState, mode, ref, forceRestart=False):  # 'forceRestart' is used in ParentalControl.
+		if self.getHistoryState() == oldState:
+			self.setHistoryState(newState)
+			self.zapToHistory(checkParentalControl=False)
+		else:  # Another service was started while the PIN dialog was open.
+			history, historyPos = newState[:2]
+			self.zapAfterPin(False, mode, history[historyPos][:-1], ref)
 
 	def historyClear(self):
 		if self and self.servicelist:
@@ -3419,13 +3524,14 @@ class ChannelSelection(ChannelSelectionBase, ChannelSelectionEdit, ChannelSelect
 			if x[-1] == retval:
 				break
 			pos += 1
+		oldState = self.getHistoryState()
 		self.delhistpoint = pos + 1
 		if pos < hlen and pos != self.history_pos:
 			# tmp = self.history[pos]
 			# self.history.append(tmp)
 			# del self.history[pos]
 			self.history_pos = pos
-			self.setHistoryPath()
+			self.zapToHistory(oldState=oldState)
 
 	def saveRoot(self):
 		path = ""
@@ -3481,11 +3587,12 @@ class ChannelSelection(ChannelSelectionBase, ChannelSelectionEdit, ChannelSelect
 			self.lastservice.save()
 
 	def setCurrentServicePath(self, path, doZap=True):
+		oldState = self.getHistoryState()
 		if self.history:
 			self.history[self.history_pos] = path
 		else:
 			self.history.append(path)
-		self.setHistoryPath(doZap)
+		self.zapToHistory(doZap, oldState=oldState)
 
 	def getCurrentServicePath(self):
 		if self.history:
@@ -3493,6 +3600,7 @@ class ChannelSelection(ChannelSelectionBase, ChannelSelectionEdit, ChannelSelect
 		return None
 
 	def recallPrevService(self):
+		oldState = self.getHistoryState()
 		hlen = len(self.history)
 		currentPlayedRef = self.session.nav.getCurrentlyPlayingServiceOrGroup()
 		if hlen > 0 and currentPlayedRef and self.history[self.history_pos][-1] != currentPlayedRef:
@@ -3511,7 +3619,7 @@ class ChannelSelection(ChannelSelectionBase, ChannelSelectionEdit, ChannelSelect
 				tmp = self.history[self.history_pos + 1]
 				self.history[self.history_pos + 1] = self.history[self.history_pos]
 				self.history[self.history_pos] = tmp
-			self.setHistoryPath()
+			self.zapToHistory(oldState=oldState)
 
 	def cancel(self):
 		if self.movemode:
@@ -3638,13 +3746,10 @@ class ChannelSelection(ChannelSelectionBase, ChannelSelectionEdit, ChannelSelect
 					if servicelist.bouquet_root != rootBouquet:
 						servicelist.bouquet_root = rootBouquet
 				servicelist.enterPath(bouquet)
-				servicelist.setCurrentSelection(sref)
 				options = {"recordingHandoff": recordingHandoff} if recordingHandoff else {}
-				servicelist.zap(enable_pipzap=recordingHandoff is None, **options)
+				servicelist.selectAndZap(sref, enable_pipzap=recordingHandoff is None, **options)
 				servicelist.correctChannelNumber()
-				servicelist.startRoot = bouquet
-				if servicelist.dopipzap:
-					servicelist.addToHistory(sref)
+				servicelist.startRoot = servicelist.getRoot()  # This is the previous list as long as the PIN was not entered.
 
 	def performZap(self, sref, recordingHandoff=None):
 		if recordingHandoff and not recordingHandoff.isValid():
@@ -3669,12 +3774,8 @@ class ChannelSelection(ChannelSelectionBase, ChannelSelectionEdit, ChannelSelect
 			return (eServiceReference(bqRootStr), isTV)
 
 		def finalZap(isTV, servicepath):
-			if "current" in servicepath:
-				self.saveChannel(sref)
-				self.setCurrentSelection(sref)
-				self.zap(enable_pipzap=recordingHandoff is None, **options)
-				if self.dopipzap:
-					self.addToHistory(sref)
+			if servicepath.endswith("current"):  # The file name of a bouquet can contain "current" as well.
+				self.selectAndZap(sref, enable_pipzap=recordingHandoff is None, **options)
 				return
 			if isTV and self.mode != 0:
 				self.setModeTv()
@@ -3686,15 +3787,17 @@ class ChannelSelection(ChannelSelectionBase, ChannelSelectionEdit, ChannelSelect
 			for bouquet in servicepath.split(";"):
 				if bouquet:
 					self.enterPath(eServiceReference(bouquet))
-			self.setCurrentSelection(sref)
-			self.zap(enable_pipzap=recordingHandoff is None, **options)
+			self.selectAndZap(sref, enable_pipzap=recordingHandoff is None, **options)
 			self.correctChannelNumber()
-			self.startRoot = bouquet
-			if self.dopipzap:
-				self.addToHistory(sref)
+			self.startRoot = self.getRoot()
 
 		def walk(serviceHandler, bouquet, level=0):
-			servicelist = serviceHandler.list(bouquet)
+			query = eServiceReference(bouquet)
+			path = query.getPath()
+			bouquetStart = path.find("FROM BOUQUET")
+			if bouquetStart >= 0:  # This query also returns hidden services, see readServicesFromBouquet in ParentalControl.
+				query.setPath(f"(bouquet == all) {path[bouquetStart:]}")
+			servicelist = serviceHandler.list(query)
 			if servicelist is not None:
 				service = servicelist.getNext()
 				while service.valid():
