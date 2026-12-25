@@ -199,7 +199,6 @@ public:
 	RESULT addService(const eServiceReferenceDVB &referenc, eDVBService *service);
 	RESULT addOrUpdateService(const eServiceReferenceDVB &referenc, eDVBService *service);
 	RESULT getService(const eServiceReferenceDVB &reference, ePtr<eDVBService> &service);
-	RESULT flush();
 
 	RESULT startQuery(ePtr<iDVBChannelListQuery> &query, eDVBChannelQuery *q, const eServiceReference &source);
 
@@ -225,6 +224,7 @@ public:
 	void loadServicelist(const char *filename);
 	static eDVBDB *getInstance() { return instance; }
 	void reloadServicelist();
+	RESULT flush();
 	void saveServicelist();
 	void saveIptvServicelist();
 	void saveServicelist(const char *file);

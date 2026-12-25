@@ -971,6 +971,7 @@ class ChannelSelectionEdit:
 		ref.setName(name)
 		if mutableList and current and current.valid():
 			if not mutableList.addService(ref, current):
+				parentalControl.bouquetsEdited(self.getRoot())
 				self.servicelist.addService(ref, True)
 				self.saveBouquet(mutableList, self.getRoot())
 
@@ -1021,6 +1022,7 @@ class ChannelSelectionEdit:
 					self.saveBouquet(mutableAlternatives, new_ref.ref)
 					self.servicelist.addService(new_ref.ref, True)
 					self.servicelist.removeCurrent()
+					parentalControl.bouquetsEdited(root)
 					if not self.atEnd():
 						self.servicelist.goLineUp()
 					if cur_service.ref.toString() == self.lastservice.value:
@@ -1571,6 +1573,8 @@ class ChannelSelectionEdit:
 			for x in added:
 				changed = True
 				self.mutableList.addService(eServiceReference(x))
+			if added:
+				parentalControl.bouquetsEdited(self.current_ref or self.savedPath[-1])
 			if changed:
 				if self.bouquet_mark_edit == EDIT_ALTERNATIVES and not new_marked and self.__marked:
 					self.mutableList.addService(eServiceReference(self.__marked[0]))
@@ -1687,6 +1691,7 @@ class ChannelSelectionEdit:
 				pos2 = str2.find("FROM BOUQUET")
 				if pos1 != -1 and pos2 != -1 and str1[pos1:] == str2[pos2:]:
 					self.servicelist.addService(service)
+				parentalControl.bouquetsEdited(dest)
 				self.servicelist.resetRoot()
 
 	def toggleMoveMode(self, select=False):
@@ -2240,6 +2245,7 @@ class ChannelContextMenu(Screen):
 		eDVBDBInstance.setLoadUnlinkedUserbouquets(True)
 		eDVBDBInstance.reloadBouquets()
 		eDVBDBInstance.setLoadUnlinkedUserbouquets(config.misc.load_unlinked_userbouquets.value)
+		parentalControl.bouquetsEdited()
 		refreshServiceList()
 		self.csel.showFavourites()
 		self.close()
@@ -2256,6 +2262,7 @@ class ChannelContextMenu(Screen):
 	def reloadServices(self):
 		eDVBDB.getInstance().reloadServicelist()
 		eDVBDB.getInstance().reloadBouquets()
+		parentalControl.bouquetsEdited()
 		self.session.openWithCallback(self.close, MessageBox, _("The service list is reloaded."), MessageBox.TYPE_INFO, timeout=5)
 
 	def showServiceInformations(self, current):
@@ -3086,6 +3093,13 @@ class ChannelSelection(ChannelSelectionBase, ChannelSelectionEdit, ChannelSelect
 				self.setModeRadio()
 		else:
 			self.setModeTv()
+		lastservice = eServiceReference(self.lastservice.value)
+		service = self.getCurrentSelection()
+		if config.ParentalControl.servicepinactive.value:
+			if not parentalControl.filesOpened:
+				parentalControl.open()  # Hide the protected services. This can be the selected service as well.
+			if service != lastservice and parentalControl.getProtectionLevel(lastservice.toCompareString()) != -1:
+				service = lastservice  # It was already hidden, so it could not be selected.
 
 		standbyScreen = None
 		doPlay = False
@@ -3095,7 +3109,6 @@ class ChannelSelection(ChannelSelectionBase, ChannelSelectionEdit, ChannelSelect
 					standbyScreen = screen
 					break
 
-		lastservice = eServiceReference(self.lastservice.value)
 		if lastservice.valid():
 			if standbyScreen:
 				standbyScreen.prev_running_service = lastservice  # Save the last service in Standby screen.
@@ -3111,7 +3124,7 @@ class ChannelSelection(ChannelSelectionBase, ChannelSelectionEdit, ChannelSelect
 				self.zap(ref=lastservice, doPlay=doPlay)
 				self.enterSubservices()
 			else:
-				self.zap(doPlay=doPlay)
+				self.zap(ref=service, doPlay=doPlay)
 
 	def getStartupService(self, service):
 		# Due timers can reserve the tuners before ChannelSelection is created.
