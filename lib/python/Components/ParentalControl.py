@@ -1,3 +1,4 @@
+from os import fsync, rename
 from time import time
 
 from enigma import eDVBDB, eServiceCenter, eServiceReference, eTimer, getDVBIMinimumAge, iServiceInformation
@@ -8,7 +9,7 @@ from Components.ServiceList import refreshServiceList
 from Screens.InputBox import PinInput
 from Screens.MessageBox import MessageBox
 from Tools.BoundFunction import boundFunction
-from Tools.Directories import SCOPE_CONFIG, fileReadLines, fileWriteLines, resolveFilename
+from Tools.Directories import SCOPE_CONFIG, fileReadLines, resolveFilename
 from Tools.Notifications import AddNotificationParentalControl, AddPopup, RemovePopup
 
 MODULE_NAME = __name__.split(".")[-1]
@@ -115,7 +116,7 @@ class ParentalControl:
 			if self.sessionPinCached:  # Check if the session PIN is cached.
 				return True
 			self.callback = callback
-			title = "FROM BOUQUET \"userbouquet." in service and _("This bouquet is protected by a parental control PIN!") or _("This service is protected by a parental control PIN!")
+			title = ("FROM BOUQUET \"userbouquet." in service or "FROM BOUQUET \"subbouquet." in service) and _("This bouquet is protected by a parental control PIN!") or _("This service is protected by a parental control PIN!")
 			if session:
 				RemovePopup("Parental control")
 				if self.PinDlg:
@@ -211,7 +212,17 @@ class ParentalControl:
 				lines.append(str(sService))
 		if lines:
 			lines.append("")
-		fileWriteLines(resolveFilename(SCOPE_CONFIG, sWhichList), "\n".join(lines), source=MODULE_NAME)
+		filename = resolveFilename(SCOPE_CONFIG, sWhichList)
+		try:  # The old list is only replaced after the new one was written completely.
+			with open(f"{filename}.writing", "w", encoding="UTF-8") as fd:
+				fd.write("\n".join(lines))
+				fd.flush()
+				fsync(fd.fileno())
+			rename(f"{filename}.writing", filename)
+		except OSError as err:
+			print(f"[{MODULE_NAME}] Error {err.errno}: Unable to write '{filename}'!  ({err.strerror})")
+			return False
+		return True
 
 	# Replaces openWhiteList and openBlackList. (I don't like
 	# to have two functions with identical code.)
@@ -252,9 +263,23 @@ class ParentalControl:
 			return serviceList.getContent("CN", True)  # (ServiceCompareString, Name)
 		return []
 
+	# Read the services of the protected bouquets again after a bouquet was moved. Only movedServices can lose their
+	# inherited protection. Other services can still be protected although no protected bouquet contains them any more,
+	# because the PIN is not needed to remove a service from a bouquet. This does not use the blacklist file, so the
+	# protection can't get lost if the file can't be written or read.
+	#
+	def rebuildBlacklist(self, movedServices):
+		movedServices = [x for x in movedServices if TYPE_BOUQUETSERVICE in self.blacklist.get(x, [])]
+		for service in movedServices:
+			self.removeServiceFromList(service, TYPE_BOUQUETSERVICE, self.blacklist)
+		for bouquet in [ref for ref, types in self.blacklist.items() if TYPE_BOUQUET in types]:
+			self.serviceMethodWrapper(bouquet, self.addServiceToList, self.blacklist)
+		for service in movedServices:
+			self.unhideService(service, TYPE_BOUQUETSERVICE)
+		self.hideBlacklist()
+
 	def save(self):
-		if self.filesOpened:
-			self.saveListToFile(LIST_BLACKLIST, self.blacklist)
+		return self.saveListToFile(LIST_BLACKLIST, self.blacklist) if self.filesOpened else True
 
 	def open(self):
 		self.blacklist = self.openListFromFile(LIST_BLACKLIST)
