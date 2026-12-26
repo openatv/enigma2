@@ -51,6 +51,9 @@ eDVBVideoSwDemux::eDVBVideoSwDemux(eDVBDemux *demux, int fd_video, int pes_type,
 
 eDVBVideoSwDemux::~eDVBVideoSwDemux()
 {
+#ifdef GTX_DVB_AV
+	setTrickMode(false);
+#endif
 	stop();
 }
 
@@ -159,6 +162,11 @@ int eDVBVideoSwDemux::start(int pid, Codec codec, int pcr_pid)
 	/* memory input after VIDEO_PLAY (as DreamOS) */
 	if (::ioctl(m_fd_video, VIDEO_SELECT_SOURCE, VIDEO_SOURCE_MEMORY) < 0)
 		eDebug("[eDVBVideoSwDemux] VIDEO_SELECT_SOURCE failed: %m");
+#ifdef GTX_DVB_AV
+	m_trick_follow = 0;
+	if (m_trick)
+		applyTrickMode(true);
+#endif
 	m_stop = false;
 	run();
 	eDebug("[eDVBVideoSwDemux] video PID %04x started", pid);
@@ -172,8 +180,43 @@ void eDVBVideoSwDemux::flushFrameInput()
 		eWarning("[eDVBVideoSwDemux] failed to reopen frame input on seek");
 }
 
+void eDVBVideoSwDemux::applyTrickMode(bool on)
+{
+	/* TRICKMODE_I or TRICKMODE_NONE: the decoder outputs key pictures without
+	 * waiting for the pictures between them ... */
+	if (m_fd_video >= 0 && !setFrameCommand(m_fd_video, 0x112, on ? 1 : 0))
+		eDebug("[eDVBVideoSwDemux] trick mode %d failed: %m", on);
+	/* ... and the display shows them without waiting for the clock */
+	int fd = ::open("/dev/amvideo", O_RDWR | O_CLOEXEC);
+	if (fd < 0)
+	{
+		eWarning("[eDVBVideoSwDemux] open amvideo: %m");
+		return;
+	}
+	if (::ioctl(fd, _IOW('S', 0x12, int), on ? 1UL : 0UL) < 0)
+		eWarning("[eDVBVideoSwDemux] AMSTREAM_IOC_TRICKMODE: %m");
+	::close(fd);
+}
+
+void eDVBVideoSwDemux::setTrickMode(bool on)
+{
+	if (!m_native_frame || m_pip || m_trick == on)
+		return;
+	m_trick_last = m_trick_shown = -1;
+	m_trick = on;
+	applyTrickMode(on);
+}
+
 int eDVBVideoSwDemux::getFrameInputPTS(pts_t &now) const
 {
+	if (m_trick)
+	{
+		const int64_t shown = m_trick_shown.load();
+		if (shown < 0)
+			return -1;
+		now = shown;
+		return 0;
+	}
 	const int64_t submitted = m_submitted_pts.load();
 	if (submitted < 0)
 		return -1;
@@ -279,6 +322,11 @@ void eDVBVideoSwDemux::feed(const uint8_t *data, size_t length)
 		 * descrambler without a key, overflows): it is left out */
 		int cc = packet[3] & 0x0f;
 		bool discontinuity = (afc & 2) && packet[4] && (packet[5] & 0x80);
+#ifdef GTX_DVB_AV
+		/* winding: every key picture starts at another place of the file */
+		if (m_trick && (packet[1] & 0x40))
+			discontinuity = true;
+#endif
 		if (m_cc >= 0 && !discontinuity)
 		{
 			if (cc == m_cc)
@@ -333,6 +381,24 @@ void eDVBVideoSwDemux::writeFrame()
 
 	const uint8_t *es = &m_pes[header];
 	size_t left = m_pes.size() - header;
+#ifdef GTX_DVB_AV
+	if (m_trick)
+	{
+		if (entryPoint(es, left))
+		{
+			m_trick_follow = m_codec == H264 ? 1 : 0;
+			if (frame.pts >= 0)
+			{
+				const int64_t last = m_trick_last.exchange(frame.pts);
+				m_trick_shown = last >= 0 ? last : frame.pts;
+			}
+		}
+		else if (m_trick_follow > 0)
+			--m_trick_follow;
+		else
+			return;
+	}
+#endif
 	/* the decoder starts with an entry point, not in the middle of a GOP;
 	 * the mosaic driver waits for it itself and takes the clock of the
 	 * service from the frames before, ahead of the audio */

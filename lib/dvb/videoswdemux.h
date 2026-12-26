@@ -32,6 +32,9 @@ public:
 	eDVBVideoSwDemux(eDVBDemux *demux, bool pip);
 	void flushFrameInput();
 	int getFrameInputPTS(pts_t &now) const;
+	/* winding: the file reader sends single key pictures at the right time,
+	 * the decoder shows every one of them at once */
+	void setTrickMode(bool on);
 #endif
 
 private:
@@ -72,6 +75,12 @@ private:
 	bool m_pip = false;
 	bool m_native_frame = false;
 	std::atomic<int64_t> m_submitted_pts{-1};
+	void applyTrickMode(bool on);
+	std::atomic<bool> m_trick{false};
+	/* pictures to pass on after a key picture (its second field) */
+	int m_trick_follow = 0;
+	/* the last two key pictures; the decoder shows one when the next arrives */
+	std::atomic<int64_t> m_trick_last{-1}, m_trick_shown{-1};
 #endif
 	std::vector<uint8_t> m_partial;
 	std::vector<uint8_t> m_pes;

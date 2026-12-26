@@ -74,6 +74,9 @@ public:
 	number of frames skipped. */
 	int findFrame(off_t &offset, size_t &len, int &direction, int frame_types = frametypeI);
 	int findNextPicture(off_t &offset, size_t &len, int &distance, int frame_types = frametypeAll);
+	bool hasStructure() { return m_streaminfo.hasStructure(); }
+	/* offset: an H.264 picture in, the picture after it out. Returns -1 for other codecs and at the end. */
+	int nextH264Picture(off_t &offset);
 
 	/* Retrieve PMT. Returns 0 on success. */
 	int findPMT(eDVBPMTParser::program &program);

@@ -1130,6 +1130,17 @@ int eDVBTSTools::findNextPicture(off_t &offset, size_t &len, int &distance, int 
 	return 0;
 }
 
+int eDVBTSTools::nextH264Picture(off_t &offset)
+{
+	off_t pos = offset;
+	unsigned long long data;
+	if (!m_streaminfo.hasStructure() || m_streaminfo.getStructureEntryFirst(pos, data) != 0 || (data & 0xff) != 0x09 ||
+		m_streaminfo.getStructureEntryNext(pos, data, 1) != 0 || (data & 0xff) != 0x09)
+		return -1;
+	offset = pos;
+	return 0;
+}
+
 void eDVBTSTools::PMTready(int error)
 {
 	if (!error)
