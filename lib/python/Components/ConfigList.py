@@ -1,8 +1,10 @@
+from bisect import bisect_right
+
 from enigma import eListbox, eListboxPythonConfigContent, ePoint, eRCInput, eTimer
 
 from skin import parameters
 from Components.ActionMap import HelpableActionMap, HelpableNumberActionMap
-from Components.config import ActionKeys, ConfigBoolean, ConfigElement, ConfigInteger, ConfigMACText, ConfigNumber, ConfigSelection, ConfigSequence, ConfigService, ConfigText, config, configfile
+from Components.config import ActionKeys, ConfigBoolean, ConfigElement, ConfigInteger, ConfigMACText, ConfigNumber, ConfigSection, ConfigSelection, ConfigSequence, ConfigService, ConfigText, config, configfile
 from Components.GUIComponent import GUIComponent
 from Components.Pixmap import Pixmap
 from Components.SystemInfo import getBoxDisplayName
@@ -17,6 +19,8 @@ from Tools.BoundFunction import boundFunction
 
 class ConfigList(GUIComponent):
 	GUI_WIDGET = eListbox
+
+	lines = None  # The indexes of the visible entries, None if there are no sections and all entries are visible.
 
 	def __init__(self, list, session=None):
 		GUIComponent.__init__(self)
@@ -68,6 +72,8 @@ class ConfigList(GUIComponent):
 
 	def getCurrent(self, full=True):
 		item = self.l.getCurrentSelection()
+		if item and self.lines is not None:
+			item = self.__list[self.getCurrentIndex()]  # The item without the sign of the section.
 		if full and item and len(item) > 1 and isinstance(item[0], tuple):
 			item = (item[0][0],) + item[1:]
 		return item
@@ -76,7 +82,10 @@ class ConfigList(GUIComponent):
 		selection = self.getCurrent(full=False)
 		if selection and selection[1].enabled and not selection[1].isReadOnly():
 			changed = selection[1].handleKey(key, callback)
-			self.invalidateCurrent()
+			if isinstance(selection[1], ConfigSection):
+				self.showList()
+			else:
+				self.invalidateCurrent()
 			if key in ActionKeys.NUMBERS:
 				self.timer.start(1000, 1)
 			return changed
@@ -87,11 +96,15 @@ class ConfigList(GUIComponent):
 		self.invalidateCurrent()
 
 	def getCurrentIndex(self):
-		return self.l.getCurrentSelectionIndex()
+		index = self.l.getCurrentSelectionIndex()
+		return self.lines[index] if self.lines else index
 
 	def setCurrentIndex(self, index):
 		if self.instance:
-			self.instance.moveSelectionTo(index)
+			self.instance.moveSelectionTo(self.getLine(index))
+
+	def getLine(self, index):  # The line of an entry on the screen, for a hidden entry the line of its section.
+		return max(bisect_right(self.lines, index) - 1, 0) if self.lines else index
 
 	def invalidateCurrent(self):
 		self.l.invalidateEntry(self.l.getCurrentSelectionIndex())
@@ -100,7 +113,7 @@ class ConfigList(GUIComponent):
 		# When the entry to invalidate does not exist, just ignore the request.
 		# This eases up conditional setup screens a lot.
 		if entry in self.__list:
-			self.l.invalidateEntry(self.__list.index(entry))
+			self.l.invalidateEntry(self.getLine(self.__list.index(entry)))
 
 	def isChanged(self):
 		for item in self.list:
@@ -121,12 +134,35 @@ class ConfigList(GUIComponent):
 
 	def setList(self, newList):
 		self.__list = newList
-		self.l.setList(self.__list)
+		self.showList()
 		if newList is not None:
 			for x in newList:
 				assert len(x) < 2 or isinstance(x[1], ConfigElement), "[ConfigList] Error: Entry in ConfigList '%s' must be a ConfigElement!" % str(x[1])
 
 	list = property(getList, setList)
+
+	def showList(self):
+		def isSection(item):
+			return len(item) > 1 and isinstance(item[1], ConfigSection)
+
+		self.lines = None
+		visibleList = self.__list
+		if visibleList and any(isSection(x) for x in visibleList):
+			visibleList = []
+			self.lines = []
+			section = None
+			for index, item in enumerate(self.__list):
+				if isSection(item):
+					section = item[1]
+					section.count = 0
+					label = (section.getLabel(item[0][0]),) + item[0][1:] if isinstance(item[0], tuple) else section.getLabel(item[0])
+					item = (label,) + item[1:]
+				elif section and len(item) > 1:
+					section.count += 1
+				if section is None or section.value or isSection(item):
+					visibleList.append(item)
+					self.lines.append(index)
+		self.l.setList(visibleList)
 
 	def goTop(self):
 		if self.instance:
@@ -405,8 +441,9 @@ class ConfigListScreen:
 
 	def keyDefault(self):  # This method should be replaced in sub-classes that need help to reset the defaults.
 		for item in self["config"].getList():
-			item[1].setValue(item[1].default)
-			self["config"].invalidate(item)
+			if len(item) > 1 and not isinstance(item[1], ConfigSection):
+				item[1].setValue(item[1].default)
+				self["config"].invalidate(item)
 
 	def keyText(self):
 		def keyTextCallback(callback=None):
