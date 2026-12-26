@@ -1160,12 +1160,21 @@ namespace
 		return ioctl(fd, DREAM_GE2D_CONFIG_EX, &cfg) == 0;
 	}
 
-	bool configureBlendTarget(int fd, const DreamGE2DTarget &src, const DreamGE2DTarget &src2, const DreamGE2DTarget &dst)
+	bool configureBlendTarget(int fd, const DreamGE2DTarget &src, const DreamGE2DTarget &src2, const DreamGE2DTarget &dst, const eRect &area)
 	{
 		struct dream_config_para_ex_s cfg;
 		configClear(&cfg);
 		setupTargetParaDreamOS(&cfg.src_para, src, true);
 		setupTargetParaDreamOS(&cfg.src2_para, src2, false);
+		/*
+		 * S7D (S905X5M): the driver reads the background out of a window of the size of the
+		 * operation that starts at this position. At 0,0 the picture was blended with the
+		 * top left corner of the screen and got a box of that colour behind it.
+		 */
+		cfg.src2_para.left = area.left();
+		cfg.src2_para.top = area.top();
+		cfg.src2_para.width = area.width();
+		cfg.src2_para.height = area.height();
 		setupTargetParaDreamOS(&cfg.dst_para, dst, false);
 		setupTargetPlane(&cfg.src_planes[0], src);
 		setupTargetPlane(&cfg.src2_planes[0], src2);
@@ -1749,7 +1758,7 @@ bool dreamGE2DBlit(gUnmanagedSurface *dst, gUnmanagedSurface *src, const eRect &
 
 	if (blend)
 	{
-		if (!configureBlendTarget(fd, src_target, dst_target, dst_target))
+		if (!configureBlendTarget(fd, src_target, dst_target, dst_target, p))
 		{
 			++s_stats.blend_fail;
 			statsEvent("blend-config-fail");
