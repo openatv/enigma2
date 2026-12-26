@@ -21,7 +21,7 @@ class fbClass
 
 	int m_manual_blit;
 	int m_number_of_pages;
-	int m_phys_mem;
+	unsigned long m_phys_mem;
 #ifdef SWIG
 	fbClass(const char *fb=FB_DEV);
 	~fbClass();
