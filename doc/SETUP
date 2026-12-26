@@ -400,6 +400,38 @@ if defined, assigns a default graphical image to be used in ALL
 image.
 
 
+SECTIONS THAT CAN BE OPENED AND CLOSED:
+=======================================
+
+Long lists can be split into sections.  An entry with a "ConfigSection" is a 
+heading that can be selected.  The section contains all entries below it, up 
+to the next "ConfigSection":
+
+	self.list = [
+		(_("Enable"), config.plugins.sample.enabled),
+		(_("Names"), ConfigSection("Sample.names")),
+		(_("Title"), config.plugins.sample.title),
+		(_("Files"), ConfigSection("Sample.files", default=True)),
+		(_("Directory"), config.plugins.sample.directory)
+	]
+	self["config"].list = self.list
+
+OK opens or closes the section, RIGHT opens it and LEFT closes it.  A closed 
+section shows the number of its entries.  "default=True" opens the section 
+when it is shown for the first time.
+
+The name ("Sample.names") must be unique in Enigma2 and must not be 
+translated.  It is used to remember if the section is open until Enigma2 is 
+restarted, even if "createSetup()" creates the list again.
+
+"self["config"].list", "getCurrentIndex()" and "setCurrentIndex()" always use 
+all entries, including the hidden ones.  Hidden entries are saved and 
+cancelled as usual.
+
+Skins can change the look with "headerFont" and "headerForegroundColor", see 
+"SKINATTRIBUTES.md".
+
+
 CONCLUSION:
 ===========
 

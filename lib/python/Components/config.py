@@ -993,6 +993,52 @@ class ConfigNothing(ConfigSelection):
 		ConfigSelection.__init__(self, choices=[("", "")])
 
 
+# This is a heading in a settings list that opens and closes its section, these are all
+# entries below it up to the next ConfigSection.  It has no value to save.
+#
+# The name identifies the section.  Its state is kept until Enigma2 is restarted, even if
+# the list is created again.  ConfigList hides the entries of closed sections, but they
+# are still saved and cancelled.
+#
+class ConfigSection(ConfigElement):
+	states = {}
+
+	def __init__(self, name, default=False):
+		ConfigElement.__init__(self)
+		self.name = name
+		self.default = default
+		self.count = 0  # Number of entries in the section, this is set by ConfigList.
+		self.lastValue = self.value = self.states.get(name, default)
+
+	def handleKey(self, key, callback=None):  # The callback is not used because no setting is changed.
+		match key:
+			case ActionKeys.TOGGLE | ActionKeys.SELECT:
+				self.value = not self.value
+			case ActionKeys.LEFT | ActionKeys.FIRST:
+				self.value = False
+			case ActionKeys.RIGHT | ActionKeys.LAST:
+				self.value = True
+		self.states[self.name] = self.value
+
+	def getLabel(self, text):
+		return f"{'–' if self.value else '+'}  {text}"
+
+	def getText(self):
+		return "" if self.value else ngettext("%d entry", "%d entries", self.count) % self.count
+
+	def getMulti(self, selected):
+		return ("header", self.getText())
+
+	def isChanged(self):
+		return False
+
+	def save(self):
+		pass  # There is no value to save.
+
+	def cancel(self):
+		pass  # There is no value to restore.
+
+
 class ConfigSatellite(ConfigSelection):
 	def __init__(self, choices, default=None):
 		ConfigSelection.__init__(self, choices=[(orbpos, desc) for (orbpos, desc, flags) in choices], default=default)
