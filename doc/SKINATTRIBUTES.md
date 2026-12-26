@@ -196,6 +196,7 @@ Color for selected text
 Font for headers
 - Values: `fontname;size`
 - Example: `Regular;20`
+- Also used for selectable headings, config entries whose `getMulti()` returns `("header", value)`. These are never smaller than the font of the entries
 
 #### headerForegroundColor=
 Color for header text

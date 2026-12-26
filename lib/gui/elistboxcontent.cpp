@@ -1067,8 +1067,10 @@ void eListboxPythonConfigContent::paint(gPainter &painter, eWindowStyle &style, 
 			if (PyTuple_Size(item) >= 2) // when no 2nd entry is in tuple this is a non selectable entry without config part
 				value = PyTuple_GET_ITEM(item, 1);
 
-			ePtr<gFont> fnt3;
-			int leftOffset = style.getValue(eWindowStyleSkinned::valueEntryLeftOffset);
+			ePtr<gFont> labelFont = fnt;
+			const int valueOffset = style.getValue(eWindowStyleSkinned::valueEntryLeftOffset);
+			int leftOffset = valueOffset;
+			bool isHeader = !value; // no config part: heading that cannot be selected
 
 			if (value)
 			{
@@ -1088,24 +1090,36 @@ void eListboxPythonConfigContent::paint(gPainter &painter, eWindowStyle &style, 
 				}
 
 				/* the PyInt was stolen. */
-				painter.setFont(fnt);
+
+				/* type "header": selectable entry which looks like a heading */
+				if (value && PyTuple_Check(value) && PyTuple_Size(value) > 1)
+				{
+					ePyObject headerType = PyTuple_GET_ITEM(value, 0);
+					const char *headerAtype = (headerType && PyUnicode_Check(headerType)) ? PyUnicode_AsUTF8(headerType) : nullptr;
+					isHeader = headerAtype && !strcmp(headerAtype, "header");
+				}
 			}
-			else
+
+			if (isHeader)
 			{
+				labelFont = nullptr;
+				if (local_style)
+					labelFont = local_style->m_headerfont;
 
-				if(local_style)
-					fnt3 = local_style->m_headerfont;
+				if (!labelFont)
+					style.getFont(eWindowStyle::fontHeader, labelFont);
 
-				if (!fnt3)
-					style.getFont(eWindowStyle::fontHeader, fnt3);
+				/* a "header" entry is never smaller than the other entries, even if the skin has no header font */
+				if (value && labelFont->pointSize < fnt->pointSize)
+					labelFont = new gFont(labelFont->family, fnt->pointSize);
 
 				leftOffset = style.getValue(eWindowStyleSkinned::valueHeaderLeftOffset);
-				painter.setFont(fnt3);
 
-				if (local_style && local_style->is_set.header_color)
+				/* a selected "header" entry keeps the selection color */
+				if (local_style && local_style->is_set.header_color && (!value || !selected))
 					painter.setForegroundColor(local_style->m_header_color);
-
 			}
+			painter.setFont(labelFont);
 
 			// Separator
 			if (!strcmp(string,"---") && PyTuple_Size(item) == 1 && local_style) 
@@ -1145,7 +1159,7 @@ void eListboxPythonConfigContent::paint(gPainter &painter, eWindowStyle &style, 
 			{
 				ePyObject preType = PyTuple_GET_ITEM(value, 0);
 				const char *preAtype = (preType && PyUnicode_Check(preType)) ? PyUnicode_AsUTF8(preType) : nullptr;
-				if (preAtype && (!strcmp(preAtype, "text") || !strcmp(preAtype, "mtext")))
+				if (preAtype && (!strcmp(preAtype, "text") || !strcmp(preAtype, "mtext") || !strcmp(preAtype, "header")))
 				{
 					ePyObject preVal = PyTuple_GET_ITEM(value, 1);
 					const char *valStr = (preVal && PyUnicode_Check(preVal)) ? PyUnicode_AsUTF8(preVal) : "";
@@ -1154,7 +1168,7 @@ void eListboxPythonConfigContent::paint(gPainter &painter, eWindowStyle &style, 
 						ePtr<eTextPara> para = new eTextPara(eRect(0, 0, m_itemsize.width(), m_itemsize.height()));
 						para->setFont(fnt2);
 						para->renderString(valStr, 0);
-						valueAreaWidth = para->getBoundBox().width() + leftOffset;
+						valueAreaWidth = para->getBoundBox().width() + valueOffset;
 					}
 				}
 			}
@@ -1178,7 +1192,7 @@ void eListboxPythonConfigContent::paint(gPainter &painter, eWindowStyle &style, 
 					m_scroll_index = m_cursor;
 					m_scroll_size = eSize(labelrect.width(), labelrect.height());
 					m_scroll_text_str = string;
-					updateTextSize(m_scroll_text_str, fnt ? fnt : fnt3, labelflags & ~gPainter::RT_ELLIPSIS, border_color, border_size);
+					updateTextSize(m_scroll_text_str, labelFont, labelflags & ~gPainter::RT_ELLIPSIS, border_color, border_size);
 				}
 				if (m_scroll_text)
 				{
@@ -1193,18 +1207,18 @@ void eListboxPythonConfigContent::paint(gPainter &painter, eWindowStyle &style, 
 				}
 				else
 				{
-					ePtr<gFont> scaledFnt = makeFontScale(fnt, string, labelrect.width(), local_style);
+					ePtr<gFont> scaledFnt = makeFontScale(labelFont, string, labelrect.width(), local_style);
 					if (scaledFnt) painter.setFont(scaledFnt);
 					painter.renderText(labelrect, string, labelflags, border_color, border_size);
-					if (scaledFnt) painter.setFont(fnt);
+					if (scaledFnt) painter.setFont(labelFont);
 				}
 			}
 			else
 			{
-				ePtr<gFont> scaledFnt = makeFontScale(fnt, string, labelrect.width(), local_style);
+				ePtr<gFont> scaledFnt = makeFontScale(labelFont, string, labelrect.width(), local_style);
 				if (scaledFnt) painter.setFont(scaledFnt);
 				painter.renderText(labelrect, string, labelflags, border_color, border_size);
-				if (scaledFnt) painter.setFont(fnt);
+				if (scaledFnt) painter.setFont(labelFont);
 			}
 
 			/*  check if this is really a tuple */
@@ -1216,7 +1230,7 @@ void eListboxPythonConfigContent::paint(gPainter &painter, eWindowStyle &style, 
 
 				if (atype)
 				{
-					if (!strcmp(atype, "text") || !strcmp(atype, "mtext"))
+					if (!strcmp(atype, "text") || !strcmp(atype, "mtext") || !strcmp(atype, "header"))
 					{
 						ePyObject pvalue = PyTuple_GET_ITEM(value, 1);
 						const char *text = (pvalue && PyUnicode_Check(pvalue)) ? PyUnicode_AsUTF8(pvalue) : "<not-a-string>";
@@ -1254,8 +1268,8 @@ void eListboxPythonConfigContent::paint(gPainter &painter, eWindowStyle &style, 
 
 						/* Value: render in full item width; flags (RT_HALIGN_LEFT/RIGHT) control alignment.
 						   Label is already clipped to labelMaxWidth so there is no overlap. */
-						eRect valueRect(ePoint(offset.x() + leftOffset, offset.y()),
-						                eSize(m_itemsize.width() - 2 * leftOffset, m_itemsize.height()));
+						eRect valueRect(ePoint(offset.x() + valueOffset, offset.y()),
+						                eSize(m_itemsize.width() - 2 * valueOffset, m_itemsize.height()));
 						painter.renderText(valueRect, text, alphablendflag | flags | gPainter::RT_VALIGN_CENTER, border_color, border_size, markedpos, textOffset);
 						/* pvalue is borrowed */
 					}

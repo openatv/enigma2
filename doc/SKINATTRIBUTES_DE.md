@@ -196,6 +196,7 @@ Farbe für ausgewählten Text
 Schriftart für Überschriften
 - Werte: `Schriftname;Größe`
 - Beispiel: `Regular;20`
+- Gilt auch für anwählbare Überschriften, also Einträge, deren `getMulti()` `("header", Wert)` liefert. Sie sind nie kleiner als die Schrift der Einträge
 
 #### headerForegroundColor=
 Textfarbe für Überschriften
