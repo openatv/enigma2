@@ -76,6 +76,16 @@ private:
 	bool m_native_frame = false;
 	std::atomic<int64_t> m_submitted_pts{-1};
 	void applyTrickMode(bool on);
+	/* the PiP has no clock of its own: the kernel shows its pictures as they
+	 * leave the decoder, in bursts. The clock is the PCR of the service. */
+	int m_fd_sync = -1;
+	uint32_t m_sync_session = 0;
+	bool m_sync_valid = false;
+	uint32_t m_sync_offset = 0;	/* the PCR against the time, 90 kHz */
+	int32_t m_sync_best = 0;	/* the newest PCR against it in this window */
+	int64_t m_sync_window = 0, m_sync_start = 0, m_sync_set = 0;
+	void syncInput(uint32_t pcr);
+	void syncClock();
 	std::atomic<bool> m_trick{false};
 	/* pictures to pass on after a key picture (its second field) */
 	int m_trick_follow = 0;

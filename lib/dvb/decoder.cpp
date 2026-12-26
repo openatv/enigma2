@@ -511,7 +511,7 @@ int eDVBVideo::startPid(int pid, int type)
 		if (!m_sw_demux)
 			m_sw_demux = new eDVBVideoSwDemux(m_demux, m_dev == 1);
 		m_gamma = m_driver_gamma = -1;
-		return m_sw_demux->start(pid, codec);
+		return m_sw_demux->start(pid, codec, m_dev == 1 ? m_pcrpid : -1);
 	}
 #endif
 	m_gamma = -1;
