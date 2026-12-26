@@ -345,7 +345,9 @@ void eFilePushThread::thread()
 				m_run_state = 1;
 		}
 
-	} while (m_stop == 0 && terminalEvent < 0);
+	/* A new pause() right after resume() leaves m_stop at 2 here: go round once more and
+	 * acknowledge it. Leaving the thread would let pause() wait forever. */
+	} while (m_stop != 1 && terminalEvent < 0);
 	eDebug("[eFilePushThread] STOP");
 }
 
