@@ -1,6 +1,6 @@
 from time import localtime, mktime
 
-from enigma import pNavigation
+from enigma import eSettings, pNavigation
 
 from Components.config import ConfigClock, ConfigEnableDisable, ConfigInteger, ConfigSelection, ConfigSubsection, ConfigYesNo, config
 from Components.SystemInfo import BoxInfo
@@ -55,6 +55,12 @@ def InitRecordingConfig():
 		("3", _("Auto"))
 	])
 	config.recording.include_ait = ConfigYesNo(default=False)
+
+	def setIptvSingleConnection(configElement):
+		eSettings.setIptvSingleConnection(configElement.value)
+
+	config.recording.iptv_single_connection = ConfigYesNo(default=False)
+	config.recording.iptv_single_connection.addNotifier(setIptvSingleConnection)
 	choices = [
 		("any", _("Any recordings")),
 		("real", _("Real recordings")),

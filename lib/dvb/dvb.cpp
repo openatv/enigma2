@@ -1668,6 +1668,16 @@ RESULT eDVBResourceManager::allocateRawChannel(eUsePtr<iDVBChannel> &channel, in
 }
 
 
+eDVBChannel *eDVBResourceManager::findStreamChannel(const std::string &url)
+{
+	for (std::list<eDVBChannel*>::iterator i(m_stream_channels.begin()); i != m_stream_channels.end(); ++i)
+	{
+		if ((*i)->getStreamUsers() > 0 && (*i)->getStreamUrl() == url)
+			return *i;
+	}
+	return NULL;
+}
+
 RESULT eDVBResourceManager::allocatePVRChannel(const eDVBChannelID &channelid, eUsePtr<iDVBPVRChannel> &channel)
 {
 	ePtr<eDVBAllocatedDemux> demux;
@@ -2149,6 +2159,7 @@ eDVBChannel::eDVBChannel(eDVBResourceManager *mgr, eDVBAllocatedFrontend *fronte
 
 	m_pvr_thread = 0;
 	m_pvr_fd_dst = -1;
+	m_stream_users = 0;
 
 	m_skipmode_n = m_skipmode_m = m_skipmode_frames = 0;
 
@@ -2160,6 +2171,9 @@ eDVBChannel::~eDVBChannel()
 {
 	if (m_channel_id)
 		m_mgr->removeChannel(this);
+
+	if (!m_stream_url.empty())
+		m_mgr->m_stream_channels.remove(this);
 
 	stop();
 }
@@ -2910,6 +2924,12 @@ RESULT eDVBChannel::playFile(const char *file)
 	}
 
 	return playSource(source, file);
+}
+
+void eDVBChannel::setStreamUrl(const std::string &url)
+{
+	m_stream_url = url;
+	m_mgr->m_stream_channels.push_back(this);
 }
 
 RESULT eDVBChannel::playSource(ePtr<iTsSource> &source, const char *streaminfo_file)
