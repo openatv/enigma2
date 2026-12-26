@@ -140,4 +140,6 @@ public:
 		const std::vector<gRGB>& gradient_colors, uint8_t direction, int radius, uint8_t edges, bool alphablend, int gradient_full_size, bool use_new);
 	bool blitSurface(gUnmanagedSurface* dst, gUnmanagedSurface* src, const eRect& dest_rect, const eRect& area, int flags, int radius, uint8_t edges);
 	bool syncSurfaceToCPU(gUnmanagedSurface* surface);
+	// A texture and framebuffer the GPU draws the surface into; its CPU pixels stay unused.
+	bool ensureRenderTexture(gUnmanagedSurface* surface);
 };

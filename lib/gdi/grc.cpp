@@ -950,6 +950,33 @@ gDC::gDC(gPixmap *pixmap) : gDC()
 	m_pixmap = pixmap;
 }
 
+ePtr<gDC> gDC::createSnapshotDC(const eSize& size, ePtr<gPixmap>& image) {
+	image = new gPixmap(size, 32, gPixmap::accelAlways);
+	return new gDC(image);
+}
+
+void gDC::swapDrawState(gDC& other) {
+	std::swap(m_pixmap, other.m_pixmap);
+	std::swap(m_foreground_color, other.m_foreground_color);
+	std::swap(m_background_color, other.m_background_color);
+	std::swap(m_foreground_color_rgb, other.m_foreground_color_rgb);
+	std::swap(m_background_color_rgb, other.m_background_color_rgb);
+	std::swap(m_current_font, other.m_current_font);
+	std::swap(m_current_offset, other.m_current_offset);
+	std::swap(m_gradient_colors, other.m_gradient_colors);
+	std::swap(m_gradient_orientation, other.m_gradient_orientation);
+	std::swap(m_gradient_alphablend, other.m_gradient_alphablend);
+	std::swap(m_gradient_fullSize, other.m_gradient_fullSize);
+	std::swap(m_radius, other.m_radius);
+	std::swap(m_radius_edges, other.m_radius_edges);
+	std::swap(m_border_color, other.m_border_color);
+	std::swap(m_border_width, other.m_border_width);
+	std::swap(m_clip_stack, other.m_clip_stack);
+	// gRegion has no move operations: std::swap would copy the rectangles.
+	m_current_clip.rects.swap(other.m_current_clip.rects);
+	std::swap(m_current_clip.extends, other.m_current_clip.extends);
+}
+
 gDC::~gDC()
 {
 	delete[] m_spinner_pic;

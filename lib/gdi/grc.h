@@ -500,6 +500,8 @@ protected:
 	uint64_t m_nativeSpinnerStart = 0;
 	void drawNativeSpinner();
 	void discardOpcode(const gOpcode *opcode);
+	// Exchanges what drawing opcodes read and set: target, colours, font, offset and clips.
+	void swapDrawState(gDC& other);
 
 	virtual void fillTextBackground(const gRegion &clip);
 
@@ -521,6 +523,8 @@ public:
 	virtual bool supportsShowHideAnimations() const { return false; }
 	virtual bool supportsListboxAnimations() const { return false; }
 	virtual bool supportsContentAnimations() const { return false; }
+	// A DC drawing a widget snapshot of the given size; image receives the pixmap it fills.
+	virtual ePtr<gDC> createSnapshotDC(const eSize& size, ePtr<gPixmap>& image);
 	virtual bool supportsAnimation(gAnimationKind kind) const {
 		return kind == gAnimationKind::Selection ? supportsListboxAnimations() : supportsShowHideAnimations();
 	}
