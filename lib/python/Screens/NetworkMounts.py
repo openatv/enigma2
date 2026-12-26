@@ -533,7 +533,7 @@ class NetworkShares(Screen):
 		self.noIPv6 = set()  # Addresses of hosts whose SMB server isn't usable by IPv6.
 		self.smbGuestCallback = {}  # address -> one-shot callback run once the guest SMB probe below finishes.
 		self.savedMount = None
-		self.configuredMounts = {}  # (server, remotePath) -> mount, for shares that are already configured.
+		self.configuredMounts = {}  # (protocol, server, remotePath) -> mount.
 		self.repository = NetworkMountRepository()
 		self.menuAddress = None
 		self.menuHostname = None
@@ -585,7 +585,7 @@ class NetworkShares(Screen):
 						version = self.smbVersions.get(address)
 						if version:
 							typeLabel = f"SMB{version.split(".")[0]}"
-					existing = self.configuredMount(address, host["hostname"], share["path"])
+					existing = self.configuredMount(address, host["hostname"], share["path"], share["protocol"])
 					localPath = self.repository.mountPointFor(existing) if existing else None
 					glyph = self.GLYPH_MOUNTED if localPath else self.GLYPH_NOT_MOUNTED
 					glyphColor = self.COLOR_MOUNTED if localPath else self.COLOR_NOT_MOUNTED
@@ -599,21 +599,28 @@ class NetworkShares(Screen):
 		host = self.devices.get(address) or {}
 		return host.get("hostname") or address
 
-	# Prefer IPv6 if it works. An open port doesn't tell whether an NFS server
-	# exports to this address as well, so keep to IPv4 there.
+	# Keep NFS on IPv4 for dual-stack hosts. On IPv6-only hosts each service may use a different address.
 	def addressFor(self, address, protocol):
 		host = self.devices.get(address) or {}
-		return host.get("address6", {}).get("smb", address) if protocol == "smb" and address not in self.noIPv6 else address
+		if ":" in address or (protocol == "smb" and address not in self.noIPv6):
+			return host.get("address6", {}).get(protocol, address)
+		return address
 
-	def configuredMount(self, address, hostname, remotePath):
+	def configuredMount(self, address, hostname, remotePath, protocol=None):
 		path = remotePath.lstrip("/")
 		host = self.devices.get(address) or {}
-		return next((self.configuredMounts[(x, path)] for x in (address, *host.get("address6", {}).values(), hostname) if x and (x, path) in self.configuredMounts), None)
+		protocols = (protocol,) if protocol else ("smb", "nfs")
+		for service in protocols:
+			mountType = "cifs" if service == "smb" else service
+			for server in (self.addressFor(address, service), *host.get("addresses", ()), hostname):
+				if server and (mount := self.configuredMounts.get((mountType, server, path))):
+					return mount
+		return None
 
 	# Discovery only runs while this screen is open, so it stops as soon as
 	# the user leaves instead of scanning the network in the background.
 	def startDiscovery(self):
-		self.configuredMounts = {(mount.get("server"), (mount.get("remotePath") or "").lstrip("/")): mount for mount in self.repository.load()}
+		self.configuredMounts = {(x["protocol"], x["server"], x["remotePath"].lstrip("/")): x for x in self.repository.load()}
 		if self.onHostsChanged not in discoveryManager.onChanged:
 			discoveryManager.onChanged.append(self.onHostsChanged)
 		discoveryManager.start(runMs=None)
@@ -720,7 +727,7 @@ class NetworkShares(Screen):
 		if not exists(self.NFS_SHOWMOUNT_BIN):
 			self.finishProtocol(address, "nfs")
 			return
-		self.console.ePopen((self.NFS_SHOWMOUNT_BIN, self.NFS_SHOWMOUNT_BIN, "-e", address), callback=lambda data, retVal, extra=None: nfsCallback(address, data, retVal))
+		self.console.ePopen((self.NFS_SHOWMOUNT_BIN, self.NFS_SHOWMOUNT_BIN, "-e", self.addressFor(address, "nfs")), callback=lambda data, retVal, extra=None: nfsCallback(address, data, retVal))
 
 	def mergeShare(self, address, protocol, name, path, description):
 		shares = self.shares.setdefault(address, [])
@@ -785,7 +792,7 @@ class NetworkShares(Screen):
 		self.console.ePopen(cmd, callback=lambda data, retVal, extra=None: smbCallback(address, step, data, retVal, credentialPath))
 
 	def retryWithoutIPv6(self, address):  # The server may only allow IPv4 networks.
-		if self.addressFor(address, "smb") == address:
+		if ":" in address or self.addressFor(address, "smb") == address:
 			self.finishProtocol(address, "smb")
 		else:
 			self.noIPv6.add(address)
@@ -809,7 +816,7 @@ class NetworkShares(Screen):
 
 		host = self.devices.get(share["address"]) or {}
 		hostname = host.get("hostname") or ""
-		existing = self.configuredMount(share["address"], hostname, share["path"])
+		existing = self.configuredMount(share["address"], hostname, share["path"], share["protocol"])
 		if existing:
 			self.session.openWithCallback(mountSetupCallback, NetworkMountSetup, mount=existing, onSaved=self.mountSaved)
 			return

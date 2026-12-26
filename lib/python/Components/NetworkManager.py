@@ -2539,7 +2539,7 @@ class DiscoveryManager:
 			name = host["hostname"].rstrip(".").casefold()
 			shortName = name.partition(".")[0]
 			device = next((known[x] for x in addresses if x in known), None)
-			# Only pair an otherwise unmatched IPv6 address with an unambiguous IPv4 host.
+			# Only match an otherwise unknown IPv6 address by name if the host is unambiguous.
 			if device is None and name and ":" in host["address"]:
 				candidates = byName.get(shortName, [])
 				matches = [x for x in candidates if x["hostname"].rstrip(".").casefold() == name]
@@ -2548,7 +2548,7 @@ class DiscoveryManager:
 				elif len(candidates) == 1 and (name == shortName or "." not in candidates[0]["hostname"].rstrip(".")):
 					device = candidates[0]
 			if device is None:
-				device = dict(host, address6=dict(host["address6"]), protocols=set(host["protocols"]), avahiShares=dict(host["avahiShares"]))
+				device = dict(host, addresses=[], address6={}, protocols=set(host["protocols"]), avahiShares=dict(host["avahiShares"]))
 				devices[device["address"]] = device
 				if name:
 					byName.setdefault(shortName, []).append(device)
@@ -2556,11 +2556,22 @@ class DiscoveryManager:
 				device["hostname"] = device["hostname"] or host["hostname"]
 				device["protocols"] |= host["protocols"]
 				device["avahiShares"].update(host["avahiShares"])
-				if ":" in host["address"] and ":" not in device["address"]:
-					for protocol in host["openProtocols"]:  # Avahi doesn't tell whether the port is open.
-						device["address6"].setdefault(protocol, host["address"])
+			for protocol, address in host["address6"].items():
+				device["address6"].setdefault(protocol, address)
+			if ":" in host["address"]:
+				for protocol in host["openProtocols"]:
+					device["address6"].setdefault(protocol, host["address"])
 			for address in addresses:
-				known.setdefault(address, device)
+				if address not in known:
+					known[address] = device
+					device["addresses"].append(address)
+
+		# On IPv6-only hosts use the advertised address if the scan did not confirm a port.
+		for device in devices.values():
+			if ":" in device["address"]:
+				for address in device["addresses"]:
+					for protocol in self.hosts.get(address, {}).get("protocols", ()):
+						device["address6"].setdefault(protocol, address)
 		return devices
 
 	@staticmethod
