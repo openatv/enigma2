@@ -6,7 +6,7 @@
 
 from glob import glob
 from os import listdir, mkdir, rmdir, unlink
-from os.path import exists, ismount, join, realpath
+from os.path import exists, join, realpath
 from shutil import which
 from string import ascii_letters, digits
 
@@ -574,17 +574,22 @@ def getProcMountsNew(strict=False):
 
 
 def cleanMediaDirs():
-	mounts = getProcMountsNew()
-	mounts = [x[1] for x in mounts if x[1].startswith("/media/")]
+	# What is mounted is read from "/proc/mounts". A look at the directory itself
+	# waits forever if a FUSE or network file system doesn't answer.
+	try:
+		mounts = {x[1] for x in getProcMountsNew(strict=True)}
+	except OSError as err:
+		print(f"[Storage] Error: Unable to read '/proc/mounts'!  ({err})")
+		return
 	try:
 		directories = listdir("/media")
 	except OSError as err:
 		print(f"[Storage] Error {err.errno}: Unable to list '/media'!  ({err.strerror})")
 		return
 	for directory in directories:
-		if directory not in ("audiocd", "autofs", "hdd", "net"):
+		if directory not in ("audiocd", "autofs", "hdd", "net", "upnp"):
 			mediaDirectory = join("/media/", directory)
-			if mediaDirectory not in mounts and not ismount(mediaDirectory):
+			if mediaDirectory not in mounts:
 				print(f"[Storage] remove directory {mediaDirectory} because of unmount")
 				try:
 					rmdir(mediaDirectory)
