@@ -2336,6 +2336,10 @@ RESULT eDVBServicePlay::setTarget(int target, bool noaudio)
 			if (m_decoder && !m_noaudio)
 			{
 				m_noaudio = true;
+#ifdef GTX_DVB_AV
+				/* the display runs on the PCR: without it the picture stops while a plugin plays its own sound */
+				if (!m_have_video_pid)
+#endif
 				m_decoder->setSyncPCR(-1);
 				m_decoder->setAudioPID(-1, -1);
 				m_decoder->set();
