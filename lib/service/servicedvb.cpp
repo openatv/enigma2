@@ -2316,6 +2316,13 @@ RESULT eDVBServicePlay::stop()
 
 	m_nownext_timer->stop();
 	m_event((iPlayableService*)this, evStopped);
+
+	// Whoever still holds this service must not keep its picture on the screen (and its
+	// decoder busy) while the next one plays.
+	m_video_event_connection = 0;
+	if (m_cue)
+		m_cue->setDecodingDemux(0, 0);
+	m_decoder = 0;
 	return 0;
 }
 
