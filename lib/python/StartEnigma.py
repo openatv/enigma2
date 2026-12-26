@@ -782,6 +782,8 @@ defaultLocale = {
 	"Beyonwiz": "en_AU"
 }.get(DISPLAYBRAND, "de_DE")
 config.misc.locale = ConfigText(default=defaultLocale)
+config.misc.locale.saveForced = True  # This is read from the settings file by /etc/profile.d/locale.sh.
+config.misc.locale.save()
 config.misc.locale.addNotifier(localeNotifier)
 config.misc.language = ConfigText(default=international.getLanguage(defaultLocale))
 config.misc.country = ConfigText(default=international.getCountry(defaultLocale))
