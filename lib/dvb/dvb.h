@@ -362,6 +362,11 @@ private:
 	void cueSheetEvent(int event);
 	ePtr<eConnection> m_conn_cueSheetEvent;
 	int m_skipmode_m, m_skipmode_n, m_skipmode_frames, m_skipmode_frames_remainder;
+#ifdef GTX_DVB_AV
+	/* winding: the last key picture and its end, -1 = none yet */
+	off_t m_wind_start = -1, m_wind_end = -1;
+	void windToPicture(off_t &offset, unsigned int &size, int blocksize, int &sof);
+#endif
 
 	std::list<std::pair<off_t, off_t> > m_source_span;
 	void getNextSourceSpan(off_t current_offset, size_t bytes_read, off_t &start, size_t &size, int blocksize, int &sof);

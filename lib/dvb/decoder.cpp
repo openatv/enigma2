@@ -952,6 +952,13 @@ void eDVBVideo::dnxtPostFastForward()
 
 int eDVBVideo::setFastForward(int skip)
 {
+#ifdef GTX_DVB_AV
+	if (m_fd < 0 && m_dev == 0 && m_sw_demux)
+	{
+		m_sw_demux->setTrickMode(skip > 0);
+		return 0;
+	}
+#endif
 	if (m_fd >= 0)
 	{
 #ifdef DREAMNEXTGEN
