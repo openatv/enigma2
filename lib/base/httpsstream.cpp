@@ -173,6 +173,7 @@ int eHttpsStream::openUrl(const std::string &url, std::string &newurl)
 	{
 		errstr = ERR_reason_error_string(ERR_get_error());
 		eDebug("[eHttpsStream] SSL handshake failed: %s", errstr != NULL ? errstr : "unknown SSL error");
+		failure = -ECONNRESET; // Temporary, the server may still be starting.
 		goto error;
 	}
 
@@ -248,12 +249,17 @@ int eHttpsStream::openUrl(const std::string &url, std::string &newurl)
 
 	result = SSL_readLine(ssl, &linebuf, &buflen);
 	if (result <= 0)
+	{
+		failure = -ECONNRESET; // Temporary, the server may still be starting.
 		goto error;
+	}
 
 	result = sscanf(linebuf, "%99s %d %99s", proto, &statuscode, statusmsg);
 	if (result != 3 || (statuscode != 200 && statuscode != 206 && statuscode != 302))
 	{
 		eDebug("[eHttpsStream] %s: wrong http response code: %d", __func__, statuscode);
+		if (statuscode >= 500)
+			failure = -ECONNRESET; // Temporary, unlike 401/404.
 		goto error;
 	}
 	if (statuscode == 206)
@@ -306,7 +312,14 @@ int eHttpsStream::openUrl(const std::string &url, std::string &newurl)
 		if (!playlist && result == 0)
 			break;
 		if (result < 0)
+		{
+			if (reconnecting && !playlist)
+			{
+				failure = -ECONNRESET; // The headers were cut off.
+				goto error;
+			}
 			break;
+		}
 	}
 
 	free(linebuf);
@@ -367,6 +380,19 @@ void eHttpsStream::thread()
 					;
 				continue;
 			}
+			if (result == -ECONNRESET && reconnecting && reconnectCount < 5)
+			{
+				// The push thread leaves the counter alone while we are BUSY.
+				++reconnectCount;
+				eDebug("[eHttpsStream] Reconnect failed, reconnect %u/5", reconnectCount);
+				struct timespec remaining = { (time_t)reconnectCount, 0 };
+				// Destruction cancels this wait on zap/stop.
+				while (nanosleep(&remaining, &remaining) < 0 && errno == EINTR)
+					;
+				currenturl = streamUrl; // A redirect target may have expired.
+				redirects = 0;
+				continue;
+			}
 			/* connection failed */
 			break;
 		}
@@ -395,6 +421,7 @@ bool eHttpsStream::startReconnect()
 	if (reconnectCount >= 5)
 	{
 		eDebug("[eHttpsStream] Connection lost, giving up after %u reconnects", reconnectCount);
+		connectionStatus = FAILED; // Give up only once.
 		return false;
 	}
 	// Join the previous worker: CONNECTED is published before it exits.
@@ -485,6 +512,7 @@ ssize_t eHttpsStream::httpChunkedRead(void *buf, size_t count)
 {
 	ssize_t ret = -1;
 	size_t total_read = partialPktSz;
+	const size_t held = partialPktSz;
 
 	// write partial packet from the previous read
 	if (partialPktSz > 0)
@@ -508,12 +536,13 @@ ssize_t eHttpsStream::httpChunkedRead(void *buf, size_t count)
 		{
 			if (0 == currentChunkSize)
 			{
-				do
-				{
+				ret = SSL_readLine(ssl, &tmpBuf, &tmpBufSize);
+				// Skip the CR LF of the last chunk, but do not wait for the next one if we have new data.
+				if (ret == 0 && total_read == held)
 					ret = SSL_readLine(ssl, &tmpBuf, &tmpBufSize);
-					if (ret < 0) return -1;
-				} while (!*tmpBuf && ret > 0); /* skip CR LF from last chunk */
-				if (ret == 0)
+				if (ret < 0 && total_read == held)
+					return -1;
+				if (ret <= 0)
 					break;
 				currentChunkSize = strtol(tmpBuf, NULL, 16);
 				if (currentChunkSize == 0)
