@@ -464,7 +464,8 @@ def InitAVSwitch():
 		config.av.sync_mode.addNotifier(setSyncMode)
 	else:
 		config.av.sync_mode = ConfigNothing()
-	AMLHDRSupport = exists("/sys/class/amhdmitx/amhdmitx0/config")
+	# In the driver of AmlogicSM1 (linux-gtx) this file takes test commands: "hlg..." and "hdr..." are sent to the TV at once, whatever is on. It follows the picture by itself.
+	AMLHDRSupport = exists("/sys/class/amhdmitx/amhdmitx0/config") and not AMLOGIC_SM1
 	BoxInfo.setItem("haveamlhdrsupport", AMLHDRSupport)
 	if AMLHDRSupport:
 		def setAMLHDR10(configElement):
