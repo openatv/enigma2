@@ -350,6 +350,8 @@ void eDVBServicePMTHandler::PATready(int)
 			if(eDVBServicePMTHandler::m_debug)
 				eDebug("[eDVBServicePMTHandler] use pmtpid %04x for service_id %04x", pmtpid, m_reference.getServiceID().get());
 			m_no_pat_entry_delay->stop();
+			if (m_stream_channel)
+				m_stream_channel->setStreamProgram(pmtpid, m_reference.getServiceID());
 			if (m_PMT.begin(eApp, eDVBPMTSpec(pmtpid, m_reference.getServiceID().get()), m_demux))
 				serviceEvent(eventNoPMT);
 		}
@@ -1291,6 +1293,12 @@ int eDVBServicePMTHandler::tuneExt(eServiceReferenceDVB &ref, ePtr<iTsSource> &s
 		if (shared) {
 			eDebug("[eDVBServicePMTHandler] share the running stream %s", ref.path.c_str());
 			m_pvr_channel = shared;
+			int pmtPid;
+			eServiceID serviceId;
+			if (shared->getStreamProgram(pmtPid, serviceId)) {
+				m_pmt_pid = pmtPid;
+				m_reference.setServiceID(serviceId);
+			}
 		} else
 			res = m_resourceManager->allocatePVRChannel(chid, m_pvr_channel);
 		if (res)
