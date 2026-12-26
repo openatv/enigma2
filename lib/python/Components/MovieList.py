@@ -815,11 +815,18 @@ class MovieList(GUIComponent):
 				serviceref = reflist.getNext()
 				if not serviceref.valid():
 					break
-				if normpath(serviceref.getPath()) in hiddenFolders:
-					continue
-				info = serviceHandler.info(serviceref) or justStubInfo
 				path = serviceref.getPath()
-				item = {"path": path, "title": info.getName(serviceref), "recordedAt": info.getInfo(serviceref, iServiceInformation.sTimeCreate), "symlink": islink(normpath(path)) if lifetime or not config.movielist.showSymlinks.value else False}
+				if normpath(path) in hiddenFolders:
+					continue
+				if serviceref.flags & eServiceReference.isIdleFileLink:
+					# Keep the original reference for playback and avoid opening the target for metadata.
+					serviceref.flags &= ~eServiceReference.isIdleFileLink
+					info = MovieListServiceInfo({"recordingTitle": split(path)[1]})
+					symlink = True
+				else:
+					info = serviceHandler.info(serviceref) or justStubInfo
+					symlink = islink(normpath(path)) if lifetime or not config.movielist.showSymlinks.value else False
+				item = {"path": path, "title": info.getName(serviceref), "recordedAt": info.getInfo(serviceref, iServiceInformation.sTimeCreate), "symlink": symlink}
 				item["recordingTitle"] = item["title"]
 				if serviceref.flags & eServiceReference.mustDescent:
 					item["title"] = split(normpath(path))[1]

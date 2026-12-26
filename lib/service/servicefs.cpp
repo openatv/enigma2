@@ -84,12 +84,12 @@ class MountTable
 	}
 
 public:
-	static MountTable &current()
+	static MountTable &current(bool refresh = false)
 	{
 		// Reused for a moment only, the table changes whenever the automounter mounts or expires something.
 		static thread_local MountTable table;
 		const auto now = std::chrono::steady_clock::now();
-		if (!table.m_time || now - *table.m_time >= std::chrono::seconds(1))
+		if (refresh || !table.m_time || now - *table.m_time >= std::chrono::seconds(1))
 		{
 			table.read();
 			table.m_time = now;
@@ -317,12 +317,14 @@ RESULT eServiceFS::getContent(std::list<eServiceReference> &list, bool sorted)
 	if (!d)
 		return -errno;
 
+	// Opening the directory may have just mounted the share.
+	const auto &mounts = MountTable::current(true);
 	ePtr<eServiceCenter> sc;
 	eServiceCenter::getPrivInstance(sc);
 
 	// CIFS shares mounted with mfsymlinks report links as regular files.
 	struct stat ds = {};
-	bool trustFiles = ::fstat(dirfd(d), &ds) == 0 && !MountTable::current().hasEmulatedLinks(ds.st_dev);
+	const bool trustFiles = ::fstat(dirfd(d), &ds) == 0 && !mounts.hasEmulatedLinks(ds.st_dev);
 
 	while (dirent *e=readdir(d))
 	{
@@ -332,19 +334,26 @@ RESULT eServiceFS::getContent(std::list<eServiceReference> &list, bool sorted)
 		std::string filename = path + e->d_name;
 		int type = getServiceTypeForFile(sc, e->d_name);
 		bool isDirectory = e->d_type == DT_DIR;
+		bool isLink = e->d_type == DT_LNK;
 
-		// The type comes with the listing, only links and file systems without it need a stat().
-		if (!isDirectory && !(e->d_type == DT_REG && trustFiles))
+		// Resolve unreliable types without following a possible link into autofs.
+		if (!isDirectory && !isLink && (e->d_type != DT_REG || !trustFiles))
 		{
-			if (e->d_type == DT_LNK && MountTable::current().leadsToIdleAutomount(filename))
-				isDirectory = type == -1;
-			else
-			{
-				struct stat s = {};
-				if (::stat(filename.c_str(), &s) < 0)
-					continue;
-				isDirectory = S_ISDIR(s.st_mode);
-			}
+			struct stat s = {};
+			if (::lstat(filename.c_str(), &s) < 0)
+				continue;
+			isDirectory = S_ISDIR(s.st_mode);
+			isLink = S_ISLNK(s.st_mode);
+		}
+		const bool idleLink = isLink && mounts.leadsToIdleAutomount(filename);
+		if (idleLink)
+			isDirectory = type == -1;
+		else if (isLink)
+		{
+			struct stat s = {};
+			if (::stat(filename.c_str(), &s) < 0)
+				continue;
+			isDirectory = S_ISDIR(s.st_mode);
 		}
 
 		if (isDirectory)
@@ -361,7 +370,7 @@ RESULT eServiceFS::getContent(std::list<eServiceReference> &list, bool sorted)
 		else if (type != -1)
 		{
 			eServiceReferenceFS service(type,
-				eServiceReferenceFS::noFlags,
+				idleLink ? eServiceReference::isIdleFileLink : eServiceReference::noFlags,
 				filename);
 			service.data[0] = eServiceReferenceFS::file;
 			list.push_back(service);
