@@ -42,6 +42,7 @@ eDVBServicePMTHandler::eDVBServicePMTHandler()
 	m_no_pat_entry_delay(eTimer::create()), m_destroyed(nullptr), m_free_count(0), m_have_cached_program(false)
 {
 	m_use_decode_demux = 0;
+	m_stream_channel = NULL;
 	m_pmt_pid = -1;
 	m_dsmcc_pid = -1;
 	m_service_type = livetv;
@@ -1217,6 +1218,7 @@ int eDVBServicePMTHandler::tune(eServiceReferenceDVB &ref, int use_decode_demux,
 int eDVBServicePMTHandler::tuneExt(eServiceReferenceDVB &ref, ePtr<iTsSource> &source, const char *streaminfo_file, eCueSheet *cue, bool simulate, eDVBService *service, serviceType type, bool descramble)
 {
 	RESULT res=0;
+	eDVBChannel* shared = NULL;
 	m_reference = ref;
 	m_reference.name = ""; // clear name, we don't need it
 
@@ -1283,7 +1285,14 @@ int eDVBServicePMTHandler::tuneExt(eServiceReferenceDVB &ref, ePtr<iTsSource> &s
 		eDVBChannelID chid;
 		if (m_service_type == streamclient)
 			ref.getChannelID(chid);
-		res = m_resourceManager->allocatePVRChannel(chid, m_pvr_channel);
+		/* without a source the caller wants to share the stream that is already running (see findStreamChannel) */
+		if (m_service_type == streamclient && !source && !descramble)
+			shared = m_resourceManager->findStreamChannel(ref.path);
+		if (shared) {
+			eDebug("[eDVBServicePMTHandler] share the running stream %s", ref.path.c_str());
+			m_pvr_channel = shared;
+		} else
+			res = m_resourceManager->allocatePVRChannel(chid, m_pvr_channel);
 		if (res)
 			eDebug("[eDVBServicePMTHandler] allocatePVRChannel failed!\n");
 #ifdef GTX_DVB_AV
@@ -1345,15 +1354,30 @@ int eDVBServicePMTHandler::tuneExt(eServiceReferenceDVB &ref, ePtr<iTsSource> &s
 			return res;
 		}
 
-		if (m_pvr_channel)
-		{
+		/* tuned again without free(): drop our use of the previous stream, unless we share the same one again */
+		if (m_stream_channel && m_stream_channel != shared) {
+			m_stream_channel->releaseStreamUser();
+			m_stream_channel = NULL;
+		}
+
+		if (shared) {
+			/* the stream is already being pushed into the demux, which channelStateChanged() above has taken */
+			if (!m_stream_channel) {
+				m_stream_channel = shared;
+				m_stream_channel->addStreamUser();
+			}
+		} else if (m_pvr_channel) {
 			m_pvr_channel->setCueSheet(cue);
 
 			if (m_pvr_channel->getDemux(m_pvr_demux_tmp, (!m_use_decode_demux) ? 0 : iDVBChannel::capDecode))
 				eDebug("[eDVBServicePMTHandler] Allocating %s-decoding a demux for PVR channel failed.", m_use_decode_demux ? "" : "non-");
-			else if (source)
-				m_pvr_channel->playSource(source, streaminfo_file);
-			else
+			else if (source) {
+				if (!m_pvr_channel->playSource(source, streaminfo_file) && m_service_type == streamclient && !descramble) {
+					m_stream_channel = static_cast<eDVBChannel*>((iDVBPVRChannel*)m_pvr_channel);
+					m_stream_channel->setStreamUrl(ref.path);
+					m_stream_channel->addStreamUser();
+				}
+			} else
 				m_pvr_channel->playFile(ref.path.c_str());
 
 			if (m_service_type == offline)
@@ -1401,9 +1425,17 @@ void eDVBServicePMTHandler::free()
 
 	if (m_pvr_channel)
 	{
-		m_pvr_channel->stop();
-		m_pvr_channel->setCueSheet(0);
+		/* a shared stream keeps running until its last user has gone */
+		if (!m_stream_channel || !m_stream_channel->releaseStreamUser()) {
+			m_pvr_channel->stop();
+			m_pvr_channel->setCueSheet(0);
+		} else {
+			/* the stream goes on for its other users: stop listening to it */
+			m_channelStateChanged_connection = 0;
+			m_channelEvent_connection = 0;
+		}
 	}
+	m_stream_channel = NULL;
 
 	m_OC.stop();
 	m_AIT.stop();

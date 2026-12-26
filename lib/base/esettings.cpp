@@ -43,6 +43,7 @@ bool eSettings::audio_defaultac3 = false;
 bool eSettings::audio_defaultddp = false;
 bool eSettings::audio_usecache = true;
 int eSettings::http_startdelay = 0;
+bool eSettings::iptv_single_connection = false;
 
 
 std::string eSettings::audio_autoselect1 = "";
