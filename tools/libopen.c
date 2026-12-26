@@ -1,18 +1,25 @@
+#ifndef _GNU_SOURCE
+#define _GNU_SOURCE // O_TMPFILE
+#endif
 #include <sys/types.h>
 #include <sys/stat.h>
 #include <sys/socket.h>
 #include <fcntl.h>
+#include <stdarg.h>
 #include <dlfcn.h>
 #include <stdio.h>
 #include <stdlib.h>
 
 //#define LIBOPEN_DEBUG
 
+#define NEEDS_MODE(flags) (((flags) & O_CREAT) || ((flags) & O_TMPFILE) == O_TMPFILE)
+
 int open64(const char *pathname, int flags, ...) //NOSONAR
 {
 	typedef int (*FUNC_PTR) (const char* pathname, int flags, ...);
 	static FUNC_PTR libc_open64;
 	int fd=-1;
+	mode_t mode = 0;
 	if (!libc_open64)
 	{
 		void *handle;
@@ -29,7 +36,14 @@ int open64(const char *pathname, int flags, ...) //NOSONAR
 			exit(1);
 		}
 	}
-	fd = libc_open64(pathname, flags);
+	if (NEEDS_MODE(flags))
+	{
+		va_list ap;
+		va_start(ap, flags);
+		mode = va_arg(ap, mode_t);
+		va_end(ap);
+	}
+	fd = libc_open64(pathname, flags, mode);
 	if (fd >= 0)
 	{
 		int fd_flags = fcntl(fd, F_GETFD, 0);
@@ -51,6 +65,7 @@ int open(const char *pathname, int flags, ...) //NOSONAR
 	typedef int (*FUNC_PTR) (const char* pathname, int flags, ...);
 	static FUNC_PTR libc_open;
 	int fd=-1;
+	mode_t mode = 0;
 	if (!libc_open)
 	{
 		void *handle;
@@ -67,7 +82,14 @@ int open(const char *pathname, int flags, ...) //NOSONAR
 			exit(1);
 		}
 	}
-	fd = libc_open(pathname, flags);
+	if (NEEDS_MODE(flags))
+	{
+		va_list ap;
+		va_start(ap, flags);
+		mode = va_arg(ap, mode_t);
+		va_end(ap);
+	}
+	fd = libc_open(pathname, flags, mode);
 	if (fd >= 0)
 	{
 		int fd_flags = fcntl(fd, F_GETFD, 0);
