@@ -127,6 +127,7 @@ int eDVBVideoSwDemux::start(int pid, Codec codec, int pcr_pid)
 	m_pid = pid;
 	m_codec = codec;
 	m_cc = -1;
+	m_field = 0;
 	/* the mosaic decoders run the clock of the service from its PCR */
 	m_pcr = -1;
 	m_pcr_pid = -1;
@@ -345,6 +346,13 @@ void eDVBVideoSwDemux::writeFrame()
 		else if (!m_with_pcr)
 			return;
 	}
+	if (m_codec == MPEG2)
+	{
+		int64_t pts = frame.pts;
+		if (!pairFields(es, left, pts))
+			return;
+		frame.pts = pts;
+	}
 #ifdef GTX_DVB_AV
 	if (m_native_frame)
 	{
@@ -389,6 +397,57 @@ void eDVBVideoSwDemux::writeFrame()
 		else
 			usleep(5000);
 	}
+}
+
+/* Some MPEG2 channels send the two fields of a picture in a PES packet each. The
+ * decoder takes a packet for a picture, waits for the second field and drops
+ * most of the pictures: hand both over at once. False: nothing to write yet. */
+bool eDVBVideoSwDemux::pairFields(const uint8_t *&es, size_t &length, int64_t &pts)
+{
+#ifdef GTX_DVB_AV
+	if (m_trick)
+	{
+		m_field = 0;
+		return true;
+	}
+#endif
+	/* picture_structure of the only picture in here: 1 top, 2 bottom, 3 frame;
+	 * both fields of a picture have the same temporal_reference */
+	int pictures = 0, structure = 3, reference = -1;
+	for (size_t i = 0; i + 6 < length; ++i)
+	{
+		if (es[i] || es[i + 1] || es[i + 2] != 1)
+			continue;
+		if (es[i + 3] == 0x00)
+		{
+			++pictures;
+			reference = (es[i + 4] << 2) | (es[i + 5] >> 6);
+		}
+		else if (es[i + 3] == 0xb5 && (es[i + 4] >> 4) == 8 && pictures)
+			structure = es[i + 6] & 3;
+		i += 3;
+	}
+	if (m_field && (!pictures || (pictures == 1 && structure == 3 - m_field && reference == m_field_reference)))
+	{
+		m_field_es.insert(m_field_es.end(), es, es + length);
+		/* the rest of the first field */
+		if (!pictures)
+			return false;
+		m_field = 0;
+		es = m_field_es.data();
+		length = m_field_es.size();
+		pts = m_field_pts;
+		return true;
+	}
+	/* a first field without its second one is no picture: left out */
+	m_field = 0;
+	if (pictures != 1 || (structure != 1 && structure != 2))
+		return true;
+	m_field = structure;
+	m_field_reference = reference;
+	m_field_pts = pts;
+	m_field_es.assign(es, es + length);
+	return false;
 }
 
 /* parameter sets or a picture to start the decoding with */

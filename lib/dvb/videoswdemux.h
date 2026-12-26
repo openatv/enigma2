@@ -45,6 +45,7 @@ private:
 	void feed(const uint8_t *data, size_t length);
 	void writeFrame();
 	bool entryPoint(const uint8_t *es, size_t length) const;
+	bool pairFields(const uint8_t *&es, size_t &length, int64_t &pts);
 	void reportStreamBase(int64_t pts);
 
 	ePtr<eDVBDemux> m_demux;
@@ -74,6 +75,11 @@ private:
 #endif
 	std::vector<uint8_t> m_partial;
 	std::vector<uint8_t> m_pes;
+	/* the first field of an MPEG2 picture, waiting for the second one */
+	int m_field = 0;
+	int m_field_reference = -1;
+	int64_t m_field_pts = -1;
+	std::vector<uint8_t> m_field_es;
 };
 
 #endif
