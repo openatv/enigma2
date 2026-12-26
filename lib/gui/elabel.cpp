@@ -136,7 +136,7 @@ int eLabel::event(int event, void* data, void* data2) {
 				painter.resetClip(clipRect);
 			}
 
-			painter.renderText(shadowposition, m_text, flags, m_text_border_color, m_text_border_width, m_pos, &m_text_offset, m_tab_width);
+			painter.renderText(shadowposition, m_text, flags, m_text_border_color, m_text_border_width, m_pos, m_text_offset, m_tab_width);
 
 			// draw main text (foreground or shadowed)
 			if (m_have_shadow_color) {
@@ -146,7 +146,7 @@ int eLabel::event(int event, void* data, void* data2) {
 					painter.setForegroundColor(m_foreground_color);
 
 				painter.setBackgroundColor(m_shadow_color);
-				painter.renderText(position, m_text, flags, gRGB(), 0, m_pos, &m_text_shaddowoffset, m_tab_width);
+				painter.renderText(position, m_text, flags, gRGB(), 0, m_pos, m_text_shaddowoffset, m_tab_width);
 			}
 
 			return 0;
@@ -296,7 +296,7 @@ void eLabel::createScrollPixmap() {
 
 	auto shadowposition = eRect(position.x() - m_shadow_offset.x(), position.y() - m_shadow_offset.y(), position.width() - m_shadow_offset.x(), position.height() - m_shadow_offset.y());
 
-	p.renderText(shadowposition, m_text, flags, m_text_border_color, m_text_border_width, m_pos, &m_text_offset, m_tab_width);
+	p.renderText(shadowposition, m_text, flags, m_text_border_color, m_text_border_width, m_pos, m_text_offset, m_tab_width);
 
 	if (m_have_shadow_color) {
 		if (!m_have_foreground_color)
@@ -305,7 +305,7 @@ void eLabel::createScrollPixmap() {
 			p.setForegroundColor(m_foreground_color);
 
 		p.setBackgroundColor(m_shadow_color);
-		p.renderText(position, m_text, flags, gRGB(), 0, m_pos, &m_text_shaddowoffset, m_tab_width);
+		p.renderText(position, m_text, flags, gRGB(), 0, m_pos, m_text_shaddowoffset, m_tab_width);
 	}
 
 	if (m_scroll_config.mode == eScrollConfig::scrollModeRoll) {
@@ -321,7 +321,7 @@ void eLabel::createScrollPixmap() {
 
 		auto shadowposition = eRect(position.x() - m_shadow_offset.x(), position.y() - m_shadow_offset.y(), position.width() - m_shadow_offset.x(), position.height() - m_shadow_offset.y());
 
-		p.renderText(shadowposition, m_text, flags, m_text_border_color, m_text_border_width, m_pos, &m_text_offset, m_tab_width);
+		p.renderText(shadowposition, m_text, flags, m_text_border_color, m_text_border_width, m_pos, m_text_offset, m_tab_width);
 
 		if (m_have_shadow_color) {
 			if (!m_have_foreground_color)
@@ -330,7 +330,7 @@ void eLabel::createScrollPixmap() {
 				p.setForegroundColor(m_foreground_color);
 
 			p.setBackgroundColor(m_shadow_color);
-			p.renderText(position, m_text, flags, gRGB(), 0, m_pos, &m_text_shaddowoffset, m_tab_width);
+			p.renderText(position, m_text, flags, gRGB(), 0, m_pos, m_text_shaddowoffset, m_tab_width);
 		}
 	}
 

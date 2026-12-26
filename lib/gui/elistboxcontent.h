@@ -3,6 +3,7 @@
 
 #include <lib/python/python.h>
 #include <lib/gui/elistbox.h>
+#include <memory>
 #include <unordered_map>
 #include <vector>
 
@@ -111,7 +112,7 @@ private:
 	int m_seperation = 0;   // pixel separation between label and value
 	int m_slider_height = 10; // height of the filled slider bar in pixels
 	int m_slider_space = 2;   // spacing between slider bar and its frame in pixels
-	std::map<int, int> m_text_offset;
+	std::map<int, std::shared_ptr<int>> m_text_offset; // Shared with the render thread.
 };
 
 class eListboxPythonMultiContent : public eListboxPythonStringContent
