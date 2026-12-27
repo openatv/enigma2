@@ -136,7 +136,8 @@ int gFBDC::getSurfaceOffset(const gUnmanagedSurface &s) const
 	if (!s.data_phys)
 		return 0;
 
-	return (s.data_phys - fb->getPhysAddr()) / s.stride;
+	// data_phys is an int: above 2 GB it is negative and must not be extended to 64 bit
+	return (static_cast<uint32_t>(s.data_phys) - static_cast<uint32_t>(fb->getPhysAddr())) / s.stride;
 }
 
 void gFBDC::rotateSurfaces()
