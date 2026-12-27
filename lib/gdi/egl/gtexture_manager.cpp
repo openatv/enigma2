@@ -1096,7 +1096,8 @@ void gTextureManager::prepareSurface(gUnmanagedSurface* surface)
 {
 	if (!surface || surface->gl_context_generation == m_context_generation)
 		return;
-	if (surface->nativeGPUAccessPending)
+	// Memory the GPU only read is intact and can be imported again.
+	if (surface->nativeGPUAccessPending && !surface->cpu_content_valid)
 		surface->nativeAccessFailed = true; // Completion cannot be certified after context loss.
 	surface->gl_texture_id = 0;
 	surface->gl_framebuffer_id = 0;
