@@ -12,6 +12,8 @@
 #include <lib/gdi/gpixmap.h>
 #include <lib/base/esettings.h>
 
+#include <vector>
+
 void bitstream_init(bitstream *bit, const void *buffer, int size)
 {
 	bit->data = (uint8_t*) buffer;
@@ -254,6 +256,18 @@ int eDVBSubtitleParser::subtitle_process_pixel_data(subtitle_region *region, sub
 	default:
 		return -1;
 	}
+}
+
+// A segment is six header bytes plus the length that the last two of them give
+static bool subtitle_segment_complete(const uint8_t* segment, size_t available) {
+	return available >= 6 && 6 + (size_t)((segment[4] << 8) | segment[5]) <= available;
+}
+
+// The segment parser reads ahead of what it has checked, a map table of 16 bytes at most. Zeros behind the data stop it, they end every pixel code string.
+static std::vector<uint8_t> subtitle_padded(const uint8_t* data, size_t len) {
+	std::vector<uint8_t> padded(len + 32);
+	memcpy(padded.data(), data, len);
+	return padded;
 }
 
 int eDVBSubtitleParser::subtitle_process_segment(uint8_t *segment, bool isBufferProcess)
@@ -637,6 +651,10 @@ int eDVBSubtitleParser::subtitle_process_segment(uint8_t *segment, bool isBuffer
 		segment++; // non_modifying_color_flag
 		processed_length++;
 
+		// no page composition for this page yet
+		if (!page)
+			break;
+
 		subtitle_region *region = page->regions;
 		while (region)
 		{
@@ -771,6 +789,11 @@ int eDVBSubtitleParser::subtitle_process_segment(uint8_t *segment, bool isBuffer
 
 void eDVBSubtitleParser::subtitle_process_pes(uint8_t *pkt, int len)
 {
+	// A header with a PTS has 14 bytes, and without a PTS nothing is shown
+	if (len < 14)
+		return;
+	std::vector<uint8_t> padded = subtitle_padded(pkt, len);
+	pkt = padded.data();
 	if (!extract_pts(m_show_time, pkt))
 	{
 		pkt += 6; len -= 6;
@@ -782,6 +805,8 @@ void eDVBSubtitleParser::subtitle_process_pes(uint8_t *pkt, int len)
 
 		pkt+=hdr_len; len-=hdr_len;
 
+		if (len < 2)
+			return;
 		if (*pkt != 0x20)
 			return;
 
@@ -795,6 +820,10 @@ void eDVBSubtitleParser::subtitle_process_pes(uint8_t *pkt, int len)
 
 		while (len && *pkt == DVB_SUB_SYNC_BYTE)
 		{
+			if (!subtitle_segment_complete(pkt, len)) {
+				eDebug("[eDVBSubtitleParser] incomplete segment");
+				break;
+			}
 			int l = subtitle_process_segment(pkt);
 			if (l < 0)
 				break;
@@ -824,6 +853,10 @@ void eDVBSubtitleParser::subtitle_redraw_all()
 
 void eDVBSubtitleParser::processBuffer(uint8_t *data, size_t len, pts_t pts)
 {
+	if (len < 2)
+		return;
+	std::vector<uint8_t> padded = subtitle_padded(data, len);
+	data = padded.data();
 	m_show_time = pts;
 
 	if (*data != 0x20) {
@@ -838,6 +871,10 @@ void eDVBSubtitleParser::processBuffer(uint8_t *data, size_t len, pts_t pts)
 	m_seen_eod = false;
 	while (len && *data == DVB_SUB_SYNC_BYTE)
 	{
+		if (!subtitle_segment_complete(data, len)) {
+			eDebug("[eDVBSubtitleParser] incomplete segment");
+			break;
+		}
 		int l = subtitle_process_segment(data, true);
 		if (l < 0)
 			break;
