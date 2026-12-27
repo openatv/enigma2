@@ -654,6 +654,7 @@ BoxInfo.setItem("Blindscan", isPluginInstalled("Blindscan"))
 BoxInfo.setItem("BoxName", getBoxName())
 BoxInfo.setItem("CanMeasureFrontendInputPower", eDVBResourceManager.getInstance().canMeasureFrontendInputPower())
 BoxInfo.setItem("canMultiBoot", MultiBoot.canMultiBoot())
+BoxInfo.setItem("DisplayDigitsOnly", MODEL in ("h7", "h17") and exists("/proc/stb/power/vfd"))  # These displays can't show letters.
 BoxInfo.setItem("HasNewNativeMultiboot", exists("/.newMB"))
 BoxInfo.setItem("HasKexecMultiboot", fileHas("/proc/cmdline", "kexec=1"))
 BoxInfo.setItem("HasSoftCSA", exists("/sys/module/dmxcsa"))

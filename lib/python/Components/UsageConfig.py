@@ -872,7 +872,13 @@ def InitUsageConfig():
 	config.usage.show_channel_numbers_in_servicelist.addNotifier(refreshServiceList)
 
 	# Standby.
-	if BoxInfo.getItem("displaytype") in ("7segment",):
+	if BoxInfo.getItem("DisplayDigitsOnly"):
+		config.usage.blinking_display_clock_during_recording = ConfigSelection(default="Time", choices=[
+			("Time", _("Time")),
+			("DisplayBlink", _("Blinking Display")),
+			("Nothing", _("Nothing"))
+		])
+	elif BoxInfo.getItem("displaytype") in ("7segment",):
 		config.usage.blinking_display_clock_during_recording = ConfigSelection(default="Rec", choices=[
 			("Rec", _("REC")),
 			("RecBlink", _("Blinking REC")),
@@ -889,7 +895,12 @@ def InitUsageConfig():
 			("RecBlink", _("Blinking REC symbol")),
 			("Channel", _("Channel name"))
 		])
-	if BoxInfo.getItem("displaytype") in ("7segment",):
+	if BoxInfo.getItem("DisplayDigitsOnly"):
+		config.usage.blinking_rec_symbol_during_recording = ConfigSelection(default="Time", choices=[
+			("Time", _("Time")),
+			("DisplayBlink", _("Blinking Display"))
+		])
+	elif BoxInfo.getItem("displaytype") in ("7segment",):
 		config.usage.blinking_rec_symbol_during_recording = ConfigSelection(default="Rec", choices=[
 			("Rec", _("REC")),
 			("RecBlink", _("Blinking REC")),
