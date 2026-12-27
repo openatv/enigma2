@@ -2298,12 +2298,40 @@ class Config(ConfigSubsection):
 	def saveToFile(self, filename):
 		try:
 			with open(f"{filename}.writing", "w", encoding="UTF-8") as fd:
-				fd.write(self.pickle())
+				try:
+					fd.write(self.pickle())
+				except UnicodeEncodeError:
+					self.writeValidSettings(fd, filename)
 				fd.flush()
 				fsync(fd.fileno())
 			rename(f"{filename}.writing", filename)
 		except OSError as err:
 			print(f"[Config] Error {err.errno}: Couldn't write '{filename}'!  ({err.strerror})")
+
+	def writeValidSettings(self, fd, filename):
+		# A path can contain undecodable bytes. Keep the last saved value instead of changing the path.
+		saved = {}
+		try:
+			with open(filename, "rb") as previous:
+				for rawLine in previous:
+					try:
+						line = rawLine.decode("UTF-8").rstrip("\r\n")
+					except UnicodeDecodeError:
+						continue
+					if "=" in line:
+						saved[line.partition("=")[0]] = line
+		except FileNotFoundError:
+			pass
+		lines = []
+		self.pickleThis("config", self.saved_value, lines)
+		for line in lines:
+			try:
+				fd.write(line)
+			except UnicodeEncodeError:
+				key = line.partition("=")[0]
+				print(f"[Config] Warning: Skipping update to {key!a} because it cannot be encoded as UTF-8.")
+				if key in saved:
+					fd.write(f"{saved[key]}\n")
 
 
 class ConfigFile:
