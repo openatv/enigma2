@@ -56,6 +56,9 @@ void eDVBSubtitleParser::subtitle_process_line(subtitle_region *region, subtitle
 	bool subcentered = eSubtitleSettings::dvb_subtitles_centered;
 	int x = subcentered ? (region->width - len) /2 : object->object_horizontal_position;
 	int y = object->object_vertical_position + line;
+	// a centered row that is wider than its region
+	if (x < 0)
+		x = 0;
 	if (x + len > region->width)
 		len = region->width - x;
 	if (len < 0 || y >= region->height)
@@ -74,7 +77,8 @@ static int map_4_to_8_bit_table[16];
 int eDVBSubtitleParser::subtitle_process_pixel_data(subtitle_region *region, subtitle_region_object *object, int *linenr, int *linep, uint8_t *data)
 {
 	int data_type = *data++;
-	static uint8_t line[1920];
+	// a display definition segment can make the display this wide
+	static uint8_t line[65536];
 
 	bitstream bit;
 	bit.size=0;
@@ -459,6 +463,10 @@ int eDVBSubtitleParser::subtitle_process_segment(uint8_t *segment, bool isBuffer
 		region->height  = *segment++ << 8;
 		region->height |= *segment++;
 		processed_length += 2;
+
+		// bound the pixmap, a stream can ask for 65535 x 65535
+		region->width = std::min(region->width, 4096);
+		region->height = std::min(region->height, 4096);
 
 		region->buffer = new gPixmap(eSize(region->width, region->height), 8, 1);
 		memset(region->buffer->surface->data, 0, region->height * region->buffer->surface->stride);
