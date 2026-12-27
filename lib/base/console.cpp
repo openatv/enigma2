@@ -6,14 +6,14 @@
 #include <sys/vfs.h> // for statfs
 #include <unistd.h>
 #include <signal.h>
-#include <string.h>
 #include <errno.h>
 #include <poll.h>
 #include <sys/types.h>
 #include <sys/wait.h>
 #include <fcntl.h>
-#include <string>
 #include <vector>
+
+#include <string.h>
 
 int bidirpipe(int pfd[], const char *cmd , const char * const argv[], const char *cwd)
 {
@@ -22,15 +22,16 @@ int bidirpipe(int pfd[], const char *cmd , const char * const argv[], const char
 	int pfderr[2]; /* stderr from child to parent */
 	int pid;       /* child's pid */
 
-	/* The output of commands is parsed and has to be in English. Must be done before vfork. */
-	std::string locale = "LC_ALL=C.UTF-8";
-	std::vector<char *> env;
-	for (char **e = environ; e && *e; ++e)
-	{
-		if (strncmp(*e, "LC_", 3) && strncmp(*e, "LANGUAGE=", 9))
+	/* The output of commands is parsed and has to be in English. Only LC_CTYPE needs a locale file. Must be done before vfork. */
+	char lang[] = "LANG=C";
+	char ctype[] = "LC_CTYPE=C.UTF-8";
+	std::vector<char*> env;
+	for (char** e = environ; e && *e; ++e) {
+		if (strncmp(*e, "LC_", 3) && strncmp(*e, "LANGUAGE=", 9) && strncmp(*e, "LANG=", 5))
 			env.push_back(*e);
 	}
-	env.push_back(locale.data());
+	env.push_back(lang);
+	env.push_back(ctype);
 	env.push_back(nullptr);
 
 	if ( pipe(pfdin) == -1 || pipe(pfdout) == -1 || pipe(pfderr) == -1)
@@ -63,7 +64,7 @@ int bidirpipe(int pfd[], const char *cmd , const char * const argv[], const char
 		if (cwd && chdir(cwd) < 0)
 			eDebug("[eConsoleAppContainer] failed to change directory to %s (%m)", cwd);
 
-		execvpe(cmd, (char * const *)argv, env.data());
+		execvpe(cmd, (char* const*)argv, env.data());
 		/* the vfork will actually suspend the parent thread until execvpe is called. thus it's ok to use the shared arg/cmdline pointers here. */
 		eDebug("[eConsoleAppContainer] Finished %s", cmd);
 		_exit(0);
