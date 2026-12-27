@@ -4,6 +4,9 @@
 #include <memory.h>
 #include <time.h>
 
+#include <algorithm>
+#include <vector>
+
 #include <asm/types.h>
 #include <lib/dvb/idemux.h>
 #include <lib/dvb/subtitle.h>
@@ -11,8 +14,6 @@
 #include <lib/base/eerror.h>
 #include <lib/gdi/gpixmap.h>
 #include <lib/base/esettings.h>
-
-#include <vector>
 
 void bitstream_init(bitstream *bit, const void *buffer, int size)
 {
@@ -797,24 +798,17 @@ int eDVBSubtitleParser::subtitle_process_segment(uint8_t *segment, bool isBuffer
 
 void eDVBSubtitleParser::subtitle_process_pes(uint8_t *pkt, int len)
 {
-	// A header with a PTS has 14 bytes, and without a PTS nothing is shown
-	if (len < 14)
+	// The nine fixed PES header bytes must be followed by the PTS and both DVB identifiers.
+	if (len < 9)
 		return;
-	std::vector<uint8_t> padded = subtitle_padded(pkt, len);
-	pkt = padded.data();
+	const int payloadOffset = 9 + pkt[8];
+	if (payloadOffset < 14 || len - payloadOffset < 2)
+		return;
 	if (!extract_pts(m_show_time, pkt))
 	{
-		pkt += 6; len -= 6;
-		// skip PES header
-		pkt++; len--;
-		pkt++; len--;
+		pkt += payloadOffset;
+		len -= payloadOffset;
 
-		int hdr_len = *pkt++; len--;
-
-		pkt+=hdr_len; len-=hdr_len;
-
-		if (len < 2)
-			return;
 		if (*pkt != 0x20)
 			return;
 
@@ -824,6 +818,8 @@ void eDVBSubtitleParser::subtitle_process_pes(uint8_t *pkt, int len)
 		if (len <= 0)
 			return;
 
+		std::vector<uint8_t> padded = subtitle_padded(pkt, len);
+		pkt = padded.data();
 		m_seen_eod = false;
 
 		while (len && *pkt == DVB_SUB_SYNC_BYTE)
