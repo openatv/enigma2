@@ -495,7 +495,7 @@ eM2TSFile::eM2TSFile(const char *filename):
 			}
 		}
 
-		if (!discPath.empty() && title >= 0)
+		if (!discPath.empty())
 		{
 			m_bluray = bd_open(discPath.c_str(), keyfile.empty() ? NULL : keyfile.c_str());
 			if (m_bluray)
@@ -512,7 +512,9 @@ eM2TSFile::eM2TSFile(const char *filename):
 				if (region)
 					bd_set_player_setting(m_bluray, BLURAY_PLAYER_SETTING_REGION_CODE, region);
 				int titleCount = bd_get_titles(m_bluray, TITLES_RELEVANT, 180);
-				if (title >= titleCount || !bd_select_title(m_bluray, title))
+				if (title < 0 && titleCount > 0)
+					title = bd_get_main_title(m_bluray);
+				if (title < 0 || title >= titleCount || !bd_select_title(m_bluray, title))
 				{
 					eWarning("[eM2TSFile] unable to select Blu-ray title %d from '%s'", title, discPath.c_str());
 					bd_close(m_bluray);
