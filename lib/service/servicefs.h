@@ -3,6 +3,8 @@
 
 #include <lib/service/iservice.h>
 
+class eServiceCenter;
+
 class eServiceFactoryFS: public iServiceHandler
 {
 	DECLARE_REF(eServiceFactoryFS);
@@ -17,6 +19,9 @@ public:
 	RESULT list(const eServiceReference &, ePtr<iListableService> &ptr);
 	RESULT info(const eServiceReference &, ePtr<iStaticServiceInformation> &ptr);
 	RESULT offlineOperations(const eServiceReference &, ePtr<iServiceOfflineOperations> &ptr);
+
+		// True if path leads to a share that the automounter has not mounted. Looking into it would mount it.
+	static bool isIdleAutomount(const std::string &path);
 private:
 	ePtr<iStaticServiceInformation> m_service_information;
 };
@@ -33,6 +38,7 @@ class eServiceFS: public iListableService
 	std::list<eServiceReference> m_list;
 	int getServiceTypeForExtension(const char *str);
 	int getServiceTypeForExtension(const std::string &str);
+	int getServiceTypeForFile(eServiceCenter *sc, const std::string &name);
 public:
 	virtual ~eServiceFS();
 
