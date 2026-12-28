@@ -1,5 +1,6 @@
 from functools import partial
-from os.path import basename, dirname, getmtime, isfile, join, normpath, splitext
+from os import unlink
+from os.path import basename, dirname, getmtime, isfile, join, lexists, normpath, splitext
 from random import shuffle
 from re import sub
 from time import monotonic, time
@@ -25,7 +26,7 @@ from Screens.MovieLibrary import MovieFolderView
 from Screens.Setup import Setup
 from Screens.TagEditor import TagEditor
 from Screens.VirtualKeyBoard import VirtualKeyBoard
-from Tools.MovieFileOperations import MovieFileJob
+from Tools.MovieFileOperations import MOVIE_LOCK_FILE, MovieFileJob, hasLockedMovieFolder, isMovieFolderLocked
 from Tools.MovieMaintenance import MovieCatalogueJob, MovieMaintenanceJob, MovieOrphanJob, movieMaintenanceState
 from Tools.MoviePlaylist import moviePlayQueue, readMoviePlaylist, writeMoviePlaylist
 from Tools.Notifications import showError, showInfo
@@ -336,7 +337,8 @@ class MovieSelectionActions:
 			(_("Hidden folders"), self.hiddenFolders, False),
 			(_("Virtual collections"), screen.folderView.collections, False),
 			(_("Device mounts"), not library and screen.showDeviceMounts, False),
-			(_("Network mounts"), not library and screen.showNetworkMounts, False)
+			(_("Network mounts"), not library and screen.showNetworkMounts, False),
+			(_("Lock or unlock this folder"), folderList and folder and not trashFolder and self.lockFolder, False)
 		])
 		addGroup(_("Movie maintenance"), "9", [
 			(ngettext("Create missing EIT file for %d movie", "Create missing EIT files for %d movies", count) % count, targets and config.movielist.eitMode.value != "off" and self.createEit, False),
@@ -366,6 +368,48 @@ class MovieSelectionActions:
 				config.movielist.hiddenFolders.value = sorted(set(config.movielist.hiddenFolders.value) | {path})
 				config.movielist.hiddenFolders.save()
 				self.screen.reloadList()
+
+	def lockFolder(self):
+		def changeLock(answer):
+			if answer:
+				try:
+					if locked:
+						unlink(lockFile)
+					else:
+						with open(lockFile, "x"):
+							pass
+					movieMaintenanceState.invalidate((path,))
+					movieMaintenanceState.catalogueReady = False
+					if self.screen is not None:
+						self.screen.showActionFeedback(_("Folder unlocked") if locked else _("Folder locked"))
+				except OSError as error:
+					showError(str(error), timeout=10)
+
+		item = self.screen.getCurrentSelection()
+		if item is not None and item[1] is not None and item[0].flags & eServiceReference.mustDescent:
+			path = normpath(item[0].getPath())
+			lockFile = join(path, MOVIE_LOCK_FILE)
+			locked = lexists(lockFile)
+			if not locked and isMovieFolderLocked(path):
+				self.screen.session.open(MessageBox, _("This folder is locked by a parent folder."), type=MessageBox.TYPE_INFO)
+			else:
+				message = _("Unlock the folder '%s'?") if locked else _("Lock the folder '%s' and its subfolders? Movies in it can no longer be deleted, moved, renamed or edited.")
+				self.screen.session.openWithCallback(changeLock, MessageBox, message % basename(path), type=MessageBox.TYPE_YESNO)
+
+	def checkFolderLock(self, path, callback):
+		def findLock():
+			return isMovieFolderLocked(path) or hasLockedMovieFolder(path)
+
+		def lockChecked(result):
+			if self.screen is not None:
+				if result is False:
+					callback()
+				else:
+					message = _("This directory is locked for movie file changes.") if result is True else result.getErrorMessage()
+					self.screen.session.open(MessageBox, message, type=MessageBox.TYPE_INFO if result is True else MessageBox.TYPE_ERROR)
+
+		# Reading a large network folder must not block the GUI.
+		deferToThreadPool(reactor, movieLibrary.getPool(), findLock).addBoth(lockChecked)
 
 	def hiddenFolders(self):
 		def unhideFolder(choice):
@@ -660,7 +704,9 @@ class MovieSelectionActions:
 		items = self.selectedItems()
 		if len(items) == 1:
 			service = items[0][0]
-			if isfile(f"{service.getPath()}.meta"):
+			if isMovieFolderLocked(dirname(service.getPath())):
+				self.screen.session.open(MessageBox, _("This directory is locked for movie file changes."), type=MessageBox.TYPE_INFO)
+			elif isfile(f"{service.getPath()}.meta"):
 				self.screen.session.open(TagEditor, service=service)
 			else:
 				self.screen.session.open(MessageBox, _("Tags can only be edited for recordings with a .meta file."), type=MessageBox.TYPE_INFO)

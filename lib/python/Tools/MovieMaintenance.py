@@ -6,7 +6,7 @@ from time import monotonic, time
 
 from Components.FileList import KNOWN_EXTENSIONS, MOVIE_EXTENSIONS
 from Components.Task import Job, PythonTask
-from Tools.MovieFileOperations import readMovieProgress
+from Tools.MovieFileOperations import MOVIE_LOCK_FILE, isMovieFolderLocked, readMovieProgress
 from Tools.Trashcan import TRASHCAN
 
 
@@ -129,7 +129,7 @@ class MovieCatalogueScan(PythonTask):
 
 	def work(self):
 		for root in sorted(self.job.roots, key=lambda path: (len(path), path)):
-			if isabs(root) and normpath(root) != "/":
+			if isabs(root) and normpath(root) != "/" and not isMovieFolderLocked(root):
 				try:
 					self.walk(normpath(root), 0, bool(MovieStructure.detect(normpath(root))))
 				except FileNotFoundError:
@@ -145,7 +145,7 @@ class MovieCatalogueScan(PythonTask):
 			return 0, 0
 		status = stat(folder)
 		identity = (status.st_dev, status.st_ino)
-		if identity in self.visited or lexists(join(folder, "dir.lock")) or lexists(join(folder, ".noscan")):
+		if identity in self.visited or lexists(join(folder, MOVIE_LOCK_FILE)) or lexists(join(folder, ".noscan")):
 			return 0, 0
 		self.visited.add(identity)
 		count = size = 0
@@ -233,6 +233,8 @@ class MovieMaintenanceScan(PythonTask):
 		root = self.job.root
 		if not isabs(root) or root == "/" or islink(root) or TRASHCAN in root.split("/"):
 			raise ValueError(_("Select a movie folder outside the trashcan."))
+		if isMovieFolderLocked(root):
+			raise ValueError(_("This directory is locked for movie file changes."))
 		self.rootDevice = stat(root).st_dev
 		self.walk(root, 0)
 		self.pos = self.end
@@ -242,7 +244,7 @@ class MovieMaintenanceScan(PythonTask):
 			raise InterruptedError(_("Operation cancelled."))
 		if depth > 64 or self.visited > self.LIMIT:
 			raise ValueError(_("Too many entries. Scan a smaller movie folder."))
-		if lexists(join(folder, "dir.lock")):
+		if lexists(join(folder, MOVIE_LOCK_FILE)):
 			return 0, 0
 		with scandir(folder) as iterator:
 			entries = []
@@ -323,7 +325,7 @@ class MovieOrphanTask(PythonTask):
 			if self.aborted or self.guardError:
 				raise ValueError(self.guardError or _("Operation cancelled."))
 			parent = dirname(path)
-			if realpath(parent) != self.candidate["parent"] or lexists(join(parent, "dir.lock")) or not S_ISREG(lstat(path).st_mode):
+			if realpath(parent) != self.candidate["parent"] or isMovieFolderLocked(parent) or not S_ISREG(lstat(path).st_mode):
 				raise ValueError(_("The movie folder or companion file changed."))
 			if MovieMaintenanceScan.signature(path) != self.candidate["signature"] or not MovieMaintenanceScan.orphanBase(path, set(listdir(parent))):
 				raise ValueError(_("The companion file changed or belongs to a movie again."))

@@ -42,6 +42,7 @@ from Screens.VirtualKeyBoard import VirtualKeyBoard
 from Tools.BoundFunction import boundFunction
 from Tools.CopyFiles import copyFiles, deleteFiles, moveFiles
 from Tools.Directories import SCOPE_HDD, isPluginInstalled, resolveFilename
+from Tools.MovieFileOperations import isMovieFolderLocked
 from Tools.MovieMaintenance import movieMaintenanceState
 from Tools.MoviePlaylist import moviePlayQueue
 from Tools.NumericalTextInput import NumericalTextInput
@@ -1749,12 +1750,19 @@ class MovieSelection(Screen, SelectionEventInfo, InfoBarBase, ProtectedScreen):
 		if msg:
 			self.session.open(MessageBox, msg, type=MessageBox.TYPE_ERROR, timeout=5, windowTitle=self.getTitle())
 
+	def isLocked(self, item):
+		path = normpath(item[0].getPath())
+		locked = isMovieFolderLocked(path if isFolder(item) else split(path)[0])
+		if locked:
+			self.session.open(MessageBox, _("This directory is locked for movie file changes."), type=MessageBox.TYPE_INFO, windowTitle=self.getTitle())
+		return locked
+
 	def do_rename(self):
 		if self.movieActions.selectedItems():
 			self.movieActions.renameMenu()
 			return
 		item = self.getCurrentSelection()
-		if not canMove(item):
+		if not canMove(item) or self.isLocked(item):
 			return
 		self.extension = ""
 		if isFolder(item):
@@ -1791,7 +1799,14 @@ class MovieSelection(Screen, SelectionEventInfo, InfoBarBase, ProtectedScreen):
 			return
 		name = name.strip()
 		item = self.getCurrentSelection()
+		if isFolder(item):
+			self.movieActions.checkFolderLock(normpath(item[0].getPath()), boundFunction(self.renameItem, item, name))
+		else:
+			self.renameItem(item, name)
+
+	def renameItem(self, item, name):
 		if item and item[0]:
+			msg = None
 			try:
 				path = item[0].getPath().rstrip("/")
 				meta = f"{path}.meta"
@@ -1813,7 +1828,6 @@ class MovieSelection(Screen, SelectionEventInfo, InfoBarBase, ProtectedScreen):
 					return
 				pathname, filename = split(path)
 				newpath = join(pathname, name)
-				msg = None
 				print(f"[MovieSelection] Rename '{path}' to '{newpath}'.")
 				rename(path, newpath)
 				movieMaintenanceState.invalidate((path, newpath))
@@ -1849,7 +1863,7 @@ class MovieSelection(Screen, SelectionEventInfo, InfoBarBase, ProtectedScreen):
 			self.movieActions.transfer("move")
 			return
 		item = self.getCurrentSelection()
-		if canMove(item):
+		if canMove(item) and not self.isLocked(item):
 			current = item[0]
 			info = item[1]
 			if info is None:  # Special case.
@@ -1891,8 +1905,14 @@ class MovieSelection(Screen, SelectionEventInfo, InfoBarBase, ProtectedScreen):
 		if not choice:
 			return
 		dest = normpath(choice)
+		item = self.getCurrentSelection()
+		if isFolder(item):
+			self.movieActions.checkFolderLock(normpath(item[0].getPath()), boundFunction(self.moveItem, item, dest))
+		else:
+			self.moveItem(item, dest)
+
+	def moveItem(self, item, dest):
 		try:
-			item = self.getCurrentSelection()
 			current = item[0]
 			if item[1] is None:
 				name = None
@@ -1952,12 +1972,14 @@ class MovieSelection(Screen, SelectionEventInfo, InfoBarBase, ProtectedScreen):
 				self.delete(True)
 
 	def do_delete(self):
-		if not canDelete(self.getCurrentSelection()):
+		item = self.getCurrentSelection()
+		if not canDelete(item):
 			return
 		if self.movieActions.selectedItems():
 			self.movieActions.delete()
 			return
-		self.delete()
+		if isTrashFolder(item[0]) or not self.isLocked(item):
+			self.delete()
 
 	def do_mark(self):
 		self.movieActions.toggleMark()
@@ -2002,13 +2024,7 @@ class MovieSelection(Screen, SelectionEventInfo, InfoBarBase, ProtectedScreen):
 				return
 			else:
 				if args:
-					try:
-						deleteFiles(currentPath, name)
-						self["list"].removeService(current)
-						self.showActionFeedback(f"{_("Deleted")} {name}")
-					except Exception as err:
-						print(f"[MovieSelection] Error: Weird error moving to trashcan!  ({str(err)})")
-						self.session.open(MessageBox, f"{_("Cannot delete file")}\n{str(err)}\n", MessageBox.TYPE_ERROR, windowTitle=self.getTitle())
+					self.movieActions.checkFolderLock(currentPath, boundFunction(self.deleteFolder, current, currentPath, name))
 					return
 				if TRASHCAN in currentPath:
 					preamble = ""
@@ -2047,6 +2063,15 @@ class MovieSelection(Screen, SelectionEventInfo, InfoBarBase, ProtectedScreen):
 				msg = ""
 				areYouSure = (_("Do you really want to permanently remove '%s' from the trashcan?") if TRASHCAN in currentPath else _("Do you really want to delete '%s'?")) % name
 			self.session.openWithCallback(self.deleteConfirmed, MessageBox, f"{msg}{areYouSure}", windowTitle=self.getTitle())
+
+	def deleteFolder(self, service, path, name):
+		try:
+			deleteFiles(path, name)
+			self["list"].removeService(service)
+			self.showActionFeedback(f"{_("Deleted")} {name}")
+		except Exception as err:
+			print(f"[MovieSelection] Error: Unable to delete '{path}'!  ({str(err)})")
+			self.session.open(MessageBox, f"{_("Cannot delete file")}\n{str(err)}\n", MessageBox.TYPE_ERROR, windowTitle=self.getTitle())
 
 	def deleteConfirmed(self, confirmed):
 		if not confirmed:

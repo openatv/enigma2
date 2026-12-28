@@ -151,7 +151,7 @@ known sidecars, local artwork, language-qualified subtitles and AML sidecars.
 Unknown unrelated files are left alone. Existing destinations are never replaced.
 Symlinks, ambiguous shared companion files, active recording/playback and recently
 written movies are rejected for mutation. A `dir.lock` blocks changes in that
-directory. Bytes are copied in one-MiB chunks with progress and cancellation.
+directory and all its subdirectories, except for the trashcan. Bytes are copied in one-MiB chunks with progress and cancellation.
 Source removal only starts after all destination files are complete.
 
 The job records an intent before mutation in `/etc/enigma2/moviechanges.json`.
