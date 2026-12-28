@@ -1638,15 +1638,18 @@ void eDVBServicePlay::updateEpgCacheNowNext()
 		if (!current || !ptr || current->getEventId() != ptr->getEventId())
 		{
 			update = true;
-			m_event_handler.inject(ptr, 0);
+			m_event_handler.inject(ptr, 0, false);
 			time_t next_time = ptr->getBeginTime() + ptr->getDuration();
 			if (eEPGCache::getInstance()->lookupEventTime(ref, next_time, ptr) >= 0)
 			{
 				next = ptr;
-				m_event_handler.inject(ptr, 1);
+				m_event_handler.inject(ptr, 1, false);
 			}
 		}
 	}
+
+	if (update)
+		gotNewEvent(0); // One notification for now and next together.
 
 	int refreshtime = 60;
 	if (!next)
@@ -1660,7 +1663,6 @@ void eDVBServicePlay::updateEpgCacheNowNext()
 		if (refreshtime <= 0 || refreshtime > 60) refreshtime = 60;
 	}
 	m_nownext_timer->startLongTimer(refreshtime);
-	if (update) m_event((iPlayableService*)this, evUpdatedEventInfo);
 }
 
 void eDVBServicePlay::dvbiSignalLost()
@@ -2236,7 +2238,7 @@ RESULT eDVBServicePlay::start()
 		if (!event->parseFrom(filename, (service.getTransportStreamID().get()<<16)|service.getOriginalNetworkID().get(), service.getServiceID().get()))
 		{
 			ePtr<eServiceEvent> empty;
-			m_event_handler.inject(event, 0);
+			m_event_handler.inject(event, 0, false);
 			m_event_handler.inject(empty, 1);
 		}
 		m_event(this, evStart);
