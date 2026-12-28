@@ -334,16 +334,11 @@ public:
 	int releaseStreamUser() { return --m_stream_users; }
 	int getStreamUsers() { return m_stream_users; }
 	const std::string& getStreamUrl() { return m_stream_url; }
-	/* some drivers deliver the PAT only once per demux, so further users get its result from here */
-	void setStreamProgram(int pmtPid, const eServiceID& serviceId) {
-		m_stream_pmt_pid = pmtPid;
-		m_stream_service_id = serviceId;
-	}
-	bool getStreamProgram(int& pmtPid, eServiceID& serviceId) {
-		pmtPid = m_stream_pmt_pid;
-		serviceId = m_stream_service_id;
-		return m_stream_pmt_pid != -1;
-	}
+	/* some drivers deliver the PAT only once per demux, so further users get its programs (service ID, PMT PID) from here */
+	typedef std::vector<std::pair<int, int>> streamPrograms;
+	void setStreamPrograms(const streamPrograms& programs);
+	const streamPrograms& getStreamPrograms() { return m_stream_programs; }
+	RESULT connectStreamPrograms(const sigc::slot<void()>& programsKnown, ePtr<eConnection>& connection);
 
 	RESULT requestTsidOnid();
 	int reserveDemux();
@@ -377,8 +372,8 @@ private:
 #endif
 	std::string m_stream_url;
 	int m_stream_users;
-	int m_stream_pmt_pid = -1;
-	eServiceID m_stream_service_id;
+	streamPrograms m_stream_programs;
+	sigc::signal<void()> m_streamProgramsKnown;
 	eSingleLock m_tstools_lock;
 	eDVBTSTools m_tstools;
 

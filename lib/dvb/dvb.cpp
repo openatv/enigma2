@@ -1670,7 +1670,10 @@ RESULT eDVBResourceManager::allocateRawChannel(eUsePtr<iDVBChannel> &channel, in
 
 eDVBChannel* eDVBResourceManager::findStreamChannel(const std::string& url) {
 	for (std::list<eDVBChannel*>::iterator i(m_stream_channels.begin()); i != m_stream_channels.end(); ++i) {
-		if ((*i)->getStreamUsers() > 0 && (*i)->getStreamUrl() == url)
+		int state = iDVBChannel::state_idle;
+		(*i)->getState(state);
+		/* a failed connection is not shared, the new user opens its own */
+		if ((*i)->getStreamUsers() > 0 && state != iDVBChannel::state_failed && (*i)->getStreamUrl() == url)
 			return *i;
 	}
 	return NULL;
@@ -2927,6 +2930,16 @@ RESULT eDVBChannel::playFile(const char *file)
 void eDVBChannel::setStreamUrl(const std::string& url) {
 	m_stream_url = url;
 	m_mgr->m_stream_channels.push_back(this);
+}
+
+void eDVBChannel::setStreamPrograms(const streamPrograms& programs) {
+	m_stream_programs = programs;
+	m_streamProgramsKnown();
+}
+
+RESULT eDVBChannel::connectStreamPrograms(const sigc::slot<void()>& programsKnown, ePtr<eConnection>& connection) {
+	connection = new eConnection((iDVBChannel*)this, m_streamProgramsKnown.connect(programsKnown));
+	return 0;
 }
 
 RESULT eDVBChannel::playSource(ePtr<iTsSource> &source, const char *streaminfo_file)

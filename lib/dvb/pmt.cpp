@@ -43,6 +43,7 @@ eDVBServicePMTHandler::eDVBServicePMTHandler()
 {
 	m_use_decode_demux = 0;
 	m_stream_channel = NULL;
+	m_stream_wait_pat = false;
 	m_pmt_pid = -1;
 	m_dsmcc_pid = -1;
 	m_service_type = livetv;
@@ -306,8 +307,18 @@ void eDVBServicePMTHandler::PATready(int)
 	if(eDVBServicePMTHandler::m_debug)
 		eDebug("[eDVBServicePMTHandler] PATready");
 	ePtr<eTable<ProgramAssociationSection> > ptr;
+	ePtr<eDVBChannel> streamChannel;
+	eDVBChannel::streamPrograms programs;
 	if (!m_PAT.getCurrent(ptr))
 	{
+		if (m_stream_channel) {
+			/* the other users of this stream may not get the PAT themselves */
+			m_stream_wait_pat = false;
+			streamChannel = m_stream_channel;
+			for (const auto& section : ptr->getSections())
+				for (const auto& program : *section->getPrograms())
+					programs.push_back(std::make_pair(program->getProgramNumber(), program->getProgramMapPid()));
+		}
 		int service_id_single = -1;
 		int pmtpid_single = -1;
 		int pmtpid = -1;
@@ -350,13 +361,63 @@ void eDVBServicePMTHandler::PATready(int)
 			if(eDVBServicePMTHandler::m_debug)
 				eDebug("[eDVBServicePMTHandler] use pmtpid %04x for service_id %04x", pmtpid, m_reference.getServiceID().get());
 			m_no_pat_entry_delay->stop();
-			if (m_stream_channel)
-				m_stream_channel->setStreamProgram(pmtpid, m_reference.getServiceID());
 			if (m_PMT.begin(eApp, eDVBPMTSpec(pmtpid, m_reference.getServiceID().get()), m_demux))
 				serviceEvent(eventNoPMT);
 		}
 	} else
 		serviceEvent(eventNoPAT);
+	/* told last and without using this handler any more: the events above may have freed it */
+	if (streamChannel)
+		streamChannel->setStreamPrograms(programs);
+}
+
+/* become a user of a stream channel that can be shared, or stop being one */
+void eDVBServicePMTHandler::useStreamChannel(eDVBChannel* channel) {
+	if (m_stream_channel == channel)
+		return;
+	if (m_stream_channel) {
+		m_stream_channel->releaseStreamUser();
+		m_streamPrograms_connection = 0;
+	}
+	m_stream_channel = channel;
+	m_stream_wait_pat = false;
+	/* the connection also keeps the channel alive as long as we point to it */
+	if (channel) {
+		channel->addStreamUser();
+		channel->connectStreamPrograms(sigc::mem_fun(*this, &eDVBServicePMTHandler::streamProgramsKnown), m_streamPrograms_connection);
+	}
+}
+
+/* take the PMT PID of our service from the PAT that another user of the stream has read, by the rules of PATready() */
+bool eDVBServicePMTHandler::useStreamProgram() {
+	const eDVBChannel::streamPrograms& programs = m_stream_channel->getStreamPrograms();
+	const std::pair<int, int>* found = nullptr;
+	for (const auto& program : programs) {
+		if (eServiceID(program.first) == m_reference.getServiceID()) {
+			found = &program;
+			break;
+		}
+	}
+	if (!found && programs.size() == 1)
+		found = &programs.front();
+	if (!found)
+		return false;
+	m_reference.setServiceID(eServiceID(found->first));
+	m_pmt_pid = found->second;
+	return true;
+}
+
+void eDVBServicePMTHandler::streamProgramsKnown() {
+	/* our own PAT reader goes on when the PAT has no entry for our service, to report that as usual */
+	if (!m_stream_wait_pat || !useStreamProgram())
+		return;
+	m_stream_wait_pat = false;
+	if (!m_demux)
+		return; /* not started yet, channelStateChanged() will begin with the PMT */
+	m_no_pat_entry_delay->stop();
+	m_PAT.stop();
+	if (m_PMT.begin(eApp, eDVBPMTSpec(m_pmt_pid, m_reference.getServiceID().get()), m_demux))
+		serviceEvent(eventNoPMT);
 }
 
 static void eraseHbbTVApplications(HbbTVApplicationInfoList  *applications)
@@ -1223,6 +1284,7 @@ int eDVBServicePMTHandler::tuneExt(eServiceReferenceDVB &ref, ePtr<iTsSource> &s
 	eDVBChannel* shared = NULL;
 	m_reference = ref;
 	m_reference.name = ""; // clear name, we don't need it
+	m_pmt_pid = -1; // not the one of an earlier use of this handler
 
 	/*
 		* We need to m_use decode demux only when we are descrambling (demuxers > ca demuxers)
@@ -1291,14 +1353,8 @@ int eDVBServicePMTHandler::tuneExt(eServiceReferenceDVB &ref, ePtr<iTsSource> &s
 		if (m_service_type == streamclient && !source && !descramble)
 			shared = m_resourceManager->findStreamChannel(ref.path);
 		if (shared) {
-			eDebug("[eDVBServicePMTHandler] share the running stream %s", ref.path.c_str());
+			eDebug("[eDVBServicePMTHandler] share the running stream with %d other user(s)", shared->getStreamUsers());
 			m_pvr_channel = shared;
-			int pmtPid;
-			eServiceID serviceId;
-			if (shared->getStreamProgram(pmtPid, serviceId)) {
-				m_pmt_pid = pmtPid;
-				m_reference.setServiceID(serviceId);
-			}
 		} else
 			res = m_resourceManager->allocatePVRChannel(chid, m_pvr_channel);
 		if (res)
@@ -1324,6 +1380,12 @@ int eDVBServicePMTHandler::tuneExt(eServiceReferenceDVB &ref, ePtr<iTsSource> &s
 
 	if (!simulate)
 	{
+		/* a further user of a running stream registers before any event is delivered: an event handler may free() us at once.
+		   this also drops our use of a previous stream when we are tuned again without free() */
+		useStreamChannel(shared);
+		if (shared)
+			m_stream_wait_pat = !useStreamProgram();
+
 		if (m_channel)
 		{
 			m_channel->connectStateChange(
@@ -1362,28 +1424,17 @@ int eDVBServicePMTHandler::tuneExt(eServiceReferenceDVB &ref, ePtr<iTsSource> &s
 			return res;
 		}
 
-		/* tuned again without free(): drop our use of the previous stream, unless we share the same one again */
-		if (m_stream_channel && m_stream_channel != shared) {
-			m_stream_channel->releaseStreamUser();
-			m_stream_channel = NULL;
-		}
-
-		if (shared) {
-			/* the stream is already being pushed into the demux, which channelStateChanged() above has taken */
-			if (!m_stream_channel) {
-				m_stream_channel = shared;
-				m_stream_channel->addStreamUser();
-			}
-		} else if (m_pvr_channel) {
+		/* a shared stream is already being pushed into the demux, which channelStateChanged() above has taken */
+		if (!shared && m_pvr_channel) {
 			m_pvr_channel->setCueSheet(cue);
 
 			if (m_pvr_channel->getDemux(m_pvr_demux_tmp, (!m_use_decode_demux) ? 0 : iDVBChannel::capDecode))
 				eDebug("[eDVBServicePMTHandler] Allocating %s-decoding a demux for PVR channel failed.", m_use_decode_demux ? "" : "non-");
 			else if (source) {
 				if (!m_pvr_channel->playSource(source, streaminfo_file) && m_service_type == streamclient && !descramble) {
-					m_stream_channel = static_cast<eDVBChannel*>((iDVBPVRChannel*)m_pvr_channel);
+					useStreamChannel(static_cast<eDVBChannel*>((iDVBPVRChannel*)m_pvr_channel));
 					m_stream_channel->setStreamUrl(ref.path);
-					m_stream_channel->addStreamUser();
+					m_stream_wait_pat = m_pmt_pid == -1;
 				}
 			} else
 				m_pvr_channel->playFile(ref.path.c_str());
@@ -1444,6 +1495,8 @@ void eDVBServicePMTHandler::free()
 		}
 	}
 	m_stream_channel = NULL;
+	m_streamPrograms_connection = 0;
+	m_stream_wait_pat = false;
 
 	m_OC.stop();
 	m_AIT.stop();

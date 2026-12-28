@@ -84,6 +84,11 @@ class eDVBServicePMTHandler: public eDVBPMTParser
 	eUsePtr<iDVBPVRChannel> m_pvr_channel;
 	/* set when this handler is a user of a shareable stream channel */
 	eDVBChannel* m_stream_channel;
+	ePtr<eConnection> m_streamPrograms_connection;
+	bool m_stream_wait_pat;
+	void useStreamChannel(eDVBChannel* channel);
+	bool useStreamProgram();
+	void streamProgramsKnown();
 	ePtr<eDVBResourceManager> m_resourceManager;
 	ePtr<iDVBDemux> m_demux, m_pvr_demux_tmp;
 
