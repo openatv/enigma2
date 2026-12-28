@@ -8,8 +8,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: OpenATV Enigma2\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-21 11:43+0000\n"
-"PO-Revision-Date: 2026-12-24 08:00+0000\n"
+"POT-Creation-Date: 2026-12-25 18:39+0000\n"
+"PO-Revision-Date: 2026-12-28 16:07+0000\n"
 "Last-Translator: Mark Stone <mstone@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Chinese (Simplified Han script) <https://hosted.weblate.org/projects/openatv/enigma2-7-0-po/zh_Hans/>\n"
 "Language: zh_CN\n"
@@ -1166,16 +1166,16 @@ msgstr ""
 "是否立即切换？\n"
 
 msgid "AAC downmix"
-msgstr "AAC 缩混"
+msgstr "AAC 下混"
 
 msgid "AAC plus downmix"
-msgstr "AAC+缩混"
+msgstr "AAC+ 下混"
 
 msgid "AAC transcoding"
 msgstr "AAC 转码"
 
 msgid "AC3 downmix"
-msgstr "AC3 音轨缩混"
+msgstr "AC3 下混"
 
 msgid "AC3 plus transcoding"
 msgstr "AC3 + 转码"
@@ -1428,6 +1428,9 @@ msgstr "添加频道到频道分组"
 
 msgid "Add Service To Favorites"
 msgstr "添加频道到收藏夹"
+
+msgid "Add Sub-Bouquet"
+msgstr "添加子频道分组"
 
 msgid "Add Timer"
 msgstr "添加定时器"
@@ -1842,27 +1845,11 @@ msgstr "允许使用电视遥控器控制接收机。"
 msgid "Allows you to adjust how long the resolution information is displayed on screen."
 msgstr "允许您调整屏幕上显示分辨率信息的时间量。"
 
-msgid "When enabled, GStreamer debug log files will be created. GStreamer log files contain detailed information documenting most of the GStreamer actions and functions. These logs can assist the developers to find and fix issues in GStreamer."
-msgstr "允许您启用 GStreamer 调试日志。 它们包含 GStreamer 系统所做的一切非常详细的信息。"
-
-msgid "When enabled, GStreamer pipeline graph files will be created for software decoded media files. These are '.dot' files that describe the topology of the media playback pipeline, along with the capabilities negotiated in each link."
-msgstr "允许您启用 GStreamer 管道图。 这些是描述管道拓扑的 .dot 文件，以及每个链接中协商的上限。"
-
-msgid "When enabled, log files will be created. Log files contain detailed information documenting most of the system actions and functions. These logs can assist the developers to find and fix issues in the system."
-msgstr "允许您启用调试日志。它们包含系统所做的一切非常详细的的信息。"
-
 msgid "Allows you to enable/disable displaying icons on the front panel."
 msgstr "允许您在前端面板上启用/禁用图标显示。"
 
 msgid "Allows you to hide the extensions of known file types."
 msgstr "允许您隐藏已知文件类型的扩展名。"
-
-#, fuzzy
-msgid "Select the maximum size of any single log file. Larger files are trimmed regularly by removing the oldest entries."
-msgstr "允许您设置调试日志最大尺寸 （MB） 。当容量达到时，将创建一个新的文件。"
-
-msgid "When enabled, show the Log Manager option in the Extensions screen."
-msgstr "允许您在扩展菜单屏幕中显示/隐藏日志管理器（蓝键）。"
 
 msgid "Allows you to show/hide OScam/CCcam in the Extension Menu screen (BLUE button)."
 msgstr "允许您在扩展菜单屏幕中显示/隐藏 OScam/CCcam（蓝键）。"
@@ -1953,9 +1940,6 @@ msgstr "美式足球"
 
 msgid "Amharic"
 msgstr "阿姆哈拉语"
-
-msgid "Amlogic"
-msgstr "晶晨"
 
 msgid "Amlogic remote"
 msgstr "晶晨遥控器"
@@ -2098,6 +2082,9 @@ msgstr "确定要删除所有有线电视频道？"
 
 msgid "Are you sure to remove all terrestrial services?"
 msgstr "确定要删除所有地面波频道？"
+
+msgid "Are you sure to remove this bouquet and all its sub-bouquets?"
+msgstr "确定要移除此频道分组及其所有子频道分组吗？"
 
 msgid "Are you sure to remove this entry?"
 msgstr "确定要移除该条目？"
@@ -2977,9 +2964,6 @@ msgstr "广播系统"
 msgid "Broadcasting/Press"
 msgstr "广播/新闻"
 
-msgid "Broadcom"
-msgstr "博通"
-
 msgid "Broadcom default"
 msgstr "博通默认"
 
@@ -3430,11 +3414,11 @@ msgstr "取消任何更改的设置并退出所有菜单"
 msgid "Cancel any changed tags and exit"
 msgstr "取消任何更改的标签并退出"
 
-msgid "Cancel any changes to the active locale/language and exit all menus"
-msgstr "取消对活动区域设置/语言的任何更改并退出所有菜单"
-
 msgid "Cancel any changes to the active locale/language and exit"
 msgstr "取消对活动区域设置/语言的任何更改并退出"
+
+msgid "Cancel any changes to the active locale/language and exit all menus"
+msgstr "取消对活动区域设置/语言的任何更改并退出所有菜单"
 
 msgid "Cancel any text changes and exit"
 msgstr "取消任何文本更改并退出"
@@ -3907,10 +3891,6 @@ msgstr "选择列表排序操作"
 msgid "Choice List Selection Actions"
 msgstr "选择列表选择操作"
 
-#, python-format
-msgid "Choose where to put \"%s\""
-msgstr "选择放置“%s”的位置"
-
 msgid "Choose Tuner"
 msgstr "选择调谐器"
 
@@ -3982,6 +3962,10 @@ msgstr "选择画中画激活时按钮“0”要执行的操作。"
 
 msgid "Choose where to mount your devices to:"
 msgstr "选择挂载设备到："
+
+#, python-format
+msgid "Choose where to put \"%s\""
+msgstr "选择放置“%s”的位置"
 
 msgid "Choose which level of menu/setting's to display. 'Expert'-level shows all items."
 msgstr "选择要显示的 菜单/设置 级别。'专家'级别显示所有项目。"
@@ -4994,9 +4978,6 @@ msgstr "复制这 %d 个目录/文件？"
 msgid "Copying files"
 msgstr "正在复制文件"
 
-msgid "When enabled, core dump files will be created. Core dumps are helpful for developers in case of a FATAL SIGNAL crash in the C++ code. Core dump files can be large so adjust the log space quota and select an appropriate log file location."
-msgstr "在 C++ 代码中发生致命信号崩溃时，核心转储对开发人员很有帮助。 典型的核心转储大小为 110 MB，因此请调整使用的最大空间并选择适当的位置。"
-
 msgid "Cornish"
 msgstr "康沃尔语"
 
@@ -5084,9 +5065,6 @@ msgstr "崩溃处理"
 
 msgid "Crash Logs"
 msgstr "出错日志"
-
-msgid "Crash at skin error for debug reasons"
-msgstr "由于调试原因导致皮肤错误崩溃"
 
 msgid "Create"
 msgstr "创建"
@@ -5567,10 +5545,10 @@ msgid "DTS Digital Surround (DTS Core)"
 msgstr "DTS 数字环绕声（DTS Core）"
 
 msgid "DTS HD downmix"
-msgstr "DTS HD 音轨缩混"
+msgstr "DTS HD 下混"
 
 msgid "DTS downmix"
-msgstr "DTS 音轨缩混"
+msgstr "DTS 下混"
 
 msgid "DTS/DTS-HD HR/DTS-HD MA/DTS:X"
 msgstr "DTS/DTS-HD HR/DTS-HD MA/DTS:X"
@@ -5774,14 +5752,14 @@ msgstr "深度待机"
 msgid "Default"
 msgstr "默认"
 
-msgid "Default (keymap.xml)"
-msgstr "默认（keymap.xml）"
-
 msgid "Default 'After event' *"
 msgstr "默认 '事件后'*"
 
 msgid "Default 'Timer type' *"
 msgstr "默认 '定时器类型' *"
+
+msgid "Default (keymap.xml)"
+msgstr "默认（keymap.xml）"
 
 msgid "Default Astra (13e-19e)"
 msgstr "默认 Astra (13e-19e)"
@@ -6232,9 +6210,6 @@ msgstr "DVB-T 备用远程接收机的目的地"
 msgid "Destination of fallback remote receiver."
 msgstr "备用远程接收机的目标地址。"
 
-msgid "Select the level of detail to be added to the GStreamer log files."
-msgstr "GStreamer 日志的详细信息。"
-
 msgid "Details"
 msgstr "详情"
 
@@ -6423,7 +6398,7 @@ msgid "Disable background scanning"
 msgstr "禁止后台扫描"
 
 msgid "Disable digital downmix"
-msgstr "禁用数字缩混"
+msgstr "禁用数字下混"
 
 msgid "Disable intro screen"
 msgstr "禁用屏幕介绍"
@@ -6789,7 +6764,7 @@ msgid "Documentary"
 msgstr "纪录片"
 
 msgid "Dolby Digital downmix is now"
-msgstr "当前为杜比数码缩混"
+msgstr "当前为杜比数码下混"
 
 msgid "Dolby TrueHD"
 msgstr "杜比 TrueHD"
@@ -6895,7 +6870,7 @@ msgid "Downloading plugin information. Please wait..."
 msgstr "正在下载插件信息。请稍候..."
 
 msgid "Downmix"
-msgstr "缩混"
+msgstr "下混"
 
 msgid "Drama"
 msgstr "戏剧"
@@ -7397,7 +7372,7 @@ msgid "Enable debug log"
 msgstr "启用调试日志"
 
 msgid "Enable digital downmix"
-msgstr "启用数字缩混"
+msgstr "启用数字下混"
 
 msgid "Enable dmxcsa"
 msgstr "启用 dmxcsa"
@@ -7455,66 +7430,6 @@ msgstr "启用图文电视缓存"
 
 msgid "Enable the advanced HDMI-CEC setting options."
 msgstr "启用高级 HDMI-CEC 设置选项。"
-
-msgid "When enabled, MultiBoot information detected during system boot will be added to the debug log file."
-msgstr "启用此选项可将系统启动期间检测到的多系统启动信息添加到调试日志文件中。"
-
-msgid "When enabled, action map data will be added to the debug log file."
-msgstr "启用此选项可将操作映射/远程控制映射数据添加到调试日志文件。"
-
-msgid "When enabled, bouquet database information will be added to the debug log file."
-msgstr "启用此选项，可将频道分组数据库信息添加到调试日志文件中。"
-
-msgid "When enabled, detailed DAB+ receiver, packet, MOT and SPI information will be added to the debug log file."
-msgstr "启用此选项可将详细的DAB+接收器、数据包、MOT和SPI信息添加到调试日志文件中。"
-
-msgid "When enabled, extra DVB details will be added to the debug log file."
-msgstr "启用此选项可将额外的 DVB 详细信息添加到调试日志文件中。"
-
-msgid "When enabled, extra DVB scan data will be added to the debug log file."
-msgstr "启用此选项可将额外的 DVB 扫描数据添加到调试日志文件。"
-
-msgid "When enabled, extra DVB time sync data will be added to the debug log file."
-msgstr "启用此选项可将额外的 DVB 时间同步数据添加到调试日志文件。"
-
-msgid "When enabled, extra EPG data will be added to the debug log file."
-msgstr "启用此选项可将额外的 EPG 数据添加到调试日志文件。"
-
-msgid "When enabled, extra teletext details will be added to the debug log file."
-msgstr "启用此选项可将额外的图文电视详细信息添加到调试日志文件中。"
-
-msgid "When enabled, international language and country information detected during system boot will be added to the debug log file."
-msgstr "启用此选项可将系统引导期间检测到的国际语言和国家/地区负载信息添加到调试日志文件。"
-
-msgid "When enabled, available keyboard key map file details will be added to the debug log file."
-msgstr "启用此选项可将键盘键映射数据添加到调试日志文件中。"
-
-msgid "When enabled, network information will be added to the debug log file."
-msgstr "启用此选项可将网络信息添加到调试日志文件中。"
-
-msgid "When enabled, opkg package manager output data will be added to the debug log file."
-msgstr "启用此选项可将 opkg 输出数据添加到调试日志文件。"
-
-msgid "When enabled, remote control definition and mapping data will be added to the debug log file."
-msgstr "启用此选项可将远程控制数据添加到调试日志文件中。"
-
-msgid "When enabled, screen names and resolution data will be added to the debug log file."
-msgstr "启用此选项可将屏幕名称和分辨率数据添加到调试日志文件中。"
-
-msgid "When enabled, seek/time shift debugging data will be added to the debug log file."
-msgstr "启用此选项，可将跳转/时移调试数据添加到调试日志文件中。"
-
-msgid "When enabled, storage device information detected during system boot and hot plug events will be added to the debug log file."
-msgstr "启用此选项，可将系统启动期间检测到的存储设备信息以及热插拔事件添加到调试日志文件中。"
-
-msgid "When enabled, text encoding information will be added to the debug log file."
-msgstr "启用此选项可将文本编码信息添加到调试日志文件中。"
-
-msgid "When enabled, timer debugging data will be added to the debug log file."
-msgstr "启用此选项可将定时器调试数据添加到调试日志文件。"
-
-msgid "When enabled, SEC/DiSEqC debug data will be added to the debug log file."
-msgstr "启用此选项可将详细的SEC/DiSEqC调试数据添加到调试日志文件中。"
 
 msgid "Enable this option to show all the available Information screens in the Information menu item list."
 msgstr "启用此选项可显示信息菜单项列表中所有可用的信息屏幕。"
@@ -9747,9 +9662,6 @@ msgstr "赫雷罗语"
 msgid "Hexadecimal"
 msgstr "十六进制"
 
-msgid "HiSilicon"
-msgstr "海思"
-
 msgid "HiSilicon specific information"
 msgstr "海思特有信息"
 
@@ -10139,12 +10051,6 @@ msgstr "空闲时间："
 msgid "Ido"
 msgstr "消失了"
 
-msgid "Select the number of crashes for which a recovery will be attempted before a GUI restart is forced. If 'Never' is selected a GUI restart will be forced after 100 crashes."
-msgstr "如为 '从不'，将在100次崩溃后强行重启。"
-
-msgid "Select the number of Python crashes that will show the crash screen and write a crash log. Later crashes are hidden until the restart limit has been reached. If 'Never' is selected the first crash will still be logged."
-msgstr "如为 '从不'，将写入崩溃日志，尽管是第一次崩溃。"
-
 msgid "If EPG available"
 msgstr "如果 EPG 可用"
 
@@ -10171,9 +10077,6 @@ msgstr "如果启用，则使用时间窗口检测定时器从深度待机中唤
 
 msgid "If enabled, the new GStreamer playback engine will be used."
 msgstr "如果启用，将使用新的 GStreamer 播放引擎。"
-
-msgid "When the sum of the log file sizes exceeds the selected quota the oldest log files will be deleted until the quota limit is restored."
-msgstr "当所有日志达到最大空间时，最旧的将被删除。"
 
 msgid "If the Deep Standby workaround is enabled wait until the system time is synchronized. Depending on the requirement the device wake up will continuing after a maximum of 2 minutes."
 msgstr "如果启用了深度待机解决方案，请等待系统时间同步。根据需要，设备将在最多2分钟后继续唤醒。"
@@ -11327,9 +11230,6 @@ msgstr "将DAB+ USB扫描限制在'dab.xml'文件中为此区域定义的频率�
 msgid "Limit character set for recording filenames"
 msgstr "限制录制文件名称的字符集"
 
-msgid "Log file size limit"
-msgstr "限制调试日志大小"
-
 msgid "Limit east"
 msgstr "东极限位置"
 
@@ -11547,16 +11447,28 @@ msgstr "日志 %d/%d"
 msgid "Log Manager"
 msgstr "日志管理器"
 
-msgid "Log Retention And Access"
-msgstr "日志保留及访问"
-
 #, python-format
 msgid "Log file '%s' deleted."
 msgstr "日志文件“%s”已删除。"
 
+msgid "Log file location"
+msgstr "日志位置"
+
+msgid "Log file quota"
+msgstr "使用的最大空间"
+
+msgid "Log file retention"
+msgstr "最长天数"
+
+msgid "Log file size limit"
+msgstr "限制调试日志大小"
+
 #, python-format
 msgid "Log file: '%s'  (%s)"
 msgstr "日志文件： '%s'  (%s)"
+
+msgid "Log files older than the retention period will be deleted."
+msgstr "比指定的天数早的日志将被删除。"
 
 msgid "Log python stack trace on spinner"
 msgstr "在微调器上记录python堆栈跟踪"
@@ -11581,12 +11493,6 @@ msgstr "Logo"
 
 msgid "Logs Settings"
 msgstr "日志设置"
-
-msgid "Log file location"
-msgstr "日志位置"
-
-msgid "Log files older than the retention period will be deleted."
-msgstr "比指定的天数早的日志将被删除。"
 
 msgid "Long <</>>"
 msgstr "长按 << / >>"
@@ -11923,14 +11829,8 @@ msgstr "CPU 最高频率"
 msgid "Maximum minutes to jump %d!"
 msgstr "跳转 %d 的最大分钟数！"
 
-msgid "Log file retention"
-msgstr "最长天数"
-
 msgid "Maximum number of days in EPG"
 msgstr "EPG 最大天数"
-
-msgid "Log file quota"
-msgstr "使用的最大空间"
 
 msgid "Mayotte"
 msgstr "马约特岛"
@@ -12322,6 +12222,9 @@ msgstr "移动画中画"
 msgid "Move PiP to main picture"
 msgstr "移动画中画至主画面"
 
+msgid "Move To Bouquet"
+msgstr "移至频道分组"
+
 msgid "Move Up"
 msgstr "上移"
 
@@ -12694,6 +12597,9 @@ msgstr "正在移动文件"
 
 msgid "Moving rotor and tuning DAB+ satellite feed..."
 msgstr "正在转动马达并调谐DAB+卫星传送源..."
+
+msgid "Moving the bouquet failed!"
+msgstr "移动频道分组失败！"
 
 msgid "Moving to position"
 msgstr "移动到位置"
@@ -13262,15 +13168,6 @@ msgstr "无可用互联网连接！"
 msgid "No Name"
 msgstr "无名"
 
-msgid ""
-"No settings loaded!\n"
-"\n"
-"Please install a settings list first."
-msgstr ""
-"没有加载的设置!\n"
-"\n"
-"请先安装设置列表。"
-
 msgid "No TS recorder available"
 msgstr "没有可用的 TS 记录器"
 
@@ -13415,6 +13312,15 @@ msgstr "没有频道"
 
 msgid "No services/providers selected"
 msgstr "没有选择 频道/供应商"
+
+msgid ""
+"No settings loaded!\n"
+"\n"
+"Please install a settings list first."
+msgstr ""
+"没有加载的设置!\n"
+"\n"
+"请先安装设置列表。"
 
 msgid "No shares found."
 msgstr "没有发现共享。"
@@ -13714,6 +13620,9 @@ msgstr "IP 地址数"
 msgid "Number of Slots"
 msgstr "插槽数量"
 
+msgid "Number of crashes to show and log"
+msgstr "在屏幕上显示崩溃信息并写入崩溃日志 x 次"
+
 msgid "Number of digits in service number"
 msgstr "频道编号位数"
 
@@ -13937,9 +13846,6 @@ msgstr "只在待机"
 
 msgid "Only include recordings made during this period."
 msgstr "仅包含此期间内制作的录制内容。"
-
-msgid "Select the GStreamer categories to be logged."
-msgstr "仅记录 GStreamer 类别的调试信息。 * 表示所有类别。"
 
 msgid "Only move the dish quickly after this hour."
 msgstr "在这小时之后仅快速移动天线。"
@@ -14977,6 +14883,9 @@ msgstr "请输入新目录的名称："
 
 msgid "Please enter a name for the new marker"
 msgstr "请输入新标记的名称"
+
+msgid "Please enter a name for the new sub-bouquet"
+msgstr "请输入新的子频道分组名称"
 
 msgid "Please enter a new filename, the extension may not be changed:"
 msgstr "请输入新的文件名，扩展名可能不会更改："
@@ -16675,6 +16584,12 @@ msgstr "正在移除服务"
 msgid "Removing partition table"
 msgstr "正在移除分区表"
 
+msgid "Removing the bouquet failed!"
+msgstr "删除频道分组失败！"
+
+msgid "Removing the bouquet files failed!"
+msgstr "删除频道分组文件失败！"
+
 msgid "Rename"
 msgstr "重命名"
 
@@ -17561,6 +17476,9 @@ msgstr "脚本消息中保存的行"
 msgid "Saving EPG Cache..."
 msgstr "正在保存 EPG 缓存..."
 
+msgid "Saving the bouquet failed!"
+msgstr "保存频道分组失败！"
+
 msgid "Saving time shift files"
 msgstr "正在保存时移文件"
 
@@ -17880,9 +17798,6 @@ msgstr "选择“启用”以启动 CI+ 助手。"
 
 msgid "Select 'Enabled' if this tuner has a signal cable connected, otherwise select 'Nothing connected'."
 msgstr "如果此调谐器已连接信号电缆，请选择“已启用”，否则选择“未连接”。"
-
-msgid "Select 'No' to only write a log message to the debug log file."
-msgstr "选择“否”仅将日志消息写入调试日志文件。"
 
 msgid "Select 'Polarization' if using a 'Universal' LNB, otherwise consult your LNB specifications."
 msgstr "如果使用“通用”高频头，请选择“极化”，否则请查看高频头规格。"
@@ -18598,6 +18513,9 @@ msgstr "为 12 小时制时钟选择上午 / 下午标识。24 小时制时钟�
 msgid "Select the DNS server(s) that will be used to lookup hostnames to resolve IP addresses."
 msgstr "选择默认 DNS 设置的来源。"
 
+msgid "Select the GStreamer categories to be logged."
+msgstr "仅记录 GStreamer 类别的调试信息。 * 表示所有类别。"
+
 msgid "Select the HDMI colorimetry to be used while HDR content is shown. This option is only used if 'HDMI colorimetry' is set to 'Auto'."
 msgstr "选择显示 HDR 内容时使用的 HDMI 色度。仅当“HDMI 色度”设为“自动”时，此选项才会生效。"
 
@@ -18887,6 +18805,9 @@ msgstr "从皮肤提供的选项中选择频道列表内信息的布局，显示
 msgid "Select the layout of the installed plugins in the Plugin Browser screen. NOTE: The change is not immediate but will be seen when Plugin Browser is restarted!"
 msgstr "在插件浏览器屏幕中选择已安装插件的布局。注意：更改不是立即的，但会在插件浏览器重新启动时看到！"
 
+msgid "Select the level of detail to be added to the GStreamer log files."
+msgstr "GStreamer 日志的详细信息。"
+
 msgid "Select the list of LCN rules to be applied to the scan."
 msgstr "选择要应用于扫描的 LCN 规则列表。"
 
@@ -18907,6 +18828,9 @@ msgstr "选择这些 CPU 核心可运行的最低频率。此频率也用于待�
 
 msgid "Select the manufacturer of your SCR device. If the manufacturer is not listed, set 'SCR' to 'User defined' and enter the device parameters manually according to its specifications."
 msgstr "选择 SCR 设备的制造商。 如果制造商未列出，请将“SCR”设置为“用户定义”，并根据其规格手动输入设备参数。"
+
+msgid "Select the maximum size of any single log file. Larger files are trimmed regularly by removing the oldest entries."
+msgstr "设置单个日志文件的最大容量。文件超出该大小后，会定期删除最旧条目进行截断。"
 
 msgid "Select the method of restoring screen resolution and framebuffer when leaving teletext."
 msgstr "选择退出图文电视时恢复屏幕分辨率和帧缓冲的处理方法。"
@@ -18956,6 +18880,12 @@ msgstr "选择列表中的下一项或向右移动光标"
 
 msgid "Select the next item in the list"
 msgstr "选择列表中的下一项"
+
+msgid "Select the number of Python crashes that will show the crash screen and write a crash log. Later crashes are hidden until the restart limit has been reached. If 'Never' is selected the first crash will still be logged."
+msgstr "如为 '从不'，将写入崩溃日志，尽管是第一次崩溃。"
+
+msgid "Select the number of crashes for which a recovery will be attempted before a GUI restart is forced. If 'Never' is selected a GUI restart will be forced after 100 crashes."
+msgstr "如为 '从不'，将在100次崩溃后强行重启。"
 
 msgid "Select the number of events to be kept in the time shift buffer. Events in excess of this limit will be removed during cleanup. A buffer may contain several physical file parts, which count as one. Buffers still in use remain protected, so the limit may be temporarily exceeded."
 msgstr "选择时移缓冲中保留的事件数量。超出此限制的事件将在清理时被移除。一个缓冲可能包含多个物理文件分片，计为一个事件。仍在使用的缓冲受保护，因此该限制可能被暂时超出。"
@@ -19204,16 +19134,16 @@ msgid "Select whether AC3 Plus audio tracks should be transcoded to AC3."
 msgstr "选择是否将 AC3+ 音轨转码为AC3。"
 
 msgid "Select whether AC3 audio tracks should be downmixed to stereo."
-msgstr "选择是否将 AC3 音轨缩混为立体声。"
+msgstr "选择是否将 AC3 音轨下混为立体声。"
 
 msgid "Select whether AC4 (Dolby Atmos) audio tracks should be passed through to the AVR, downmixed to stereo, or auto-routed based on HDMI sink capability."
-msgstr "选择 AC4（杜比全景声）音轨的处理方式：直通至 AVR、缩混为立体声，或根据 HDMI 接收端能力自动路由。"
+msgstr "选择 AC4（杜比全景声）音轨的处理方式：直通至 AVR、下混为立体声，或根据 HDMI 接收端能力自动路由。"
 
 msgid "Select whether DTS channel audio tracks should be downmixed or transcoded."
-msgstr "选择 DTS 音轨是应缩混还是转码。"
+msgstr "选择 DTS 音轨是应下混还是转码。"
 
 msgid "Select whether DTS channel audio tracks should be downmixed to stereo."
-msgstr "选择 DTS 音轨是否缩混为立体声。"
+msgstr "选择 DTS 音轨是否下混为立体声。"
 
 msgid "Select whether Dolby TrueHD audio tracks should be passed through or decoded."
 msgstr "选择是否直通或解码杜比TrueHD音频轨道。"
@@ -19222,13 +19152,13 @@ msgid "Select whether IPv4, IPv6, or both protocols should be used. If both are 
 msgstr "选择DNS的模式。"
 
 msgid "Select whether WMA Pro channel audio tracks should be downmixed or transcoded."
-msgstr "选择 WMA Pro 音轨是缩混还是转码。"
+msgstr "选择 WMA Pro 音轨是下混还是转码。"
 
 msgid "Select whether multichannel audio tracks should be converted to PCM or SPDIF."
 msgstr "选择是将多声道音轨转换为 PCM 还是 SPDIF。"
 
 msgid "Select whether multichannel audio tracks should be downmixed to stereo."
-msgstr "选择多声道音轨是否应缩混为立体声。"
+msgstr "选择多声道音轨是否应下混为立体声。"
 
 msgid "Select whether multichannel audio tracks should be output as PCM."
 msgstr "选择是否应将多声道音轨作为 PCM 输出。"
@@ -19730,6 +19660,9 @@ msgstr ""
 "\n"
 "按 黄键 可通过地理定位设置时区。"
 
+msgid "Set the time prefix for each line in the log file. The 'Boot time' is the number of seconds since your %s %s was last booted."
+msgstr "这将为调试日志中的每一行设置前缀。“启动时间”是自上次启动 %s%s 以来的秒数。"
+
 msgid "Set the time to hide the InfoBar."
 msgstr "设置隐藏信息栏的时间。"
 
@@ -19786,11 +19719,11 @@ msgstr "设为'启用'，可在待机模式下对已排队的加扰内容执行�
 msgid "Set to 'Yes' to enable sending the same TV commands for Deep Standby as for regular Standby."
 msgstr "如果设置为“是”，那么对于深度待机事件，将向电视发送相同的命令，就像在常规待机事件期间发送的一样。"
 
-msgid "When enabled, extra information will be added to the log file to try and explain the reason why the spinner is being displayed."
-msgstr "设置为“是”， 以调试出现旋转器的根本原因。"
-
 msgid "Set up network"
 msgstr "设置网络"
+
+msgid "Set up the Plugin Browser. Here you can select which plugins are shown in the Plugin Browser."
+msgstr "设置插件浏览器。在此处可选择哪些插件显示在插件浏览器中。"
 
 msgid "Set up tuner [TUNER]"
 msgstr "设置调谐器 [调谐器]"
@@ -19864,9 +19797,6 @@ msgstr "设置网络服务(Samba, Ftp, NFS, ...)"
 
 msgid "Setup Plugin Browser"
 msgstr "设置插件浏览器"
-
-msgid "Set up the Plugin Browser. Here you can select which plugins are shown in the Plugin Browser."
-msgstr "设置插件浏览器。在此处可选择哪些插件显示在插件浏览器中。"
 
 msgid "Setup Plugins"
 msgstr "设置插件"
@@ -20347,9 +20277,6 @@ msgstr "显示列"
 msgid "Show commit log information"
 msgstr "显示提交日志信息"
 
-msgid "Number of crashes to show and log"
-msgstr "在屏幕上显示崩溃信息并写入崩溃日志 x 次"
-
 msgid "Show crypto icons"
 msgstr "显示密码图标"
 
@@ -20795,9 +20722,6 @@ msgstr "娱乐圈"
 msgid "Showiframe"
 msgstr "展示架"
 
-msgid "Shows the Plugin Browser. Here you can set up installed plugins."
-msgstr "显示插件浏览器。可在此设置已安装的插件。"
-
 msgid "Shows a QR code to open the online manual on your phone or PC"
 msgstr "显示二维码，可在手机或电脑上打开在线手册"
 
@@ -20812,6 +20736,9 @@ msgstr "显示可用 Softcam。可在此下载和安装它们"
 
 msgid "Shows live TV or informations on LCD."
 msgstr "在 LCD 上显示直播电视或信息。"
+
+msgid "Shows the Plugin Browser. Here you can set up installed plugins."
+msgstr "显示插件浏览器。可在此设置已安装的插件。"
 
 msgid "Shows the icons when new/unseen, else will not show an icon."
 msgstr "新建/未见时显示图标，其他的不显示图标。"
@@ -20840,9 +20767,6 @@ msgstr "并排"
 
 msgid "Sierra Leone"
 msgstr "塞拉利昂"
-
-msgid "Sigma Designs"
-msgstr "Sigma 设计"
 
 msgid "Signal Finder"
 msgstr "信号探测器"
@@ -21335,9 +21259,6 @@ msgstr "抱歉 NiniDLNA 配置丢失"
 msgid "Sorry feeds are down for maintenance, please try again later."
 msgstr "抱歉，订阅源正在维护，请稍后再试。"
 
-msgid "Sorry, it is only possible to record 2 channels at once!"
-msgstr "抱歉，一次只能录制 2 个频道！"
-
 msgid "Sorry no backups found!"
 msgstr "抱歉，没有找到备份！"
 
@@ -21347,6 +21268,9 @@ msgstr "抱歉，uShare 配置丢失"
 #, python-format
 msgid "Sorry, %s has not been installed!"
 msgstr "抱歉， %s 还未安装！"
+
+msgid "Sorry, it is only possible to record 2 channels at once!"
+msgstr "抱歉，一次只能录制 2 个频道！"
 
 msgid "Sorry, no backups found!"
 msgstr "抱歉，没有找到备份！"
@@ -23403,14 +23327,14 @@ msgstr "此选项配置立体声音轨的常规音频延迟。"
 msgid "This option set the level of suppression of mosquito noise (Mosquito Noise is random aliasing as a result of strong compression). Obviously this goes at the cost of picture details."
 msgstr "此选项设置蚊式噪声的抑制级别（蚊式噪声是强压缩导致的随机混叠）。 显然，这是以牺牲图片细节为代价的。"
 
-msgid "This option sets the picture contrast."
-msgstr "此选项设置图片对比度。"
-
 msgid "This option sets the picture brightness."
 msgstr "此选项设置图片亮度。"
 
 msgid "This option sets the picture color space."
 msgstr "此选项设置图片的色彩空间。"
+
+msgid "This option sets the picture contrast."
+msgstr "此选项设置图片对比度。"
 
 msgid "This option sets the picture flesh tones."
 msgstr "此选项设置图像的肤色。"
@@ -23444,9 +23368,6 @@ msgstr "该节目不是本地影片文件。"
 
 msgid "This service is protected by a parental control PIN!"
 msgstr "此频道由家长控制密码保护！"
-
-msgid "Set the time prefix for each line in the log file. The 'Boot time' is the number of seconds since your %s %s was last booted."
-msgstr "这将为调试日志中的每一行设置前缀。“启动时间”是自上次启动 %s%s 以来的秒数。"
 
 msgid "This setting allows the tuner configuration to be a duplication of another configured tuner."
 msgstr "此设置允许调谐器配置是其他已配置调谐器的重复。"
@@ -24008,9 +23929,6 @@ msgstr "尝试查找有线网络中使用的转发器。请稍等..."
 
 msgid "Try to find used transponders in terrestrial network.. please wait..."
 msgstr "尝试查找地面波网络中使用的转发器。请稍等..."
-
-msgid "When enabled, try to prevent restarts for recoverable software errors so as to maintain the availability of the receiver."
-msgstr "软件错误尽量防止重新启动并保持接收机的可用性。"
 
 msgid "Try to send repeated commands if not all commands were executed (e.g. TV wake up, but not switched to correct input)."
 msgstr "尝试重新发送未完全执行的命令（例如，电视已唤醒，但未切换到正确的输入源）。"
@@ -25488,7 +25406,7 @@ msgid "WMA Pro"
 msgstr "WMA Pro"
 
 msgid "WMA Pro downmix"
-msgstr "WMA Pro 缩混"
+msgstr "WMA Pro 下混"
 
 msgid "WOL Standby"
 msgstr "网络唤醒待机"
@@ -25734,8 +25652,20 @@ msgstr "启用时，AIT（应用信息表）数据将包含在 http 流中。 �
 msgid "When enabled, EIT data will be included in http streams. This allows a client receiver to show EPG."
 msgstr "启用时，EIT（事件信息表）数据将包含在 http 流中。 这允许客户端接收机显示 EPG。"
 
+msgid "When enabled, GStreamer debug log files will be created. GStreamer log files contain detailed information documenting most of the GStreamer actions and functions. These logs can assist the developers to find and fix issues in GStreamer."
+msgstr "允许您启用 GStreamer 调试日志。 它们包含 GStreamer 系统所做的一切非常详细的信息。"
+
+msgid "When enabled, GStreamer pipeline graph files will be created for software decoded media files. These are '.dot' files that describe the topology of the media playback pipeline, along with the capabilities negotiated in each link."
+msgstr "允许您启用 GStreamer 管道图。 这些是描述管道拓扑的 .dot 文件，以及每个链接中协商的上限。"
+
+msgid "When enabled, MultiBoot information detected during system boot will be added to the debug log file."
+msgstr "启用此选项可将系统启动期间检测到的多系统启动信息添加到调试日志文件中。"
+
 msgid "When enabled, SDT and BAT data will be included in http streams."
 msgstr "启用后，SDT、BAT 数据将包含在 http 流中。"
+
+msgid "When enabled, SEC/DiSEqC debug data will be added to the debug log file."
+msgstr "启用此选项可将详细的SEC/DiSEqC调试数据添加到调试日志文件中。"
 
 msgid "When enabled, a new buffer is started for each event. When disabled, a continuous buffer is kept across different events. File systems such as FAT32 still require physical file parts, which are played as one buffer. Cleanup does not limit the size of an active buffer."
 msgstr "启用后，每个事件都会启动一个新缓冲。禁用后，不同事件之间保持连续缓冲。FAT32 等文件系统仍需要物理文件分片，但会作为一个缓冲播放。清理不会限制活动缓冲的大小。"
@@ -25760,6 +25690,9 @@ msgstr "启用时，当没有空闲的调谐器，允许录制中断直播电视
 
 msgid "When enabled, a warning will be displayed if a command will stop time shift. An option to stop or to continue the time shift will be displayed."
 msgstr "启用后，若某项命令要停止时移，则显示警告。停止或继续时移的选项也会显示。"
+
+msgid "When enabled, action map data will be added to the debug log file."
+msgstr "启用此选项可将操作映射/远程控制映射数据添加到调试日志文件。"
 
 msgid "When enabled, allow Samba network access without a password."
 msgstr "启用后，允许无需密码通过 Samba 访问网络。"
@@ -25794,6 +25727,12 @@ msgstr "启用时，需要进行身份验证才能观看http流。"
 msgid "When enabled, automatically save completed time shift buffers as recordings. This applies to newly started buffers. With event splitting disabled, saving starts when the buffer is stopped. Saved recordings are not removed by the time shift cleanup."
 msgstr "启用后，自动将完成的时移缓冲保存为录制。此设置适用于新启动的缓冲。禁用事件分割时，缓冲停止时开始保存。已保存的录制不会被时移清理移除。"
 
+msgid "When enabled, available keyboard key map file details will be added to the debug log file."
+msgstr "启用此选项可将键盘键映射数据添加到调试日志文件中。"
+
+msgid "When enabled, bouquet database information will be added to the debug log file."
+msgstr "启用此选项，可将频道分组数据库信息添加到调试日志文件中。"
+
 msgid "When enabled, bypass HDMI EDID checking."
 msgstr "启用后，绕过 HDMI EDID 检查。"
 
@@ -25806,8 +25745,14 @@ msgstr "启用时，画面比例为 4:3 的内容将被拉伸以适合屏幕。"
 msgid "When enabled, continue to the next bouquet when the last channel of the current bouquet is reached while changing channels."
 msgstr "启用后，换台到当前频道分组的最后一个频道时，继续到下一个频道分组。"
 
+msgid "When enabled, core dump files will be created. Core dumps are helpful for developers in case of a FATAL SIGNAL crash in the C++ code. Core dump files can be large so adjust the log space quota and select an appropriate log file location."
+msgstr "在 C++ 代码中发生致命信号崩溃时，核心转储对开发人员很有帮助。 典型的核心转储大小为 110 MB，因此请调整使用的最大空间并选择适当的位置。"
+
 msgid "When enabled, deleted recordings are moved to the trashcan, instead of being deleted immediately."
 msgstr "启用后，已删除的录像会移至回收站，而不是立即删除。"
+
+msgid "When enabled, detailed DAB+ receiver, packet, MOT and SPI information will be added to the debug log file."
+msgstr "启用此选项可将详细的DAB+接收器、数据包、MOT和SPI信息添加到调试日志文件中。"
 
 msgid "When enabled, do not automatically switch to live TV when playback reaches the end of the time shift buffer. Enable this only for plugins that require continued time shift playback, such as alternative audio plugins."
 msgstr "启用后，当播放至移缓冲末尾时，不会自动切回直播电视。仅对需要持续时移播放的插件启用此选项，例如备选音频插件。"
@@ -25815,11 +25760,32 @@ msgstr "启用后，当播放至移缓冲末尾时，不会自动切回直播电
 msgid "When enabled, external subtitles will be always turned on for playback movie."
 msgstr "启用后，播放影片将始终打开外挂字幕。"
 
+msgid "When enabled, extra DVB details will be added to the debug log file."
+msgstr "启用此选项可将额外的 DVB 详细信息添加到调试日志文件中。"
+
+msgid "When enabled, extra DVB scan data will be added to the debug log file."
+msgstr "启用此选项可将额外的 DVB 扫描数据添加到调试日志文件。"
+
+msgid "When enabled, extra DVB time sync data will be added to the debug log file."
+msgstr "启用此选项可将额外的 DVB 时间同步数据添加到调试日志文件。"
+
+msgid "When enabled, extra EPG data will be added to the debug log file."
+msgstr "启用此选项可将额外的 EPG 数据添加到调试日志文件。"
+
+msgid "When enabled, extra information will be added to the log file to try and explain the reason why the spinner is being displayed."
+msgstr "设置为“是”， 以调试出现旋转器的根本原因。"
+
+msgid "When enabled, extra teletext details will be added to the debug log file."
+msgstr "启用此选项可将额外的图文电视详细信息添加到调试日志文件中。"
+
 msgid "When enabled, graphical DVB subtitles are preferred over teletext subtitles, when both types are available."
 msgstr "启用时，图形DVB字幕优先于图文电视字幕（如果两种类型都可用）。"
 
 msgid "When enabled, graphical DVB subtitles will be displayed at their original position."
 msgstr "启用时，图形化 DVB 字幕将显示在其原始位置。"
+
+msgid "When enabled, international language and country information detected during system boot will be added to the debug log file."
+msgstr "启用此选项可将系统引导期间检测到的国际语言和国家/地区负载信息添加到调试日志文件。"
 
 msgid "When enabled, it is possible to leave the movie player with exit."
 msgstr "启用后，可按 “EXIT” 键退出电影播放器。"
@@ -25827,11 +25793,17 @@ msgstr "启用后，可按 “EXIT” 键退出电影播放器。"
 msgid "When enabled, keep the Wi-Fi adapter in low-power scan mode during Standby to allow the receiver to be powered on by a remote network signal (Magic Packet)."
 msgstr "启用后，在待机状态下使 Wi-Fi 适配器保持低功耗扫描模式，以允许接收机通过远程网络信号（魔术包）被唤醒开机。"
 
+msgid "When enabled, log files will be created. Log files contain detailed information documenting most of the system actions and functions. These logs can assist the developers to find and fix issues in the system."
+msgstr "允许您启用调试日志。它们包含系统所做的一切非常详细的的信息。"
+
 msgid "When enabled, map root to nobody (more secure). When disabled, full root access is available."
 msgstr "启用后，将 root 映射为 nobody 用户（安全性更高）。禁用后，则可获得完整 root 访问权限。"
 
 msgid "When enabled, measure power consumption to detect when the rotor stops turning (when supported by the tuner)."
 msgstr "启用时，测量功率消耗以检测极轴何时停止转动（当调谐器支持时）。"
+
+msgid "When enabled, network information will be added to the debug log file."
+msgstr "启用此选项可将网络信息添加到调试日志文件中。"
 
 msgid "When enabled, network trashcans are probed for cleaning."
 msgstr "启用时，将探测网络回收站以进行清洁。"
@@ -25842,14 +25814,26 @@ msgstr "启用时，数字标记将会被隐藏。"
 msgid "When enabled, obtain the IP address, subnet mask, gateway, and DNS settings automatically via DHCP."
 msgstr "启用后，通过 DHCP 自动获取 IP 地址、子网掩码、网关以及 DNS 服务器配置。"
 
+msgid "When enabled, opkg package manager output data will be added to the debug log file."
+msgstr "启用此选项可将 opkg 输出数据添加到调试日志文件。"
+
 msgid "When enabled, pressing '0' will zap you to the selected panic channel and delete your zap-history."
 msgstr "启用后，按 0 键切换至选定应急频道，并删除您的换台历史记录。"
 
 msgid "When enabled, reformat subtitles to match the width of the screen."
 msgstr "启用后，重新格式化字幕以匹配屏幕宽度。"
 
+msgid "When enabled, remote control definition and mapping data will be added to the debug log file."
+msgstr "启用此选项可将远程控制数据添加到调试日志文件中。"
+
+msgid "When enabled, screen names and resolution data will be added to the debug log file."
+msgstr "启用此选项可将屏幕名称和分辨率数据添加到调试日志文件中。"
+
 msgid "When enabled, seconds will be shown in time displays. The seconds display will be based on your selection but will be influenced by code and space requirements and the skin."
 msgstr "启用后，时间显示将包含秒数。秒数显示将基于您的选择，但会受代码、空间需求及皮肤的影响。"
+
+msgid "When enabled, seek/time shift debugging data will be added to the debug log file."
+msgstr "启用此选项，可将跳转/时移调试数据添加到调试日志文件中。"
 
 msgid "When enabled, services without EPG data will be hidden."
 msgstr "选择“是”隐藏没有 EPG 数据的频道。"
@@ -25860,11 +25844,17 @@ msgstr "启用时，在频道选择屏幕中显示频道号。"
 msgid "When enabled, show status or error messages."
 msgstr "启用时，显示状态或错误消息。"
 
+msgid "When enabled, show the Log Manager option in the Extensions screen."
+msgstr "允许您在扩展菜单屏幕中显示/隐藏日志管理器（蓝键）。"
+
 msgid "When enabled, specify custom DNS settings for this adapter instead of using the global DNS settings."
 msgstr "启用后，为此适配器指定自定义DNS设置，而非使用全局DNS设置。"
 
 msgid "When enabled, stops time shift from being used if a recording is in progress. This is advisable for USB sticks or other slow media."
 msgstr "启用后，如果正在录像则停用时移。U 盘或其他慢速介质，建议启用此选项。"
+
+msgid "When enabled, storage device information detected during system boot and hot plug events will be added to the debug log file."
+msgstr "启用此选项，可将系统启动期间检测到的存储设备信息以及热插拔事件添加到调试日志文件中。"
 
 msgid "When enabled, subtitles for the hearing impaired can be used."
 msgstr "启用时，可以使用听力受损者的字幕。"
@@ -25880,6 +25870,9 @@ msgstr "启用时，图文电视页面将被缓存，允许更快的访问。"
 
 msgid "When enabled, teletext subtitles will be displayed at their original position."
 msgstr "启用时，图文电视字幕将显示在其原始位置。"
+
+msgid "When enabled, text encoding information will be added to the debug log file."
+msgstr "启用此选项可将文本编码信息添加到调试日志文件中。"
 
 msgid "When enabled, the PiP can be closed by pressing the EXIT button."
 msgstr "启用后，可通过按 EXIT 键关闭画中画。"
@@ -25937,6 +25930,12 @@ msgstr "启用时，此设置的权重大于“首选调谐器”。"
 
 msgid "When enabled, time shift starts automatically in background after the selected time."
 msgstr "启用后，时移将在所选时间过后自动在后台启动。"
+
+msgid "When enabled, timer debugging data will be added to the debug log file."
+msgstr "启用此选项可将定时器调试数据添加到调试日志文件。"
+
+msgid "When enabled, try to prevent restarts for recoverable software errors so as to maintain the availability of the receiver."
+msgstr "软件错误尽量防止重新启动并保持接收机的可用性。"
 
 msgid "When enabled, turn on the software descrambling of CSA-ALT services. Takes effect with the next channel switch."
 msgstr "启用后，开启 CSA-ALT 频道的软件解扰。下次切换频道时生效。"
@@ -25997,6 +25996,9 @@ msgstr "接收机从待机唤醒时，将其设为活动源，让电视自动切
 
 msgid "When the red box is correctly visible press the GREEN button to save the settings and exit."
 msgstr "当红色框正确可见时，按绿色按钮保存设置并退出。"
+
+msgid "When the sum of the log file sizes exceeds the selected quota the oldest log files will be deleted until the quota limit is restored."
+msgstr "当所有日志达到最大空间时，最旧的将被删除。"
 
 msgid "When tuned to a service, the system normally scans the transponder for changes and saves them. Enable only if you know what you're doing."
 msgstr "当调谐到频道时，系统通常会扫描转发器的任何改动并保存它们。 仅当你在完全确定自己在做什么时设为“是”。"
@@ -27157,6 +27159,27 @@ msgstr "是（保留订阅源）"
 
 msgid "®"
 msgstr "®"
+
+#~ msgid "Amlogic"
+#~ msgstr "晶晨"
+
+#~ msgid "Broadcom"
+#~ msgstr "博通"
+
+#~ msgid "Crash at skin error for debug reasons"
+#~ msgstr "由于调试原因导致皮肤错误崩溃"
+
+#~ msgid "HiSilicon"
+#~ msgstr "海思"
+
+#~ msgid "Log Retention And Access"
+#~ msgstr "日志保留及访问"
+
+#~ msgid "Select 'No' to only write a log message to the debug log file."
+#~ msgstr "选择“否”仅将日志消息写入调试日志文件。"
+
+#~ msgid "Sigma Designs"
+#~ msgstr "Sigma 设计"
 
 #, python-format
 #~ msgid "Page %(page)d · %(count)d entries"

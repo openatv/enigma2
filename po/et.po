@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: OpenATV Enigma2\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-21 11:43+0000\n"
+"POT-Creation-Date: 2026-12-25 18:39+0000\n"
 "PO-Revision-Date: 2026-08-16 15:55+0000\n"
 "Last-Translator: rimasx <riks_12@hot.ee>\n"
 "Language-Team: Estonian <https://hosted.weblate.org/projects/openatv/enigma2-7-0-po/et/>\n"
@@ -1437,6 +1437,9 @@ msgstr "Lisa kanal lemmiknimekirja"
 msgid "Add Service To Favorites"
 msgstr "Lisa kanal lemmikutesse"
 
+msgid "Add Sub-Bouquet"
+msgstr ""
+
 msgid "Add Timer"
 msgstr "Lisa taimer"
 
@@ -1856,27 +1859,11 @@ msgstr ""
 msgid "Allows you to adjust how long the resolution information is displayed on screen."
 msgstr "Võimaldab määrata aega, mille jooksul  ekraanilahutuse andmeid ekraanil näidatakse."
 
-msgid "When enabled, GStreamer debug log files will be created. GStreamer log files contain detailed information documenting most of the GStreamer actions and functions. These logs can assist the developers to find and fix issues in GStreamer."
-msgstr ""
-
-msgid "When enabled, GStreamer pipeline graph files will be created for software decoded media files. These are '.dot' files that describe the topology of the media playback pipeline, along with the capabilities negotiated in each link."
-msgstr ""
-
-msgid "When enabled, log files will be created. Log files contain detailed information documenting most of the system actions and functions. These logs can assist the developers to find and fix issues in the system."
-msgstr "Võimaldab lubada silumislogid. Need sisaldavad väga üksikasjalikku teavet kõigist süsteemi tegevustest."
-
 msgid "Allows you to enable/disable displaying icons on the front panel."
 msgstr "Võimaldab lubada/keelata ikoonide kuvamise esipaneelil."
 
 msgid "Allows you to hide the extensions of known file types."
 msgstr "Võimaldab peita tuntud failitüüpide laiendid."
-
-#, fuzzy
-msgid "Select the maximum size of any single log file. Larger files are trimmed regularly by removing the oldest entries."
-msgstr "Võimaldab määrata üksikute silumislogide piirsuuruse (MB). Kui see on saavutatud, luuakse uus fail."
-
-msgid "When enabled, show the Log Manager option in the Extensions screen."
-msgstr "Võimaldab logihalduri näitamise laienduste menüüs (sinine nupp)."
 
 msgid "Allows you to show/hide OScam/CCcam in the Extension Menu screen (BLUE button)."
 msgstr ""
@@ -1968,9 +1955,6 @@ msgstr "Ameerika jalgpall"
 
 msgid "Amharic"
 msgstr "Amhari"
-
-msgid "Amlogic"
-msgstr ""
 
 msgid "Amlogic remote"
 msgstr ""
@@ -2116,6 +2100,9 @@ msgstr "Kas eemaldada kõik kaabelvõrgu kanalid?"
 
 msgid "Are you sure to remove all terrestrial services?"
 msgstr "Kas eemaldada kõik maapealse võrgu kanalid?"
+
+msgid "Are you sure to remove this bouquet and all its sub-bouquets?"
+msgstr ""
 
 msgid "Are you sure to remove this entry?"
 msgstr "Kas eemaldada see kirje?"
@@ -3014,9 +3001,6 @@ msgstr ""
 msgid "Broadcasting/Press"
 msgstr "ringhääling/ajakirjandus"
 
-msgid "Broadcom"
-msgstr ""
-
 msgid "Broadcom default"
 msgstr ""
 
@@ -3463,12 +3447,12 @@ msgid "Cancel any changed tags and exit"
 msgstr ""
 
 #, fuzzy
-msgid "Cancel any changes to the active locale/language and exit all menus"
-msgstr "Kanalivalik"
-
-#, fuzzy
 msgid "Cancel any changes to the active locale/language and exit"
 msgstr "Tühista kõik teksti muudatused ja välju"
+
+#, fuzzy
+msgid "Cancel any changes to the active locale/language and exit all menus"
+msgstr "Kanalivalik"
 
 msgid "Cancel any text changes and exit"
 msgstr "Tühista kõik teksti muudatused ja välju"
@@ -3951,10 +3935,6 @@ msgstr ""
 msgid "Choice List Selection Actions"
 msgstr ""
 
-#, python-format
-msgid "Choose where to put \"%s\""
-msgstr "Vali \"%s\" asukoht"
-
 msgid "Choose Tuner"
 msgstr "Vali tuuner"
 
@@ -4026,6 +4006,10 @@ msgstr "Vali, mida '0' nupp PiP-režiimis teeb."
 
 msgid "Choose where to mount your devices to:"
 msgstr "Määra, kuhu andmekandjad haakida:"
+
+#, python-format
+msgid "Choose where to put \"%s\""
+msgstr "Vali \"%s\" asukoht"
 
 msgid "Choose which level of menu/setting's to display. 'Expert'-level shows all items."
 msgstr "Vali seadistusmenüüde kuvamise tase. 'Ekspert' näitab kõiki võimalusi."
@@ -4436,7 +4420,7 @@ msgid "Configure front panel LEDs"
 msgstr ""
 
 msgid "Configure how recording filenames are constructed. Standard: Date Time - Channel - Title Very very short: Title Very short: Title - Date Time Short with time: Date Time - Title Short: Date - Title Long: Date Time - Channel - Title - Info."
-msgstr "Määra salvestiste failinimede kuju.Tavaline: Kuupäev - kellaaeg - kanal - nimi Ülilühike: Nimi Väga lühike: Nimi - kuupäev - kellaaeg Lühike kuupäevaga: Kuupäev, kellaaeg - nimi Lühike: Kuupäev - Nimi Pikk: Kuupäev - kellaaeg - kanal - nimi - info"
+msgstr "Määra salvestiste failinimede kuju. Tavaline: Kuupäev - kellaaeg - kanal - nimi Ülilühike: Nimi Väga lühike: Nimi - kuupäev - kellaaeg Lühike kuupäevaga: Kuupäev, kellaaeg - nimi Lühike: Kuupäev - Nimi Pikk: Kuupäev - kellaaeg - kanal - nimi - info"
 
 msgid "Configure if 'epg.dat' should be saved at all."
 msgstr "Määra, kas epg andmed tuleks salvestada."
@@ -5050,9 +5034,6 @@ msgstr ""
 msgid "Copying files"
 msgstr "Failide kopeerimine"
 
-msgid "When enabled, core dump files will be created. Core dumps are helpful for developers in case of a FATAL SIGNAL crash in the C++ code. Core dump files can be large so adjust the log space quota and select an appropriate log file location."
-msgstr ""
-
 #, fuzzy
 msgid "Cornish"
 msgstr "Taani"
@@ -5137,9 +5118,6 @@ msgstr ""
 
 msgid "Crash Logs"
 msgstr "Vealogid"
-
-msgid "Crash at skin error for debug reasons"
-msgstr "Kujunduse vigade eiramine"
 
 #
 msgid "Create"
@@ -5830,15 +5808,15 @@ msgstr "Puhkeseisund"
 msgid "Default"
 msgstr "Vaikimisi"
 
-#
-msgid "Default (keymap.xml)"
-msgstr "Vaikimisi  (keymap.xml)"
-
 msgid "Default 'After event' *"
 msgstr "'Pärast sündmust' vaikeväärtus *"
 
 msgid "Default 'Timer type' *"
 msgstr "'Taimeri tüüp' vaikeväärtus*"
+
+#
+msgid "Default (keymap.xml)"
+msgstr "Vaikimisi  (keymap.xml)"
 
 msgid "Default Astra (13e-19e)"
 msgstr "vaikimisi Astra (13e-19e)"
@@ -6291,9 +6269,6 @@ msgstr "Kaugvastuvõtja sihtkoht"
 
 msgid "Destination of fallback remote receiver."
 msgstr "Kaugvastuvõtja sihtkoht"
-
-msgid "Select the level of detail to be added to the GStreamer log files."
-msgstr ""
 
 msgid "Details"
 msgstr ""
@@ -7538,66 +7513,6 @@ msgstr "Teleteksti puhverdamine"
 msgid "Enable the advanced HDMI-CEC setting options."
 msgstr ""
 
-msgid "When enabled, MultiBoot information detected during system boot will be added to the debug log file."
-msgstr ""
-
-msgid "When enabled, action map data will be added to the debug log file."
-msgstr ""
-
-msgid "When enabled, bouquet database information will be added to the debug log file."
-msgstr ""
-
-msgid "When enabled, detailed DAB+ receiver, packet, MOT and SPI information will be added to the debug log file."
-msgstr ""
-
-msgid "When enabled, extra DVB details will be added to the debug log file."
-msgstr ""
-
-msgid "When enabled, extra DVB scan data will be added to the debug log file."
-msgstr ""
-
-msgid "When enabled, extra DVB time sync data will be added to the debug log file."
-msgstr ""
-
-msgid "When enabled, extra EPG data will be added to the debug log file."
-msgstr ""
-
-msgid "When enabled, extra teletext details will be added to the debug log file."
-msgstr ""
-
-msgid "When enabled, international language and country information detected during system boot will be added to the debug log file."
-msgstr ""
-
-msgid "When enabled, available keyboard key map file details will be added to the debug log file."
-msgstr ""
-
-msgid "When enabled, network information will be added to the debug log file."
-msgstr ""
-
-msgid "When enabled, opkg package manager output data will be added to the debug log file."
-msgstr ""
-
-msgid "When enabled, remote control definition and mapping data will be added to the debug log file."
-msgstr ""
-
-msgid "When enabled, screen names and resolution data will be added to the debug log file."
-msgstr ""
-
-msgid "When enabled, seek/time shift debugging data will be added to the debug log file."
-msgstr ""
-
-msgid "When enabled, storage device information detected during system boot and hot plug events will be added to the debug log file."
-msgstr ""
-
-msgid "When enabled, text encoding information will be added to the debug log file."
-msgstr ""
-
-msgid "When enabled, timer debugging data will be added to the debug log file."
-msgstr ""
-
-msgid "When enabled, SEC/DiSEqC debug data will be added to the debug log file."
-msgstr ""
-
 msgid "Enable this option to show all the available Information screens in the Information menu item list."
 msgstr ""
 
@@ -7629,7 +7544,7 @@ msgid "Enable to display setup entries alphabetically."
 msgstr ""
 
 msgid "Enable to display the current value of the slider at end of the slider bar."
-msgstr "Luba liuguri praegune väärtus ligurriba lõpus."
+msgstr "Luba liuguri praegune väärtus liugurriba lõpus."
 
 msgid "Enable to show the 'Restart Network' entry in the Extension Menu screen."
 msgstr ""
@@ -9857,9 +9772,6 @@ msgstr ""
 msgid "Hexadecimal"
 msgstr ""
 
-msgid "HiSilicon"
-msgstr ""
-
 msgid "HiSilicon specific information"
 msgstr ""
 
@@ -10263,12 +10175,6 @@ msgstr "Jõudeaeg: "
 msgid "Ido"
 msgstr ""
 
-msgid "Select the number of crashes for which a recovery will be attempted before a GUI restart is forced. If 'Never' is selected a GUI restart will be forced after 100 crashes."
-msgstr ""
-
-msgid "Select the number of Python crashes that will show the crash screen and write a crash log. Later crashes are hidden until the restart limit has been reached. If 'Never' is selected the first crash will still be logged."
-msgstr ""
-
 msgid "If EPG available"
 msgstr ""
 
@@ -10296,9 +10202,6 @@ msgstr "Kui lubatud, kasutatakse ajaakent tuvastamaks puhkeseisundist äratamist
 
 msgid "If enabled, the new GStreamer playback engine will be used."
 msgstr ""
-
-msgid "When the sum of the log file sizes exceeds the selected quota the oldest log files will be deleted until the quota limit is restored."
-msgstr "Kui logidele määratud kettaruumi ülempiir on saavutatud, siis vanimad kustutatakse."
 
 msgid "If the Deep Standby workaround is enabled wait until the system time is synchronized. Depending on the requirement the device wake up will continuing after a maximum of 2 minutes."
 msgstr ""
@@ -10331,7 +10234,7 @@ msgid ""
 "Do not care about the bright shades now. They will be set up in the next step.\n"
 "If you are happy with the result, press OK."
 msgstr ""
-"Kui teleril on heleduse või kontrastsuse parandusfunktsioon, lülita see välja. Kui on olemas midagi nimega \"dynamic\", kasuta selle vaikeväärtusi. Sea taustvalgustus sobivaks.Vähenda TV kontrastsust nii palju kui võimalik.\n"
+"Kui teleril on heleduse või kontrastsuse parandusfunktsioon, lülita see välja. Kui on olemas midagi nimega \"dynamic\", kasuta selle vaikeväärtusi. Sea taustvalgustus sobivaks. Vähenda TV kontrastsust nii palju kui võimalik.\n"
 "Nüüd vähenda TV heledust miinimumini nii, et kaks kõige alumist halli varjundit jäävad eristatavaks. \n"
 "Ära hooli praegu heledatest varjunditest, need seame paika järgmisena. \n"
 "Kui oled tulemusega rahul, vajuta OK."
@@ -11476,9 +11379,6 @@ msgstr ""
 msgid "Limit character set for recording filenames"
 msgstr "Piiratud tähemärgistik failinimedel"
 
-msgid "Log file size limit"
-msgstr "Silumislogi suuruse piir"
-
 msgid "Limit east"
 msgstr "Ida piir"
 
@@ -11705,16 +11605,29 @@ msgstr ""
 msgid "Log Manager"
 msgstr "Logihaldur"
 
-msgid "Log Retention And Access"
-msgstr ""
-
 #, python-format
 msgid "Log file '%s' deleted."
 msgstr ""
 
+msgid "Log file location"
+msgstr "Logide asukoht"
+
+msgid "Log file quota"
+msgstr "Suurim lubatud kettaruum"
+
+msgid "Log file retention"
+msgstr "Suurim lubatud päevade arv:"
+
+msgid "Log file size limit"
+msgstr "Silumislogi suuruse piir"
+
 #, python-format
 msgid "Log file: '%s'  (%s)"
 msgstr ""
+
+# crashlog
+msgid "Log files older than the retention period will be deleted."
+msgstr "Logid, mis on määratud päevade arvust vanemad, kustutatakse."
 
 msgid "Log python stack trace on spinner"
 msgstr ""
@@ -11741,13 +11654,6 @@ msgstr ""
 
 msgid "Logs Settings"
 msgstr "Logimise seaded"
-
-msgid "Log file location"
-msgstr "Logide asukoht"
-
-# crashlog
-msgid "Log files older than the retention period will be deleted."
-msgstr "Logid, mis on määratud päevade arvust vanemad, kustutatakse."
 
 msgid "Long <</>>"
 msgstr "Pikk << / >>"
@@ -12101,14 +12007,8 @@ msgstr ""
 msgid "Maximum minutes to jump %d!"
 msgstr "Suurim arv minutites hüppeks %d !"
 
-msgid "Log file retention"
-msgstr "Suurim lubatud päevade arv:"
-
 msgid "Maximum number of days in EPG"
 msgstr "Suurim EPG kuvatav päevade arv"
-
-msgid "Log file quota"
-msgstr "Suurim lubatud kettaruum"
 
 msgid "Mayotte"
 msgstr "Mayotte"
@@ -12514,6 +12414,9 @@ msgstr "Liiguta PiP-akent"
 msgid "Move PiP to main picture"
 msgstr "Liiguta PiP põhipildile"
 
+msgid "Move To Bouquet"
+msgstr ""
+
 msgid "Move Up"
 msgstr ""
 
@@ -12905,6 +12808,9 @@ msgid "Moving files"
 msgstr "Failide liigutamine"
 
 msgid "Moving rotor and tuning DAB+ satellite feed..."
+msgstr ""
+
+msgid "Moving the bouquet failed!"
 msgstr ""
 
 msgid "Moving to position"
@@ -13492,15 +13398,6 @@ msgstr ""
 msgid "No Name"
 msgstr ""
 
-msgid ""
-"No settings loaded!\n"
-"\n"
-"Please install a settings list first."
-msgstr ""
-"Kanalinimekirja ei laaditud!!\n"
-"\n"
-"Paigalda esmalt kanalinimekiri"
-
 #, fuzzy
 msgid "No TS recorder available"
 msgstr "Vaba indeks puudub"
@@ -13650,6 +13547,15 @@ msgstr "Kanal puudub"
 #
 msgid "No services/providers selected"
 msgstr "Kanalit/levitajat pole valitud"
+
+msgid ""
+"No settings loaded!\n"
+"\n"
+"Please install a settings list first."
+msgstr ""
+"Kanalinimekirja ei laaditud!!\n"
+"\n"
+"Paigalda esmalt kanalinimekiri"
 
 msgid "No shares found."
 msgstr ""
@@ -13958,6 +13864,9 @@ msgstr ""
 msgid "Number of Slots"
 msgstr ""
 
+msgid "Number of crashes to show and log"
+msgstr "Kuva krahhi info ekraanil ja kirjuta krahhilogi x korda"
+
 msgid "Number of digits in service number"
 msgstr "Numbrikohtade arv kanali numbris"
 
@@ -14184,9 +14093,6 @@ msgstr "Ainult ooteseisundis"
 msgid "Only include recordings made during this period."
 msgstr ""
 
-msgid "Select the GStreamer categories to be logged."
-msgstr ""
-
 msgid "Only move the dish quickly after this hour."
 msgstr "Liiguta antenni kiiresti ainult pärast seda kellaaega."
 
@@ -14340,7 +14246,7 @@ msgid "Open Similar List Channel List"
 msgstr ""
 
 msgid "Open Simple Umount"
-msgstr "Mass-salvestusseadme lihtne laahtihaakija."
+msgstr "Mass-salvestusseadme lihtne lahtihaakija."
 
 #, fuzzy
 msgid "Open SleepTimer Settings"
@@ -15274,6 +15180,9 @@ msgstr "Sisesta uue kataloogi nimi"
 
 msgid "Please enter a name for the new marker"
 msgstr "Sisesta uue markeri nimi"
+
+msgid "Please enter a name for the new sub-bouquet"
+msgstr ""
 
 msgid "Please enter a new filename, the extension may not be changed:"
 msgstr ""
@@ -17003,6 +16912,12 @@ msgstr "Teenuse eemaldamine"
 msgid "Removing partition table"
 msgstr "Partitsioonitabeli eemaldamine"
 
+msgid "Removing the bouquet failed!"
+msgstr ""
+
+msgid "Removing the bouquet files failed!"
+msgstr ""
+
 msgid "Rename"
 msgstr "Nimeta ümber"
 
@@ -17908,6 +17823,9 @@ msgstr ""
 msgid "Saving EPG Cache..."
 msgstr "EPG talletamine..."
 
+msgid "Saving the bouquet failed!"
+msgstr ""
+
 msgid "Saving time shift files"
 msgstr "Ajanihke failide talletamine"
 
@@ -18232,9 +18150,6 @@ msgstr ""
 
 msgid "Select 'Enabled' if this tuner has a signal cable connected, otherwise select 'Nothing connected'."
 msgstr "Määra 'lubatud', kui tuuner on kaabliga ühendatud, muudel juhtudel vali 'midagi pole ühendatud'."
-
-msgid "Select 'No' to only write a log message to the debug log file."
-msgstr "Kui keelatud, kirjutatakse silumislogisse ainult silumise sõnum "
 
 msgid "Select 'Polarization' if using a 'Universal' LNB, otherwise consult your LNB specifications."
 msgstr "Vali 'polarisatsioon', kui kasutuses on universaalne LNB. Muudel juhtudel uuri LNB spetsifikatsiooni."
@@ -18957,6 +18872,9 @@ msgstr ""
 msgid "Select the DNS server(s) that will be used to lookup hostnames to resolve IP addresses."
 msgstr ""
 
+msgid "Select the GStreamer categories to be logged."
+msgstr ""
+
 msgid "Select the HDMI colorimetry to be used while HDR content is shown. This option is only used if 'HDMI colorimetry' is set to 'Auto'."
 msgstr ""
 
@@ -19247,6 +19165,9 @@ msgstr ""
 msgid "Select the layout of the installed plugins in the Plugin Browser screen. NOTE: The change is not immediate but will be seen when Plugin Browser is restarted!"
 msgstr ""
 
+msgid "Select the level of detail to be added to the GStreamer log files."
+msgstr ""
+
 msgid "Select the list of LCN rules to be applied to the scan."
 msgstr ""
 
@@ -19268,6 +19189,10 @@ msgstr ""
 
 msgid "Select the manufacturer of your SCR device. If the manufacturer is not listed, set 'SCR' to 'User defined' and enter the device parameters manually according to its specifications."
 msgstr "Vali SCR seadme tootja. Kui tootjat nimekirjas ei ole, määra 'SCR' väärtuseks 'kasutaja määratud' ja sisesta seadme parameetrid käsitsi vastavalt selle spetsifikatsioonile."
+
+#, fuzzy
+msgid "Select the maximum size of any single log file. Larger files are trimmed regularly by removing the oldest entries."
+msgstr "Võimaldab määrata üksikute silumislogide piirsuuruse (MB). Kui see on saavutatud, luuakse uus fail."
 
 msgid "Select the method of restoring screen resolution and framebuffer when leaving teletext."
 msgstr "Vali ekraanilahutuse ja ekraanipuhvri taastamise meetod teletekstist väljumisel."
@@ -19316,6 +19241,12 @@ msgid "Select the next item in list or move the cursor right"
 msgstr ""
 
 msgid "Select the next item in the list"
+msgstr ""
+
+msgid "Select the number of Python crashes that will show the crash screen and write a crash log. Later crashes are hidden until the restart limit has been reached. If 'Never' is selected the first crash will still be logged."
+msgstr ""
+
+msgid "Select the number of crashes for which a recovery will be attempted before a GUI restart is forced. If 'Never' is selected a GUI restart will be forced after 100 crashes."
 msgstr ""
 
 msgid "Select the number of events to be kept in the time shift buffer. Events in excess of this limit will be removed during cleanup. A buffer may contain several physical file parts, which count as one. Buffers still in use remain protected, so the limit may be temporarily exceeded."
@@ -20097,6 +20028,9 @@ msgid ""
 "Press YELLOW to set the time zone via geolocation."
 msgstr ""
 
+msgid "Set the time prefix for each line in the log file. The 'Boot time' is the number of seconds since your %s %s was last booted."
+msgstr ""
+
 msgid "Set the time to hide the InfoBar."
 msgstr "Määra aeg inforiba peitmiseks."
 
@@ -20153,10 +20087,10 @@ msgstr ""
 msgid "Set to 'Yes' to enable sending the same TV commands for Deep Standby as for regular Standby."
 msgstr ""
 
-msgid "When enabled, extra information will be added to the log file to try and explain the reason why the spinner is being displayed."
-msgstr "Määra 'jah' silumiseks, et leida hangumise animatsiooni algpõhjus."
-
 msgid "Set up network"
+msgstr ""
+
+msgid "Set up the Plugin Browser. Here you can select which plugins are shown in the Plugin Browser."
 msgstr ""
 
 msgid "Set up tuner [TUNER]"
@@ -20228,9 +20162,6 @@ msgid "Setup Network Services (Samba, Ftp, NFS, ...)"
 msgstr "Seadista võrguteenused (Samba, Ftp, NFS, ...)"
 
 msgid "Setup Plugin Browser"
-msgstr ""
-
-msgid "Set up the Plugin Browser. Here you can select which plugins are shown in the Plugin Browser."
 msgstr ""
 
 msgid "Setup Plugins"
@@ -20729,9 +20660,6 @@ msgstr "Kuvamine tulpadena"
 msgid "Show commit log information"
 msgstr ""
 
-msgid "Number of crashes to show and log"
-msgstr "Kuva krahhi info ekraanil ja kirjuta krahhilogi x korda"
-
 msgid "Show crypto icons"
 msgstr "Salastatud kanalite tähistamine"
 
@@ -21185,9 +21113,6 @@ msgstr ""
 msgid "Showiframe"
 msgstr ""
 
-msgid "Shows the Plugin Browser. Here you can set up installed plugins."
-msgstr "Avab pluginate menüü. Siin saab paigaldatud plugina käivitada"
-
 msgid "Shows a QR code to open the online manual on your phone or PC"
 msgstr ""
 
@@ -21202,6 +21127,9 @@ msgstr "Kuvab saadaolevad emulaatorid. Siin saab neid laadida ja paigaldada"
 
 msgid "Shows live TV or informations on LCD."
 msgstr "Kuvab telepilti või infot esipaneelil."
+
+msgid "Shows the Plugin Browser. Here you can set up installed plugins."
+msgstr "Avab pluginate menüü. Siin saab paigaldatud plugina käivitada"
 
 msgid "Shows the icons when new/unseen, else will not show an icon."
 msgstr "Tähista uued/vaatamata ikooniga, muidu ikooni ei näita."
@@ -21230,9 +21158,6 @@ msgstr "Kõrvuti"
 
 msgid "Sierra Leone"
 msgstr "Sierra Leone"
-
-msgid "Sigma Designs"
-msgstr ""
 
 msgid "Signal Finder"
 msgstr "Signaalimõõdik"
@@ -21733,9 +21658,6 @@ msgstr "MiniDLNA on seadistamata"
 msgid "Sorry feeds are down for maintenance, please try again later."
 msgstr "Toimuvad serverite hooldetööd. Proovi hiljem uuesti."
 
-msgid "Sorry, it is only possible to record 2 channels at once!"
-msgstr "Kahjuks saab salvestada korraga ainult 2 kanalit"
-
 #
 msgid "Sorry no backups found!"
 msgstr "Varukoopiat ei leitud!"
@@ -21746,6 +21668,9 @@ msgstr "uShare on seadistamata"
 #, python-format
 msgid "Sorry, %s has not been installed!"
 msgstr "%s ei ole paigaldatud!"
+
+msgid "Sorry, it is only possible to record 2 channels at once!"
+msgstr "Kahjuks saab salvestada korraga ainult 2 kanalit"
 
 msgid "Sorry, no backups found!"
 msgstr "Varukoopiat ei leitud!"
@@ -23822,15 +23747,15 @@ msgstr "See valik määrab üldise viiteaja stereo heliga heliribadele."
 msgid "This option set the level of suppression of mosquito noise (Mosquito Noise is random aliasing as a result of strong compression). Obviously this goes at the cost of picture details."
 msgstr "See valik määrab moskiitomüra summutamise taseme. Seda tehakse pildi üksikasjade arvelt."
 
-msgid "This option sets the picture contrast."
-msgstr "See valik määrab pildi kontrasti."
-
 msgid "This option sets the picture brightness."
 msgstr "See valik määrab pildi heleduse."
 
 # VideoEnhancement
 msgid "This option sets the picture color space."
 msgstr "See valik määrab pildi värviruumi."
+
+msgid "This option sets the picture contrast."
+msgstr "See valik määrab pildi kontrasti."
 
 msgid "This option sets the picture flesh tones."
 msgstr "See valik määrab pildi nahatoonid."
@@ -23864,9 +23789,6 @@ msgstr ""
 
 msgid "This service is protected by a parental control PIN!"
 msgstr "see kanal on kaitstud lapselukuga"
-
-msgid "Set the time prefix for each line in the log file. The 'Boot time' is the number of seconds since your %s %s was last booted."
-msgstr ""
 
 msgid "This setting allows the tuner configuration to be a duplication of another configured tuner."
 msgstr "See säte võimaldab kasutada juba seadistatud teise tuuneri seadistusi."
@@ -24444,9 +24366,6 @@ msgstr "Kaabelvõrgu sageduste otsing. Oota..."
 
 msgid "Try to find used transponders in terrestrial network.. please wait..."
 msgstr "Maapealse võrgu sageduste otsing. Oota..."
-
-msgid "When enabled, try to prevent restarts for recoverable software errors so as to maintain the availability of the receiver."
-msgstr ""
 
 msgid "Try to send repeated commands if not all commands were executed (e.g. TV wake up, but not switched to correct input)."
 msgstr ""
@@ -26102,7 +26021,7 @@ msgid ""
 msgstr ""
 "Tere tulemast salvestise lõikajasse.\n"
 "\n"
-"Keri lõikekoha algusesse.Vajuta OK, 'lõike algus'.\n"
+"Keri lõikekoha algusesse. Vajuta OK, 'lõike algus'.\n"
 "\n"
 "Edasi otsi lõike lõpp, vajuta OK, vali 'lõike lõpp'. Tehtud."
 
@@ -26178,7 +26097,19 @@ msgstr "Kui lubatud, kaasatakse AIT andmed http voogudesse. See võimaldab vastu
 msgid "When enabled, EIT data will be included in http streams. This allows a client receiver to show EPG."
 msgstr "Kui lubatud, kaasatakse EIT andmed http voogudesse. See võimaldab klientvastuvõtjal EPG kasutamise."
 
+msgid "When enabled, GStreamer debug log files will be created. GStreamer log files contain detailed information documenting most of the GStreamer actions and functions. These logs can assist the developers to find and fix issues in GStreamer."
+msgstr ""
+
+msgid "When enabled, GStreamer pipeline graph files will be created for software decoded media files. These are '.dot' files that describe the topology of the media playback pipeline, along with the capabilities negotiated in each link."
+msgstr ""
+
+msgid "When enabled, MultiBoot information detected during system boot will be added to the debug log file."
+msgstr ""
+
 msgid "When enabled, SDT and BAT data will be included in http streams."
+msgstr ""
+
+msgid "When enabled, SEC/DiSEqC debug data will be added to the debug log file."
 msgstr ""
 
 msgid "When enabled, a new buffer is started for each event. When disabled, a continuous buffer is kept across different events. File systems such as FAT32 still require physical file parts, which are played as one buffer. Cleanup does not limit the size of an active buffer."
@@ -26205,6 +26136,9 @@ msgid "When enabled, a recording is allowed to interrupt live TV, when there are
 msgstr "Kui lubatud, võivad salvestused vaba tuuneri puudumisel saate vaatamise katkestada."
 
 msgid "When enabled, a warning will be displayed if a command will stop time shift. An option to stop or to continue the time shift will be displayed."
+msgstr ""
+
+msgid "When enabled, action map data will be added to the debug log file."
 msgstr ""
 
 msgid "When enabled, allow Samba network access without a password."
@@ -26240,6 +26174,12 @@ msgstr "Kui lubatud, on http voogude vaatamiseks vajalik autentimine."
 msgid "When enabled, automatically save completed time shift buffers as recordings. This applies to newly started buffers. With event splitting disabled, saving starts when the buffer is stopped. Saved recordings are not removed by the time shift cleanup."
 msgstr ""
 
+msgid "When enabled, available keyboard key map file details will be added to the debug log file."
+msgstr ""
+
+msgid "When enabled, bouquet database information will be added to the debug log file."
+msgstr ""
+
 msgid "When enabled, bypass HDMI EDID checking."
 msgstr ""
 
@@ -26252,8 +26192,14 @@ msgstr "Kui lubatud, venitatakse 4:3 sisuga pilti täitmaks kogu ekraani."
 msgid "When enabled, continue to the next bouquet when the last channel of the current bouquet is reached while changing channels."
 msgstr "Kui lubatud, liigutakse kanalivahetusel käesoleva lemmiknimekirja lõppu jõudes järgmisesse lemmiknimekirja."
 
+msgid "When enabled, core dump files will be created. Core dumps are helpful for developers in case of a FATAL SIGNAL crash in the C++ code. Core dump files can be large so adjust the log space quota and select an appropriate log file location."
+msgstr ""
+
 msgid "When enabled, deleted recordings are moved to the trashcan, instead of being deleted immediately."
 msgstr "Kui lubatud, ei kustutata salvestisi silmapilkselt, vaid liigutatakse prügikasti."
+
+msgid "When enabled, detailed DAB+ receiver, packet, MOT and SPI information will be added to the debug log file."
+msgstr ""
 
 msgid "When enabled, do not automatically switch to live TV when playback reaches the end of the time shift buffer. Enable this only for plugins that require continued time shift playback, such as alternative audio plugins."
 msgstr ""
@@ -26261,11 +26207,32 @@ msgstr ""
 msgid "When enabled, external subtitles will be always turned on for playback movie."
 msgstr "Kui lubatud, käivitatakse välised subtiitrid alati koos filmiga."
 
+msgid "When enabled, extra DVB details will be added to the debug log file."
+msgstr ""
+
+msgid "When enabled, extra DVB scan data will be added to the debug log file."
+msgstr ""
+
+msgid "When enabled, extra DVB time sync data will be added to the debug log file."
+msgstr ""
+
+msgid "When enabled, extra EPG data will be added to the debug log file."
+msgstr ""
+
+msgid "When enabled, extra information will be added to the log file to try and explain the reason why the spinner is being displayed."
+msgstr "Määra 'jah' silumiseks, et leida hangumise animatsiooni algpõhjus."
+
+msgid "When enabled, extra teletext details will be added to the debug log file."
+msgstr ""
+
 msgid "When enabled, graphical DVB subtitles are preferred over teletext subtitles, when both types are available."
 msgstr "Kui lubatud, eelistatakse mõlema saadavusel DVB subtiitreid teleteksti omadele."
 
 msgid "When enabled, graphical DVB subtitles will be displayed at their original position."
 msgstr "Kui lubatud, kuvatakse DVB subtiitrid nende algsel asukohal."
+
+msgid "When enabled, international language and country information detected during system boot will be added to the debug log file."
+msgstr ""
 
 #
 msgid "When enabled, it is possible to leave the movie player with exit."
@@ -26274,11 +26241,17 @@ msgstr "Kui lubatud, saab lõpetada taasesituse EXIT nupuga."
 msgid "When enabled, keep the Wi-Fi adapter in low-power scan mode during Standby to allow the receiver to be powered on by a remote network signal (Magic Packet)."
 msgstr ""
 
+msgid "When enabled, log files will be created. Log files contain detailed information documenting most of the system actions and functions. These logs can assist the developers to find and fix issues in the system."
+msgstr "Võimaldab lubada silumislogid. Need sisaldavad väga üksikasjalikku teavet kõigist süsteemi tegevustest."
+
 msgid "When enabled, map root to nobody (more secure). When disabled, full root access is available."
 msgstr ""
 
 msgid "When enabled, measure power consumption to detect when the rotor stops turning (when supported by the tuner)."
 msgstr "Kui lubatud, mõõdetakse energia kulu, tuvastamaks ajami pööramise lõppemist (kui vastuvõtja seda toetab)."
+
+msgid "When enabled, network information will be added to the debug log file."
+msgstr ""
 
 msgid "When enabled, network trashcans are probed for cleaning."
 msgstr "Kui lubatud, uuritakse kustutamisel ka võrgukettaid."
@@ -26289,6 +26262,9 @@ msgstr ""
 msgid "When enabled, obtain the IP address, subnet mask, gateway, and DNS settings automatically via DHCP."
 msgstr ""
 
+msgid "When enabled, opkg package manager output data will be added to the debug log file."
+msgstr ""
+
 msgid "When enabled, pressing '0' will zap you to the selected panic channel and delete your zap-history."
 msgstr ""
 
@@ -26296,7 +26272,16 @@ msgstr ""
 msgid "When enabled, reformat subtitles to match the width of the screen."
 msgstr "Kui lubatud, seatakse subtiitrid vastavusse ekraani laiusega."
 
+msgid "When enabled, remote control definition and mapping data will be added to the debug log file."
+msgstr ""
+
+msgid "When enabled, screen names and resolution data will be added to the debug log file."
+msgstr ""
+
 msgid "When enabled, seconds will be shown in time displays. The seconds display will be based on your selection but will be influenced by code and space requirements and the skin."
+msgstr ""
+
+msgid "When enabled, seek/time shift debugging data will be added to the debug log file."
 msgstr ""
 
 msgid "When enabled, services without EPG data will be hidden."
@@ -26308,10 +26293,16 @@ msgstr "Kui lubatud, kuvatakse kanalinimekirjas kanali numbrid."
 msgid "When enabled, show status or error messages."
 msgstr "Kui lubatud, näidatakse oleku- ja veateateid."
 
+msgid "When enabled, show the Log Manager option in the Extensions screen."
+msgstr "Võimaldab logihalduri näitamise laienduste menüüs (sinine nupp)."
+
 msgid "When enabled, specify custom DNS settings for this adapter instead of using the global DNS settings."
 msgstr ""
 
 msgid "When enabled, stops time shift from being used if a recording is in progress. This is advisable for USB sticks or other slow media."
+msgstr ""
+
+msgid "When enabled, storage device information detected during system boot and hot plug events will be added to the debug log file."
 msgstr ""
 
 msgid "When enabled, subtitles for the hearing impaired can be used."
@@ -26328,6 +26319,9 @@ msgstr "Kui lubatud, puhverdatakse teleteksti lehed, võimaldamaks kiiremat ligi
 
 msgid "When enabled, teletext subtitles will be displayed at their original position."
 msgstr "Kui lubatud, kuvatakse teleteksti subtiitrid nende algsel asukohal."
+
+msgid "When enabled, text encoding information will be added to the debug log file."
+msgstr ""
 
 # /data/setup.xml
 msgid "When enabled, the PiP can be closed by pressing the EXIT button."
@@ -26385,6 +26379,12 @@ msgid "When enabled, this setting has more weight than 'Preferred tuner'."
 msgstr "Määrates 'jah' on see seadistus eelistatum kui 'Eelistatud tuuner'."
 
 msgid "When enabled, time shift starts automatically in background after the selected time."
+msgstr ""
+
+msgid "When enabled, timer debugging data will be added to the debug log file."
+msgstr ""
+
+msgid "When enabled, try to prevent restarts for recoverable software errors so as to maintain the availability of the receiver."
 msgstr ""
 
 msgid "When enabled, turn on the software descrambling of CSA-ALT services. Takes effect with the next channel switch."
@@ -26446,6 +26446,9 @@ msgstr ""
 
 msgid "When the red box is correctly visible press the GREEN button to save the settings and exit."
 msgstr ""
+
+msgid "When the sum of the log file sizes exceeds the selected quota the oldest log files will be deleted until the quota limit is restored."
+msgstr "Kui logidele määratud kettaruumi ülempiir on saavutatud, siis vanimad kustutatakse."
 
 msgid "When tuned to a service, the system normally scans the transponder for changes and saves them. Enable only if you know what you're doing."
 msgstr "Olles häälestatud kanalile, uurib süsteem tavaliselt transponderi muudatusi ja salvestab need. Määra 'jah' ainult juhul, kui oled täiesti kindel, et tead, mida teed."
@@ -27628,6 +27631,12 @@ msgstr "Jah (säilita fiidid)"
 
 msgid "®"
 msgstr ""
+
+#~ msgid "Crash at skin error for debug reasons"
+#~ msgstr "Kujunduse vigade eiramine"
+
+#~ msgid "Select 'No' to only write a log message to the debug log file."
+#~ msgstr "Kui keelatud, kirjutatakse silumislogisse ainult silumise sõnum "
 
 #~ msgid "Reset playback position"
 #~ msgstr "Lähtesta taasesituskoht"

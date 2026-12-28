@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: OpenATV Enigma2\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-21 11:43+0000\n"
+"POT-Creation-Date: 2026-12-25 18:39+0000\n"
 "PO-Revision-Date: 2026-12-21 15:15+0000\n"
 "Last-Translator: Adga56 <adga56@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Lithuanian <https://hosted.weblate.org/projects/openatv/enigma2-7-0-po/lt/>\n"
@@ -1477,6 +1477,9 @@ msgstr "pridėti kanalą į paketą"
 msgid "Add Service To Favorites"
 msgstr "pridėti kanalą į mėgstamiausius"
 
+msgid "Add Sub-Bouquet"
+msgstr ""
+
 msgid "Add Timer"
 msgstr "Pridėti laikmatį"
 
@@ -1890,27 +1893,11 @@ msgstr "Leidžia naudoti televizoriaus nuotolinio valdymo pultą imtuvui valdyti
 msgid "Allows you to adjust how long the resolution information is displayed on screen."
 msgstr "Leidžia koreguoti ekrano raiškos informacijos rodymo laiką."
 
-msgid "When enabled, GStreamer debug log files will be created. GStreamer log files contain detailed information documenting most of the GStreamer actions and functions. These logs can assist the developers to find and fix issues in GStreamer."
-msgstr "Leidžia įjungti GStreamer derinimo žurnalą. Juose pateikiama labai išsami informacija apie viską, ką daro GStreamer sistema."
-
-msgid "When enabled, GStreamer pipeline graph files will be created for software decoded media files. These are '.dot' files that describe the topology of the media playback pipeline, along with the capabilities negotiated in each link."
-msgstr "Leidžia įjungti GStreamer vamzdynų grafikus. Tai yra .dot failai, apibūdinantys jūsų vamzdyno topologiją, kartu su dangteliais, dėl kurių deramasi kiekvienoje nuorodoje."
-
-msgid "When enabled, log files will be created. Log files contain detailed information documenting most of the system actions and functions. These logs can assist the developers to find and fix issues in the system."
-msgstr "Leidžia įjungti klaidų žurnalus. Juose yra labai išsami informacija apie visos sistemos darbą."
-
 msgid "Allows you to enable/disable displaying icons on the front panel."
 msgstr "Leidžia įjungti/išjungti piktogramų rodymą priekinio skydelio ekrane."
 
 msgid "Allows you to hide the extensions of known file types."
 msgstr "Leidžia paslėpti žinomų failų tipų plėtinius."
-
-#, fuzzy
-msgid "Select the maximum size of any single log file. Larger files are trimmed regularly by removing the oldest entries."
-msgstr "Leidžia jums nustatyti atskirų derinimo žurnalų maksimalius dydžius (MB). Pasiekus, dydį, bus sukuriamas naujas failas."
-
-msgid "When enabled, show the Log Manager option in the Extensions screen."
-msgstr "Leidžia rodyti/slėpti žurnalų valdymą plėtinių lange (MĖLYNAS mygtukas)."
 
 msgid "Allows you to show/hide OScam/CCcam in the Extension Menu screen (BLUE button)."
 msgstr "Leidžia parodyti/slėpti OScam/CCcam plėtinio meniu ekrane (MĖLYNAS mygtukas)."
@@ -2001,9 +1988,6 @@ msgstr "Amerikietiškas futbolas"
 
 msgid "Amharic"
 msgstr "Amharų"
-
-msgid "Amlogic"
-msgstr "Amloginė"
 
 msgid "Amlogic remote"
 msgstr "Amloginis nuotolinio valdymo pultas"
@@ -2149,6 +2133,9 @@ msgstr "Ar tikrai norite pašalinti visus kabelinius kanalus?"
 
 msgid "Are you sure to remove all terrestrial services?"
 msgstr "Ar tikrai norite pašalinti visus antžeminius kanalus?"
+
+msgid "Are you sure to remove this bouquet and all its sub-bouquets?"
+msgstr ""
 
 msgid "Are you sure to remove this entry?"
 msgstr "Ar tikrai norite pašalinti šį įrašą?"
@@ -2941,7 +2928,7 @@ msgid "Boot-up action"
 msgstr "Veiksmas paleidžiant"
 
 msgid "Bosnia and Herzegovina"
-msgstr "Bosnija ir Hercogovina"
+msgstr "Bosnija ir Hercegovina"
 
 msgid "Bosnian"
 msgstr "Bosnių"
@@ -3027,9 +3014,6 @@ msgstr "Transliavimo sistemos"
 
 msgid "Broadcasting/Press"
 msgstr "transliacijos/spauda"
-
-msgid "Broadcom"
-msgstr "Broadcom"
 
 msgid "Broadcom default"
 msgstr "Broadcom numatytoji sistema"
@@ -3481,11 +3465,11 @@ msgstr "Atšaukti visus pakeistus parametrus ir išeiti iš visų meniu"
 msgid "Cancel any changed tags and exit"
 msgstr "Atšaukti visas pakeistas žymes ir išeiti"
 
-msgid "Cancel any changes to the active locale/language and exit all menus"
-msgstr "Atšaukti visus aktyvios lokalės / kalbos pakeitimus ir išeiti iš visų meniu"
-
 msgid "Cancel any changes to the active locale/language and exit"
 msgstr "Atšaukti visus aktyvios lokalės / kalbos pakeitimus ir išeiti"
+
+msgid "Cancel any changes to the active locale/language and exit all menus"
+msgstr "Atšaukti visus aktyvios lokalės / kalbos pakeitimus ir išeiti iš visų meniu"
 
 msgid "Cancel any text changes and exit"
 msgstr "Atšaukti bet kokius tekstinius pakeitimus ir užverti"
@@ -3777,7 +3761,7 @@ msgid "Channel Selection Settings"
 msgstr "Kanalo pasirinkimo parametrai"
 
 msgid "Channel Selection picon path"
-msgstr "Kanalo pasirinkimo kogotipų kelias"
+msgstr "Kanalo pasirinkimo logotipų kelias"
 
 msgid "Channel Zapping And Keys"
 msgstr "Kanalų perjungimas ir mygtukai"
@@ -3958,10 +3942,6 @@ msgstr "Pasirinkimų sąrašo tvarkos veiksmai"
 msgid "Choice List Selection Actions"
 msgstr "Pasirinkimų sąrašo pasirinkimo veiksmai"
 
-#, python-format
-msgid "Choose where to put \"%s\""
-msgstr "Pasirinkite kur dėti \"%s\""
-
 msgid "Choose Tuner"
 msgstr "Pasirinkite imtuvą"
 
@@ -4033,6 +4013,10 @@ msgstr "Pasirinkite, kas vyks paspaudus '0' mygtuką, kai aktyvuotas PiP."
 
 msgid "Choose where to mount your devices to:"
 msgstr "Pasirinkite, kur pajungti įrenginius:"
+
+#, python-format
+msgid "Choose where to put \"%s\""
+msgstr "Pasirinkite kur dėti \"%s\""
 
 msgid "Choose which level of menu/setting's to display. 'Expert'-level shows all items."
 msgstr "Pasirinkite, kokiu prieigos lygiu bus pateikta meniu ir nuostatos. 'Eksperto lygis' leidžia prieigą prie visų nuostatų."
@@ -5048,9 +5032,6 @@ msgstr "Kopijuoti šiuos %d katalogus/failus?"
 msgid "Copying files"
 msgstr "Kopijuojami failai"
 
-msgid "When enabled, core dump files will be created. Core dumps are helpful for developers in case of a FATAL SIGNAL crash in the C++ code. Core dump files can be large so adjust the log space quota and select an appropriate log file location."
-msgstr ""
-
 msgid "Cornish"
 msgstr "Cornish"
 
@@ -5131,9 +5112,6 @@ msgstr ""
 
 msgid "Crash Logs"
 msgstr "Gedimų žurnalai"
-
-msgid "Crash at skin error for debug reasons"
-msgstr "Temos gedimas dėl derinimo priežasčių"
 
 msgid "Create"
 msgstr "Sukurti"
@@ -5741,7 +5719,7 @@ msgstr ""
 
 #, python-format
 msgid "Date: %s   Author: %s"
-msgstr "Data: %s   Authorius: %s"
+msgstr "Data: %s   Autorius: %s"
 
 #, python-format
 msgid "Date: %s   Author: %s   Commit by: %s"
@@ -5817,14 +5795,14 @@ msgstr "Visiškai išjungti"
 msgid "Default"
 msgstr "Numatytasis"
 
-msgid "Default (keymap.xml)"
-msgstr "Numatytąjį  (keymap.xml)"
-
 msgid "Default 'After event' *"
 msgstr "Numatytasis 'po įvykio' *"
 
 msgid "Default 'Timer type' *"
 msgstr "Numatytasis 'Laikmačio tipas' *"
+
+msgid "Default (keymap.xml)"
+msgstr "Numatytąjį  (keymap.xml)"
 
 msgid "Default Astra (13e-19e)"
 msgstr "numatytasis Astra (13e-19e)"
@@ -6272,9 +6250,6 @@ msgstr "DVB-T nuotolinio atsarginio imtuvo paskirties vieta"
 
 msgid "Destination of fallback remote receiver."
 msgstr "Atsarginio nuotolinio imtuvo paskirtis"
-
-msgid "Select the level of detail to be added to the GStreamer log files."
-msgstr "Išsami GStreamer žurnalo informacija"
 
 msgid "Details"
 msgstr "Išsamiau"
@@ -7494,66 +7469,6 @@ msgstr "Įjungti teleteksto kaupimą"
 msgid "Enable the advanced HDMI-CEC setting options."
 msgstr "Įjunkite išplėstines HDMI-CEC parametrų parinktis."
 
-msgid "When enabled, MultiBoot information detected during system boot will be added to the debug log file."
-msgstr "Įjunkite šią parinktį, kad prie derinimo žurnalo failo pridėtumėte sistemos įkrovos metu aptiktą \"MultiBoot\" informaciją."
-
-msgid "When enabled, action map data will be added to the debug log file."
-msgstr "Įjunkite šią parinktį, jei norite pridėti veiksmų schemą / nuotolinio valdymo susiejimo duomenis į derinimo žurnalo failą."
-
-msgid "When enabled, bouquet database information will be added to the debug log file."
-msgstr ""
-
-msgid "When enabled, detailed DAB+ receiver, packet, MOT and SPI information will be added to the debug log file."
-msgstr ""
-
-msgid "When enabled, extra DVB details will be added to the debug log file."
-msgstr ""
-
-msgid "When enabled, extra DVB scan data will be added to the debug log file."
-msgstr "Įjunkite šią parinktį, kad pridėtumėte papildomų DVB nuskaitymo duomenų prie derinimo žurnalo failo."
-
-msgid "When enabled, extra DVB time sync data will be added to the debug log file."
-msgstr ""
-
-msgid "When enabled, extra EPG data will be added to the debug log file."
-msgstr "Įjunkite šią parinktį, kad pridėtumėte papildomų EPG duomenų prie derinimo žurnalo failo."
-
-msgid "When enabled, extra teletext details will be added to the debug log file."
-msgstr ""
-
-msgid "When enabled, international language and country information detected during system boot will be added to the debug log file."
-msgstr ""
-
-msgid "When enabled, available keyboard key map file details will be added to the debug log file."
-msgstr "Įjunkite šią parinktį, jei į derinimo žurnalo failą norite įtraukti klaviatūros klavišų plano duomenis."
-
-msgid "When enabled, network information will be added to the debug log file."
-msgstr ""
-
-msgid "When enabled, opkg package manager output data will be added to the debug log file."
-msgstr "Įgalinti šią parinktį įtraukti opkg išvesties duomenis į derinimo žurnalo failą."
-
-msgid "When enabled, remote control definition and mapping data will be added to the debug log file."
-msgstr "Įjunkite šią parinktį, jei į derinimo žurnalo failą norite įtraukti nuotolinio valdymo duomenis."
-
-msgid "When enabled, screen names and resolution data will be added to the debug log file."
-msgstr "Įjunkite šią parinktį, jei į derinimo žurnalo failą norite įtraukti ekrano pavadinimus ir skiriamosios gebos duomenis."
-
-msgid "When enabled, seek/time shift debugging data will be added to the debug log file."
-msgstr ""
-
-msgid "When enabled, storage device information detected during system boot and hot plug events will be added to the debug log file."
-msgstr ""
-
-msgid "When enabled, text encoding information will be added to the debug log file."
-msgstr ""
-
-msgid "When enabled, timer debugging data will be added to the debug log file."
-msgstr "Įjunkite šią parinktį, kad pridėtumėte laikmačio derinimo duomenis prie derinimo žurnalo failo."
-
-msgid "When enabled, SEC/DiSEqC debug data will be added to the debug log file."
-msgstr ""
-
 msgid "Enable this option to show all the available Information screens in the Information menu item list."
 msgstr ""
 
@@ -8393,7 +8308,7 @@ msgid "Expand/collapse the selected host, or use the selected share"
 msgstr ""
 
 msgid "Experimental film/video"
-msgstr "eksperimentinis filmas/vaidzas"
+msgstr "eksperimentinis filmas/vaizdas"
 
 msgid "Experimental mode"
 msgstr "Eksperimentinis režimas"
@@ -9790,9 +9705,6 @@ msgstr "Herero"
 msgid "Hexadecimal"
 msgstr "Šešioliktainis"
 
-msgid "HiSilicon"
-msgstr "Hisilicon"
-
 msgid "HiSilicon specific information"
 msgstr "Specifinė HiSilicon informacija"
 
@@ -10182,12 +10094,6 @@ msgstr "Laukimo laikas: "
 msgid "Ido"
 msgstr "Ido"
 
-msgid "Select the number of crashes for which a recovery will be attempted before a GUI restart is forced. If 'Never' is selected a GUI restart will be forced after 100 crashes."
-msgstr "Jei \"niekada\", bus priverstinai paleista iš naujo, nepaisant to, kad po 100 gedimų."
-
-msgid "Select the number of Python crashes that will show the crash screen and write a crash log. Later crashes are hidden until the restart limit has been reached. If 'Never' is selected the first crash will still be logged."
-msgstr "Jei \"niekada\", įrašys pranešimą apie gedimą, nepaisant to, kad įvyko pirmasis gedimas."
-
 msgid "If EPG available"
 msgstr ""
 
@@ -10214,9 +10120,6 @@ msgstr "Jei įjungta, naudokite laiko langą, kad nustatytumėte gilaus budėjim
 
 msgid "If enabled, the new GStreamer playback engine will be used."
 msgstr "Jei įjungta, bus naudojamas naujas GStreamer atkūrimo variklis."
-
-msgid "When the sum of the log file sizes exceeds the selected quota the oldest log files will be deleted until the quota limit is restored."
-msgstr "Jei žurnalai jau išnaudoja maksimalią jiems skirtą erdvę, įkeliant naują, seniausias bus ištrintas."
 
 msgid "If the Deep Standby workaround is enabled wait until the system time is synchronized. Depending on the requirement the device wake up will continuing after a maximum of 2 minutes."
 msgstr "Jei įjungtas gilus pristabdymo sprendimas, palaukite, kol bus sinchronizuojamas sistemos laikas. Priklausomai nuo reikalavimo, prietaisas pabus po 2 minučių."
@@ -11371,9 +11274,6 @@ msgstr ""
 msgid "Limit character set for recording filenames"
 msgstr "Riboti simbolių rinkinį, naudojamą įrašomų failų pavadinimuose"
 
-msgid "Log file size limit"
-msgstr "Riboti klaidų žurnalo dydį"
-
 msgid "Limit east"
 msgstr "Rytų riba"
 
@@ -11591,16 +11491,28 @@ msgstr "Gedimų žurnalas %d/%d"
 msgid "Log Manager"
 msgstr "Žurnalų valdymas"
 
-msgid "Log Retention And Access"
-msgstr ""
-
 #, python-format
 msgid "Log file '%s' deleted."
 msgstr "Žurnalo failas '%s' panaikintas."
 
+msgid "Log file location"
+msgstr "Žurnalų vieta"
+
+msgid "Log file quota"
+msgstr "Maksimali naudojama apimtis"
+
+msgid "Log file retention"
+msgstr "Maksimalus dienų skaičius"
+
+msgid "Log file size limit"
+msgstr "Riboti klaidų žurnalo dydį"
+
 #, python-format
 msgid "Log file: '%s'  (%s)"
 msgstr "Žurnalo failas: '%s'  (%s)"
+
+msgid "Log files older than the retention period will be deleted."
+msgstr "Senesni žurnalai, negu (nurodyti dienų) bus ištrinti."
 
 msgid "Log python stack trace on spinner"
 msgstr "Prisijungti python steką ant suktuko"
@@ -11625,12 +11537,6 @@ msgstr ""
 
 msgid "Logs Settings"
 msgstr "Žurnalų nustatymai"
-
-msgid "Log file location"
-msgstr "Žurnalų vieta"
-
-msgid "Log files older than the retention period will be deleted."
-msgstr "Senesni žurnalai, negu (nurodyti dienų) bus ištrinti."
 
 msgid "Long <</>>"
 msgstr "Ilgas spaudimas << / >>"
@@ -11968,14 +11874,8 @@ msgstr ""
 msgid "Maximum minutes to jump %d!"
 msgstr "Maksimalus minučių skaičius, kad peršokti %d !"
 
-msgid "Log file retention"
-msgstr "Maksimalus dienų skaičius"
-
 msgid "Maximum number of days in EPG"
 msgstr "Maksimalus EPG dienų skaičius"
-
-msgid "Log file quota"
-msgstr "Maksimali naudojama apimtis"
 
 msgid "Mayotte"
 msgstr "Majotas"
@@ -12369,6 +12269,9 @@ msgstr "Perkelti PiP"
 msgid "Move PiP to main picture"
 msgstr "Perkelti PiP į pagrindinį vaizdą"
 
+msgid "Move To Bouquet"
+msgstr ""
+
 msgid "Move Up"
 msgstr ""
 
@@ -12740,6 +12643,9 @@ msgid "Moving files"
 msgstr "Perkeliami failai"
 
 msgid "Moving rotor and tuning DAB+ satellite feed..."
+msgstr ""
+
+msgid "Moving the bouquet failed!"
 msgstr ""
 
 msgid "Moving to position"
@@ -13134,7 +13040,7 @@ msgid "Never abort"
 msgstr "niekada nenutraukti"
 
 msgid "Never decrypt the content while recording. This overrides the individual timer settings globally. If enabled, recordings are stored in crypted presentation and must be decrypted afterwards (sometimes called offline decoding)."
-msgstr "Niekada neiškoduoti įrašomo turinio. Tai atšaukia bendruosius visų laikmačių nustatymus. Jei įjungta, įrašai saugomi šifruoti ir vėliau turi būti iškoduojami (tai kartais vadimama iškodavimu atsijungus). Numatytasis: 'Ne'."
+msgstr "Niekada neiškoduoti įrašomo turinio. Tai atšaukia bendruosius visų laikmačių nustatymus. Jei įjungta, įrašai saugomi šifruoti ir vėliau turi būti iškoduojami (tai kartais vadinama iškodavimu atsijungus). Numatytasis: 'Ne'."
 
 msgid "Never decrypt while recording"
 msgstr "Įrašinėjant, niekada neiškoduoti"
@@ -13302,15 +13208,6 @@ msgstr ""
 msgid "No Name"
 msgstr ""
 
-msgid ""
-"No settings loaded!\n"
-"\n"
-"Please install a settings list first."
-msgstr ""
-"Jokie nustatymai neįkelti !!\n"
-"\n"
-"Pirmiausia įdiekite nustatymų sąrašą"
-
 msgid "No TS recorder available"
 msgstr "Nėra TS įrašymo įrenginio"
 
@@ -13455,6 +13352,15 @@ msgstr "Nėra kanalų"
 
 msgid "No services/providers selected"
 msgstr "Nepasirinkti kanalai/teikėjai"
+
+msgid ""
+"No settings loaded!\n"
+"\n"
+"Please install a settings list first."
+msgstr ""
+"Jokie nustatymai neįkelti !!\n"
+"\n"
+"Pirmiausia įdiekite nustatymų sąrašą"
 
 msgid "No shares found."
 msgstr ""
@@ -13754,6 +13660,9 @@ msgstr "IP adresų skaičius"
 msgid "Number of Slots"
 msgstr ""
 
+msgid "Number of crashes to show and log"
+msgstr "Rodyti gedimų informaciją ekrane ir įrašyti gedimų žurnalą x kartų"
+
 msgid "Number of digits in service number"
 msgstr "Kanalo numerio skaitmenų skaičius"
 
@@ -13977,9 +13886,6 @@ msgstr "tik budėjimo režime"
 
 msgid "Only include recordings made during this period."
 msgstr ""
-
-msgid "Select the GStreamer categories to be logged."
-msgstr "Registruoti tik GStreamer kategorijos derinimo informaciją. * Reiškia visas kategorijas."
 
 msgid "Only move the dish quickly after this hour."
 msgstr "Tik greitai perkelti anteną po šios valandos."
@@ -14306,7 +14212,7 @@ msgid "Ordinary"
 msgstr "Paprastieji"
 
 msgid "Orientation"
-msgstr "Orentacija"
+msgstr "Orientacija"
 
 msgid "Original"
 msgstr "Originali"
@@ -15021,6 +14927,9 @@ msgstr "Įrašykite naujojo katalogo pavadinimą"
 
 msgid "Please enter a name for the new marker"
 msgstr "Įrašykite naujo žymeklio pavadinimą"
+
+msgid "Please enter a name for the new sub-bouquet"
+msgstr ""
 
 msgid "Please enter a new filename, the extension may not be changed:"
 msgstr "Įveskite naują failo pavadinimą, plėtinys gali būti nepakeistas:"
@@ -16720,6 +16629,12 @@ msgstr "Pašalinama paslauga"
 msgid "Removing partition table"
 msgstr "Pašalinama skaidinių lentelė"
 
+msgid "Removing the bouquet failed!"
+msgstr ""
+
+msgid "Removing the bouquet files failed!"
+msgstr ""
+
 msgid "Rename"
 msgstr "Pervardinti"
 
@@ -17607,6 +17522,9 @@ msgstr "Išsaugotos eilutės scenarijaus pranešimuose"
 msgid "Saving EPG Cache..."
 msgstr "Išsaugoma EPG talpykla..."
 
+msgid "Saving the bouquet failed!"
+msgstr ""
+
 msgid "Saving time shift files"
 msgstr "Išsaugomi laiko poslinkio failai"
 
@@ -17929,9 +17847,6 @@ msgstr ""
 
 msgid "Select 'Enabled' if this tuner has a signal cable connected, otherwise select 'Nothing connected'."
 msgstr "Pasirinkite 'įjungta', jei šis imtuvas turi prijungtą signalinį kabelį, kitaip pasirinkite 'nieko neprijungta'."
-
-msgid "Select 'No' to only write a log message to the debug log file."
-msgstr "jei nustatyta \"ne\", tik derinimo pranešimas įrašomas į derinimo žurnalą "
 
 msgid "Select 'Polarization' if using a 'Universal' LNB, otherwise consult your LNB specifications."
 msgstr "Jei naudojate 'universalią' LNB, pasirinkite 'polarizacija', kitaip kreipkitės į savo LNB specifikacijų lapą."
@@ -18648,6 +18563,9 @@ msgstr ""
 msgid "Select the DNS server(s) that will be used to lookup hostnames to resolve IP addresses."
 msgstr "Pasirinkite numatytųjų DNS parametrų šaltinį."
 
+msgid "Select the GStreamer categories to be logged."
+msgstr "Registruoti tik GStreamer kategorijos derinimo informaciją. * Reiškia visas kategorijas."
+
 msgid "Select the HDMI colorimetry to be used while HDR content is shown. This option is only used if 'HDMI colorimetry' is set to 'Auto'."
 msgstr ""
 
@@ -18937,6 +18855,9 @@ msgstr ""
 msgid "Select the layout of the installed plugins in the Plugin Browser screen. NOTE: The change is not immediate but will be seen when Plugin Browser is restarted!"
 msgstr ""
 
+msgid "Select the level of detail to be added to the GStreamer log files."
+msgstr "Išsami GStreamer žurnalo informacija"
+
 msgid "Select the list of LCN rules to be applied to the scan."
 msgstr ""
 
@@ -18957,6 +18878,10 @@ msgstr ""
 
 msgid "Select the manufacturer of your SCR device. If the manufacturer is not listed, set 'SCR' to 'User defined' and enter the device parameters manually according to its specifications."
 msgstr "Pasirinkite SCR įrenginio gamintoją. Jei gamintojas nėra įtrauktas į sąrašą, 'SCR' pasirinkite į 'vartotojo nustatytas' ir rankiniu būdu įveskite prietaiso parametrus pagal specifikacijų lapą."
+
+#, fuzzy
+msgid "Select the maximum size of any single log file. Larger files are trimmed regularly by removing the oldest entries."
+msgstr "Leidžia jums nustatyti atskirų derinimo žurnalų maksimalius dydžius (MB). Pasiekus, dydį, bus sukuriamas naujas failas."
 
 msgid "Select the method of restoring screen resolution and framebuffer when leaving teletext."
 msgstr "Pasirinkite ekrano rezoliucijos atkūrimo metodą ir kadrų buferizaciją išeinant iš teleteksto."
@@ -19006,6 +18931,12 @@ msgstr ""
 
 msgid "Select the next item in the list"
 msgstr ""
+
+msgid "Select the number of Python crashes that will show the crash screen and write a crash log. Later crashes are hidden until the restart limit has been reached. If 'Never' is selected the first crash will still be logged."
+msgstr "Jei \"niekada\", įrašys pranešimą apie gedimą, nepaisant to, kad įvyko pirmasis gedimas."
+
+msgid "Select the number of crashes for which a recovery will be attempted before a GUI restart is forced. If 'Never' is selected a GUI restart will be forced after 100 crashes."
+msgstr "Jei \"niekada\", bus priverstinai paleista iš naujo, nepaisant to, kad po 100 gedimų."
 
 msgid "Select the number of events to be kept in the time shift buffer. Events in excess of this limit will be removed during cleanup. A buffer may contain several physical file parts, which count as one. Buffers still in use remain protected, so the limit may be temporarily exceeded."
 msgstr ""
@@ -19777,6 +19708,9 @@ msgid ""
 "Press YELLOW to set the time zone via geolocation."
 msgstr ""
 
+msgid "Set the time prefix for each line in the log file. The 'Boot time' is the number of seconds since your %s %s was last booted."
+msgstr "Taip nustatomas kiekvienos derinimo žurnalo eilutės priešdėlis. 'Įkrovos laikas' yra sekundžių skaičius nuo tada, kai paskutinį kartą buvo paleistas jūsų %s %s."
+
 msgid "Set the time to hide the InfoBar."
 msgstr "Nustatykite laiką, kad paslėpti info juostą."
 
@@ -19833,10 +19767,10 @@ msgstr ""
 msgid "Set to 'Yes' to enable sending the same TV commands for Deep Standby as for regular Standby."
 msgstr "Jei nustatyta į 'taip', į televizorių bus siunčiamos tos pačios komandos gilaus budėjimo režimo įvykiams, kaip ir įprastų laukimo režimo įvykių metu."
 
-msgid "When enabled, extra information will be added to the log file to try and explain the reason why the spinner is being displayed."
-msgstr "Nustatykite taip, kad būtų pašalinta pagrindinė sukimosi priežastis."
-
 msgid "Set up network"
+msgstr ""
+
+msgid "Set up the Plugin Browser. Here you can select which plugins are shown in the Plugin Browser."
 msgstr ""
 
 msgid "Set up tuner [TUNER]"
@@ -19907,9 +19841,6 @@ msgid "Setup Network Services (Samba, Ftp, NFS, ...)"
 msgstr "Sukonfigūruoti tinklo paslaugas (Samba, Ftp, NFS,...)"
 
 msgid "Setup Plugin Browser"
-msgstr ""
-
-msgid "Set up the Plugin Browser. Here you can select which plugins are shown in the Plugin Browser."
 msgstr ""
 
 msgid "Setup Plugins"
@@ -20391,9 +20322,6 @@ msgstr "Rodyti stulpelius"
 msgid "Show commit log information"
 msgstr ""
 
-msgid "Number of crashes to show and log"
-msgstr "Rodyti gedimų informaciją ekrane ir įrašyti gedimų žurnalą x kartų"
-
 msgid "Show crypto icons"
 msgstr "Rodyti kodavimo piktogramas"
 
@@ -20839,9 +20767,6 @@ msgstr ""
 msgid "Showiframe"
 msgstr "Rodymo rėmelis"
 
-msgid "Shows the Plugin Browser. Here you can set up installed plugins."
-msgstr "Rodyti priedų naršyklę. Čia galite tvarkyti įdiegtus priedus"
-
 msgid "Shows a QR code to open the online manual on your phone or PC"
 msgstr ""
 
@@ -20856,6 +20781,9 @@ msgstr "Rodyti galimus emuliatorius. Čia galite atsisiųsti ir įdiegti juos"
 
 msgid "Shows live TV or informations on LCD."
 msgstr "Rodyti tiesioginę tv arba informacijas LCD."
+
+msgid "Shows the Plugin Browser. Here you can set up installed plugins."
+msgstr "Rodyti priedų naršyklę. Čia galite tvarkyti įdiegtus priedus"
 
 msgid "Shows the icons when new/unseen, else will not show an icon."
 msgstr "Rodo piktogramą kai įvykis naujas/nežiūrėtas, jei nenaujas, nerodo."
@@ -20884,9 +20812,6 @@ msgstr "Vienas greta kito"
 
 msgid "Sierra Leone"
 msgstr "Siera Leonė"
-
-msgid "Sigma Designs"
-msgstr "Sigma dizainas"
 
 msgid "Signal Finder"
 msgstr "Signalų ieškiklis"
@@ -21132,7 +21057,7 @@ msgid "Slide show delay"
 msgstr ""
 
 msgid "Slide show interval (sec.)"
-msgstr "Paveikslėlio rodymo trukmė (sеk.)"
+msgstr "Paveikslėlio rodymo trukmė (sek.)"
 
 msgid "Slide show loop"
 msgstr ""
@@ -21383,9 +21308,6 @@ msgstr "Atsiprašome MiniDLNA konfigūracijos nėra"
 msgid "Sorry feeds are down for maintenance, please try again later."
 msgstr "Atsiprašome šaltiniai neveikia dėl priežiūros darbų, prašome pabandyti vėliau."
 
-msgid "Sorry, it is only possible to record 2 channels at once!"
-msgstr "Atsiprašome, vienu metu galima įrašyti tik 2 kanalus"
-
 msgid "Sorry no backups found!"
 msgstr "Atsiprašome, bet atsarginių kopijų nerasta!"
 
@@ -21395,6 +21317,9 @@ msgstr "Atsiprašome uShare konfigūracijos nėra"
 #, python-format
 msgid "Sorry, %s has not been installed!"
 msgstr "Atsiprašome,%s, nebuvo įdiegta!"
+
+msgid "Sorry, it is only possible to record 2 channels at once!"
+msgstr "Atsiprašome, vienu metu galima įrašyti tik 2 kanalus"
 
 msgid "Sorry, no backups found!"
 msgstr "Atsiprašome, jokių atsarginių kopijų nerasta!"
@@ -22006,7 +21931,7 @@ msgid "Stretch nonlinear"
 msgstr "Ištempti be juodų linijų"
 
 msgid "Strict DLNA"
-msgstr "Тikslus DLNA"
+msgstr "Tikslus DLNA"
 
 msgid "Stripes"
 msgstr "Juostos"
@@ -23439,14 +23364,14 @@ msgstr "Ši parinktis leidžia nustatyti bendrą garso delsą 'stereo' garso tak
 msgid "This option set the level of suppression of mosquito noise (Mosquito Noise is random aliasing as a result of strong compression). Obviously this goes at the cost of picture details."
 msgstr "Ši parinktis nustato \"moskitų\" triukšmų šalinimą (lyg uodų spiečiai apie kontūrus - suspaudimo metu atsiradę atsitiktinės nereikalingos detalės). Žinoma, tai pasiekiama bendro vaizdo ryškumo sumažėjimo kaina."
 
-msgid "This option sets the picture contrast."
-msgstr "Ši parinktis nustato vaizdo kontrastą."
-
 msgid "This option sets the picture brightness."
 msgstr "Ši parinktis nustato vaizdo ryškumą."
 
 msgid "This option sets the picture color space."
 msgstr "Ši parinktis nustato vaizdą spalvų erdvę."
+
+msgid "This option sets the picture contrast."
+msgstr "Ši parinktis nustato vaizdo kontrastą."
 
 msgid "This option sets the picture flesh tones."
 msgstr "Ši parinktis nustato paveikslėlio atspalvius."
@@ -23480,9 +23405,6 @@ msgstr ""
 
 msgid "This service is protected by a parental control PIN!"
 msgstr "šis kanalas apsaugotas tėvų kontrolės pin kodu"
-
-msgid "Set the time prefix for each line in the log file. The 'Boot time' is the number of seconds since your %s %s was last booted."
-msgstr "Taip nustatomas kiekvienos derinimo žurnalo eilutės priešdėlis. 'Įkrovos laikas' yra sekundžių skaičius nuo tada, kai paskutinį kartą buvo paleistas jūsų %s %s."
 
 msgid "This setting allows the tuner configuration to be a duplication of another configured tuner."
 msgstr "Šis nustatymas leidžia nustatyti imtuvo konfigūraciją, kad dubliuoti kito imtuvo nustatymus."
@@ -23568,7 +23490,7 @@ msgid "Time jump multiplier for fast backward"
 msgstr "Laiko šuolio daugiklis greitam atsukimui atgal"
 
 msgid "Time jump multiplier for fast forward"
-msgstr "Laiko šuolio daugiklis greitam prasukimui pirmym"
+msgstr "Laiko šuolio daugiklis greitam prasukimui pirmyn"
 
 msgid "Time jump repeat interval for fast forward/backward"
 msgstr "Laiko šuolio kartojimo intervalas greitam persukimui pirmyn/atgal"
@@ -24043,9 +23965,6 @@ msgstr "Bandoma surasti tinkamus kabelinių tinklų transponderius... Palaukite.
 msgid "Try to find used transponders in terrestrial network.. please wait..."
 msgstr "Bandoma rasti veikiančius transponderius antžeminės televizijos tinkle.. palaukite..."
 
-msgid "When enabled, try to prevent restarts for recoverable software errors so as to maintain the availability of the receiver."
-msgstr "Stenkitės, kad nebūtų programinės įrangos klaidų perjungiant ir išlaikyti imtuvo prieinamumą."
-
 msgid "Try to send repeated commands if not all commands were executed (e.g. TV wake up, but not switched to correct input)."
 msgstr "Pabandykite siųsti pasikartojančias komandas, jei vykdomos ne visos komandos. (pvz., TV pažadinimas, bet neperjungiamas į teisingą įvestį.)"
 
@@ -24178,7 +24097,7 @@ msgid "Turkmen"
 msgstr "Turkmėnų"
 
 msgid "Turkmenistan"
-msgstr "Turkmenistanas"
+msgstr "Turkmėnistanas"
 
 msgid "Turks and Caicos Islands"
 msgstr "Terkso ir Kaikoso salos"
@@ -25270,7 +25189,7 @@ msgid "Very slow"
 msgstr "Labai lėtas"
 
 msgid "Very very short filenames - Warning"
-msgstr "Labai labai trumpi failų pavdinimai - dėmesio"
+msgstr "Labai labai trumpi failų pavadinimai - dėmesio"
 
 msgid "Video"
 msgstr "Vaizdas"
@@ -25755,8 +25674,20 @@ msgstr "Kai čia įjungta, http sraute bus įtraukti ir AIT duomenys. Tai leis k
 msgid "When enabled, EIT data will be included in http streams. This allows a client receiver to show EPG."
 msgstr "Kai čia įjungta, http sraute bus įtraukti ir EIT duomenys. Tai leis kliento imtuvui rodyti EPG."
 
+msgid "When enabled, GStreamer debug log files will be created. GStreamer log files contain detailed information documenting most of the GStreamer actions and functions. These logs can assist the developers to find and fix issues in GStreamer."
+msgstr "Leidžia įjungti GStreamer derinimo žurnalą. Juose pateikiama labai išsami informacija apie viską, ką daro GStreamer sistema."
+
+msgid "When enabled, GStreamer pipeline graph files will be created for software decoded media files. These are '.dot' files that describe the topology of the media playback pipeline, along with the capabilities negotiated in each link."
+msgstr "Leidžia įjungti GStreamer vamzdynų grafikus. Tai yra .dot failai, apibūdinantys jūsų vamzdyno topologiją, kartu su dangteliais, dėl kurių deramasi kiekvienoje nuorodoje."
+
+msgid "When enabled, MultiBoot information detected during system boot will be added to the debug log file."
+msgstr "Įjunkite šią parinktį, kad prie derinimo žurnalo failo pridėtumėte sistemos įkrovos metu aptiktą \"MultiBoot\" informaciją."
+
 msgid "When enabled, SDT and BAT data will be included in http streams."
 msgstr "Kai įjungta, SDT, BAT duomenys bus įtraukti į http srautus."
+
+msgid "When enabled, SEC/DiSEqC debug data will be added to the debug log file."
+msgstr ""
 
 msgid "When enabled, a new buffer is started for each event. When disabled, a continuous buffer is kept across different events. File systems such as FAT32 still require physical file parts, which are played as one buffer. Cleanup does not limit the size of an active buffer."
 msgstr ""
@@ -25781,6 +25712,9 @@ msgstr "Įjungus įrašą leidžiama nutraukti tiesioginę televiziją, kai nėr
 
 msgid "When enabled, a warning will be displayed if a command will stop time shift. An option to stop or to continue the time shift will be displayed."
 msgstr ""
+
+msgid "When enabled, action map data will be added to the debug log file."
+msgstr "Įjunkite šią parinktį, jei norite pridėti veiksmų schemą / nuotolinio valdymo susiejimo duomenis į derinimo žurnalo failą."
 
 msgid "When enabled, allow Samba network access without a password."
 msgstr ""
@@ -25815,6 +25749,12 @@ msgstr "Kai čia įjungta, http srautų žiūrėjimui turėsite nurodyti savo au
 msgid "When enabled, automatically save completed time shift buffers as recordings. This applies to newly started buffers. With event splitting disabled, saving starts when the buffer is stopped. Saved recordings are not removed by the time shift cleanup."
 msgstr ""
 
+msgid "When enabled, available keyboard key map file details will be added to the debug log file."
+msgstr "Įjunkite šią parinktį, jei į derinimo žurnalo failą norite įtraukti klaviatūros klavišų plano duomenis."
+
+msgid "When enabled, bouquet database information will be added to the debug log file."
+msgstr ""
+
 msgid "When enabled, bypass HDMI EDID checking."
 msgstr ""
 
@@ -25827,8 +25767,14 @@ msgstr "Kai čia įjungta, 4:3 kraštinių santykio vaizdas bus išplėstas, įt
 msgid "When enabled, continue to the next bouquet when the last channel of the current bouquet is reached while changing channels."
 msgstr "Kai čia įjungta, pasiekus paskutinį šio paketo kanalą ir jungiant sekantį, bus įjungtas pirmas sekančio paketo kanalas."
 
+msgid "When enabled, core dump files will be created. Core dumps are helpful for developers in case of a FATAL SIGNAL crash in the C++ code. Core dump files can be large so adjust the log space quota and select an appropriate log file location."
+msgstr ""
+
 msgid "When enabled, deleted recordings are moved to the trashcan, instead of being deleted immediately."
 msgstr "Kai čia įjungta, pašalinti vaizdo įrašai bus perkelti į šiukšlinę, užuot juos galutinai ištrynus."
+
+msgid "When enabled, detailed DAB+ receiver, packet, MOT and SPI information will be added to the debug log file."
+msgstr ""
 
 msgid "When enabled, do not automatically switch to live TV when playback reaches the end of the time shift buffer. Enable this only for plugins that require continued time shift playback, such as alternative audio plugins."
 msgstr ""
@@ -25836,11 +25782,32 @@ msgstr ""
 msgid "When enabled, external subtitles will be always turned on for playback movie."
 msgstr "Kai čia įjungta, filmų peržiūros metu visada bus įjungti išoriniai subtitrai."
 
+msgid "When enabled, extra DVB details will be added to the debug log file."
+msgstr ""
+
+msgid "When enabled, extra DVB scan data will be added to the debug log file."
+msgstr "Įjunkite šią parinktį, kad pridėtumėte papildomų DVB nuskaitymo duomenų prie derinimo žurnalo failo."
+
+msgid "When enabled, extra DVB time sync data will be added to the debug log file."
+msgstr ""
+
+msgid "When enabled, extra EPG data will be added to the debug log file."
+msgstr "Įjunkite šią parinktį, kad pridėtumėte papildomų EPG duomenų prie derinimo žurnalo failo."
+
+msgid "When enabled, extra information will be added to the log file to try and explain the reason why the spinner is being displayed."
+msgstr "Nustatykite taip, kad būtų pašalinta pagrindinė sukimosi priežastis."
+
+msgid "When enabled, extra teletext details will be added to the debug log file."
+msgstr ""
+
 msgid "When enabled, graphical DVB subtitles are preferred over teletext subtitles, when both types are available."
 msgstr "Kai čia įjungta, jei galimi abiejų tipų subtitrai, bus naudojami grafiniai DVB, o ne teleteksto subtitrai."
 
 msgid "When enabled, graphical DVB subtitles will be displayed at their original position."
 msgstr "Kai čia įjungta, grafiniai DVB subtitrai bus rodomi jų numatytojoje vietoje."
+
+msgid "When enabled, international language and country information detected during system boot will be added to the debug log file."
+msgstr ""
 
 msgid "When enabled, it is possible to leave the movie player with exit."
 msgstr "Kai čia įjungta, filmų grotuvą galima uždaryti 'EXIT' mygtuku."
@@ -25848,11 +25815,17 @@ msgstr "Kai čia įjungta, filmų grotuvą galima uždaryti 'EXIT' mygtuku."
 msgid "When enabled, keep the Wi-Fi adapter in low-power scan mode during Standby to allow the receiver to be powered on by a remote network signal (Magic Packet)."
 msgstr ""
 
+msgid "When enabled, log files will be created. Log files contain detailed information documenting most of the system actions and functions. These logs can assist the developers to find and fix issues in the system."
+msgstr "Leidžia įjungti klaidų žurnalus. Juose yra labai išsami informacija apie visos sistemos darbą."
+
 msgid "When enabled, map root to nobody (more secure). When disabled, full root access is available."
 msgstr ""
 
 msgid "When enabled, measure power consumption to detect when the rotor stops turning (when supported by the tuner)."
 msgstr "Kai čia įjungta, bus matuojama variklio suvartojama galia, kad nustatyti, kada pozicionierius nustojo suktis (jei imtuvas tai palaiko)."
+
+msgid "When enabled, network information will be added to the debug log file."
+msgstr ""
 
 msgid "When enabled, network trashcans are probed for cleaning."
 msgstr "Kai čia įjungta, bus bandoma išvalyti ir tinklo šiukšliadėžes."
@@ -25863,13 +25836,25 @@ msgstr "Kai įjungta, numerių žymekliai bus paslėpti."
 msgid "When enabled, obtain the IP address, subnet mask, gateway, and DNS settings automatically via DHCP."
 msgstr ""
 
+msgid "When enabled, opkg package manager output data will be added to the debug log file."
+msgstr "Įgalinti šią parinktį įtraukti opkg išvesties duomenis į derinimo žurnalo failą."
+
 msgid "When enabled, pressing '0' will zap you to the selected panic channel and delete your zap-history."
 msgstr ""
 
 msgid "When enabled, reformat subtitles to match the width of the screen."
 msgstr "Kai čia įjungta, subtitrai bus performuoti, kad atitiktų ekrano plotį."
 
+msgid "When enabled, remote control definition and mapping data will be added to the debug log file."
+msgstr "Įjunkite šią parinktį, jei į derinimo žurnalo failą norite įtraukti nuotolinio valdymo duomenis."
+
+msgid "When enabled, screen names and resolution data will be added to the debug log file."
+msgstr "Įjunkite šią parinktį, jei į derinimo žurnalo failą norite įtraukti ekrano pavadinimus ir skiriamosios gebos duomenis."
+
 msgid "When enabled, seconds will be shown in time displays. The seconds display will be based on your selection but will be influenced by code and space requirements and the skin."
+msgstr ""
+
+msgid "When enabled, seek/time shift debugging data will be added to the debug log file."
 msgstr ""
 
 msgid "When enabled, services without EPG data will be hidden."
@@ -25881,10 +25866,16 @@ msgstr "Kai čia įjungta, kanalų pasirinkimo sąrašo lange bus rodomi kanalų
 msgid "When enabled, show status or error messages."
 msgstr "Kai čia įjungta, bus rodoma būsena, arba klaidos pranešimai."
 
+msgid "When enabled, show the Log Manager option in the Extensions screen."
+msgstr "Leidžia rodyti/slėpti žurnalų valdymą plėtinių lange (MĖLYNAS mygtukas)."
+
 msgid "When enabled, specify custom DNS settings for this adapter instead of using the global DNS settings."
 msgstr ""
 
 msgid "When enabled, stops time shift from being used if a recording is in progress. This is advisable for USB sticks or other slow media."
+msgstr ""
+
+msgid "When enabled, storage device information detected during system boot and hot plug events will be added to the debug log file."
 msgstr ""
 
 msgid "When enabled, subtitles for the hearing impaired can be used."
@@ -25901,6 +25892,9 @@ msgstr "Kai čia įjungta,  teleteksto puslapiai bus išsaugojami atminties pod�
 
 msgid "When enabled, teletext subtitles will be displayed at their original position."
 msgstr "Kai čia įjungta, teleteksto subtitrai bus rodomi jų numatytojoje vietoje."
+
+msgid "When enabled, text encoding information will be added to the debug log file."
+msgstr ""
 
 msgid "When enabled, the PiP can be closed by pressing the EXIT button."
 msgstr "Kai čia įjungta, PiP gali būti išjungtas su 'EXIT' mygtuku."
@@ -25958,6 +25952,12 @@ msgstr "Kai čia įjungta, šis pasirinkimas turi daugiau svorio, nei 'Pageidaut
 
 msgid "When enabled, time shift starts automatically in background after the selected time."
 msgstr ""
+
+msgid "When enabled, timer debugging data will be added to the debug log file."
+msgstr "Įjunkite šią parinktį, kad pridėtumėte laikmačio derinimo duomenis prie derinimo žurnalo failo."
+
+msgid "When enabled, try to prevent restarts for recoverable software errors so as to maintain the availability of the receiver."
+msgstr "Stenkitės, kad nebūtų programinės įrangos klaidų perjungiant ir išlaikyti imtuvo prieinamumą."
 
 msgid "When enabled, turn on the software descrambling of CSA-ALT services. Takes effect with the next channel switch."
 msgstr ""
@@ -26018,6 +26018,9 @@ msgstr ""
 
 msgid "When the red box is correctly visible press the GREEN button to save the settings and exit."
 msgstr ""
+
+msgid "When the sum of the log file sizes exceeds the selected quota the oldest log files will be deleted until the quota limit is restored."
+msgstr "Jei žurnalai jau išnaudoja maksimalią jiems skirtą erdvę, įkeliant naują, seniausias bus ištrintas."
 
 msgid "When tuned to a service, the system normally scans the transponder for changes and saves them. Enable only if you know what you're doing."
 msgstr "Įjungus kanalą, sistema paprastai patikrina visus pasikeitimus transponderyje ir juos išsaugo. Nustatykite čia 'taip' tik tada, kai tiksliai žinote, kam tą darote."
@@ -27063,7 +27066,7 @@ msgid "switch to the next subtitle language"
 msgstr "perjungti į kitą subtitrų kalbą"
 
 msgid "system:"
-msgstr "systema:"
+msgstr "sistema:"
 
 msgid "teletext"
 msgstr "teletekstas"
@@ -27111,7 +27114,7 @@ msgid "uShare Name"
 msgstr "uShare pavadinimas"
 
 msgid "uShare Port"
-msgstr "uShare jugtis"
+msgstr "uShare jungtis"
 
 msgid "uShare Selection Actions"
 msgstr "uShare pasirinkimo veiksmai"
@@ -27179,6 +27182,24 @@ msgstr "taip (išsaugoti šaltinius)"
 
 msgid "®"
 msgstr "®"
+
+#~ msgid "Amlogic"
+#~ msgstr "Amloginė"
+
+#~ msgid "Broadcom"
+#~ msgstr "Broadcom"
+
+#~ msgid "Crash at skin error for debug reasons"
+#~ msgstr "Temos gedimas dėl derinimo priežasčių"
+
+#~ msgid "HiSilicon"
+#~ msgstr "Hisilicon"
+
+#~ msgid "Select 'No' to only write a log message to the debug log file."
+#~ msgstr "jei nustatyta \"ne\", tik derinimo pranešimas įrašomas į derinimo žurnalą "
+
+#~ msgid "Sigma Designs"
+#~ msgstr "Sigma dizainas"
 
 #, python-format
 #~ msgid "%d movies"

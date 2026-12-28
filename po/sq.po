@@ -6,20 +6,21 @@
 # BliNeR-KeY <blinerg@gmail.com>, 2021, 2022, 2026.
 # W L <wl@mailhole.de>, 2023, 2026.
 # Denis Çerri <deniscerri3@gmail.com>, 2026.
+# Bujar Tafili <bujartafili@users.noreply.hosted.weblate.org>, 2026.
 msgid ""
 msgstr ""
 "Project-Id-Version: OpenATV Enigma2\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-21 11:43+0000\n"
-"PO-Revision-Date: 2026-08-16 16:20+0000\n"
-"Last-Translator: Denis Çerri <deniscerri3@gmail.com>\n"
+"POT-Creation-Date: 2026-12-25 18:39+0000\n"
+"PO-Revision-Date: 2026-12-26 10:28+0000\n"
+"Last-Translator: Bujar Tafili <bujartafili@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Albanian <https://hosted.weblate.org/projects/openatv/enigma2-7-0-po/sq/>\n"
 "Language: sq\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 2026.9.dev0\n"
+"X-Generator: Weblate 2027.1.0.dev0\n"
 
 msgid ""
 "\n"
@@ -45,7 +46,7 @@ msgid "  Red key : Show/Hide channel name"
 msgstr "  Butoni i kuq : Shfaqni/Fshihni emrin e kanalit"
 
 msgid " (+5 volt terrestrial)"
-msgstr ""
+msgstr " (+5 volt tokësor). "
 
 #, python-format
 msgid " (Channel %s)"
@@ -106,13 +107,13 @@ msgstr "# = Restart i detyrueshëm nëse ky artikull ndryshohet."
 #, python-format
 msgid "%(count)d of %(total)d selected movies is being recorded."
 msgid_plural "%(count)d of %(total)d selected movies are being recorded."
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "Është regjistruar %(count)d e %(total)d të flmit të përzgjedhur."
+msgstr[1] "Është regjistruar %(count)d e %(total)d e filmave të përzgjedhur."
 
 #. TRANSLATORS: Virtual folder title, %(title)s is the folder name and %(count)d the number of movies.
 #, python-format
 msgid "%(title)s (%(count)d)"
-msgstr ""
+msgstr "%(title)s (%(count)d)"
 
 msgid "%-H:%M"
 msgstr "%-H:%M"
@@ -192,8 +193,8 @@ msgstr "%a %d %b"
 #, python-format
 msgid "%d + %d + %d Minute"
 msgid_plural "%d + %d + %d Minutes"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "%d + %d + %d Minutë"
+msgstr[1] "%d + %d + %d Minuta"
 
 #, python-format
 msgid "%d DMIPS with %d cores"
@@ -208,14 +209,14 @@ msgstr[1] "%d Ditë"
 #, python-format
 msgid "%d Digit"
 msgid_plural "%d Digits"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "%d Shifër"
+msgstr[1] "%d Shifra"
 
 #, python-format
 msgid "%d Event"
 msgid_plural "%d Events"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "%d Eveniment"
+msgstr[1] "%d Evenimente"
 
 #, python-format
 msgid "%d GB"
@@ -229,7 +230,7 @@ msgstr[1] "%d orësh"
 
 #, python-format
 msgid "%d Hz"
-msgstr ""
+msgstr "%d Hz"
 
 #, python-format
 msgid "%d MB"
@@ -237,7 +238,7 @@ msgstr "%d MB"
 
 #, python-format
 msgid "%d MB/s"
-msgstr ""
+msgstr "%d MB/s"
 
 #, python-format
 msgid "%d MHz"
@@ -258,24 +259,24 @@ msgstr[1] "%d Minuta"
 #, python-format
 msgid "%d Month"
 msgid_plural "%d Months"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "%d Muaj"
+msgstr[1] "%d Muaj"
 
 #, python-format
 msgid "%d Pixel"
 msgid_plural "%d Pixels"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "%d Piksel"
+msgstr[1] "%d Piksel"
 
 #, fuzzy, python-format
 msgid "%d Pixel wide"
 msgid_plural "%d Pixels wide"
-msgstr[0] "%d pixel gjerë"
-msgstr[1] "%d pixels gjerë"
+msgstr[0] "%d piksel i gjerë"
+msgstr[1] "%d piksel të gjerë"
 
 #, python-format
 msgid "%d Pixels"
-msgstr ""
+msgstr "%d Piksel"
 
 #, python-format
 msgid "%d Second"
@@ -286,18 +287,18 @@ msgstr[1] "%d sekonda"
 #, python-format
 msgid "%d Week"
 msgid_plural "%d Weeks"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "%d Javë"
+msgstr[1] "%d Javë"
 
 #, python-format
 msgid "%d Year"
 msgid_plural "%d Years"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "%d Vit"
+msgstr[1] "%d Vite"
 
 #, python-format
 msgid "%d additional slots have been created.\n"
-msgstr ""
+msgstr "Janë krijuar %d slote shtesë.\n"
 
 #, python-format
 msgid "%d core"
@@ -314,12 +315,12 @@ msgstr[1] "%d paketat e katalogut të ushqimit u përditësua."
 #, python-format
 msgid "%d host found."
 msgid_plural "%d hosts found."
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "U gjet %d pritës."
+msgstr[1] "I gjetën %d pritës."
 
 #, python-format
 msgid "%d jobs are running in the background!"
-msgstr ""
+msgstr "Në sfond po vijojnë %d veprime!"
 
 #, python-format
 msgid "%d kB"
@@ -332,19 +333,19 @@ msgstr "%d min"
 #. TRANSLATORS: %d is the number of minutes recorded so far of a running recording.
 #, python-format
 msgid "%d min recorded"
-msgstr ""
+msgstr "Regjistruar %d min"
 
 #, python-format
 msgid "%d movie"
 msgid_plural "%d movies"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "%d film"
+msgstr[1] "%d filma "
 
 #, python-format
 msgid "%d movie selected"
 msgid_plural "%d movies selected"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "%d film i përzgjedhur"
+msgstr[1] "%d filma të përzgjedhur"
 
 #, python-format
 msgid "%d ms"
@@ -353,49 +354,49 @@ msgstr "%d ms"
 #, python-format
 msgid "%d network found."
 msgid_plural "%d networks found."
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "I gjet %d rrjet."
+msgstr[1] "U gjetën %d rrjete."
 
 #. TRANSLATORS: %d is the number of new recordings in the folder, shown in the folder row.
 #, python-format
 msgid "%d new"
-msgstr ""
+msgstr "%d të reja"
 
 #, python-format
 msgid "%d obsolete manufacturer STARTUP files will be replaced or removed."
-msgstr ""
+msgstr "%d skedarë të vjetër të NISJES, nga prodhuesi, do të zëvendësohen ose hiqen."
 
 #, python-format
 msgid "%d of %d channels contained a DAB+ ensemble"
-msgstr ""
+msgstr "%d nga %d kanalet përmbanin një ansambël DAB+ "
 
 #, python-format
 msgid "%d of %d feeds completed"
-msgstr ""
+msgstr "U plotëson %d nga %d furnizuesit"
 
 #, python-format
 msgid "%d package found."
 msgid_plural "%d packages found."
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "U gjet %d paketë."
+msgstr[1] "I gjetën %d paketa."
 
 #, python-format
 msgid "%d package has an update."
 msgid_plural "%d packages have updates."
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "Për %d paketë ka një përditësim."
+msgstr[1] "Për %d paketa ka një përdotësim."
 
 #, python-format
 msgid "%d package installable."
 msgid_plural "%d packages installable."
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "%d paketë e instalueshme."
+msgstr[1] "%d paketa të instalueshme."
 
 #, python-format
 msgid "%d package installed."
 msgid_plural "%d packages installed."
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "%d paketë u instalua."
+msgstr[1] "%d paketa u instaluan."
 
 #, python-format
 msgid "%d package marked for install."
@@ -1430,6 +1431,9 @@ msgstr ""
 msgid "Add Service To Favorites"
 msgstr ""
 
+msgid "Add Sub-Bouquet"
+msgstr ""
+
 msgid "Add Timer"
 msgstr "Shto kohëmatës"
 
@@ -1843,27 +1847,11 @@ msgstr "Lejon që telekomanda e televizorit të përdoret për të kontrolluar m
 msgid "Allows you to adjust how long the resolution information is displayed on screen."
 msgstr "Ju lejon të rregulloni kohën e paraqitjes së informacionit të rezolucionit në ekran."
 
-msgid "When enabled, GStreamer debug log files will be created. GStreamer log files contain detailed information documenting most of the GStreamer actions and functions. These logs can assist the developers to find and fix issues in GStreamer."
-msgstr "Ju lejon të aktivizoni log gStreamer debug. Ato përmbajnë informacion shumë të detajuar për çdo gjë që bën sistemi GStreamer."
-
-msgid "When enabled, GStreamer pipeline graph files will be created for software decoded media files. These are '.dot' files that describe the topology of the media playback pipeline, along with the capabilities negotiated in each link."
-msgstr "Ju lejon të aktivizoni grafikët e tubacionit GStreamer. Këto janë .dot files që përshkruajnë topologjinë e tubacionit tuaj, së bashku me kapakët e negociuar në çdo lidhje."
-
-msgid "When enabled, log files will be created. Log files contain detailed information documenting most of the system actions and functions. These logs can assist the developers to find and fix issues in the system."
-msgstr "Të lejon të aktivizosh logun e çbug. Ato përmbajnë informacione shumë të hollësishme për çdo gjë që bën sistemi."
-
 msgid "Allows you to enable/disable displaying icons on the front panel."
 msgstr "Ju lejon të aktivizoni/çaktivizoni shfaqjen e ikonave në frontpanel."
 
 msgid "Allows you to hide the extensions of known file types."
 msgstr "Ju lejon të fshihni zgjatjet e tipeve të njohur të skedarëve."
-
-#, fuzzy
-msgid "Select the maximum size of any single log file. Larger files are trimmed regularly by removing the oldest entries."
-msgstr "Ju lejon të vendosni madhësinë maksimale të madhësisë së log debug (MB). Kur të arrihet kjo madhësi, do të krijohet një file i ri."
-
-msgid "When enabled, show the Log Manager option in the Extensions screen."
-msgstr "Ju lejon të shfaqni/fshihni Log Manager në extensions (butoni BLUE)."
 
 msgid "Allows you to show/hide OScam/CCcam in the Extension Menu screen (BLUE button)."
 msgstr ""
@@ -1954,9 +1942,6 @@ msgstr "Futbolli Amerikan"
 
 msgid "Amharic"
 msgstr "amharike"
-
-msgid "Amlogic"
-msgstr "Amlogike"
 
 msgid "Amlogic remote"
 msgstr "Telekomandë amlogike"
@@ -2099,6 +2084,9 @@ msgstr "A jeni i sigurt për të hequr të gjitha shërbimet kabllore?"
 
 msgid "Are you sure to remove all terrestrial services?"
 msgstr "A jeni i sigurt për të hequr të gjitha shërbimet tokësore?"
+
+msgid "Are you sure to remove this bouquet and all its sub-bouquets?"
+msgstr ""
 
 msgid "Are you sure to remove this entry?"
 msgstr "Je i sigurt që do ta heqësh këtë hyrje?"
@@ -2978,9 +2966,6 @@ msgstr "Sistemet e transmetimit"
 msgid "Broadcasting/Press"
 msgstr ""
 
-msgid "Broadcom"
-msgstr "Broadcom"
-
 msgid "Broadcom default"
 msgstr ""
 
@@ -3431,11 +3416,11 @@ msgstr "Anullo çdo rregullim të ndryshuar dhe dil nga të gjitha menutë"
 msgid "Cancel any changed tags and exit"
 msgstr "Anulo çdo etiketë të ndryshuar dhe dil"
 
-msgid "Cancel any changes to the active locale/language and exit all menus"
-msgstr "Anulo çdo ndryshim të vendndodhjes/gjuhës aktive dhe dil nga të gjitha menytë"
-
 msgid "Cancel any changes to the active locale/language and exit"
 msgstr "Anulo çdo ndryshim në vendndodhjen/gjuhën aktive dhe dil"
+
+msgid "Cancel any changes to the active locale/language and exit all menus"
+msgstr "Anulo çdo ndryshim të vendndodhjes/gjuhës aktive dhe dil nga të gjitha menytë"
 
 msgid "Cancel any text changes and exit"
 msgstr "Anulo çdo ndryshim të tekstit dhe dil"
@@ -3908,10 +3893,6 @@ msgstr ""
 msgid "Choice List Selection Actions"
 msgstr ""
 
-#, python-format
-msgid "Choose where to put \"%s\""
-msgstr "Zgjedhja ku të vendosni \"%s\""
-
 msgid "Choose Tuner"
 msgstr "Zgjidhni sintonizuesin"
 
@@ -3983,6 +3964,10 @@ msgstr "Zgjidhni atë që dëshironi të bëjë butoni '0' kur PIP është aktiv
 
 msgid "Choose where to mount your devices to:"
 msgstr "Zgjidhni ku t'i montoni pajisjet tuaja në:"
+
+#, python-format
+msgid "Choose where to put \"%s\""
+msgstr "Zgjedhja ku të vendosni \"%s\""
 
 msgid "Choose which level of menu/setting's to display. 'Expert'-level shows all items."
 msgstr "Zgjidhni nivelin e menysë/cilësimeve për të shfaqur. Niveli 'Ekspert' tregon të gjithë artikujt."
@@ -4988,9 +4973,6 @@ msgstr ""
 msgid "Copying files"
 msgstr "Kopjimi i skedarëve"
 
-msgid "When enabled, core dump files will be created. Core dumps are helpful for developers in case of a FATAL SIGNAL crash in the C++ code. Core dump files can be large so adjust the log space quota and select an appropriate log file location."
-msgstr ""
-
 msgid "Cornish"
 msgstr "Kornish"
 
@@ -5071,9 +5053,6 @@ msgstr ""
 
 msgid "Crash Logs"
 msgstr "Regjistrimet e përplasjeve"
-
-msgid "Crash at skin error for debug reasons"
-msgstr "Gabim përplasjeje në lëkurë për arsye korrigjimi"
 
 msgid "Create"
 msgstr "Krijo"
@@ -5754,14 +5733,14 @@ msgstr "Gatishmëri e thellë"
 msgid "Default"
 msgstr "Parazgjedhje"
 
-msgid "Default (keymap.xml)"
-msgstr "Prezgjedhur (keymap.xml)"
-
 msgid "Default 'After event' *"
 msgstr "Parazgjedhja \"Pas ngjarjes\" *"
 
 msgid "Default 'Timer type' *"
 msgstr "'Lloji i kohëmatësit' i parazgjedhur *"
+
+msgid "Default (keymap.xml)"
+msgstr "Prezgjedhur (keymap.xml)"
 
 msgid "Default Astra (13e-19e)"
 msgstr ""
@@ -6209,9 +6188,6 @@ msgstr ""
 
 msgid "Destination of fallback remote receiver."
 msgstr ""
-
-msgid "Select the level of detail to be added to the GStreamer log files."
-msgstr "Detaje të regjistrit të GStreamer"
 
 msgid "Details"
 msgstr ""
@@ -7428,66 +7404,6 @@ msgstr "Aktivizo memorien e teletekstit"
 
 msgid "Enable the advanced HDMI-CEC setting options."
 msgstr "Aktivizo opsionet e avancuara të cilësimeve HDMI-CEC."
-
-msgid "When enabled, MultiBoot information detected during system boot will be added to the debug log file."
-msgstr ""
-
-msgid "When enabled, action map data will be added to the debug log file."
-msgstr "Aktivizoni këtë opsion për të shtuar të dhënat e hartës së hartës së veprimit / telekomandës në skedarin e regjistrit të korrigjimit."
-
-msgid "When enabled, bouquet database information will be added to the debug log file."
-msgstr ""
-
-msgid "When enabled, detailed DAB+ receiver, packet, MOT and SPI information will be added to the debug log file."
-msgstr ""
-
-msgid "When enabled, extra DVB details will be added to the debug log file."
-msgstr ""
-
-msgid "When enabled, extra DVB scan data will be added to the debug log file."
-msgstr ""
-
-msgid "When enabled, extra DVB time sync data will be added to the debug log file."
-msgstr ""
-
-msgid "When enabled, extra EPG data will be added to the debug log file."
-msgstr ""
-
-msgid "When enabled, extra teletext details will be added to the debug log file."
-msgstr ""
-
-msgid "When enabled, international language and country information detected during system boot will be added to the debug log file."
-msgstr ""
-
-msgid "When enabled, available keyboard key map file details will be added to the debug log file."
-msgstr "Aktivizo këtë opsion për të shtuar të dhënat e hartës së tastierës në skedarin e regjistrit të korrigjimit."
-
-msgid "When enabled, network information will be added to the debug log file."
-msgstr ""
-
-msgid "When enabled, opkg package manager output data will be added to the debug log file."
-msgstr "Aktivizo këtë opsion për të shtuar të dhënat e daljes opkg në skedarin e regjistrit të korrigjimit."
-
-msgid "When enabled, remote control definition and mapping data will be added to the debug log file."
-msgstr "Aktivizo këtë opsion për të shtuar të dhënat e telekomandës në skedarin e regjistrit të korrigjimit."
-
-msgid "When enabled, screen names and resolution data will be added to the debug log file."
-msgstr "Aktivizoni këtë opsion për të shtuar emrat e ekranit dhe të dhënat e rezolucionit në skedarin e regjistrit të korrigjimit."
-
-msgid "When enabled, seek/time shift debugging data will be added to the debug log file."
-msgstr ""
-
-msgid "When enabled, storage device information detected during system boot and hot plug events will be added to the debug log file."
-msgstr ""
-
-msgid "When enabled, text encoding information will be added to the debug log file."
-msgstr ""
-
-msgid "When enabled, timer debugging data will be added to the debug log file."
-msgstr ""
-
-msgid "When enabled, SEC/DiSEqC debug data will be added to the debug log file."
-msgstr ""
 
 msgid "Enable this option to show all the available Information screens in the Information menu item list."
 msgstr ""
@@ -9718,9 +9634,6 @@ msgstr "Herero"
 msgid "Hexadecimal"
 msgstr ""
 
-msgid "HiSilicon"
-msgstr "HiSilicon"
-
 msgid "HiSilicon specific information"
 msgstr "Informacion specifik i HiSilicon"
 
@@ -10110,12 +10023,6 @@ msgstr "Koha e pacaktuara: "
 msgid "Ido"
 msgstr "Ido"
 
-msgid "Select the number of crashes for which a recovery will be attempted before a GUI restart is forced. If 'Never' is selected a GUI restart will be forced after 100 crashes."
-msgstr "Nëse \"kurrë\", do të detyrohet të riniset pavarësisht nga kjo pas 100 përplasjeve."
-
-msgid "Select the number of Python crashes that will show the crash screen and write a crash log. Later crashes are hidden until the restart limit has been reached. If 'Never' is selected the first crash will still be logged."
-msgstr "Nëse 'kurrë', do të shkruajë regjistrin e përplasjeve pavarësisht se për përplasjen e parë."
-
 msgid "If EPG available"
 msgstr ""
 
@@ -10142,9 +10049,6 @@ msgstr "Po të jetë e mundur, duke përdorur një dritare kohore për të zbulu
 
 msgid "If enabled, the new GStreamer playback engine will be used."
 msgstr ""
-
-msgid "When the sum of the log file sizes exceeds the selected quota the oldest log files will be deleted until the quota limit is restored."
-msgstr "Nëse regjistrat përdorin hapësirën maksimale të vendosur, më i madhi do të fshihet."
 
 msgid "If the Deep Standby workaround is enabled wait until the system time is synchronized. Depending on the requirement the device wake up will continuing after a maximum of 2 minutes."
 msgstr "Nëse është aktivizuar zgjidhja e gatishmërisë së thellë, prisni derisa koha e sistemit të sinkronizohet. Në varësi të kërkesës, zgjimi i pajisjes do të vazhdojë pas një maksimumi 2 minutash."
@@ -11298,9 +11202,6 @@ msgstr ""
 msgid "Limit character set for recording filenames"
 msgstr ""
 
-msgid "Log file size limit"
-msgstr ""
-
 msgid "Limit east"
 msgstr ""
 
@@ -11518,15 +11419,27 @@ msgstr ""
 msgid "Log Manager"
 msgstr ""
 
-msgid "Log Retention And Access"
-msgstr ""
-
 #, python-format
 msgid "Log file '%s' deleted."
 msgstr ""
 
+msgid "Log file location"
+msgstr ""
+
+msgid "Log file quota"
+msgstr ""
+
+msgid "Log file retention"
+msgstr ""
+
+msgid "Log file size limit"
+msgstr ""
+
 #, python-format
 msgid "Log file: '%s'  (%s)"
+msgstr ""
+
+msgid "Log files older than the retention period will be deleted."
 msgstr ""
 
 msgid "Log python stack trace on spinner"
@@ -11551,12 +11464,6 @@ msgid "Logo"
 msgstr ""
 
 msgid "Logs Settings"
-msgstr ""
-
-msgid "Log file location"
-msgstr ""
-
-msgid "Log files older than the retention period will be deleted."
 msgstr ""
 
 msgid "Long <</>>"
@@ -11894,13 +11801,7 @@ msgstr ""
 msgid "Maximum minutes to jump %d!"
 msgstr ""
 
-msgid "Log file retention"
-msgstr ""
-
 msgid "Maximum number of days in EPG"
-msgstr ""
-
-msgid "Log file quota"
 msgstr ""
 
 msgid "Mayotte"
@@ -12291,6 +12192,9 @@ msgstr ""
 msgid "Move PiP to main picture"
 msgstr ""
 
+msgid "Move To Bouquet"
+msgstr ""
+
 msgid "Move Up"
 msgstr ""
 
@@ -12662,6 +12566,9 @@ msgid "Moving files"
 msgstr ""
 
 msgid "Moving rotor and tuning DAB+ satellite feed..."
+msgstr ""
+
+msgid "Moving the bouquet failed!"
 msgstr ""
 
 msgid "Moving to position"
@@ -13224,12 +13131,6 @@ msgstr ""
 msgid "No Name"
 msgstr ""
 
-msgid ""
-"No settings loaded!\n"
-"\n"
-"Please install a settings list first."
-msgstr ""
-
 msgid "No TS recorder available"
 msgstr ""
 
@@ -13371,6 +13272,12 @@ msgid "No service"
 msgstr ""
 
 msgid "No services/providers selected"
+msgstr ""
+
+msgid ""
+"No settings loaded!\n"
+"\n"
+"Please install a settings list first."
 msgstr ""
 
 msgid "No shares found."
@@ -13663,6 +13570,9 @@ msgstr ""
 msgid "Number of Slots"
 msgstr ""
 
+msgid "Number of crashes to show and log"
+msgstr ""
+
 msgid "Number of digits in service number"
 msgstr ""
 
@@ -13885,9 +13795,6 @@ msgid "Only in Standby"
 msgstr ""
 
 msgid "Only include recordings made during this period."
-msgstr ""
-
-msgid "Select the GStreamer categories to be logged."
 msgstr ""
 
 msgid "Only move the dish quickly after this hour."
@@ -14925,6 +14832,9 @@ msgid "Please enter a name for the new directory:"
 msgstr ""
 
 msgid "Please enter a name for the new marker"
+msgstr ""
+
+msgid "Please enter a name for the new sub-bouquet"
 msgstr ""
 
 msgid "Please enter a new filename, the extension may not be changed:"
@@ -16614,6 +16524,12 @@ msgstr ""
 msgid "Removing partition table"
 msgstr ""
 
+msgid "Removing the bouquet failed!"
+msgstr ""
+
+msgid "Removing the bouquet files failed!"
+msgstr ""
+
 msgid "Rename"
 msgstr "Riemerto"
 
@@ -17498,6 +17414,9 @@ msgstr ""
 msgid "Saving EPG Cache..."
 msgstr ""
 
+msgid "Saving the bouquet failed!"
+msgstr ""
+
 msgid "Saving time shift files"
 msgstr ""
 
@@ -17816,9 +17735,6 @@ msgid "Select 'Enable' to start the CI+ helper."
 msgstr ""
 
 msgid "Select 'Enabled' if this tuner has a signal cable connected, otherwise select 'Nothing connected'."
-msgstr ""
-
-msgid "Select 'No' to only write a log message to the debug log file."
 msgstr ""
 
 msgid "Select 'Polarization' if using a 'Universal' LNB, otherwise consult your LNB specifications."
@@ -18535,6 +18451,9 @@ msgstr ""
 msgid "Select the DNS server(s) that will be used to lookup hostnames to resolve IP addresses."
 msgstr ""
 
+msgid "Select the GStreamer categories to be logged."
+msgstr ""
+
 msgid "Select the HDMI colorimetry to be used while HDR content is shown. This option is only used if 'HDMI colorimetry' is set to 'Auto'."
 msgstr ""
 
@@ -18824,6 +18743,9 @@ msgstr ""
 msgid "Select the layout of the installed plugins in the Plugin Browser screen. NOTE: The change is not immediate but will be seen when Plugin Browser is restarted!"
 msgstr ""
 
+msgid "Select the level of detail to be added to the GStreamer log files."
+msgstr "Detaje të regjistrit të GStreamer"
+
 msgid "Select the list of LCN rules to be applied to the scan."
 msgstr ""
 
@@ -18844,6 +18766,10 @@ msgstr ""
 
 msgid "Select the manufacturer of your SCR device. If the manufacturer is not listed, set 'SCR' to 'User defined' and enter the device parameters manually according to its specifications."
 msgstr ""
+
+#, fuzzy
+msgid "Select the maximum size of any single log file. Larger files are trimmed regularly by removing the oldest entries."
+msgstr "Ju lejon të vendosni madhësinë maksimale të madhësisë së log debug (MB). Kur të arrihet kjo madhësi, do të krijohet një file i ri."
 
 msgid "Select the method of restoring screen resolution and framebuffer when leaving teletext."
 msgstr ""
@@ -18893,6 +18819,12 @@ msgstr ""
 
 msgid "Select the next item in the list"
 msgstr ""
+
+msgid "Select the number of Python crashes that will show the crash screen and write a crash log. Later crashes are hidden until the restart limit has been reached. If 'Never' is selected the first crash will still be logged."
+msgstr "Nëse 'kurrë', do të shkruajë regjistrin e përplasjeve pavarësisht se për përplasjen e parë."
+
+msgid "Select the number of crashes for which a recovery will be attempted before a GUI restart is forced. If 'Never' is selected a GUI restart will be forced after 100 crashes."
+msgstr "Nëse \"kurrë\", do të detyrohet të riniset pavarësisht nga kjo pas 100 përplasjeve."
 
 msgid "Select the number of events to be kept in the time shift buffer. Events in excess of this limit will be removed during cleanup. A buffer may contain several physical file parts, which count as one. Buffers still in use remain protected, so the limit may be temporarily exceeded."
 msgstr ""
@@ -19643,6 +19575,9 @@ msgid ""
 "Press YELLOW to set the time zone via geolocation."
 msgstr ""
 
+msgid "Set the time prefix for each line in the log file. The 'Boot time' is the number of seconds since your %s %s was last booted."
+msgstr ""
+
 msgid "Set the time to hide the InfoBar."
 msgstr ""
 
@@ -19699,10 +19634,10 @@ msgstr ""
 msgid "Set to 'Yes' to enable sending the same TV commands for Deep Standby as for regular Standby."
 msgstr "Nëse vendoset në \"Po\", të njëjtat komanda do të dërgohen në televizor për ngjarjet e gatishmërisë së thellë siç dërgohen gjatë ngjarjeve të rregullta të gatishmërisë."
 
-msgid "When enabled, extra information will be added to the log file to try and explain the reason why the spinner is being displayed."
+msgid "Set up network"
 msgstr ""
 
-msgid "Set up network"
+msgid "Set up the Plugin Browser. Here you can select which plugins are shown in the Plugin Browser."
 msgstr ""
 
 msgid "Set up tuner [TUNER]"
@@ -19773,9 +19708,6 @@ msgid "Setup Network Services (Samba, Ftp, NFS, ...)"
 msgstr ""
 
 msgid "Setup Plugin Browser"
-msgstr ""
-
-msgid "Set up the Plugin Browser. Here you can select which plugins are shown in the Plugin Browser."
 msgstr ""
 
 msgid "Setup Plugins"
@@ -20257,9 +20189,6 @@ msgstr ""
 msgid "Show commit log information"
 msgstr ""
 
-msgid "Number of crashes to show and log"
-msgstr ""
-
 msgid "Show crypto icons"
 msgstr ""
 
@@ -20705,9 +20634,6 @@ msgstr ""
 msgid "Showiframe"
 msgstr "Korniza e shfaqjes"
 
-msgid "Shows the Plugin Browser. Here you can set up installed plugins."
-msgstr "Shfaq Shfletuesin Plugins. Këtu mund të instaloni Plugin të instaluar"
-
 msgid "Shows a QR code to open the online manual on your phone or PC"
 msgstr ""
 
@@ -20722,6 +20648,9 @@ msgstr "Shfaq kamerat e buta të disponueshme. Këtu mund t'i shkarkoni dhe inst
 
 msgid "Shows live TV or informations on LCD."
 msgstr "Shfaq drejtpërdrejt TV ose informacione në LCD."
+
+msgid "Shows the Plugin Browser. Here you can set up installed plugins."
+msgstr "Shfaq Shfletuesin Plugins. Këtu mund të instaloni Plugin të instaluar"
 
 msgid "Shows the icons when new/unseen, else will not show an icon."
 msgstr "Shfaq ikonat kur të reja/të papara, ndryshe nuk do të shfaqë një ikonë."
@@ -20750,9 +20679,6 @@ msgstr "Krah për krah"
 
 msgid "Sierra Leone"
 msgstr "Sierra-Leone"
-
-msgid "Sigma Designs"
-msgstr "Dizajni Sigma"
 
 msgid "Signal Finder"
 msgstr "Gjetësi i sinjaleve"
@@ -21243,9 +21169,6 @@ msgstr ""
 msgid "Sorry feeds are down for maintenance, please try again later."
 msgstr ""
 
-msgid "Sorry, it is only possible to record 2 channels at once!"
-msgstr ""
-
 msgid "Sorry no backups found!"
 msgstr ""
 
@@ -21254,6 +21177,9 @@ msgstr ""
 
 #, python-format
 msgid "Sorry, %s has not been installed!"
+msgstr ""
+
+msgid "Sorry, it is only possible to record 2 channels at once!"
 msgstr ""
 
 msgid "Sorry, no backups found!"
@@ -23290,13 +23216,13 @@ msgstr ""
 msgid "This option set the level of suppression of mosquito noise (Mosquito Noise is random aliasing as a result of strong compression). Obviously this goes at the cost of picture details."
 msgstr ""
 
-msgid "This option sets the picture contrast."
-msgstr ""
-
 msgid "This option sets the picture brightness."
 msgstr ""
 
 msgid "This option sets the picture color space."
+msgstr ""
+
+msgid "This option sets the picture contrast."
 msgstr ""
 
 msgid "This option sets the picture flesh tones."
@@ -23330,9 +23256,6 @@ msgid "This service is not a local movie file."
 msgstr ""
 
 msgid "This service is protected by a parental control PIN!"
-msgstr ""
-
-msgid "Set the time prefix for each line in the log file. The 'Boot time' is the number of seconds since your %s %s was last booted."
 msgstr ""
 
 msgid "This setting allows the tuner configuration to be a duplication of another configured tuner."
@@ -23890,9 +23813,6 @@ msgid "Try to find used transponders in cable network.. please wait..."
 msgstr ""
 
 msgid "Try to find used transponders in terrestrial network.. please wait..."
-msgstr ""
-
-msgid "When enabled, try to prevent restarts for recoverable software errors so as to maintain the availability of the receiver."
 msgstr ""
 
 msgid "Try to send repeated commands if not all commands were executed (e.g. TV wake up, but not switched to correct input)."
@@ -25573,7 +25493,19 @@ msgstr "Kur aktivizohet, të dhënat e AIT do të përfshihen në transmetimet h
 msgid "When enabled, EIT data will be included in http streams. This allows a client receiver to show EPG."
 msgstr "Kur aktivizohet, të dhënat EIT do të përfshihen në transmetimet http. Kjo lejon një marrës klienti të shfaqë EPG."
 
+msgid "When enabled, GStreamer debug log files will be created. GStreamer log files contain detailed information documenting most of the GStreamer actions and functions. These logs can assist the developers to find and fix issues in GStreamer."
+msgstr "Ju lejon të aktivizoni log gStreamer debug. Ato përmbajnë informacion shumë të detajuar për çdo gjë që bën sistemi GStreamer."
+
+msgid "When enabled, GStreamer pipeline graph files will be created for software decoded media files. These are '.dot' files that describe the topology of the media playback pipeline, along with the capabilities negotiated in each link."
+msgstr "Ju lejon të aktivizoni grafikët e tubacionit GStreamer. Këto janë .dot files që përshkruajnë topologjinë e tubacionit tuaj, së bashku me kapakët e negociuar në çdo lidhje."
+
+msgid "When enabled, MultiBoot information detected during system boot will be added to the debug log file."
+msgstr ""
+
 msgid "When enabled, SDT and BAT data will be included in http streams."
+msgstr ""
+
+msgid "When enabled, SEC/DiSEqC debug data will be added to the debug log file."
 msgstr ""
 
 msgid "When enabled, a new buffer is started for each event. When disabled, a continuous buffer is kept across different events. File systems such as FAT32 still require physical file parts, which are played as one buffer. Cleanup does not limit the size of an active buffer."
@@ -25599,6 +25531,9 @@ msgstr "Kur aktivizohet, një regjistrim lejohet të ndërpresë TV drejtpërdre
 
 msgid "When enabled, a warning will be displayed if a command will stop time shift. An option to stop or to continue the time shift will be displayed."
 msgstr ""
+
+msgid "When enabled, action map data will be added to the debug log file."
+msgstr "Aktivizoni këtë opsion për të shtuar të dhënat e hartës së hartës së veprimit / telekomandës në skedarin e regjistrit të korrigjimit."
 
 msgid "When enabled, allow Samba network access without a password."
 msgstr ""
@@ -25633,6 +25568,12 @@ msgstr "Kur aktivizohet, kërkohet vërtetimi për të parë transmetimet http."
 msgid "When enabled, automatically save completed time shift buffers as recordings. This applies to newly started buffers. With event splitting disabled, saving starts when the buffer is stopped. Saved recordings are not removed by the time shift cleanup."
 msgstr ""
 
+msgid "When enabled, available keyboard key map file details will be added to the debug log file."
+msgstr "Aktivizo këtë opsion për të shtuar të dhënat e hartës së tastierës në skedarin e regjistrit të korrigjimit."
+
+msgid "When enabled, bouquet database information will be added to the debug log file."
+msgstr ""
+
 msgid "When enabled, bypass HDMI EDID checking."
 msgstr ""
 
@@ -25645,8 +25586,14 @@ msgstr "Kur aktivizohet, përmbajtja me një raport pamjeje 4:3 do të shtrihet 
 msgid "When enabled, continue to the next bouquet when the last channel of the current bouquet is reached while changing channels."
 msgstr "Kur aktivizohet, vazhdoni te buqeta tjetër kur të arrihet kanali i fundit i buqetës aktuale gjatë ndërrimit të kanaleve."
 
+msgid "When enabled, core dump files will be created. Core dumps are helpful for developers in case of a FATAL SIGNAL crash in the C++ code. Core dump files can be large so adjust the log space quota and select an appropriate log file location."
+msgstr ""
+
 msgid "When enabled, deleted recordings are moved to the trashcan, instead of being deleted immediately."
 msgstr "Kur aktivizohet, regjistrimet e fshira zhvendosen në koshin e plehrave, në vend që të fshihen menjëherë."
+
+msgid "When enabled, detailed DAB+ receiver, packet, MOT and SPI information will be added to the debug log file."
+msgstr ""
 
 msgid "When enabled, do not automatically switch to live TV when playback reaches the end of the time shift buffer. Enable this only for plugins that require continued time shift playback, such as alternative audio plugins."
 msgstr ""
@@ -25654,11 +25601,32 @@ msgstr ""
 msgid "When enabled, external subtitles will be always turned on for playback movie."
 msgstr "Kur aktivizohet, titrat e jashtme do të aktivizohen gjithmonë për riprodhimin e filmit."
 
+msgid "When enabled, extra DVB details will be added to the debug log file."
+msgstr ""
+
+msgid "When enabled, extra DVB scan data will be added to the debug log file."
+msgstr ""
+
+msgid "When enabled, extra DVB time sync data will be added to the debug log file."
+msgstr ""
+
+msgid "When enabled, extra EPG data will be added to the debug log file."
+msgstr ""
+
+msgid "When enabled, extra information will be added to the log file to try and explain the reason why the spinner is being displayed."
+msgstr ""
+
+msgid "When enabled, extra teletext details will be added to the debug log file."
+msgstr ""
+
 msgid "When enabled, graphical DVB subtitles are preferred over teletext subtitles, when both types are available."
 msgstr "Kur aktivizohen, titrat grafike DVB preferohen mbi titrat e teletekstit, kur të dy llojet janë të disponueshme."
 
 msgid "When enabled, graphical DVB subtitles will be displayed at their original position."
 msgstr "Kur aktivizohet, titrat grafike DVB do të shfaqen në pozicionin e tyre origjinal."
+
+msgid "When enabled, international language and country information detected during system boot will be added to the debug log file."
+msgstr ""
 
 msgid "When enabled, it is possible to leave the movie player with exit."
 msgstr "Kur aktivizohet, është e mundur të lini luajtësin e filmit me dalje."
@@ -25666,11 +25634,17 @@ msgstr "Kur aktivizohet, është e mundur të lini luajtësin e filmit me dalje.
 msgid "When enabled, keep the Wi-Fi adapter in low-power scan mode during Standby to allow the receiver to be powered on by a remote network signal (Magic Packet)."
 msgstr ""
 
+msgid "When enabled, log files will be created. Log files contain detailed information documenting most of the system actions and functions. These logs can assist the developers to find and fix issues in the system."
+msgstr "Të lejon të aktivizosh logun e çbug. Ato përmbajnë informacione shumë të hollësishme për çdo gjë që bën sistemi."
+
 msgid "When enabled, map root to nobody (more secure). When disabled, full root access is available."
 msgstr ""
 
 msgid "When enabled, measure power consumption to detect when the rotor stops turning (when supported by the tuner)."
 msgstr "Kur aktivizohet, matni konsumin e energjisë për të zbuluar kur rotori ndalon së rrotulluari (kur mbështetet nga sintonizuesi)."
+
+msgid "When enabled, network information will be added to the debug log file."
+msgstr ""
 
 msgid "When enabled, network trashcans are probed for cleaning."
 msgstr "Kur aktivizohet, koshi i plehrave në rrjet hetohen për pastrim."
@@ -25681,13 +25655,25 @@ msgstr "Kur aktivizohet, shënuesit e numrave do të fshihen."
 msgid "When enabled, obtain the IP address, subnet mask, gateway, and DNS settings automatically via DHCP."
 msgstr ""
 
+msgid "When enabled, opkg package manager output data will be added to the debug log file."
+msgstr "Aktivizo këtë opsion për të shtuar të dhënat e daljes opkg në skedarin e regjistrit të korrigjimit."
+
 msgid "When enabled, pressing '0' will zap you to the selected panic channel and delete your zap-history."
 msgstr ""
 
 msgid "When enabled, reformat subtitles to match the width of the screen."
 msgstr "Kur aktivizohet, riformatoni titrat që të përputhen me gjerësinë e ekranit."
 
+msgid "When enabled, remote control definition and mapping data will be added to the debug log file."
+msgstr "Aktivizo këtë opsion për të shtuar të dhënat e telekomandës në skedarin e regjistrit të korrigjimit."
+
+msgid "When enabled, screen names and resolution data will be added to the debug log file."
+msgstr "Aktivizoni këtë opsion për të shtuar emrat e ekranit dhe të dhënat e rezolucionit në skedarin e regjistrit të korrigjimit."
+
 msgid "When enabled, seconds will be shown in time displays. The seconds display will be based on your selection but will be influenced by code and space requirements and the skin."
+msgstr ""
+
+msgid "When enabled, seek/time shift debugging data will be added to the debug log file."
 msgstr ""
 
 msgid "When enabled, services without EPG data will be hidden."
@@ -25699,10 +25685,16 @@ msgstr "Kur aktivizohet, shfaqni numrat e kanaleve në ekranin e zgjedhjes së k
 msgid "When enabled, show status or error messages."
 msgstr "Kur aktivizohet, shfaq statusin ose mesazhet e gabimit."
 
+msgid "When enabled, show the Log Manager option in the Extensions screen."
+msgstr "Ju lejon të shfaqni/fshihni Log Manager në extensions (butoni BLUE)."
+
 msgid "When enabled, specify custom DNS settings for this adapter instead of using the global DNS settings."
 msgstr ""
 
 msgid "When enabled, stops time shift from being used if a recording is in progress. This is advisable for USB sticks or other slow media."
+msgstr ""
+
+msgid "When enabled, storage device information detected during system boot and hot plug events will be added to the debug log file."
 msgstr ""
 
 msgid "When enabled, subtitles for the hearing impaired can be used."
@@ -25719,6 +25711,9 @@ msgstr "Kur aktivizohet, faqet e teleteksit do të ruhen në memorie, duke lejua
 
 msgid "When enabled, teletext subtitles will be displayed at their original position."
 msgstr "Kur aktivizohet, titrat e teletekstit do të shfaqen në pozicionin e tyre origjinal."
+
+msgid "When enabled, text encoding information will be added to the debug log file."
+msgstr ""
 
 msgid "When enabled, the PiP can be closed by pressing the EXIT button."
 msgstr "Kur aktivizohet, PiP mund të mbyllet me butonin e daljes."
@@ -25775,6 +25770,12 @@ msgid "When enabled, this setting has more weight than 'Preferred tuner'."
 msgstr ""
 
 msgid "When enabled, time shift starts automatically in background after the selected time."
+msgstr ""
+
+msgid "When enabled, timer debugging data will be added to the debug log file."
+msgstr ""
+
+msgid "When enabled, try to prevent restarts for recoverable software errors so as to maintain the availability of the receiver."
 msgstr ""
 
 msgid "When enabled, turn on the software descrambling of CSA-ALT services. Takes effect with the next channel switch."
@@ -25836,6 +25837,9 @@ msgstr ""
 
 msgid "When the red box is correctly visible press the GREEN button to save the settings and exit."
 msgstr ""
+
+msgid "When the sum of the log file sizes exceeds the selected quota the oldest log files will be deleted until the quota limit is restored."
+msgstr "Nëse regjistrat përdorin hapësirën maksimale të vendosur, më i madhi do të fshihet."
 
 msgid "When tuned to a service, the system normally scans the transponder for changes and saves them. Enable only if you know what you're doing."
 msgstr "Kur sintonizohet me një shërbim, sistemi normalisht do të skanojë transponderin për çdo ndryshim dhe do t'i ruajë ato. Vendoseni në \"po\" vetëm nëse jeni plotësisht i sigurt se çfarë po bëni."
@@ -26992,6 +26996,21 @@ msgstr "Po (mbani ushqim)"
 
 msgid "®"
 msgstr "®"
+
+#~ msgid "Amlogic"
+#~ msgstr "Amlogike"
+
+#~ msgid "Broadcom"
+#~ msgstr "Broadcom"
+
+#~ msgid "Crash at skin error for debug reasons"
+#~ msgstr "Gabim përplasjeje në lëkurë për arsye korrigjimi"
+
+#~ msgid "HiSilicon"
+#~ msgstr "HiSilicon"
+
+#~ msgid "Sigma Designs"
+#~ msgstr "Dizajni Sigma"
 
 #~ msgid "Back"
 #~ msgstr "Mbrapa"

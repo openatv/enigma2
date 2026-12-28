@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: OpenATV Enigma2\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-21 11:43+0000\n"
+"POT-Creation-Date: 2026-12-25 18:39+0000\n"
 "PO-Revision-Date: 2026-12-23 03:53+0000\n"
 "Last-Translator: tomppaa <tomzza@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Finnish <https://hosted.weblate.org/projects/openatv/enigma2-7-0-po/fi/>\n"
@@ -1431,6 +1431,9 @@ msgstr "Lisää kanava suosikkilistalle"
 msgid "Add Service To Favorites"
 msgstr "Lisää kanava suosikkeihin"
 
+msgid "Add Sub-Bouquet"
+msgstr ""
+
 msgid "Add Timer"
 msgstr "Lisää ajastus"
 
@@ -1848,27 +1851,11 @@ msgstr "Salli television kaukosäätimen ohjata vastaanotinta."
 msgid "Allows you to adjust how long the resolution information is displayed on screen."
 msgstr "Määrittää, kuinka kauan resoluutiotietoa näytetään kuvaruudussa."
 
-msgid "When enabled, GStreamer debug log files will be created. GStreamer log files contain detailed information documenting most of the GStreamer actions and functions. These logs can assist the developers to find and fix issues in GStreamer."
-msgstr "Voit ottaa käyttöön GStreamerin vianmäärityslokin. Ne sisältävät hyvin yksityiskohtaista tietoa kaikesta, mitä GStreamer järjestelmä tekee."
-
-msgid "When enabled, GStreamer pipeline graph files will be created for software decoded media files. These are '.dot' files that describe the topology of the media playback pipeline, along with the capabilities negotiated in each link."
-msgstr "Voit ottaa käyttöön GStreamerin graphisen kuvaajan. Nämä ovat .dot-tiedostoja, jotka kuvaavat putkiston topologian sekä kussakin linkissä neuvotellut korkit."
-
-msgid "When enabled, log files will be created. Log files contain detailed information documenting most of the system actions and functions. These logs can assist the developers to find and fix issues in the system."
-msgstr "Voit ottaa vianmäärityslokin käyttöön. Ne sisältävät hyvin yksityiskohtaisia tietoja kaikesta, mitä järjestelmä tekee."
-
 msgid "Allows you to enable/disable displaying icons on the front panel."
 msgstr "Määrittää näytetäänkö etupaneelissa kuvakkeita."
 
 msgid "Allows you to hide the extensions of known file types."
 msgstr "Määrittää piilotetaanko tunnettujen tiedostojen tiedostopäätteet."
-
-#, fuzzy
-msgid "Select the maximum size of any single log file. Larger files are trimmed regularly by removing the oldest entries."
-msgstr "Määritä vianselvityslokin maksimikoko (MB). Kun maksimikoko saavutetaan, luodaan uusi lokitiedosto."
-
-msgid "When enabled, show the Log Manager option in the Extensions screen."
-msgstr "Määrittää näytetäänkö Lokien hallinta laajennusvalikossa (sininen näppäin)."
 
 msgid "Allows you to show/hide OScam/CCcam in the Extension Menu screen (BLUE button)."
 msgstr "Näytä/Piilota OScam/CCcam valikko näytössä (Sininen painike)."
@@ -1959,9 +1946,6 @@ msgstr "Amerikkalainen jalkapallo"
 
 msgid "Amharic"
 msgstr "Amharic"
-
-msgid "Amlogic"
-msgstr "Amlogic"
 
 msgid "Amlogic remote"
 msgstr "Amlogic kaukosäädin"
@@ -2104,6 +2088,9 @@ msgstr "Haluatko poistaa kaikki kaapeli palvelut?"
 
 msgid "Are you sure to remove all terrestrial services?"
 msgstr "Haluatko poistaa kaikki antenni palvelut?"
+
+msgid "Are you sure to remove this bouquet and all its sub-bouquets?"
+msgstr ""
 
 msgid "Are you sure to remove this entry?"
 msgstr "Haluatko poistaa tämän kohteen?"
@@ -2983,9 +2970,6 @@ msgstr "Lähetysjärjestelmät"
 msgid "Broadcasting/Press"
 msgstr "lähetys/lehdistö"
 
-msgid "Broadcom"
-msgstr "Broadcom"
-
 msgid "Broadcom default"
 msgstr "Broadcom oletus"
 
@@ -3437,11 +3421,11 @@ msgstr "Peruuta kaikki tehdyt muutokset ja poistu kaikista valikoista"
 msgid "Cancel any changed tags and exit"
 msgstr "Peruuta kaikki muutokset ja poistu"
 
-msgid "Cancel any changes to the active locale/language and exit all menus"
-msgstr "Peruuta tehdyt muutokset nykyisestä alue/kieli ja poistu kaikista valikoista"
-
 msgid "Cancel any changes to the active locale/language and exit"
 msgstr "Peruuta tehdyt muutokset nykyisestä alue/kieli ja poistu"
+
+msgid "Cancel any changes to the active locale/language and exit all menus"
+msgstr "Peruuta tehdyt muutokset nykyisestä alue/kieli ja poistu kaikista valikoista"
 
 msgid "Cancel any text changes and exit"
 msgstr "Peruuta kaikki tekstimuutokset ja poistu"
@@ -3914,10 +3898,6 @@ msgstr "Valitse lista järjestyksen toiminnot"
 msgid "Choice List Selection Actions"
 msgstr "Valitse valitun listan toiminnot"
 
-#, python-format
-msgid "Choose where to put \"%s\""
-msgstr "Valitse mihin laittaa \"%s\""
-
 msgid "Choose Tuner"
 msgstr "Valitse Viritin"
 
@@ -3989,6 +3969,10 @@ msgstr "Määrittää, mitä 0-näppäin tekee, kun PiP-kuva on aktivoitu."
 
 msgid "Choose where to mount your devices to:"
 msgstr "Valitse, mihin laitteet asennetaan:"
+
+#, python-format
+msgid "Choose where to put \"%s\""
+msgstr "Valitse mihin laittaa \"%s\""
 
 msgid "Choose which level of menu/setting's to display. 'Expert'-level shows all items."
 msgstr "Määrittää, näytetäänkö suppeat vai laajat asetukset. Laajat asetukset näyttävät kaikki vaihtoehdot."
@@ -5001,9 +4985,6 @@ msgstr "Kopioidaanko nämä %d hakemistot/tiedostot?"
 msgid "Copying files"
 msgstr "Kopioidaan tiedostoja"
 
-msgid "When enabled, core dump files will be created. Core dumps are helpful for developers in case of a FATAL SIGNAL crash in the C++ code. Core dump files can be large so adjust the log space quota and select an appropriate log file location."
-msgstr "Ydin vedokset ovat hyödyllisiä kehittäjille, jos C++-koodissa tapahtuu pysyvä kaatuminen. Tyypillinen dumpin koko on 110 Mt, joten säädä käytetty enimmäiskoko ja valitse sijainti."
-
 msgid "Cornish"
 msgstr "Cornish"
 
@@ -5091,9 +5072,6 @@ msgstr "Kaatumisen Hallinta"
 
 msgid "Crash Logs"
 msgstr "Kaatumislokit"
-
-msgid "Crash at skin error for debug reasons"
-msgstr "Kaatuminen teema virheessä debug lokeja"
 
 msgid "Create"
 msgstr "Luo"
@@ -5781,14 +5759,14 @@ msgstr "Virransäästötila"
 msgid "Default"
 msgstr "Oletus"
 
-msgid "Default (keymap.xml)"
-msgstr "Oletus  (keymap.xml)"
-
 msgid "Default 'After event' *"
 msgstr "Oletus: Ohjelman jälkeen *"
 
 msgid "Default 'Timer type' *"
 msgstr "Oletus: Ajastuksen tyyppi *"
+
+msgid "Default (keymap.xml)"
+msgstr "Oletus  (keymap.xml)"
 
 msgid "Default Astra (13e-19e)"
 msgstr "oletus Astra (13e-19e)"
@@ -6238,9 +6216,6 @@ msgstr "Etävastaanottimen kohde DVB-T"
 
 msgid "Destination of fallback remote receiver."
 msgstr "Etävastaanottimen sijainti."
-
-msgid "Select the level of detail to be added to the GStreamer log files."
-msgstr "Yksityiskohtaiset tiedot GStreameri lokista"
 
 msgid "Details"
 msgstr "Yksityiskohtaiset tiedot"
@@ -7462,66 +7437,6 @@ msgstr "Ota käyttöön teksti-tv:n välimuisti"
 
 msgid "Enable the advanced HDMI-CEC setting options."
 msgstr "Ota käyttöön HDMI CEC:n laajennetut asetus vaihtoehdot."
-
-msgid "When enabled, MultiBoot information detected during system boot will be added to the debug log file."
-msgstr "Ota tämä vaihtoehto käyttöön, jos haluat lisätä järjestelmän käynnistyksen aikana havaitut MultiBoot tiedot debug lokitiedostoon."
-
-msgid "When enabled, action map data will be added to the debug log file."
-msgstr "Aktivoi tämä vaihtoehto, jos haluat lisätä toimintakarttatietoja virheenkorjauslokiin."
-
-msgid "When enabled, bouquet database information will be added to the debug log file."
-msgstr "Tämän vaihtoehdon avulla voit lisätä Kanavalistan tietokannan tietoja debug lokitiedostoon."
-
-msgid "When enabled, detailed DAB+ receiver, packet, MOT and SPI information will be added to the debug log file."
-msgstr "Ota tämä asetus käyttöön lisätäksesi yksityiskohtaiset DAB+ vastaanottimen, pakettien, MOT:n ja SPI:n tiedot vianmäärityslokitiedostoon."
-
-msgid "When enabled, extra DVB details will be added to the debug log file."
-msgstr "Aktivoi tämä vaihtoehto lisätäksesi DVB lisätietoja debug loki tiedostoon."
-
-msgid "When enabled, extra DVB scan data will be added to the debug log file."
-msgstr "Ota tämä asetus käyttöön, jos haluat lisätä ylimääräisiä DVB skannaus tietoja virheenkorjauslokitiedostoon."
-
-msgid "When enabled, extra DVB time sync data will be added to the debug log file."
-msgstr "Tämän vaihtoehdon avulla voit lisätä ylimääräisiä DVB aikasynkronointitietoja debug lokitiedostoon."
-
-msgid "When enabled, extra EPG data will be added to the debug log file."
-msgstr "Ota tämä vaihtoehto käyttöön, jos haluat lisätä ylimääräisiä EPG tietoja vianmäärityslokitiedostoon."
-
-msgid "When enabled, extra teletext details will be added to the debug log file."
-msgstr "Tämän vaihtoehdon avulla voit lisätä ylimääräisiä tekstitv teksitys tietoja debug loki tiedostoon."
-
-msgid "When enabled, international language and country information detected during system boot will be added to the debug log file."
-msgstr "Ota tämä asetus käyttöön, jos haluat lisätä järjestelmän käynnistyksen aikana havaitut kansainväliset kieli- ja maa tiedot virheen korjauksen lokitiedostoon."
-
-msgid "When enabled, available keyboard key map file details will be added to the debug log file."
-msgstr "Ota tämä vaihtoehto käyttöön, jos haluat lisätä näppäimistön tietoja virheenkorjauksen lokitiedostoon."
-
-msgid "When enabled, network information will be added to the debug log file."
-msgstr "Ota tämä asetus käyttöön lisätäksesi verkkotiedot vianmäärityksen lokitiedostoon."
-
-msgid "When enabled, opkg package manager output data will be added to the debug log file."
-msgstr "Ota tämä käyttöön, jos haluat lisätä opkg tiedot vianmääritysloki tiedostoon."
-
-msgid "When enabled, remote control definition and mapping data will be added to the debug log file."
-msgstr "Aktivoi tämä vaihtoehto, jos haluat lisätä kaukosäätimen tietoja virheenkorjaus lokitiedostoon."
-
-msgid "When enabled, screen names and resolution data will be added to the debug log file."
-msgstr "Ota tämä vaihtoehto käyttöön, jos haluat lisätä näytön nimiä ja tarkkuustietoja virheenkorjauksen lokitiedostoon."
-
-msgid "When enabled, seek/time shift debugging data will be added to the debug log file."
-msgstr "Ota tämä vaihtoehto käyttöön, jos haluat lisätä ajastin tiedot vianmääritys lokitiedostoon."
-
-msgid "When enabled, storage device information detected during system boot and hot plug events will be added to the debug log file."
-msgstr "Ota tämä asetus käyttöön lisätäksesi järjestelmän käynnistyksen ja hot plug tapahtumat debug lokitiedostoon."
-
-msgid "When enabled, text encoding information will be added to the debug log file."
-msgstr "Ota käyttöön tämä asetus lisätäksesi tekstikoodaus­tiedot debug-lokitiedostoon."
-
-msgid "When enabled, timer debugging data will be added to the debug log file."
-msgstr "Ota tämä vaihtoehto käyttöön, jos haluat lisätä ajastin tiedot vianmääritys lokitiedostoon."
-
-msgid "When enabled, SEC/DiSEqC debug data will be added to the debug log file."
-msgstr "Ota tämä vaihtoehto käyttöön, jos haluat lisätä SEC/DiSEqC tiedot vianmääritys lokitiedostoon."
 
 msgid "Enable this option to show all the available Information screens in the Information menu item list."
 msgstr "Aktivoi tämä vaihtoehto,Näyttäeksi kaikki käytettävissä olevat tietoruudut tieto valikossa."
@@ -9754,9 +9669,6 @@ msgstr "Herero"
 msgid "Hexadecimal"
 msgstr "Heksadesimaali"
 
-msgid "HiSilicon"
-msgstr "HiSiliconi"
-
 msgid "HiSilicon specific information"
 msgstr "HiSilicon kohtaiset tiedot"
 
@@ -10146,12 +10058,6 @@ msgstr "Joutoaika: "
 msgid "Ido"
 msgstr "Ido"
 
-msgid "Select the number of crashes for which a recovery will be attempted before a GUI restart is forced. If 'Never' is selected a GUI restart will be forced after 100 crashes."
-msgstr "Jos 'ei koskaan' , pakottaa uudelleenkäynnistyksen siitä huolimatta 100 kaatumisen jälkeen."
-
-msgid "Select the number of Python crashes that will show the crash screen and write a crash log. Later crashes are hidden until the restart limit has been reached. If 'Never' is selected the first crash will still be logged."
-msgstr "Jos `ei koskaan` kirjoita kaatumislokin ensimmäisestä kaatumisesta huolimatta."
-
 msgid "If EPG available"
 msgstr "Jos EPG on saatavilla"
 
@@ -10180,9 +10086,6 @@ msgstr "Kyllä asetuksella aikaikkuna asettaan herätys valmiustilasta ajastimen
 
 msgid "If enabled, the new GStreamer playback engine will be used."
 msgstr "Jos tämä on käytössä, käytetään uutta GStreameriä."
-
-msgid "When the sum of the log file sizes exceeds the selected quota the oldest log files will be deleted until the quota limit is restored."
-msgstr "Jos lokit käyttävät enemmän levytilaa kuin mitä maksimiarvoksi on määritetty, vanhimmat lokit poistetaan."
 
 msgid "If the Deep Standby workaround is enabled wait until the system time is synchronized. Depending on the requirement the device wake up will continuing after a maximum of 2 minutes."
 msgstr "Jos virransäästötilaa on käytössä , järjestelmä odottaa, kunnes järjestelmän aika on synkronoitu. Vaatimuksista riippuen laitteiden herätystä jatketaan korkeintaan 2 minuutissa."
@@ -11339,9 +11242,6 @@ msgstr "Rajoita DAB+ USB hakua tälle alueelle määritellyille taajuuksille Dab
 msgid "Limit character set for recording filenames"
 msgstr "Rajoita tallenteiden merkistöä"
 
-msgid "Log file size limit"
-msgstr "Vianselvityslokin maksimikoko"
-
 msgid "Limit east"
 msgstr "Raja itään"
 
@@ -11559,16 +11459,28 @@ msgstr "Loki %d/%d"
 msgid "Log Manager"
 msgstr "Lokien hallinta"
 
-msgid "Log Retention And Access"
-msgstr "Logien säilytys ja saatavuus"
-
 #, python-format
 msgid "Log file '%s' deleted."
 msgstr "Lokitiedosto %s poistettiin."
 
+msgid "Log file location"
+msgstr "Lokien sijainti"
+
+msgid "Log file quota"
+msgstr "Käytä levytilaa lokeille enintään"
+
+msgid "Log file retention"
+msgstr "Säilytä lokeja enintään"
+
+msgid "Log file size limit"
+msgstr "Vianselvityslokin maksimikoko"
+
 #, python-format
 msgid "Log file: '%s'  (%s)"
 msgstr "Lokitiedosto: '%s' (%s)"
+
+msgid "Log files older than the retention period will be deleted."
+msgstr "Vanhemmat määritetty lokit poistetaan."
 
 msgid "Log python stack trace on spinner"
 msgstr "Kirjataanko python jäljitys"
@@ -11593,12 +11505,6 @@ msgstr "Logo"
 
 msgid "Logs Settings"
 msgstr "Loki asetukset"
-
-msgid "Log file location"
-msgstr "Lokien sijainti"
-
-msgid "Log files older than the retention period will be deleted."
-msgstr "Vanhemmat määritetty lokit poistetaan."
 
 msgid "Long <</>>"
 msgstr "Pitkä << / >>"
@@ -11935,14 +11841,8 @@ msgstr "Suurin CPU taajuus"
 msgid "Maximum minutes to jump %d!"
 msgstr "Voit hypätä enintään %d minuuttia!"
 
-msgid "Log file retention"
-msgstr "Säilytä lokeja enintään"
-
 msgid "Maximum number of days in EPG"
 msgstr "Ohjelmaoppaassa päiviä enintään"
-
-msgid "Log file quota"
-msgstr "Käytä levytilaa lokeille enintään"
 
 msgid "Mayotte"
 msgstr "Mayotte"
@@ -12334,6 +12234,9 @@ msgstr "Siirrä PiP"
 msgid "Move PiP to main picture"
 msgstr "Siirrä PiP pääkuvaan"
 
+msgid "Move To Bouquet"
+msgstr ""
+
 msgid "Move Up"
 msgstr "Liiku ylös"
 
@@ -12708,6 +12611,9 @@ msgstr "Siirretään tiedostoja"
 
 msgid "Moving rotor and tuning DAB+ satellite feed..."
 msgstr "Siirretään kääntömoottoria ja viritetään DAB+ satelliittiä."
+
+msgid "Moving the bouquet failed!"
+msgstr ""
 
 msgid "Moving to position"
 msgstr "Siirrytään sijaintiin"
@@ -13276,15 +13182,6 @@ msgstr ""
 msgid "No Name"
 msgstr "Ei nimeä"
 
-msgid ""
-"No settings loaded!\n"
-"\n"
-"Please install a settings list first."
-msgstr ""
-"Ei ohjelmalistaa ladattu !!\n"
-"\n"
-"Asenna ensin ohjelmalista !\""
-
 msgid "No TS recorder available"
 msgstr "Ei TS tallennusta saatavilla"
 
@@ -13433,6 +13330,15 @@ msgstr "Ei kanavaa"
 
 msgid "No services/providers selected"
 msgstr "Palveluja/palveluntarjoajia ei valittu"
+
+msgid ""
+"No settings loaded!\n"
+"\n"
+"Please install a settings list first."
+msgstr ""
+"Ei ohjelmalistaa ladattu !!\n"
+"\n"
+"Asenna ensin ohjelmalista !\""
 
 msgid "No shares found."
 msgstr "Jakoja ei löytynyt."
@@ -13734,6 +13640,9 @@ msgstr "IP Osoitteiden määrä"
 msgid "Number of Slots"
 msgstr "Paikkojen määrä"
 
+msgid "Number of crashes to show and log"
+msgstr "Näytä kaatumistiedot näytöllä ja kirjoita kaatumisloki x kertaa"
+
 msgid "Number of digits in service number"
 msgstr "Kanavanumerossa maksimissaan numeroita"
 
@@ -13957,9 +13866,6 @@ msgstr "vain valmiustilassa"
 
 msgid "Only include recordings made during this period."
 msgstr ""
-
-msgid "Select the GStreamer categories to be logged."
-msgstr "Vain GStreamer luokan vikailmoitustiedot. * tarkoittaa kaikkia kategorioita."
 
 msgid "Only move the dish quickly after this hour."
 msgstr "Siirrä satelliittiantennia vasta tämän tunnin jälkeen."
@@ -14997,6 +14903,9 @@ msgstr "Syötä uuden hakemiston nimi"
 
 msgid "Please enter a name for the new marker"
 msgstr "Uusi väliotsikko"
+
+msgid "Please enter a name for the new sub-bouquet"
+msgstr ""
 
 msgid "Please enter a new filename, the extension may not be changed:"
 msgstr "Anna uusi tiedostonimi, laajennusta ei voi muuttaa:"
@@ -16693,6 +16602,12 @@ msgstr "Poistetaan palvelua"
 msgid "Removing partition table"
 msgstr "Poistetaan levyosioita"
 
+msgid "Removing the bouquet failed!"
+msgstr ""
+
+msgid "Removing the bouquet files failed!"
+msgstr ""
+
 msgid "Rename"
 msgstr "Uudelleennimeä"
 
@@ -17579,6 +17494,9 @@ msgstr "Tallennetut rivit komentosarjaviesteissä"
 msgid "Saving EPG Cache..."
 msgstr "Tallennetaan kanavaoppaan välimuistiin.."
 
+msgid "Saving the bouquet failed!"
+msgstr ""
+
 msgid "Saving time shift files"
 msgstr "Tallennetaan ajansiirron tiedostoja"
 
@@ -17900,9 +17818,6 @@ msgstr "Valitse 'Käytössä' Avataksesi CI+ avustajan."
 
 msgid "Select 'Enabled' if this tuner has a signal cable connected, otherwise select 'Nothing connected'."
 msgstr "Valitse 'käytössä', jos tähän virittimeen on kytketty signaalikaapeli, muuten valitse 'ei mitään kytketty'."
-
-msgid "Select 'No' to only write a log message to the debug log file."
-msgstr "Jos asetuksena on ei, vain virhe viestit kirjoitetaan debug lokiin."
 
 msgid "Select 'Polarization' if using a 'Universal' LNB, otherwise consult your LNB specifications."
 msgstr ""
@@ -18628,6 +18543,9 @@ msgstr ""
 msgid "Select the DNS server(s) that will be used to lookup hostnames to resolve IP addresses."
 msgstr "Valitse lähde oletus DNS asetuksille."
 
+msgid "Select the GStreamer categories to be logged."
+msgstr "Vain GStreamer luokan vikailmoitustiedot. * tarkoittaa kaikkia kategorioita."
+
 msgid "Select the HDMI colorimetry to be used while HDR content is shown. This option is only used if 'HDMI colorimetry' is set to 'Auto'."
 msgstr ""
 
@@ -18917,6 +18835,9 @@ msgstr "Valitse kanava listan tietojen asettelu teeman tarjoamista vaihtoehdoist
 msgid "Select the layout of the installed plugins in the Plugin Browser screen. NOTE: The change is not immediate but will be seen when Plugin Browser is restarted!"
 msgstr "Valitse asennettujen lisäosien asettelu lisäosat näkymässä. HUOMAUTUS: Muutos ei ole välitön, mutta se näkyy, kun lisäosat käynnistetään uudelleen!"
 
+msgid "Select the level of detail to be added to the GStreamer log files."
+msgstr "Yksityiskohtaiset tiedot GStreameri lokista"
+
 msgid "Select the list of LCN rules to be applied to the scan."
 msgstr "Valitse, mitä LCN-sääntöjä käytetään kanava haun aikana."
 
@@ -18937,6 +18858,10 @@ msgstr ""
 
 msgid "Select the manufacturer of your SCR device. If the manufacturer is not listed, set 'SCR' to 'User defined' and enter the device parameters manually according to its specifications."
 msgstr "Valitse SCR-laitteesi valmistaja. Jos valmistajaa ei löydy listalta, aseta 'SCR' 'käyttäjän määrittelemä' ja syötä laitteen parametrit käsin teknisistä tiedoista."
+
+#, fuzzy
+msgid "Select the maximum size of any single log file. Larger files are trimmed regularly by removing the oldest entries."
+msgstr "Määritä vianselvityslokin maksimikoko (MB). Kun maksimikoko saavutetaan, luodaan uusi lokitiedosto."
 
 msgid "Select the method of restoring screen resolution and framebuffer when leaving teletext."
 msgstr "Valitse tapa, jolla näytön tarkkuus ja kehyspuskuri palautetaan, kun poistut teksti-tv:stä."
@@ -18986,6 +18911,12 @@ msgstr "Valitse listan seuraava kohde tai siirrä kohdistinta oikealle"
 
 msgid "Select the next item in the list"
 msgstr "Valitse listan seuraavan kohteen"
+
+msgid "Select the number of Python crashes that will show the crash screen and write a crash log. Later crashes are hidden until the restart limit has been reached. If 'Never' is selected the first crash will still be logged."
+msgstr "Jos `ei koskaan` kirjoita kaatumislokin ensimmäisestä kaatumisesta huolimatta."
+
+msgid "Select the number of crashes for which a recovery will be attempted before a GUI restart is forced. If 'Never' is selected a GUI restart will be forced after 100 crashes."
+msgstr "Jos 'ei koskaan' , pakottaa uudelleenkäynnistyksen siitä huolimatta 100 kaatumisen jälkeen."
 
 msgid "Select the number of events to be kept in the time shift buffer. Events in excess of this limit will be removed during cleanup. A buffer may contain several physical file parts, which count as one. Buffers still in use remain protected, so the limit may be temporarily exceeded."
 msgstr ""
@@ -19762,6 +19693,9 @@ msgstr ""
 "\n"
 "Paina KELTAINEN asettaaksesi aikavyöhykkeen."
 
+msgid "Set the time prefix for each line in the log file. The 'Boot time' is the number of seconds since your %s %s was last booted."
+msgstr "Tämä asettaa etuliitteen jokaiselle debug lokin riville. Käynnistysaika on sekuntien määrä siitä, kun %s %s viimeksi käynnistettiin."
+
 msgid "Set the time to hide the InfoBar."
 msgstr "Määrittää, kuinka kauan tietopalkki näytetään kuvaruudulla."
 
@@ -19818,11 +19752,11 @@ msgstr "Aseta 'Käytössä' purkaaksesi jonossa olevat salatut tallenteet valmiu
 msgid "Set to 'Yes' to enable sending the same TV commands for Deep Standby as for regular Standby."
 msgstr "Jos arvo on Kyllä, televisioon lähetetään samat komennot virransäästö tilassa kuin säännöllisten valmiustilatapahtumien aikana."
 
-msgid "When enabled, extra information will be added to the log file to try and explain the reason why the spinner is being displayed."
-msgstr "Aseta Kyllä asetukseksi debugging root perus syyn virheen selvittämiseksi."
-
 msgid "Set up network"
 msgstr "Määritä verkko"
+
+msgid "Set up the Plugin Browser. Here you can select which plugins are shown in the Plugin Browser."
+msgstr "Asenna lisäosa suodatin. Täällä voit valita, mitkä laajennukset näytetään Lisäosissa"
 
 msgid "Set up tuner [TUNER]"
 msgstr "Määritä viritin"
@@ -19896,9 +19830,6 @@ msgstr "Määritä verkkopalvelut (Samba, FTP, NFS...)"
 
 msgid "Setup Plugin Browser"
 msgstr "Asenna laajennusselain"
-
-msgid "Set up the Plugin Browser. Here you can select which plugins are shown in the Plugin Browser."
-msgstr "Asenna lisäosa suodatin. Täällä voit valita, mitkä laajennukset näytetään Lisäosissa"
 
 msgid "Setup Plugins"
 msgstr "Määritä Lisäosat"
@@ -20379,9 +20310,6 @@ msgstr "Näytä sarakkeet"
 msgid "Show commit log information"
 msgstr "Näytä loki tiedot"
 
-msgid "Number of crashes to show and log"
-msgstr "Näytä kaatumistiedot näytöllä ja kirjoita kaatumisloki x kertaa"
-
 msgid "Show crypto icons"
 msgstr "Näytä salauksen kuvakkeet"
 
@@ -20827,9 +20755,6 @@ msgstr "Viihdeteollisuus"
 msgid "Showiframe"
 msgstr "Näytä iframe"
 
-msgid "Shows the Plugin Browser. Here you can set up installed plugins."
-msgstr "Täältä voit selata asennettuja lisäosia"
-
 msgid "Shows a QR code to open the online manual on your phone or PC"
 msgstr ""
 
@@ -20844,6 +20769,9 @@ msgstr "Näytä saatavilla softcamit. Täällä voit ladata ja asentaa ne"
 
 msgid "Shows live TV or informations on LCD."
 msgstr "Näytä suoraa televisiota tai tietoja vastaanottimen näytössä."
+
+msgid "Shows the Plugin Browser. Here you can set up installed plugins."
+msgstr "Täältä voit selata asennettuja lisäosia"
 
 msgid "Shows the icons when new/unseen, else will not show an icon."
 msgstr "Näyttää kuvakkeen kun uusi/katsomaton, muuten kuvaketta ei näytetä."
@@ -20872,9 +20800,6 @@ msgstr "Rinnakkain"
 
 msgid "Sierra Leone"
 msgstr "Sierra Leone"
-
-msgid "Sigma Designs"
-msgstr "Sigma Mallit"
 
 msgid "Signal Finder"
 msgstr "Signaalin hakutyökalu"
@@ -21367,9 +21292,6 @@ msgstr "MiniDLNA määritystiedosto puuttuu"
 msgid "Sorry feeds are down for maintenance, please try again later."
 msgstr "Syötteet eivät ole käytössä huollon takia, yritä myöhemmin uudelleen."
 
-msgid "Sorry, it is only possible to record 2 channels at once!"
-msgstr "Vain 2 kanavaa voidaan tallentaa yhtä aikaa!"
-
 msgid "Sorry no backups found!"
 msgstr "Varmuuskopioita ei löydy!"
 
@@ -21379,6 +21301,9 @@ msgstr "UShare määritystiedosto puuttuu"
 #, python-format
 msgid "Sorry, %s has not been installed!"
 msgstr "%s ei ole asennettu!"
+
+msgid "Sorry, it is only possible to record 2 channels at once!"
+msgstr "Vain 2 kanavaa voidaan tallentaa yhtä aikaa!"
 
 msgid "Sorry, no backups found!"
 msgstr "Varmuuskopioita ei löydy!"
@@ -23436,14 +23361,14 @@ msgstr "Tämä asetus määrittää stereo ääniraitojen äänen perusviiveen."
 msgid "This option set the level of suppression of mosquito noise (Mosquito Noise is random aliasing as a result of strong compression). Obviously this goes at the cost of picture details."
 msgstr "Tämä asetus määrittää mosquito kohinan vaimennuksen määrän (mosquito kohina on suuren pakkauksen aiheuttama kuvavirhe). Tämä säätö pehmentää kuvan yksityiskohtia."
 
-msgid "This option sets the picture contrast."
-msgstr "Määrittää kuvan kontrastin."
-
 msgid "This option sets the picture brightness."
 msgstr "Määrittää kuvan kirkkauden."
 
 msgid "This option sets the picture color space."
 msgstr "Määrittää kuvan väriavaruuden."
+
+msgid "This option sets the picture contrast."
+msgstr "Määrittää kuvan kontrastin."
 
 msgid "This option sets the picture flesh tones."
 msgstr "Määrittää ihonvärin sävyn."
@@ -23477,9 +23402,6 @@ msgstr ""
 
 msgid "This service is protected by a parental control PIN!"
 msgstr "Tämä kanava on suojattu lapsilukolla!"
-
-msgid "Set the time prefix for each line in the log file. The 'Boot time' is the number of seconds since your %s %s was last booted."
-msgstr "Tämä asettaa etuliitteen jokaiselle debug lokin riville. Käynnistysaika on sekuntien määrä siitä, kun %s %s viimeksi käynnistettiin."
 
 msgid "This setting allows the tuner configuration to be a duplication of another configured tuner."
 msgstr "Tämä asetus sallii viritinasetusten kopioinnin jo valmiiksi säädetystä virittimestä."
@@ -24041,9 +23963,6 @@ msgstr "Haetaan kaapeliverkon lähetystaajuuksia. Odota..."
 
 msgid "Try to find used transponders in terrestrial network.. please wait..."
 msgstr "Haetaan antenniverkon lähetystaajuuksia...odota..."
-
-msgid "When enabled, try to prevent restarts for recoverable software errors so as to maintain the availability of the receiver."
-msgstr "Ohjelmistovirheen sattuessa, yritetään estää vastaanottinta uudelleen käynnistymästä."
 
 msgid "Try to send repeated commands if not all commands were executed (e.g. TV wake up, but not switched to correct input)."
 msgstr "Yritä lähettää toistuvia komentoja, jos kaikkia komentoja ei suoriteta. (esim. TV herää, mutta ei kytkeydy oikeaan tuloon)."
@@ -25766,8 +25685,20 @@ msgstr "Kun päällä, AIT-tiedot lähetetään http striimeissä. Tämä mahdol
 msgid "When enabled, EIT data will be included in http streams. This allows a client receiver to show EPG."
 msgstr "Kun päällä, EIT-tiedot lähetetään http streameissä. Tämä mahdollistaa EPG:n näkymisen asiakasvastaanottimessa."
 
+msgid "When enabled, GStreamer debug log files will be created. GStreamer log files contain detailed information documenting most of the GStreamer actions and functions. These logs can assist the developers to find and fix issues in GStreamer."
+msgstr "Voit ottaa käyttöön GStreamerin vianmäärityslokin. Ne sisältävät hyvin yksityiskohtaista tietoa kaikesta, mitä GStreamer järjestelmä tekee."
+
+msgid "When enabled, GStreamer pipeline graph files will be created for software decoded media files. These are '.dot' files that describe the topology of the media playback pipeline, along with the capabilities negotiated in each link."
+msgstr "Voit ottaa käyttöön GStreamerin graphisen kuvaajan. Nämä ovat .dot-tiedostoja, jotka kuvaavat putkiston topologian sekä kussakin linkissä neuvotellut korkit."
+
+msgid "When enabled, MultiBoot information detected during system boot will be added to the debug log file."
+msgstr "Ota tämä vaihtoehto käyttöön, jos haluat lisätä järjestelmän käynnistyksen aikana havaitut MultiBoot tiedot debug lokitiedostoon."
+
 msgid "When enabled, SDT and BAT data will be included in http streams."
 msgstr "Kun se on käytössä, SDT, BAT tiedot sisällytetään http streameihin."
+
+msgid "When enabled, SEC/DiSEqC debug data will be added to the debug log file."
+msgstr "Ota tämä vaihtoehto käyttöön, jos haluat lisätä SEC/DiSEqC tiedot vianmääritys lokitiedostoon."
 
 msgid "When enabled, a new buffer is started for each event. When disabled, a continuous buffer is kept across different events. File systems such as FAT32 still require physical file parts, which are played as one buffer. Cleanup does not limit the size of an active buffer."
 msgstr ""
@@ -25792,6 +25723,9 @@ msgstr "Kun päällä, tallennus saa keskeyttää suoran katselun, jos vapaita v
 
 msgid "When enabled, a warning will be displayed if a command will stop time shift. An option to stop or to continue the time shift will be displayed."
 msgstr ""
+
+msgid "When enabled, action map data will be added to the debug log file."
+msgstr "Aktivoi tämä vaihtoehto, jos haluat lisätä toimintakarttatietoja virheenkorjauslokiin."
 
 msgid "When enabled, allow Samba network access without a password."
 msgstr "Kun on käytössä, sallii Samba yhteyden ilman salasanaa."
@@ -25826,6 +25760,12 @@ msgstr "Kun päällä, hyväksyntä vaaditaan katsottaessa http palveluita."
 msgid "When enabled, automatically save completed time shift buffers as recordings. This applies to newly started buffers. With event splitting disabled, saving starts when the buffer is stopped. Saved recordings are not removed by the time shift cleanup."
 msgstr ""
 
+msgid "When enabled, available keyboard key map file details will be added to the debug log file."
+msgstr "Ota tämä vaihtoehto käyttöön, jos haluat lisätä näppäimistön tietoja virheenkorjauksen lokitiedostoon."
+
+msgid "When enabled, bouquet database information will be added to the debug log file."
+msgstr "Tämän vaihtoehdon avulla voit lisätä Kanavalistan tietokannan tietoja debug lokitiedostoon."
+
 msgid "When enabled, bypass HDMI EDID checking."
 msgstr ""
 
@@ -25838,8 +25778,14 @@ msgstr "Kun päällä, 4:3 kuvasuhteen kuva venytetään koko näytölle."
 msgid "When enabled, continue to the next bouquet when the last channel of the current bouquet is reached while changing channels."
 msgstr "Kun päällä, siirrytään kanavanvaihdolla suosikkilistan viimeiseltä kanavalta seuraavaan suosikkilistaan."
 
+msgid "When enabled, core dump files will be created. Core dumps are helpful for developers in case of a FATAL SIGNAL crash in the C++ code. Core dump files can be large so adjust the log space quota and select an appropriate log file location."
+msgstr "Ydin vedokset ovat hyödyllisiä kehittäjille, jos C++-koodissa tapahtuu pysyvä kaatuminen. Tyypillinen dumpin koko on 110 Mt, joten säädä käytetty enimmäiskoko ja valitse sijainti."
+
 msgid "When enabled, deleted recordings are moved to the trashcan, instead of being deleted immediately."
 msgstr "Kun päällä, poistetut tallenteet siirretään roskakoriin, sen sijaan että ne poistettaisii välittömästi."
+
+msgid "When enabled, detailed DAB+ receiver, packet, MOT and SPI information will be added to the debug log file."
+msgstr "Ota tämä asetus käyttöön lisätäksesi yksityiskohtaiset DAB+ vastaanottimen, pakettien, MOT:n ja SPI:n tiedot vianmäärityslokitiedostoon."
 
 msgid "When enabled, do not automatically switch to live TV when playback reaches the end of the time shift buffer. Enable this only for plugins that require continued time shift playback, such as alternative audio plugins."
 msgstr ""
@@ -25847,11 +25793,32 @@ msgstr ""
 msgid "When enabled, external subtitles will be always turned on for playback movie."
 msgstr "Kun päällä, ulkoinen tekstitys käynnistetään aina tallennetta toistettaessa."
 
+msgid "When enabled, extra DVB details will be added to the debug log file."
+msgstr "Aktivoi tämä vaihtoehto lisätäksesi DVB lisätietoja debug loki tiedostoon."
+
+msgid "When enabled, extra DVB scan data will be added to the debug log file."
+msgstr "Ota tämä asetus käyttöön, jos haluat lisätä ylimääräisiä DVB skannaus tietoja virheenkorjauslokitiedostoon."
+
+msgid "When enabled, extra DVB time sync data will be added to the debug log file."
+msgstr "Tämän vaihtoehdon avulla voit lisätä ylimääräisiä DVB aikasynkronointitietoja debug lokitiedostoon."
+
+msgid "When enabled, extra EPG data will be added to the debug log file."
+msgstr "Ota tämä vaihtoehto käyttöön, jos haluat lisätä ylimääräisiä EPG tietoja vianmäärityslokitiedostoon."
+
+msgid "When enabled, extra information will be added to the log file to try and explain the reason why the spinner is being displayed."
+msgstr "Aseta Kyllä asetukseksi debugging root perus syyn virheen selvittämiseksi."
+
+msgid "When enabled, extra teletext details will be added to the debug log file."
+msgstr "Tämän vaihtoehdon avulla voit lisätä ylimääräisiä tekstitv teksitys tietoja debug loki tiedostoon."
+
 msgid "When enabled, graphical DVB subtitles are preferred over teletext subtitles, when both types are available."
 msgstr "Kun päällä, DVB tekstitystä suositaan teksti-tv pohjaisen tekstityksen sijaan, kun molemmat ovat saatavilla."
 
 msgid "When enabled, graphical DVB subtitles will be displayed at their original position."
 msgstr "Kun päällä, DVB tekstitys näytetään alkuperäisellä paikallaan."
+
+msgid "When enabled, international language and country information detected during system boot will be added to the debug log file."
+msgstr "Ota tämä asetus käyttöön, jos haluat lisätä järjestelmän käynnistyksen aikana havaitut kansainväliset kieli- ja maa tiedot virheen korjauksen lokitiedostoon."
 
 msgid "When enabled, it is possible to leave the movie player with exit."
 msgstr "Kun päällä, voit keskeyttää tallenteen katselun exit-näppäimellä."
@@ -25859,11 +25826,17 @@ msgstr "Kun päällä, voit keskeyttää tallenteen katselun exit-näppäimellä
 msgid "When enabled, keep the Wi-Fi adapter in low-power scan mode during Standby to allow the receiver to be powered on by a remote network signal (Magic Packet)."
 msgstr "Kun tämä otetaan käyttöön, Wi-Fi-sovitin pidetään virransäästötilassa valmiustilan aikana, jotta vastaanotin voidaan käynnistää etänä verkon kautta wake on wifi (Magic Packet)."
 
+msgid "When enabled, log files will be created. Log files contain detailed information documenting most of the system actions and functions. These logs can assist the developers to find and fix issues in the system."
+msgstr "Voit ottaa vianmäärityslokin käyttöön. Ne sisältävät hyvin yksityiskohtaisia tietoja kaikesta, mitä järjestelmä tekee."
+
 msgid "When enabled, map root to nobody (more secure). When disabled, full root access is available."
 msgstr "Kun tämä otetaan käyttöön, root-käyttäjä muunnetaan nobody-käyttäjäksi (turvallisempi). Kun tämä poistetaan käytöstä, täydet root-oikeudet ovat käytettävissä."
 
 msgid "When enabled, measure power consumption to detect when the rotor stops turning (when supported by the tuner)."
 msgstr "Kun päällä, mitataan virrankulutusta jotta voidaan havaita kun kääntömoottori pysähtyy (jos viritin tukee tätä)."
+
+msgid "When enabled, network information will be added to the debug log file."
+msgstr "Ota tämä asetus käyttöön lisätäksesi verkkotiedot vianmäärityksen lokitiedostoon."
 
 msgid "When enabled, network trashcans are probed for cleaning."
 msgstr "Kun päällä, verkkolevyjen roskakorit tutkitaan tyhjennystä varten."
@@ -25874,14 +25847,26 @@ msgstr "Kun päällä, numeromerkit piilotetaan."
 msgid "When enabled, obtain the IP address, subnet mask, gateway, and DNS settings automatically via DHCP."
 msgstr "Kun tämä otetaan käyttöön, IP osoite, aliverkon peite, yhdyskäytävä ja DNS asetukset haetaan automaattisesti DHCP:n kautta."
 
+msgid "When enabled, opkg package manager output data will be added to the debug log file."
+msgstr "Ota tämä käyttöön, jos haluat lisätä opkg tiedot vianmääritysloki tiedostoon."
+
 msgid "When enabled, pressing '0' will zap you to the selected panic channel and delete your zap-history."
 msgstr ""
 
 msgid "When enabled, reformat subtitles to match the width of the screen."
 msgstr "Kun päällä, tekstityksen leveys sovitetaan ruudun leveyteen."
 
+msgid "When enabled, remote control definition and mapping data will be added to the debug log file."
+msgstr "Aktivoi tämä vaihtoehto, jos haluat lisätä kaukosäätimen tietoja virheenkorjaus lokitiedostoon."
+
+msgid "When enabled, screen names and resolution data will be added to the debug log file."
+msgstr "Ota tämä vaihtoehto käyttöön, jos haluat lisätä näytön nimiä ja tarkkuustietoja virheenkorjauksen lokitiedostoon."
+
 msgid "When enabled, seconds will be shown in time displays. The seconds display will be based on your selection but will be influenced by code and space requirements and the skin."
 msgstr ""
+
+msgid "When enabled, seek/time shift debugging data will be added to the debug log file."
+msgstr "Ota tämä vaihtoehto käyttöön, jos haluat lisätä ajastin tiedot vianmääritys lokitiedostoon."
 
 msgid "When enabled, services without EPG data will be hidden."
 msgstr "'Kyllä' valinnalla kanavia ilman EPG:tä ei näytetä."
@@ -25892,11 +25877,17 @@ msgstr "Kun päällä, näytä kanavanvalinnassa kanavanumerot."
 msgid "When enabled, show status or error messages."
 msgstr "Kun tämä on käytössä, näyttää tila tai virheilmoitukset."
 
+msgid "When enabled, show the Log Manager option in the Extensions screen."
+msgstr "Määrittää näytetäänkö Lokien hallinta laajennusvalikossa (sininen näppäin)."
+
 msgid "When enabled, specify custom DNS settings for this adapter instead of using the global DNS settings."
 msgstr "Kun tämä otetaan käyttöön, tälle verkkosovittimelle määritetään omat DNS asetukset yleisten DNS asetusten sijaan."
 
 msgid "When enabled, stops time shift from being used if a recording is in progress. This is advisable for USB sticks or other slow media."
 msgstr ""
+
+msgid "When enabled, storage device information detected during system boot and hot plug events will be added to the debug log file."
+msgstr "Ota tämä asetus käyttöön lisätäksesi järjestelmän käynnistyksen ja hot plug tapahtumat debug lokitiedostoon."
 
 msgid "When enabled, subtitles for the hearing impaired can be used."
 msgstr "Kun päällä, kuulovammaisten tekstitystä voidaan käyttää."
@@ -25912,6 +25903,9 @@ msgstr "Kun päällä, teksti-tv:n sivut ladataan muistiin ja ne ovat nopeammin 
 
 msgid "When enabled, teletext subtitles will be displayed at their original position."
 msgstr "Kun päällä, teksti-tv pohjaiset tekstitykset näytetään alkuperäisellä paikallaan."
+
+msgid "When enabled, text encoding information will be added to the debug log file."
+msgstr "Ota käyttöön tämä asetus lisätäksesi tekstikoodaus­tiedot debug-lokitiedostoon."
 
 msgid "When enabled, the PiP can be closed by pressing the EXIT button."
 msgstr "Kun päällä, PiP-kuvan voi sulkea exit-näppäimellä."
@@ -25969,6 +25963,12 @@ msgstr "Kun päällä, tämä ohittaa ensisijainen viritin valinnan"
 
 msgid "When enabled, time shift starts automatically in background after the selected time."
 msgstr ""
+
+msgid "When enabled, timer debugging data will be added to the debug log file."
+msgstr "Ota tämä vaihtoehto käyttöön, jos haluat lisätä ajastin tiedot vianmääritys lokitiedostoon."
+
+msgid "When enabled, try to prevent restarts for recoverable software errors so as to maintain the availability of the receiver."
+msgstr "Ohjelmistovirheen sattuessa, yritetään estää vastaanottinta uudelleen käynnistymästä."
 
 msgid "When enabled, turn on the software descrambling of CSA-ALT services. Takes effect with the next channel switch."
 msgstr ""
@@ -26029,6 +26029,9 @@ msgstr ""
 
 msgid "When the red box is correctly visible press the GREEN button to save the settings and exit."
 msgstr "Kun punainen laatikko on oikein näkyvissä, paina VIHREÄÄ painiketta tallentaaksesi asetukset ja poistuaksesi."
+
+msgid "When the sum of the log file sizes exceeds the selected quota the oldest log files will be deleted until the quota limit is restored."
+msgstr "Jos lokit käyttävät enemmän levytilaa kuin mitä maksimiarvoksi on määritetty, vanhimmat lokit poistetaan."
 
 msgid "When tuned to a service, the system normally scans the transponder for changes and saves them. Enable only if you know what you're doing."
 msgstr "Kun vaihdat kanavalle, normaalisti laite hakee lähettimen tietojen muutokset ja tallentaa ne. Valitse 'kyllä' Vain edistynemmille käyttäjille."
@@ -27193,6 +27196,27 @@ msgstr "kyllä (pidä syötteet)"
 
 msgid "®"
 msgstr "®"
+
+#~ msgid "Amlogic"
+#~ msgstr "Amlogic"
+
+#~ msgid "Broadcom"
+#~ msgstr "Broadcom"
+
+#~ msgid "Crash at skin error for debug reasons"
+#~ msgstr "Kaatuminen teema virheessä debug lokeja"
+
+#~ msgid "HiSilicon"
+#~ msgstr "HiSiliconi"
+
+#~ msgid "Log Retention And Access"
+#~ msgstr "Logien säilytys ja saatavuus"
+
+#~ msgid "Select 'No' to only write a log message to the debug log file."
+#~ msgstr "Jos asetuksena on ei, vain virhe viestit kirjoitetaan debug lokiin."
+
+#~ msgid "Sigma Designs"
+#~ msgstr "Sigma Mallit"
 
 #, python-format
 #~ msgid "%d movies"

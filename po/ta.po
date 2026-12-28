@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: OpenATV Enigma2\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-21 11:43+0000\n"
+"POT-Creation-Date: 2026-12-25 18:39+0000\n"
 "PO-Revision-Date: 2026-08-17 05:21+0000\n"
 "Last-Translator: தமிழ்நேரம் <tamilneram247@gmail.com>\n"
 "Language-Team: Tamil <https://hosted.weblate.org/projects/openatv/enigma2-7-0-po/ta/>\n"
@@ -1420,6 +1420,9 @@ msgstr "பூச்செட்டில் சேவையைச் சேர�
 msgid "Add Service To Favorites"
 msgstr "பிடித்தவைகளுக்கு சேவையைச் சேர்க்கவும்"
 
+msgid "Add Sub-Bouquet"
+msgstr ""
+
 msgid "Add Timer"
 msgstr "டைமரைச் சேர்க்கவும்"
 
@@ -1833,27 +1836,11 @@ msgstr "ரிசீவரைக் கட்டுப்படுத்த ட�
 msgid "Allows you to adjust how long the resolution information is displayed on screen."
 msgstr "திரையில் உள்ள தெளிவுத்திறன் செய்தி காண்பிக்கும் நேரத்தை சரிசெய்ய உங்களை அனுமதிக்கிறது."
 
-msgid "When enabled, GStreamer debug log files will be created. GStreamer log files contain detailed information documenting most of the GStreamer actions and functions. These logs can assist the developers to find and fix issues in GStreamer."
-msgstr "சிச்ட்ரீமர் பிழைத்திருத்த பதிவை இயக்க உங்களை அனுமதிக்கிறது. சிச்ட்ரீமர் அமைப்பு செய்யும் எல்லாவற்றையும் பற்றிய மிக விரிவான தகவல்களை அவை கொண்டுள்ளன."
-
-msgid "When enabled, GStreamer pipeline graph files will be created for software decoded media files. These are '.dot' files that describe the topology of the media playback pipeline, along with the capabilities negotiated in each link."
-msgstr "சிச்ட்ரீமர் பைப்லைன் வரைபடங்களை இயக்க உங்களை அனுமதிக்கிறது. இவை. ஒவ்வொரு இணைப்பிலும் பேச்சுவார்த்தை நடத்தப்பட்ட தொப்பிகளுடன், உங்கள் குழாய்த்திட்டத்தின் இடவியல் விவரிக்கும்."
-
-msgid "When enabled, log files will be created. Log files contain detailed information documenting most of the system actions and functions. These logs can assist the developers to find and fix issues in the system."
-msgstr "பிழைத்திருத்த பதிவை இயக்க உங்களை அனுமதிக்கிறது. கணினி செய்யும் எல்லாவற்றையும் பற்றிய மிக விரிவான தகவல்களை அவை கொண்டுள்ளன."
-
 msgid "Allows you to enable/disable displaying icons on the front panel."
 msgstr "முன் பேனலில் ஐகான்களைக் காண்பிக்கும்/முடக்க உங்களை அனுமதிக்கிறது."
 
 msgid "Allows you to hide the extensions of known file types."
 msgstr "அறியப்பட்ட கோப்பு வகைகளின் நீட்டிப்புகளை மறைக்க உங்களை அனுமதிக்கிறது."
-
-#, fuzzy
-msgid "Select the maximum size of any single log file. Larger files are trimmed regularly by removing the oldest entries."
-msgstr "பிழைத்திருத்த பதிவு அளவின் (எம்பி) அதிகபட்ச அளவை அமைக்க உங்களை அனுமதிக்கிறது. அந்த அளவு அடையும் போது, ஒரு புதிய கோப்பு உருவாக்கப்படும்."
-
-msgid "When enabled, show the Log Manager option in the Extensions screen."
-msgstr "நீட்டிப்பு பட்டியல் திரையில் (நீல பொத்தான்) பதிவு மேலாளரைக் காட்ட/மறைக்க உங்களை அனுமதிக்கிறது."
 
 msgid "Allows you to show/hide OScam/CCcam in the Extension Menu screen (BLUE button)."
 msgstr "நீட்டிப்பு பட்டியல் திரையில் (நீல பொத்தான்) OSCAM/CCCAM ஐக் காட்ட/மறைக்க உங்களை அனுமதிக்கிறது."
@@ -1944,9 +1931,6 @@ msgstr "அமெரிக்க கால்பந்து"
 
 msgid "Amharic"
 msgstr "அம்ஆரிக்"
-
-msgid "Amlogic"
-msgstr "அம்லோசிக்"
 
 msgid "Amlogic remote"
 msgstr "அம்லோசிக் ரிமோட்"
@@ -2089,6 +2073,9 @@ msgstr "அனைத்து கேபிள் சேவைகளையும�
 
 msgid "Are you sure to remove all terrestrial services?"
 msgstr "அனைத்து நிலப்பரப்பு சேவைகளையும் அகற்றுவது உறுதி?"
+
+msgid "Are you sure to remove this bouquet and all its sub-bouquets?"
+msgstr ""
 
 msgid "Are you sure to remove this entry?"
 msgstr "இந்த உள்ளீட்டை அகற்றுவது உறுதி?"
@@ -2968,9 +2955,6 @@ msgstr "ஒளிபரப்பு அமைப்புகள்"
 msgid "Broadcasting/Press"
 msgstr "ஒளிபரப்பு/பத்திரிகை"
 
-msgid "Broadcom"
-msgstr "பிராட்காம்"
-
 msgid "Broadcom default"
 msgstr ""
 
@@ -3421,11 +3405,11 @@ msgstr "மாற்றப்பட்ட அமைப்புகளை ரத�
 msgid "Cancel any changed tags and exit"
 msgstr "மாற்றப்பட்ட குறிச்சொற்களை ரத்து செய்து வெளியேறவும்"
 
-msgid "Cancel any changes to the active locale/language and exit all menus"
-msgstr "செயலில் உள்ள இடம்/மொழியை எந்த மாற்றங்களையும் ரத்துசெய்து அனைத்து மெனுக்களையும் விட்டு வெளியேறவும்"
-
 msgid "Cancel any changes to the active locale/language and exit"
 msgstr "செயலில் உள்ள இடம்/மொழியில் ஏதேனும் மாற்றங்களை ரத்து செய்து வெளியேறவும்"
+
+msgid "Cancel any changes to the active locale/language and exit all menus"
+msgstr "செயலில் உள்ள இடம்/மொழியை எந்த மாற்றங்களையும் ரத்துசெய்து அனைத்து மெனுக்களையும் விட்டு வெளியேறவும்"
 
 msgid "Cancel any text changes and exit"
 msgstr "எந்த உரை மாற்றங்களையும் ரத்து செய்து வெளியேறவும்"
@@ -3898,10 +3882,6 @@ msgstr "தேர்வு பட்டியல் ஒழுங்கு செ
 msgid "Choice List Selection Actions"
 msgstr "தேர்வு பட்டியல் தேர்வு நடவடிக்கைகள்"
 
-#, python-format
-msgid "Choose where to put \"%s\""
-msgstr "\"%s\""
-
 msgid "Choose Tuner"
 msgstr "ட்யூனரைத் தேர்வுசெய்க"
 
@@ -3973,6 +3953,10 @@ msgstr "பிஐபி செயலில் இருக்கும்போ�
 
 msgid "Choose where to mount your devices to:"
 msgstr "உங்கள் சாதனங்களை எங்கு ஏற்ற வேண்டும் என்பதைத் தேர்வுசெய்க:"
+
+#, python-format
+msgid "Choose where to put \"%s\""
+msgstr "\"%s\""
 
 msgid "Choose which level of menu/setting's to display. 'Expert'-level shows all items."
 msgstr "எந்த அளவிலான மெனு/அமைப்பைக் காண்பிக்க வேண்டும் என்பதைத் தேர்வுசெய்க. 'நிபுணர்'-நிலை அனைத்து பொருட்களையும் காட்டுகிறது."
@@ -4978,9 +4962,6 @@ msgstr "இந்த %d கோப்பகங்கள்/கோப்புக�
 msgid "Copying files"
 msgstr "கோப்புகளை நகலெடுக்கும்"
 
-msgid "When enabled, core dump files will be created. Core dumps are helpful for developers in case of a FATAL SIGNAL crash in the C++ code. Core dump files can be large so adjust the log space quota and select an appropriate log file location."
-msgstr "சி ++ குறியீட்டில் அபாயகரமான சமிக்ஞை செயலிழப்பு ஏற்பட்டால் டெவலப்பர்களுக்கு கோர் டம்ப்கள் உதவியாக இருக்கும். வழக்கமான கோர் டம்ப் அளவு 110 எம்பி ஆகும், எனவே பயன்படுத்தப்படும் அதிகபட்ச இடத்தை சரிசெய்து சரியான இடத்தைத் தேர்வுசெய்க."
-
 msgid "Cornish"
 msgstr "கார்னிச்"
 
@@ -5061,9 +5042,6 @@ msgstr ""
 
 msgid "Crash Logs"
 msgstr "செயலிழப்பு பதிவுகள்"
-
-msgid "Crash at skin error for debug reasons"
-msgstr "பிழைத்திருத்த காரணங்களுக்காக தோல் பிழையில் செயலிழப்பு"
 
 msgid "Create"
 msgstr "உருவாக்கு"
@@ -5746,14 +5724,14 @@ msgstr "ஆழமான காத்திருப்பு"
 msgid "Default"
 msgstr "இயல்புநிலை"
 
-msgid "Default (keymap.xml)"
-msgstr "இயல்புநிலை (keymap.xml)"
-
 msgid "Default 'After event' *"
 msgstr "இயல்புநிலை 'நிகழ்வுக்குப் பிறகு' *"
 
 msgid "Default 'Timer type' *"
 msgstr "இயல்புநிலை 'நேரங்குறிகருவி வகை' *"
+
+msgid "Default (keymap.xml)"
+msgstr "இயல்புநிலை (keymap.xml)"
 
 msgid "Default Astra (13e-19e)"
 msgstr "இயல்புநிலை அச்ட்ரா (13e-19e)"
@@ -6201,9 +6179,6 @@ msgstr "டி.வி.பி-டி க்கான குறைவடையு�
 
 msgid "Destination of fallback remote receiver."
 msgstr "குறைவடையும் தொலைநிலை ரிசீவரின் இலக்கு"
-
-msgid "Select the level of detail to be added to the GStreamer log files."
-msgstr "சிச்ட்ரீமர் பதிவின் விவரம்."
 
 msgid "Details"
 msgstr "விவரங்கள்"
@@ -7422,66 +7397,6 @@ msgstr "டெலிடெக்ச்ட் கேச்சிங்கை இ�
 
 msgid "Enable the advanced HDMI-CEC setting options."
 msgstr "மேம்பட்ட HDMI-CEC அமைத்தல் விருப்பங்களை இயக்கவும்."
-
-msgid "When enabled, MultiBoot information detected during system boot will be added to the debug log file."
-msgstr "கணினி துவக்கத்தின் போது கண்டறியப்பட்ட மல்டிபூட் தகவல்களை பிழைத்திருத்த பதிவு கோப்பில் சேர்க்க இந்த விருப்பத்தை இயக்கவும்."
-
-msgid "When enabled, action map data will be added to the debug log file."
-msgstr "பிழைத்திருத்த பதிவு கோப்பில் செயல் வரைபடம் / ரிமோட் கண்ட்ரோல் மேப்பிங் தரவைச் சேர்க்க இந்த விருப்பத்தை இயக்கவும்."
-
-msgid "When enabled, bouquet database information will be added to the debug log file."
-msgstr "பிழைத்திருத்த பதிவு கோப்பில் பூங்கொத்து தரவுத்தள தகவலைச் சேர்க்க இந்த விருப்பத்தை இயக்கவும்."
-
-msgid "When enabled, detailed DAB+ receiver, packet, MOT and SPI information will be added to the debug log file."
-msgstr ""
-
-msgid "When enabled, extra DVB details will be added to the debug log file."
-msgstr "பிழைத்திருத்த பதிவு கோப்பில் கூடுதல் டிவிபி விவரங்களைச் சேர்க்க இந்த விருப்பத்தை இயக்கவும்."
-
-msgid "When enabled, extra DVB scan data will be added to the debug log file."
-msgstr "பிழைத்திருத்த பதிவு கோப்பில் கூடுதல் டிவிபி ச்கேன் தரவைச் சேர்க்க இந்த விருப்பத்தை இயக்கவும்."
-
-msgid "When enabled, extra DVB time sync data will be added to the debug log file."
-msgstr "பிழைத்திருத்த பதிவு கோப்பில் கூடுதல் டி.வி.பி நேர ஒத்திசைவு தரவைச் சேர்க்க இந்த விருப்பத்தை இயக்கவும்."
-
-msgid "When enabled, extra EPG data will be added to the debug log file."
-msgstr "பிழைத்திருத்த பதிவு கோப்பில் கூடுதல் ஈபிசி தரவைச் சேர்க்க இந்த விருப்பத்தை இயக்கவும்."
-
-msgid "When enabled, extra teletext details will be added to the debug log file."
-msgstr "பிழைத்திருத்த பதிவு கோப்பில் கூடுதல் டெலிடெக்ச்ட் விவரங்களைச் சேர்க்க இந்த விருப்பத்தை இயக்கவும்."
-
-msgid "When enabled, international language and country information detected during system boot will be added to the debug log file."
-msgstr "பிழைத்திருத்த பதிவு கோப்பில் கணினி துவக்கத்தின் போது கண்டறியப்பட்ட பன்னாட்டு மொழி மற்றும் நாட்டு சுமை தகவல்களைச் சேர்க்க இந்த விருப்பத்தை இயக்கவும்."
-
-msgid "When enabled, available keyboard key map file details will be added to the debug log file."
-msgstr "பிழைத்திருத்த பதிவு கோப்பில் விசைப்பலகை முக்கிய வரைபடத் தரவைச் சேர்க்க இந்த விருப்பத்தை இயக்கவும்."
-
-msgid "When enabled, network information will be added to the debug log file."
-msgstr ""
-
-msgid "When enabled, opkg package manager output data will be added to the debug log file."
-msgstr "பிழைத்திருத்த பதிவு கோப்பில் OPKG வெளியீட்டு தரவைச் சேர்க்க இந்த விருப்பத்தை இயக்கவும்."
-
-msgid "When enabled, remote control definition and mapping data will be added to the debug log file."
-msgstr "பிழைத்திருத்த பதிவு கோப்பில் ரிமோட் கண்ட்ரோல் தரவைச் சேர்க்க இந்த விருப்பத்தை இயக்கவும்."
-
-msgid "When enabled, screen names and resolution data will be added to the debug log file."
-msgstr "பிழைத்திருத்த பதிவு கோப்பில் திரை பெயர்கள் மற்றும் தெளிவுத்திறன் தரவைச் சேர்க்க இந்த விருப்பத்தை இயக்கவும்."
-
-msgid "When enabled, seek/time shift debugging data will be added to the debug log file."
-msgstr ""
-
-msgid "When enabled, storage device information detected during system boot and hot plug events will be added to the debug log file."
-msgstr "பிழைத்திருத்த பதிவு கோப்பில் கணினி துவக்க மற்றும் சூடான பிளக் நிகழ்வுகளின் போது கண்டறியப்பட்ட சேமிப்பக சாதன தகவல்களைச் சேர்க்க இந்த விருப்பத்தை இயக்கவும்."
-
-msgid "When enabled, text encoding information will be added to the debug log file."
-msgstr ""
-
-msgid "When enabled, timer debugging data will be added to the debug log file."
-msgstr "பிழைத்திருத்த பதிவு கோப்பில் நேரங்குறிகருவி பிழைத்திருத்த தரவைச் சேர்க்க இந்த விருப்பத்தை இயக்கவும்."
-
-msgid "When enabled, SEC/DiSEqC debug data will be added to the debug log file."
-msgstr ""
 
 msgid "Enable this option to show all the available Information screens in the Information menu item list."
 msgstr "செய்தி பட்டியல் உருப்படி பட்டியலில் கிடைக்கக்கூடிய அனைத்து செய்தி திரைகளையும் காட்ட இந்த விருப்பத்தை இயக்கவும்."
@@ -9714,9 +9629,6 @@ msgstr "எரேரோ"
 msgid "Hexadecimal"
 msgstr "எக்சாடெசிமல்"
 
-msgid "HiSilicon"
-msgstr "இசிலிகான்"
-
 msgid "HiSilicon specific information"
 msgstr "இசிலிகான் குறிப்பிட்ட செய்தி"
 
@@ -10106,12 +10018,6 @@ msgstr "செயலற்ற நேரம்:"
 msgid "Ido"
 msgstr "இடோ"
 
-msgid "Select the number of crashes for which a recovery will be attempted before a GUI restart is forced. If 'Never' is selected a GUI restart will be forced after 100 crashes."
-msgstr "'ஒருபோதும்' என்றால், 100 விபத்துக்களுக்குப் பிறகு மறுதொடக்கத்தை கட்டாயப்படுத்தும்."
-
-msgid "Select the number of Python crashes that will show the crash screen and write a crash log. Later crashes are hidden until the restart limit has been reached. If 'Never' is selected the first crash will still be logged."
-msgstr "'ஒருபோதும்' என்றால், முதல் விபத்துக்கு இருந்தபோதிலும் செயலிழப்பு பதிவை எழுதுவார்."
-
 msgid "If EPG available"
 msgstr "ஈபிசி கிடைத்தால்"
 
@@ -10138,9 +10044,6 @@ msgstr "இயக்கப்பட்டிருந்தால், நேர 
 
 msgid "If enabled, the new GStreamer playback engine will be used."
 msgstr "இயக்கப்பட்டால், புதிய சிச்ட்ரீமர் பிளேபேக் இயந்திரம் பயன்படுத்தப்படும்."
-
-msgid "When the sum of the log file sizes exceeds the selected quota the oldest log files will be deleted until the quota limit is restored."
-msgstr "பதிவுகள் செட் அதிகபட்ச இடத்தைப் பயன்படுத்தினால், மூத்தவர் நீக்கப்படும்."
 
 msgid "If the Deep Standby workaround is enabled wait until the system time is synchronized. Depending on the requirement the device wake up will continuing after a maximum of 2 minutes."
 msgstr "கணினி நேரம் ஒத்திசைக்கப்படும் வரை ஆழ்ந்த காத்திருப்பு பணித்தொகுப்பு இயக்கப்பட்டால் காத்திருங்கள். சாதனம் எழுந்திருக்கும் தேவையைப் பொறுத்து அதிகபட்சம் 2 நிமிடங்களுக்குப் பிறகு தொடரும்."
@@ -11294,9 +11197,6 @@ msgstr ""
 msgid "Limit character set for recording filenames"
 msgstr "கோப்பு பெயர்களைப் பதிவு செய்வதற்கான எழுத்துக்குறி அமைக்கப்பட்டுள்ளது"
 
-msgid "Log file size limit"
-msgstr "பிழைத்திருத்த பதிவு அளவைக் கட்டுப்படுத்துங்கள்"
-
 msgid "Limit east"
 msgstr "கிழக்கைக் கட்டுப்படுத்துங்கள்"
 
@@ -11514,16 +11414,28 @@ msgstr "பதிவு %d/ %d"
 msgid "Log Manager"
 msgstr "பதிவு மேலாளர்"
 
-msgid "Log Retention And Access"
-msgstr ""
-
 #, python-format
 msgid "Log file '%s' deleted."
 msgstr "பதிவு கோப்பு '%s' நீக்கப்பட்டது."
 
+msgid "Log file location"
+msgstr "பதிவுகள் இடம்"
+
+msgid "Log file quota"
+msgstr "பயன்படுத்தப்படும் அதிகபட்ச இடம்"
+
+msgid "Log file retention"
+msgstr "அதிகபட்சம் நாட்கள் இல்லை"
+
+msgid "Log file size limit"
+msgstr "பிழைத்திருத்த பதிவு அளவைக் கட்டுப்படுத்துங்கள்"
+
 #, python-format
 msgid "Log file: '%s'  (%s)"
 msgstr "பதிவு கோப்பு: '%s' (%s)"
+
+msgid "Log files older than the retention period will be deleted."
+msgstr "பழைய பதிவுகள் பின்னர் எந்த நாட்களும் நீக்கப்படும்."
 
 msgid "Log python stack trace on spinner"
 msgstr "ச்பின்னர் மீது பைதான் அடுக்கு சுவடு பதிவு"
@@ -11548,12 +11460,6 @@ msgstr "சின்னம்"
 
 msgid "Logs Settings"
 msgstr "அமைப்புகள் பதிவுகள்"
-
-msgid "Log file location"
-msgstr "பதிவுகள் இடம்"
-
-msgid "Log files older than the retention period will be deleted."
-msgstr "பழைய பதிவுகள் பின்னர் எந்த நாட்களும் நீக்கப்படும்."
 
 msgid "Long <</>>"
 msgstr "நீண்ட << / >>"
@@ -11890,14 +11796,8 @@ msgstr ""
 msgid "Maximum minutes to jump %d!"
 msgstr "%d செல்ல அதிகபட்ச நிமிடங்கள்!"
 
-msgid "Log file retention"
-msgstr "அதிகபட்சம் நாட்கள் இல்லை"
-
 msgid "Maximum number of days in EPG"
 msgstr "ஈபிசியில் அதிகபட்ச நாட்கள்"
-
-msgid "Log file quota"
-msgstr "பயன்படுத்தப்படும் அதிகபட்ச இடம்"
 
 msgid "Mayotte"
 msgstr "மயோதி"
@@ -12289,6 +12189,9 @@ msgstr "பிப் நகர்த்தவும்"
 msgid "Move PiP to main picture"
 msgstr "PIP ஐ முக்கிய படத்திற்கு நகர்த்தவும்"
 
+msgid "Move To Bouquet"
+msgstr ""
+
 msgid "Move Up"
 msgstr ""
 
@@ -12660,6 +12563,9 @@ msgid "Moving files"
 msgstr "கோப்புகளை நகர்த்துவது"
 
 msgid "Moving rotor and tuning DAB+ satellite feed..."
+msgstr ""
+
+msgid "Moving the bouquet failed!"
 msgstr ""
 
 msgid "Moving to position"
@@ -13222,15 +13128,6 @@ msgstr ""
 msgid "No Name"
 msgstr "பெயர் இல்லை"
 
-msgid ""
-"No settings loaded!\n"
-"\n"
-"Please install a settings list first."
-msgstr ""
-"அமைப்புகள் ஏற்றப்படவில்லை !!\n"
-"\n"
-" முதலில் ஒரு அமைப்பை நிறுவவும்"
-
 msgid "No TS recorder available"
 msgstr "TS ரெக்கார்டர் எதுவும் கிடைக்கவில்லை"
 
@@ -13375,6 +13272,15 @@ msgstr "பணி இல்லை"
 
 msgid "No services/providers selected"
 msgstr "சேவைகள்/வழங்குநர்கள் தேர்ந்தெடுக்கப்படவில்லை"
+
+msgid ""
+"No settings loaded!\n"
+"\n"
+"Please install a settings list first."
+msgstr ""
+"அமைப்புகள் ஏற்றப்படவில்லை !!\n"
+"\n"
+" முதலில் ஒரு அமைப்பை நிறுவவும்"
 
 msgid "No shares found."
 msgstr ""
@@ -13674,6 +13580,9 @@ msgstr "ஐபி முகவரிகளின் எண்ணிக்கை"
 msgid "Number of Slots"
 msgstr "இடங்களின் எண்ணிக்கை"
 
+msgid "Number of crashes to show and log"
+msgstr "திரையில் செயலிழப்பு தகவலைக் காண்பி, ஃச் முறை செயலிழப்பு பதிவை எழுதுங்கள்"
+
 msgid "Number of digits in service number"
 msgstr "சேனல் எண்ணில் இலக்கங்களின் எண்ணிக்கை"
 
@@ -13897,9 +13806,6 @@ msgstr "காத்திருப்பு மட்டுமே"
 
 msgid "Only include recordings made during this period."
 msgstr ""
-
-msgid "Select the GStreamer categories to be logged."
-msgstr "சிச்ட்ரீமர் வகையின் பிழைத்திருத்த தகவல்களை மட்டுமே பதிவுசெய்க. * அனைத்து வகைகளும் என்று பொருள்."
 
 msgid "Only move the dish quickly after this hour."
 msgstr "இந்த மணிநேரத்திற்குப் பிறகு மட்டுமே டிச் நகர்த்தவும்."
@@ -14937,6 +14843,9 @@ msgstr "புதிய கோப்பகத்திற்கான பெய�
 
 msgid "Please enter a name for the new marker"
 msgstr "புதிய மார்க்கருக்கு ஒரு பெயரை உள்ளிடவும்"
+
+msgid "Please enter a name for the new sub-bouquet"
+msgstr ""
 
 msgid "Please enter a new filename, the extension may not be changed:"
 msgstr "தயவுசெய்து ஒரு புதிய கோப்பு பெயரை உள்ளிடவும், நீட்டிப்பு மாற்றப்படாமல் இருக்கலாம்:"
@@ -16633,6 +16542,12 @@ msgstr "சேவையை நீக்குதல்"
 msgid "Removing partition table"
 msgstr "பகிர்வு அட்டவணையை நீக்குதல்"
 
+msgid "Removing the bouquet failed!"
+msgstr ""
+
+msgid "Removing the bouquet files failed!"
+msgstr ""
+
 msgid "Rename"
 msgstr "மறுபெயரிடுங்கள்"
 
@@ -17519,6 +17434,9 @@ msgstr "ச்கிரிப்ட் செய்திகளில் சே�
 msgid "Saving EPG Cache..."
 msgstr "ஈபிசி கேச் சேமிக்கிறது ..."
 
+msgid "Saving the bouquet failed!"
+msgstr ""
+
 msgid "Saving time shift files"
 msgstr "நேர சிப்ட் கோப்புகளை சேமிக்கிறது"
 
@@ -17838,9 +17756,6 @@ msgstr "CI+ உதவியாளரைத் தொடங்க 'இயக்�
 
 msgid "Select 'Enabled' if this tuner has a signal cable connected, otherwise select 'Nothing connected'."
 msgstr "இந்த ட்யூனரில் சிக்னல் கேபிள் இணைக்கப்பட்டிருந்தால் 'இயக்கப்பட்டது' என்பதைத் தேர்ந்தெடுக்கவும், இல்லையெனில் 'இணைக்கப்படவில்லை' என்பதைத் தேர்ந்தெடுக்கவும்."
-
-msgid "Select 'No' to only write a log message to the debug log file."
-msgstr "பிழைத்திருத்த பதிவு கோப்பில் ஒரு பதிவு செய்தியை மட்டும் எழுத 'இல்லை' என்பதைத் தேர்ந்தெடுக்கவும்."
 
 msgid "Select 'Polarization' if using a 'Universal' LNB, otherwise consult your LNB specifications."
 msgstr "'யுனிவர்சல்' எல்.என்.பி.யைப் பயன்படுத்தினால் 'துருவமுனைப்பு' என்பதைத் தேர்ந்தெடுக்கவும், இல்லையெனில் உங்கள் எல்.என்.பி விவரக்குறிப்புகளை அணுகவும்."
@@ -18556,6 +18471,9 @@ msgstr ""
 msgid "Select the DNS server(s) that will be used to lookup hostnames to resolve IP addresses."
 msgstr "இயல்புநிலை DNS அமைப்புகளின் மூலத்தைத் தேர்ந்தெடுக்கவும்."
 
+msgid "Select the GStreamer categories to be logged."
+msgstr "சிச்ட்ரீமர் வகையின் பிழைத்திருத்த தகவல்களை மட்டுமே பதிவுசெய்க. * அனைத்து வகைகளும் என்று பொருள்."
+
 msgid "Select the HDMI colorimetry to be used while HDR content is shown. This option is only used if 'HDMI colorimetry' is set to 'Auto'."
 msgstr ""
 
@@ -18845,6 +18763,9 @@ msgstr "சேவைகள் பட்டியலில் உள்ள தக
 msgid "Select the layout of the installed plugins in the Plugin Browser screen. NOTE: The change is not immediate but will be seen when Plugin Browser is restarted!"
 msgstr "சொருகி உலாவித் திரையில் நிறுவப்பட்ட செருகுநிரல்களின் தளவமைப்பைத் தேர்ந்தெடுக்கவும். குறிப்பு: மாற்றம் உடனடியாக இல்லை, ஆனால் சொருகி உலாவி மறுதொடக்கம் செய்யப்படும்போது காணப்படும்!"
 
+msgid "Select the level of detail to be added to the GStreamer log files."
+msgstr "சிச்ட்ரீமர் பதிவின் விவரம்."
+
 msgid "Select the list of LCN rules to be applied to the scan."
 msgstr "ச்கேன் செய்ய வேண்டிய எல்.சி.என் விதிகளின் பட்டியலைத் தேர்ந்தெடுக்கவும்."
 
@@ -18865,6 +18786,10 @@ msgstr ""
 
 msgid "Select the manufacturer of your SCR device. If the manufacturer is not listed, set 'SCR' to 'User defined' and enter the device parameters manually according to its specifications."
 msgstr "உங்கள் எச்.சி.ஆர் சாதனத்தின் உற்பத்தியாளரைத் தேர்ந்தெடுக்கவும். உற்பத்தியாளர் பட்டியலிடப்படாவிட்டால், 'SCR' ஐ 'பயனர் வரையறுக்கப்பட்டதாக' அமைத்து, அதன் விவரக்குறிப்புகளின்படி சாதன அளவுருக்களை கைமுறையாக உள்ளிடவும்."
+
+#, fuzzy
+msgid "Select the maximum size of any single log file. Larger files are trimmed regularly by removing the oldest entries."
+msgstr "பிழைத்திருத்த பதிவு அளவின் (எம்பி) அதிகபட்ச அளவை அமைக்க உங்களை அனுமதிக்கிறது. அந்த அளவு அடையும் போது, ஒரு புதிய கோப்பு உருவாக்கப்படும்."
 
 msgid "Select the method of restoring screen resolution and framebuffer when leaving teletext."
 msgstr "டெலிடெக்ச்ட்டை விட்டு வெளியேறும்போது திரை தெளிவுத்திறன் மற்றும் பிரேம் பஃபரை மீட்டெடுக்கும் முறையைத் தேர்ந்தெடுக்கவும்."
@@ -18914,6 +18839,12 @@ msgstr "பட்டியலில் அடுத்த உருப்பட�
 
 msgid "Select the next item in the list"
 msgstr "பட்டியலில் அடுத்த உருப்படியைத் தேர்ந்தெடுக்கவும்"
+
+msgid "Select the number of Python crashes that will show the crash screen and write a crash log. Later crashes are hidden until the restart limit has been reached. If 'Never' is selected the first crash will still be logged."
+msgstr "'ஒருபோதும்' என்றால், முதல் விபத்துக்கு இருந்தபோதிலும் செயலிழப்பு பதிவை எழுதுவார்."
+
+msgid "Select the number of crashes for which a recovery will be attempted before a GUI restart is forced. If 'Never' is selected a GUI restart will be forced after 100 crashes."
+msgstr "'ஒருபோதும்' என்றால், 100 விபத்துக்களுக்குப் பிறகு மறுதொடக்கத்தை கட்டாயப்படுத்தும்."
 
 msgid "Select the number of events to be kept in the time shift buffer. Events in excess of this limit will be removed during cleanup. A buffer may contain several physical file parts, which count as one. Buffers still in use remain protected, so the limit may be temporarily exceeded."
 msgstr ""
@@ -19688,6 +19619,9 @@ msgstr ""
 "\n"
 " புவிஇருப்பிட வழியாக நேர மண்டலத்தை அமைக்க மஞ்சள் அழுத்தவும்."
 
+msgid "Set the time prefix for each line in the log file. The 'Boot time' is the number of seconds since your %s %s was last booted."
+msgstr "இது பிழைத்திருத்த பதிவில் ஒவ்வொரு வரிக்கும் முன்னொட்டை அமைக்கிறது. 'துவக்க நேரம்' என்பது உங்கள் %s %s கடைசியாக துவக்கப்பட்டதிலிருந்து விநாடிகளின் எண்ணிக்கை."
+
 msgid "Set the time to hide the InfoBar."
 msgstr "இன்போபரை மறைக்க நேரத்தை அமைக்கவும்."
 
@@ -19744,11 +19678,11 @@ msgstr "காத்திருப்புடன் வரிசைப்ப�
 msgid "Set to 'Yes' to enable sending the same TV commands for Deep Standby as for regular Standby."
 msgstr "'ஆம்' என அமைக்கப்பட்டால், அதே கட்டளைகள் வழக்கமான காத்திருப்பு நிகழ்வுகளின் போது அனுப்பப்படும் ஆழமான காத்திருப்பு நிகழ்வுகளுக்காக டிவிக்கு அனுப்பப்படும்."
 
-msgid "When enabled, extra information will be added to the log file to try and explain the reason why the spinner is being displayed."
-msgstr "ஒரு ச்பின்னரின் மூல காரணத்தை பிழைத்திருத்துவதற்கு ஆம் என அமைக்கவும்."
-
 msgid "Set up network"
 msgstr ""
+
+msgid "Set up the Plugin Browser. Here you can select which plugins are shown in the Plugin Browser."
+msgstr "சொருகி உலாவியை அமைக்கவும். சொருகி உலாவியில் எந்த செருகுநிரல்கள் காட்டப்பட்டுள்ளன என்பதை இங்கே நீங்கள் தேர்ந்தெடுக்கலாம்"
 
 msgid "Set up tuner [TUNER]"
 msgstr "ட்யூனரை அமைக்கவும் [ட்யூனர்]"
@@ -19819,9 +19753,6 @@ msgstr "அமைவு பிணையம் சேவைகள் (சம்�
 
 msgid "Setup Plugin Browser"
 msgstr "சொருகி உலாவியை அமைக்கவும்"
-
-msgid "Set up the Plugin Browser. Here you can select which plugins are shown in the Plugin Browser."
-msgstr "சொருகி உலாவியை அமைக்கவும். சொருகி உலாவியில் எந்த செருகுநிரல்கள் காட்டப்பட்டுள்ளன என்பதை இங்கே நீங்கள் தேர்ந்தெடுக்கலாம்"
 
 msgid "Setup Plugins"
 msgstr "செருகுநிரல்களை அமைக்கவும்"
@@ -20302,9 +20233,6 @@ msgstr "நெடுவரிசைகளைக் காட்டு"
 msgid "Show commit log information"
 msgstr "கமிட் பதிவு தகவலைக் காட்டு"
 
-msgid "Number of crashes to show and log"
-msgstr "திரையில் செயலிழப்பு தகவலைக் காண்பி, ஃச் முறை செயலிழப்பு பதிவை எழுதுங்கள்"
-
 msgid "Show crypto icons"
 msgstr "மறையீட்டு சின்னங்களைக் காட்டு"
 
@@ -20750,9 +20678,6 @@ msgstr "சோபிச்"
 msgid "Showiframe"
 msgstr "சோஃப்ரேம்"
 
-msgid "Shows the Plugin Browser. Here you can set up installed plugins."
-msgstr "செருகுநிரல்கள் உலாவியைக் காட்டுகிறது. நிறுவப்பட்ட சொருகி இங்கே அமைக்கலாம்"
-
 msgid "Shows a QR code to open the online manual on your phone or PC"
 msgstr ""
 
@@ -20767,6 +20692,9 @@ msgstr "கிடைக்கும் மென்பொருள்களை�
 
 msgid "Shows live TV or informations on LCD."
 msgstr "எல்சிடியில் நேரடி டிவி அல்லது தகவல்களைக் காட்டுகிறது."
+
+msgid "Shows the Plugin Browser. Here you can set up installed plugins."
+msgstr "செருகுநிரல்கள் உலாவியைக் காட்டுகிறது. நிறுவப்பட்ட சொருகி இங்கே அமைக்கலாம்"
 
 msgid "Shows the icons when new/unseen, else will not show an icon."
 msgstr "புதிய/காணப்படாத போது ஐகான்களைக் காட்டுகிறது, இல்லையெனில் ஒரு ஐகானைக் காட்டாது."
@@ -20795,9 +20723,6 @@ msgstr "அருகருகே"
 
 msgid "Sierra Leone"
 msgstr "சியராலியோன்"
-
-msgid "Sigma Designs"
-msgstr "சிக்மா வடிவமைப்புகள்"
 
 msgid "Signal Finder"
 msgstr "சிக்னல் கண்டுபிடிப்பாளர்"
@@ -21290,9 +21215,6 @@ msgstr "மன்னிக்கவும் மினிட்ல்னா க�
 msgid "Sorry feeds are down for maintenance, please try again later."
 msgstr "மன்னிக்கவும் ஊட்டங்கள் பராமரிப்புக்கு கீழே உள்ளன, தயவுசெய்து பின்னர் மீண்டும் முயற்சிக்கவும்."
 
-msgid "Sorry, it is only possible to record 2 channels at once!"
-msgstr "மன்னிக்கவும், ஒரே நேரத்தில் 2 சேனல்களை பதிவு செய்ய முடியும்!"
-
 msgid "Sorry no backups found!"
 msgstr "மன்னிக்கவும் காப்புப்பிரதிகள் எதுவும் கிடைக்கவில்லை!"
 
@@ -21302,6 +21224,9 @@ msgstr "மன்னிக்கவும் ushare கட்டமைப்ப�
 #, python-format
 msgid "Sorry, %s has not been installed!"
 msgstr "மன்னிக்கவும், %s நிறுவப்படவில்லை!"
+
+msgid "Sorry, it is only possible to record 2 channels at once!"
+msgstr "மன்னிக்கவும், ஒரே நேரத்தில் 2 சேனல்களை பதிவு செய்ய முடியும்!"
 
 msgid "Sorry, no backups found!"
 msgstr "மன்னிக்கவும், காப்புப்பிரதிகள் எதுவும் கிடைக்கவில்லை!"
@@ -23353,14 +23278,14 @@ msgstr "இந்த விருப்பம் ச்டீரியோ ஒல
 msgid "This option set the level of suppression of mosquito noise (Mosquito Noise is random aliasing as a result of strong compression). Obviously this goes at the cost of picture details."
 msgstr "இந்த விருப்பம் கொசு சத்தத்தை அடக்குவதற்கான அளவை அமைக்கிறது (கொசு ஒலி வலுவான சுருக்கத்தின் விளைவாக சீரற்ற மாற்றுப்பெயர்). வெளிப்படையாக இது பட விவரங்களின் செலவில் செல்கிறது."
 
-msgid "This option sets the picture contrast."
-msgstr "இந்த விருப்பம் பட மாறுபாட்டை அமைக்கிறது."
-
 msgid "This option sets the picture brightness."
 msgstr "இந்த விருப்பம் படத்தின் பிரகாசத்தை அமைக்கிறது."
 
 msgid "This option sets the picture color space."
 msgstr "இந்த விருப்பம் பட வண்ண இடத்தை அமைக்கிறது."
+
+msgid "This option sets the picture contrast."
+msgstr "இந்த விருப்பம் பட மாறுபாட்டை அமைக்கிறது."
 
 msgid "This option sets the picture flesh tones."
 msgstr "இந்த விருப்பம் பட சதை டோன்களை அமைக்கிறது."
@@ -23394,9 +23319,6 @@ msgstr ""
 
 msgid "This service is protected by a parental control PIN!"
 msgstr "இந்த பணி பெற்றோரின் கட்டுப்பாட்டு முள் மூலம் பாதுகாக்கப்படுகிறது!"
-
-msgid "Set the time prefix for each line in the log file. The 'Boot time' is the number of seconds since your %s %s was last booted."
-msgstr "இது பிழைத்திருத்த பதிவில் ஒவ்வொரு வரிக்கும் முன்னொட்டை அமைக்கிறது. 'துவக்க நேரம்' என்பது உங்கள் %s %s கடைசியாக துவக்கப்பட்டதிலிருந்து விநாடிகளின் எண்ணிக்கை."
 
 msgid "This setting allows the tuner configuration to be a duplication of another configured tuner."
 msgstr "இந்த அமைப்பு ட்யூனர் உள்ளமைவு மற்றொரு கட்டமைக்கப்பட்ட ட்யூனரின் நகலாக இருக்க அனுமதிக்கிறது."
@@ -23958,9 +23880,6 @@ msgstr "கேபிள் நெட்வொர்க்கில் பயன�
 
 msgid "Try to find used transponders in terrestrial network.. please wait..."
 msgstr "நிலப்பரப்பு நெட்வொர்க்கில் பயன்படுத்தப்பட்ட டிரான்ச்பாண்டர்களைக் கண்டுபிடிக்க முயற்சி செய்யுங்கள் .. தயவுசெய்து காத்திருங்கள் ..."
-
-msgid "When enabled, try to prevent restarts for recoverable software errors so as to maintain the availability of the receiver."
-msgstr "மென்பொருள் பிழைகளுக்கான மறுதொடக்கங்களைத் தடுக்க முயற்சிக்கவும், பெறுநருக்கான கிடைக்கும் தன்மையை பராமரிக்கவும்."
 
 msgid "Try to send repeated commands if not all commands were executed (e.g. TV wake up, but not switched to correct input)."
 msgstr "எல்லா கட்டளைகளும் செயல்படுத்தப்படாவிட்டால் மீண்டும் மீண்டும் கட்டளைகளை அனுப்ப முயற்சிக்கவும் (எ.கா. டிவி எழுந்திரு, ஆனால் சரியான உள்ளீட்டை மாற்றாது)."
@@ -25682,8 +25601,20 @@ msgstr "இயக்கப்பட்டால், AIT தரவு HTTP ச்
 msgid "When enabled, EIT data will be included in http streams. This allows a client receiver to show EPG."
 msgstr "இயக்கப்பட்டால், HTTP ச்ட்ரீம்களில் EIT தரவு சேர்க்கப்படும். இது ஒரு கிளையன்ட் பெறுநரை ஈபிசியைக் காட்ட அனுமதிக்கிறது."
 
+msgid "When enabled, GStreamer debug log files will be created. GStreamer log files contain detailed information documenting most of the GStreamer actions and functions. These logs can assist the developers to find and fix issues in GStreamer."
+msgstr "சிச்ட்ரீமர் பிழைத்திருத்த பதிவை இயக்க உங்களை அனுமதிக்கிறது. சிச்ட்ரீமர் அமைப்பு செய்யும் எல்லாவற்றையும் பற்றிய மிக விரிவான தகவல்களை அவை கொண்டுள்ளன."
+
+msgid "When enabled, GStreamer pipeline graph files will be created for software decoded media files. These are '.dot' files that describe the topology of the media playback pipeline, along with the capabilities negotiated in each link."
+msgstr "சிச்ட்ரீமர் பைப்லைன் வரைபடங்களை இயக்க உங்களை அனுமதிக்கிறது. இவை. ஒவ்வொரு இணைப்பிலும் பேச்சுவார்த்தை நடத்தப்பட்ட தொப்பிகளுடன், உங்கள் குழாய்த்திட்டத்தின் இடவியல் விவரிக்கும்."
+
+msgid "When enabled, MultiBoot information detected during system boot will be added to the debug log file."
+msgstr "கணினி துவக்கத்தின் போது கண்டறியப்பட்ட மல்டிபூட் தகவல்களை பிழைத்திருத்த பதிவு கோப்பில் சேர்க்க இந்த விருப்பத்தை இயக்கவும்."
+
 msgid "When enabled, SDT and BAT data will be included in http streams."
 msgstr "இயக்கப்பட்டால், SDT, BAT தரவு HTTP ச்ட்ரீம்களில் சேர்க்கப்படும்."
+
+msgid "When enabled, SEC/DiSEqC debug data will be added to the debug log file."
+msgstr ""
 
 msgid "When enabled, a new buffer is started for each event. When disabled, a continuous buffer is kept across different events. File systems such as FAT32 still require physical file parts, which are played as one buffer. Cleanup does not limit the size of an active buffer."
 msgstr ""
@@ -25708,6 +25639,9 @@ msgstr "இயக்கப்பட்டால், இலவச ட்யூன
 
 msgid "When enabled, a warning will be displayed if a command will stop time shift. An option to stop or to continue the time shift will be displayed."
 msgstr ""
+
+msgid "When enabled, action map data will be added to the debug log file."
+msgstr "பிழைத்திருத்த பதிவு கோப்பில் செயல் வரைபடம் / ரிமோட் கண்ட்ரோல் மேப்பிங் தரவைச் சேர்க்க இந்த விருப்பத்தை இயக்கவும்."
 
 msgid "When enabled, allow Samba network access without a password."
 msgstr ""
@@ -25742,6 +25676,12 @@ msgstr "இயக்கப்பட்டால், HTTP ச்ட்ரீம�
 msgid "When enabled, automatically save completed time shift buffers as recordings. This applies to newly started buffers. With event splitting disabled, saving starts when the buffer is stopped. Saved recordings are not removed by the time shift cleanup."
 msgstr ""
 
+msgid "When enabled, available keyboard key map file details will be added to the debug log file."
+msgstr "பிழைத்திருத்த பதிவு கோப்பில் விசைப்பலகை முக்கிய வரைபடத் தரவைச் சேர்க்க இந்த விருப்பத்தை இயக்கவும்."
+
+msgid "When enabled, bouquet database information will be added to the debug log file."
+msgstr "பிழைத்திருத்த பதிவு கோப்பில் பூங்கொத்து தரவுத்தள தகவலைச் சேர்க்க இந்த விருப்பத்தை இயக்கவும்."
+
 msgid "When enabled, bypass HDMI EDID checking."
 msgstr ""
 
@@ -25754,8 +25694,14 @@ msgstr "இயக்கப்பட்டால், 4: 3 என்ற விக�
 msgid "When enabled, continue to the next bouquet when the last channel of the current bouquet is reached while changing channels."
 msgstr "இயக்கப்பட்டால், சேனல்களை மாற்றும்போது தற்போதைய பூச்செண்டின் கடைசி சேனலை எட்டும்போது அடுத்த பூச்செண்டுக்குத் தொடரவும்."
 
+msgid "When enabled, core dump files will be created. Core dumps are helpful for developers in case of a FATAL SIGNAL crash in the C++ code. Core dump files can be large so adjust the log space quota and select an appropriate log file location."
+msgstr "சி ++ குறியீட்டில் அபாயகரமான சமிக்ஞை செயலிழப்பு ஏற்பட்டால் டெவலப்பர்களுக்கு கோர் டம்ப்கள் உதவியாக இருக்கும். வழக்கமான கோர் டம்ப் அளவு 110 எம்பி ஆகும், எனவே பயன்படுத்தப்படும் அதிகபட்ச இடத்தை சரிசெய்து சரியான இடத்தைத் தேர்வுசெய்க."
+
 msgid "When enabled, deleted recordings are moved to the trashcan, instead of being deleted immediately."
 msgstr "இயக்கப்பட்டால், நீக்கப்பட்ட பதிவுகள் உடனடியாக நீக்கப்படுவதற்கு பதிலாக, குப்பைத்தொட்டிக்கு நகர்த்தப்படும்."
+
+msgid "When enabled, detailed DAB+ receiver, packet, MOT and SPI information will be added to the debug log file."
+msgstr ""
 
 msgid "When enabled, do not automatically switch to live TV when playback reaches the end of the time shift buffer. Enable this only for plugins that require continued time shift playback, such as alternative audio plugins."
 msgstr ""
@@ -25763,11 +25709,32 @@ msgstr ""
 msgid "When enabled, external subtitles will be always turned on for playback movie."
 msgstr "இயக்கப்பட்டால், பிளேபேக் திரைப்படத்திற்காக வெளிப்புற வசன வரிகள் எப்போதும் இயக்கப்படும்."
 
+msgid "When enabled, extra DVB details will be added to the debug log file."
+msgstr "பிழைத்திருத்த பதிவு கோப்பில் கூடுதல் டிவிபி விவரங்களைச் சேர்க்க இந்த விருப்பத்தை இயக்கவும்."
+
+msgid "When enabled, extra DVB scan data will be added to the debug log file."
+msgstr "பிழைத்திருத்த பதிவு கோப்பில் கூடுதல் டிவிபி ச்கேன் தரவைச் சேர்க்க இந்த விருப்பத்தை இயக்கவும்."
+
+msgid "When enabled, extra DVB time sync data will be added to the debug log file."
+msgstr "பிழைத்திருத்த பதிவு கோப்பில் கூடுதல் டி.வி.பி நேர ஒத்திசைவு தரவைச் சேர்க்க இந்த விருப்பத்தை இயக்கவும்."
+
+msgid "When enabled, extra EPG data will be added to the debug log file."
+msgstr "பிழைத்திருத்த பதிவு கோப்பில் கூடுதல் ஈபிசி தரவைச் சேர்க்க இந்த விருப்பத்தை இயக்கவும்."
+
+msgid "When enabled, extra information will be added to the log file to try and explain the reason why the spinner is being displayed."
+msgstr "ஒரு ச்பின்னரின் மூல காரணத்தை பிழைத்திருத்துவதற்கு ஆம் என அமைக்கவும்."
+
+msgid "When enabled, extra teletext details will be added to the debug log file."
+msgstr "பிழைத்திருத்த பதிவு கோப்பில் கூடுதல் டெலிடெக்ச்ட் விவரங்களைச் சேர்க்க இந்த விருப்பத்தை இயக்கவும்."
+
 msgid "When enabled, graphical DVB subtitles are preferred over teletext subtitles, when both types are available."
 msgstr "இயக்கப்பட்டால், இரண்டு வகைகளும் கிடைக்கும்போது, டெலிடெக்ச்ட் வசன வரிகள் விட வரைகலை டி.வி.பி வசன வரிகள் விரும்பப்படுகின்றன."
 
 msgid "When enabled, graphical DVB subtitles will be displayed at their original position."
 msgstr "இயக்கப்பட்டால், வரைகலை டி.வி.பி வசன வரிகள் அவற்றின் அசல் நிலையில் காண்பிக்கப்படும்."
+
+msgid "When enabled, international language and country information detected during system boot will be added to the debug log file."
+msgstr "பிழைத்திருத்த பதிவு கோப்பில் கணினி துவக்கத்தின் போது கண்டறியப்பட்ட பன்னாட்டு மொழி மற்றும் நாட்டு சுமை தகவல்களைச் சேர்க்க இந்த விருப்பத்தை இயக்கவும்."
 
 msgid "When enabled, it is possible to leave the movie player with exit."
 msgstr "இயக்கப்பட்டால், மூவி பிளேயரை வெளியேறு நிலையில் விட்டுவிட முடியும்."
@@ -25775,11 +25742,17 @@ msgstr "இயக்கப்பட்டால், மூவி பிளேய
 msgid "When enabled, keep the Wi-Fi adapter in low-power scan mode during Standby to allow the receiver to be powered on by a remote network signal (Magic Packet)."
 msgstr ""
 
+msgid "When enabled, log files will be created. Log files contain detailed information documenting most of the system actions and functions. These logs can assist the developers to find and fix issues in the system."
+msgstr "பிழைத்திருத்த பதிவை இயக்க உங்களை அனுமதிக்கிறது. கணினி செய்யும் எல்லாவற்றையும் பற்றிய மிக விரிவான தகவல்களை அவை கொண்டுள்ளன."
+
 msgid "When enabled, map root to nobody (more secure). When disabled, full root access is available."
 msgstr ""
 
 msgid "When enabled, measure power consumption to detect when the rotor stops turning (when supported by the tuner)."
 msgstr "இயக்கப்பட்டால், ரோட்டார் திரும்புவதை நிறுத்தும்போது (ட்யூனரால் ஆதரிக்கப்படும்போது) கண்டறிய மின் நுகர்வு அளவிடவும்."
+
+msgid "When enabled, network information will be added to the debug log file."
+msgstr ""
 
 msgid "When enabled, network trashcans are probed for cleaning."
 msgstr "இயக்கப்பட்டால், பிணையம் குப்பைத்தொட்டிகள் தூய்மை செய்ய ஆராயப்படுகின்றன."
@@ -25790,13 +25763,25 @@ msgstr "இயக்கப்பட்டால், எண் குறிப்
 msgid "When enabled, obtain the IP address, subnet mask, gateway, and DNS settings automatically via DHCP."
 msgstr ""
 
+msgid "When enabled, opkg package manager output data will be added to the debug log file."
+msgstr "பிழைத்திருத்த பதிவு கோப்பில் OPKG வெளியீட்டு தரவைச் சேர்க்க இந்த விருப்பத்தை இயக்கவும்."
+
 msgid "When enabled, pressing '0' will zap you to the selected panic channel and delete your zap-history."
 msgstr ""
 
 msgid "When enabled, reformat subtitles to match the width of the screen."
 msgstr "இயக்கப்பட்டால், திரையின் அகலத்துடன் பொருந்தக்கூடிய வகையில் வசன வரிகள்."
 
+msgid "When enabled, remote control definition and mapping data will be added to the debug log file."
+msgstr "பிழைத்திருத்த பதிவு கோப்பில் ரிமோட் கண்ட்ரோல் தரவைச் சேர்க்க இந்த விருப்பத்தை இயக்கவும்."
+
+msgid "When enabled, screen names and resolution data will be added to the debug log file."
+msgstr "பிழைத்திருத்த பதிவு கோப்பில் திரை பெயர்கள் மற்றும் தெளிவுத்திறன் தரவைச் சேர்க்க இந்த விருப்பத்தை இயக்கவும்."
+
 msgid "When enabled, seconds will be shown in time displays. The seconds display will be based on your selection but will be influenced by code and space requirements and the skin."
+msgstr ""
+
+msgid "When enabled, seek/time shift debugging data will be added to the debug log file."
 msgstr ""
 
 msgid "When enabled, services without EPG data will be hidden."
@@ -25808,11 +25793,17 @@ msgstr "இயக்கப்பட்டால், சேனல் தேர்
 msgid "When enabled, show status or error messages."
 msgstr "இயக்கப்பட்டால், நிலை அல்லது பிழை செய்திகளைக் காட்டுங்கள்."
 
+msgid "When enabled, show the Log Manager option in the Extensions screen."
+msgstr "நீட்டிப்பு பட்டியல் திரையில் (நீல பொத்தான்) பதிவு மேலாளரைக் காட்ட/மறைக்க உங்களை அனுமதிக்கிறது."
+
 msgid "When enabled, specify custom DNS settings for this adapter instead of using the global DNS settings."
 msgstr ""
 
 msgid "When enabled, stops time shift from being used if a recording is in progress. This is advisable for USB sticks or other slow media."
 msgstr ""
+
+msgid "When enabled, storage device information detected during system boot and hot plug events will be added to the debug log file."
+msgstr "பிழைத்திருத்த பதிவு கோப்பில் கணினி துவக்க மற்றும் சூடான பிளக் நிகழ்வுகளின் போது கண்டறியப்பட்ட சேமிப்பக சாதன தகவல்களைச் சேர்க்க இந்த விருப்பத்தை இயக்கவும்."
 
 msgid "When enabled, subtitles for the hearing impaired can be used."
 msgstr "இயக்கப்பட்டால், செவித்திறன் குறைபாட்டிற்கான வசன வரிகள் பயன்படுத்தப்படலாம்."
@@ -25828,6 +25819,9 @@ msgstr "இயக்கப்பட்டால், டெலிடெக்ச�
 
 msgid "When enabled, teletext subtitles will be displayed at their original position."
 msgstr "இயக்கப்பட்டால், டெலிடெக்ச்ட் வசன வரிகள் அவற்றின் அசல் நிலையில் காண்பிக்கப்படும்."
+
+msgid "When enabled, text encoding information will be added to the debug log file."
+msgstr ""
 
 msgid "When enabled, the PiP can be closed by pressing the EXIT button."
 msgstr "இயக்கப்பட்டால் PIP ஐ வெளியேறும் பொத்தானால் மூடலாம்."
@@ -25885,6 +25879,12 @@ msgstr "இயக்கப்பட்டால், இந்த அமைப்
 
 msgid "When enabled, time shift starts automatically in background after the selected time."
 msgstr ""
+
+msgid "When enabled, timer debugging data will be added to the debug log file."
+msgstr "பிழைத்திருத்த பதிவு கோப்பில் நேரங்குறிகருவி பிழைத்திருத்த தரவைச் சேர்க்க இந்த விருப்பத்தை இயக்கவும்."
+
+msgid "When enabled, try to prevent restarts for recoverable software errors so as to maintain the availability of the receiver."
+msgstr "மென்பொருள் பிழைகளுக்கான மறுதொடக்கங்களைத் தடுக்க முயற்சிக்கவும், பெறுநருக்கான கிடைக்கும் தன்மையை பராமரிக்கவும்."
 
 msgid "When enabled, turn on the software descrambling of CSA-ALT services. Takes effect with the next channel switch."
 msgstr ""
@@ -25945,6 +25945,9 @@ msgstr ""
 
 msgid "When the red box is correctly visible press the GREEN button to save the settings and exit."
 msgstr "சிவப்பு பெட்டி சரியாகத் தெரியும் போது அமைப்புகளைச் சேமித்து வெளியேற பச்சை பொத்தானை அழுத்தவும்."
+
+msgid "When the sum of the log file sizes exceeds the selected quota the oldest log files will be deleted until the quota limit is restored."
+msgstr "பதிவுகள் செட் அதிகபட்ச இடத்தைப் பயன்படுத்தினால், மூத்தவர் நீக்கப்படும்."
 
 msgid "When tuned to a service, the system normally scans the transponder for changes and saves them. Enable only if you know what you're doing."
 msgstr "ஒரு சேவையுடன் இணைக்கப்படும்போது, கணினி பொதுவாக ஏதேனும் மாற்றங்களுக்காக டிரான்ச்பாண்டரை ச்கேன் செய்து அவற்றை சேமிக்கும். நீங்கள் என்ன செய்கிறீர்கள் என்பது உங்களுக்கு உறுதியாக இருந்தால் மட்டுமே 'ஆம்' என்று அமைக்கவும்."
@@ -27105,6 +27108,24 @@ msgstr "ஆம் (ஊட்டங்களை வைத்திருங்க
 
 msgid "®"
 msgstr "®"
+
+#~ msgid "Amlogic"
+#~ msgstr "அம்லோசிக்"
+
+#~ msgid "Broadcom"
+#~ msgstr "பிராட்காம்"
+
+#~ msgid "Crash at skin error for debug reasons"
+#~ msgstr "பிழைத்திருத்த காரணங்களுக்காக தோல் பிழையில் செயலிழப்பு"
+
+#~ msgid "HiSilicon"
+#~ msgstr "இசிலிகான்"
+
+#~ msgid "Select 'No' to only write a log message to the debug log file."
+#~ msgstr "பிழைத்திருத்த பதிவு கோப்பில் ஒரு பதிவு செய்தியை மட்டும் எழுத 'இல்லை' என்பதைத் தேர்ந்தெடுக்கவும்."
+
+#~ msgid "Sigma Designs"
+#~ msgstr "சிக்மா வடிவமைப்புகள்"
 
 #~ msgid "Reset playback position"
 #~ msgstr "பிளேபேக் நிலையை மீட்டமைக்கவும்"

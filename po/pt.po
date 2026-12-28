@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: OpenATV Enigma2\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-21 11:43+0000\n"
+"POT-Creation-Date: 2026-12-25 18:39+0000\n"
 "PO-Revision-Date: 2026-08-17 05:12+0000\n"
 "Last-Translator: DrAlves <dralves@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Portuguese <https://hosted.weblate.org/projects/openatv/enigma2-7-0-po/pt/>\n"
@@ -777,7 +777,7 @@ msgid "(show optional DVD audio menu)"
 msgstr "(mostrar menu áudio opcional do DVD)"
 
 msgid "* = Restart required if this item is changed."
-msgstr "* = Reinício obrigatorio"
+msgstr "* = Reinício obrigatório"
 
 msgid "* current animation"
 msgstr "* animação actual"
@@ -1082,7 +1082,7 @@ msgstr ""
 #
 #, python-format
 msgid "A finished scheduled timer wants to reboot your %s %s. Do that now?"
-msgstr "Um temporizador de energia treminou e vai reiniciar o seu %s %s. Quer reiniciar agora?"
+msgstr "Um temporizador de energia terminou e vai reiniciar o seu %s %s. Quer reiniciar agora?"
 
 #
 msgid "A finished scheduled timer wants to restart the user interface. Do that now?"
@@ -1140,7 +1140,7 @@ msgstr ""
 
 #
 msgid "A recording is currently running. Please stop the recording before trying to start the satellite finder."
-msgstr "Está a decorrer uma gravação. Por favor páre a gravação antes de iniciar a pesquisa de satélites."
+msgstr "Está a decorrer uma gravação. Por favor pare a gravação antes de iniciar a pesquisa de satélites."
 
 msgid "A recording is running or will start within six minutes. Changing the tuner configuration can interrupt it. Save anyway?"
 msgstr ""
@@ -1480,6 +1480,9 @@ msgstr "Adicionar ao bouquet"
 #
 msgid "Add Service To Favorites"
 msgstr "Adicionar aos favoritos"
+
+msgid "Add Sub-Bouquet"
+msgstr ""
 
 msgid "Add Timer"
 msgstr "Adic.Temporizador"
@@ -1918,27 +1921,11 @@ msgstr "Permite utilizar o telecomando do televisor para controlar o receptor."
 msgid "Allows you to adjust how long the resolution information is displayed on screen."
 msgstr "Permite o ajuste da duração da informação de resolução que é mostrada no ecrã."
 
-msgid "When enabled, GStreamer debug log files will be created. GStreamer log files contain detailed information documenting most of the GStreamer actions and functions. These logs can assist the developers to find and fix issues in GStreamer."
-msgstr "Permite activar o registo de depuração do GStreamer. Eles contêm informações muito detalhadas de tudo o que o sistema GStreamer faz."
-
-msgid "When enabled, GStreamer pipeline graph files will be created for software decoded media files. These are '.dot' files that describe the topology of the media playback pipeline, along with the capabilities negotiated in each link."
-msgstr "Permite ativar os gráficos do pipeline do GStreamer. Estes são ficheiros .dot que descrevem a topologia do seu pipeline, juntamente com os limites negociados em cada ligação."
-
-msgid "When enabled, log files will be created. Log files contain detailed information documenting most of the system actions and functions. These logs can assist the developers to find and fix issues in the system."
-msgstr "Permite-lhe activar o registo de depuração. Eles contêm informações muito detalhadas sobre tudo o que o sistema faz."
-
 msgid "Allows you to enable/disable displaying icons on the front panel."
 msgstr "Permite activar/desactivar a apresentação de ícones no LCD."
 
 msgid "Allows you to hide the extensions of known file types."
 msgstr "Permite ocultar as extensões de tipos de ficheiros conhecidos."
-
-#, fuzzy
-msgid "Select the maximum size of any single log file. Larger files are trimmed regularly by removing the oldest entries."
-msgstr "Permite-lhe definir o tamanho máximo do registo de depuração (MB). Quando esse tamanho for atingido, será criado um novo ficheiro."
-
-msgid "When enabled, show the Log Manager option in the Extensions screen."
-msgstr "Permite-lhe mostrar/ocultar o Log Manager nas extensões (botão AZUL)."
 
 msgid "Allows you to show/hide OScam/CCcam in the Extension Menu screen (BLUE button)."
 msgstr ""
@@ -2035,9 +2022,6 @@ msgstr "Futebol americano"
 
 msgid "Amharic"
 msgstr "Amharic"
-
-msgid "Amlogic"
-msgstr "Amlogic"
 
 msgid "Amlogic remote"
 msgstr "Amlogic remoto"
@@ -2182,6 +2166,9 @@ msgstr "Tem a certeza que pretende remover todos os canais de cabo?"
 
 msgid "Are you sure to remove all terrestrial services?"
 msgstr "Tem a certeza que pretende remover todos os canais terrestres?"
+
+msgid "Are you sure to remove this bouquet and all its sub-bouquets?"
+msgstr ""
 
 #
 msgid "Are you sure to remove this entry?"
@@ -2500,7 +2487,7 @@ msgstr "Desligar automático"
 
 #
 msgid "Auto standby"
-msgstr "Standby Automatico"
+msgstr "Standby Automático"
 
 msgid "Auto video mode selected"
 msgstr ""
@@ -2829,7 +2816,7 @@ msgstr "Comporte-se como o botão STOP"
 
 #
 msgid "Behavior of 'pause' when paused"
-msgstr "Comporatmento da pausa, quando pausado"
+msgstr "Comportamento da pausa, quando pausado"
 
 #
 msgid "Behavior of 0 key in PiP-mode"
@@ -3105,9 +3092,6 @@ msgstr "Sistemas de transmissão"
 
 msgid "Broadcasting/Press"
 msgstr "imprensa"
-
-msgid "Broadcom"
-msgstr ""
 
 msgid "Broadcom default"
 msgstr ""
@@ -3554,12 +3538,12 @@ msgstr "Cancelar quaisquer definições alteradas e sair de todos os menus"
 msgid "Cancel any changed tags and exit"
 msgstr "Cancele todas as tags alteradas e saia"
 
+msgid "Cancel any changes to the active locale/language and exit"
+msgstr "Cancele todas as alterações no local/idioma ativo e saia"
+
 #
 msgid "Cancel any changes to the active locale/language and exit all menus"
 msgstr "Cancelar quaisquer alterações ao local/idioma activo e sair de todos os menus"
-
-msgid "Cancel any changes to the active locale/language and exit"
-msgstr "Cancele todas as alterações no local/idioma ativo e saia"
 
 msgid "Cancel any text changes and exit"
 msgstr "Cancele qualquer alteração de texto e saia"
@@ -4054,10 +4038,6 @@ msgstr ""
 msgid "Choice List Selection Actions"
 msgstr ""
 
-#, python-format
-msgid "Choose where to put \"%s\""
-msgstr "Escolha onde colocar \"%s\""
-
 msgid "Choose Tuner"
 msgstr "Escolha o sintonizador"
 
@@ -4129,6 +4109,10 @@ msgstr "Escolha o que você deseja que o botão '0' faça quando o PiP estiver a
 
 msgid "Choose where to mount your devices to:"
 msgstr "Escolha onde montar os seu dispositivos:"
+
+#, python-format
+msgid "Choose where to put \"%s\""
+msgstr "Escolha onde colocar \"%s\""
 
 msgid "Choose which level of menu/setting's to display. 'Expert'-level shows all items."
 msgstr "Escolha o nível de menu/definições a mostrar. \"Avançado\" mostra todos os itens."
@@ -4735,7 +4719,7 @@ msgid "Configure the horizontal alignment of the subtitles."
 msgstr "Configurar o alinhamento horizontal das legendas."
 
 msgid "Configure the initial fast forward speed. When you press the fast forward button, winding will start at this speed."
-msgstr "Configurar a velocidade inicial do avanço rápido (Fast Forward). Quando pressionada o botão de Fast Foward, o avanço começará na velocidade seleccionada."
+msgstr "Configurar a velocidade inicial do avanço rápido (Fast Forward). Quando pressionada o botão de Fast Forward, o avanço começará na velocidade seleccionada."
 
 msgid "Configure the initial rewind speed. When you press the rewind button, winding will start at this speed."
 msgstr "Configurar a velocidade inicial do retrocesso (Rewind). Quando pressionada o botão de Rewind, o retrocesso começará na velocidade seleccionada."
@@ -4759,7 +4743,7 @@ msgid "Configure the number of days old timers are kept before they are automati
 msgstr "Configurar o número de dias em que os agendamentos são mantidos na lista."
 
 msgid "Configure the offline decoding delay in milliseconds. The configured delay is observed at each control word parity change."
-msgstr "Configurar o atraso da descodificação offline em milisegundos. O atraso configurado é observado em cada controle de mudanças de paridade."
+msgstr "Configurar o atraso da descodificação offline em milissegundos. O atraso configurado é observado em cada controle de mudanças de paridade."
 
 msgid "Configure the possible fast forward speeds."
 msgstr ""
@@ -5167,9 +5151,6 @@ msgstr ""
 msgid "Copying files"
 msgstr "A copiar ficheiros"
 
-msgid "When enabled, core dump files will be created. Core dumps are helpful for developers in case of a FATAL SIGNAL crash in the C++ code. Core dump files can be large so adjust the log space quota and select an appropriate log file location."
-msgstr ""
-
 #
 msgid "Cornish"
 msgstr "Cornish"
@@ -5253,9 +5234,6 @@ msgstr ""
 
 msgid "Crash Logs"
 msgstr "Registo de Erros"
-
-msgid "Crash at skin error for debug reasons"
-msgstr ""
 
 msgid "Create"
 msgstr "Criar"
@@ -5961,15 +5939,15 @@ msgstr "Desligar"
 msgid "Default"
 msgstr "Padrão"
 
-msgid "Default (keymap.xml)"
-msgstr "Padrão (keymap.xml)"
-
 #
 msgid "Default 'After event' *"
 msgstr "Padrão 'Após o evento' *"
 
 msgid "Default 'Timer type' *"
 msgstr "'Tipo de temporizador' padrão *"
+
+msgid "Default (keymap.xml)"
+msgstr "Padrão (keymap.xml)"
 
 msgid "Default Astra (13e-19e)"
 msgstr ""
@@ -6431,9 +6409,6 @@ msgid "Destination of fallback remote receiver for DVB-T"
 msgstr ""
 
 msgid "Destination of fallback remote receiver."
-msgstr ""
-
-msgid "Select the level of detail to be added to the GStreamer log files."
 msgstr ""
 
 msgid "Details"
@@ -7686,7 +7661,7 @@ msgid "Enable preview"
 msgstr "Activar pré-visualização"
 
 msgid "Enable remote receiver to be tried to tune into services that can't be tuned into locally (e.g. tuner is occupied or service type is unavailable on the local tuner). Specify complete URL including http:// and port number (normally ...:8001), e.g. http://second_receiver:8001."
-msgstr "Activa um receptor E2 remoto para que tente sintonizar canais que nao podem ser sintonizados localmente (ex. tuner está ocupado ou tipo de canal indisponível no tuner local). Especifique o URL completo incluíndo http:// e número da porta (normalmente 8001), ex. http://second_box:8001."
+msgstr "Activa um receptor E2 remoto para que tente sintonizar canais que nao podem ser sintonizados localmente (ex. tuner está ocupado ou tipo de canal indisponível no tuner local). Especifique o URL completo incluindo http:// e número da porta (normalmente 8001), ex. http://second_box:8001."
 
 msgid "Enable saved Wi-Fi network"
 msgstr ""
@@ -7695,66 +7670,6 @@ msgid "Enable teletext caching"
 msgstr "Activar cache de teletexto"
 
 msgid "Enable the advanced HDMI-CEC setting options."
-msgstr ""
-
-msgid "When enabled, MultiBoot information detected during system boot will be added to the debug log file."
-msgstr ""
-
-msgid "When enabled, action map data will be added to the debug log file."
-msgstr ""
-
-msgid "When enabled, bouquet database information will be added to the debug log file."
-msgstr ""
-
-msgid "When enabled, detailed DAB+ receiver, packet, MOT and SPI information will be added to the debug log file."
-msgstr ""
-
-msgid "When enabled, extra DVB details will be added to the debug log file."
-msgstr ""
-
-msgid "When enabled, extra DVB scan data will be added to the debug log file."
-msgstr ""
-
-msgid "When enabled, extra DVB time sync data will be added to the debug log file."
-msgstr ""
-
-msgid "When enabled, extra EPG data will be added to the debug log file."
-msgstr ""
-
-msgid "When enabled, extra teletext details will be added to the debug log file."
-msgstr ""
-
-msgid "When enabled, international language and country information detected during system boot will be added to the debug log file."
-msgstr ""
-
-msgid "When enabled, available keyboard key map file details will be added to the debug log file."
-msgstr ""
-
-msgid "When enabled, network information will be added to the debug log file."
-msgstr ""
-
-msgid "When enabled, opkg package manager output data will be added to the debug log file."
-msgstr ""
-
-msgid "When enabled, remote control definition and mapping data will be added to the debug log file."
-msgstr ""
-
-msgid "When enabled, screen names and resolution data will be added to the debug log file."
-msgstr ""
-
-msgid "When enabled, seek/time shift debugging data will be added to the debug log file."
-msgstr ""
-
-msgid "When enabled, storage device information detected during system boot and hot plug events will be added to the debug log file."
-msgstr ""
-
-msgid "When enabled, text encoding information will be added to the debug log file."
-msgstr ""
-
-msgid "When enabled, timer debugging data will be added to the debug log file."
-msgstr ""
-
-msgid "When enabled, SEC/DiSEqC debug data will be added to the debug log file."
 msgstr ""
 
 msgid "Enable this option to show all the available Information screens in the Information menu item list."
@@ -8546,7 +8461,7 @@ msgstr ""
 
 #
 msgid "Exit Movie Selection"
-msgstr "Saír da lista de filmes"
+msgstr "Sair da lista de filmes"
 
 msgid "Exit Movie Selection / Clear movie selection"
 msgstr ""
@@ -8587,7 +8502,7 @@ msgstr ""
 
 #
 msgid "Exit movie player?"
-msgstr "Saír do mediaplayer?"
+msgstr "Sair do mediaplayer?"
 
 msgid "Exit picture viewer"
 msgstr ""
@@ -10062,9 +9977,6 @@ msgstr ""
 msgid "Hexadecimal"
 msgstr ""
 
-msgid "HiSilicon"
-msgstr ""
-
 msgid "HiSilicon specific information"
 msgstr ""
 
@@ -10474,12 +10386,6 @@ msgstr ""
 msgid "Ido"
 msgstr ""
 
-msgid "Select the number of crashes for which a recovery will be attempted before a GUI restart is forced. If 'Never' is selected a GUI restart will be forced after 100 crashes."
-msgstr ""
-
-msgid "Select the number of Python crashes that will show the crash screen and write a crash log. Later crashes are hidden until the restart limit has been reached. If 'Never' is selected the first crash will still be logged."
-msgstr ""
-
 msgid "If EPG available"
 msgstr ""
 
@@ -10505,9 +10411,6 @@ msgid "If enabled, a time window is used to detect wake-ups from Deep Standby tr
 msgstr ""
 
 msgid "If enabled, the new GStreamer playback engine will be used."
-msgstr ""
-
-msgid "When the sum of the log file sizes exceeds the selected quota the oldest log files will be deleted until the quota limit is restored."
 msgstr ""
 
 msgid "If the Deep Standby workaround is enabled wait until the system time is synchronized. Depending on the requirement the device wake up will continuing after a maximum of 2 minutes."
@@ -10543,7 +10446,7 @@ msgid ""
 "Do not care about the bright shades now. They will be set up in the next step.\n"
 "If you are happy with the result, press OK."
 msgstr ""
-"Se a sua TV tiver ajuste de brilho ou contraste, desligue. Se tiver algo com o nome\"dinâmico\", ajuste para Standard. Ajuste o nivel da luz de fundo para um valor a seu gosto. Baixe o contraste da sua TV o máximo possível.\n"
+"Se a sua TV tiver ajuste de brilho ou contraste, desligue. Se tiver algo com o nome\"dinâmico\", ajuste para Standard. Ajuste o nível da luz de fundo para um valor a seu gosto. Baixe o contraste da sua TV o máximo possível.\n"
 "Depois ajuste o brilho para o mais baixo possível, mas certifique-se de que as duas escalas de sombra cinza mais baixas, sejam visíveis.\n"
 "Não se preocupe com as sombras brilhantes agora. Serão ajustadas no próximo passo.\n"
 "Se os ajustes estão bem, carregue OK."
@@ -11187,7 +11090,7 @@ msgstr ""
 
 #
 msgid "Jump to end of list"
-msgstr "Saltar parea o fim da lista"
+msgstr "Saltar para o fim da lista"
 
 msgid "Jump to next marked position"
 msgstr ""
@@ -11709,9 +11612,6 @@ msgstr ""
 msgid "Limit character set for recording filenames"
 msgstr ""
 
-msgid "Log file size limit"
-msgstr ""
-
 #
 msgid "Limit east"
 msgstr "Limite a Este"
@@ -11944,15 +11844,27 @@ msgstr ""
 msgid "Log Manager"
 msgstr ""
 
-msgid "Log Retention And Access"
-msgstr ""
-
 #, python-format
 msgid "Log file '%s' deleted."
 msgstr ""
 
+msgid "Log file location"
+msgstr ""
+
+msgid "Log file quota"
+msgstr ""
+
+msgid "Log file retention"
+msgstr ""
+
+msgid "Log file size limit"
+msgstr ""
+
 #, python-format
 msgid "Log file: '%s'  (%s)"
+msgstr ""
+
+msgid "Log files older than the retention period will be deleted."
 msgstr ""
 
 msgid "Log python stack trace on spinner"
@@ -11979,12 +11891,6 @@ msgstr ""
 
 msgid "Logs Settings"
 msgstr "Definições de Logs"
-
-msgid "Log file location"
-msgstr ""
-
-msgid "Log files older than the retention period will be deleted."
-msgstr ""
 
 msgid "Long <</>>"
 msgstr ""
@@ -12336,13 +12242,7 @@ msgstr ""
 msgid "Maximum minutes to jump %d!"
 msgstr ""
 
-msgid "Log file retention"
-msgstr ""
-
 msgid "Maximum number of days in EPG"
-msgstr ""
-
-msgid "Log file quota"
 msgstr ""
 
 msgid "Mayotte"
@@ -12753,6 +12653,9 @@ msgstr ""
 msgid "Move PiP to main picture"
 msgstr "Mover PiP para a imagem principal"
 
+msgid "Move To Bouquet"
+msgstr ""
+
 msgid "Move Up"
 msgstr ""
 
@@ -13142,6 +13045,9 @@ msgstr "A mover ficheiros"
 msgid "Moving rotor and tuning DAB+ satellite feed..."
 msgstr ""
 
+msgid "Moving the bouquet failed!"
+msgstr ""
+
 #
 msgid "Moving to position"
 msgstr "A mover para a posição"
@@ -13206,7 +13112,7 @@ msgstr ""
 
 #
 msgid "Multisat"
-msgstr "Satelites Múltiplos"
+msgstr "Satélites Múltiplos"
 
 msgid "Multisat all select"
 msgstr "Seleccionar todos MultiSat"
@@ -13496,7 +13402,7 @@ msgid "Network cable disconnected (%s)"
 msgstr ""
 
 msgid "Network configuration..."
-msgstr "Configurção de rede..."
+msgstr "Configuração de rede..."
 
 #, python-format
 msgid ""
@@ -13727,12 +13633,6 @@ msgstr ""
 msgid "No Name"
 msgstr ""
 
-msgid ""
-"No settings loaded!\n"
-"\n"
-"Please install a settings list first."
-msgstr ""
-
 #
 msgid "No TS recorder available"
 msgstr "Não está disponível um gravador TS"
@@ -13892,6 +13792,12 @@ msgstr "Sem serviço"
 msgid "No services/providers selected"
 msgstr "Sem serviços / operador selecionados"
 
+msgid ""
+"No settings loaded!\n"
+"\n"
+"Please install a settings list first."
+msgstr ""
+
 msgid "No shares found."
 msgstr ""
 
@@ -13912,7 +13818,7 @@ msgid "No suitable backup locations found!"
 msgstr ""
 
 msgid "No suitable sat tuner found!"
-msgstr "Nenhum sintonizador satelite encontrado!"
+msgstr "Nenhum sintonizador satélite encontrado!"
 
 msgid "No supported DAB+ feeds are available for the satellite positions configured on this box."
 msgstr ""
@@ -14210,6 +14116,9 @@ msgstr ""
 msgid "Number of Slots"
 msgstr ""
 
+msgid "Number of crashes to show and log"
+msgstr ""
+
 msgid "Number of digits in service number"
 msgstr ""
 
@@ -14437,9 +14346,6 @@ msgid "Only in Standby"
 msgstr "apenas em standby"
 
 msgid "Only include recordings made during this period."
-msgstr ""
-
-msgid "Select the GStreamer categories to be logged."
 msgstr ""
 
 msgid "Only move the dish quickly after this hour."
@@ -15524,6 +15430,9 @@ msgstr "Por favor introduza o nome da nova pasta"
 #
 msgid "Please enter a name for the new marker"
 msgstr "Por favor introduza o nome do novo marcador"
+
+msgid "Please enter a name for the new sub-bouquet"
+msgstr ""
 
 msgid "Please enter a new filename, the extension may not be changed:"
 msgstr ""
@@ -17001,7 +16910,7 @@ msgid "Refresh rate for 'Lowest Mode'"
 msgstr "Actualizar taxa de actualização para o'Modo mais baixo '"
 
 msgid "Refresh screen"
-msgstr "Atualizar ecra"
+msgstr "Atualizar ecrã"
 
 msgid "Refresh the screen"
 msgstr "Atualizar o ecrã"
@@ -17308,6 +17217,12 @@ msgstr ""
 
 msgid "Removing partition table"
 msgstr "Removendo a tabela de partições"
+
+msgid "Removing the bouquet failed!"
+msgstr ""
+
+msgid "Removing the bouquet files failed!"
+msgstr ""
 
 #
 msgid "Rename"
@@ -17639,7 +17554,7 @@ msgid "Restore"
 msgstr "Restaurar"
 
 msgid "Restore Deleted User Bouquets"
-msgstr "Restaurar buquet de usuário excluídos"
+msgstr "Restaurar bouquet de usuário excluídos"
 
 msgid "Restore Plugins"
 msgstr "Restaurar Plugins"
@@ -17828,7 +17743,7 @@ msgid "Romania"
 msgstr "Romania"
 
 msgid "Romanian"
-msgstr "Roméno"
+msgstr "Romeno"
 
 msgid "Romansh"
 msgstr "Romansh"
@@ -17840,7 +17755,7 @@ msgid "Root Image"
 msgstr ""
 
 msgid "Root directory"
-msgstr "Directório raíz"
+msgstr "Directório raiz"
 
 msgid "Root file"
 msgstr ""
@@ -18245,6 +18160,9 @@ msgstr ""
 msgid "Saving EPG Cache..."
 msgstr ""
 
+msgid "Saving the bouquet failed!"
+msgstr ""
+
 msgid "Saving time shift files"
 msgstr ""
 
@@ -18579,9 +18497,6 @@ msgstr ""
 
 msgid "Select 'Enabled' if this tuner has a signal cable connected, otherwise select 'Nothing connected'."
 msgstr "Selecione 'ativado' se este sintonizador tiver um cabo de sinal conectado, caso contrário, selecione 'nada conectado'."
-
-msgid "Select 'No' to only write a log message to the debug log file."
-msgstr ""
 
 msgid "Select 'Polarization' if using a 'Universal' LNB, otherwise consult your LNB specifications."
 msgstr ""
@@ -19307,6 +19222,9 @@ msgstr ""
 msgid "Select the DNS server(s) that will be used to lookup hostnames to resolve IP addresses."
 msgstr ""
 
+msgid "Select the GStreamer categories to be logged."
+msgstr ""
+
 msgid "Select the HDMI colorimetry to be used while HDR content is shown. This option is only used if 'HDMI colorimetry' is set to 'Auto'."
 msgstr ""
 
@@ -19596,6 +19514,9 @@ msgstr ""
 msgid "Select the layout of the installed plugins in the Plugin Browser screen. NOTE: The change is not immediate but will be seen when Plugin Browser is restarted!"
 msgstr ""
 
+msgid "Select the level of detail to be added to the GStreamer log files."
+msgstr ""
+
 msgid "Select the list of LCN rules to be applied to the scan."
 msgstr ""
 
@@ -19616,6 +19537,10 @@ msgstr ""
 
 msgid "Select the manufacturer of your SCR device. If the manufacturer is not listed, set 'SCR' to 'User defined' and enter the device parameters manually according to its specifications."
 msgstr ""
+
+#, fuzzy
+msgid "Select the maximum size of any single log file. Larger files are trimmed regularly by removing the oldest entries."
+msgstr "Permite-lhe definir o tamanho máximo do registo de depuração (MB). Quando esse tamanho for atingido, será criado um novo ficheiro."
 
 msgid "Select the method of restoring screen resolution and framebuffer when leaving teletext."
 msgstr ""
@@ -19665,6 +19590,12 @@ msgid "Select the next item in list or move the cursor right"
 msgstr ""
 
 msgid "Select the next item in the list"
+msgstr ""
+
+msgid "Select the number of Python crashes that will show the crash screen and write a crash log. Later crashes are hidden until the restart limit has been reached. If 'Never' is selected the first crash will still be logged."
+msgstr ""
+
+msgid "Select the number of crashes for which a recovery will be attempted before a GUI restart is forced. If 'Never' is selected a GUI restart will be forced after 100 crashes."
 msgstr ""
 
 msgid "Select the number of events to be kept in the time shift buffer. Events in excess of this limit will be removed during cleanup. A buffer may contain several physical file parts, which count as one. Buffers still in use remain protected, so the limit may be temporarily exceeded."
@@ -20445,6 +20376,9 @@ msgid ""
 "Press YELLOW to set the time zone via geolocation."
 msgstr ""
 
+msgid "Set the time prefix for each line in the log file. The 'Boot time' is the number of seconds since your %s %s was last booted."
+msgstr ""
+
 msgid "Set the time to hide the InfoBar."
 msgstr "Defina o tempo para ocultar a barra de informações."
 
@@ -20501,10 +20435,10 @@ msgstr ""
 msgid "Set to 'Yes' to enable sending the same TV commands for Deep Standby as for regular Standby."
 msgstr ""
 
-msgid "When enabled, extra information will be added to the log file to try and explain the reason why the spinner is being displayed."
+msgid "Set up network"
 msgstr ""
 
-msgid "Set up network"
+msgid "Set up the Plugin Browser. Here you can select which plugins are shown in the Plugin Browser."
 msgstr ""
 
 msgid "Set up tuner [TUNER]"
@@ -20579,9 +20513,6 @@ msgid "Setup Network Services (Samba, Ftp, NFS, ...)"
 msgstr "Configurar serviços de rede (Samba, Ftp, NFS, ...)"
 
 msgid "Setup Plugin Browser"
-msgstr ""
-
-msgid "Set up the Plugin Browser. Here you can select which plugins are shown in the Plugin Browser."
 msgstr ""
 
 msgid "Setup Plugins"
@@ -21077,9 +21008,6 @@ msgstr "Mostrar colunas"
 msgid "Show commit log information"
 msgstr ""
 
-msgid "Number of crashes to show and log"
-msgstr ""
-
 msgid "Show crypto icons"
 msgstr "Mostrar ícones de encriptação"
 
@@ -21544,9 +21472,6 @@ msgstr ""
 msgid "Showiframe"
 msgstr ""
 
-msgid "Shows the Plugin Browser. Here you can set up installed plugins."
-msgstr "Mostra o navegador de plugins. Aqui você pode configurar o Plugin instalado"
-
 msgid "Shows a QR code to open the online manual on your phone or PC"
 msgstr ""
 
@@ -21561,6 +21486,9 @@ msgstr "Mostra as softcams disponíveis. Aqui pode descarregá-los e instalá-lo
 
 msgid "Shows live TV or informations on LCD."
 msgstr ""
+
+msgid "Shows the Plugin Browser. Here you can set up installed plugins."
+msgstr "Mostra o navegador de plugins. Aqui você pode configurar o Plugin instalado"
 
 msgid "Shows the icons when new/unseen, else will not show an icon."
 msgstr ""
@@ -21591,9 +21519,6 @@ msgid "Side by Side"
 msgstr "Lado a Lado"
 
 msgid "Sierra Leone"
-msgstr ""
-
-msgid "Sigma Designs"
 msgstr ""
 
 msgid "Signal Finder"
@@ -21657,7 +21582,7 @@ msgstr "Sintonizador Único"
 
 #
 msgid "Single satellite"
-msgstr "Só um Satelite"
+msgstr "Só um Satélite"
 
 #
 msgid "Single step (GOP)"
@@ -21795,7 +21720,7 @@ msgid "Sleep timer"
 msgstr ""
 
 msgid "SleepTimer"
-msgstr "Temporizador de Supensão"
+msgstr "Temporizador de Suspensão"
 
 msgid "SleepTimer Actions"
 msgstr ""
@@ -22110,9 +22035,6 @@ msgstr ""
 msgid "Sorry feeds are down for maintenance, please try again later."
 msgstr "Desculpe os feeds estão fora do ar para manutenção, por favor, tente novamente mais tarde."
 
-msgid "Sorry, it is only possible to record 2 channels at once!"
-msgstr ""
-
 msgid "Sorry no backups found!"
 msgstr ""
 
@@ -22121,6 +22043,9 @@ msgstr ""
 
 #, python-format
 msgid "Sorry, %s has not been installed!"
+msgstr ""
+
+msgid "Sorry, it is only possible to record 2 channels at once!"
 msgstr ""
 
 msgid "Sorry, no backups found!"
@@ -22814,7 +22739,7 @@ msgid "Subtitle alignment"
 msgstr ""
 
 msgid "Subtitle black transparency"
-msgstr "Legenda em preto transparênte"
+msgstr "Legenda em preto transparente"
 
 msgid "Subtitle border width"
 msgstr ""
@@ -23984,7 +23909,7 @@ msgstr ""
 #
 #, python-format
 msgid "This %s %s cannot decode %s streams!"
-msgstr "Este %s %s não pode descodiicar %s streams!"
+msgstr "Este %s %s não pode descodificar %s streams!"
 
 #
 msgid "This DVD RW medium is already formatted - reformatting will erase all content on the disc."
@@ -24197,13 +24122,13 @@ msgstr "Esta opção configura o avanço ou atraso da faixa áudio estéreo."
 msgid "This option set the level of suppression of mosquito noise (Mosquito Noise is random aliasing as a result of strong compression). Obviously this goes at the cost of picture details."
 msgstr ""
 
-msgid "This option sets the picture contrast."
-msgstr ""
-
 msgid "This option sets the picture brightness."
 msgstr ""
 
 msgid "This option sets the picture color space."
+msgstr ""
+
+msgid "This option sets the picture contrast."
 msgstr ""
 
 msgid "This option sets the picture flesh tones."
@@ -24239,9 +24164,6 @@ msgstr ""
 #
 msgid "This service is protected by a parental control PIN!"
 msgstr "Este canal está protegido pelo PIN do Controlo Parental!"
-
-msgid "Set the time prefix for each line in the log file. The 'Boot time' is the number of seconds since your %s %s was last booted."
-msgstr ""
 
 msgid "This setting allows the tuner configuration to be a duplication of another configured tuner."
 msgstr "Essa configuração permite que a configuração do sintonizador seja uma duplicação de como outro sintonizador já está configurado."
@@ -24833,9 +24755,6 @@ msgstr "A pesquisar Transponders usados na rede de cabo... por favor aguarde..."
 msgid "Try to find used transponders in terrestrial network.. please wait..."
 msgstr ""
 
-msgid "When enabled, try to prevent restarts for recoverable software errors so as to maintain the availability of the receiver."
-msgstr ""
-
 msgid "Try to send repeated commands if not all commands were executed (e.g. TV wake up, but not switched to correct input)."
 msgstr ""
 
@@ -25290,14 +25209,14 @@ msgstr "Reexibir serviços do Controle Parental"
 
 #
 msgid "Unicable "
-msgstr "Cabo unico "
+msgstr "Cabo único "
 
 msgid "Unicable / JESS"
 msgstr ""
 
 #
 msgid "Unicable LNB"
-msgstr "LNB de cabo unico"
+msgstr "LNB de cabo único"
 
 msgid "Unicable Matrix"
 msgstr ""
@@ -26592,7 +26511,19 @@ msgstr "Quando activado, os dados AIT serão incluídos em Streams HTTP. Isto pe
 msgid "When enabled, EIT data will be included in http streams. This allows a client receiver to show EPG."
 msgstr "Quando activado, os dados do EIT serão incluídos em Streams HTTP. Isto permite ao receptor cliente mostrar Guia de Programação."
 
+msgid "When enabled, GStreamer debug log files will be created. GStreamer log files contain detailed information documenting most of the GStreamer actions and functions. These logs can assist the developers to find and fix issues in GStreamer."
+msgstr "Permite activar o registo de depuração do GStreamer. Eles contêm informações muito detalhadas de tudo o que o sistema GStreamer faz."
+
+msgid "When enabled, GStreamer pipeline graph files will be created for software decoded media files. These are '.dot' files that describe the topology of the media playback pipeline, along with the capabilities negotiated in each link."
+msgstr "Permite ativar os gráficos do pipeline do GStreamer. Estes são ficheiros .dot que descrevem a topologia do seu pipeline, juntamente com os limites negociados em cada ligação."
+
+msgid "When enabled, MultiBoot information detected during system boot will be added to the debug log file."
+msgstr ""
+
 msgid "When enabled, SDT and BAT data will be included in http streams."
+msgstr ""
+
+msgid "When enabled, SEC/DiSEqC debug data will be added to the debug log file."
 msgstr ""
 
 msgid "When enabled, a new buffer is started for each event. When disabled, a continuous buffer is kept across different events. File systems such as FAT32 still require physical file parts, which are played as one buffer. Cleanup does not limit the size of an active buffer."
@@ -26617,6 +26548,9 @@ msgid "When enabled, a recording is allowed to interrupt live TV, when there are
 msgstr "Quando activado, e não existem sintonizadores livres uma gravação está permitida de interromper a emissão."
 
 msgid "When enabled, a warning will be displayed if a command will stop time shift. An option to stop or to continue the time shift will be displayed."
+msgstr ""
+
+msgid "When enabled, action map data will be added to the debug log file."
 msgstr ""
 
 msgid "When enabled, allow Samba network access without a password."
@@ -26652,6 +26586,12 @@ msgstr "Quando activado, é necessária autenticação para assistir a Streams H
 msgid "When enabled, automatically save completed time shift buffers as recordings. This applies to newly started buffers. With event splitting disabled, saving starts when the buffer is stopped. Saved recordings are not removed by the time shift cleanup."
 msgstr ""
 
+msgid "When enabled, available keyboard key map file details will be added to the debug log file."
+msgstr ""
+
+msgid "When enabled, bouquet database information will be added to the debug log file."
+msgstr ""
+
 msgid "When enabled, bypass HDMI EDID checking."
 msgstr ""
 
@@ -26664,8 +26604,14 @@ msgstr "Quando activado, o conteúdo com uma proporção de 4:3 será esticado p
 msgid "When enabled, continue to the next bouquet when the last channel of the current bouquet is reached while changing channels."
 msgstr "Quando activado, continue para o próximo Bouquet ao atingir o último canal do Bouquet atual."
 
+msgid "When enabled, core dump files will be created. Core dumps are helpful for developers in case of a FATAL SIGNAL crash in the C++ code. Core dump files can be large so adjust the log space quota and select an appropriate log file location."
+msgstr ""
+
 msgid "When enabled, deleted recordings are moved to the trashcan, instead of being deleted immediately."
 msgstr "Quando activado, gravações apagadas são movidas para a reciclagem, em vez de serem imediatamente apagadas."
+
+msgid "When enabled, detailed DAB+ receiver, packet, MOT and SPI information will be added to the debug log file."
+msgstr ""
 
 msgid "When enabled, do not automatically switch to live TV when playback reaches the end of the time shift buffer. Enable this only for plugins that require continued time shift playback, such as alternative audio plugins."
 msgstr ""
@@ -26673,11 +26619,32 @@ msgstr ""
 msgid "When enabled, external subtitles will be always turned on for playback movie."
 msgstr "Quando activado, durante a reprodução de vídeos as legendas externas serão sempre ligadas."
 
+msgid "When enabled, extra DVB details will be added to the debug log file."
+msgstr ""
+
+msgid "When enabled, extra DVB scan data will be added to the debug log file."
+msgstr ""
+
+msgid "When enabled, extra DVB time sync data will be added to the debug log file."
+msgstr ""
+
+msgid "When enabled, extra EPG data will be added to the debug log file."
+msgstr ""
+
+msgid "When enabled, extra information will be added to the log file to try and explain the reason why the spinner is being displayed."
+msgstr ""
+
+msgid "When enabled, extra teletext details will be added to the debug log file."
+msgstr ""
+
 msgid "When enabled, graphical DVB subtitles are preferred over teletext subtitles, when both types are available."
 msgstr "Quando activado, as legendas DVB têm preferência sobre as legendas de teletexto, quando ambos os tipos estão disponíveis."
 
 msgid "When enabled, graphical DVB subtitles will be displayed at their original position."
 msgstr "Quando activado, as legendas DVB serão exibidas na sua posição original."
+
+msgid "When enabled, international language and country information detected during system boot will be added to the debug log file."
+msgstr ""
 
 msgid "When enabled, it is possible to leave the movie player with exit."
 msgstr "Quando activado, é possível sair do reprodutor de vídeo com o botão EXIT."
@@ -26685,11 +26652,17 @@ msgstr "Quando activado, é possível sair do reprodutor de vídeo com o botão 
 msgid "When enabled, keep the Wi-Fi adapter in low-power scan mode during Standby to allow the receiver to be powered on by a remote network signal (Magic Packet)."
 msgstr ""
 
+msgid "When enabled, log files will be created. Log files contain detailed information documenting most of the system actions and functions. These logs can assist the developers to find and fix issues in the system."
+msgstr "Permite-lhe activar o registo de depuração. Eles contêm informações muito detalhadas sobre tudo o que o sistema faz."
+
 msgid "When enabled, map root to nobody (more secure). When disabled, full root access is available."
 msgstr ""
 
 msgid "When enabled, measure power consumption to detect when the rotor stops turning (when supported by the tuner)."
 msgstr "Quando activado, medir o consumo de energia para detectar quando o motor pára de girar (quando suportado pelo sintonizador)."
+
+msgid "When enabled, network information will be added to the debug log file."
+msgstr ""
 
 msgid "When enabled, network trashcans are probed for cleaning."
 msgstr ""
@@ -26700,13 +26673,25 @@ msgstr ""
 msgid "When enabled, obtain the IP address, subnet mask, gateway, and DNS settings automatically via DHCP."
 msgstr ""
 
+msgid "When enabled, opkg package manager output data will be added to the debug log file."
+msgstr ""
+
 msgid "When enabled, pressing '0' will zap you to the selected panic channel and delete your zap-history."
 msgstr ""
 
 msgid "When enabled, reformat subtitles to match the width of the screen."
 msgstr ""
 
+msgid "When enabled, remote control definition and mapping data will be added to the debug log file."
+msgstr ""
+
+msgid "When enabled, screen names and resolution data will be added to the debug log file."
+msgstr ""
+
 msgid "When enabled, seconds will be shown in time displays. The seconds display will be based on your selection but will be influenced by code and space requirements and the skin."
+msgstr ""
+
+msgid "When enabled, seek/time shift debugging data will be added to the debug log file."
 msgstr ""
 
 msgid "When enabled, services without EPG data will be hidden."
@@ -26718,10 +26703,16 @@ msgstr ""
 msgid "When enabled, show status or error messages."
 msgstr ""
 
+msgid "When enabled, show the Log Manager option in the Extensions screen."
+msgstr "Permite-lhe mostrar/ocultar o Log Manager nas extensões (botão AZUL)."
+
 msgid "When enabled, specify custom DNS settings for this adapter instead of using the global DNS settings."
 msgstr ""
 
 msgid "When enabled, stops time shift from being used if a recording is in progress. This is advisable for USB sticks or other slow media."
+msgstr ""
+
+msgid "When enabled, storage device information detected during system boot and hot plug events will be added to the debug log file."
 msgstr ""
 
 msgid "When enabled, subtitles for the hearing impaired can be used."
@@ -26738,6 +26729,9 @@ msgstr "Quando activado, as páginas de teletexto serão armazenadas em cache, p
 
 msgid "When enabled, teletext subtitles will be displayed at their original position."
 msgstr "Quando activado, as legendas de teletexto legendas serão exibidas na sua posição original."
+
+msgid "When enabled, text encoding information will be added to the debug log file."
+msgstr ""
 
 msgid "When enabled, the PiP can be closed by pressing the EXIT button."
 msgstr ""
@@ -26794,6 +26788,12 @@ msgid "When enabled, this setting has more weight than 'Preferred tuner'."
 msgstr ""
 
 msgid "When enabled, time shift starts automatically in background after the selected time."
+msgstr ""
+
+msgid "When enabled, timer debugging data will be added to the debug log file."
+msgstr ""
+
+msgid "When enabled, try to prevent restarts for recoverable software errors so as to maintain the availability of the receiver."
 msgstr ""
 
 msgid "When enabled, turn on the software descrambling of CSA-ALT services. Takes effect with the next channel switch."
@@ -26854,6 +26854,9 @@ msgid "When the receiver wakes from Standby, announce it as the active source so
 msgstr ""
 
 msgid "When the red box is correctly visible press the GREEN button to save the settings and exit."
+msgstr ""
+
+msgid "When the sum of the log file sizes exceeds the selected quota the oldest log files will be deleted until the quota limit is restored."
 msgstr ""
 
 msgid "When tuned to a service, the system normally scans the transponder for changes and saves them. Enable only if you know what you're doing."
@@ -28115,6 +28118,9 @@ msgstr "sim (mantenha os feeds)"
 
 msgid "®"
 msgstr ""
+
+#~ msgid "Amlogic"
+#~ msgstr "Amlogic"
 
 #~ msgid "Reset playback position"
 #~ msgstr "Reiniciar a posição da reprodução"
