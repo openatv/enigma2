@@ -316,7 +316,7 @@ struct CornerData {
 		else if (height > width)
 			h_bottomRightCornerRadius += (height - width);
 
-		isCircle = ((edges == 15) && (width == height) && (cornerRadius == width / 2));
+		isCircle = ((edges == 15) && (width == height) && (cornerRadius * 2 == width));
 		caclCornerAlpha();
 	}
 
