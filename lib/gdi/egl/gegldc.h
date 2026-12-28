@@ -148,6 +148,10 @@ private:
 	// presentedUs: frame start until the present returned.
 	unsigned long long eventFrameDeadline(unsigned long long started, unsigned int drawUs, unsigned int presentedUs);
 	void presentEventUpdate();
+	void executeFlush(const gOpcode* opcode, unsigned long long drawStartUs, bool liveWindowAnimation);
+	void presentLiveWindowUpdate();
+	void presentFlush();
+	void foldSelectionRepaint();
 	gSelectionGesture m_selection;
 	bool selectionDamageAllowed() const;
 	bool selectionDamageGesture() const;
@@ -175,6 +179,17 @@ private:
 	GLuint m_scene_framebuffer;
 	// Context state. Temporary offscreen operations restore the binding and viewport.
 	GLuint m_bound_framebuffer = 0;
+	// Size of the snapshot texture drawToTexture() renders into; empty for the screen.
+	eSize m_texture_target;
+	gUnmanagedSurface* m_texture_target_surface = nullptr;
+	// Keeps the surface, and so its framebuffer, alive while it is bound.
+	ePtr<gPixmap> m_texture_target_image;
+	GLuint m_texture_target_previous_framebuffer = 0;
+	GLint m_texture_target_previous_viewport[4] = {};
+	void beginTextureTarget(gPixmap* image);
+	void endTextureTarget();
+	void dropTextureTarget();
+	eRect drawBounds() const { return m_texture_target.isEmpty() ? eRect(0, 0, m_width, m_height) : eRect(ePoint(), m_texture_target); }
 	bool m_scene_viewport_set = false;
 #ifdef GEGLDC_CHECK_STATE
 	// Compares the tracked state above with GL, warns once and resyncs.
@@ -435,6 +450,8 @@ private:
 	void logAndResetFrameStats();
 
 	bool isHardwareAccelerated() const override { return true; }
+	// Not from m_pixmap: the render thread swaps it while drawing a snapshot.
+	eSize size() override { return eSize(m_width, m_height); }
 	bool supportsShowHideAnimations() const override { return true; }
 	bool supportsContentAnimations() const override { return true; }
 	bool supportsListboxAnimations() const override;
@@ -457,6 +474,15 @@ public:
 	virtual void setResolution(int xres, int yres, int bpp = 32) override;
 	virtual void refresh() override;
 	virtual void exec(const gOpcode* opcode);
+	void drawOpcode(const gOpcode* opcode);
+	ePtr<gDC> createSnapshotDC(const eSize& size, ePtr<gPixmap>& image) override;
+	enum class TextureDraw {
+		drawn,
+		lost,
+		unavailable
+	};
+	// Draws one opcode of dc into its pixmap's GPU texture.
+	TextureDraw drawToTexture(gDC& dc, const gOpcode* opcode);
 	int islocked() const override;
 	// gRC also wakes the render thread for a pending OSD mapping.
 	unsigned long long animationFrameDeadlineUs() const override {

@@ -515,6 +515,9 @@ void eWidgetDesktop::makeCompatiblePixmap(gPixmap &pm)
 		eWarning("[eWidgetDesktop] no DC to make pixmap compatible with!");
 		return;
 	}
+	// True-color, and the render thread swaps this DC's pixmap for snapshots.
+	if (m_screen.m_dc->isHardwareAccelerated())
+		return;
 
 	ePtr<gPixmap> target_pixmap;
 	m_screen.m_dc->getPixmap(target_pixmap);
@@ -586,9 +589,11 @@ void eWidgetDesktop::createBufferForWidget(eWidget *widget, int layer, const eRe
 		/* TODO: configurable bit depth. */
 
 		/* Clone the screen palette when it has one. GLES screen pixmaps are
-		 * true-color surfaces and therefore do not carry a CLUT. */
+		 * true-color surfaces and therefore do not carry a CLUT, and the
+		 * render thread swaps their DC's pixmap for snapshots. */
 	ePtr<gPixmap> pm = new gPixmap(comp->m_screen_size, 32, 1), pm_screen;
-	m_screen.m_dc->getPixmap(pm_screen);
+	if (!m_screen.m_dc->isHardwareAccelerated())
+		m_screen.m_dc->getPixmap(pm_screen);
 	if (pm_screen && pm_screen->surface && pm_screen->surface->clut.data && pm_screen->surface->clut.colors > 0)
 	{
 		const int colors = std::min(pm_screen->surface->clut.colors, 256);
@@ -708,4 +713,11 @@ eRect eWidgetDesktop::bounds() const
 			size.width() - m_margins.left() - m_margins.right(), // width
 			size.height() - m_margins.top() - m_margins.bottom() // height
 		);
+}
+
+ePtr<gDC> eWidgetDesktop::createSnapshotDC(const eSize& size, ePtr<gPixmap>& image) const {
+	if (m_screen.m_dc)
+		return m_screen.m_dc->createSnapshotDC(size, image);
+	image = new gPixmap(size, 32, gPixmap::accelAlways);
+	return new gDC(image);
 }

@@ -45,10 +45,16 @@ unsigned long long eWidget::contentAnimationBytes()
 
 ePtr<gPixmap> eWidget::captureAnimationContent()
 {
-	ePtr<gPixmap> image = new gPixmap(size(), 32, gPixmap::accelAlways);
-	if (!image->surface || !image->surface->data) return nullptr;
+	const eWidget* root = this;
+	while (root && !root->m_desktop)
+		root = root->m_parent;
+	if (!root)
+		return nullptr;
+	ePtr<gPixmap> image;
+	ePtr<gDC> dc = root->m_desktop->createSnapshotDC(size(), image);
+	if (!dc || !image || !image->surface || !image->surface->data)
+		return nullptr;
 	image->surface->transparent = true;
-	ePtr<gDC> dc = new gDC(image);
 	gPainter painter(dc);
 	gRegion clip(eRect(ePoint(), size()));
 	painter.resetClip(clip);
@@ -123,7 +129,7 @@ void eWidget::endContentChange()
 	setTransparent(1); // Repaint the parent beneath partially visible content.
 	const int duration = contentDuration > 0 ? contentDuration : contentAnimationDuration;
 	contentTicker.start(duration, gAnimationEasingLinear, [this](float t, float) {
-		if (!isVisible() || t >= 1.0f)
+		if (!isVisible() || t >= 1.0f || contentTransition->failed)
 			cancelContentTransition();
 		invalidate();
 	});

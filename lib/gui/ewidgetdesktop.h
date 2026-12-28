@@ -76,6 +76,7 @@ public:
 	eSize size() const { return m_screen.m_screen_size; }
 	bool supportsShowHideAnimations() const;
 	bool supportsContentAnimations() const { return m_screen.m_dc && m_screen.m_dc->supportsContentAnimations(); }
+	ePtr<gDC> createSnapshotDC(const eSize& size, ePtr<gPixmap>& image) const;
 	void sendShow(ePoint point, eSize size, int animation = -1, int durationMs = 0);
 	void sendHide(ePoint point, eSize size, int animation = -1, int durationMs = 0);
 #ifndef SWIG

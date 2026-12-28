@@ -281,27 +281,26 @@ before the atlas is reset. A full atlas is reset completely. Dirty atlas rects
 are uploaded with `glTexSubImage2D` before drawing: GLES3 uploads only the
 dirty rect (`GL_UNPACK_ROW_LENGTH`), GLES2 the full rows.
 
-Atlas uploads, text VBO allocation/updates and text draw calls check GL
-errors. A failed atlas sub-upload keeps the CPU glyphs and UVs and attempts
-one complete texture rebuild. Dirty state is cleared only after a successful
-upload, so a failed rebuild is retried on a later text batch. Retired textures
-are deleted before replacement allocation to reduce the peak during growth.
-If full atlas allocation still fails, the next glyph starts with a smaller
-atlas (2048 -> 1024 -> 512). This happens only after finishing/discarding the
-old batch and before looking up new UVs. The lower growth limit persists for
-the session, so new glyphs reuse the smaller atlas instead of repeatedly
-attempting the failed size. Text from the failed batch needs a repaint;
-subsequent batches can render as soon as the smaller allocation succeeds.
-A failed text VBO allocation/update attempts one rebuild with an exact-sized
-buffer; its capacity is recorded only after successful allocation.
+Atlas uploads and text draw calls check GL errors. A failed atlas sub-upload
+keeps the CPU glyphs and UVs and attempts one complete texture rebuild. Dirty
+state is cleared only after a successful upload, so a failed rebuild is retried
+on a later text batch. Retired textures are deleted before replacement
+allocation to reduce the peak during growth. If full atlas allocation still
+fails, the next glyph starts with a smaller atlas (2048 -> 1024 -> 512). This
+happens only after finishing/discarding the old batch and before looking up new
+UVs. The lower growth limit persists for the session, so new glyphs reuse the
+smaller atlas instead of repeatedly attempting the failed size. Text from the
+failed batch needs a repaint; subsequent batches can render as soon as the
+smaller allocation succeeds.
+Text vertices are drawn from client memory; there is no text VBO.
 
 `[gEGLDC] text render failure` includes the operation, atlas size, texture,
 dirty state, batch size, OSD size, framebuffer and viewport.
-`[gEGLDC] GL error stage=...` covers all GL error checks, including
-shader/VBO/draw failures: every error is counted, and the main loop logs one
-line per stage and error code once a second. Text render failure and recovery
-logs are limited to the first eight and every 64th. Successful new atlas uploads are logged at
-debug level with size and texture ID, including growth to 2048x2048.
+`[gEGLDC] GL error stage=...` covers all GL error checks, including shader and
+draw failures: every error is counted, and the main loop logs one line per
+stage and error code once a second. Text render failure and recovery logs are
+limited to the first eight and every 64th. Successful new atlas uploads are
+logged at debug level with size and texture ID, including growth to 2048x2048.
 These checks detect GL-reported failures, not a driver silently returning
 incorrect pixels. A repeat on a receiver still requires HDMI inspection and
 a debug log from the same run; desktop GLES tests do not validate its driver.

@@ -38,6 +38,7 @@ public:
 	void bind();
 
 	void setResolution(float width, float height);
+	void setFramebufferResolution(float width, float height);
 	void drawRect(float x, float y, float width, float height, float r, float g, float b, float a);
 	void drawRectBatch(const float* vertices, size_t vertex_count, float r, float g, float b, float a);
 	void drawColoredRectBatch(const float* vertices, size_t vertex_count);

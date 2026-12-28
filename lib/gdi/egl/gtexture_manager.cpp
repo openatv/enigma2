@@ -1096,7 +1096,8 @@ void gTextureManager::prepareSurface(gUnmanagedSurface* surface)
 {
 	if (!surface || surface->gl_context_generation == m_context_generation)
 		return;
-	if (surface->nativeGPUAccessPending)
+	// Memory the GPU only read is intact and can be imported again.
+	if (surface->nativeGPUAccessPending && !surface->cpu_content_valid)
 		surface->nativeAccessFailed = true; // Completion cannot be certified after context loss.
 	surface->gl_texture_id = 0;
 	surface->gl_framebuffer_id = 0;
@@ -1213,6 +1214,47 @@ bool gTextureManager::ensureFramebuffer(gUnmanagedSurface* surface, bool preserv
 	// error afterwards. A CPU fallback must first wait for that partial draw.
 	surface->nativeGPUAccessPending = true;
 	surface->cpu_content_valid = false;
+	return true;
+}
+
+bool gTextureManager::ensureRenderTexture(gUnmanagedSurface* surface) {
+	if (!surface || surface->bpp != 32 || surface->x <= 0 || surface->y <= 0)
+		return false;
+	prepareSurface(surface);
+	if (surface->nativeImported || surface->gl_native_shared)
+		return false;
+	if (surface->gl_texture_id && surface->gl_framebuffer_id)
+		return true;
+	queueForDeletion(surface->gl_texture_id);
+	surface->gl_texture_id = 0;
+
+	GLint previousTexture = 0, previousFramebuffer = 0;
+	glGetIntegerv(GL_TEXTURE_BINDING_2D, &previousTexture);
+	glGetIntegerv(GL_FRAMEBUFFER_BINDING, &previousFramebuffer);
+	GLuint texture = 0, framebuffer = 0;
+	gles::takeErrors("before render texture");
+	glGenTextures(1, &texture);
+	glBindTexture(GL_TEXTURE_2D, texture);
+	glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_LINEAR);
+	glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_LINEAR);
+	glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_S, GL_CLAMP_TO_EDGE);
+	glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_T, GL_CLAMP_TO_EDGE);
+	glTexImage2D(GL_TEXTURE_2D, 0, GL_RGBA, surface->x, surface->y, 0, GL_RGBA, GL_UNSIGNED_BYTE, nullptr);
+	m_textureFilters[texture % m_textureFilters.size()] = {texture, GL_LINEAR};
+	glGenFramebuffers(1, &framebuffer);
+	glBindFramebuffer(GL_FRAMEBUFFER, framebuffer);
+	glFramebufferTexture2D(GL_FRAMEBUFFER, GL_COLOR_ATTACHMENT0, GL_TEXTURE_2D, texture, 0);
+	const bool complete = glCheckFramebufferStatus(GL_FRAMEBUFFER) == GL_FRAMEBUFFER_COMPLETE;
+	glBindFramebuffer(GL_FRAMEBUFFER, previousFramebuffer);
+	glBindTexture(GL_TEXTURE_2D, previousTexture);
+	if (gles::takeErrors("render texture") != GL_NO_ERROR || !complete) {
+		glDeleteFramebuffers(1, &framebuffer);
+		glDeleteTextures(1, &texture);
+		return false;
+	}
+	surface->gl_texture_id = texture;
+	surface->gl_framebuffer_id = framebuffer;
+	surface->gl_content_valid = false;
 	return true;
 }
 
