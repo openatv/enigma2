@@ -1391,6 +1391,12 @@ class AttributeParser:
 		self.valueFont(value)
 		attribDeprecationWarning("secondfont", "valueFont")
 
+	def sectionFont(self, value):
+		self.guiObject.setSectionFont(parseFont(value, self.scaleTuple))
+
+	def sectionForegroundColor(self, value):
+		self.guiObject.setSectionColor(parseColor(value, 0x00000000))
+
 	def seek_pointer(self, value):  # This legacy definition uses an inconsistent name, use 'seekPointer' instead!
 		self.seekPointer(value)
 		# attribDeprecationWarning("seek_pointer", "seekPointer")
@@ -1744,6 +1750,8 @@ def loadSingleSkinData(desktop, screenID, domSkin, pathSkin, scope=SCOPE_GUISKIN
 				style.setValueFont(parseFont(configList.attrib.get("valueFont", "Regular;18"), ((1, 1), (1, 1))))
 			if "headerFont" in configList.attrib:
 				style.setHeaderFont(parseFont(configList.attrib.get("headerFont", "Regular;20"), ((1, 1), (1, 1))))
+			if "sectionFont" in configList.attrib:
+				style.setSectionFont(parseFont(configList.attrib.get("sectionFont", "Regular;20"), ((1, 1), (1, 1))))
 			if "entryFontScale" in configList.attrib:
 				value = configList.attrib.get("entryFontScale")
 				if value:

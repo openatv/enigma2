@@ -2,7 +2,7 @@ from gettext import dgettext
 from os.path import getmtime, join as pathjoin
 from xml.etree.ElementTree import fromstring
 
-from Components.config import ConfigBoolean, ConfigNothing, ConfigSelection, config
+from Components.config import ConfigBoolean, ConfigNothing, ConfigSection, ConfigSelection, config
 from Components.ConfigList import ConfigListScreen
 from Components.Label import Label
 from Components.SystemInfo import BoxInfo, getBoxDisplayName
@@ -178,7 +178,7 @@ class Setup(ConfigListScreen, Screen, ProtectedScreen):
 
 	def formatItemDescription(self, item, itemDescription, data=None):
 		itemDescription = self.formatItemText(itemDescription, data)
-		if config.usage.setupShowDefault.value:
+		if config.usage.setupShowDefault.value and not isinstance(item, ConfigSection):
 			spacer = "\n" if config.usage.setupShowDefault.value == "newline" else "  "
 			itemDefault = item.toDisplayString(item.default)
 			# TRANSLATORS: The second %s is a spacer.
@@ -261,6 +261,11 @@ class Setup(ConfigListScreen, Screen, ProtectedScreen):
 			return 0
 		if item in self["config"].list:  # If the item is in the config list position to that item.
 			return self["config"].list.index(item)
+		if len(item) > 1 and isinstance(item[1], ConfigSection):  # A section can be created again, its name is unique.
+			for pos, data in enumerate(self["config"].list):
+				if len(data) > 1 and isinstance(data[1], ConfigSection) and data[1].name == item[1].name:
+					return pos
+			return 0
 		for pos, data in enumerate(self["config"].list):
 			if data[0] == item[0] and data[1] == item[1]:  # If the label and config class match then position to that item.
 				return pos

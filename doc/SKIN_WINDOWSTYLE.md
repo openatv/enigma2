@@ -274,6 +274,7 @@ Controls the font and indentation for config list screens (setup screens).
     entryFont="Regular;22"
     valueFont="Regular;20"
     headerFont="Regular;22"
+    sectionFont="Regular;24"
     entryLeftOffset="15"
     headerLeftOffset="5"
     indentSize="20"
@@ -285,6 +286,7 @@ Controls the font and indentation for config list screens (setup screens).
 | `entryFont`        | `Regular;20` | Font for config entry labels                             |
 | `valueFont`        | `Regular;18` | Font for config entry values (right side)                |
 | `headerFont`       | `Regular;20` | Font for section header separators                       |
+| `sectionFont`      | `entryFont`  | Font for sections that can be opened and closed          |
 | `entryLeftOffset`  | `15`         | Left indent for entry rows in pixels                     |
 | `headerLeftOffset` | `15`         | Left indent for header rows in pixels                    |
 | `indentSize`       | `20`         | Additional indent per nesting level in pixels            |

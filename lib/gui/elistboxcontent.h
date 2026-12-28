@@ -101,6 +101,7 @@ public:
 	int getHeaderLeftOffset();
 	int getIndentSize();
 	int currentCursorSelectable() override;
+	void setSections(bool sections) { m_sections = sections; }
 	void setSlider(int height, int space)
 	{
 		m_slider_height = height;
@@ -109,6 +110,7 @@ public:
 	eSize calculateEntryTextSize(const std::string &string, bool headerFont = true);
 
 private:
+	bool m_sections = false;  // the list has "section" entries, all labels leave space for their sign
 	int m_seperation = 0;   // pixel separation between label and value
 	int m_slider_height = 10; // height of the filled slider bar in pixels
 	int m_slider_space = 2;   // spacing between slider bar and its frame in pixels

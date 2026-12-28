@@ -89,6 +89,7 @@ struct eListboxStyleSetted
 	bool background_color_rows : 1;
 	bool separator_color : 1;
 	bool header_color : 1;
+	bool section_color : 1;
 	bool wrap : 1;
 	bool shrink : 1;
 };
@@ -96,7 +97,7 @@ struct eListboxStyleSetted
 struct eListboxStyle
 {
 	ePtr<gPixmap> m_background, m_selection, m_overlay;
-	gRGB m_background_color, m_background_color_selected, m_background_color_rows, m_foreground_color, m_foreground_color_selected, m_border_color, m_scollbarborder_color, m_scrollbarforeground_color, m_scrollbarbackground_color, m_spacing_color, m_separator_color, m_header_color;
+	gRGB m_background_color, m_background_color_selected, m_background_color_rows, m_foreground_color, m_foreground_color_selected, m_border_color, m_scollbarborder_color, m_scrollbarforeground_color, m_scrollbarbackground_color, m_spacing_color, m_separator_color, m_header_color, m_section_color;
 	int m_max_columns;
 	int m_max_rows;
 	float m_selection_zoom;
@@ -127,7 +128,7 @@ struct eListboxStyle
 	};
 	int m_valign, m_halign, m_border_size, m_scrollbarborder_width;
 	int m_wrap = 0;
-	ePtr<gFont> m_font, m_font_zoomed, m_valuefont, m_headerfont;
+	ePtr<gFont> m_font, m_font_zoomed, m_valuefont, m_headerfont, m_sectionfont;
 	int m_fontScaleType = 0;
 	int m_fontScaleSize = 0;
 	eRect m_text_padding;
@@ -337,6 +338,7 @@ public:
 	void setEntryFont(gFont *font) { m_style.m_font = font; }
 	void setValueFont(gFont *font) { m_style.m_valuefont = font; }
 	void setHeaderFont(gFont *font) { m_style.m_headerfont = font; }
+	void setSectionFont(gFont *font) { m_style.m_sectionfont = font; }
 	void setFontScale(int scaleType, int size) { m_style.m_fontScaleType = scaleType; m_style.m_fontScaleSize = size; }
 
 	void setVAlign(int align) { m_style.m_valign = align; }
@@ -392,6 +394,11 @@ public:
 	void setHeaderColor(const gRGB &col) { 
 		m_style.m_header_color = col;
 		m_style.is_set.header_color = true;
+	}
+
+	void setSectionColor(const gRGB &col) {
+		m_style.m_section_color = col;
+		m_style.is_set.section_color = true;
 	}
 
 	void setOverlay(ePtr<gPixmap> &pm)

@@ -515,6 +515,15 @@ Defines scrolling behaviour for text widgets (for long label text that needs to 
 **(Deprecated - use valueFont)**
 - Values: Same as valueFont
 
+#### sectionFont=
+Font for sections that can be opened and closed (`ConfigSection` in config lists), without it the font of the entries is used
+- Values: `fontname;size`
+- Example: `Regular;24`
+
+#### sectionForegroundColor=
+Text color for sections, a selected section keeps the selection color
+- Values: `#AARRGGBB` or named color
+
 #### seek_pointer=
 **(Deprecated - use seekPointer)**
 - Values: Same as seekPointer

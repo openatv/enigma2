@@ -38,7 +38,8 @@ public:
 		fontListbox,
 		fontEntry,
 		fontValue,
-		fontHeader
+		fontHeader,
+		fontSection
 	};
 };
 

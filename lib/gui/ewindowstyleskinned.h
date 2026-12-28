@@ -99,6 +99,7 @@ public:
 	void setEntryFont(gFont *fnt);
 	void setValueFont(gFont *fnt);
 	void setHeaderFont(gFont *fnt);
+	void setSectionFont(gFont *fnt);
 	void setValue(int what, int value);
 	int getValue(int what);
 
@@ -119,7 +120,7 @@ private:
 	gRGB m_color[colMax];
 
 	eSize m_title_offset;
-	ePtr<gFont> m_fnt, m_labelfnt, m_listboxfnt, m_entryfnt, m_valuefnt, m_headerfnt;
+	ePtr<gFont> m_fnt, m_labelfnt, m_listboxfnt, m_entryfnt, m_valuefnt, m_headerfnt, m_sectionfnt;
 
 	int m_values[valueMax] = {15, 15};
 

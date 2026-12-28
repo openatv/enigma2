@@ -298,6 +298,9 @@ RESULT eWindowStyleSkinned::getFont(int what, ePtr<gFont> &fnt)
 	case fontHeader:
 		fnt = m_headerfnt ? m_headerfnt : m_entryfnt;
 		break;
+	case fontSection:
+		fnt = m_sectionfnt; // without this font the list uses its font for entries
+		break;
 	case fontButton:
 		fnt = new gFont("Regular", 20);
 		break;
@@ -456,4 +459,9 @@ void eWindowStyleSkinned::setValueFont(gFont *fnt)
 void eWindowStyleSkinned::setHeaderFont(gFont *fnt)
 {
 	m_headerfnt = fnt;
+}
+
+void eWindowStyleSkinned::setSectionFont(gFont *fnt)
+{
+	m_sectionfnt = fnt;
 }

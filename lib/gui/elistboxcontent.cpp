@@ -945,9 +945,13 @@ void eListboxPythonConfigContent::paint(gPainter &painter, eWindowStyle &style, 
 
 	if (!fnt)
 		style.getFont(eWindowStyle::fontEntry, fnt);
+	if (!fnt) // eWindowStyleSimple has no fonts for lists
+		fnt = new gFont("Regular", 20);
 
 	if (!fnt2)
 		style.getFont(eWindowStyle::fontValue, fnt2);
+	if (!fnt2)
+		fnt2 = fnt;
 
 	uint8_t orientation = (m_listbox) ? m_listbox->getOrientation() : 1;
 
@@ -1069,6 +1073,17 @@ void eListboxPythonConfigContent::paint(gPainter &painter, eWindowStyle &style, 
 
 			ePtr<gFont> fnt3;
 			int leftOffset = style.getValue(eWindowStyleSkinned::valueEntryLeftOffset);
+			int labelOffset = leftOffset;
+			const char *sign = nullptr; // sign of a "section" entry, drawn in front of the label
+			ePtr<gFont> sectionFnt;
+			if (local_style)
+				sectionFnt = local_style->m_sectionfont;
+			if (!sectionFnt)
+				style.getFont(eWindowStyle::fontSection, sectionFnt);
+			if (!sectionFnt)
+				sectionFnt = fnt;
+			const int signWidth = sectionFnt->pointSize * 2 / 3;
+			const int signSpace = signWidth + sectionFnt->pointSize / 6;
 
 			if (value)
 			{
@@ -1088,6 +1103,25 @@ void eListboxPythonConfigContent::paint(gPainter &painter, eWindowStyle &style, 
 				}
 
 				/* the PyInt was stolen. */
+
+				/* The labels of all entries start at the same position. If the skin has not enough space for the sign, all of them are moved. */
+				if (m_sections && labelOffset < signSpace)
+					labelOffset = signSpace;
+
+				if (value && PyTuple_Check(value) && PyTuple_Size(value) >= 3)
+				{
+					ePyObject sectionType = PyTuple_GET_ITEM(value, 0);
+					const char *sectionAtype = (sectionType && PyUnicode_Check(sectionType)) ? PyUnicode_AsUTF8(sectionType) : nullptr;
+					if (sectionAtype && !strcmp(sectionAtype, "section"))
+					{
+						ePyObject psign = PyTuple_GET_ITEM(value, 2);
+						sign = (psign && PyUnicode_Check(psign)) ? PyUnicode_AsUTF8(psign) : nullptr;
+						fnt = sectionFnt;
+						/* a selected section keeps the selection color */
+						if (local_style && local_style->is_set.section_color && !selected)
+							painter.setForegroundColor(local_style->m_section_color);
+					}
+				}
 				painter.setFont(fnt);
 			}
 			else
@@ -1098,8 +1132,11 @@ void eListboxPythonConfigContent::paint(gPainter &painter, eWindowStyle &style, 
 
 				if (!fnt3)
 					style.getFont(eWindowStyle::fontHeader, fnt3);
+				if (!fnt3)
+					fnt3 = fnt;
 
 				leftOffset = style.getValue(eWindowStyleSkinned::valueHeaderLeftOffset);
+				labelOffset = leftOffset;
 				painter.setFont(fnt3);
 
 				if (local_style && local_style->is_set.header_color)
@@ -1145,7 +1182,7 @@ void eListboxPythonConfigContent::paint(gPainter &painter, eWindowStyle &style, 
 			{
 				ePyObject preType = PyTuple_GET_ITEM(value, 0);
 				const char *preAtype = (preType && PyUnicode_Check(preType)) ? PyUnicode_AsUTF8(preType) : nullptr;
-				if (preAtype && (!strcmp(preAtype, "text") || !strcmp(preAtype, "mtext")))
+				if (preAtype && (!strcmp(preAtype, "text") || !strcmp(preAtype, "mtext") || !strcmp(preAtype, "section")))
 				{
 					ePyObject preVal = PyTuple_GET_ITEM(value, 1);
 					const char *valStr = (preVal && PyUnicode_Check(preVal)) ? PyUnicode_AsUTF8(preVal) : "";
@@ -1160,10 +1197,13 @@ void eListboxPythonConfigContent::paint(gPainter &painter, eWindowStyle &style, 
 			}
 
 			/* Label area: left side of item, capped to leave room for value. */
-			int labelMaxWidth = m_itemsize.width() - leftOffset - indent - valueAreaWidth;
+			int labelMaxWidth = m_itemsize.width() - labelOffset - indent - valueAreaWidth;
 			if (labelMaxWidth < 0) labelMaxWidth = 0;
-			eRect labelrect(ePoint(offset.x() + leftOffset + indent, offset.y()),
+			eRect labelrect(ePoint(offset.x() + labelOffset + indent, offset.y()),
 			                eSize(labelMaxWidth > 0 ? labelMaxWidth : m_itemsize.width(), m_itemsize.height()));
+
+			if (sign)
+				painter.renderText(eRect(ePoint(labelrect.x() - signSpace, offset.y()), eSize(signWidth, m_itemsize.height())), sign, alphablendflag | gPainter::RT_HALIGN_CENTER | gPainter::RT_VALIGN_CENTER, border_color, border_size);
 
 			/* Render label — scroll it when selected and it doesn't fit. */
 			int labelflags = alphablendflag | gPainter::RT_HALIGN_LEFT | gPainter::RT_VALIGN_CENTER;
@@ -1216,7 +1256,7 @@ void eListboxPythonConfigContent::paint(gPainter &painter, eWindowStyle &style, 
 
 				if (atype)
 				{
-					if (!strcmp(atype, "text") || !strcmp(atype, "mtext"))
+					if (!strcmp(atype, "text") || !strcmp(atype, "mtext") || !strcmp(atype, "section"))
 					{
 						ePyObject pvalue = PyTuple_GET_ITEM(value, 1);
 						const char *text = (pvalue && PyUnicode_Check(pvalue)) ? PyUnicode_AsUTF8(pvalue) : "<not-a-string>";

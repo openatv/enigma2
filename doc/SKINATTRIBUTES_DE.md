@@ -514,6 +514,15 @@ Legt das Scroll-Verhalten für Text-Widgets fest (für langen Text der gescrollt
 **(Veraltet - nutze valueFont)**
 - Werte: Wie bei valueFont
 
+#### sectionFont=
+Schriftart für Bereiche, die man auf- und zuklappen kann (`ConfigSection` in Einstellungslisten), ohne Angabe gilt die Schrift der Einträge
+- Werte: `Schriftname;Größe`
+- Beispiel: `Regular;24`
+
+#### sectionForegroundColor=
+Textfarbe für Bereiche, ein ausgewählter Bereich behält die Auswahlfarbe
+- Werte: `#AARRGGBB` oder Farbname
+
 #### seek_pointer=
 **(Veraltet - nutze seekPointer)**
 - Werte: Wie bei seekPointer
