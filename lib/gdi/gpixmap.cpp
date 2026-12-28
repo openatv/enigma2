@@ -969,6 +969,8 @@ static void convert_palette(uint32_t *pal, const gPalette &clut)
 #define FIX 0x10000
 
 void gPixmap::drawRectangleNew(const gRegion& region, const eRect& area, const gRGB& borderColor, int borderWidth, int radius, uint8_t edges, const gRGB& fillColor) {
+	radius = MIN(radius, MIN(area.width(), area.height()) / 2);
+
 	if (!prepare_cpu_write(surface))
 		return;
 
