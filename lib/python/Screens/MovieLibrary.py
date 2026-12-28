@@ -7,6 +7,7 @@ from enigma import eServiceReference, eTimer
 
 from Components.ActionMap import HelpableActionMap
 from Components.config import config
+from Components.International import alphabeticSortKey
 from Components.MovieLibrary import MovieLibraryClient, MovieVirtualFolders, movieLibrary
 from Components.MovieList import MovieList, MovieListServiceInfo
 from Components.MovieListSettings import movieListSettings
@@ -89,9 +90,14 @@ class MovieFolderView:
 		parents = [x for x in remaining if x[1] is None]
 		remaining = [x for x in remaining if x[1] is not None]
 		sortType = self.screen.list.sort_type
-		reverse = sortType in (MovieList.SORT_RECORDED, MovieList.SORT_ALPHANUMERIC_REVERSE, MovieList.SORT_ALPHANUMERIC_FLAT_REVERSE)
+		reverse = sortType in (MovieList.SORT_RECORDED, MovieList.SORT_ALPHANUMERIC_REVERSE, MovieList.SORT_ALPHANUMERIC_FLAT_REVERSE, MovieList.SORT_ALPHAREV_DATE_NEWEST_FIRST)
 		dateSort = sortType in (MovieList.SORT_RECORDED, MovieList.SORT_RECORDED_REVERSE)
-		key = (lambda row: row[2]) if dateSort else (lambda row: row[1].getName(row[0]).casefold())
+
+		def nameKey(row):  # Real folders stay apart from the other names as before: their name is a path, and the collation of a locale ignores the "/".
+			realFolder = row[0].flags & eServiceReference.mustDescent and row[0].getPath().startswith("/")
+			return not realFolder, alphabeticSortKey(row[1].getName(row[0]))
+
+		key = (lambda row: row[2]) if dateSort else nameKey
 		if config.movielist.groupFoldersFirst.value:
 			self.rootRows = parents + sorted(virtualRows, key=key, reverse=reverse) + remaining
 		else:

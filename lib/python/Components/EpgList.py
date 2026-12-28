@@ -8,6 +8,7 @@ from ServiceReference import ServiceReference
 from skin import getSkinFactor, parameters as skinparameter, parseColor, parseFont
 from Components.config import config
 from Components.GUIComponent import GUIComponent
+from Components.International import alphabeticSortKey
 from Components.MultiContent import MultiContentEntryPixmapAlphaBlend, MultiContentEntryPixmapAlphaTest, MultiContentEntryText
 from Components.Renderer.Picon import getChannelSelectionPiconName
 from Tools.Alternatives import CompareWithAlternatives
@@ -1840,7 +1841,7 @@ class EPGListSingle(EPGListBase):
 		if self.list:
 			event_id = self.getSelectedEventId()
 			if sort_type == 1:
-				self.list.sort(key=lambda x: (x[4] and x[4].lower(), x[2]))
+				self.list.sort(key=lambda x: (alphabeticSortKey(x[4]), x[2]))
 			else:
 				self.list.sort(key=lambda x: x[2])
 			self.l.invalidate()
