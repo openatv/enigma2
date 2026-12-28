@@ -180,12 +180,14 @@ class LocationBox(Screen, NumericalTextInput):
 	def layoutFinished(self):
 		self["filelist"].enableAutoNavigation(False)  # Override listbox navigation.
 		self["bookmarklist"].enableAutoNavigation(False)  # Override listbox navigation.
-		if self.bookmarksList:
+		directory = self["filelist"].getCurrentDirectory()
+		if directory in self.bookmarksList:
 			self.switchToBookmarkList()
-			directory = self["filelist"].getCurrentDirectory()
-			if directory in self.bookmarksList:
-				self["bookmarklist"].setCurrentIndex(self.bookmarksList.index(directory))
-		else:
+			self["bookmarklist"].setCurrentIndex(self.bookmarksList.index(directory))
+		elif self.bookmarksList and not (directory and isdir(directory)):
+			self.switchToBookmarkList()
+		else:  # Without another choice the current directory is the result, not a bookmark or the list of storage devices.
+			self.selectPath(directory)
 			self.switchToFileList()
 		self.updateState()
 		self.showHideRename()
