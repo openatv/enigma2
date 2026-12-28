@@ -2209,6 +2209,12 @@ class SecondInfoBar(Screen):
 			else:
 				self["key_green"].setText(_("Add Timer"))
 			self.setEvent(self.event)
+		else:  # Without an event nothing of the last service may stay.
+			self.cbFunc = None
+			self.event = None
+			self.currentService = None
+			self.isRecording = False
+			self["key_green"].setText("")
 
 	def getNowNext(self):
 		epglist = []
