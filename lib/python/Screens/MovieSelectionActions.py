@@ -1,5 +1,6 @@
 from functools import partial
 from os.path import basename, dirname, getmtime, isfile, join, normpath, splitext
+from random import shuffle
 from re import sub
 from time import monotonic, time
 from twisted.internet import reactor
@@ -310,6 +311,7 @@ class MovieSelectionActions:
 			(_("Play queue"), queued and self.queuePlay, False),
 			(_("Load M3U playlist"), partial(self.queueFile, False), False),
 			(_("Save queue as M3U playlist"), queued and partial(self.queueFile, True), False),
+			(_("Play all in random order"), physical and self.playShuffled, False),
 			(_("Clear play queue"), queued and self.queueClear, True)
 		])
 		if trashFolder:  # Kept below the first entry, so it never gets the initial focus.
@@ -464,6 +466,15 @@ class MovieSelectionActions:
 			else:
 				self.clearMarks()
 				self.playServices(services)
+
+	def playShuffled(self):
+		# DVD images need the DVD player and cannot be part of a playlist.
+		services = [x[0] for x in self.screen.list.list if self.isMediaItem(x) and splitext(x[0].getPath())[1].lower() not in DVD_EXTENSIONS]
+		if services:
+			shuffle(services)
+			self.playServices(services)
+		else:
+			self.screen.session.open(MessageBox, _("There are no movies to play in this list."), type=MessageBox.TYPE_INFO)
 
 	def playServices(self, services, index=0):
 		# Library playback goes through the library view, so STOP returns to the same page.
