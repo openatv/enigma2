@@ -149,6 +149,10 @@ class PliExtraInfo(Converter, Poll):
 		"CryptoPowerVU": ("0xe00", "0xeff", "P")
 	}
 
+	VIDEO_TYPES = ("All", "ResolutionString", "ServiceInfo", "VideoCodec")  # The types that show something of the picture.
+	VIDEO_EVENTS = (iPlayableService.evVideoSizeChanged, iPlayableService.evVideoFramerateChanged, iPlayableService.evVideoProgressiveChanged, iPlayableService.evVideoGammaChanged)
+	UNUSED_EVENTS = (iPlayableService.evUpdatedEventInfo, iPlayableService.evHBBTVInfo, iPlayableService.evCuesheetChanged)  # Nothing shown here depends on these.
+
 	def __init__(self, token):
 		Converter.__init__(self, token)
 		Poll.__init__(self)
@@ -172,7 +176,8 @@ class PliExtraInfo(Converter, Poll):
 			if what[1] == iPlayableService.evEnd:
 				self.feRaw = None
 				self.feData = None
-			Converter.changed(self, what)
+			if what[1] not in self.UNUSED_EVENTS and (what[1] not in self.VIDEO_EVENTS or self.type in self.VIDEO_TYPES):
+				Converter.changed(self, what)
 		elif what[0] == self.CHANGED_POLL and self.feDataUpdate is not None:
 			self.feDataUpdate = False
 			Converter.changed(self, what)
