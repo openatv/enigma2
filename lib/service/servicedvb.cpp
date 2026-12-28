@@ -1782,7 +1782,8 @@ void eDVBServicePlay::serviceEvent(int event)
 
 		if (!m_timeshift_active)
 			updateDecoder();
-		if (m_first_program_info & 1 && m_is_pvr)
+		// The source is read before the decoder runs, so go back to the start. This includes Blu-ray, which is played as a stream.
+		if (m_first_program_info & 1 && !m_timeshift_active && isCurrentlySeekable())
 		{
 			m_first_program_info &= ~1;
 			seekTo(0);
