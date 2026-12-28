@@ -92,7 +92,8 @@ if the movie disk is to remain asleep. Cache keys separate this mode from ordina
 filesystem detail requests.
 
 Outside database-only mode, the core reads standard recording metadata and local
-poster fallbacks. Local posters are `<stem>.jpg`, `<stem>.png` or `<filename>.jpg`.
+poster fallbacks. Local posters are `<stem>.jpg`, `<stem>.png` or `<filename>.jpg`,
+followed by `folder.jpg`, `folder.png`, `cover.jpg` or `cover.png` in the same directory.
 Title and description edits update the existing lines of `<filename>.meta`.
 Other fields are preserved; newly created files use the standard five-line
 recording metadata layout. AML adds no fields, flags or per-movie JSON files.

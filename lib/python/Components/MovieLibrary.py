@@ -1,5 +1,5 @@
 from collections import OrderedDict
-from os.path import isabs, isfile, splitext
+from os.path import dirname, isabs, isfile, join, splitext
 from re import search
 from time import monotonic
 from twisted.internet import reactor
@@ -36,6 +36,7 @@ class MovieLibraryRegistry:
 	VERSION = 1
 	CACHE_SIZE = 256
 	BATCH_SIZE = 64
+	FOLDER_POSTERS = ("folder.jpg", "folder.png", "cover.jpg", "cover.png")
 
 	def __init__(self):
 		self.providers = {}
@@ -178,12 +179,18 @@ class MovieLibraryRegistry:
 
 	def localDetails(self, paths):
 		items = {}
+		folderPosters = {}
 		for path in paths:
 			title, description = getExtendedMovieDescription(path)
 			if description:
 				items[path] = {"path": path, "localDescription": description}
 			base = splitext(path)[0]
 			poster = next((name for name in (f"{base}.jpg", f"{base}.png", f"{path}.jpg") if isfile(name)), "")
+			if not poster:
+				folder = dirname(path)
+				if folder not in folderPosters:
+					folderPosters[folder] = next((x for x in (join(folder, name) for name in self.FOLDER_POSTERS) if isfile(x)), "")
+				poster = folderPosters[folder]
 			if poster:
 				items.setdefault(path, {}).update(path=path, poster=poster)
 			try:
