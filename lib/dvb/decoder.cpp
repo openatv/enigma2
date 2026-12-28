@@ -511,7 +511,7 @@ int eDVBVideo::startPid(int pid, int type)
 		if (!m_sw_demux)
 			m_sw_demux = new eDVBVideoSwDemux(m_demux, m_dev == 1);
 		m_gamma = m_driver_gamma = -1;
-		return m_sw_demux->start(pid, codec);
+		return m_sw_demux->start(pid, codec, m_dev == 1 ? m_pcrpid : -1);
 	}
 #endif
 	m_gamma = -1;
@@ -952,6 +952,13 @@ void eDVBVideo::dnxtPostFastForward()
 
 int eDVBVideo::setFastForward(int skip)
 {
+#ifdef GTX_DVB_AV
+	if (m_fd < 0 && m_dev == 0 && m_sw_demux)
+	{
+		m_sw_demux->setTrickMode(skip > 0);
+		return 0;
+	}
+#endif
 	if (m_fd >= 0)
 	{
 #ifdef DREAMNEXTGEN

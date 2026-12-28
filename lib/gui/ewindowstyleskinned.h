@@ -1,6 +1,7 @@
 #ifndef __lib_gui_ewindowstyleskinned_h
 #define __lib_gui_ewindowstyleskinned_h
 
+#include <array>
 #include <lib/gui/ewindowstyle.h>
 
 class eWindowStyleSkinned: public eWindowStyle
@@ -105,6 +106,7 @@ private:
 	struct borderSet
 	{
 		ePtr<gPixmap> m_pixmap[9];
+		std::array<ePtr<gPixmap>, 9> m_tiled; /* edge pixmaps tiled into a longer strip, created on demand */
 		int m_color_set; // Bitmask of positions drawn from a color, these win over skin pixmaps.
 		int m_border_top, m_border_left, m_border_right, m_border_bottom;
 		borderSet() { m_color_set = m_border_top = m_border_left = m_border_right = m_border_bottom = 0; }
@@ -122,6 +124,7 @@ private:
 	int m_values[valueMax] = {15, 15};
 
 	void drawBorder(gPainter &painter, const eRect &size, struct borderSet &border, int where, int flags);
+	static gPixmap *tiledEdge(struct borderSet &border, int index, bool horizontal);
 };
 
 #endif

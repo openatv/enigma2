@@ -62,6 +62,7 @@ public:
 	void sendEvent(int evt);
 protected:
 	virtual void filterRecordData(const unsigned char *data, int len);
+	bool interrupted() const { return m_stop != 0; }
 private:
 	int prio_class;
 	int prio;

@@ -49,24 +49,22 @@ class PlaylistIOInternal(PlaylistIO):
 	def open(self, filename):
 		self.clear()
 		try:
-			file = open(filename)
+			with open(filename, encoding="utf-8", errors="surrogateescape") as fd:
+				for line in fd:
+					entry = line.strip()
+					if not entry:
+						break
+					self.addService(ServiceReference(entry))
 		except OSError:
 			return None
-		while True:
-			entry = file.readline().strip()
-			if entry == "":
-				break
-			self.addService(ServiceReference(entry))
-		file.close()
 		return self.list
 
 	def save(self, filename=None):
 		print("Writing playlist into file", filename)
-		file = open(filename, "w")
-		for x in self.list:
-			file.write(str(x) + "\n")
-		file.close()
-
+		# Service references can contain non-UTF-8 bytes from Linux filenames.
+		with open(filename, "w", encoding="utf-8", errors="surrogateescape") as fd:
+			for service in self.list:
+				fd.write(f"{service}\n")
 		return self.OK
 
 

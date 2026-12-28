@@ -445,11 +445,15 @@ class choicesList:
 			default = next(iter(choices.keys()))
 		return default
 
+	def find(self, value):  # Return the index of the value, or None if the value is not in the list.
+		value = str(value)
+		for index, choice in enumerate(self.__list__()):
+			if str(choice) == value:
+				return index
+		return None
+
 	def index(self, value):
-		try:
-			return list(map(str, self.__list__())).index(str(value))
-		except (ValueError, IndexError):  # Occurs, for example, when default is not in list.
-			return 0  # DEBUG: Is it appropriate to return the first item if the index is invalid?
+		return self.find(value) or 0  # DEBUG: Is it appropriate to return the first item if the index is invalid?
 
 	def updateItemDescription(self, index, descr):  # This is only used in nimmanager.py / connectedToChanged.
 		if self.type == choicesList.TYPE_LIST:
@@ -957,7 +961,8 @@ class ConfigSelection(ConfigElement):
 	def setValue(self, value):
 		prev = self._value
 		self._descr = None
-		self._value = self.choices[self.choices.index(value)] if str(value) in map(str, self.choices) else self.default
+		index = self.choices.find(value)
+		self._value = self.default if index is None else self.choices[index]
 		if self._value != prev:
 			self.changed()
 
@@ -1030,7 +1035,11 @@ class ConfigSelectionInteger(ConfigSelection):
 		self.step = step
 		self.wrap = wrap
 		self.units = units
-		ConfigSelection.__init__(self, choices=[(x, (ngettext(units[0], units[1], x) % x if units and isinstance(units, (list, tuple)) else str(x))) for x in range(first, last + 1, step)], default=default)
+		if units and isinstance(units, (list, tuple)):
+			choices = [(x, ngettext(units[0], units[1], x) % x) for x in range(first, last + 1, step)]
+		else:
+			choices = [(x, str(x)) for x in range(first, last + 1, step)]
+		ConfigSelection.__init__(self, choices=choices, default=default)
 
 	def handleKey(self, key, callback=None):
 		if not self.wrap:
@@ -2289,12 +2298,40 @@ class Config(ConfigSubsection):
 	def saveToFile(self, filename):
 		try:
 			with open(f"{filename}.writing", "w", encoding="UTF-8") as fd:
-				fd.write(self.pickle())
+				try:
+					fd.write(self.pickle())
+				except UnicodeEncodeError:
+					self.writeValidSettings(fd, filename)
 				fd.flush()
 				fsync(fd.fileno())
 			rename(f"{filename}.writing", filename)
 		except OSError as err:
 			print(f"[Config] Error {err.errno}: Couldn't write '{filename}'!  ({err.strerror})")
+
+	def writeValidSettings(self, fd, filename):
+		# A path can contain undecodable bytes. Keep the last saved value instead of changing the path.
+		saved = {}
+		try:
+			with open(filename, "rb") as previous:
+				for rawLine in previous:
+					try:
+						line = rawLine.decode("UTF-8").rstrip("\r\n")
+					except UnicodeDecodeError:
+						continue
+					if "=" in line:
+						saved[line.partition("=")[0]] = line
+		except FileNotFoundError:
+			pass
+		lines = []
+		self.pickleThis("config", self.saved_value, lines)
+		for line in lines:
+			try:
+				fd.write(line)
+			except UnicodeEncodeError:
+				key = line.partition("=")[0]
+				print(f"[Config] Warning: Skipping update to {key!a} because it cannot be encoded as UTF-8.")
+				if key in saved:
+					fd.write(f"{saved[key]}\n")
 
 
 class ConfigFile:

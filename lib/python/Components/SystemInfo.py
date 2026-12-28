@@ -236,18 +236,16 @@ class BoxInformation:  # To maintain data integrity class variables should not b
 
 	def getCPUBrand(self):
 		socFamily = self.getItem("socfamily")
-		if self.getItem("AmlogicFamily"):
-			result = _("Amlogic")
+		if self.getItem("AmlogicFamily") or socFamily in ("gxbb", "gxl", "m6"):  # Amlogic without the vendor's user space of AmlogicFamily:
+			result = "Amlogic"
 		elif self.getItem("HiSilicon"):
-			result = _("HiSilicon")
+			result = "HiSilicon"
 		elif socFamily.startswith("smp"):
-			result = _("Sigma Designs")
-		elif socFamily in ("gxbb", "gxl", "m6"):  # Amlogic without the vendor's user space of AmlogicFamily
-			result = _("Amlogic")
+			result = "Sigma Designs"
 		elif socFamily.startswith("sun"):
-			result = _("Allwinner")
+			result = "Allwinner"
 		elif socFamily.startswith("bcm") or self.getItem("brand") == "rpi":
-			result = _("Broadcom")
+			result = "Broadcom"
 		else:
 			print("[BoxInfo] Error: No CPU brand!")
 			result = _("Undefined")
@@ -392,6 +390,10 @@ MACHINEBUILD = BoxInfo.getItem("machinebuild")
 
 BoxInfo.setItem("DreamOneTwo", MODEL == "dms922x")
 BoxInfo.setItem("GTMediaCombo", MACHINEBUILD in {"gtcombo", "gtxcombo"})
+# Boxes that open the BoxPortal instead of the movie list.
+BoxInfo.setItem("BoxPortal", DISPLAYBRAND == "GI" or MACHINEBUILD.startswith(("ini", "venton")))
+# Boxes that use the extended remote control type list in RemoteControlType setup.
+BoxInfo.setItem("RCTypeExtended", BRAND in ("broadmedia", "octagon", "odin", "protek", "ultramini") or MACHINEBUILD in ("et7000", "et7100", "et7200", "et7500", "et7x00", "et8500") or MODEL in ("et1x000", "et13000"))
 # Amlogic linux-gtx driver stack: SM1 (S905X3) and SC2 (S905X4) share kernel, decoder and demux drivers.
 BoxInfo.setItem("AmlogicSM1", SOC_FAMILY in ("amlogic-sm1", "amlogic-sc2"))
 
@@ -585,7 +587,22 @@ class VideoCodec:  # Stream type to codec name mapping.
 		return VideoCodec.NAMES[videoType] if 0 <= videoType < len(VideoCodec.NAMES) else VideoCodec.EXTRA_NAMES.get(videoType, default)
 
 
+def getTVButtonMode():  # TV/RADIO button bitmask: 1 = TV toggles TV/Radio, 2 = TV opens movie list, 4 = RADIO toggles TV/Radio.
+	if MACHINEBUILD.startswith("gb") or MACHINEBUILD in ("classm", "genius", "evo", "galaxym6"):
+		mode = 5
+	elif MACHINEBUILD in ("gtcombo", "gtxcombo", "amlx3sd", "amlx4sd", "amlgxlsd", "sf8008", "sf8008m", "sx988", "ip8", "og2ott4k", "og2s4k", "sfx6008"):
+		mode = 1
+	elif MACHINEBUILD in ("uniboxhd1", "uniboxhd2", "uniboxhd3", "sezam5000hd", "mbtwin"):
+		mode = 6
+	elif MACHINEBUILD == "beyonwizt3":
+		mode = 4
+	else:
+		mode = 0
+	return mode
+
+
 BoxInfo.setItem("DebugLevel", eGetEnigmaDebugLvl())
+BoxInfo.setItem("TVButtonMode", getTVButtonMode())
 BoxInfo.setItem("InDebugMode", eGetEnigmaDebugLvl() >= 4)
 BoxInfo.setItem("KernelVersion", getKernelVersion())
 BoxInfo.setItem("HasEGLRenderer", BoxInfo.getItem("e2egl", False))  # Image capability, also visible when the framebuffer is active.
@@ -639,6 +656,7 @@ BoxInfo.setItem("Blindscan", isPluginInstalled("Blindscan"))
 BoxInfo.setItem("BoxName", getBoxName())
 BoxInfo.setItem("CanMeasureFrontendInputPower", eDVBResourceManager.getInstance().canMeasureFrontendInputPower())
 BoxInfo.setItem("canMultiBoot", MultiBoot.canMultiBoot())
+BoxInfo.setItem("DisplayDigitsOnly", MODEL in ("h7", "h17") and exists("/proc/stb/power/vfd"))  # These displays can't show letters.
 BoxInfo.setItem("HasNewNativeMultiboot", exists("/.newMB"))
 BoxInfo.setItem("HasKexecMultiboot", fileHas("/proc/cmdline", "kexec=1"))
 BoxInfo.setItem("HasSoftCSA", exists("/sys/module/dmxcsa"))
@@ -651,7 +669,6 @@ BoxInfo.setItem("CanUse3DModeChoices", fileExists("/proc/stb/fb/3dmode_choices")
 BoxInfo.setItem("ChipsetString", getChipsetString(), immutable=True)
 BoxInfo.setItem("CIPlusHelper", exists("/usr/bin/ciplushelper"))
 BoxInfo.setItem("DeepstandbySupport", MODEL != "dm800")
-BoxInfo.setItem("DefaultDisplayBrightness", MACHINEBUILD in ("dm900", "dm920") and 8 or 5)
 BoxInfo.setItem("DNSCrypt", fileExists("/usr/bin/dnscrypt-proxy"))
 BoxInfo.setItem("FBLCDDisplay", fileCheck("/proc/stb/fb/sd_detach"))
 BoxInfo.setItem("Fan", fileCheck("/proc/stb/fp/fan"))
@@ -682,7 +699,7 @@ BoxInfo.setItem("HaveID", fileCheck("/etc/.id"))
 BoxInfo.setItem("HAVEINITCAM", hasInitCam())
 BoxInfo.setItem("HAVEINITCARDSERVER", hasInitCardServer())
 BoxInfo.setItem("HaveTouchSensor", MACHINEBUILD in ("dm520", "dm525", "dm900", "dm920"))
-BoxInfo.setItem("HDMICEC", fileExists("/dev/hdmi_cec") or fileExists("/dev/cec") or fileExists("/dev/misc/hdmi_cec0"))
+BoxInfo.setItem("HDMICEC", fileExists("/dev/hdmi_cec") or fileExists("/dev/cec0") or fileExists("/dev/cec") or fileExists("/dev/misc/hdmi_cec0"))
 BoxInfo.setItem("HDMIin", BoxInfo.getItem("hdmifhdin") or BoxInfo.getItem("hdmihdin"))
 BoxInfo.setItem("HDMIinPiP", BoxInfo.getItem("HDMIin") and BRAND != "dreambox")
 BoxInfo.setItem("HiSilicon", SOC_FAMILY.startswith("hisi") or exists("/proc/hisi") or exists("/usr/bin/hihalt") or exists("/usr/lib/hisilicon"))

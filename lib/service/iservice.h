@@ -57,7 +57,8 @@ public:
 		isMarker=64,			// Marker
 		isGroup=128,			// is a group of services
 		isNumberedMarker=256, //use together with isMarker, to force the marker to be numbered
-		isInvisible=512 // use to make services or markers in a list invisable
+		isInvisible=512, // use to make services or markers in a list invisable
+		isIdleFileLink=1024 // File listing only. Reading metadata would trigger an automount.
 	};
 	int flags; // flags will NOT be compared.
 

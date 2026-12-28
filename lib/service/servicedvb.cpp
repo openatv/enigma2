@@ -701,6 +701,7 @@ class eStaticServiceDVBPVRInformation: public iStaticServiceInformation
 	DECLARE_REF(eStaticServiceDVBPVRInformation);
 	eServiceReference m_ref;
 	eDVBMetaParser m_parser;
+	bool m_txt_read = false;
 	std::string m_txtdescription;
 public:
 	eStaticServiceDVBPVRInformation(const eServiceReference &ref);
@@ -720,7 +721,6 @@ eStaticServiceDVBPVRInformation::eStaticServiceDVBPVRInformation(const eServiceR
 {
 	m_ref = ref;
 	m_parser.parseFile(ref.path);
-	m_txtdescription = m_parser.parseTxtFile(ref.path);
 }
 
 static bool looksLikeRecording(const std::string& n)
@@ -840,6 +840,11 @@ std::string eStaticServiceDVBPVRInformation::getInfoString(const eServiceReferen
 	case iServiceInformation::sDescription:
 		return m_parser.m_description;
 	case iServiceInformation::sExtendedDescription:
+		if (!m_txt_read) // Looking for a missing file is slow in large directories on network shares.
+		{
+			m_txt_read = true;
+			m_txtdescription = m_parser.parseTxtFile(m_ref.path);
+		}
 		return m_txtdescription;
 	case iServiceInformation::sServiceref:
 		return m_parser.m_ref.toString();
@@ -1137,9 +1142,15 @@ RESULT eDVBServiceList::getContent(std::list<eServiceReference> &list, bool sort
 		list.push_back(ref);
 
 	if (sorted)
-		list.sort(iListableServiceCompare(this));
+		sort(list);
 
 	return 0;
+}
+
+void eDVBServiceList::sort(std::list<eServiceReference> &list)
+{
+	if (auto *query = dynamic_cast<eDVBDBQueryBase*>(static_cast<iDVBChannelListQuery*>(m_query)); !query || !query->sortByName(list))
+		list.sort(iListableServiceCompare(this));
 }
 
 //   The first argument of this function is a format string to specify the order and
@@ -2305,6 +2316,13 @@ RESULT eDVBServicePlay::stop()
 
 	m_nownext_timer->stop();
 	m_event((iPlayableService*)this, evStopped);
+
+	// Whoever still holds this service must not keep its picture on the screen (and its
+	// decoder busy) while the next one plays.
+	m_video_event_connection = 0;
+	if (m_cue)
+		m_cue->setDecodingDemux(0, 0);
+	m_decoder = 0;
 	return 0;
 }
 
@@ -2318,6 +2336,10 @@ RESULT eDVBServicePlay::setTarget(int target, bool noaudio)
 			if (m_decoder && !m_noaudio)
 			{
 				m_noaudio = true;
+#ifdef GTX_DVB_AV
+				/* the display runs on the PCR: without it the picture stops while a plugin plays its own sound */
+				if (!m_have_video_pid)
+#endif
 				m_decoder->setSyncPCR(-1);
 				m_decoder->setAudioPID(-1, -1);
 				m_decoder->set();
@@ -2399,6 +2421,13 @@ RESULT eDVBServicePlay::setFastForward_internal(int ratio, bool final_seek)
 	{
 		skipmode = ratio;
 		ffratio = 1;
+#ifdef GTX_DVB_AV
+	/* the frame input has no fast forward of its own */
+	} else if (ratio > 1)
+	{
+		skipmode = ratio;
+		ffratio = 1;
+#endif
 	} else if (ratio > 0)
 	{
 		skipmode = 0;
@@ -2441,6 +2470,7 @@ RESULT eDVBServicePlay::setFastForward_internal(int ratio, bool final_seek)
 		if (m_cue)
 		{
 			long long _skipmode = skipmode;
+#ifndef GTX_DVB_AV /* the pictures are timed by their PTS there */
 			if ((m_current_video_pid_type == eDVBServicePMTHandler::videoStream::vtH265_HEVC))
 			{
 				if (ratio < 0)
@@ -2448,6 +2478,7 @@ RESULT eDVBServicePlay::setFastForward_internal(int ratio, bool final_seek)
 				else
 					_skipmode = skipmode * 4;
 			}
+#endif
 			m_cue->setSkipmode(_skipmode * 90000); /* convert to 90000 per second */
 		}
 	}

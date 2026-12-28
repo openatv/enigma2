@@ -19,7 +19,7 @@ msgstr ""
 "Project-Id-Version: OpenATV Enigma2\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-12-21 11:43+0000\n"
-"PO-Revision-Date: 2026-12-21 01:27+0000\n"
+"PO-Revision-Date: 2026-12-24 05:42+0000\n"
 "Last-Translator: mcilo <mcilo@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Turkish <https://hosted.weblate.org/projects/openatv/enigma2-7-0-po/tr/>\n"
 "Language: tr\n"
@@ -120,7 +120,7 @@ msgstr "# = Bu öğe değiştirilirse yeniden başlatma gerekir."
 #, python-format
 msgid "%(count)d of %(total)d selected movies is being recorded."
 msgid_plural "%(count)d of %(total)d selected movies are being recorded."
-msgstr[0] ""
+msgstr[0] "Seçilen %(total)d filmden %(count)d tanesi kaydediliyor."
 
 #. TRANSLATORS: Virtual folder title, %(title)s is the folder name and %(count)d the number of movies.
 #, python-format
@@ -337,7 +337,7 @@ msgstr "%d dk. kaydedildi"
 #, python-format
 msgid "%d movie"
 msgid_plural "%d movies"
-msgstr[0] ""
+msgstr[0] "%d film"
 
 #, python-format
 msgid "%d movie selected"
@@ -472,7 +472,7 @@ msgstr "%d kez"
 #, python-format
 msgid "%d unchanged or incomplete entry was skipped."
 msgid_plural "%d unchanged or incomplete entries were skipped."
-msgstr[0] ""
+msgstr[0] "%d adet değiştirilmemiş veya eksik girdi atlandı."
 
 #, python-format
 msgid "%d.%03d GB"
@@ -1891,13 +1891,13 @@ msgstr "TV kumandasının alıcıyı kontrol etmek için kullanılmasını sağl
 msgid "Allows you to adjust how long the resolution information is displayed on screen."
 msgstr "Ekran üzerinde çözünürlük bilgisinin görüntülenme süresini ayarlamanıza olanak tanır."
 
-msgid "Allows you to enable the GStreamer debug log. They contain very detailed information of everything the GStreamer system does."
+msgid "When enabled, GStreamer debug log files will be created. GStreamer log files contain detailed information documenting most of the GStreamer actions and functions. These logs can assist the developers to find and fix issues in GStreamer."
 msgstr "GStreamer hata ayıklama günlüğünü etkinleştirmenizi sağlar. Bu günlükler, GStreamer sisteminin yaptığı her şey hakkında çok detaylı bilgiler içerir."
 
-msgid "Allows you to enable the GStreamer pipeline graphs. These are .dot files that describe the topology of your pipeline, along with the caps negotiated in each link."
+msgid "When enabled, GStreamer pipeline graph files will be created for software decoded media files. These are '.dot' files that describe the topology of the media playback pipeline, along with the capabilities negotiated in each link."
 msgstr "GStreamer ardışık düzen grafiklerini etkinleştirmenizi sağlar. Bunlar, her bağlantıda üzerinde anlaşmaya varılan büyük harflerle birlikte işlem hattınızın topolojisini açıklayan .dot dosyalarıdır."
 
-msgid "Allows you to enable the debug log. They contain very detailed information of everything the system does."
+msgid "When enabled, log files will be created. Log files contain detailed information documenting most of the system actions and functions. These logs can assist the developers to find and fix issues in the system."
 msgstr "Hata ayıklama günlüğünü etkinleştirmenizi sağlar. Bu günlükler, sistemin yaptığı her şey hakkında çok detaylı bilgiler içerir."
 
 msgid "Allows you to enable/disable displaying icons on the front panel."
@@ -1906,10 +1906,11 @@ msgstr "Ön panelde simgelerin görüntülenmesini etkinleştirmenizi/devre dı�
 msgid "Allows you to hide the extensions of known file types."
 msgstr "Bilinen dosya türlerinin uzantılarını gizlemenizi sağlar."
 
-msgid "Allows you to set the maximum size of the Debug log size (MB). When that size is reached, a new file will be created."
+#, fuzzy
+msgid "Select the maximum size of any single log file. Larger files are trimmed regularly by removing the oldest entries."
 msgstr "Hata ayıklama günlüğünün maksimum boyutunu (MB) ayarlamanıza olanak tanır. Bu boyuta ulaşıldığında yeni bir dosya oluşturulacaktır."
 
-msgid "Allows you to show/hide Log Manager in the Extension Menu screen (BLUE button)."
+msgid "When enabled, show the Log Manager option in the Extensions screen."
 msgstr "Uzantı Menüsü ekranında (MAVİ tuş) Günlük Yöneticisini göstermenizi/gizlemenizi sağlar."
 
 msgid "Allows you to show/hide OScam/CCcam in the Extension Menu screen (BLUE button)."
@@ -2095,7 +2096,7 @@ msgstr "Diyafram F numarası"
 #, python-format
 msgid "Apply '%(action)s' to %(count)d selected movie?"
 msgid_plural "Apply '%(action)s' to %(count)d selected movies?"
-msgstr[0] ""
+msgstr[0] "Seçilen %(count)d filme '%(action)s' uygulansın mı?"
 
 msgid "Apply any changes to the active locale/language and exit"
 msgstr "Etkin yerel ayara/dile tüm değişiklikleri uygulayın ve çıkın"
@@ -2879,10 +2880,10 @@ msgid "Blank screen"
 msgstr "Boş ekran"
 
 msgid "Blink the display while recording"
-msgstr ""
+msgstr "Kayıt sırasında ekranı yanıp söndür"
 
 msgid "Blink the entire front panel display during recordings. This does not affect the REC symbol or the clock separator."
-msgstr ""
+msgstr "Kayıt sırasında ön panel ekranının tamamını yanıp söner hale getirin. Bu durum, REC simgesini veya saat ayırıcısını etkilemez."
 
 msgid "Blink the power LED while recording"
 msgstr "Kayıt sırasında güç LED'ini yanıp söndür"
@@ -3763,7 +3764,7 @@ msgid "Change slots"
 msgstr "Slotları değiştir"
 
 msgid "Change sorting for all folders"
-msgstr ""
+msgstr "Tüm klasörler için sıralamayı değiştir"
 
 #
 msgid "Change step size"
@@ -4062,7 +4063,7 @@ msgstr "Bu koleksiyon için varsayılan sıralamayı seçin. Geçici görünüm 
 msgid "Choose the fallback font."
 msgstr "Yedek yazı tipini seçin."
 
-msgid "Choose the location for crash and debug logs."
+msgid "Choose the location for crash and debug log files."
 msgstr "Kilitlenme ve hata ayıklama günlükleri için konum seçin."
 
 msgid "Choose the location where the EPG data will be stored when the %s %s is shut down. The location must be available at boot time."
@@ -4463,7 +4464,7 @@ msgstr "Tam Yedekleme"
 #, python-format
 msgid "Completed: %(done)d of %(total)d movie"
 msgid_plural "Completed: %(done)d of %(total)d movies"
-msgstr[0] ""
+msgstr[0] "Tamamlandı: %(total)d filmden %(done)d tanesi"
 
 #
 msgid "Complex (allows mixing audio tracks and aspects)"
@@ -5144,7 +5145,7 @@ msgstr "Bu %d dizinleri/dosyaları kopyalamak istiyor musunuz?"
 msgid "Copying files"
 msgstr "Dosyalar kopyalanıyor"
 
-msgid "Core dumps are helpful for developers in case of a FATAL SIGNAL crash in the C++ code. Typical core dump size is 110 MB so adjust maximum space used and choose proper location."
+msgid "When enabled, core dump files will be created. Core dumps are helpful for developers in case of a FATAL SIGNAL crash in the C++ code. Core dump files can be large so adjust the log space quota and select an appropriate log file location."
 msgstr "Çekirdek dökümleri, C++ kodunda bir FATAL SIGNAL çökmesi durumunda geliştiriciler için yararlıdır. Tipik çekirdek dökümü boyutu 110 MB'dir, bu nedenle kullanılan maksimum alanı ayarlayın ve uygun konumu seçin."
 
 #
@@ -5308,7 +5309,7 @@ msgstr "Eksik EIT dosyasını oluştur"
 #, python-format
 msgid "Create missing EIT file for %d movie"
 msgid_plural "Create missing EIT files for %d movies"
-msgstr[0] ""
+msgstr[0] "%d film için eksik EIT dosyasını oluştur"
 
 msgid "Create missing EIT files"
 msgstr "Eksik EIT dosyalarını oluşturun"
@@ -5623,7 +5624,7 @@ msgid "Cutlist editor..."
 msgstr "Kesim Listesi editörü..."
 
 msgid "Cuts and the resume position are kept."
-msgstr ""
+msgstr "Kesikler ve özgeçmişteki konum korunur."
 
 msgid "Cyan"
 msgstr "Camgöbeği"
@@ -5920,7 +5921,7 @@ msgstr "Hata Ayıklama %d/%d"
 msgid "Debug Information"
 msgstr "Hata Ayıklama Bilgisi"
 
-msgid "Debug Log Content"
+msgid "Debug Log Files"
 msgstr "Hata Ayıklama Günlüğü İçeriği"
 
 msgid "Debug Log Information"
@@ -5932,8 +5933,8 @@ msgstr "Hata Ayıklama Günlüğü Bilgi İşlemleri"
 msgid "Debug Logs"
 msgstr "Hata Ayıklama Günlükleri"
 
-msgid "Debug log time format *"
-msgstr "Hata ayıklama günlüğü zaman formatı *"
+msgid "Debug log time format"
+msgstr "Hata ayıklama günlüğü zaman formatı"
 
 msgid "Decoder start delay"
 msgstr "Kod çözücü başlatma gecikmesi"
@@ -6266,7 +6267,7 @@ msgid "Delete only movies not being recorded"
 msgstr "Yalnızca kaydedilmekte olmayan filmleri sil"
 
 msgid "Delete permanently"
-msgstr ""
+msgstr "Kalıcı olarak sil"
 
 #
 msgid "Delete play list entry"
@@ -6408,7 +6409,7 @@ msgid "Deselected packages usually occur because those packages are incompatible
 msgstr "Seçimi kaldırılan paketler genellikle mevcut paketlerle uyumsuz oldukları için oluşur. Bu durum çoğunlukla zararsız olsa da, %s %s alıcınızda sorunlar yaşanması mümkündür."
 
 msgid "Design"
-msgstr ""
+msgstr "Tasarım"
 
 msgid "Destination of fallback remote receiver for ATSC"
 msgstr "ATSC için yedek uzak alıcının hedefi"
@@ -6422,7 +6423,7 @@ msgstr "DVB-T için yedek uzak alıcının hedefi"
 msgid "Destination of fallback remote receiver."
 msgstr "Yedek uzak alıcının konumu."
 
-msgid "Detail of GStreamer log."
+msgid "Select the level of detail to be added to the GStreamer log files."
 msgstr "GStreamer günlüğünün detayı."
 
 msgid "Details"
@@ -7369,7 +7370,7 @@ msgstr "Çalma sırasını düzenle"
 #, python-format
 msgid "Edit play queue (%d movie)"
 msgid_plural "Edit play queue (%d movies)"
-msgstr[0] ""
+msgstr[0] "Oynatma sırasını düzenle (%d film)"
 
 msgid "Edit recording information"
 msgstr "Kayıt bilgilerini düzenle"
@@ -7517,11 +7518,11 @@ msgstr "Odak Animasyonunu Etkinleştir"
 msgid "Enable FreeSat EPG"
 msgstr "Freesat EPG etkinleştir"
 
-msgid "Enable GStreamer debug log *"
-msgstr "GStreamer hata ayıklama günlüğünü etkinleştir *"
+msgid "Enable GStreamer debug log"
+msgstr "GStreamer hata ayıklama günlüğünü etkinleştir"
 
-msgid "Enable GStreamer pipeline graphs *"
-msgstr "GStreamer ardışık düzen grafiklerini etkinleştir *"
+msgid "Enable GStreamer pipeline graphs"
+msgstr "GStreamer ardışık düzen grafiklerini etkinleştir"
 
 msgid "Enable IceTV"
 msgstr "IceTV'yi etkinleştir"
@@ -7622,8 +7623,8 @@ msgstr "Video dosyaları için bölüm desteğini etkinleştir"
 msgid "Enable command line function"
 msgstr "Komut satırı işlevini etkinleştir"
 
-msgid "Enable core dumps *"
-msgstr "Çekirdek dökümlerini etkinleştir *"
+msgid "Enable core dumps"
+msgstr "Çekirdek dökümlerini etkinleştir"
 
 msgid "Enable cut file support for audio files"
 msgstr "Ses dosyaları için kesim dosyası desteğini etkinleştir"
@@ -7639,9 +7640,6 @@ msgstr "*.ts uzantısına sahip olmayan dosyalar (örneğin mp4) için kesim dos
 
 msgid "Enable debug log"
 msgstr "Hata ayıklama günlüğünü etkinleştir"
-
-msgid "Enable debug log *"
-msgstr "Hata ayıklama günlüğünü etkinleştir *"
 
 msgid "Enable digital downmix"
 msgstr "Dijital downmix'i etkinleştir"
@@ -7704,64 +7702,64 @@ msgstr "Teletext önbelleğini etkinleştir"
 msgid "Enable the advanced HDMI-CEC setting options."
 msgstr "Gelişmiş HDMI-CEC ayar seçeneklerini etkinleştirin."
 
-msgid "Enable this option to add MultiBoot information detected during system boot to the debug log file."
+msgid "When enabled, MultiBoot information detected during system boot will be added to the debug log file."
 msgstr "Sistem önyüklemesi sırasında algılanan Çoklu Önyükleme bilgilerini hata ayıklama günlük dosyasına eklemek için bu seçeneği etkinleştirin."
 
-msgid "Enable this option to add action map / remote control mapping data to the debug log file."
+msgid "When enabled, action map data will be added to the debug log file."
 msgstr "Hata ayıklama günlük dosyasına eylem haritası / uzaktan kumanda eşleme verileri eklemek için bu seçeneği etkinleştirin."
 
-msgid "Enable this option to add bouquet database information to the debug log file."
+msgid "When enabled, bouquet database information will be added to the debug log file."
 msgstr "Hata ayıklama günlüğü dosyasına buket veri tabanı bilgilerini eklemek için bu seçeneği etkinleştirin."
 
-msgid "Enable this option to add detailed DAB+ receiver, packet, MOT and SPI information to the debug log file."
+msgid "When enabled, detailed DAB+ receiver, packet, MOT and SPI information will be added to the debug log file."
 msgstr "Hata ayıklama günlüğü dosyasına ayrıntılı DAB+ alıcı, paket, MOT ve SPI bilgilerini eklemek için bu seçeneği etkinleştirin."
 
-msgid "Enable this option to add extra DVB details to the debug log file."
+msgid "When enabled, extra DVB details will be added to the debug log file."
 msgstr "Hata ayıklama günlüğü dosyasına ek DVB ayrıntıları eklemek için bu seçeneği etkinleştirin."
 
-msgid "Enable this option to add extra DVB scan data to the debug log file."
+msgid "When enabled, extra DVB scan data will be added to the debug log file."
 msgstr "Hata ayıklama günlük dosyasına ekstra DVB tarama verileri eklemek için bu seçeneği etkinleştirin."
 
-msgid "Enable this option to add extra DVB time sync data to the debug log file."
+msgid "When enabled, extra DVB time sync data will be added to the debug log file."
 msgstr "Hata ayıklama günlüğü dosyasına ek DVB zaman senkronizasyon verileri eklemek için bu seçeneği etkinleştirin."
 
-msgid "Enable this option to add extra EPG data to the debug log file."
+msgid "When enabled, extra EPG data will be added to the debug log file."
 msgstr "Hata ayıklama günlük dosyasına ekstra EPG verileri eklemek için bu seçeneği etkinleştirin."
 
-msgid "Enable this option to add extra teletext details to the debug log file."
+msgid "When enabled, extra teletext details will be added to the debug log file."
 msgstr "Hata ayıklama günlüğü dosyasına ek teletext ayrıntıları eklemek için bu seçeneği etkinleştirin."
 
-msgid "Enable this option to add international language and country load information detected during system boot to the debug log file."
+msgid "When enabled, international language and country information detected during system boot will be added to the debug log file."
 msgstr "Sistem önyüklemesi sırasında algılanan uluslararası dil ve ülke yükleme bilgilerini hata ayıklama günlük dosyasına eklemek için bu seçeneği etkinleştirin."
 
-msgid "Enable this option to add keyboard key map data to the debug log file."
+msgid "When enabled, available keyboard key map file details will be added to the debug log file."
 msgstr "Hata ayıklama günlük dosyasına klavye tuş haritası verilerini eklemek için bu seçeneği etkinleştirin."
 
-msgid "Enable this option to add network information to the debug log file."
+msgid "When enabled, network information will be added to the debug log file."
 msgstr "Ağ bilgilerini hata ayıklama günlük dosyasına eklemek için bu seçeneği etkinleştirin."
 
-msgid "Enable this option to add opkg output data to the debug log file."
+msgid "When enabled, opkg package manager output data will be added to the debug log file."
 msgstr "Hata ayıklama günlük dosyasına opkg çıktı verileri eklemek için bu seçeneği etkinleştirin."
 
-msgid "Enable this option to add remote control data to the debug log file."
+msgid "When enabled, remote control definition and mapping data will be added to the debug log file."
 msgstr "Hata ayıklama günlük dosyasına uzaktan kontrol verileri eklemek için bu seçeneği etkinleştirin."
 
-msgid "Enable this option to add screen names and resolution data to the debug log file."
+msgid "When enabled, screen names and resolution data will be added to the debug log file."
 msgstr "Hata ayıklama günlük dosyasına ekran adları ve çözünürlük verileri eklemek için bu seçeneği etkinleştirin."
 
-msgid "Enable this option to add seek/time shift debugging data to the debug log file."
+msgid "When enabled, seek/time shift debugging data will be added to the debug log file."
 msgstr "Hata ayıklama günlüğü dosyasına arama/zaman kaydırma hata ayıklama verilerini eklemek için bu seçeneği etkinleştirin."
 
-msgid "Enable this option to add storage device information detected during system boot and hot plug events to the debug log file."
+msgid "When enabled, storage device information detected during system boot and hot plug events will be added to the debug log file."
 msgstr "Sistem önyükleme ve çalışırken takma olayları sırasında algılanan depolama aygıtı bilgilerini hata ayıklama günlük dosyasına eklemek için bu seçeneği etkinleştirin."
 
-msgid "Enable this option to add text encoding information to the debug log file."
+msgid "When enabled, text encoding information will be added to the debug log file."
 msgstr "Hata ayıklama günlüğü dosyasına metin kodlama bilgilerini eklemek için bu seçeneği etkinleştirin."
 
-msgid "Enable this option to add timer debugging data to the debug log file."
+msgid "When enabled, timer debugging data will be added to the debug log file."
 msgstr "Zamanlayıcı hata ayıklama verilerini hata ayıklama günlük dosyasına eklemek için bu seçeneği etkinleştirin."
 
-msgid "Enable this option to add verbose SEC/DiSEqC debug data to the debug log file."
+msgid "When enabled, SEC/DiSEqC debug data will be added to the debug log file."
 msgstr "Hata ayıklama günlüğü dosyasına ayrıntılı SEC/DiSEqC hata ayıklama verileri eklemek için bu seçeneği etkinleştirin."
 
 msgid "Enable this option to show all the available Information screens in the Information menu item list."
@@ -9303,10 +9301,10 @@ msgid "Folders"
 msgstr "Klasörler"
 
 msgid "Folders and bookmarks"
-msgstr ""
+msgstr "Klasörler ve yer imleri"
 
 msgid "Folders and collections"
-msgstr ""
+msgstr "Klasörler ve koleksiyonlar"
 
 msgid "Folders first"
 msgstr "Önce klasörler"
@@ -9562,11 +9560,11 @@ msgstr "YEŞİL tuş"
 msgid "GREEN (Long press)"
 msgstr "YEŞİL uzun"
 
-msgid "GStreamer debug log category *"
-msgstr "GStreamer hata ayıklama günlüğü kategorisi *"
+msgid "GStreamer debug log category"
+msgstr "GStreamer hata ayıklama günlüğü kategorisi"
 
-msgid "GStreamer debug log level *"
-msgstr "GStreamer hata ayıklama günlüğü düzeyi *"
+msgid "GStreamer debug log level"
+msgstr "GStreamer hata ayıklama günlüğü düzeyi"
 
 msgid "GUI Skin"
 msgstr "Kullanıcı Arayüzü"
@@ -10485,10 +10483,10 @@ msgstr "Atıl Zaman: "
 msgid "Ido"
 msgstr "Ido Dili"
 
-msgid "If 'never', will force restart despite that after 100 crashes."
+msgid "Select the number of crashes for which a recovery will be attempted before a GUI restart is forced. If 'Never' is selected a GUI restart will be forced after 100 crashes."
 msgstr "'Asla' seçeneği seçilirse, 100 çökmeden sonra bile yeniden başlatmaya zorlanacaktır."
 
-msgid "If 'never', will write crash log despite that for the first crash."
+msgid "Select the number of Python crashes that will show the crash screen and write a crash log. Later crashes are hidden until the restart limit has been reached. If 'Never' is selected the first crash will still be logged."
 msgstr "'Asla' seçeneği işaretlenirse, ilk çökme için bile çökme günlüğü yazılacaktır."
 
 msgid "If EPG available"
@@ -10518,7 +10516,7 @@ msgstr "Etkinleştirildiğinde zamanlayıcı tarafından tetiklenen Derin Beklem
 msgid "If enabled, the new GStreamer playback engine will be used."
 msgstr "Etkinleştirildiğinde yeni GStreamer oynatma motoru kullanılacaktır."
 
-msgid "If logs are using the set maximum space used the eldest will be deleted."
+msgid "When the sum of the log file sizes exceeds the selected quota the oldest log files will be deleted until the quota limit is restored."
 msgstr "Günlük dosyaları belirlenen maksimum alan kullanımını aşıyorsa, en eski olan silinecektir."
 
 msgid "If the Deep Standby workaround is enabled wait until the system time is synchronized. Depending on the requirement the device wake up will continuing after a maximum of 2 minutes."
@@ -10710,8 +10708,8 @@ msgstr "EIT'yi http akışına dahil et"
 msgid "Include EPG data"
 msgstr "EPG verilerini dahil et"
 
-msgid "Include MultiBoot data *"
-msgstr "Çoklu Önyükleme verilerini dahil et *"
+msgid "Include MultiBoot data"
+msgstr "Çoklu Önyükleme verilerini dahil et"
 
 msgid "Include SDT and BAT in http streams"
 msgstr "SDT ve BAT'ı http akışlarına dahil et"
@@ -10725,10 +10723,10 @@ msgstr "Eylem haritası verilerini dahil et"
 msgid "Include bouquet DB data"
 msgstr "Buket DB verilerini dahil et"
 
-msgid "Include international data *"
-msgstr "Uluslararası verileri dahil et *"
+msgid "Include international data"
+msgstr "Uluslararası verileri dahil et"
 
-msgid "Include keyboard data"
+msgid "Include keyboard key map data"
 msgstr "Klavye verilerini dahil et"
 
 msgid "Include network data"
@@ -11720,8 +11718,8 @@ msgstr "DAB+ USB taramasını 'dab.xml' dosyasında bu bölge için tanımlanan 
 msgid "Limit character set for recording filenames"
 msgstr "Kayıt dosya isimleri için karakter sayısını sınırla"
 
-msgid "Limit debug log size (MB)"
-msgstr "Hata ayıklama günlük boyutunu sınırla (MB)"
+msgid "Log file size limit"
+msgstr "Hata ayıklama günlük boyutunu sınırla"
 
 #
 msgid "Limit east"
@@ -11803,7 +11801,7 @@ msgid "List of storage devices"
 msgstr "Depolama cihazları listesi"
 
 msgid "List or grid style for this list"
-msgstr ""
+msgstr "Bu liste için, liste veya ızgara görünümü"
 
 msgid "List style"
 msgstr "Liste stili"
@@ -11989,10 +11987,10 @@ msgstr "Logo"
 msgid "Logs Settings"
 msgstr "Günlük Ayarları"
 
-msgid "Logs location"
+msgid "Log file location"
 msgstr "Günlükler konumu"
 
-msgid "Logs older then the set no of days will be deleted."
+msgid "Log files older than the retention period will be deleted."
 msgstr "Belirtilen gün sayısından daha eski günlükler silinecektir."
 
 msgid "Long <</>>"
@@ -12127,10 +12125,10 @@ msgstr "Çoklu önyükleme cihazınızın bakımını yapın."
 #, python-format
 msgid "Maintenance scan finished: %d candidate. Review it from Movie maintenance in the context menu."
 msgid_plural "Maintenance scan finished: %d candidates. Review them from Movie maintenance in the context menu."
-msgstr[0] ""
+msgstr[0] "Bakım taraması tamamlandı: %d aday. İçerik menüsündeki Film bakımı bölümünden inceleyin."
 
 msgid "Maintenance scan finished: no candidates found."
-msgstr ""
+msgstr "Bakım taraması tamamlandı: herhangi bir aday bulunamadı."
 
 msgid "Make"
 msgstr "Yap"
@@ -12279,13 +12277,13 @@ msgid "Mark As Dedicated 3D Service"
 msgstr "Özel 3D Kanalı Olarak İşaretle"
 
 msgid "Mark as unwatched and reset position"
-msgstr ""
+msgstr "İzlenmemiş olarak işaretle ve konumu sıfırla"
 
 msgid "Mark as watched"
 msgstr "İzlendi olarak işaretle"
 
 msgid "Mark movie"
-msgstr ""
+msgstr "Filmi işaretle"
 
 msgid "Mark new recordings"
 msgstr "Yeni kayıtları işaretle"
@@ -12344,14 +12342,14 @@ msgstr "Maksimum CPU frekansı"
 msgid "Maximum minutes to jump %d!"
 msgstr "%d atlamak için maksimum dakika!"
 
-msgid "Maximum no of days"
+msgid "Log file retention"
 msgstr "Maksimum gün sayısı"
 
 msgid "Maximum number of days in EPG"
 msgstr "EPG için maksimum gün sayısı"
 
-msgid "Maximum space used (MB)"
-msgstr "Kullanılan maksimum alan (MB)"
+msgid "Log file quota"
+msgstr "Kullanılan maksimum alan"
 
 msgid "Mayotte"
 msgstr "Mayotte"
@@ -12724,12 +12722,12 @@ msgstr "Taşı"
 #, python-format
 msgid "Move %d selected movie and its companion files to the trashcan?"
 msgid_plural "Move %d selected movies and their companion files to the trashcan?"
-msgstr[0] ""
+msgstr[0] "Seçilen %d filmi ve ona eşlik eden dosyaları çöp kutusuna taşımak ister misiniz?"
 
 #, python-format
 msgid "Move %d selected watched movie and its companion files to the trashcan?"
 msgid_plural "Move %d selected watched movies and their companion files to the trashcan?"
-msgstr[0] ""
+msgstr[0] "Seçilen %d adet izlenen filmi ve buna eşlik eden dosyaları çöp kutusuna taşımak ister misiniz?"
 
 #, python-format
 msgid "Move '%s' and its companion files to the trashcan?"
@@ -12972,7 +12970,7 @@ msgid "Move to the previous item in list"
 msgstr "Listede bir önceki öğeye geç"
 
 msgid "Move to trashcan"
-msgstr ""
+msgstr "Çöp kutusuna taşı"
 
 msgid "Move up"
 msgstr "Yukarı çık"
@@ -13060,10 +13058,10 @@ msgid "Movie Selection Actions"
 msgstr "Film Seçim İşlemleri"
 
 msgid "Movie Selection Context Menu Actions"
-msgstr ""
+msgstr "Film Seçimi İçerik Menüsü İşlemleri"
 
 msgid "Movie Selection Context Menu Navigation Actions"
-msgstr ""
+msgstr "Film Seçimi İçerik Menüsü Gezinme İşlemleri"
 
 msgid "Movie Selection Settings"
 msgstr "Film Seçim Ayarları"
@@ -13550,7 +13548,7 @@ msgid "Network-ID"
 msgstr "Ağ Kimliği"
 
 msgid "Neutrino (keymap.ntr)"
-msgstr "Neutrino  (keymap.ntr)"
+msgstr "Neutrino (keymap.ntr)"
 
 #
 msgid "Never"
@@ -13739,11 +13737,14 @@ msgstr "İnternet bağlantısı yok!"
 msgid "No Name"
 msgstr "İsim Yok"
 
-msgid "No settings loaded!\n\nPlease install a settings list first."
+msgid ""
+"No settings loaded!\n"
+"\n"
+"Please install a settings list first."
 msgstr ""
 "Ayarlar yüklenmedi !!\n"
 "\n"
-"Lütfen öncelikle bir ayar listesi yükleyin"
+"Lütfen öncelikle bir ayar listesi yükleyin."
 
 #
 msgid "No TS recorder available"
@@ -14449,7 +14450,7 @@ msgstr "Yalnızca Bekleme modunda"
 msgid "Only include recordings made during this period."
 msgstr "Yalnızca bu dönemde yapılmış kayıtları dahil edin."
 
-msgid "Only log debug information of GStreamer category. * means all categories."
+msgid "Select the GStreamer categories to be logged."
 msgstr "Yalnızca GStreamer kategorisinin hata ayıklama bilgilerini günlüğe kaydedin. * tüm kategorileri ifade eder."
 
 msgid "Only move the dish quickly after this hour."
@@ -14668,7 +14669,7 @@ msgid "Open the Mount Context Menu"
 msgstr "Bağlantı İçerik Menüsünü Aç"
 
 msgid "Open the Movie Selection Settings screen"
-msgstr ""
+msgstr "Film Seçimi Ayarları ekranını aç"
 
 msgid "Open the Network Adapter Settings for the selected item"
 msgstr "Seçilen öğe için Ağ Bağdaştırıcısı Ayarlarını açın"
@@ -14986,7 +14987,7 @@ msgstr "Paketler ve ilişkili yerel ayarlar"
 #, python-format
 msgid "Page %(page)d · %(count)d entry"
 msgid_plural "Page %(page)d · %(count)d entries"
-msgstr[0] ""
+msgstr[0] "Sayfa %(page)d · %(count)d kayıt"
 
 msgid "Page down"
 msgstr "Sayfa aşağı"
@@ -15164,12 +15165,12 @@ msgstr "Nokta ve boşluk '. '"
 #, python-format
 msgid "Permanently delete %d selected movie and its companion files?"
 msgid_plural "Permanently delete %d selected movies and their companion files?"
-msgstr[0] ""
+msgstr[0] "Seçilen %d filmi ve ona eşlik eden dosyaları kalıcı olarak silmek ister misiniz?"
 
 #, python-format
 msgid "Permanently delete %d selected orphaned companion file?"
 msgid_plural "Permanently delete %d selected orphaned companion files?"
-msgstr[0] ""
+msgstr[0] "Seçili %d adet sahipsiz eşlik dosyasını kalıcı olarak silmek ister misiniz?"
 
 #, python-format
 msgid "Permanently delete '%s' and its companion files?"
@@ -15424,7 +15425,7 @@ msgstr "Çalma sırası temizlendi"
 #, python-format
 msgid "Play queue: %d movie (maximum 1024)"
 msgid_plural "Play queue: %d movies (maximum 1024)"
-msgstr[0] ""
+msgstr[0] "Oynatma sırası: %d film (en fazla 1024)"
 
 msgid "Play selected movies"
 msgstr "Seçili filmleri oynat"
@@ -15463,7 +15464,7 @@ msgid "Playback changed. Select the movie again before deleting it."
 msgstr "Oynatma durumu değişti. Filmi silmeden önce yeniden seçin."
 
 msgid "Playback status and markers"
-msgstr ""
+msgstr "Oynatma durumu ve işaretleyiciler"
 
 msgid "Playback, Recording & Time Shift"
 msgstr "Oynatma, Kayıt & Zaman Kaydırma"
@@ -16156,7 +16157,7 @@ msgid "Preview offset (seconds)"
 msgstr "Önizleme sapması (saniye)"
 
 msgid "Preview series filenames"
-msgstr ""
+msgstr "Seri dosya adlarını önizle"
 
 msgid "Preview starting point"
 msgstr "Önizleme başlangıç noktası"
@@ -16241,7 +16242,7 @@ msgstr "İşleniyor"
 #, python-format
 msgid "Processing %d movie in the background"
 msgid_plural "Processing %d movies in the background"
-msgstr[0] ""
+msgstr[0] "Arka planda %d film işleniyor"
 
 msgid "Processor information"
 msgstr "İşlemci bilgisi"
@@ -17235,7 +17236,7 @@ msgid "Remove all user interface data"
 msgstr "Tüm kullanıcı arayüzü verilerini kaldır"
 
 msgid "Remove chapter markers"
-msgstr ""
+msgstr "Bölüm işaretlerini kaldır"
 
 msgid "Remove completed timers after"
 msgstr "Biten zamanlayıcıları kaldır"
@@ -17308,7 +17309,7 @@ msgstr "Yeniden isimlendir"
 #, python-format
 msgid "Rename %d movie with its companion files?"
 msgid_plural "Rename %d movies with their companion files?"
-msgstr[0] ""
+msgstr[0] "%d adet filmi, beraberindeki dosyalarla birlikte yeniden adlandırmak ister misiniz?"
 
 msgid "Rename Directory"
 msgstr "Dizini Yeniden İsimlendir"
@@ -17330,7 +17331,7 @@ msgid "Rename failed!"
 msgstr "Yeniden isimlendirme başarısız oldu!"
 
 msgid "Rename folder"
-msgstr ""
+msgstr "Klasörü yeniden adlandır"
 
 msgid "Rename movie file and companion files"
 msgstr "Film dosyasını ve ilişkili dosyaları yeniden adlandır"
@@ -18177,7 +18178,7 @@ msgid "Save settings and EPG data."
 msgstr "Ayarları ve EPG verilerini kaydedin."
 
 msgid "Save sorting for this folder"
-msgstr ""
+msgstr "Bu klasör için sıralama düzenini kaydet"
 
 msgid "Save the commands and output to the log file?"
 msgstr "Komutları ve çıktıyı günlük dosyasına kaydetmek ister misiniz?"
@@ -18401,7 +18402,7 @@ msgid "Scope"
 msgstr "Kapsam"
 
 msgid "Screen layout for this list"
-msgstr ""
+msgstr "Bu liste için ekran düzeni"
 
 msgid "Screen saver mode"
 msgstr "Ekran koruyucu modu"
@@ -19092,7 +19093,7 @@ msgstr "Varsayılan File Commander dizinini seçin:"
 #, python-format
 msgid "Select destination for %d movie"
 msgid_plural "Select destination for %d movies"
-msgstr[0] ""
+msgstr[0] "%d film için hedef seçin"
 
 msgid "Select destination for:"
 msgstr "Hedefi seçin:"
@@ -20497,7 +20498,7 @@ msgstr "Bekleme modunda sıraya alınmış şifrelenmiş kayıtların şifresini
 msgid "Set to 'Yes' to enable sending the same TV commands for Deep Standby as for regular Standby."
 msgstr "Derin Bekleme modunda da normal Bekleme modundakiyle aynı TV komutlarının gönderilmesini sağlamak için 'Evet' olarak ayarlayın."
 
-msgid "Set to yes for debugging the root cause of a spinner."
+msgid "When enabled, extra information will be added to the log file to try and explain the reason why the spinner is being displayed."
 msgstr "Spinner simgesinin temel nedenini hata ayıklamak için \"evet\" olarak ayarlayın."
 
 msgid "Set up network"
@@ -20581,7 +20582,7 @@ msgid "Setup Plugin Browser"
 msgstr "Eklentiler Listesi Ayarları Yapılandırması"
 
 msgid "Set up the Plugin Browser. Here you can select which plugins are shown in the Plugin Browser."
-msgstr "Eklentiler Listesi ayarlarını yapılandırın. Burada Eklentiler Listesinde hangi eklentilerin gösterileceğini seçebilirsiniz"
+msgstr "Eklentiler Listesi ayarlarını yapılandırın. Burada Eklentiler Listesinde hangi eklentilerin gösterileceğini seçebilirsiniz."
 
 msgid "Setup Plugins"
 msgstr "Eklentileri Kur"
@@ -20879,7 +20880,7 @@ msgstr "MiniTV'de Canlı Yayınları Göster"
 msgid "Show Log"
 msgstr "Günlüğü göster"
 
-msgid "Show Log Manager in Extension Menu"
+msgid "Show Log Manager in Extensions"
 msgstr "Uzantı Menüsünde Günlük Yöneticisini Göster"
 
 msgid "Show M2k packages"
@@ -21073,7 +21074,7 @@ msgstr "Sütunları göster"
 msgid "Show commit log information"
 msgstr "Taahhüt günlüğü bilgilerini göster"
 
-msgid "Show crash info on screen and write crash log for x times"
+msgid "Number of crashes to show and log"
 msgstr "Ekran üzerinde çökme bilgilerini göster ve çökme günlüğünü x defa yaz"
 
 msgid "Show crypto icons"
@@ -21536,7 +21537,7 @@ msgid "Showiframe"
 msgstr "Çerçeveyi göster"
 
 msgid "Shows the Plugin Browser. Here you can set up installed plugins."
-msgstr "Eklentiler Listesini gösterir. Burada yüklü eklentileri ayarlayabilirsiniz"
+msgstr "Eklentiler Listesini gösterir. Burada yüklü eklentileri ayarlayabilirsiniz."
 
 msgid "Shows a QR code to open the online manual on your phone or PC"
 msgstr "Telefonunuzda veya bilgisayarınızda çevrimiçi kullanım kılavuzunu açmak için bir QR kodu gösterir"
@@ -23193,7 +23194,7 @@ msgid "Tags"
 msgstr "Etiketler"
 
 msgid "Tags can only be edited for recordings with a .meta file."
-msgstr ""
+msgstr "Etiketler, yalnızca .meta dosyası bulunan kayıtlar için düzenlenebilir."
 
 #
 msgid "Tahitian"
@@ -23770,7 +23771,7 @@ msgstr "Çalma sırası boş"
 
 #, python-format
 msgid "The playlist '%s' already exists. Do you want to replace it?"
-msgstr ""
+msgstr "'%s' adlı çalma listesi zaten mevcut. Yenisiyle değiştirmek ister misiniz?"
 
 msgid "The playlist contains too many movies."
 msgstr "Oynatma listesi çok fazla film içeriyor."
@@ -23853,13 +23854,13 @@ msgstr "Seçilen aygıt çok küçük. En az 2561 MiB gerekiyor."
 
 #. TRANSLATORS: %(count)d is the number of movies being recorded and %(total)d the number of selected movies.
 msgid "The selected movie is being recorded."
-msgstr ""
+msgstr "Seçilen film kaydediliyor."
 
 msgid "The selected storage device is no longer available."
 msgstr "Seçili depolama aygıtı artık kullanılabilir durumda değil."
 
 msgid "The selection has changed. Please open the menu again."
-msgstr ""
+msgstr "Seçim değişti. Lütfen menüyü tekrar açın."
 
 msgid "The service list is reloaded."
 msgstr "Kanal listesi yeniden yükleniyor."
@@ -24271,7 +24272,7 @@ msgstr "Bu hizmet, yerel bir film dosyası değildir."
 msgid "This service is protected by a parental control PIN!"
 msgstr "Bu kanal ebeveyn kontrolü PIN kodu ile korunmaktadır!"
 
-msgid "This sets the prefix for each line in the debug log. The 'Boot time' is the number of seconds since your %s %s was last booted."
+msgid "Set the time prefix for each line in the log file. The 'Boot time' is the number of seconds since your %s %s was last booted."
 msgstr "Bu hata ayıklama günlüğündeki her satırın önekini ayarlar. 'Önyükleme süresi', %s %s cihazınızın en son başlatılmasından bu yana geçen saniye sayısıdır."
 
 msgid "This setting allows the tuner configuration to be a duplication of another configured tuner."
@@ -24861,7 +24862,7 @@ msgstr "Kullanılan aktarıcılar kablolu yayınlarda aranıyor.. lütfen bekley
 msgid "Try to find used transponders in terrestrial network.. please wait..."
 msgstr "Kullanılan aktarıcılar karasal yayınlarda aranıyor.. lütfen bekleyin..."
 
-msgid "Try to prevent reboots for software errors and maintain of the availability for the receiver."
+msgid "When enabled, try to prevent restarts for recoverable software errors so as to maintain the availability of the receiver."
 msgstr "Yazılım hataları için yeniden başlatmaları önlemeye çalışın ve alıcı için kullanılabilirliği koruyun."
 
 msgid "Try to send repeated commands if not all commands were executed (e.g. TV wake up, but not switched to correct input)."
@@ -25111,7 +25112,7 @@ msgid "UP/DOWN buttons also for 'all up/down'"
 msgstr "YUKARI/AŞAĞI tuşları aynı zamanda 'TÜMÜNÜ YUKARI/AŞAĞI' işlevi görür"
 
 msgid "UP80 (keymap.u80)"
-msgstr "UP80  (keymap.u80)"
+msgstr "UP80 (keymap.u80)"
 
 msgid "URL"
 msgstr "URL"
@@ -25405,7 +25406,7 @@ msgid "Unmark As Dedicated 3D Service"
 msgstr "3D Kanalı Olarak İşaretlemeyi Kaldır"
 
 msgid "Unmark movie"
-msgstr ""
+msgstr "Filmin işaretini kaldır"
 
 msgid "Unmount"
 msgstr "Bağlantı noktasını kaldır"
@@ -25484,10 +25485,10 @@ msgid "Update finished!"
 msgstr "Güncelleme tamamlandı!"
 
 msgid "Update folder statistics"
-msgstr ""
+msgstr "Klasör istatistiklerini güncelle"
 
 msgid "Update latest recordings"
-msgstr ""
+msgstr "En son kayıtları güncelle"
 
 msgid "Update movie folder snapshot"
 msgstr "Film klasörü anlık görüntüsünü güncelle"

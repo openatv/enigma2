@@ -585,6 +585,8 @@ class InfoBarTimeshift:
 			self.finishTimeshiftBuffer()
 			if self.switchToLive:
 				self.releaseTimeshiftPlayback()
+			if self.switchToLive and not self.event_changed and not config.timeshift.startDelay.value:
+				self.pts_firstplayable = self.pts_eventcount + 1  # The user ended this time shift: rewinding a later one must not enter it.
 			self.__seekableStatusChanged()
 
 	def activateTimeshiftEnd(self, back=True):  # Activates time shift, and seeks to (almost) the end.

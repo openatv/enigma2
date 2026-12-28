@@ -1089,7 +1089,7 @@ int eTextPara::renderString(const char *string, int rflags, int border, int mark
 				isprintable=0;
 				cursor+=ePoint(current_font->tabwidth, 0);
 				cursor-=ePoint(cursor.x()%current_font->tabwidth, 0);
-				if (!(nextflags&GS_ISFIRST))
+				if (!(nextflags & GS_ISFIRST) || (flags & GS_RTL))
 					nextflags|=GS_FIXED;
 				break;
 			case 0x8A:
@@ -1616,7 +1616,7 @@ void eTextPara::realign(int dir, int markedpos, int scrollpos)	// der code hier 
 	if (markedpos > 0xFFFF)
 		markedpos &= 0xFFFF;
 	glyphString::iterator begin(glyphs.begin()), c(glyphs.begin()), end(glyphs.begin()), last;
-	if ((dir == dirLeft || (dir == dirBidi && !hasRtlParagraph)) && markedpos < 0)
+	if ((dir == dirLeft || dir == dirBidi) && !hasRtlParagraph && markedpos < 0)
 		return;
 	while (c != glyphs.end())
 	{
@@ -1638,8 +1638,35 @@ void eTextPara::realign(int dir, int markedpos, int scrollpos)	// der code hier 
 		} while ((end != glyphs.end()) && (!(end->flags&GS_ISFIRST)));
 			// end zeigt jetzt auf begin der naechsten zeile
 
+		// line_begin includes leading (hanging) spaces, shift_begin is where the block text starts.
+		glyphString::iterator line_begin(begin), shift_begin(begin);
+		const bool rtl_line = last->flags & GS_RTL;
+		bool tab = false;
+		if (rtl_line && markedpos < 0)
+		{
+			// A wrapped RTL line starts with the space it was broken at: let it hang outside the area like an LTR trailing space.
+			glyphString::iterator nonspace_begin(begin);
+			while (nonspace_begin != nonspace_end && (nonspace_begin->flags & GS_ISSPACE))
+			{
+				if (nonspace_begin->flags & GS_FIXED)
+					tab = true;
+				++nonspace_begin;
+			}
+			if (nonspace_begin != begin && nonspace_begin != nonspace_end)
+			{
+				int lead = nonspace_begin->x - begin->x;
+				for (c = begin; c != end; ++c)
+				{
+					c->x -= lead;
+					c->bbox.moveBy(-lead, 0);
+				}
+				begin = nonspace_begin;
+			}
+		}
 		for (c=begin; c!=nonspace_end; ++c)
 		{
+			if (c->flags & GS_FIXED)
+				tab = true;
 			if (dir == dirBlock && c->flags&GS_FIXED)
 			{
 				numspaces=0;
@@ -1647,6 +1674,7 @@ void eTextPara::realign(int dir, int markedpos, int scrollpos)	// der code hier 
 				linespace=area.width()-c->x;
 				linelength=0;
 				begin = c;
+				shift_begin = c;
 			}
 			if (c->flags&GS_ISSPACE)
 				numspaces++;
@@ -1654,8 +1682,14 @@ void eTextPara::realign(int dir, int markedpos, int scrollpos)	// der code hier 
 			num++;
 		}
 		c = end;
-		if (dir == dirBidi && !(last->flags & GS_RTL) && markedpos < 0)
+		if (dir == dirBidi && !rtl_line && markedpos < 0)
 			continue;
+		// After a tab the line ends at the pen position of its last glyph, not at the sum of the advances.
+		int penEnd = area.left() + linelength;
+		if (rtl_line && tab)
+			penEnd = std::prev(nonspace_end)->x + std::prev(nonspace_end)->w;
+		if (dir == dirBidi && rtl_line)
+			linelength = penEnd - area.left();
 
 		// Ensure the marked position is visible.
 		bool offset_set = false;
@@ -1732,31 +1766,27 @@ void eTextPara::realign(int dir, int markedpos, int scrollpos)	// der code hier 
 				if (dir==dirCenter)
 					m_offset/=2;
 			}
-			while (begin != end)
+			for (begin = line_begin; begin != end; ++begin)
 			{
 				begin->bbox.moveBy(m_offset,0);
 				begin->x += m_offset;
-				++begin;
 			}
 			break;
 		}
 		case dirBlock:
 		{
-			if (end == glyphs.end())
+			// The last line, a line without spaces or ending with a linefeed is not justified: left for LTR, right for RTL.
+			if (end == glyphs.end() || !numspaces || (last->flags & GS_LF))
 			{
-				/* last line, use left alignment */
-				continue;
-			}
-
-			if (!numspaces)
-			{
-				/* no spaces, use left alignment */
-				continue;
-			}
-
-			if (last->flags & GS_LF)
-			{
-				/* line ends with a linefeed, use left alignment */
+				if (rtl_line)
+				{
+					int off = area.right() - penEnd;
+					for (begin = shift_begin; begin != end; ++begin)
+					{
+						begin->x += off;
+						begin->bbox.moveBy(off, 0);
+					}
+				}
 				continue;
 			}
 

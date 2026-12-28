@@ -7,6 +7,7 @@
 #include <algorithm>
 #include <cstdlib>
 #include <cstring>
+#include <limits>
 #include <mutex>
 #include <time.h>
 #include <unistd.h>
@@ -207,7 +208,7 @@ GLuint gTextureManager::createTextureFromDmabuf(gUnmanagedSurface* surface) {
 	int height = surface->y;
 	int stride = surface->stride;
 	int dma_fd = -1;
-	int offset = 0;
+	EGLint offset = 0;
 
 #ifdef DREAMNEXTGEN
 	DreamDmaBuffer buffer;
@@ -233,8 +234,12 @@ GLuint gTextureManager::createTextureFromDmabuf(gUnmanagedSurface* surface) {
 		fbClass* fb = fbClass::getInstance();
 		if (!fb || fb->m_accel_fd < 0)
 			return 0;
+		// data_phys stores the low 32 bits of the address. The DMA-BUF belongs to ION, not fb0.
+		const uint32_t offsetBytes = static_cast<uint32_t>(surface->data_phys) - static_cast<uint32_t>(fb->getAccelPhysAddr());
+		if (offsetBytes > std::numeric_limits<EGLint>::max())
+			return 0;
 		dma_fd = fb->m_accel_fd;
-		offset = surface->data_phys - fb->getAccelPhysAddr();
+		offset = static_cast<EGLint>(offsetBytes);
 #else
 		return 0;
 #endif
@@ -246,7 +251,7 @@ GLuint gTextureManager::createTextureFromDmabuf(gUnmanagedSurface* surface) {
 		EGL_HEIGHT, height,
 		EGL_LINUX_DRM_FOURCC_EXT, DRM_FORMAT_ARGB8888,
 		EGL_DMA_BUF_PLANE0_FD_EXT, dma_fd,
-		EGL_DMA_BUF_PLANE0_OFFSET_EXT, (EGLint)offset,
+		EGL_DMA_BUF_PLANE0_OFFSET_EXT, offset,
 		EGL_DMA_BUF_PLANE0_PITCH_EXT, stride,
 		EGL_NONE
 	};

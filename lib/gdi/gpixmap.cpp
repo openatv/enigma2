@@ -16,6 +16,7 @@ Licensed under GPLv2.
 #include <lib/gdi/region.h>
 #include <lib/gdi/accel.h>
 #include <lib/gdi/drawing.h>
+#include <lib/gdi/smoothscale.h>
 #include <byteswap.h>
 #include <sys/time.h>
 
@@ -888,13 +889,64 @@ static inline void blit_8i_to_16_at(uint16_t *dst, const uint8_t *src, const uin
 	}
 }
 
+/* The frame buffer is not cached: every single read of it is slow. Read a row at once, blend it
+   in normal memory and write it back at once. The result is the one of gRGB::alpha_blend. */
+class eRowBlender
+{
+	static constexpr int CHUNK = 512;
+	uint32_t m_src[CHUNK], m_dst[CHUNK];
+
+	__attribute__((optimize("O3"))) static void blend(uint8_t *__restrict__ dst, const uint8_t *__restrict__ src, int count)
+	{
+		for (int i = 0; i < count; ++i, dst += 4, src += 4)
+		{
+#if BYTE_ORDER == LITTLE_ENDIAN
+			const int a = src[3];
+			dst[0] = dst[0] + (((src[0] - dst[0]) * a) >> 8);
+			dst[1] = dst[1] + (((src[1] - dst[1]) * a) >> 8);
+			dst[2] = dst[2] + (((src[2] - dst[2]) * a) >> 8);
+			dst[3] = dst[3] + (((0xFF - dst[3]) * a) >> 8);
+#else
+			const int a = src[0];
+			dst[0] = dst[0] + (((0xFF - dst[0]) * a) >> 8);
+			dst[1] = dst[1] + (((src[1] - dst[1]) * a) >> 8);
+			dst[2] = dst[2] + (((src[2] - dst[2]) * a) >> 8);
+			dst[3] = dst[3] + (((src[3] - dst[3]) * a) >> 8);
+#endif
+		}
+	}
+
+public:
+	/* fetch(x, out, count) writes the source pixels x .. x + count - 1 */
+	template <typename Fetch>
+	void row(void *dst, int width, Fetch fetch)
+	{
+		uint32_t *d = (uint32_t *)dst;
+		for (int x = 0; x < width; x += CHUNK)
+		{
+			int count = std::min(width - x, (int)CHUNK), first = 0;
+			fetch(x, m_src, count);
+			/* transparent ends change nothing */
+			while (first < count && !(m_src[first] & 0xFF000000))
+				++first;
+			while (count > first && !(m_src[count - 1] & 0xFF000000))
+				--count;
+			if (first == count)
+				continue;
+			memcpy(m_dst + first, d + x + first, (count - first) * 4);
+			blend((uint8_t *)(m_dst + first), (const uint8_t *)(m_src + first), count - first);
+			memcpy(d + x + first, m_dst + first, (count - first) * 4);
+		}
+	}
+};
+
 static void blit_8i_to_32_ab(gRGB *dst, const uint8_t *src, const gRGB *pal, int width)
 {
-	while (width--)
-	{
-		dst->alpha_blend(pal[*src++]);
-		++dst;
-	}
+	eRowBlender blender;
+	blender.row(dst, width, [&](int x, uint32_t *out, int count) {
+		for (int i = 0; i < count; ++i)
+			out[i] = pal[src[x + i]].value;
+	});
 }
 
 static void convert_palette(uint32_t *pal, const gPalette &clut)
@@ -2400,7 +2452,32 @@ void gPixmap::blitRounded8BitScaled(const gPixmap &src, const eRect &pos, const 
 	}
 }
 
+/* Weighted pixels a smooth picture may take, about 10 ms: larger ones are drawn as they were. */
+#define SMOOTH_SCALE_LIMIT 1000000
+
+/* The part of a picture inside window when the whole of it covers pos, filtered. */
+static gPixmap* smoothScaled(const gUnmanagedSurface* src, const eRect& pos, const eRect& window, bool blend) {
+	if ((src->bpp != 8 && src->bpp != 32) || !src->data || window.empty()
+		|| eSmoothScaler::cost(src->x, src->y, pos.width(), pos.height(), window.width(), window.height()) > SMOOTH_SCALE_LIMIT)
+		return nullptr;
+	gPixmap* result = new gPixmap(window.size(), 32, gPixmap::accelNever);
+	uint32_t pal[256];
+	if (src->bpp == 8)
+		convert_palette(pal, src->clut);
+	eSmoothScaler::scale(src->x, src->y, [&](int y, uint32_t* line) {
+		const uint8_t* row = (const uint8_t*)src->data + y * src->stride;
+		if (src->bpp == 32)
+			memcpy(line, row, src->x * 4);
+		else
+			for (int x = 0; x < src->x; ++x)
+				line[x] = pal[row[x]];
+	}, blend, pos.width(), pos.height(), window.left() - pos.left(), window.top() - pos.top(), window.width(), window.height(),
+		(uint32_t*)result->surface->data, result->surface->stride);
+	return result;
+}
+
 void gPixmap::blit(const gPixmap& src, const eRect& _pos, const gRegion& clip, int cornerRadius, uint8_t edges, int flag) {
+	eRowBlender blender;
 	bool accel = (surface->data_phys && src.surface->data_phys);
 	bool accumulate = accel && (gAccel::getInstance()->accumulate() >= 0);
 	int accelerationthreshold = GFX_SURFACE_BLIT_ACCELERATION_THRESHOLD;
@@ -2499,6 +2576,19 @@ void gPixmap::blit(const gPixmap& src, const eRect& _pos, const gRegion& clip, i
 		return true;
 	};
 
+	/* the filtered picture of a scaled one, made when it is first needed */
+	ePtr<gPixmap> smooth;
+	eRect smoothArea;
+	bool smoothTried = (flag & blitAlphaTest) || surface->bpp != 32;
+	auto smoothPicture = [&](const eRect& window) -> const gPixmap* {
+		if (!smoothTried) {
+			smoothTried = true;
+			smoothArea = window;
+			smooth = smoothScaled(src.surface, pos, window, flag & blitAlphaBlend);
+		}
+		return smooth;
+	};
+
 	for (unsigned int i = 0; i < clip.rects.size(); ++i) {
 		//		eDebug("[gPixmap] clip rect: %d %d %d %d", clip.rects[i].x(), clip.rects[i].y(), clip.rects[i].width(),
 		// clip.rects[i].height());
@@ -2538,7 +2628,10 @@ void gPixmap::blit(const gPixmap& src, const eRect& _pos, const gRegion& clip, i
 			e2egl_trace_gpixmap_op((flag & blitScale) ? "blit-rounded-scale-cpu" : "blit-rounded-cpu",
 				surface, area, 1, src.surface, flag, cornerRadius, edges);
 			e2egl_gpixmap_trace_scope trace_scope((flag & blitScale) ? "blit-rounded-scale-cpu" : "blit-rounded-cpu");
-			if (src.surface->bpp == 32) {
+			const gPixmap* picture = (flag & blitScale) ? smoothPicture(pos) : nullptr;
+			if (picture)
+				blitRounded32Bit(*picture, pos, clip.rects[i], cornerRadius, edges, flag);
+			else if (src.surface->bpp == 32) {
 				if (flag & blitScale)
 					blitRounded32BitScaled(src, pos, clip.rects[i], cornerRadius, edges, flag);
 				else
@@ -2642,6 +2735,11 @@ void gPixmap::blit(const gPixmap& src, const eRect& _pos, const gRegion& clip, i
 		if (flag & blitScale) {
 			e2egl_trace_gpixmap_op("blit-scale-cpu", surface, area, 1, src.surface, flag);
 			e2egl_gpixmap_trace_scope trace_scope("blit-scale-cpu");
+			const gPixmap* picture = smoothPicture(pos & clip.extends & eRect(ePoint(0, 0), size()));
+			if (picture) {
+				blit(*picture, smoothArea, gRegion(area), 0, 0, flag & blitAlphaBlend);
+				continue;
+			}
 			if ((surface->bpp == 32) && (src.surface->bpp == 8)) {
 				const uint8_t* srcptr = (uint8_t*)src.surface->data;
 				uint8_t* dstptr = (uint8_t*)surface->data; // !!
@@ -2670,11 +2768,10 @@ void gPixmap::blit(const gPixmap& src, const eRect& _pos, const gRegion& clip, i
 				} else if (flag & blitAlphaBlend) {
 					for (int y = 0; y < height; ++y) {
 						const uint8_t* src_row_ptr = srcptr + (((y * src_height) / height) * src_stride);
-						gRGB* dst = (gRGB*)dstptr;
-						for (int x = 0; x < width; ++x) {
-							dst->alpha_blend(pal[src_row_ptr[(x * src_width) / width]]);
-							++dst;
-						}
+						blender.row(dstptr, width, [&](int x, uint32_t* out, int count) {
+							for (int i = 0; i < count; ++i)
+								out[i] = pal[src_row_ptr[((x + i) * src_width) / width]];
+						});
 						dstptr += surface->stride;
 					}
 				} else {
@@ -2710,14 +2807,11 @@ void gPixmap::blit(const gPixmap& src, const eRect& _pos, const gRegion& clip, i
 					}
 				} else if (flag & blitAlphaBlend) {
 					for (int y = 0; y < height; ++y) {
-						const gRGB* src_row_ptr = (gRGB*)(srcptr + (((y * src_height) / height) * src_stride));
-						gRGB* dst = (gRGB*)dstptr;
-
-						for (int x = 0; x < width; ++x) {
-							const gRGB& src_pixel = src_row_ptr[(x * src_width) / width];
-							dst->alpha_blend(src_pixel);
-							++dst;
-						}
+						const uint32_t* src_row_ptr = (const uint32_t*)(srcptr + (((y * src_height) / height) * src_stride));
+						blender.row(dstptr, width, [&](int x, uint32_t* out, int count) {
+							for (int i = 0; i < count; ++i)
+								out[i] = src_row_ptr[((x + i) * src_width) / width];
+						});
 						dstptr += surface->stride;
 					}
 				} else {
@@ -2802,13 +2896,9 @@ void gPixmap::blit(const gPixmap& src, const eRect& _pos, const gRegion& clip, i
 							*dst++ = *src++;
 					}
 				} else if (flag & blitAlphaBlend) {
-					int width = area.width();
-					gRGB* src = (gRGB*)srcptr;
-					gRGB* dst = (gRGB*)dstptr;
-					while (width--) {
-						dst->alpha_blend(*src++);
-						++dst;
-					}
+					blender.row(dstptr, area.width(), [&](int x, uint32_t* out, int count) {
+						memcpy(out, srcptr + x, count * 4);
+					});
 				} else
 					memcpy(dstptr, srcptr, area.width() * surface->bypp);
 				srcptr = (uint32_t*)((uint8_t*)srcptr + src.surface->stride);

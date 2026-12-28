@@ -44,6 +44,8 @@ public:
 	/* get (approximate) offset corresponding to PTS */
 	int getOffset(off_t &offset, pts_t &pts, int marg=0);
 	int getNextAccessPoint(pts_t &ts, const pts_t &start, int direction);
+	/* getNextAccessPoint() from the .sc data, for files without .ap (time shift, running recording) */
+	int getNextAccessPointFromStructure(pts_t &ts, off_t &offset, const pts_t &start, int direction);
 		/* this fixes up PTS to end up in a [0..len) range.
 		   discontinuities etc. are handled here.
 		  input:
@@ -74,6 +76,9 @@ public:
 	number of frames skipped. */
 	int findFrame(off_t &offset, size_t &len, int &direction, int frame_types = frametypeI);
 	int findNextPicture(off_t &offset, size_t &len, int &distance, int frame_types = frametypeAll);
+	bool hasStructure() { return m_streaminfo.hasStructure(); }
+	/* offset: an H.264 picture in, the picture after it out. Returns -1 for other codecs and at the end. */
+	int nextH264Picture(off_t &offset);
 
 	/* Retrieve PMT. Returns 0 on success. */
 	int findPMT(eDVBPMTParser::program &program);

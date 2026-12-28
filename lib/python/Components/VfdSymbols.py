@@ -78,7 +78,7 @@ class VFDSymbolsUpdater:
 		elif exists("/proc/stb/lcd/symbol_recording") and exists("/proc/stb/lcd/symbol_record_1") and exists("/proc/stb/lcd/symbol_record_2"):
 			mode = 7
 			path = ""
-		elif BoxInfo.getItem("DisplayRecordingBlink"):
+		elif BoxInfo.getItem("DisplayDigitsOnly"):
 			mode = 8
 			path = "/proc/stb/power/vfd"
 		else:
@@ -265,9 +265,10 @@ class VFDSymbolsUpdater:
 						fileWriteLine("/proc/stb/lcd/symbol_record_1", "0", source=MODULE_NAME)
 						fileWriteLine("/proc/stb/lcd/symbol_record_2", "0", source=MODULE_NAME)
 				case 8:
+					blinkMode = config.usage.blinking_display_clock_during_recording if Screens.Standby.inStandby else config.usage.blinking_rec_symbol_during_recording
 					if not config.lcd.power.value:
 						self.blink = False
-					elif self.blink or (recordings and config.lcd.blinkDuringRecording.value):
+					elif self.blink or (recordings and blinkMode.value == "DisplayBlink"):
 						# Restore power after an off phase even if recording or blinking has stopped.
 						if fileWriteLine(self.recPath, "1" if self.blink else "0", source=MODULE_NAME):
 							self.blink = not self.blink

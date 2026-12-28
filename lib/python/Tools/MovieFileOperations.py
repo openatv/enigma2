@@ -1,5 +1,5 @@
 from datetime import datetime, timezone
-from errno import EEXIST, EINVAL, ENOTSUP, EXDEV
+from errno import EACCES, EEXIST, EINVAL, ENOTSUP, EROFS, EXDEV
 from json import dumps, loads
 from os import O_RDONLY, close, fsync, link, listdir, name as osName, open as openDescriptor, replace, stat, unlink
 from os.path import basename, dirname, getmtime, isdir, isfile, islink, join, lexists, normpath, splitext
@@ -167,20 +167,30 @@ class MovieCutList:
 					length = position
 		else:
 			raise ValueError("Unknown cut list operation")
+		newData = b"".join(MovieFileBundle.CUTS.pack(*x) for x in sorted(entries))
+		if newData != data:  # Unchanged cut lists need no write access.
+			MovieCutList.write(cutsPath, newData)
+		return {"position": position, "length": length}
+
+	@staticmethod
+	def write(cutsPath, data):
 		temporary = f"{cutsPath}.{uuid4().hex}.tmp"
 		try:
 			with open(temporary, "xb") as stream:
-				stream.write(b"".join(MovieFileBundle.CUTS.pack(*x) for x in sorted(entries)))
+				stream.write(data)
 				stream.flush()
 				fsync(stream.fileno())
 			if isfile(cutsPath):
 				copystat(cutsPath, temporary)
 			replace(temporary, cutsPath)
 			syncMovieDirectory(cutsPath)
+		except OSError as error:
+			if error.errno in (EACCES, EROFS):
+				raise ValueError(_("Directory '%s' not writable!") % dirname(cutsPath)) from error
+			raise
 		finally:
 			if lexists(temporary):
 				unlink(temporary)
-		return {"position": position, "length": length}
 
 
 def writeMovieStatus(path, position=None):
@@ -491,6 +501,7 @@ class MovieFileTask(PythonTask):
 					unlink(path)
 				syncMovieDirectory(bundle.path)
 			elif action == "status":
+				result["resetResume"] = self.operation.get("position") is None  # The local resume point is cleared even if the cut list can't be written.
 				result.update(writeMovieStatus(bundle.path, self.operation.get("position")))
 			elif action == "markers":
 				result.update(MovieCutList.update(bundle.path, self.operation["mode"]))

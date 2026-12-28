@@ -57,7 +57,7 @@ def updateMovieResumePoints(results):
 	from Screens import InfoBarGenerics
 	changed = False
 	for result in results:
-		if not result.get("success"):
+		if not result.get("success") and not result.get("resetResume"):
 			continue
 		oldReference = result.get("reference")
 		if not oldReference:

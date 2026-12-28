@@ -137,7 +137,8 @@ int gFBDC::getSurfaceOffset(const gUnmanagedSurface &s) const
 	if (!s.data_phys)
 		return 0;
 
-	return (s.data_phys - fb->getPhysAddr()) / s.stride;
+	// data_phys is an int: above 2 GB it is negative and must not be extended to 64 bit
+	return (static_cast<uint32_t>(s.data_phys) - static_cast<uint32_t>(fb->getPhysAddr())) / s.stride;
 }
 
 std::string gFBDC::getGraphicsBuffering() const
@@ -244,7 +245,7 @@ void gFBDC::exec(const gOpcode *o)
 			surface = surface_back;
 			surface_back = s;
 
-			if (surface.data_phys > surface_back.data_phys)
+			if (static_cast<uint32_t>(surface.data_phys) > static_cast<uint32_t>(surface_back.data_phys))
 				fb->setOffset(surface_back.y);
 			else
 				fb->setOffset(0);

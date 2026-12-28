@@ -32,6 +32,9 @@ public:
 	eDVBVideoSwDemux(eDVBDemux *demux, bool pip);
 	void flushFrameInput();
 	int getFrameInputPTS(pts_t &now) const;
+	/* winding: the file reader sends single key pictures at the right time,
+	 * the decoder shows every one of them at once */
+	void setTrickMode(bool on);
 #endif
 
 private:
@@ -45,6 +48,7 @@ private:
 	void feed(const uint8_t *data, size_t length);
 	void writeFrame();
 	bool entryPoint(const uint8_t *es, size_t length) const;
+	bool pairFields(const uint8_t *&es, size_t &length, int64_t &pts);
 	void reportStreamBase(int64_t pts);
 
 	ePtr<eDVBDemux> m_demux;
@@ -71,9 +75,30 @@ private:
 	bool m_pip = false;
 	bool m_native_frame = false;
 	std::atomic<int64_t> m_submitted_pts{-1};
+	void applyTrickMode(bool on);
+	/* the PiP has no clock of its own: the kernel shows its pictures as they
+	 * leave the decoder, in bursts. The clock is the PCR of the service. */
+	int m_fd_sync = -1;
+	uint32_t m_sync_session = 0;
+	bool m_sync_valid = false;
+	uint32_t m_sync_offset = 0;	/* the PCR against the time, 90 kHz */
+	int32_t m_sync_best = 0;	/* the newest PCR against it in this window */
+	int64_t m_sync_window = 0, m_sync_start = 0, m_sync_set = 0;
+	void syncInput(uint32_t pcr);
+	void syncClock();
+	std::atomic<bool> m_trick{false};
+	/* pictures to pass on after a key picture (its second field) */
+	int m_trick_follow = 0;
+	/* the last two key pictures; the decoder shows one when the next arrives */
+	std::atomic<int64_t> m_trick_last{-1}, m_trick_shown{-1};
 #endif
 	std::vector<uint8_t> m_partial;
 	std::vector<uint8_t> m_pes;
+	/* the first field of an MPEG2 picture, waiting for the second one */
+	int m_field = 0;
+	int m_field_reference = -1;
+	int64_t m_field_pts = -1;
+	std::vector<uint8_t> m_field_es;
 };
 
 #endif

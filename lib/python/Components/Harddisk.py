@@ -1,9 +1,11 @@
+from collections import deque
 from errno import ENOMEDIUM
 from functools import total_ordering
 from glob import glob
 from os import listdir, lstat, mkdir, remove, statvfs, system, walk
 from os.path import abspath, dirname, exists, isfile, islink, ismount, join, realpath
 from re import search, sub
+from threading import Thread
 from time import sleep, time
 
 from enigma import eTimer, getDeviceDB
@@ -130,6 +132,7 @@ class Harddisk:
 		self.dev_path = join("/dev", self.device)
 		self.disk_path = self.dev_path
 		self.modelName = model
+		self.console = Console()
 		print(f"[Harddisk] New Harddisk '{self.device}' -> '{self.dev_path}'.")
 		if not removable:
 			self.startIdle()
@@ -294,10 +297,13 @@ class Harddisk:
 			return -1, -1
 
 	def startIdle(self):
-		if self.bus() == _("External"):  # Disable HDD standby timer.
-			Console().ePopen(("sdparm", "sdparm", "--set=SCT=0", self.disk_path))
+		# Disable the standby timer of the drive. This must not wait for the command, a
+		# sleeping drive spins up first and the user interface is blocked for that long.
+		if self.bus() == _("External"):
+			command = ("sdparm", "sdparm", "--set=SCT=0", self.disk_path)
 		else:
-			Console().ePopen(("hdparm", "hdparm", "-S0", self.disk_path))
+			command = ("hdparm", "hdparm", "-S0", self.disk_path)
+		self.console.ePopen(command, self.standbyTimerDisabled)
 		self.timer = eTimer()
 		self.timer.callback.append(self.runIdle)
 		self.idle_running = True
@@ -309,6 +315,10 @@ class Harddisk:
 		except Exception:
 			self.hdd_timer = False
 		self.setIdleTime(self.max_idle_time)  # Kick the idle polling loop.
+
+	def standbyTimerDisabled(self, data, retVal, extraArgs):
+		if retVal:
+			print(f"[{MODULE_NAME}] Error: Unable to disable the standby timer of '{self.disk_path}'!  (retVal={retVal})")
 
 	def runIdle(self):
 		if not self.max_idle_time:
@@ -416,6 +426,10 @@ class HarddiskManager:
 		self.devices_scanned_on_init = []
 		self.on_partition_list_change = CList()
 		self.console = Console()
+		self.autofsProbes = {}  # Shares that are being tried, with the note to try them once more.
+		self.autofsResults = deque()
+		self.autofsTimer = eTimer()
+		self.autofsTimer.callback.append(self.collectAutofsShares)
 		self.enumerateHotPlugDevices(self.init)
 
 	def init(self):
@@ -634,11 +648,14 @@ class HarddiskManager:
 
 	def enumerateNetworkMounts(self, refresh=False):
 		print("[Harddisk] Enumerating network mounts.")
+		# What is mounted is read from "/proc/mounts". A look at the directory itself makes
+		# autofs mount the share, and that waits for a server that doesn't answer.
+		mounted = {join(x[1], "") for x in getProcMounts() if len(x) > 2 and x[2] != "autofs"}
 		for mount in ("net", "autofs"):
 			netMounts = (exists(join("/media", mount)) and listdir(join("/media", mount))) or []
 			for netMount in netMounts:
 				path = join("/media", mount, netMount, "")
-				if ismount(path):
+				if path in mounted:
 					partition = Partition(mountpoint=path, description=netMount)
 					if str(partition) not in [str(x) for x in self.partitions]:
 						print(f"[Harddisk] New network mount '{mount}' -> '{path}'.")
@@ -646,12 +663,38 @@ class HarddiskManager:
 							self.addMountedPartition(device=path, desc=netMount)
 						else:
 							self.partitions.append(partition)
+				elif mount == "autofs":
+					self.probeAutofsShare(path, netMount)
 		if ismount("/media/hdd") and "/media/hdd/" not in [x.mountpoint for x in self.partitions]:
 			print("[Harddisk] New network mount being used as HDD replacement -> '/media/hdd/'.")
 			if refresh:
 				self.addMountedPartition(device="/media/hdd/", desc="/media/hdd/")
 			else:
 				self.partitions.append(Partition(mountpoint="/media/hdd/", description="/media/hdd"))
+
+	def probeAutofsShare(self, path, name):
+		# A share of autofs that is not mounted is still tried, as before, so that the shares
+		# which are available show up as partitions. This is done in a thread per share, as
+		# every share whose server doesn't answer takes several seconds. The threads only
+		# report the result, collectAutofsShares() does the rest in the main thread.
+		if path in self.autofsProbes:
+			self.autofsProbes[path] = True  # Try once more afterwards, the network may be up by then.
+			return
+		self.autofsProbes[path] = False
+		Thread(target=lambda: self.autofsResults.append((path, name, ismount(path))), name="AutofsProbe", daemon=True).start()
+		self.autofsTimer.start(500, False)
+
+	def collectAutofsShares(self):
+		while self.autofsResults:
+			path, name, mounted = self.autofsResults.popleft()
+			again = self.autofsProbes.pop(path, False)
+			if mounted:
+				print(f"[Harddisk] New network mount 'autofs' -> '{path}'.")
+				self.addMountedPartition(device=path, desc=name)
+			elif again:
+				self.probeAutofsShare(path, name)
+		if not self.autofsProbes:
+			self.autofsTimer.stop()
 
 	def getAutofsMountpoint(self, device):
 		r = self.getMountpoint(device)
@@ -791,6 +834,7 @@ class HarddiskManager:
 		return self.cd
 
 	def getMountedPartitions(self, onlyhotplug=False, mounts=None):
+		self.collectAutofsShares()  # Shares that were mounted in the meantime belong to the list.
 		if mounts is None:
 			mounts = getProcMountsNew()
 		parts = [x for x in self.partitions if (x.is_hotplug or not onlyhotplug) and (x.force_mounted or x.mounted(mounts))]

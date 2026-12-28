@@ -771,7 +771,6 @@ class NetworkPassword(Setup):
 		self.counter = 0
 		self.timer = eTimer()
 		self.timer.callback.append(self.appClosed)
-		self.language = "C.UTF-8"  # This is a complete hack to negate all the plugins that inappropriately change the language!
 
 	def appClosed(self, retVal=ETIMEDOUT):
 		self.timer.stop()

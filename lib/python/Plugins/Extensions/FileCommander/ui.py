@@ -1944,6 +1944,14 @@ class FileCommanderArchiveBase(FileCommanderData):
 		FileCommanderData.__init__(self, session, data)
 
 
+class FileCommanderArchiveMessageBox(MessageBox):
+	def createActionMap(self, prio):
+		super().createActionMap(prio)
+		# GREEN must return the selected directory, just like OK.
+		self["actions"].removeAction(self, "MsgBoxActions", "selectOk")
+		self["actions"].addAction(self, "MsgBoxActions", "selectOk", (self.select, _("Return the current selection response")))
+
+
 class FileCommanderArchiveExtract(FileCommanderArchiveBase):
 	def __init__(self, session, path, target=None):
 		FileCommanderArchiveBase.__init__(self, session, path, target)
@@ -1962,13 +1970,13 @@ class FileCommanderArchiveExtract(FileCommanderArchiveBase):
 		if self.target and self.target.getCurrentDirectory():
 			targetDir = self.target.getCurrentDirectory()
 			choices.insert(2, (_("Other panel directory (%s)") % targetDir, targetDir))
-		self.session.openWithCallback(self.extractArchiveCallback, MessageBox, _("To where would you like to extract '%s'?") % self.path, MessageBox.TYPE_YESNO, list=choices, default=0, windowTitle=self.getTitle())
+		self.session.openWithCallback(self.extractArchiveCallback, FileCommanderArchiveMessageBox, _("To where would you like to extract '%s'?") % self.path, MessageBox.TYPE_YESNO, list=choices, default=0, windowTitle=self.getTitle())
 
 	def extractArchiveCallback(self, target):
 		if target == "\0":
 			minFree = 100  # Get the size of the archive?
 			self.session.openWithCallback(self.extractArchiveCallback, LocationBox, text=_("Select a location into which to extract '%s':") % self.path, currDir=dirname(self.path), minFree=minFree)
-		elif target:
+		elif isinstance(target, str) and target:
 			self.textBuffer = f"- {self.path}:\n- \n"
 			if self.extension == "tar":
 				def displayData(data):
