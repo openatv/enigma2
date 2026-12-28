@@ -2210,6 +2210,7 @@ class SecondInfoBar(Screen):
 				self["key_green"].setText(_("Add Timer"))
 			self.setEvent(self.event)
 		else:  # Without an event nothing of the last service may stay.
+			self.setTitle("")
 			self.cbFunc = None
 			self.event = None
 			self.currentService = None
