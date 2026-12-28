@@ -690,6 +690,9 @@ class MovieList(GUIComponent):
 			self.moviePreviews[path] = pixmap
 			self.invalidateMoviePaths((path,))
 
+	def updateFirstFileEntry(self):
+		self.firstFileEntry = next((index for index, row in enumerate(self.list) if not row[0].flags & eServiceReference.mustDescent), len(self.list))
+
 	def moveToFirstMovie(self):
 		if self.firstFileEntry < len(self.list):
 			self.instance.moveSelectionTo(self.firstFileEntry)
@@ -949,7 +952,7 @@ class MovieList(GUIComponent):
 							self.parentDirectory = index
 							break
 		self.root = root
-		self.firstFileEntry = next((index for index, row in enumerate(self.list) if not row[0].flags & eServiceReference.mustDescent), len(self.list))
+		self.updateFirstFileEntry()
 		self.updateRecordingLengths()
 		# Finally, store a list of all tags which were found. these can be presented to the user to filter the list.
 		# ML: Only use the tags that occur more than once in the list OR that were really in the tag set of some file.

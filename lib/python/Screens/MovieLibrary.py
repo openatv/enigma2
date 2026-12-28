@@ -124,6 +124,7 @@ class MovieFolderView:
 			self.cached = self.rootCached
 			rows = self.rootRows
 		movieList.list = rows
+		movieList.updateFirstFileEntry()
 		movieList.markedPaths.intersection_update(x[0].getPath() for x in rows)
 		if self.cached:
 			movieList.movieMetadata = {x[0].getPath(): x[1].item for x in rows if x[1] is not None}
@@ -478,6 +479,7 @@ class MovieLibraryView:
 		self.list.markedPaths.intersection_update(self.libraryItems)
 		self.screen["MovieSelectionStatus"].text = ngettext("%d movie selected", "%d movies selected", len(self.list.markedPaths)) % len(self.list.markedPaths) if self.list.markedPaths else ""
 		self.list.list = rows
+		self.list.updateFirstFileEntry()
 		self.list.movieMetadata = dict(self.libraryItems)
 		self.list.moviePosters.clear()
 		self.list.moviePreviews.clear()
