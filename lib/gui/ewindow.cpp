@@ -187,7 +187,17 @@ void eWindow::beginAnimation(bool show)
 {
 	animationCompletion = std::make_shared<gAnimationCompletion>();
 	completingShow = show;
-	m_desktop->sendWindowAnimation(show, animationRect(), m_animationStyle, m_animationDurationMs, animationCompletion);
+	gAnimationWindowSpec window;
+	window.rect = animationRect();
+	window.show = show;
+	window.style = m_animationStyle;
+	window.durationMs = m_animationDurationMs;
+	if ((m_flags & wfNoBorder) && window.rect == eRect(position(), size()))
+	{
+		window.radius = getCornerRadius();
+		window.radiusEdges = getCornerRadiusEdges();
+	}
+	m_desktop->sendWindowAnimation(window, animationCompletion);
 	completionTimer->start(20, false);
 }
 

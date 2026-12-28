@@ -3,6 +3,7 @@
 #include <lib/base/ebase.h>
 #include <lib/gdi/grc.h>
 #include <algorithm>
+#include <cmath>
 
 extern void dumpRegion(const gRegion &region);
 
@@ -75,6 +76,46 @@ int eWidgetDesktop::movedWidget(eWidget *root)
 	return 0; /* native move ok */
 }
 
+// The pixels a root window covers completely, in local space. The windows behind
+// show through its rounded corners and their smoothed edge.
+gRegion eWidgetDesktop::roundedShape(eWidget *widget) const
+{
+	const int width = widget->size().width(), height = widget->size().height();
+	if (width <= 0 || height <= 0)
+		return gRegion();
+	const int radius = m_comp_mode == cmImmediate ? widget->getCornerRadius() : 0;
+	if (!radius)
+		return gRegion(eRect(0, 0, width, height));
+
+	const uint8_t edges = widget->m_cornerRadiusEdges;
+	gRegion region;
+	const auto addLines = [&](int top, int bottom, int left, int right) {
+		if (top >= bottom || left >= right)
+			return;
+		if (eRect *last = region.rects.empty() ? nullptr : &region.rects.back(); last && last->bottom() == top && last->left() == left && last->right() == right)
+			last->setBottom(bottom);
+		else
+			region.rects.push_back(eRect(left, top, right - left, bottom - top));
+		region.extends = region.extends.empty() ? region.rects.back() : (region.extends | region.rects.back());
+	};
+	// Distance of the pixel centers from the arc's center. The edge is one pixel wide,
+	// slightly more with software rendering.
+	const float reach = radius - 0.55f;
+	const auto inset = [radius, reach](int line) {
+		const float dy = radius - line - 0.5f;
+		return dy < reach ? std::max(0, (int)std::ceil(radius - 0.5f - std::sqrt(reach * reach - dy * dy))) : radius;
+	};
+	const auto addCorner = [&](int y, int line, uint8_t left, uint8_t right) {
+		addLines(y, y + 1, (edges & left) ? inset(line) : 0, width - ((edges & right) ? inset(line) : 0));
+	};
+	for (int line = 0; line < radius; ++line)
+		addCorner(line, line, gPixmap::RADIUS_TOP_LEFT, gPixmap::RADIUS_TOP_RIGHT);
+	addLines(radius, height - radius, 0, width);
+	for (int line = radius - 1; line >= 0; --line)
+		addCorner(height - 1 - line, line, gPixmap::RADIUS_BOTTOM_LEFT, gPixmap::RADIUS_BOTTOM_RIGHT);
+	return region;
+}
+
 void eWidgetDesktop::calcWidgetClipRegion(eWidget *widget, gRegion &parent_visible, bool parent)
 {
 	const bool propagate_child_occlusion = parent && widget->isTransparent() && m_comp_mode == cmImmediate && m_screen.m_dc && m_screen.m_dc->isHardwareAccelerated();
@@ -87,8 +128,17 @@ void eWidgetDesktop::calcWidgetClipRegion(eWidget *widget, gRegion &parent_visib
 		widget->m_visible_region &= parent_visible; // in parent space!
 
 		if (!widget->isTransparent() && !widget->isModal() && (!widget->m_gradient_alphablend || parent) && (widget->m_cornerRadius == 0 || parent) && (!widget->m_alphaBlend || parent))
+		{
 				/* remove everything this widget will contain from parent's visible list, unless widget is transparent. */
-			parent_visible -= widget->m_visible_region; // will remove child regions too!
+			if (parent && widget->m_cornerRadius)
+			{
+				gRegion covered = roundedShape(widget);
+				covered.moveBy(widget->position());
+				parent_visible -= covered & widget->m_visible_region;
+			}
+			else
+				parent_visible -= widget->m_visible_region; // will remove child regions too!
+		}
 
 			/* now prepare for recursing to childs */
 		widget->m_visible_region.moveBy(-widget->position());            // now in local space
@@ -338,7 +388,10 @@ void eWidgetDesktop::paintLayer(eWidget *widget, int layer)
 	painter.moveOffset(-comp->m_position);
 	if (widget->m_cornerRadius > 0 || widget->m_gradient_set || widget->m_alphaBlend)
 	{
-		painter.resetClip(comp->m_dirty_region);
+		// Only what the widget covers: the windows behind it are painted already.
+		gRegion own = widget->m_visible_with_childs & roundedShape(widget);
+		own.moveBy(widget->position());
+		painter.resetClip(comp->m_dirty_region & own);
 		painter.setBackgroundColor(gRGB(0, 0, 0, 0xFF));
 		painter.clear();
 	}
@@ -694,14 +747,14 @@ void eWidgetDesktop::sendHide(ePoint point, eSize size, int animation, int durat
 	painter.sendHide(point, size, animation, durationMs);
 }
 
-void eWidgetDesktop::sendWindowAnimation(bool show, const eRect& rect, int animation, int durationMs, gAnimationToken completion)
+void eWidgetDesktop::sendWindowAnimation(const gAnimationWindowSpec& window, gAnimationToken completion) const
 {
 	if (!supportsShowHideAnimations()) {
 		completion->done = true;
 		return;
 	}
 	gPainter painter(m_screen.m_dc);
-	painter.sendWindowAnimation(show, rect.topLeft(), rect.size(), animation, durationMs, completion);
+	painter.sendWindowAnimation(window, completion);
 }
 
 eRect eWidgetDesktop::bounds() const

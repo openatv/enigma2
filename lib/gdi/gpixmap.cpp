@@ -1027,7 +1027,7 @@ void gPixmap::drawRectangleNew(const gRegion& region, const eRect& area, const g
 
 			const int samples = 4;
 			const int r2 = r * r;
-			const int innerR = r - borderWidth;
+			const int innerR = std::max(0, r - borderWidth);
 			const int innerR2 = innerR * innerR;
 			const double invSamples = 1.0 / (samples * samples);
 
@@ -1038,7 +1038,7 @@ void gPixmap::drawRectangleNew(const gRegion& region, const eRect& area, const g
 
 					int px = cx + x;
 					int py = cy + y;
-					if (px < area.left() || px >= area.right() || py < area.top() || py >= area.bottom())
+					if (px < reg.left() || px >= reg.right() || py < reg.top() || py >= reg.bottom())
 						continue;
 
 					uint32_t* dst = (uint32_t*)((uint8_t*)surface->data + py * surface->stride + px * surface->bypp);
@@ -1081,103 +1081,40 @@ void gPixmap::drawRectangleNew(const gRegion& region, const eRect& area, const g
 		if (brr)
 			drawCorner(area.right() - brr, area.bottom() - brr, brr, false, false);
 
+		// The straight parts, limited to this clip rectangle.
+		const auto blendRect = [&](int x0, int y0, int x1, int y1, uint32_t col) {
+			x0 = std::max(x0, reg.left());
+			x1 = std::min(x1, reg.right());
+			y0 = std::max(y0, reg.top());
+			y1 = std::min(y1, reg.bottom());
+			for (int y = y0; y < y1; ++y) {
+				gRGB* dst = (gRGB*)((uint8_t*)surface->data + y * surface->stride + x0 * surface->bypp);
+				for (int x = x0; x < x1; ++x, ++dst)
+					dst->alpha_blend(gRGB(col));
+			}
+		};
+		// The corners' share of the sides, rounded or not.
+		const int tl = std::max(tlr, borderWidth), tr = std::max(trr, borderWidth);
+		const int bl = std::max(blr, borderWidth), br = std::max(brr, borderWidth);
+		const int topHeight = std::max(tl, tr), bottomHeight = std::max(bl, br);
+		const int fillTop = area.top() + borderWidth, fillBottom = area.bottom() - borderWidth;
+		const int fillLeft = area.left() + borderWidth, fillRight = area.right() - borderWidth;
+
 		// Borders
-		if (borderWidth > 0) {
-			// Top Border
-			for (int y = 0; y < borderWidth; ++y) {
-				int py = area.top() + y;
-				int x_start = (tlr > 0) ? area.left() + tlr : area.left();
-				int x_end = (trr > 0) ? area.right() - trr : area.right();
-				gRGB* dst = (gRGB*)(uint32_t*)((uint8_t*)surface->data + py * surface->stride + x_start * surface->bypp);
-				for (int x = x_start; x < x_end; ++x, ++dst)
-					dst->alpha_blend(gRGB(borderCol));
-			}
+		blendRect(area.left() + tlr, area.top(), area.right() - trr, fillTop, borderCol);
+		blendRect(area.left() + blr, fillBottom, area.right() - brr, area.bottom(), borderCol);
+		blendRect(area.left(), area.top() + tl, fillLeft, area.bottom() - bl, borderCol);
+		blendRect(fillRight, area.top() + tr, area.right(), area.bottom() - br, borderCol);
+		// Next to arcs smaller than the border.
+		blendRect(area.left(), area.top() + tlr, area.left() + tlr, fillTop, borderCol);
+		blendRect(area.right() - trr, area.top() + trr, area.right(), fillTop, borderCol);
+		blendRect(area.left(), fillBottom, area.left() + blr, area.bottom() - blr, borderCol);
+		blendRect(area.right() - brr, fillBottom, area.right(), area.bottom() - brr, borderCol);
 
-			// Bottom Border
-			for (int y = 0; y < borderWidth; ++y) {
-				int py = area.bottom() - 1 - y;
-				int x_start = (blr > 0) ? area.left() + blr : area.left();
-				int x_end = (brr > 0) ? area.right() - brr : area.right();
-				gRGB* dst = (gRGB*)(uint32_t*)((uint8_t*)surface->data + py * surface->stride + x_start * surface->bypp);
-				for (int x = x_start; x < x_end; ++x, ++dst)
-					dst->alpha_blend(gRGB(borderCol));
-			}
-
-			// Left Border
-			for (int x = 0; x < borderWidth; ++x) {
-				int px = area.left() + x;
-				int y_start = (tlr > 0) ? area.top() + tlr : area.top();
-				int y_end = (blr > 0) ? area.bottom() - blr : area.bottom();
-				for (int y = y_start; y < y_end; ++y) {
-					gRGB* dst = (gRGB*)(uint32_t*)((uint8_t*)surface->data + y * surface->stride + px * surface->bypp);
-					dst->alpha_blend(gRGB(borderCol));
-				}
-			}
-
-			// Right Border
-			for (int x = 0; x < borderWidth; ++x) {
-				int px = area.right() - 1 - x;
-				int y_start = (trr > 0) ? area.top() + trr : area.top();
-				int y_end = (brr > 0) ? area.bottom() - brr : area.bottom();
-				for (int y = y_start; y < y_end; ++y) {
-					gRGB* dst = (gRGB*)(uint32_t*)((uint8_t*)surface->data + y * surface->stride + px * surface->bypp);
-					dst->alpha_blend(gRGB(borderCol));
-				}
-			}
-		}
-
-		// Top-Fill
-		{
-			int y0 = area.top() + borderWidth;
-			int y1 = area.top() + ((tlr > 0 || trr > 0) ? std::max(tlr, trr) : borderWidth);
-
-			int x_start = area.left() + borderWidth;
-			if (tlr > 0)
-				x_start = std::min(x_start + tlr, area.left() + tlr);
-
-			int x_end = area.right() - borderWidth;
-			if (trr > 0)
-				x_end = std::max(x_end - trr, area.right() - trr);
-
-			for (int y = y0; y < y1; ++y) {
-				gRGB* dst = (gRGB*)(uint32_t*)((uint8_t*)surface->data + y * surface->stride + x_start * surface->bypp);
-				for (int x = x_start; x < x_end; ++x, ++dst)
-					dst->alpha_blend(gRGB(fillCol));
-			}
-		}
-
-
-		// Bottom-Fill
-		{
-			int y0 = area.bottom() - ((blr > 0 || brr > 0) ? std::max(blr, brr) : borderWidth);
-			int y1 = area.bottom() - borderWidth;
-
-			int x_start = area.left() + borderWidth;
-			if (blr > 0)
-				x_start = std::min(x_start + blr, area.left() + blr);
-
-			int x_end = area.right() - borderWidth;
-			if (brr > 0)
-				x_end = std::max(x_end - brr, area.right() - brr);
-
-			for (int y = y0; y < y1; ++y) {
-				gRGB* dst = (gRGB*)(uint32_t*)((uint8_t*)surface->data + y * surface->stride + x_start * surface->bypp);
-				for (int x = x_start; x < x_end; ++x, ++dst)
-					dst->alpha_blend(gRGB(fillCol));
-			}
-		}
-
-		// Middle-Fill
-		{
-			int y0 = area.top() + ((tlr || trr) ? std::max(tlr, trr) : borderWidth);
-			int y1 = area.bottom() - ((blr || brr) ? std::max(blr, brr) : borderWidth);
-
-			for (int y = y0; y < y1; ++y) {
-				gRGB* dst = (gRGB*)(uint32_t*)((uint8_t*)surface->data + y * surface->stride + (area.left() + borderWidth) * surface->bypp);
-				for (int x = area.left() + borderWidth; x < area.right() - borderWidth; ++x, ++dst)
-					dst->alpha_blend(gRGB(fillCol));
-			}
-		}
+		// Top, bottom and middle fill
+		blendRect(area.left() + tl, fillTop, area.right() - tr, area.top() + topHeight, fillCol);
+		blendRect(area.left() + bl, area.bottom() - bottomHeight, area.right() - br, fillBottom, fillCol);
+		blendRect(fillLeft, area.top() + topHeight, fillRight, area.bottom() - bottomHeight, fillCol);
 	}
 }
 

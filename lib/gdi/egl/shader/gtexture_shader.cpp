@@ -39,6 +39,7 @@ static const char *fragment_shader_es3 = R"(#version 300 es
     uniform int u_output_bgra;
     
     uniform vec4 u_rect_size;
+    uniform vec2 u_rect_scale;
     uniform float u_radius;
     uniform int u_edges;
 
@@ -68,7 +69,7 @@ static const char *fragment_shader_es3 = R"(#version 300 es
     void main() {
         float coverage = 1.0;
         if (u_radius > 0.0) {
-            coverage = roundedCoverage(v_pos - u_rect_size.xy);
+            coverage = roundedCoverage((v_pos - u_rect_size.xy) * u_rect_scale);
             if (coverage <= 0.0)
                 discard;
         }
@@ -170,6 +171,7 @@ static const char *fragment_shader_es2 = R"(#version 100
     uniform int u_output_bgra;
     
     uniform vec4 u_rect_size;
+    uniform vec2 u_rect_scale;
     uniform float u_radius;
     // Per-corner radii (GLSL ES 1.00 has no bitwise ops on integers)
     uniform float u_r_tl;
@@ -207,7 +209,7 @@ static const char *fragment_shader_es2 = R"(#version 100
     void main() {
         float coverage = 1.0;
         if (u_radius > 0.0) {
-            coverage = roundedCoverage(v_pos - u_rect_size.xy);
+            coverage = roundedCoverage((v_pos - u_rect_size.xy) * u_rect_scale);
             if (coverage <= 0.0)
                 discard;
         }
@@ -349,6 +351,7 @@ bool gTextureShader::init()
     currentPremultipliedLocation = glGetUniformLocation(m_program_id, "u_current_premultiplied");
     previousPremultipliedLocation = glGetUniformLocation(m_program_id, "u_previous_premultiplied");
     m_rect_size_location   = glGetUniformLocation(m_program_id, "u_rect_size");
+    m_rect_scale_location  = glGetUniformLocation(m_program_id, "u_rect_scale");
     m_radius_location      = glGetUniformLocation(m_program_id, "u_radius");
     m_edges_location       = glGetUniformLocation(m_program_id, "u_edges");
 
@@ -519,7 +522,8 @@ void gTextureShader::setFramebufferResolution(float width, float height)
 }
 
 void gTextureShader::drawTexture(float x, float y, float width, float height, GLuint texture_id, float global_alpha, float radius, uint8_t edges, float u0, float v0, float u1, float v1, int alpha_test,
-								 bool luma_texture, float mask_x, float mask_y, float mask_width, float mask_height, bool output_bgra, GLuint previousTexture, float transition, bool currentPremultiplied, bool previousPremultiplied)
+								 bool luma_texture, float mask_x, float mask_y, float mask_width, float mask_height, bool output_bgra, GLuint previousTexture, float transition, bool currentPremultiplied, bool previousPremultiplied,
+								 float mask_scale_x, float mask_scale_y)
 {
     bind();
     
@@ -550,6 +554,7 @@ void gTextureShader::drawTexture(float x, float y, float width, float height, GL
 	}
 
     m_uniforms.uniform4f(m_rect_size_location, mask_x, mask_y, mask_width, mask_height);
+    m_uniforms.uniform2f(m_rect_scale_location, mask_scale_x, mask_scale_y);
     m_uniforms.uniform1f(m_radius_location, radius);
 
     if (gles::isGLES3()) {

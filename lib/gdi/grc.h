@@ -65,6 +65,9 @@ struct gAnimationWindowSpec {
 	bool show = true;
 	int style = -1;      // < 0: adaptive style
 	int durationMs = 0;
+	// The window's rounded corners; what is behind them stays in place.
+	int radius = 0;
+	uint8_t radiusEdges = 0;
 };
 
 struct gAnimationSelectionSpec : gSelectionMove {
@@ -443,7 +446,7 @@ public:
 	void startAnimation(gAnimationSpec spec);
 	void sendShow(ePoint point, eSize size, int animation = -1, int durationMs = 0);
 	void sendHide(ePoint point, eSize size, int animation = -1, int durationMs = 0);
-	void sendWindowAnimation(bool show, ePoint point, eSize size, int animation, int durationMs, gAnimationToken completion);
+	void sendWindowAnimation(const gAnimationWindowSpec& window, gAnimationToken completion);
 	void sendListboxAnimation(gAnimationSelectionSpec selection);
 	void sendListboxAnimationCancel(unsigned long long source = 0);
 

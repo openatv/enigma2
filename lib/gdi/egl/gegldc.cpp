@@ -3092,7 +3092,7 @@ void gEGLDC::copiedTextureSize(GLuint texture, int& width, int& height) const {
 	}
 }
 
-void gEGLDC::drawCopiedFrameTexture(GLuint texture, const eRect& dest, const eRect& source, float alpha, bool blend, const gRoundedClip* clip) {
+void gEGLDC::drawCopiedFrameTexture(GLuint texture, const eRect& dest, const eRect& source, float alpha, bool blend, const gRoundedClip* clip, const gWindowCorners& corners) {
 	e2eglScopedTimer timer(m_frame_stats.copy_us);
 	if (!texture || dest.empty() || source.empty())
 		return;
@@ -3126,12 +3126,21 @@ void gEGLDC::drawCopiedFrameTexture(GLuint texture, const eRect& dest, const eRe
 	}
 
 	if (!clip || !m_texture_shader.drawClippedCopy(dest, texture, u0, v0, u1, v1, *clip))
-		m_texture_shader.drawTexture(dest.x(), dest.y(), dest.width(), dest.height(), texture, clampFloat(alpha, 0.0f, 1.0f), 0.0f, 0, u0, v0, u1, v1, false);
+		drawWindowTexture(texture, dest, source, clampFloat(alpha, 0.0f, 1.0f), corners, u0, v0, u1, v1);
 	++m_frame_stats.frame_copy_draws;
 	m_frame_stats.frame_copy_pixels += rectPixels(dest);
 }
 
-void gEGLDC::drawStripedWindowTexture(GLuint texture, const eRect& source, float visible_progress) {
+// The corners are cut in the window's own pixels: they stretch and move with its picture.
+void gEGLDC::drawWindowTexture(GLuint texture, const eRect& dest, const eRect& source, float alpha, const gWindowCorners& corners, float u0, float v0, float u1, float v1) {
+	const float scale_x = (float)source.width() / dest.width();
+	const float scale_y = (float)source.height() / dest.height();
+	const eRect& window = corners.window;
+	m_texture_shader.drawTexture(dest.x(), dest.y(), dest.width(), dest.height(), texture, alpha, corners.radius, corners.edges, u0, v0, u1, v1, gTextureShader::alphaTestOff, false,
+		dest.x() + (window.x() - source.x()) / scale_x, dest.y() + (window.y() - source.y()) / scale_y, window.width(), window.height(), false, 0, 1.0f, false, false, scale_x, scale_y);
+}
+
+void gEGLDC::drawStripedWindowTexture(GLuint texture, const eRect& source, float visible_progress, const gWindowCorners& corners) {
 	const int strips = 8;
 	const int strip_width = std::max(1, source.width() / strips);
 
@@ -3149,7 +3158,7 @@ void gEGLDC::drawStripedWindowTexture(GLuint texture, const eRect& source, float
 		eRect strip_dest = strip_source;
 		const int offset = (int)((1.0f - local) * source.height() * 0.18f);
 		strip_dest.moveBy(0, (i & 1) ? offset : -offset);
-		drawCopiedFrameTexture(texture, strip_dest, strip_source, local, true);
+		drawCopiedFrameTexture(texture, strip_dest, strip_source, local, true, nullptr, corners);
 	}
 }
 
@@ -3234,15 +3243,15 @@ eRect gEGLDC::animatedWindowDestRect(const eRect& source, float visible_progress
 	return eRect((int)x, (int)y, std::max(1, (int)w), std::max(1, (int)h));
 }
 
-void gEGLDC::drawAnimatedWindowTexture(GLuint texture, const eRect& source, float visible_progress, bool show, int animation) {
+void gEGLDC::drawAnimatedWindowTexture(GLuint texture, const eRect& source, float visible_progress, bool show, int animation, const gWindowCorners& corners) {
 	if (windowAnimationIsStriped(animation)) {
-		drawStripedWindowTexture(texture, source, visible_progress);
+		drawStripedWindowTexture(texture, source, visible_progress, corners);
 		return;
 	}
 
 	float alpha = visible_progress;
 	eRect dest = animatedWindowDestRect(source, visible_progress, show, animation, &alpha);
-	drawCopiedFrameTexture(texture, dest, source, alpha, true);
+	drawCopiedFrameTexture(texture, dest, source, alpha, true, nullptr, corners);
 }
 
 void gEGLDC::deleteCompactTextures()
@@ -3291,7 +3300,7 @@ bool gEGLDC::captureSceneTexture(GLuint& texture, const eRect& source)
 	return true;
 }
 
-void gEGLDC::drawCompactTexture(GLuint texture, const eRect& dest, float alpha, bool blend)
+void gEGLDC::drawCompactTexture(GLuint texture, const eRect& dest, const eRect& source, float alpha, bool blend, const gWindowCorners& corners)
 {
 	if (blend) {
 		glEnable(GL_BLEND);
@@ -3299,7 +3308,7 @@ void gEGLDC::drawCompactTexture(GLuint texture, const eRect& dest, float alpha, 
 	} else {
 		glDisable(GL_BLEND);
 	}
-	m_texture_shader.drawTexture(dest.x(), dest.y(), dest.width(), dest.height(), texture, alpha, 0, 0, 0, 1, 1, 0);
+	drawWindowTexture(texture, dest, source, alpha, corners, 0, 1, 1, 0);
 	++m_frame_stats.frame_copy_draws;
 	m_frame_stats.frame_copy_pixels += rectPixels(dest);
 }
@@ -3344,6 +3353,7 @@ void gEGLDC::queueWindowAnimation(const gAnimationSpec& spec) {
 			m_pending_window_animation.style = animation;
 			m_pending_window_animation.durationMs = window.durationMs;
 			m_pending_window_animation.explicitStyle = explicitStyle;
+			m_pending_window_animation.corners = {window.rect, window.radius, window.radiusEdges};
 			if (e2eglTraceGlEnabled())
 				eDebug("[e2egl:animation] pending style=%d explicit=%d show=%d rect=%d,%d %dx%d", animation, explicitStyle, window.show, rect.x(), rect.y(), rect.width(), rect.height());
 		}
@@ -3376,6 +3386,7 @@ bool gEGLDC::runPendingWindowAnimation() {
 			effect->source = pending.rect;
 			effect->show = pending.show;
 			effect->style = pending.style;
+			effect->corners = pending.corners;
 			if (startEventAnimation(m_compactOld, m_compactNew, true, pending.rect, pending.show, duration, effect, pending.style, true, completion)) {
 				completionGuard.transfer();
 				return true;
@@ -3450,6 +3461,7 @@ bool gEGLDC::runPendingWindowAnimation() {
 	effect->source = source;
 	effect->show = show;
 	effect->style = animation;
+	effect->corners = m_pending_window_animation.corners;
 	if (startEventAnimation(old_frame, new_frame, use_scene_frames, source, show, duration_ms, effect, animation, false, completion)) {
 		completionGuard.transfer();
 		return true;
