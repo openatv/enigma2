@@ -80,7 +80,7 @@ public:
 	void sendShow(ePoint point, eSize size, int animation = -1, int durationMs = 0);
 	void sendHide(ePoint point, eSize size, int animation = -1, int durationMs = 0);
 #ifndef SWIG
-	void sendWindowAnimation(const gAnimationWindowSpec& window, gAnimationToken completion);
+	void sendWindowAnimation(const gAnimationWindowSpec& window, gAnimationToken completion) const;
 #endif
 	eRect bounds() const; // returns area inside margins
 	eRect margins() const { return m_margins; }

@@ -747,7 +747,7 @@ void eWidgetDesktop::sendHide(ePoint point, eSize size, int animation, int durat
 	painter.sendHide(point, size, animation, durationMs);
 }
 
-void eWidgetDesktop::sendWindowAnimation(const gAnimationWindowSpec& window, gAnimationToken completion)
+void eWidgetDesktop::sendWindowAnimation(const gAnimationWindowSpec& window, gAnimationToken completion) const
 {
 	if (!supportsShowHideAnimations()) {
 		completion->done = true;
