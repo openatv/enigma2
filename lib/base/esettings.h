@@ -109,6 +109,7 @@ public:
   static void setAudioDefaultDDP(bool value) { audio_defaultddp = value; }
   static void setAudioUseCache(bool value) { audio_usecache = value; }
   static void setHttpStartDelay(int value) { http_startdelay = value; }
+  static void setIptvSingleConnection(bool value) { iptv_single_connection = value; }
   static void setRamTimeshift(int delay) {
       if (delay < 0)
           delay = 0;
@@ -126,6 +127,7 @@ public:
   static bool audio_defaultddp;
   static bool audio_usecache;
   static int http_startdelay;
+  static bool iptv_single_connection;
 
   static std::string audio_autoselect1;
   static std::string audio_autoselect2;
