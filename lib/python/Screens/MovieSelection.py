@@ -44,7 +44,7 @@ from Tools.CopyFiles import copyFiles, deleteFiles, moveFiles
 from Tools.Directories import SCOPE_HDD, isPluginInstalled, resolveFilename
 from Tools.MovieFileOperations import isMovieFolderLocked
 from Tools.MovieMaintenance import MovieStructure, movieMaintenanceState
-from Tools.MoviePlaylist import moviePlayQueue
+from Tools.MoviePlaylist import findPlayableMovie, moviePlayQueue, showSkippedMovies
 from Tools.NumericalTextInput import NumericalTextInput
 from Tools.Trashcan import TRASHCAN, TrashInfo, cleanAll, getTrashcan
 
@@ -1308,6 +1308,11 @@ class MovieSelection(Screen, SelectionEventInfo, InfoBarBase, ProtectedScreen):
 
 	def playServicesConfirmed(self, services, index, answer):
 		if answer:
+			index, skipped = findPlayableMovie(services, range(index, len(services)))
+			if index is None:
+				self.session.open(MessageBox, _("No playable entries found in this playlist."), type=MessageBox.TYPE_INFO)
+				return
+			showSkippedMovies(skipped)
 			self.autoPreviewTimer.stop()
 			if self.list.playInBackground:
 				self.list.playInBackground = None
@@ -1322,6 +1327,8 @@ class MovieSelection(Screen, SelectionEventInfo, InfoBarBase, ProtectedScreen):
 					return
 			playlist[:] = services
 			self.saveconfig()
+			if self.libraryActive:  # STOP returns to the same library page.
+				MovieLibraryView.returnState = (dict(self.libraryView.parameters), list(self.libraryView.history), service.getPath())
 			self.close(service)
 
 	def saveLocalSettings(self):

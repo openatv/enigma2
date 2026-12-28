@@ -448,7 +448,7 @@ class MovieLibraryView:
 			if len(items) == 1 and not result.get("hasMore") and isfile(items[0].get("path") or ""):  # A group with one file plays directly.
 				self.parameters = self.history.pop()[0]
 				self.updatePageActions()
-				self.playServices([self.createService(items[0])])
+				self.screen.playServices([self.createService(items[0])])
 				return
 		current = self.list.getCurrent()
 		currentPath = self.restorePath or (current.getPath() if current is not None else "")
@@ -561,7 +561,7 @@ class MovieLibraryView:
 		elif not isfile(service.getPath()):
 			self.session.open(MessageBox, _("This movie is currently unavailable. Check its storage device or network mount."), type=MessageBox.TYPE_INFO)
 		else:
-			self.playServices([service])
+			self.screen.playServices([service])
 
 	def seasonsLoaded(self, item, result):
 		self.setBusy(False)
@@ -652,11 +652,6 @@ class MovieLibraryView:
 			self.parameters.update(page=1)
 			self.parameters[field] = value.strip()
 			self.load()
-
-	def playServices(self, services, index=0):
-		if 0 <= index < len(services):
-			MovieLibraryView.returnState = (dict(self.parameters), list(self.history), services[index].getPath())
-		self.screen.playServices(services, index)
 
 	def getCurrentSelection(self):
 		return self.list.l.getCurrentSelection()

@@ -509,23 +509,16 @@ class MovieSelectionActions:
 				self.screen.session.open(MessageBox, _("Open DVD images individually with the DVD player."), type=MessageBox.TYPE_INFO)
 			else:
 				self.clearMarks()
-				self.playServices(services)
+				self.screen.playServices(services)
 
 	def playShuffled(self):
 		# DVD images need the DVD player and cannot be part of a playlist.
 		services = [x[0] for x in self.screen.list.list if self.isMediaItem(x) and splitext(x[0].getPath())[1].lower() not in DVD_EXTENSIONS]
 		if services:
 			shuffle(services)
-			self.playServices(services)
+			self.screen.playServices(services)
 		else:
 			self.screen.session.open(MessageBox, _("There are no movies to play in this list."), type=MessageBox.TYPE_INFO)
-
-	def playServices(self, services, index=0):
-		# Library playback goes through the library view, so STOP returns to the same page.
-		if self.screen.libraryActive:
-			self.screen.libraryView.playServices(services, index)
-		else:
-			self.screen.playServices(services, index)
 
 	def markers(self, mode, label):
 		operations = [dict(x, mode=mode) for x in self.operations("markers")]
@@ -950,7 +943,7 @@ class MovieSelectionActions:
 			service.setName(item.get("title", ""))
 			services.append(service)
 		if services:
-			self.playServices(services, index)
+			self.screen.playServices(services, index)
 
 	def queueFile(self, saving):
 		path = config.movielist.lastPlaylistPath.value

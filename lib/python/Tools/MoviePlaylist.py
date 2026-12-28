@@ -1,13 +1,15 @@
 from json import dumps, loads
 from os import fsync, unlink
-from os.path import dirname, isabs, join, normpath, splitext
+from os.path import dirname, exists, isabs, join, normpath, splitext
 from re import IGNORECASE, match
 from urllib.parse import unquote
 
 from Components.config import config
 from Components.FileList import AUDIO_EXTENSIONS, MOVIE_EXTENSIONS
+from Screens.MessageBox import MessageBox
 from Tools.Directories import SCOPE_CONFIG, resolveFilename
 from Tools.MovieFileOperations import writeMovieText
+from Tools.Notifications import AddPopup
 
 
 class MoviePlayQueue:
@@ -112,6 +114,25 @@ def readMoviePlaylist(path):
 		if len(items) > MoviePlayQueue.LIMIT:
 			raise ValueError(_("The playlist contains too many movies."))
 	return items
+
+
+def findPlayableMovie(services, indexes):
+	# Returns the first index whose file exists, or None, and the number of missing files before it.
+	skipped = 0
+	result = None
+	for index in indexes:
+		path = services[index].getPath()
+		if not path.startswith("/") or exists(path):  # Streams and Blu-ray services have no plain path.
+			result = index
+			break
+		print(f"[MoviePlaylist] Skipping missing file '{path}'.")
+		skipped += 1
+	return result, skipped
+
+
+def showSkippedMovies(count):
+	if count:
+		AddPopup(text=ngettext("%d missing file was skipped.", "%d missing files were skipped.", count) % count, type=MessageBox.TYPE_INFO, timeout=5)
 
 
 def writeMoviePlaylist(path, items, overwrite=False):

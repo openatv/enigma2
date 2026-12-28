@@ -21,6 +21,7 @@ from Screens.MessageBox import MessageBox
 from Screens.MovieSelectionActions import MoviePlayerFileActions
 from Screens.Screen import Screen
 from Tools.Directories import fileExists
+from Tools.MoviePlaylist import findPlayableMovie, showSkippedMovies
 
 import enigma
 eProfileWrite("LOAD:enigma")
@@ -675,7 +676,7 @@ class MoviePlayer(InfoBarAspectSelection, InfoBarSimpleEventView, InfoBarBase, I
 			if next_service is not None:
 				if config.usage.next_movie_msg.value:
 					self.displayPlayedName(next_service, item, length)
-				self.session.nav.playService(next_service)
+				self.session.nav.playService(next_service, forceRestart=next_service == self.cur_service)  # A loop can return to the same movie.
 				self.cur_service = next_service
 			else:
 				if answer == "playlist":
@@ -835,11 +836,14 @@ class MoviePlayer(InfoBarAspectSelection, InfoBarSimpleEventView, InfoBarBase, I
 			if item == service:
 				if config.usage.on_movie_eof.value == "repeatcurrent":
 					return service, i + 1, len(playlist)
-				i += 1
-				if i < len(playlist):
-					return playlist[i], i + 1, len(playlist)
-				elif config.usage.on_movie_eof.value == "loop":
-					return playlist[0], 1, len(playlist)
+				indexes = list(range(i + 1, len(playlist)))
+				if config.usage.on_movie_eof.value == "loop":
+					indexes.extend(range(i + 1))
+				index, skipped = findPlayableMovie(playlist, indexes)
+				showSkippedMovies(skipped)
+				if index is not None:
+					return playlist[index], index + 1, len(playlist)
+				break
 		return None, 0, 0
 
 	def displayPlayedName(self, ref, index, n):
