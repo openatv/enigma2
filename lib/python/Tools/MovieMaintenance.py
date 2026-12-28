@@ -2,6 +2,7 @@ from collections import OrderedDict
 from os import listdir, lstat, scandir, stat, unlink
 from os.path import basename, dirname, isabs, isfile, islink, join, lexists, normpath, realpath, splitext
 from stat import S_ISREG
+from struct import unpack_from
 from time import monotonic, time
 
 from Components.FileList import KNOWN_EXTENSIONS, MOVIE_EXTENSIONS
@@ -106,6 +107,28 @@ class MovieStructure:
 				if isfile(candidate):
 					return {"mediaStructure": _("Movie"), "playPath": candidate}
 		return {}
+
+	@staticmethod
+	def isBlurayImage(path):
+		# Blu-ray images use UDF 2.50 or later, DVD images use UDF 1.02.
+		result = False
+		try:
+			with open(path, "rb") as stream:
+				stream.seek(256 * 2048)
+				anchor = stream.read(2048)
+				if len(anchor) == 2048 and unpack_from("<H", anchor)[0] == 2:
+					length, sector = unpack_from("<II", anchor, 16)
+					stream.seek(sector * 2048)
+					for index in range(min(length // 2048, 32)):
+						descriptor = stream.read(2048)
+						if len(descriptor) < 2048 or unpack_from("<H", descriptor)[0] == 8:  # Terminating descriptor.
+							break
+						if unpack_from("<H", descriptor)[0] == 6:  # Logical volume descriptor.
+							result = descriptor[217:240].startswith(b"*OSTA UDF Compliant") and unpack_from("<H", descriptor, 240)[0] >= 0x0250
+							break
+		except OSError:
+			pass
+		return result
 
 
 class MovieCatalogueJob(Job):

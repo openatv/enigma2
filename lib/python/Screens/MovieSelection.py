@@ -43,7 +43,7 @@ from Tools.BoundFunction import boundFunction
 from Tools.CopyFiles import copyFiles, deleteFiles, moveFiles
 from Tools.Directories import SCOPE_HDD, isPluginInstalled, resolveFilename
 from Tools.MovieFileOperations import isMovieFolderLocked
-from Tools.MovieMaintenance import movieMaintenanceState
+from Tools.MovieMaintenance import MovieStructure, movieMaintenanceState
 from Tools.MoviePlaylist import moviePlayQueue
 from Tools.NumericalTextInput import NumericalTextInput
 from Tools.Trashcan import TRASHCAN, TrashInfo, cleanAll, getTrashcan
@@ -1042,9 +1042,12 @@ class MovieSelection(Screen, SelectionEventInfo, InfoBarBase, ProtectedScreen):
 					if metadata["mediaStructure"] == "DVD":
 						Screens.InfoBar.InfoBar.instance.checkTimeshiftRunning(boundFunction(self.playStructureDVD, join(playPath, "")))
 					else:
-						serviceType = eServiceReference.idServiceM2TS if metadata["mediaStructure"] == "Blu-ray" else eServiceReference.idDVB if splitext(playPath)[1].lower() == ".ts" else eServiceReference.idServiceMP3
-						service = eServiceReference(serviceType, 0, f"bluray://{playPath}" if metadata["mediaStructure"] == "Blu-ray" else playPath)
-						service.setName(split(normpath(path))[1])
+						name = split(normpath(path))[1]
+						if metadata["mediaStructure"] == "Blu-ray":
+							service = self.createBlurayService(playPath, name)
+						else:
+							service = eServiceReference(eServiceReference.idDVB if splitext(playPath)[1].lower() == ".ts" else eServiceReference.idServiceMP3, 0, playPath)
+							service.setName(name)
 						self.playServices([service])
 					return
 				self.gotFilename(path)
@@ -1181,9 +1184,18 @@ class MovieSelection(Screen, SelectionEventInfo, InfoBarBase, ProtectedScreen):
 
 	def itemSelectedCheckTimeshiftCallback(self, ext, path, answer):
 		if answer:
-			if ext in DVD_EXTENSIONS and self.playAsDVD(path):
-				return
+			if ext in DVD_EXTENSIONS:
+				if MovieStructure.isBlurayImage(path):
+					self.playServicesConfirmed([self.getCurrent()], 0, True)
+					return
+				if self.playAsDVD(path):
+					return
 			self.movieSelected()
+
+	def createBlurayService(self, path, name):
+		service = eServiceReference(eServiceReference.idServiceM2TS, 0, f"bluray://{path}")
+		service.setName(name)
+		return service
 
 	def playStructureDVD(self, path, answer):
 		if answer:
@@ -1297,8 +1309,12 @@ class MovieSelection(Screen, SelectionEventInfo, InfoBarBase, ProtectedScreen):
 				self.session.nav.stopService()
 			service = services[index]
 			path = service.getPath()
-			if splitext(path)[1].lower() in DVD_EXTENSIONS and self.playAsDVD(path):
-				return
+			if splitext(path)[1].lower() in DVD_EXTENSIONS and not path.startswith("bluray://"):
+				if MovieStructure.isBlurayImage(path):
+					service = self.createBlurayService(path, service.getName() or splitext(split(path)[1])[0])
+					services = [service]
+				elif self.playAsDVD(path):
+					return
 			playlist[:] = services
 			self.saveconfig()
 			self.close(service)
