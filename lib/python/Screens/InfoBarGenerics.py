@@ -2149,8 +2149,8 @@ class SecondInfoBar(Screen):
 			"openSimilarList": (self.openSimilarList, _("Open Similar List Channel List")),
 		}, prio=-1, description=_("2nd InfoBar Actions"))
 		self.__event_tracker = ServiceEventTracker(screen=self, eventmap={
-			iPlayableService.evUpdatedEventInfo: self.getEvent,
-			iPlayableService.evUpdateTags: self.getEvent
+			iPlayableService.evUpdatedEventInfo: self.eventChanged,
+			iPlayableService.evUpdateTags: self.eventChanged
 		})
 		self.onShow.append(self.__Show)
 		self.onHide.append(self.__Hide)
@@ -2162,6 +2162,10 @@ class SecondInfoBar(Screen):
 	def pageDown(self):
 		self["epg_description"].pageDown()
 		self["FullDescription"].pageDown()
+
+	def eventChanged(self):
+		if self.shown and self.alreadyShown:  # A hidden screen fetches the event when it is shown.
+			self.getEvent()
 
 	def __Show(self):
 		self["key_red"].setText(_("Similar"))

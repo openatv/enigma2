@@ -120,6 +120,7 @@ class EventInfo(PerServiceBase, Source):
 			iPlayableService.evEnd: self.gotEvent
 		}, with_event=True)
 		self.epgQuery = eEPGCache.getInstance().lookupEventTime
+		self.pushedEvent = False  # What the receivers were last given of the event, False when that is not known.
 
 	@cached
 	def getEvent(self):
@@ -143,13 +144,26 @@ class EventInfo(PerServiceBase, Source):
 
 	event = property(getEvent)
 
+	def getEventKey(self):
+		event = self.getEvent()
+		try:
+			return event and (event.getEventId(), event.getBeginTime(), event.getDuration(), event.getEventName(), event.getShortDescription(), event.getExtendedDescription())
+		except AttributeError:
+			return False
+
 	def gotEvent(self, what):
-		self.__meta = {}
 		if what == iPlayableService.evEnd and not self.__service:
+			self.__meta = {}
 			self.refresh = False
+			self.pushedEvent = None
 			self.changed((self.CHANGED_CLEAR,))
 		else:
 			self.__service = None
+			key = self.getEventKey()
+			if what == iPlayableService.evUpdatedInfo and key is not False and key == self.pushedEvent:
+				return  # The service information changed, the event did not.
+			self.pushedEvent = key
+			self.__meta = {}
 			self.refresh = True
 			self.changed((self.CHANGED_ALL,))
 
@@ -166,6 +180,7 @@ class EventInfo(PerServiceBase, Source):
 			return
 		self.__service = ref
 		self.refresh = True
+		self.pushedEvent = False
 		self.changed((self.CHANGED_ALL,))
 
 	def refreshData(self):  # will be overwritten by plugins
