@@ -310,7 +310,7 @@ class MovieSelectionActions:
 			(_("Add selected movies to the play queue"), targets and self.queueAdd, False),
 			(ngettext("Edit play queue (%d movie)", "Edit play queue (%d movies)", queued) % queued, self.queueEdit, False),
 			(_("Play queue"), queued and self.queuePlay, False),
-			(_("Load M3U playlist"), partial(self.queueFile, False), False),
+			(_("Load playlist"), partial(self.queueFile, False), False),
 			(_("Save queue as M3U playlist"), queued and partial(self.queueFile, True), False),
 			(_("Play all in random order"), physical and self.playShuffled, False),
 			(_("Clear play queue"), queued and self.queueClear, True)
@@ -954,7 +954,13 @@ class MovieSelectionActions:
 
 	def queueFile(self, saving):
 		path = config.movielist.lastPlaylistPath.value or join(config.movielist.last_videodir.value, "playlist.m3u8")
-		self.screen.session.openWithCallback(partial(self.queueFilename, saving), VirtualKeyBoard, title=_("Playlist filename (.m3u or .m3u8)"), text=path)
+		if saving:
+			title = _("Playlist filename (.m3u or .m3u8)")
+			if not path.lower().endswith((".m3u", ".m3u8")):  # Other formats can only be loaded.
+				path = f"{splitext(path)[0]}.m3u8"
+		else:
+			title = _("Playlist filename (.m3u, .m3u8, .pls or .e2pls)")
+		self.screen.session.openWithCallback(partial(self.queueFilename, saving), VirtualKeyBoard, title=title, text=path)
 
 	def queueFilename(self, saving, path):
 		def queueOverwrite(answer):
@@ -975,6 +981,9 @@ class MovieSelectionActions:
 		if self.screen is not None:
 			if result is None or isinstance(result, list):
 				if not saving:
+					if not result:
+						self.screen.session.open(MessageBox, _("No playable entries found in this playlist."), type=MessageBox.TYPE_INFO)
+						return None
 					if any(splitext(item["path"])[1].lower() not in MOVIE_EXTENSIONS | AUDIO_EXTENSIONS for item in result):
 						self.screen.session.open(MessageBox, _("This playlist contains unsupported files. Play queues support video and audio files; open DVD images individually."), type=MessageBox.TYPE_INFO)
 						return None

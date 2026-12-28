@@ -201,10 +201,11 @@ Existing `PluginDescriptor.WHERE_MOVIELIST` actions keep their single-service
 calling convention in both views.
 
 The play queue deduplicates physical paths, supports ordering/removal and contains
-at most 1024 movies. M3U/M3U8 loading accepts local absolute paths and paths relative
+at most 1024 movies. M3U/M3U8, PLS and E2PLS loading accepts local absolute paths and paths relative
 to the playlist file, including mounted shares. Saving is UTF-8 and refuses to
-overwrite an existing playlist. Network stream URLs and legacy EMC `.e2pls`
-formats are outside this movie-file contract. Playback uses the released core
+overwrite an existing playlist. MediaPlayer
+`.pls` and `.e2pls` files can be loaded but not saved. Network stream URLs are
+outside this movie-file contract. Playback uses the released core
 playlist and its existing EOF/loop preferences, with the normal timeshift check.
 Queues accept video/audio files. DVD images open individually through the existing
 DVD player handler, including when selected in the catalogue; they are not mixed
