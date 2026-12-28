@@ -36,7 +36,7 @@ from Screens.InfoBarGenerics import InfoBarShowHide, \
 	InfoBarServiceNotifications, InfoBarPVRState, InfoBarCueSheetSupport, InfoBarSimpleEventView, InfoBarBuffer, \
 	InfoBarSummarySupport, InfoBarMoviePlayerSummarySupport, InfoBarTimeshiftState, InfoBarTeletextPlugin, InfoBarExtensions, \
 	InfoBarSubtitleSupport, InfoBarPiP, InfoBarPlugins, InfoBarServiceErrorPopupSupport, InfoBarJobman, InfoBarZoom, InfoBarSleepTimer, InfoBarOpenOnTopHelper, InfoBarHandleBsod, \
-	InfoBarHdmi, setResumePoint, delResumePoint
+	InfoBarHdmi, setResumePoint, setResumePointWatched
 
 eProfileWrite("LOAD:InitBar_Components")
 from Components.ActionMap import HelpableActionMap
@@ -734,7 +734,7 @@ class MoviePlayer(InfoBarAspectSelection, InfoBarSimpleEventView, InfoBarBase, I
 	def movieEof(self):
 		ref = self.session.nav.getCurrentlyPlayingServiceOrGroup()
 		if ref:
-			delResumePoint(ref)
+			setResumePointWatched(self.session, ref)
 		self.handleLeave(config.usage.on_movie_eof.value)
 
 	def up(self):

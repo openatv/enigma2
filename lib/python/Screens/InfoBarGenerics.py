@@ -133,6 +133,18 @@ def delResumePoint(ref):
 	saveResumePoints()
 
 
+def setResumePointWatched(session, ref):
+	# Called at the end of a movie. The full length as position keeps the movie marked as watched, and it still starts at the beginning.
+	service = session.nav.getCurrentService()
+	seek = service.seek() if service is not None else None
+	length = seek.getLength() if seek is not None else None
+	if ref.type != 1 and ref.getPath().startswith("/") and length and not length[0] and length[1] > 0:  # Ref type 1 has its own memory.
+		resumePointCache[ref.toString()] = [int(time()), length[1], length[1]]
+		saveResumePoints()
+	else:
+		delResumePoint(ref)
+
+
 def getResumePoint(session):
 	global resumePointCache
 	ref = session.nav.getCurrentlyPlayingServiceOrGroup()
