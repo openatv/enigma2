@@ -1,6 +1,6 @@
 from functools import partial
 from os import unlink
-from os.path import basename, dirname, getmtime, isfile, join, lexists, normpath, splitext
+from os.path import basename, dirname, getmtime, isdir, isfile, join, lexists, normpath, splitext
 from random import shuffle
 from re import sub
 from time import monotonic, time
@@ -20,7 +20,7 @@ from Components.Task import job_manager
 from Components.Sources.StaticText import StaticText
 from Plugins.Plugin import PluginDescriptor
 from Screens.ChoiceBox import ChoiceBox
-from Screens.LocationBox import MovieLocationBox
+from Screens.LocationBox import MovieLocationBox, PlaylistLocationBox
 from Screens.MessageBox import MessageBox
 from Screens.MovieLibrary import MovieFolderView
 from Screens.Setup import Setup
@@ -953,14 +953,18 @@ class MovieSelectionActions:
 			self.playServices(services, index)
 
 	def queueFile(self, saving):
-		path = config.movielist.lastPlaylistPath.value or join(config.movielist.last_videodir.value, "playlist.m3u8")
+		path = config.movielist.lastPlaylistPath.value
+		callback = partial(self.queueFilename, saving)
 		if saving:
-			title = _("Playlist filename (.m3u or .m3u8)")
+			path = path or join(config.movielist.last_videodir.value, "playlist.m3u8")
 			if not path.lower().endswith((".m3u", ".m3u8")):  # Other formats can only be loaded.
 				path = f"{splitext(path)[0]}.m3u8"
+			self.screen.session.openWithCallback(callback, VirtualKeyBoard, title=_("Playlist filename (.m3u or .m3u8)"), text=path)
 		else:
-			title = _("Playlist filename (.m3u, .m3u8, .pls or .e2pls)")
-		self.screen.session.openWithCallback(partial(self.queueFilename, saving), VirtualKeyBoard, title=title, text=path)
+			directory = dirname(path)
+			if not directory or not isdir(directory):
+				directory = config.movielist.last_videodir.value
+			self.screen.session.openWithCallback(callback, PlaylistLocationBox, directory, path)
 
 	def queueFilename(self, saving, path):
 		def queueOverwrite(answer):
