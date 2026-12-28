@@ -1,7 +1,7 @@
 from datetime import datetime, timezone
 from errno import EACCES, EEXIST, EINVAL, ENOTSUP, EROFS, EXDEV
 from json import dumps, loads
-from os import O_RDONLY, close, fsync, link, listdir, name as osName, open as openDescriptor, replace, stat, unlink
+from os import O_RDONLY, close, fsync, link, listdir, name as osName, open as openDescriptor, replace, stat, unlink, walk
 from os.path import basename, dirname, getmtime, isdir, isfile, islink, join, lexists, normpath, splitext
 from re import fullmatch
 from shutil import copystat
@@ -16,7 +16,27 @@ from Components.Task import Job, PythonTask
 from Tools.Directories import SCOPE_CONFIG, resolveFilename
 from Tools.EITFile import EITFile
 from Tools.MovieInfoParser import MovieMetaInfo
-from Tools.Trashcan import createTrashcan, trashcanIndex, trashcanStorage
+from Tools.Trashcan import TRASHCAN, createTrashcan, trashcanIndex, trashcanStorage
+
+
+MOVIE_LOCK_FILE = "dir.lock"
+
+
+def isMovieFolderLocked(path):
+	# A lock also covers all subfolders, except for the trashcan.
+	path = normpath(path)
+	locked = False
+	while not locked and basename(path) != TRASHCAN:
+		locked = lexists(join(path, MOVIE_LOCK_FILE))
+		parent = dirname(path)
+		if parent == path:
+			break
+		path = parent
+	return locked
+
+
+def hasLockedMovieFolder(path):
+	return any(MOVIE_LOCK_FILE in files for root, dirs, files in walk(path))
 
 
 class MovieFileBundle:
@@ -30,10 +50,10 @@ class MovieFileBundle:
 		if not (isfile(self.path) or self.isDirectory) or islink(self.path):
 			raise ValueError(_("File operations require a regular movie file."))
 		self.base = splitext(self.path)[0]
-		if lexists(join(dirname(self.path), "dir.lock")):
+		if isMovieFolderLocked(dirname(self.path)):
 			raise ValueError(_("This directory is locked for movie file changes."))
 		if self.isDirectory:
-			if lexists(join(self.path, "dir.lock")):
+			if hasLockedMovieFolder(self.path):
 				raise ValueError(_("This directory is locked for movie file changes."))
 			self.files = [self.path]
 			self.snapshot = {self.path: self.signature(self.path)}

@@ -1,6 +1,8 @@
 from json import dumps, loads
 from os import fsync, unlink
 from os.path import dirname, isabs, join, normpath, splitext
+from re import IGNORECASE, match
+from urllib.parse import unquote
 
 from Components.config import config
 from Components.FileList import AUDIO_EXTENSIONS, MOVIE_EXTENSIONS
@@ -64,6 +66,36 @@ class MoviePlayQueue:
 		self.changed()
 
 
+def parseM3U(lines):
+	title = ""
+	for line in lines:
+		if line.startswith("#EXTINF:"):
+			title = line.partition(",")[2]
+		elif line and not line.startswith("#"):
+			yield line, title
+			title = ""
+
+
+def parsePLS(lines):
+	files = {}
+	titles = {}
+	for line in lines:
+		found = match(r"(File|Title)(\d+)\s*=\s*(.*)", line, IGNORECASE)
+		if found:
+			(files if found[1].lower() == "file" else titles)[int(found[2])] = found[3]
+	for number in sorted(files):
+		if files[number]:
+			yield files[number], titles.get(number, "")
+
+
+def parseE2PLS(lines):
+	for line in lines:
+		fields = line.split(":", 10)  # Ten service reference fields are followed by the path and an optional name.
+		if len(fields) == 11 and fields[10]:
+			path, separator, title = (fields[10], "", "") if "://" in fields[10] else fields[10].partition(":")
+			yield unquote(path), unquote(title)
+
+
 def readMoviePlaylist(path):
 	if not isabs(path):
 		raise ValueError(_("Select an absolute playlist path."))
@@ -72,18 +104,13 @@ def readMoviePlaylist(path):
 	if len(text) > 1024 * 1024:
 		raise ValueError(_("The playlist is too large."))
 	items = []
-	title = ""
-	for line in text.splitlines():
-		line = line.strip()
-		if line.startswith("#EXTINF:"):
-			title = line.partition(",")[2]
-		elif line and not line.startswith("#"):
-			if "://" in line or "\0" in line:
-				raise ValueError(_("Movie playlists support local files and mounted storage only."))
-			items.append({"path": normpath(line if isabs(line) else join(dirname(path), line)), "title": title})
-			title = ""
-			if len(items) > MoviePlayQueue.LIMIT:
-				raise ValueError(_("The playlist contains too many movies."))
+	parser = {".pls": parsePLS, ".e2pls": parseE2PLS}.get(splitext(path)[1].lower(), parseM3U)
+	for entry, title in parser(x.strip() for x in text.splitlines()):
+		if "://" in entry or "\0" in entry:
+			raise ValueError(_("Movie playlists support local files and mounted storage only."))
+		items.append({"path": normpath(entry if isabs(entry) else join(dirname(path), entry)), "title": title})
+		if len(items) > MoviePlayQueue.LIMIT:
+			raise ValueError(_("The playlist contains too many movies."))
 	return items
 
 

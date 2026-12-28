@@ -1,5 +1,7 @@
 from functools import partial
-from os.path import basename, dirname, getmtime, isfile, join, normpath, splitext
+from os import unlink
+from os.path import basename, dirname, getmtime, isfile, join, lexists, normpath, splitext
+from random import shuffle
 from re import sub
 from time import monotonic, time
 from twisted.internet import reactor
@@ -24,7 +26,7 @@ from Screens.MovieLibrary import MovieFolderView
 from Screens.Setup import Setup
 from Screens.TagEditor import TagEditor
 from Screens.VirtualKeyBoard import VirtualKeyBoard
-from Tools.MovieFileOperations import MovieFileJob
+from Tools.MovieFileOperations import MOVIE_LOCK_FILE, MovieFileJob, hasLockedMovieFolder, isMovieFolderLocked
 from Tools.MovieMaintenance import MovieCatalogueJob, MovieMaintenanceJob, MovieOrphanJob, movieMaintenanceState
 from Tools.MoviePlaylist import moviePlayQueue, readMoviePlaylist, writeMoviePlaylist
 from Tools.Notifications import showError, showInfo
@@ -308,8 +310,9 @@ class MovieSelectionActions:
 			(_("Add selected movies to the play queue"), targets and self.queueAdd, False),
 			(ngettext("Edit play queue (%d movie)", "Edit play queue (%d movies)", queued) % queued, self.queueEdit, False),
 			(_("Play queue"), queued and self.queuePlay, False),
-			(_("Load M3U playlist"), partial(self.queueFile, False), False),
+			(_("Load playlist"), partial(self.queueFile, False), False),
 			(_("Save queue as M3U playlist"), queued and partial(self.queueFile, True), False),
+			(_("Play all in random order"), physical and self.playShuffled, False),
 			(_("Clear play queue"), queued and self.queueClear, True)
 		])
 		if trashFolder:  # Kept below the first entry, so it never gets the initial focus.
@@ -334,7 +337,8 @@ class MovieSelectionActions:
 			(_("Hidden folders"), self.hiddenFolders, False),
 			(_("Virtual collections"), screen.folderView.collections, False),
 			(_("Device mounts"), not library and screen.showDeviceMounts, False),
-			(_("Network mounts"), not library and screen.showNetworkMounts, False)
+			(_("Network mounts"), not library and screen.showNetworkMounts, False),
+			(_("Lock or unlock this folder"), folderList and folder and not trashFolder and self.lockFolder, False)
 		])
 		addGroup(_("Movie maintenance"), "9", [
 			(ngettext("Create missing EIT file for %d movie", "Create missing EIT files for %d movies", count) % count, targets and config.movielist.eitMode.value != "off" and self.createEit, False),
@@ -364,6 +368,48 @@ class MovieSelectionActions:
 				config.movielist.hiddenFolders.value = sorted(set(config.movielist.hiddenFolders.value) | {path})
 				config.movielist.hiddenFolders.save()
 				self.screen.reloadList()
+
+	def lockFolder(self):
+		def changeLock(answer):
+			if answer:
+				try:
+					if locked:
+						unlink(lockFile)
+					else:
+						with open(lockFile, "x"):
+							pass
+					movieMaintenanceState.invalidate((path,))
+					movieMaintenanceState.catalogueReady = False
+					if self.screen is not None:
+						self.screen.showActionFeedback(_("Folder unlocked") if locked else _("Folder locked"))
+				except OSError as error:
+					showError(str(error), timeout=10)
+
+		item = self.screen.getCurrentSelection()
+		if item is not None and item[1] is not None and item[0].flags & eServiceReference.mustDescent:
+			path = normpath(item[0].getPath())
+			lockFile = join(path, MOVIE_LOCK_FILE)
+			locked = lexists(lockFile)
+			if not locked and isMovieFolderLocked(path):
+				self.screen.session.open(MessageBox, _("This folder is locked by a parent folder."), type=MessageBox.TYPE_INFO)
+			else:
+				message = _("Unlock the folder '%s'?") if locked else _("Lock the folder '%s' and its subfolders? Movies in it can no longer be deleted, moved, renamed or edited.")
+				self.screen.session.openWithCallback(changeLock, MessageBox, message % basename(path), type=MessageBox.TYPE_YESNO)
+
+	def checkFolderLock(self, path, callback):
+		def findLock():
+			return isMovieFolderLocked(path) or hasLockedMovieFolder(path)
+
+		def lockChecked(result):
+			if self.screen is not None:
+				if result is False:
+					callback()
+				else:
+					message = _("This directory is locked for movie file changes.") if result is True else result.getErrorMessage()
+					self.screen.session.open(MessageBox, message, type=MessageBox.TYPE_INFO if result is True else MessageBox.TYPE_ERROR)
+
+		# Reading a large network folder must not block the GUI.
+		deferToThreadPool(reactor, movieLibrary.getPool(), findLock).addBoth(lockChecked)
 
 	def hiddenFolders(self):
 		def unhideFolder(choice):
@@ -464,6 +510,15 @@ class MovieSelectionActions:
 			else:
 				self.clearMarks()
 				self.playServices(services)
+
+	def playShuffled(self):
+		# DVD images need the DVD player and cannot be part of a playlist.
+		services = [x[0] for x in self.screen.list.list if self.isMediaItem(x) and splitext(x[0].getPath())[1].lower() not in DVD_EXTENSIONS]
+		if services:
+			shuffle(services)
+			self.playServices(services)
+		else:
+			self.screen.session.open(MessageBox, _("There are no movies to play in this list."), type=MessageBox.TYPE_INFO)
 
 	def playServices(self, services, index=0):
 		# Library playback goes through the library view, so STOP returns to the same page.
@@ -649,7 +704,9 @@ class MovieSelectionActions:
 		items = self.selectedItems()
 		if len(items) == 1:
 			service = items[0][0]
-			if isfile(f"{service.getPath()}.meta"):
+			if isMovieFolderLocked(dirname(service.getPath())):
+				self.screen.session.open(MessageBox, _("This directory is locked for movie file changes."), type=MessageBox.TYPE_INFO)
+			elif isfile(f"{service.getPath()}.meta"):
 				self.screen.session.open(TagEditor, service=service)
 			else:
 				self.screen.session.open(MessageBox, _("Tags can only be edited for recordings with a .meta file."), type=MessageBox.TYPE_INFO)
@@ -897,7 +954,13 @@ class MovieSelectionActions:
 
 	def queueFile(self, saving):
 		path = config.movielist.lastPlaylistPath.value or join(config.movielist.last_videodir.value, "playlist.m3u8")
-		self.screen.session.openWithCallback(partial(self.queueFilename, saving), VirtualKeyBoard, title=_("Playlist filename (.m3u or .m3u8)"), text=path)
+		if saving:
+			title = _("Playlist filename (.m3u or .m3u8)")
+			if not path.lower().endswith((".m3u", ".m3u8")):  # Other formats can only be loaded.
+				path = f"{splitext(path)[0]}.m3u8"
+		else:
+			title = _("Playlist filename (.m3u, .m3u8, .pls or .e2pls)")
+		self.screen.session.openWithCallback(partial(self.queueFilename, saving), VirtualKeyBoard, title=title, text=path)
 
 	def queueFilename(self, saving, path):
 		def queueOverwrite(answer):
@@ -918,6 +981,9 @@ class MovieSelectionActions:
 		if self.screen is not None:
 			if result is None or isinstance(result, list):
 				if not saving:
+					if not result:
+						self.screen.session.open(MessageBox, _("No playable entries found in this playlist."), type=MessageBox.TYPE_INFO)
+						return None
 					if any(splitext(item["path"])[1].lower() not in MOVIE_EXTENSIONS | AUDIO_EXTENSIONS for item in result):
 						self.screen.session.open(MessageBox, _("This playlist contains unsupported files. Play queues support video and audio files; open DVD images individually."), type=MessageBox.TYPE_INFO)
 						return None
