@@ -192,6 +192,8 @@ private:
 	void dropTextureTarget();
 	eRect drawBounds() const { return m_texture_target.isEmpty() ? eRect(0, 0, m_width, m_height) : eRect(ePoint(), m_texture_target); }
 	bool m_scene_viewport_set = false;
+	// Animation frames on DREAMNEXTGEN go straight into the top-down page.
+	bool m_top_down = false;
 #ifdef GEGLDC_CHECK_STATE
 	// Compares the tracked state above with GL, warns once and resyncs.
 	void checkTrackedState();
@@ -408,8 +410,10 @@ private:
 	void queueAnimation(const gOpcode* op);
 	bool runPendingSelectionTransition();
 	void drawBar(const eRect& area, const gBarStyle& bar);
+	void drawWindowCover(const gWindowCover& window, const eRect& area, const gBarStyle& bar);
 	void copiedTextureSize(GLuint texture, int& width, int& height) const;
-	void drawCopiedFrameTexture(GLuint texture, const eRect& dest, const eRect& source, float alpha, bool blend, const gRoundedClip* clip = nullptr, const gWindowCorners& corners = {});
+	void copyFrameArea(GLuint texture, const eRect& area);
+	void drawCopiedFrameTexture(GLuint texture, const eRect& dest, const eRect& source, float alpha, bool blend, const gRoundedClip* clip = nullptr, const gGradientFill* fill = nullptr, const gWindowCorners& corners = {});
 	void drawWindowTexture(GLuint texture, const eRect& dest, const eRect& source, float alpha, const gWindowCorners& corners, float u0, float v0, float u1, float v1);
 	eRect animatedWindowDestRect(const eRect& source, float visible_progress, bool show, int animation, float* alpha = 0) const;
 	eRect stripedWindowDamageRect(const eRect& source) const;

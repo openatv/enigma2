@@ -428,6 +428,19 @@ void eWidget::setTransparent(int transp)
 	}
 }
 
+gRegion eWidget::coveredRegion(std::vector<gWindowCover> &windows)
+{
+	const eRect area(getAbsolutePosition(), size());
+	gRegion covered = gRegion(eRect(ePoint(0, 0), size())) - m_visible_region;
+	covered.moveBy(area.topLeft());
+	eWidget *root = this;
+	while (root && !root->m_desktop)
+		root = root->m_parent;
+	if (root)
+		covered |= root->m_desktop->windowsInFrontOf(root, area, windows) & gRegion(area);
+	return covered;
+}
+
 ePoint eWidget::getAbsolutePosition()
 {
 	eWidget *root = this;

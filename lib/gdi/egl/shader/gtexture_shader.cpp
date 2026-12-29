@@ -1,9 +1,11 @@
 #include <lib/gdi/egl/shader/gtexture_shader.h>
 #include <lib/gdi/egl/gles_version.h>
+#include <lib/gdi/egl/shader/gadvanced_shader.h>
 #include <lib/base/eerror.h>
 
 #include <algorithm>
 #include <iterator>
+#include <string>
 
 // ---------------------------------------------------------------------------
 // GLES 3.0 shader sources
@@ -103,10 +105,11 @@ static const char *copy_vertex_shader_es3 = R"(#version 300 es
 static const char *copy_fragment_shader_es3 = R"(#version 300 es
     precision mediump float;
     uniform mediump sampler2D u_texture; // samplers default to lowp
-    uniform ivec2 u_origin;
+    uniform ivec2 u_offset;
+    uniform ivec2 u_direction;
     out vec4 frag_color;
     void main() {
-        frag_color = texelFetch(u_texture, ivec2(gl_FragCoord.xy) - u_origin, 0);
+        frag_color = texelFetch(u_texture, ivec2(gl_FragCoord.xy) * u_direction + u_offset, 0);
     }
 )";
 
@@ -120,6 +123,7 @@ static const char *clip_fragment_shader_es3 = R"(#version 300 es
     uniform vec4 u_radii; // top left, top right, bottom left, bottom right
     out vec4 frag_color;
 
+    //CONTENT
     // Distance to the rounded outline, negative inside.
     float outline(vec4 rect) {
         vec2 center = rect.zw * 0.5;
@@ -135,6 +139,10 @@ static const char *clip_fragment_shader_es3 = R"(#version 300 es
         if (max(outline(u_first), outline(u_second)) > -0.45)
             discard;
         frag_color = texture(u_texture, v_uv);
+    #ifdef CONTENT_ONLY
+        if (!isContent(frag_color.rgb))
+            discard;
+    #endif
     }
 )";
 #endif
@@ -243,6 +251,7 @@ static const char *clip_fragment_shader_es2 = R"(#version 100
     uniform vec4 u_second;
     uniform vec4 u_radii; // top left, top right, bottom left, bottom right
 
+    //CONTENT
     // Distance to the rounded outline, negative inside.
     float outline(vec4 rect) {
         vec2 center = rect.zw * 0.5;
@@ -258,12 +267,16 @@ static const char *clip_fragment_shader_es2 = R"(#version 100
         if (max(outline(u_first), outline(u_second)) > -0.45)
             discard;
         gl_FragColor = texture2D(u_texture, v_uv);
+    #ifdef CONTENT_ONLY
+        if (!isContent(gl_FragColor.rgb))
+            discard;
+    #endif
     }
 )";
 
 // ---------------------------------------------------------------------------
 
-gTextureShader::gTextureShader() : m_program_id(0), m_vbo(0), m_copy_program_id(0), m_copy_origin_location(-1), m_clip_program_id(0)
+gTextureShader::gTextureShader() : m_program_id(0), m_vbo(0), m_copy_program_id(0), m_copy_offset_location(-1), m_copy_direction_location(-1)
 {
 }
 
@@ -277,12 +290,15 @@ void gTextureShader::release(bool contextCurrent)
         glDeleteProgram(m_program_id);
     if (contextCurrent && m_copy_program_id)
         glDeleteProgram(m_copy_program_id);
-    if (contextCurrent && m_clip_program_id)
-        glDeleteProgram(m_clip_program_id);
+    if (contextCurrent && m_clip_program.id)
+        glDeleteProgram(m_clip_program.id);
+    if (contextCurrent && m_content_program.id)
+        glDeleteProgram(m_content_program.id);
     m_vbo = 0;
     m_program_id = 0;
     m_copy_program_id = 0;
-    m_clip_program_id = 0;
+    m_clip_program = ClipProgram();
+    m_content_program = ClipProgram();
     m_uniforms.reset();
 }
 
@@ -373,11 +389,43 @@ bool gTextureShader::init()
     glBindBuffer(GL_ARRAY_BUFFER, 0);
 
     initCopyProgram();
-    initClipProgram();
+    initClipProgram(m_clip_program, false);
+    initClipProgram(m_content_program, true);
     return true;
 }
 
-void gTextureShader::initClipProgram()
+// Added to the clip shaders for rows with a gradient: only what is drawn on top of
+// the gradient is copied, not the gradient itself.
+static const char *content_shader_functions = R"(
+    uniform vec4 u_colors[3];
+    uniform vec4 u_base;
+    uniform vec3 u_options; // vertical, three colors, blended over the base
+    uniform mediump sampler2D u_window; // in front of the gradient
+    uniform vec4 u_window_rect; // without a size there is none
+
+    bool isContent(vec3 color) {
+        vec2 local = clamp((v_pos - u_second.xy) / u_second.zw, 0.0, 1.0);
+        float t = u_options.x > 0.5 ? local.y : local.x;
+        vec4 fill;
+        if (u_options.y < 0.5)
+            fill = mix(u_colors[0], u_colors[2], smoothstep(0.0, 1.0, t));
+        else if (t < 0.5)
+            fill = mix(u_colors[0], u_colors[1], smoothstep(0.0, 0.5, t));
+        else
+            fill = mix(u_colors[1], u_colors[2], smoothstep(0.5, 1.0, t));
+        vec3 below = u_options.z > 0.5 ? mix(u_base.rgb, fill.rgb, fill.a) : fill.rgb;
+        vec2 inside = v_pos - u_window_rect.xy;
+        if (inside.x > 0.0 && inside.y > 0.0 && inside.x < u_window_rect.z && inside.y < u_window_rect.w) {
+            vec4 window = SAMPLE(u_window, inside / u_window_rect.zw);
+            below = mix(below, window.rgb, window.a);
+        }
+        vec3 difference = abs(color - below);
+        // A few steps of tolerance for rounding.
+        return max(difference.r, max(difference.g, difference.b)) > 0.03;
+    }
+)";
+
+void gTextureShader::initClipProgram(ClipProgram& clip, bool content)
 {
 #if defined(HAVE_GLES3)
     const char *vertex_source = gles::isGLES3() ? vertex_shader_es3 : vertex_shader_es2;
@@ -387,7 +435,12 @@ void gTextureShader::initClipProgram()
     const char *fragment_source = clip_fragment_shader_es2;
 #endif
     GLuint vertex_shader = compileShader(GL_VERTEX_SHADER, vertex_source);
-    GLuint fragment_shader = compileShader(GL_FRAGMENT_SHADER, fragment_source);
+    std::string source = fragment_source;
+    if (content) {
+        source.insert(source.find("//CONTENT"), content_shader_functions);
+        source.insert(source.find('\n') + 1, gles::isGLES3() ? "#define CONTENT_ONLY\n#define SAMPLE texture\n" : "#define CONTENT_ONLY\n#define SAMPLE texture2D\n");
+    }
+    GLuint fragment_shader = compileShader(GL_FRAGMENT_SHADER, source.c_str());
     if (vertex_shader && fragment_shader) {
         GLuint program = glCreateProgram();
         glAttachShader(program, vertex_shader);
@@ -397,13 +450,18 @@ void gTextureShader::initClipProgram()
         GLint linked = 0;
         glGetProgramiv(program, GL_LINK_STATUS, &linked);
         if (linked) {
-            m_clip_program_id = program;
-            m_clip_projection_location = glGetUniformLocation(program, "u_projection");
-            m_clip_first_location = glGetUniformLocation(program, "u_first");
-            m_clip_second_location = glGetUniformLocation(program, "u_second");
-            m_clip_radii_location = glGetUniformLocation(program, "u_radii");
+            clip.id = program;
+            clip.projection = glGetUniformLocation(program, "u_projection");
+            clip.first = glGetUniformLocation(program, "u_first");
+            clip.second = glGetUniformLocation(program, "u_second");
+            clip.radii = glGetUniformLocation(program, "u_radii");
+            clip.colors = glGetUniformLocation(program, "u_colors");
+            clip.base = glGetUniformLocation(program, "u_base");
+            clip.options = glGetUniformLocation(program, "u_options");
+            clip.window_rect = glGetUniformLocation(program, "u_window_rect");
             glUseProgram(program);
             glUniform1i(glGetUniformLocation(program, "u_texture"), 0);
+            glUniform1i(glGetUniformLocation(program, "u_window"), 1);
         } else
             glDeleteProgram(program);
     }
@@ -411,22 +469,46 @@ void gTextureShader::initClipProgram()
         glDeleteShader(vertex_shader);
     if (fragment_shader)
         glDeleteShader(fragment_shader);
-    if (!m_clip_program_id)
+    if (!clip.id)
         eDebug("[gTextureShader] clipped copy program unavailable");
 }
 
-bool gTextureShader::drawClippedCopy(const eRect& dest, GLuint texture_id, float u0, float v0, float u1, float v1, const gRoundedClip& clip)
+bool gTextureShader::drawClippedCopy(const eRect& dest, GLuint texture_id, float u0, float v0, float u1, float v1, const gRoundedClip& clip, const gGradientFill* fill)
 {
-    if (!m_clip_program_id)
+    if (!m_content_program.id)
+        fill = nullptr;
+    const ClipProgram& program = fill ? m_content_program : m_clip_program;
+    if (!program.id)
         return false;
-    glUseProgram(m_clip_program_id);
-    glUniformMatrix4fv(m_clip_projection_location, 1, GL_FALSE, m_projection);
-    glUniform4f(m_clip_first_location, clip.first.x(), clip.first.y(), clip.first.width(), clip.first.height());
-    glUniform4f(m_clip_second_location, clip.second.x(), clip.second.y(), clip.second.width(), clip.second.height());
-    glUniform4f(m_clip_radii_location, (clip.edges & 1) ? clip.radius : 0, (clip.edges & 2) ? clip.radius : 0, (clip.edges & 4) ? clip.radius : 0, (clip.edges & 8) ? clip.radius : 0);
+    glUseProgram(program.id);
+    glUniformMatrix4fv(program.projection, 1, GL_FALSE, m_projection);
+    glUniform4f(program.first, clip.first.x(), clip.first.y(), clip.first.width(), clip.first.height());
+    glUniform4f(program.second, clip.second.x(), clip.second.y(), clip.second.width(), clip.second.height());
+    glUniform4f(program.radii, (clip.edges & 1) ? clip.radius : 0, (clip.edges & 2) ? clip.radius : 0, (clip.edges & 4) ? clip.radius : 0, (clip.edges & 8) ? clip.radius : 0);
+    if (fill) {
+        const gRGB& start = fill->colors.front();
+        const gRGB& middle = fill->colors[1];
+        const gRGB& end = fill->colors.back();
+        float colors[12];
+        const gRGB* const stops[3] = {&start, &middle, &end};
+        for (int i = 0; i < 3; ++i) {
+            colors[i * 4 + 0] = stops[i]->r / 255.0f;
+            colors[i * 4 + 1] = stops[i]->g / 255.0f;
+            colors[i * 4 + 2] = stops[i]->b / 255.0f;
+            colors[i * 4 + 3] = 1.0f - stops[i]->a / 255.0f;
+        }
+        glUniform4fv(program.colors, 3, colors);
+        glUniform4f(program.base, fill->base.r / 255.0f, fill->base.g / 255.0f, fill->base.b / 255.0f, 1.0f);
+        const bool three = fill->colors.size() > 2 && !gAdvancedShader::sameGradientStop(middle, end);
+        glUniform3f(program.options, fill->vertical, three, fill->blended);
+        const eRect& window = fill->window_rect;
+        glUniform4f(program.window_rect, window.x(), window.y(), fill->window ? window.width() : 0, fill->window ? window.height() : 0);
+        glActiveTexture(GL_TEXTURE1);
+        glBindTexture(GL_TEXTURE_2D, fill->window);
+    }
+    glDisable(GL_BLEND);
     glActiveTexture(GL_TEXTURE0);
     glBindTexture(GL_TEXTURE_2D, texture_id);
-    glDisable(GL_BLEND);
     drawQuad(dest.x(), dest.y(), dest.width(), dest.height(), u0, v0, u1, v1);
     return true;
 }
@@ -447,7 +529,8 @@ void gTextureShader::initCopyProgram()
         glGetProgramiv(program, GL_LINK_STATUS, &linked);
         if (linked) {
             m_copy_program_id = program;
-            m_copy_origin_location = glGetUniformLocation(program, "u_origin");
+            m_copy_offset_location = glGetUniformLocation(program, "u_offset");
+            m_copy_direction_location = glGetUniformLocation(program, "u_direction");
             glUseProgram(program);
             glUniform1i(glGetUniformLocation(program, "u_texture"), 0);
         } else
@@ -462,13 +545,14 @@ void gTextureShader::initCopyProgram()
 #endif
 }
 
-bool gTextureShader::drawFrameCopy(GLuint texture_id, int origin_x, int origin_y)
+bool gTextureShader::drawFrameCopy(GLuint texture_id, int origin_x, int origin_y, int top_down_height)
 {
 #if defined(HAVE_GLES3)
     if (!m_copy_program_id)
         return false;
     glUseProgram(m_copy_program_id);
-    glUniform2i(m_copy_origin_location, origin_x, origin_y);
+    glUniform2i(m_copy_offset_location, -origin_x, top_down_height ? origin_y + top_down_height - 1 : -origin_y);
+    glUniform2i(m_copy_direction_location, 1, top_down_height ? -1 : 1);
     glActiveTexture(GL_TEXTURE0);
     glBindTexture(GL_TEXTURE_2D, texture_id);
     glDrawArrays(GL_TRIANGLES, 0, 3);
@@ -477,6 +561,7 @@ bool gTextureShader::drawFrameCopy(GLuint texture_id, int origin_x, int origin_y
     (void)texture_id;
     (void)origin_x;
     (void)origin_y;
+    (void)top_down_height;
     return false;
 #endif
 }

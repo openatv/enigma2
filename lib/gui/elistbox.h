@@ -60,6 +60,8 @@ protected:
 	virtual uint8_t getOrientation() { return 1; }
 	virtual int getMaxItemTextWidth() { return 1; }
 	virtual int getScrollPos() { return 0; }
+	/* selected rows get the selection color below their gradient and rounded shape, otherwise the listbox shows there */
+	virtual bool fillsBelowSelection() { return true; }
 
 	eListbox *m_listbox;
 #endif

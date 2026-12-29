@@ -1,17 +1,9 @@
 #include <lib/gdi/egl/gselectiongesture.h>
-#include <algorithm>
 #include <utility>
 
 void gSelectionGesture::queue(gSelectionSpec spec, gAnimationToken completion) {
 	completeAnimation(m_pending_completion);
 	m_pending = true;
-	// Clamp bar opacity once per target for all frames, including sync fallback.
-	if (!spec.bar.pixmap) {
-		constexpr auto minimum = static_cast<unsigned char>((1.0f - gBarStyle::animationAlpha) * 255.0f);
-		spec.bar.color.a = std::max(spec.bar.color.a, minimum);
-		for (auto& color : spec.bar.gradient)
-			color.a = std::max(color.a, minimum);
-	}
 	m_pending_spec.takeFrom(spec);
 	m_pending_completion = std::move(completion);
 }
@@ -23,6 +15,7 @@ bool gSelectionGesture::takePending(gSelectionSpec& spec, gAnimationToken& compl
 	completion = std::move(m_pending_completion);
 	m_pending = false;
 	m_pending_spec.bar.pixmap = nullptr;
+	m_pending_spec.windows.reset();
 	return true;
 }
 
@@ -30,6 +23,7 @@ void gSelectionGesture::dropPending() {
 	completeAnimation(m_pending_completion);
 	m_pending = false;
 	m_pending_spec.bar.pixmap = nullptr;
+	m_pending_spec.windows.reset();
 }
 
 void gSelectionGesture::dropPending(unsigned long long source) {

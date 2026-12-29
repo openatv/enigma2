@@ -1412,7 +1412,8 @@ void gEGLDC::setGlScissor(const eRect& rect) {
 		return;
 	}
 
-	if (!currentFramebufferUsesSurface()) {
+	// Top-down pages are framebuffer objects, too, but cover the surface.
+	if (!m_top_down && !currentFramebufferUsesSurface()) {
 		int sx = rect.x();
 		int sy = m_height - (rect.y() + rect.height());
 		glScissor(sx, sy, rect.width(), rect.height());
@@ -1420,7 +1421,7 @@ void gEGLDC::setGlScissor(const eRect& rect) {
 	}
 
 	const eRect surface_rect = logicalToSurfaceRect(rect);
-	glScissor(surface_rect.x(), surfaceHeight() - surface_rect.bottom(), surface_rect.width(), surface_rect.height());
+	glScissor(surface_rect.x(), m_top_down ? surface_rect.y() : surfaceHeight() - surface_rect.bottom(), surface_rect.width(), surface_rect.height());
 }
 
 void gEGLDC::resetFrameStats(unsigned long long now_us) {
@@ -2614,6 +2615,7 @@ void gEGLDC::bindAnimationFramebuffer() {
 	m_scene_viewport_set = false;
 	m_texture_shader.setFramebufferResolution((float)m_width, (float)m_height);
 	m_advanced_shader.setFramebufferResolution((float)m_width, (float)m_height);
+	m_top_down = true;
 #else
 	bindWindowFramebuffer();
 #endif
@@ -2623,6 +2625,7 @@ bool gEGLDC::presentAnimationFrame() {
 #ifdef DREAMNEXTGEN
 	m_texture_shader.setResolution((float)m_width, (float)m_height);
 	m_advanced_shader.setResolution((float)m_width, (float)m_height);
+	m_top_down = false;
 #endif
 	return swapWindowFramebuffer();
 }
@@ -3092,7 +3095,30 @@ void gEGLDC::copiedTextureSize(GLuint texture, int& width, int& height) const {
 	}
 }
 
-void gEGLDC::drawCopiedFrameTexture(GLuint texture, const eRect& dest, const eRect& source, float alpha, bool blend, const gRoundedClip* clip, const gWindowCorners& corners) {
+// Copies an area to the same place, texel for texel where possible: the interpolated mediump
+// coordinates of drawCopiedFrameTexture blend in some of the next line on Mali.
+void gEGLDC::copyFrameArea(GLuint texture, const eRect& area) {
+	const eRect dst = osdDestinationSurface();
+	int width, height;
+	copiedTextureSize(texture, width, height);
+	if (texture && !area.empty() && !currentFramebufferIsScene() && dst.width() == width && dst.height() == height) {
+		e2eglScopedTimer timer(m_frame_stats.copy_us);
+		glDisable(GL_BLEND);
+		glEnable(GL_SCISSOR_TEST);
+		setGlScissor(area);
+		const bool copied = m_top_down ? m_texture_shader.drawFrameCopy(texture, dst.x(), dst.y(), height)
+									   : m_texture_shader.drawFrameCopy(texture, dst.x(), surfaceHeight() - dst.bottom());
+		glDisable(GL_SCISSOR_TEST);
+		if (copied) {
+			++m_frame_stats.frame_copy_draws;
+			m_frame_stats.frame_copy_pixels += rectPixels(area);
+			return;
+		}
+	}
+	drawCopiedFrameTexture(texture, area, area, 1.0f, false);
+}
+
+void gEGLDC::drawCopiedFrameTexture(GLuint texture, const eRect& dest, const eRect& source, float alpha, bool blend, const gRoundedClip* clip, const gGradientFill* fill, const gWindowCorners& corners) {
 	e2eglScopedTimer timer(m_frame_stats.copy_us);
 	if (!texture || dest.empty() || source.empty())
 		return;
@@ -3125,7 +3151,7 @@ void gEGLDC::drawCopiedFrameTexture(GLuint texture, const eRect& dest, const eRe
 		glDisable(GL_BLEND);
 	}
 
-	if (!clip || !m_texture_shader.drawClippedCopy(dest, texture, u0, v0, u1, v1, *clip))
+	if (!clip || !m_texture_shader.drawClippedCopy(dest, texture, u0, v0, u1, v1, *clip, fill))
 		drawWindowTexture(texture, dest, source, clampFloat(alpha, 0.0f, 1.0f), corners, u0, v0, u1, v1);
 	++m_frame_stats.frame_copy_draws;
 	m_frame_stats.frame_copy_pixels += rectPixels(dest);
@@ -3158,7 +3184,7 @@ void gEGLDC::drawStripedWindowTexture(GLuint texture, const eRect& source, float
 		eRect strip_dest = strip_source;
 		const int offset = (int)((1.0f - local) * source.height() * 0.18f);
 		strip_dest.moveBy(0, (i & 1) ? offset : -offset);
-		drawCopiedFrameTexture(texture, strip_dest, strip_source, local, true, nullptr, corners);
+		drawCopiedFrameTexture(texture, strip_dest, strip_source, local, true, nullptr, nullptr, corners);
 	}
 }
 
@@ -3251,7 +3277,7 @@ void gEGLDC::drawAnimatedWindowTexture(GLuint texture, const eRect& source, floa
 
 	float alpha = visible_progress;
 	eRect dest = animatedWindowDestRect(source, visible_progress, show, animation, &alpha);
-	drawCopiedFrameTexture(texture, dest, source, alpha, true, nullptr, corners);
+	drawCopiedFrameTexture(texture, dest, source, alpha, true, nullptr, nullptr, corners);
 }
 
 void gEGLDC::deleteCompactTextures()
@@ -3607,6 +3633,8 @@ bool gEGLDC::queueSelectionTransition(gAnimationSpec& spec) {
 				selection_spec.bar.gradient = std::move(info.gradientColors);
 				selection_spec.bar.gradient_orientation = info.gradientOrientation;
 				selection_spec.bar.gradient_alpha_blend = info.gradientAlphaBlend;
+				selection_spec.bar.filled = info.filled;
+				selection_spec.bar.base = info.baseColor;
 				selection_spec.bar.radius = info.radius;
 				selection_spec.bar.radius_edges = info.radiusEdges;
 				selection_spec.bar.pixmap = info.selectionPixmap;
@@ -3639,10 +3667,9 @@ void gEGLDC::drawBar(const eRect& area, const gBarStyle& bar) {
 	if (area.empty())
 		return;
 
-	glEnable(GL_BLEND);
-	glBlendFuncSeparate(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA, GL_ONE, GL_ONE_MINUS_SRC_ALPHA);
-
 	if (bar.pixmap) {
+		glEnable(GL_BLEND);
+		glBlendFuncSeparate(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA, GL_ONE, GL_ONE_MINUS_SRC_ALPHA);
 		GLuint texture = m_texture_manager.getTexture(bar.pixmap);
 		if (texture) {
 			const eSize pixmap_size = bar.pixmap->size();
@@ -3650,15 +3677,56 @@ void gEGLDC::drawBar(const eRect& area, const gBarStyle& bar) {
 			const int height = std::min(area.height(), pixmap_size.height());
 			const eRect dest(area.x() + (area.width() - width) / 2, area.y() + (area.height() - height) / 2, width, height);
 			m_texture_manager.setTextureFiltering(texture, false);
-			m_texture_shader.drawTexture(dest.x(), dest.y(), dest.width(), dest.height(), texture, gBarStyle::animationAlpha,
+			m_texture_shader.drawTexture(dest.x(), dest.y(), dest.width(), dest.height(), texture, 1.0f,
 				0.0f, 0, 0.0f, 0.0f, (float)width / (float)pixmap_size.width(), (float)height / (float)pixmap_size.height(), false);
 		}
 	} else {
-		m_advanced_shader.drawAdvancedRect(area.x(), area.y(), area.width(), area.height(), bar.radius,
-			bar.radius_edges, bar.gradient, bar.gradient_orientation, true, 0,
-			colorAlpha(bar.color), bar.color);
+		// Like a selected row at rest: replace what is below, only alpha gradients blend.
+		const auto draw = [&](const gRGB& color, const std::vector<gRGB>& gradient, bool replace) {
+			m_advanced_shader.drawAdvancedRect(area.x(), area.y(), area.width(), area.height(), bar.radius,
+				bar.radius_edges, gradient, bar.gradient_orientation, !replace, 0,
+				colorAlpha(color), color, 0, gRGB(), replace);
+		};
+		const bool blend = !bar.gradient.empty() && bar.gradient_alpha_blend;
+		// Below rounded rows the base shows in the smoothed edge.
+		if (bar.filled && (blend || bar.radius > 0))
+			draw(bar.base, {}, true);
+		if (blend) {
+			glEnable(GL_BLEND);
+			glBlendFuncSeparate(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA, GL_ONE, GL_ONE_MINUS_SRC_ALPHA);
+		}
+		draw(bar.color, bar.gradient, !blend);
 	}
 
+	glDisable(GL_BLEND);
+}
+
+// Draws a window in front of the listbox over the bar in area.
+void gEGLDC::drawWindowCover(const gWindowCover& window, const eRect& area, const gBarStyle& bar) {
+	const eRect visible = area & window.rect;
+	if (visible.empty())
+		return;
+
+	glEnable(GL_BLEND);
+	glBlendFuncSeparate(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA, GL_ONE, GL_ONE_MINUS_SRC_ALPHA);
+	if (window.picture) {
+		const GLuint texture = m_texture_manager.getTexture(window.picture);
+		if (texture) {
+			const float width = window.rect.width(), height = window.rect.height();
+			const eRect source(visible.topLeft() - window.rect.topLeft(), visible.size());
+			m_texture_manager.setTextureFiltering(texture, false);
+			// Cut to the bar's outline: next to it the frame already contains the window.
+			m_texture_shader.drawTexture(visible.x(), visible.y(), visible.width(), visible.height(), texture, 1.0f, bar.pixmap ? 0 : bar.radius, bar.radius_edges,
+				source.left() / width, source.top() / height, source.right() / width, source.bottom() / height, gTextureShader::alphaTestOff, false,
+				area.x(), area.y(), area.width(), area.height());
+		}
+	} else {
+		glEnable(GL_SCISSOR_TEST);
+		setGlScissor(visible);
+		m_advanced_shader.drawAdvancedRect(window.rect.x(), window.rect.y(), window.rect.width(), window.rect.height(), window.radius, window.radius_edges, window.gradient,
+			window.gradient_orientation, true, 0, colorAlpha(window.color), window.color);
+		glDisable(GL_SCISSOR_TEST);
+	}
 	glDisable(GL_BLEND);
 }
 

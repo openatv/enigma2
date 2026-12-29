@@ -160,6 +160,9 @@ public:
 	void entryRemoved(int idx);
 	void setTemplate(SWIG_PYOBJECT(ePyObject) tmplate);
 	void setTemplates(SWIG_PYOBJECT(ePyObject) templates);
+#ifndef SWIG
+	bool fillsBelowSelection() override { return false; }
+#endif
 	int getMaxItemTextWidth() override;
 protected:
 	virtual void setBuildArgs(int selected) {} // intended extension point for subclasses // NOSONAR
