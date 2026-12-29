@@ -42,7 +42,7 @@ from Screens.VirtualKeyBoard import VirtualKeyBoard
 from Tools.BoundFunction import boundFunction
 from Tools.CopyFiles import copyFiles, deleteFiles, moveFiles
 from Tools.Directories import SCOPE_HDD, isPluginInstalled, resolveFilename
-from Tools.MovieFileOperations import isMovieFolderLocked
+from Tools.MovieFileOperations import movieFileHelper
 from Tools.MovieMaintenance import MovieStructure, movieMaintenanceState
 from Tools.MoviePlaylist import moviePlayQueue
 from Tools.NumericalTextInput import NumericalTextInput
@@ -1780,7 +1780,7 @@ class MovieSelection(Screen, SelectionEventInfo, InfoBarBase, ProtectedScreen):
 
 	def isLocked(self, item):
 		path = normpath(item[0].getPath())
-		locked = isMovieFolderLocked(path if isFolder(item) else split(path)[0])
+		locked = movieFileHelper.isFolderLocked(path if isFolder(item) else split(path)[0])
 		if locked:
 			self.session.open(MessageBox, _("This directory is locked for movie file changes."), type=MessageBox.TYPE_INFO, windowTitle=self.getTitle())
 		return locked

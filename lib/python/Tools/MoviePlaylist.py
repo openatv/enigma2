@@ -1,5 +1,5 @@
 from json import dumps, loads
-from os import fsync, unlink
+from os import unlink
 from os.path import dirname, exists, isabs, join, normpath, splitext
 from re import IGNORECASE, match
 from urllib.parse import unquote
@@ -8,7 +8,7 @@ from Components.config import config
 from Components.FileList import AUDIO_EXTENSIONS, MOVIE_EXTENSIONS
 from Screens.MessageBox import MessageBox
 from Tools.Directories import SCOPE_CONFIG, resolveFilename
-from Tools.MovieFileOperations import writeMovieText
+from Tools.MovieFileOperations import movieFileHelper
 from Tools.Notifications import AddPopup
 
 
@@ -55,7 +55,7 @@ class MoviePlayQueue:
 				text = dumps(self.items, ensure_ascii=False)
 				if len(text) > 1024 * 1024:
 					raise ValueError("Saved movie queue is too large")
-				writeMovieText(resolveFilename(SCOPE_CONFIG, "moviequeue.json"), text)
+				movieFileHelper.writeFile(resolveFilename(SCOPE_CONFIG, "moviequeue.json"), text.encode("utf-8"))
 			except (OSError, ValueError) as error:
 				print(f"[MoviePlaylist] Unable to save movie queue: {error}")
 
@@ -136,21 +136,11 @@ class MoviePlayQueue:
 			if any(x in item["path"] for x in ("\n", "\r", "\0")):
 				raise ValueError(_("A movie filename cannot be represented in M3U format."))
 			lines.extend((f"#EXTINF:-1,{item.get('title', '').replace(chr(10), ' ').replace(chr(13), ' ')}", item["path"]))
-		text = "\n".join(lines) + "\n"
+		data = ("\n".join(lines) + "\n").encode("utf-8")
 		if overwrite:
-			return writeMovieText(path, text)
-		created = False
-		try:
-			with open(path, "x", encoding="utf-8") as stream:
-				created = True
-				stream.write(text)
-				stream.flush()
-				fsync(stream.fileno())
-		except Exception:
-			if created:
-				unlink(path)
-			raise
-		return None
+			movieFileHelper.writeFile(path, data)
+		else:
+			movieFileHelper.createFile(path, data)
 
 
 moviePlayQueue = MoviePlayQueue()

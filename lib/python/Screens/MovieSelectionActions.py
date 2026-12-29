@@ -26,7 +26,7 @@ from Screens.MovieLibrary import MovieFolderView
 from Screens.Setup import Setup
 from Screens.TagEditor import TagEditor
 from Screens.VirtualKeyBoard import VirtualKeyBoard
-from Tools.MovieFileOperations import MOVIE_LOCK_FILE, MovieFileJob, hasLockedMovieFolder, isMovieFolderLocked
+from Tools.MovieFileOperations import MovieFileJob, movieFileHelper
 from Tools.MovieMaintenance import MovieCatalogueJob, MovieMaintenanceJob, MovieOrphanJob, movieMaintenanceState
 from Tools.MoviePlaylist import moviePlayQueue
 from Tools.Notifications import showError, showInfo
@@ -388,9 +388,9 @@ class MovieSelectionActions:
 		item = self.screen.getCurrentSelection()
 		if item is not None and item[1] is not None and item[0].flags & eServiceReference.mustDescent:
 			path = normpath(item[0].getPath())
-			lockFile = join(path, MOVIE_LOCK_FILE)
+			lockFile = join(path, movieFileHelper.LOCK_FILE)
 			locked = lexists(lockFile)
-			if not locked and isMovieFolderLocked(path):
+			if not locked and movieFileHelper.isFolderLocked(path):
 				self.screen.session.open(MessageBox, _("This folder is locked by a parent folder."), type=MessageBox.TYPE_INFO)
 			else:
 				message = _("Unlock the folder '%s'?") if locked else _("Lock the folder '%s' and its subfolders? Movies in it can no longer be deleted, moved, renamed or edited.")
@@ -398,7 +398,7 @@ class MovieSelectionActions:
 
 	def checkFolderLock(self, path, callback):
 		def findLock():
-			return isMovieFolderLocked(path) or hasLockedMovieFolder(path)
+			return movieFileHelper.isFolderLocked(path) or movieFileHelper.hasLockedFolder(path)
 
 		def lockChecked(result):
 			if self.screen is not None:
@@ -697,7 +697,7 @@ class MovieSelectionActions:
 		items = self.selectedItems()
 		if len(items) == 1:
 			service = items[0][0]
-			if isMovieFolderLocked(dirname(service.getPath())):
+			if movieFileHelper.isFolderLocked(dirname(service.getPath())):
 				self.screen.session.open(MessageBox, _("This directory is locked for movie file changes."), type=MessageBox.TYPE_INFO)
 			elif isfile(f"{service.getPath()}.meta"):
 				self.screen.session.open(TagEditor, service=service)

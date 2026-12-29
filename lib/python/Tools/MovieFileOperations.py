@@ -19,24 +19,88 @@ from Tools.MovieInfoParser import MovieMetaInfo
 from Tools.Trashcan import TRASHCAN, createTrashcan, trashcanIndex, trashcanStorage
 
 
-MOVIE_LOCK_FILE = "dir.lock"
+class MovieFileHelper:
+	LOCK_FILE = "dir.lock"
+
+	def isFolderLocked(self, path):
+		# A lock also covers all subfolders, except for the trashcan.
+		path = normpath(path)
+		locked = False
+		while not locked and basename(path) != TRASHCAN:
+			locked = lexists(join(path, self.LOCK_FILE))
+			parent = dirname(path)
+			if parent == path:
+				break
+			path = parent
+		return locked
+
+	def hasLockedFolder(self, path):
+		return any(self.LOCK_FILE in files for root, dirs, files in walk(path))
+
+	def syncDirectory(self, path):
+		if osName == "posix":
+			descriptor = openDescriptor(dirname(path), O_RDONLY)
+			try:
+				try:
+					fsync(descriptor)
+				except OSError as error:
+					if error.errno not in (EINVAL, ENOTSUP):
+						raise
+			finally:
+				close(descriptor)
+
+	def writeFile(self, path, data):
+		# Replace the file in one step, so an interrupted write keeps the old content.
+		temporary = f"{path}.{uuid4().hex}.tmp"
+		try:
+			with open(temporary, "xb") as stream:
+				stream.write(data)
+				stream.flush()
+				fsync(stream.fileno())
+			if isfile(path):
+				copystat(path, temporary)
+			replace(temporary, path)
+			self.syncDirectory(path)
+		finally:
+			if lexists(temporary):
+				unlink(temporary)
+
+	def createFile(self, path, data):
+		# Never overwrite an existing file and leave no incomplete file behind.
+		created = False
+		try:
+			with open(path, "xb") as stream:
+				created = True
+				stream.write(data)
+				stream.flush()
+				fsync(stream.fileno())
+			self.syncDirectory(path)
+		except OSError:
+			if created:
+				unlink(path)
+			raise
+
+	def createEit(self, path, metadata):
+		eitPath = f"{splitext(path)[0]}.eit"
+		if lexists(eitPath):
+			return False
+		title = metadata.get("title") or splitext(basename(path))[0]
+		description = metadata.get("description") or metadata.get("localDescription") or ""
+		if not description:
+			raise ValueError(_("No movie description is available to create an EIT file."))
+		# Files often have no length or creation time before playback, so use the cuts length and file time.
+		duration = int(metadata.get("duration") or int(metadata.get("runtime") or 0) * 60 or (MovieCutList.readPlaybackInfo(path)[1] or 0) // 90000)
+		start = datetime.fromtimestamp(metadata.get("recordedAt") or int(getmtime(path)), timezone.utc)
+		event = EITFile(eitPath, "und", 0, start, duration, title, metadata.get("tagline") or "", description)
+		created = True
+		try:
+			self.createFile(eitPath, event.Data.b)
+		except FileExistsError:
+			created = False
+		return created
 
 
-def isMovieFolderLocked(path):
-	# A lock also covers all subfolders, except for the trashcan.
-	path = normpath(path)
-	locked = False
-	while not locked and basename(path) != TRASHCAN:
-		locked = lexists(join(path, MOVIE_LOCK_FILE))
-		parent = dirname(path)
-		if parent == path:
-			break
-		path = parent
-	return locked
-
-
-def hasLockedMovieFolder(path):
-	return any(MOVIE_LOCK_FILE in files for root, dirs, files in walk(path))
+movieFileHelper = MovieFileHelper()
 
 
 class MovieFileBundle:
@@ -49,10 +113,10 @@ class MovieFileBundle:
 		if not (isfile(self.path) or self.isDirectory) or islink(self.path):
 			raise ValueError(_("File operations require a regular movie file."))
 		self.base = splitext(self.path)[0]
-		if isMovieFolderLocked(dirname(self.path)):
+		if movieFileHelper.isFolderLocked(dirname(self.path)):
 			raise ValueError(_("This directory is locked for movie file changes."))
 		if self.isDirectory:
-			if hasLockedMovieFolder(self.path):
+			if movieFileHelper.hasLockedFolder(self.path):
 				raise ValueError(_("This directory is locked for movie file changes."))
 			self.files = [self.path]
 			self.snapshot = {self.path: self.signature(self.path)}
@@ -99,35 +163,6 @@ class MovieFileBundle:
 		if any(lexists(destination) for path, destination in pairs):
 			raise FileExistsError(_("A destination file already exists. No files were overwritten."))
 		return pairs
-
-
-def syncMovieDirectory(path):
-	if osName == "posix":
-		descriptor = openDescriptor(dirname(path), O_RDONLY)
-		try:
-			try:
-				fsync(descriptor)
-			except OSError as error:
-				if error.errno not in (EINVAL, ENOTSUP):
-					raise
-		finally:
-			close(descriptor)
-
-
-def writeMovieText(path, text):
-	temporary = f"{path}.{uuid4().hex}.tmp"
-	try:
-		with open(temporary, "x", encoding="utf-8") as stream:
-			stream.write(text)
-			stream.flush()
-			fsync(stream.fileno())
-		if isfile(path):
-			copystat(path, temporary)
-		replace(temporary, path)
-		syncMovieDirectory(path)
-	finally:
-		if lexists(temporary):
-			unlink(temporary)
 
 
 class MovieCutList:
@@ -202,61 +237,17 @@ class MovieCutList:
 			raise ValueError("Unknown cut list operation")
 		newData = b"".join(MovieCutList.CUTS.pack(*x) for x in sorted(entries))
 		if newData != data:  # Unchanged cut lists need no write access.
-			MovieCutList.write(cutsPath, newData)
+			try:
+				movieFileHelper.writeFile(cutsPath, newData)
+			except OSError as error:
+				if error.errno in (EACCES, EROFS):
+					raise ValueError(_("Directory '%s' not writable!") % dirname(cutsPath)) from error
+				raise
 		return {"position": position, "length": length}
-
-	@staticmethod
-	def write(cutsPath, data):
-		temporary = f"{cutsPath}.{uuid4().hex}.tmp"
-		try:
-			with open(temporary, "xb") as stream:
-				stream.write(data)
-				stream.flush()
-				fsync(stream.fileno())
-			if isfile(cutsPath):
-				copystat(cutsPath, temporary)
-			replace(temporary, cutsPath)
-			syncMovieDirectory(cutsPath)
-		except OSError as error:
-			if error.errno in (EACCES, EROFS):
-				raise ValueError(_("Directory '%s' not writable!") % dirname(cutsPath)) from error
-			raise
-		finally:
-			if lexists(temporary):
-				unlink(temporary)
 
 
 def writeMovieStatus(path, position=None):
 	return MovieCutList.update(path, position=position)
-
-
-def createMovieEit(path, metadata):
-	eitPath = f"{splitext(path)[0]}.eit"
-	if lexists(eitPath):
-		return False
-	title = metadata.get("title") or splitext(basename(path))[0]
-	description = metadata.get("description") or metadata.get("localDescription") or ""
-	if not description:
-		raise ValueError(_("No movie description is available to create an EIT file."))
-	# Files often have no length or creation time before playback, so use the cuts length and file time.
-	duration = int(metadata.get("duration") or int(metadata.get("runtime") or 0) * 60 or (MovieCutList.readPlaybackInfo(path)[1] or 0) // 90000)
-	start = datetime.fromtimestamp(metadata.get("recordedAt") or int(getmtime(path)), timezone.utc)
-	event = EITFile(eitPath, "und", 0, start, duration, title, metadata.get("tagline") or "", description)
-	created = False
-	try:
-		with open(eitPath, "xb") as stream:
-			created = True
-			stream.write(event.Data.b)
-			stream.flush()
-			fsync(stream.fileno())
-		syncMovieDirectory(eitPath)
-	except FileExistsError:
-		return False
-	except OSError:
-		if created:
-			unlink(eitPath)
-		raise
-	return True
 
 
 class MovieChangeJournal:
@@ -273,13 +264,16 @@ class MovieChangeJournal:
 		except FileNotFoundError:
 			return []
 
+	def write(self, events):
+		movieFileHelper.writeFile(resolveFilename(SCOPE_CONFIG, "moviechanges.json"), dumps(events, ensure_ascii=False).encode("utf-8"))
+
 	def append(self, event):
 		with self.lock:
 			events = self.read()
 			if len(events) >= self.LIMIT:
 				raise ValueError(_("Too many pending movie database changes. Reconnect the database first."))
 			events.append(event)
-			writeMovieText(resolveFilename(SCOPE_CONFIG, "moviechanges.json"), dumps(events, ensure_ascii=False))
+			self.write(events)
 			self.active.add(event["id"])
 
 	def finish(self, identifier, success):
@@ -289,7 +283,7 @@ class MovieChangeJournal:
 				for event in events:
 					if event["id"] == identifier:
 						event["state"] = "done" if success else "pending"
-				writeMovieText(resolveFilename(SCOPE_CONFIG, "moviechanges.json"), dumps(events, ensure_ascii=False))
+				self.write(events)
 			finally:
 				self.active.discard(identifier)
 
@@ -325,7 +319,7 @@ class MovieChangeJournal:
 				if applied or not unapplied:
 					pending.append(event)
 			if changed:
-				writeMovieText(resolveFilename(SCOPE_CONFIG, "moviechanges.json"), dumps(pending, ensure_ascii=False))
+				self.write(pending)
 			return pending
 
 	def acknowledge(self, identifiers, provider):
@@ -334,7 +328,7 @@ class MovieChangeJournal:
 			for event in events:
 				if event["id"] in identifiers and provider in event["providers"]:
 					event["providers"].remove(provider)
-			writeMovieText(resolveFilename(SCOPE_CONFIG, "moviechanges.json"), dumps([event for event in events if event["providers"]], ensure_ascii=False))
+			self.write([event for event in events if event["providers"]])
 
 
 class MovieFileJob(Job):
@@ -416,7 +410,7 @@ class MovieFileTask(PythonTask):
 					self.copyFile(source, destination)
 				created.append(destination)
 			bundle.checkUnchanged()
-			syncMovieDirectory(target)
+			movieFileHelper.syncDirectory(target)
 		except Exception:
 			for destination in reversed(created):
 				unlink(destination)
@@ -428,7 +422,7 @@ class MovieFileTask(PythonTask):
 					unlink(source)
 				except OSError:
 					raise OSError(_("The complete movie is at the destination, but some source files could not be removed."))
-			syncMovieDirectory(bundle.path)
+			movieFileHelper.syncDirectory(bundle.path)
 
 	def transferTrash(self, bundle, target):
 		pairs = bundle.destinations(target)
@@ -451,8 +445,8 @@ class MovieFileTask(PythonTask):
 						raise
 				moved.append((source, destination))
 				self.pos = self.end * len(moved) // len(pairs)
-			syncMovieDirectory(target)
-			syncMovieDirectory(bundle.path)
+			movieFileHelper.syncDirectory(target)
+			movieFileHelper.syncDirectory(bundle.path)
 		except (OSError, ValueError) as error:
 			remaining = []
 			for source, destination in reversed(moved):
@@ -518,19 +512,19 @@ class MovieFileTask(PythonTask):
 				bundle.checkUnchanged()
 				for path in bundle.files:
 					unlink(path)
-				syncMovieDirectory(bundle.path)
+				movieFileHelper.syncDirectory(bundle.path)
 			elif action == "status":
 				result["resetResume"] = self.operation.get("position") is None  # The local resume point is cleared even if the cut list can't be written.
 				result.update(writeMovieStatus(bundle.path, self.operation.get("position")))
 			elif action == "markers":
 				result.update(MovieCutList.update(bundle.path, self.operation["mode"]))
 			elif action == "eit":
-				result["created"] = createMovieEit(bundle.path, self.operation["metadata"])
+				result["created"] = movieFileHelper.createEit(bundle.path, self.operation["metadata"])
 			elif action == "metadata":
 				metadata = MovieMetaInfo(bundle.path)
 				bundle.checkUnchanged()
 				values = {iDVBMetaFile.idName: self.operation["title"], iDVBMetaFile.idDescription: self.operation["description"]}
-				writeMovieText(f"{bundle.path}.meta", metadata.update(values, self.operation.get("service", "")))
+				movieFileHelper.writeFile(f"{bundle.path}.meta", metadata.update(values, self.operation.get("service", "")).encode("utf-8"))
 			else:
 				raise ValueError("Unknown movie file operation")
 			result["success"] = True
