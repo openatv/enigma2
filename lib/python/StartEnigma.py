@@ -1,3 +1,6 @@
+import gc
+gc.disable()  # Nearly everything created during the start stays, searching it for garbage again and again only costs time.
+
 from errno import ENOENT
 from glob import glob
 from os import remove
@@ -527,7 +530,21 @@ def runScreenTest():
 	ormTimer.start(0, True)
 	from Tools.StartupTasks import startupTasks  # Enigma's timer bindings and the session must exist first.
 	startupTasks.start()
+	gc.freeze()  # Leave the objects of the start out until collectWhenIdle() looks at them.
+	gc.enable()
+	gcTimer = enigma.eTimer()
+
+	def collectWhenIdle():  # Make up for the garbage collection of the start when nobody notices the pause.
+		infoBar = InfoBar.InfoBar.instance
+		if Screens.Standby.inStandby or (infoBar and session.current_dialog is infoBar and not infoBar.shown):
+			gcTimer.stop()
+			gc.unfreeze()
+			gc.collect()
+
+	gcTimer.callback.append(collectWhenIdle)
+	gcTimer.start(30000)
 	runReactor()
+	gcTimer.stop()
 	startupTasks.stop()
 	session.shutdown = True
 	frontPanelLed.shutdown()
