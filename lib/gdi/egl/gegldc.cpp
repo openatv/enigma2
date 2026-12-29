@@ -3098,7 +3098,9 @@ void gEGLDC::copiedTextureSize(GLuint texture, int& width, int& height) const {
 // Copies an area to the same place, texel for texel where possible: the interpolated mediump
 // coordinates of drawCopiedFrameTexture blend in some of the next line on Mali.
 void gEGLDC::copyFrameArea(GLuint texture, const eRect& area) {
-	const eRect dst = osdDestinationSurface();
+	// A captured surface already has the OSD in its place.
+	const bool surface = m_frame_texture_surface && (texture == m_last_frame_texture || texture == m_animation_frame_texture);
+	const eRect dst = surface ? eRect(0, 0, surfaceWidth(), surfaceHeight()) : osdDestinationSurface();
 	int width, height;
 	copiedTextureSize(texture, width, height);
 	if (texture && !area.empty() && !currentFramebufferIsScene() && dst.width() == width && dst.height() == height) {
