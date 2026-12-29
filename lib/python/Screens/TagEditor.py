@@ -11,7 +11,7 @@ from Screens.MessageBox import MessageBox
 from Screens.Screen import Screen
 from Screens.VirtualKeyBoard import VirtualKeyBoard
 from Tools.Directories import SCOPE_CONFIG, fileReadLines, fileWriteLines, resolveFilename
-from Tools.MovieFileOperations import isMovieFolderLocked
+from Tools.MovieFileOperations import movieFileHelper
 
 MODULE_NAME = __name__.split(".")[-1]
 
@@ -162,7 +162,7 @@ class TagEditor(Screen, TagManager):
 		self.close(None)
 
 	def keySave(self):
-		if self.service and isMovieFolderLocked(dirname(self.service.getPath())):
+		if self.service and movieFileHelper.isFolderLocked(dirname(self.service.getPath())):
 			self.session.open(MessageBox, _("This directory is locked for movie file changes."), type=MessageBox.TYPE_INFO, windowTitle=self.getTitle())
 			return
 		if self.tagsChanged():
@@ -311,7 +311,7 @@ class TagEditor(Screen, TagManager):
 	def setMovieTags(self, serviceRef, tags):
 		filename = serviceRef.getPath()
 		filename = f"{filename}.meta" if filename.endswith(".ts") else f"{filename}.ts.meta"
-		if isfile(filename) and not isMovieFolderLocked(dirname(filename)):  # Changing a tag everywhere skips locked folders.
+		if isfile(filename) and not movieFileHelper.isFolderLocked(dirname(filename)):  # Changing a tag everywhere skips locked folders.
 			lines = fileReadLines(filename, source=MODULE_NAME)
 			idTags = iDVBMetaFile.idTags
 			if len(lines) > idTags:

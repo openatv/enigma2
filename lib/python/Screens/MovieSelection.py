@@ -42,7 +42,7 @@ from Screens.VirtualKeyBoard import VirtualKeyBoard
 from Tools.BoundFunction import boundFunction
 from Tools.CopyFiles import copyFiles, deleteFiles, moveFiles
 from Tools.Directories import SCOPE_HDD, isPluginInstalled, resolveFilename
-from Tools.MovieFileOperations import isMovieFolderLocked
+from Tools.MovieFileOperations import movieFileHelper
 from Tools.MovieMaintenance import MovieStructure, movieMaintenanceState
 from Tools.MoviePlaylist import moviePlayQueue
 from Tools.NumericalTextInput import NumericalTextInput
@@ -550,7 +550,7 @@ class MovieSelection(Screen, SelectionEventInfo, InfoBarBase, ProtectedScreen):
 		}
 
 	def getinitUserDefinedActionsDescription(self, key):
-		return _(userDefinedActions.get(eval(f"config.movielist.{key}.value"), _("Not Defined")))
+		return userDefinedActions.get(getattr(config.movielist, key).value, _("Not Defined"))
 
 	def _callButton(self, name):
 		if name.startswith("@"):
@@ -1030,28 +1030,14 @@ class MovieSelection(Screen, SelectionEventInfo, InfoBarBase, ProtectedScreen):
 
 	def preview(self):
 		self.autoPreviewTimer.stop()
-		if config.movielist.previewMode.value == "off":
-			return
 		current = self.getCurrent()
 		if current is not None:
 			path = current.getPath()
 			if current.flags & eServiceReference.mustDescent:
-				metadata = self.list.movieMetadata.get(path, {})
-				if metadata.get("mediaStructure"):
-					playPath = metadata["playPath"]
-					if metadata["mediaStructure"] == "DVD":
-						Screens.InfoBar.InfoBar.instance.checkTimeshiftRunning(boundFunction(self.playStructureDVD, join(playPath, "")))
-					else:
-						name = split(normpath(path))[1]
-						if metadata["mediaStructure"] == "Blu-ray":
-							service = self.createBlurayService(playPath, name)
-						else:
-							service = eServiceReference(eServiceReference.idDVB if splitext(playPath)[1].lower() == ".ts" else eServiceReference.idServiceMP3, 0, playPath)
-							service.setName(name)
-						self.playServices([service])
-					return
-				self.gotFilename(path)
-			else:
+				if not self.playStructure(path):
+					self.gotFilename(path)
+			elif config.movielist.previewMode.value != "off" or config.movielist.play_audio_internal.value and splitext(path)[1].lower() in AUDIO_EXTENSIONS:
+				# Audio files played in the background are no previews.
 				Screens.InfoBar.InfoBar.instance.checkTimeshiftRunning(self.previewCheckTimeshiftCallback)
 
 	def startPreview(self):
@@ -1154,7 +1140,8 @@ class MovieSelection(Screen, SelectionEventInfo, InfoBarBase, ProtectedScreen):
 				if path.endswith("VIDEO_TS/") or exists(join(path, "VIDEO_TS.IFO")):  # Force a DVD extention.
 					Screens.InfoBar.InfoBar.instance.checkTimeshiftRunning(boundFunction(self.itemSelectedCheckTimeshiftCallback, ".iso", path))
 					return
-				self.gotFilename(path)
+				if not self.playStructure(path):
+					self.gotFilename(path)
 			else:
 				ext = splitext(path)[1].lower()
 				if config.movielist.play_audio_internal.value and (ext in AUDIO_EXTENSIONS):
@@ -1196,6 +1183,24 @@ class MovieSelection(Screen, SelectionEventInfo, InfoBarBase, ProtectedScreen):
 		service = eServiceReference(eServiceReference.idServiceM2TS, 0, f"bluray://{path}")
 		service.setName(name)
 		return service
+
+	def playStructure(self, path):
+		# Plays a folder that was recognized as DVD, Blu-ray or movie folder.
+		metadata = self.list.movieMetadata.get(path, {})
+		structure = metadata.get("mediaStructure")
+		if structure:
+			playPath = metadata["playPath"]
+			if structure == "DVD":
+				Screens.InfoBar.InfoBar.instance.checkTimeshiftRunning(boundFunction(self.playStructureDVD, join(playPath, "")))
+			else:
+				name = split(normpath(path))[1]
+				if structure == "Blu-ray":
+					service = self.createBlurayService(playPath, name)
+				else:
+					service = eServiceReference(eServiceReference.idDVB if splitext(playPath)[1].lower() == ".ts" else eServiceReference.idServiceMP3, 0, playPath)
+					service.setName(name)
+				self.playServices([service])
+		return bool(structure)
 
 	def playStructureDVD(self, path, answer):
 		if answer:
@@ -1303,6 +1308,11 @@ class MovieSelection(Screen, SelectionEventInfo, InfoBarBase, ProtectedScreen):
 
 	def playServicesConfirmed(self, services, index, answer):
 		if answer:
+			index, skipped = moviePlayQueue.findPlayable(services, range(index, len(services)))
+			if index is None:
+				self.session.open(MessageBox, _("No playable entries found in this playlist."), type=MessageBox.TYPE_INFO)
+				return
+			moviePlayQueue.showSkipped(skipped)
 			self.autoPreviewTimer.stop()
 			if self.list.playInBackground:
 				self.list.playInBackground = None
@@ -1317,6 +1327,8 @@ class MovieSelection(Screen, SelectionEventInfo, InfoBarBase, ProtectedScreen):
 					return
 			playlist[:] = services
 			self.saveconfig()
+			if self.libraryActive:  # STOP returns to the same library page.
+				MovieLibraryView.returnState = (dict(self.libraryView.parameters), list(self.libraryView.history), service.getPath())
 			self.close(service)
 
 	def saveLocalSettings(self):
@@ -1768,7 +1780,7 @@ class MovieSelection(Screen, SelectionEventInfo, InfoBarBase, ProtectedScreen):
 
 	def isLocked(self, item):
 		path = normpath(item[0].getPath())
-		locked = isMovieFolderLocked(path if isFolder(item) else split(path)[0])
+		locked = movieFileHelper.isFolderLocked(path if isFolder(item) else split(path)[0])
 		if locked:
 			self.session.open(MessageBox, _("This directory is locked for movie file changes."), type=MessageBox.TYPE_INFO, windowTitle=self.getTitle())
 		return locked

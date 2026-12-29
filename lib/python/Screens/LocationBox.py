@@ -1,12 +1,13 @@
 from os import lstat, sep, statvfs
-from os.path import dirname, exists, isdir, join, normpath, splitext
+from os.path import basename, dirname, exists, isdir, join, normpath, splitext
+from re import compile
 
 from enigma import eTimer
 
 from Components.ActionMap import HelpableActionMap, HelpableNumberActionMap
 from Components.config import config
 from Components.Console import Console
-from Components.FileList import AUTOFS_ROOT, FileList
+from Components.FileList import AUTOFS_ROOT, FILE_PATH, FileList
 from Components.Label import Label
 from Components.MenuList import MenuList
 from Components.Sources.StaticText import StaticText
@@ -108,12 +109,6 @@ class LocationBox(Screen, NumericalTextInput):
 				self.box.timeout(force=True)  # Reset QuickSelect.
 				return HelpableActionMap.action(self, contexts, action)
 
-		def getOkHelpText():
-			return {
-				"filelist": _("Navigate to the selected directory"),
-				"bookmarklist": _("Select the current bookmarked location and exit")
-			}.get(self.currList, _("Help text uninitialized"))
-
 		def getYellowHelpText():
 			return {
 				"filelist": _("Add the current directory as a bookmark"),
@@ -122,7 +117,7 @@ class LocationBox(Screen, NumericalTextInput):
 
 		self["actions"] = LocationBoxActionMap(self, ["OkCancelActions", "ColorActions", "MenuActions", "NavigationActions"], {  # Actions that will reset QuickSelect.
 			"cancel": (self.keyCancel, _("Cancel selection and exit")),
-			"ok": (self.keyOk, getOkHelpText),
+			"ok": (self.keyOk, self.getOkHelpText),
 			"menu": (self.keyShowMenu, _("Display context menu")),
 			"red": (self.keyCancel, _("Cancel selection and exit")),
 			"green": (self.keySelect, _("Use the current selection and exit")),
@@ -176,18 +171,33 @@ class LocationBox(Screen, NumericalTextInput):
 	def __repr__(self):
 		return f"{type(self)}({self.text})"
 
+	def getOkHelpText(self):
+		return {
+			"filelist": _("Navigate to the selected directory"),
+			"bookmarklist": _("Select the current bookmarked location and exit")
+		}.get(self.currList, _("Help text uninitialized"))
+
 	def layoutFinished(self):
 		self["filelist"].enableAutoNavigation(False)  # Override listbox navigation.
 		self["bookmarklist"].enableAutoNavigation(False)  # Override listbox navigation.
-		if self.bookmarksList:
+		directory = self["filelist"].getCurrentDirectory()
+		if directory in self.bookmarksList:
 			self.switchToBookmarkList()
-			directory = self["filelist"].getCurrentDirectory()
-			if directory in self.bookmarksList:
-				self["bookmarklist"].setCurrentIndex(self.bookmarksList.index(directory))
-		else:
+			self["bookmarklist"].setCurrentIndex(self.bookmarksList.index(directory))
+		elif self.bookmarksList and not (directory and isdir(directory)):
+			self.switchToBookmarkList()
+		else:  # Without another choice the current directory is the result, not a bookmark or the list of storage devices.
+			self.selectPath(directory)
 			self.switchToFileList()
 		self.updateState()
 		self.showHideRename()
+
+	def selectPath(self, path):  # The file list can only move its cursor after the layout is finished.
+		if path:
+			for index, entry in enumerate(self["filelist"].getFileList()):
+				if entry[0][FILE_PATH] == path:
+					self["filelist"].setCurrentIndex(index)
+					break
 
 	def updateState(self):
 		directory = self.getSelectedDirectory()
@@ -468,7 +478,7 @@ class LocationBox(Screen, NumericalTextInput):
 
 	def renameProposedFile(self):
 		filename = splitext(self.filename)[0]
-		self.session.openWithCallback(self.renameFileCallback, VirtualKeyBoard, title=_("Please enter a new filename, the extension may not be changed:"), text=filename)
+		self.session.openWithCallback(self.renameProposedFileCallback, VirtualKeyBoard, title=_("Please enter a new filename, the extension may not be changed:"), text=filename)
 
 	def renameProposedFileCallback(self, filename):
 		if filename is not None:
@@ -551,6 +561,67 @@ class MovieLocationBox(LocationBox):
 			# inhibitMounts=None
 		)
 		self.skinName = ["MovieLocationBox", "LocationBox"]
+
+
+class PlaylistLocationBox(LocationBox):  # Select an existing playlist file, returns its path or None.
+	def __init__(self, session, directory, playlist=None):
+		LocationBox.__init__(
+			self,
+			session,
+			text=_("Select the playlist to load."),
+			bookmarks=config.movielist.videodirs,
+			windowTitle=_("Load playlist"),
+			inhibitDirs=DEFAULT_INHIBIT_DIRECTORIES
+		)
+		self.skinName = ["PlaylistLocationBox", "LocationBox"]
+		self["fileheading"].setText(_("Playlists"))
+		fileList = self["filelist"]
+		fileList.showCurrentDirectory = False
+		fileList.showFiles = True
+		fileList.matchingPattern = compile(r"(?i)\.(m3u8?|e2pls|pls)$")
+		fileList.changeDir(directory)
+		self.playlist = playlist
+
+	def getOkHelpText(self):
+		return _("Open the selected bookmark") if self.currList == "bookmarklist" else _("Load the selected playlist or open the selected directory")
+
+	def layoutFinished(self):
+		LocationBox.layoutFinished(self)
+		self.selectPath(self.playlist)
+		self.switchToFileList()
+
+	def getSelectedPlaylist(self):
+		fileList = self["filelist"]
+		return fileList.getPath() if self.currList == "filelist" and fileList.getPath() and not fileList.getIsDir() else None
+
+	def getSelectedDirectory(self):
+		playlist = self.getSelectedPlaylist()
+		return join(dirname(playlist), "") if playlist else LocationBox.getSelectedDirectory(self)
+
+	def updateState(self):
+		self.filename = basename(self.getSelectedPlaylist() or "")
+		LocationBox.updateState(self)
+
+	def showHideRename(self):  # The filename belongs to an existing file.
+		self["key_blue"].setText("")
+		self["renameActions"].setEnabled(False)
+
+	def keyOk(self):
+		playlist = self.getSelectedPlaylist()
+		if self.currList == "bookmarklist":
+			self["filelist"].changeDir(self["bookmarklist"].getCurrent())
+			self.switchToFileList()
+		elif playlist:
+			if self.bookmarksList != self.bookmarks.value:
+				self.bookmarks.value = self.bookmarksList
+				self.bookmarks.save()
+			self.disableTimer()
+			self.close(playlist)
+		else:
+			LocationBox.keyOk(self)
+
+	def keySelect(self):
+		self.keyOk()
 
 
 class PlaybackLocationBox(LocationBox):

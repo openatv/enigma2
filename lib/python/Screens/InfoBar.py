@@ -18,9 +18,11 @@ from Components.SystemInfo import BoxInfo, getBoxDisplayName  # noqa F401
 from Plugins.Plugin import PluginDescriptor
 from Screens.ButtonSetup import InfoBarButtonSetup
 from Screens.MessageBox import MessageBox
+from Screens.MovieLibrary import MovieLibraryView
 from Screens.MovieSelectionActions import MoviePlayerFileActions
 from Screens.Screen import Screen
 from Tools.Directories import fileExists
+from Tools.MoviePlaylist import moviePlayQueue
 
 import enigma
 eProfileWrite("LOAD:enigma")
@@ -35,7 +37,7 @@ from Screens.InfoBarGenerics import InfoBarShowHide, \
 	InfoBarServiceNotifications, InfoBarPVRState, InfoBarCueSheetSupport, InfoBarSimpleEventView, InfoBarBuffer, \
 	InfoBarSummarySupport, InfoBarMoviePlayerSummarySupport, InfoBarTimeshiftState, InfoBarTeletextPlugin, InfoBarExtensions, \
 	InfoBarSubtitleSupport, InfoBarPiP, InfoBarPlugins, InfoBarServiceErrorPopupSupport, InfoBarJobman, InfoBarZoom, InfoBarSleepTimer, InfoBarOpenOnTopHelper, InfoBarHandleBsod, \
-	InfoBarHdmi, setResumePoint, delResumePoint
+	InfoBarHdmi, setResumePoint, setResumePointWatched
 
 eProfileWrite("LOAD:InitBar_Components")
 from Components.ActionMap import HelpableActionMap
@@ -658,7 +660,10 @@ class MoviePlayer(InfoBarAspectSelection, InfoBarSimpleEventView, InfoBarBase, I
 		if answer in ("quit", "quitanddeleteconfirmed"):
 			self.close()
 		elif answer in ("movielist", "deleteandmovielistconfirmed"):
-			if config.movielist.stop_service.value:
+			libraryState = MovieLibraryView.returnState
+			if libraryState and libraryState[2] == self.cur_service.getPath():
+				ref = self.cur_service  # Live TV may already be playing, but the library page belongs to the movie.
+			elif config.movielist.stop_service.value:
 				ref = self.session.nav.getCurrentlyPlayingServiceOrGroup()
 			else:
 				ref = self.lastservice
@@ -675,7 +680,10 @@ class MoviePlayer(InfoBarAspectSelection, InfoBarSimpleEventView, InfoBarBase, I
 			if next_service is not None:
 				if config.usage.next_movie_msg.value:
 					self.displayPlayedName(next_service, item, length)
-				self.session.nav.playService(next_service)
+				self.session.nav.playService(next_service, forceRestart=next_service == self.cur_service)  # A loop can return to the same movie.
+				libraryState = MovieLibraryView.returnState
+				if libraryState and libraryState[2] == self.cur_service.getPath() and self.session.nav.getCurrentlyPlayingServiceOrGroup() == next_service:
+					MovieLibraryView.returnState = (libraryState[0], libraryState[1], next_service.getPath())  # STOP still returns to the same library page.
 				self.cur_service = next_service
 			else:
 				if answer == "playlist":
@@ -733,7 +741,7 @@ class MoviePlayer(InfoBarAspectSelection, InfoBarSimpleEventView, InfoBarBase, I
 	def movieEof(self):
 		ref = self.session.nav.getCurrentlyPlayingServiceOrGroup()
 		if ref:
-			delResumePoint(ref)
+			setResumePointWatched(self.session, ref)
 		self.handleLeave(config.usage.on_movie_eof.value)
 
 	def up(self):
@@ -835,11 +843,14 @@ class MoviePlayer(InfoBarAspectSelection, InfoBarSimpleEventView, InfoBarBase, I
 			if item == service:
 				if config.usage.on_movie_eof.value == "repeatcurrent":
 					return service, i + 1, len(playlist)
-				i += 1
-				if i < len(playlist):
-					return playlist[i], i + 1, len(playlist)
-				elif config.usage.on_movie_eof.value == "loop":
-					return playlist[0], 1, len(playlist)
+				indexes = list(range(i + 1, len(playlist)))
+				if config.usage.on_movie_eof.value == "loop":
+					indexes.extend(range(i + 1))
+				index, skipped = moviePlayQueue.findPlayable(playlist, indexes)
+				moviePlayQueue.showSkipped(skipped)
+				if index is not None:
+					return playlist[index], index + 1, len(playlist)
+				break
 		return None, 0, 0
 
 	def displayPlayedName(self, ref, index, n):

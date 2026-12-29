@@ -1,6 +1,6 @@
 from functools import partial
 from os import unlink
-from os.path import basename, dirname, getmtime, isfile, join, lexists, normpath, splitext
+from os.path import basename, dirname, getmtime, isdir, isfile, join, lexists, normpath, splitext
 from random import shuffle
 from re import sub
 from time import monotonic, time
@@ -20,15 +20,15 @@ from Components.Task import job_manager
 from Components.Sources.StaticText import StaticText
 from Plugins.Plugin import PluginDescriptor
 from Screens.ChoiceBox import ChoiceBox
-from Screens.LocationBox import MovieLocationBox
+from Screens.LocationBox import MovieLocationBox, PlaylistLocationBox
 from Screens.MessageBox import MessageBox
 from Screens.MovieLibrary import MovieFolderView
 from Screens.Setup import Setup
 from Screens.TagEditor import TagEditor
 from Screens.VirtualKeyBoard import VirtualKeyBoard
-from Tools.MovieFileOperations import MOVIE_LOCK_FILE, MovieFileJob, hasLockedMovieFolder, isMovieFolderLocked
+from Tools.MovieFileOperations import MovieFileJob, movieFileHelper
 from Tools.MovieMaintenance import MovieCatalogueJob, MovieMaintenanceJob, MovieOrphanJob, movieMaintenanceState
-from Tools.MoviePlaylist import moviePlayQueue, readMoviePlaylist, writeMoviePlaylist
+from Tools.MoviePlaylist import moviePlayQueue
 from Tools.Notifications import showError, showInfo
 from Tools.Trashcan import TRASHCAN
 
@@ -388,9 +388,9 @@ class MovieSelectionActions:
 		item = self.screen.getCurrentSelection()
 		if item is not None and item[1] is not None and item[0].flags & eServiceReference.mustDescent:
 			path = normpath(item[0].getPath())
-			lockFile = join(path, MOVIE_LOCK_FILE)
+			lockFile = join(path, movieFileHelper.LOCK_FILE)
 			locked = lexists(lockFile)
-			if not locked and isMovieFolderLocked(path):
+			if not locked and movieFileHelper.isFolderLocked(path):
 				self.screen.session.open(MessageBox, _("This folder is locked by a parent folder."), type=MessageBox.TYPE_INFO)
 			else:
 				message = _("Unlock the folder '%s'?") if locked else _("Lock the folder '%s' and its subfolders? Movies in it can no longer be deleted, moved, renamed or edited.")
@@ -398,7 +398,7 @@ class MovieSelectionActions:
 
 	def checkFolderLock(self, path, callback):
 		def findLock():
-			return isMovieFolderLocked(path) or hasLockedMovieFolder(path)
+			return movieFileHelper.isFolderLocked(path) or movieFileHelper.hasLockedFolder(path)
 
 		def lockChecked(result):
 			if self.screen is not None:
@@ -509,23 +509,16 @@ class MovieSelectionActions:
 				self.screen.session.open(MessageBox, _("Open DVD images individually with the DVD player."), type=MessageBox.TYPE_INFO)
 			else:
 				self.clearMarks()
-				self.playServices(services)
+				self.screen.playServices(services)
 
 	def playShuffled(self):
 		# DVD images need the DVD player and cannot be part of a playlist.
 		services = [x[0] for x in self.screen.list.list if self.isMediaItem(x) and splitext(x[0].getPath())[1].lower() not in DVD_EXTENSIONS]
 		if services:
 			shuffle(services)
-			self.playServices(services)
+			self.screen.playServices(services)
 		else:
 			self.screen.session.open(MessageBox, _("There are no movies to play in this list."), type=MessageBox.TYPE_INFO)
-
-	def playServices(self, services, index=0):
-		# Library playback goes through the library view, so STOP returns to the same page.
-		if self.screen.libraryActive:
-			self.screen.libraryView.playServices(services, index)
-		else:
-			self.screen.playServices(services, index)
 
 	def markers(self, mode, label):
 		operations = [dict(x, mode=mode) for x in self.operations("markers")]
@@ -704,7 +697,7 @@ class MovieSelectionActions:
 		items = self.selectedItems()
 		if len(items) == 1:
 			service = items[0][0]
-			if isMovieFolderLocked(dirname(service.getPath())):
+			if movieFileHelper.isFolderLocked(dirname(service.getPath())):
 				self.screen.session.open(MessageBox, _("This directory is locked for movie file changes."), type=MessageBox.TYPE_INFO)
 			elif isfile(f"{service.getPath()}.meta"):
 				self.screen.session.open(TagEditor, service=service)
@@ -950,17 +943,21 @@ class MovieSelectionActions:
 			service.setName(item.get("title", ""))
 			services.append(service)
 		if services:
-			self.playServices(services, index)
+			self.screen.playServices(services, index)
 
 	def queueFile(self, saving):
-		path = config.movielist.lastPlaylistPath.value or join(config.movielist.last_videodir.value, "playlist.m3u8")
+		path = config.movielist.lastPlaylistPath.value
+		callback = partial(self.queueFilename, saving)
 		if saving:
-			title = _("Playlist filename (.m3u or .m3u8)")
+			path = path or join(config.movielist.last_videodir.value, "playlist.m3u8")
 			if not path.lower().endswith((".m3u", ".m3u8")):  # Other formats can only be loaded.
 				path = f"{splitext(path)[0]}.m3u8"
+			self.screen.session.openWithCallback(callback, VirtualKeyBoard, title=_("Playlist filename (.m3u or .m3u8)"), text=path)
 		else:
-			title = _("Playlist filename (.m3u, .m3u8, .pls or .e2pls)")
-		self.screen.session.openWithCallback(partial(self.queueFilename, saving), VirtualKeyBoard, title=title, text=path)
+			directory = dirname(path)
+			if not directory or not isdir(directory):
+				directory = config.movielist.last_videodir.value
+			self.screen.session.openWithCallback(callback, PlaylistLocationBox, directory, path)
 
 	def queueFilename(self, saving, path):
 		def queueOverwrite(answer):
@@ -975,7 +972,7 @@ class MovieSelectionActions:
 
 	def queueFileStart(self, saving, path, overwrite=False):
 		arguments = (path, [dict(item) for item in moviePlayQueue.items], overwrite) if saving else (path,)
-		deferToThreadPool(reactor, movieLibrary.getPool(), writeMoviePlaylist if saving else readMoviePlaylist, *arguments).addBoth(self.queueFileDone, saving, path)
+		deferToThreadPool(reactor, movieLibrary.getPool(), moviePlayQueue.writePlaylist if saving else moviePlayQueue.readPlaylist, *arguments).addBoth(self.queueFileDone, saving, path)
 
 	def queueFileDone(self, result, saving, path=None):
 		if self.screen is not None:
