@@ -248,6 +248,60 @@ Each of the "item" tags can have the following attributes:
 		message will appear to advise the user that a restart will be 
 		required if this item is changed.
 
+Entries can be grouped with the "section" tag.  The user can collapse and 
+expand the section to hide or show its entries:
+
+	<setup key="sample3" title="Sample3 settings">
+		<section key="names" text="Names" description="Settings for file names.">
+			<item level="0" text="Configuration item 8" description="This is the description text." indent="1">configItem8</item>
+			<if conditional="configItem8.value">
+				<item level="0" text="Configuration item 9" description="This is the description text." indent="1">configItem9</item>
+			</if>
+		</section>
+	</setup>
+
+Each of the "section" tags can have the following attributes:
+
+	Attribute	Required	Description
+	---------	--------	-----------
+	"key"		Mandatory	This attribute is the reference name 
+					of the section.  It must be unique in 
+					this "setup" tag and should only 
+					contain letters, digits and "_".  Do 
+					not change the key later or the 
+					stored state will be lost.  Without a 
+					key the entries are displayed without 
+					the section.
+
+	"text"		Mandatory	This attribute is the text of the 
+					section entry.
+
+	"expanded"	Optional	Use "no" to initially collapse the 
+					section.  The default is "yes".
+
+	"description", "level", "conditional" and "requires" can be used as 
+	per the "item" tag.  "level", "conditional" and "requires" apply to 
+	the section and all of its entries.
+
+	NOTE 1:	Sections can contain "item" and "if" tags.  They can not 
+		contain other sections.
+
+	NOTE 2:	A section without any available entries is not displayed.
+
+	NOTE 3:	A collapsed section shows the number of its entries as its 
+		value.  An expanded section has no value text.
+
+	NOTE 4:	The state of the section is stored immediately in 
+		"config.setupSections.<setup key>.<section key>".  For 
+		plugins the setup key starts with the plugin path.
+
+	NOTE 5:	The entries of collapsed sections are not in the "list" of 
+		the "config" widget.  They are still saved, canceled and 
+		checked for changes.  Use "self["config"].getAllItems()" to 
+		get all entries.
+
+	NOTE 6:	Older images ignore the "section" tag and all of its entries.
+
 The payload or data element of the "item" tag should be the config element 
 defined in "Components/UsageConfig.py", or elsewhere, to be managed / changed 
 by the encompassing item tag.
