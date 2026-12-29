@@ -832,36 +832,33 @@ class NimSetup(Screen, ConfigListScreen, ServiceStopScreen, ProtectedScreen):
 			elif nimConfig.configMode.value == "nothing":
 				pass
 			elif nimConfig.configMode.value == "advanced":  # Advanced SATs.
-				additionalRotorCable = (3607, _("Additional cable of motorized LNB"))
-				advancedSatChoices = [choice for choice in nimConfig.advanced.sats.choices.choices if int(choice[0]) != 3607]
-				if isFBCLink(self.nim.slot):
-					advancedSatChoices = [choice for choice in advancedSatChoices if int(choice[0]) < 3600]
-				rotorSources = nimmanager.canDependOn(self.slotid, advancedSatposdepends="fbc" if isFBCLink(self.nim.slot) else "all")
-				if rotorSources:
-					advancedSatChoices.append(additionalRotorCable)
-				currentAdvancedSat = int(nimConfig.advanced.sats.value)
-				if currentAdvancedSat not in {int(choice[0]) for choice in advancedSatChoices}:
-					currentAdvancedSat = 192 if any(int(choice[0]) == 192 for choice in advancedSatChoices) else int(advancedSatChoices[0][0])
-				nimConfig.advanced.sats.setChoices(advancedSatChoices, default=currentAdvancedSat)
-				self.advancedSatsEntry = getConfigListEntry(_("Satellite"), nimConfig.advanced.sats, _("Select the satellite you want to configure. Once configured you can select and configure other satellites that will be accessed using this same tuner."))
-				self.list.append(self.advancedSatsEntry)
-				current_config_sats = int(nimConfig.advanced.sats.value)
-				if current_config_sats == 3607:
-					nimConfig.connectedTo.setChoices([(str(slot), nimmanager.getNimDescription(slot)) for slot in rotorSources])
-					self.list.append(getConfigListEntry(_("Tuner"), nimConfig.connectedTo, _("Select the tuner that controls the motorized dish.")))
-				if current_config_sats in (3605, 3606):
-					self.advancedSelectSatsEntry = getConfigListEntry(_("Press OK to select satellites"), nimConfig.pressOKtoList, _("Selecting this option allows you to configure a group of satellites in one block."))
-					self.list.append(self.advancedSelectSatsEntry)
-					self.fillListWithAdvancedSatEntrys(nimConfig.advanced.sat[int(current_config_sats)])
-				elif current_config_sats == 3607:
-					self.fillListWithAdvancedSatEntrys(nimConfig.advanced.sat[3607])
-				else:
-					cur_orb_pos = nimConfig.advanced.sats.orbital_position
-					satlist = nimConfig.advanced.sat.keys()
-					if cur_orb_pos is not None:
-						if cur_orb_pos not in satlist:
-							cur_orb_pos = satlist[0]
-						self.fillListWithAdvancedSatEntrys(nimConfig.advanced.sat[cur_orb_pos])
+				satellites = nimConfig.advanced.sat
+				fbcLink = isFBCLink(self.nim.slot)
+				advancedSatChoices = []
+				for value, description in nimConfig.advanced.sats.choices.choices:
+					position = int(value)
+					if position in satellites and position != 3607 and (not fbcLink or position < 3600):
+						advancedSatChoices.append((position, description))
+				rotorSources = nimmanager.canDependOn(self.slotid, advancedSatposdepends="fbc" if fbcLink else "all")
+				if rotorSources and 3607 in satellites:
+					advancedSatChoices.append((3607, _("Additional cable of motorized LNB")))
+				if advancedSatChoices:
+					positions = {x[0] for x in advancedSatChoices}
+					currentAdvancedSat = nimConfig.advanced.sats.value
+					if isinstance(currentAdvancedSat, str) and currentAdvancedSat.isdigit():
+						currentAdvancedSat = int(currentAdvancedSat)
+					if currentAdvancedSat not in positions:
+						currentAdvancedSat = 192 if 192 in positions else advancedSatChoices[0][0]
+					nimConfig.advanced.sats.setChoices(advancedSatChoices, default=currentAdvancedSat)
+					self.advancedSatsEntry = getConfigListEntry(_("Satellite"), nimConfig.advanced.sats, _("Select the satellite you want to configure. Once configured you can select and configure other satellites that will be accessed using this same tuner."))
+					self.list.append(self.advancedSatsEntry)
+					if currentAdvancedSat == 3607:
+						nimConfig.connectedTo.setChoices([(str(x), nimmanager.getNimDescription(x)) for x in rotorSources])
+						self.list.append(getConfigListEntry(_("Tuner"), nimConfig.connectedTo, _("Select the tuner that controls the motorized dish.")))
+					elif currentAdvancedSat in (3605, 3606):
+						self.advancedSelectSatsEntry = getConfigListEntry(_("Press OK to select satellites"), nimConfig.pressOKtoList, _("Selecting this option allows you to configure a group of satellites in one block."))
+						self.list.append(self.advancedSelectSatsEntry)
+					self.fillListWithAdvancedSatEntrys(satellites[currentAdvancedSat])
 				self.have_advanced = True
 			if exists("/proc/stb/frontend/%d/tone_amplitude" % self.nim.slot) and config.usage.setup_level.index >= 2:  # Expert mode.
 				self.list.append(getConfigListEntry(_("Tone amplitude"), nimConfig.toneAmplitude, _("Your receiver can use tone amplitude. Consult your receiver's manual for more information.")))
