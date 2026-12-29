@@ -478,7 +478,7 @@ class LocationBox(Screen, NumericalTextInput):
 
 	def renameProposedFile(self):
 		filename = splitext(self.filename)[0]
-		self.session.openWithCallback(self.renameFileCallback, VirtualKeyBoard, title=_("Please enter a new filename, the extension may not be changed:"), text=filename)
+		self.session.openWithCallback(self.renameProposedFileCallback, VirtualKeyBoard, title=_("Please enter a new filename, the extension may not be changed:"), text=filename)
 
 	def renameProposedFileCallback(self, filename):
 		if filename is not None:
