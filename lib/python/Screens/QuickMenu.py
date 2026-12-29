@@ -400,7 +400,7 @@ class QuickMenu(Screen, ProtectedScreen):
 			if NavigationInstance.instance.getAnyRecordingsCount():
 				self.session.open(MessageBox, _("A recording is currently running. Please stop the recording before trying to start the satellite finder."), MessageBox.TYPE_ERROR, windowTitle=self.getTitle())
 			else:
-				from Plugins.SystemPlugins.Satfinder.plugin import Satfinder
+				from Plugins.SystemPlugins.Satfinder.ui import Satfinder
 				self.session.open(Satfinder)
 
 		self.subList = []
