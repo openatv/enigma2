@@ -7,7 +7,7 @@ from enigma import eServiceReference, eTimer
 
 from Components.ActionMap import HelpableActionMap
 from Components.config import config
-from Components.International import alphabeticSortKey
+from Components.International import international
 from Components.MovieLibrary import MovieLibraryClient, MovieVirtualFolders, movieLibrary
 from Components.MovieList import MovieList, MovieListServiceInfo
 from Components.MovieListSettings import movieListSettings
@@ -95,7 +95,7 @@ class MovieFolderView:
 
 		def nameKey(row):  # Real folders stay apart from the other names as before: their name is a path, and the collation of a locale ignores the "/".
 			realFolder = row[0].flags & eServiceReference.mustDescent and row[0].getPath().startswith("/")
-			return not realFolder, alphabeticSortKey(row[1].getName(row[0]))
+			return not realFolder, international.alphabeticSortKey(row[1].getName(row[0]))
 
 		key = (lambda row: row[2]) if dateSort else nameKey
 		if config.movielist.groupFoldersFirst.value:
