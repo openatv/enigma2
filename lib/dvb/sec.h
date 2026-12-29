@@ -360,6 +360,10 @@ public:
 #ifndef SWIG
 	eDVBSatelliteEquipmentControl(eSmartPtrList<eDVBRegisteredFrontend> &avail_frontends, eSmartPtrList<eDVBRegisteredFrontend> &avail_simulate_frontends);
 	RESULT prepare(iDVBFrontend &frontend, const eDVBFrontendParametersSatellite &sat, int &frequency, int frontend_id, unsigned int tunetimeout);
+	/* Warm start: the settings which prepare() needs for one satellite, without rotors. */
+	static std::string getWarmConfig(const eDVBSatelliteLNBParameters &lnb, const eDVBSatelliteSwitchParameters &sw);
+	bool loadWarmConfig(const std::string &config, int slot, int orbital_position);
+	bool isWarmConfig(const std::string &config, eDVBFrontend &frontend, const eDVBFrontendParametersSatellite &sat);
 	RESULT prepareSTelectronicSatCR(iDVBFrontend &frontend, eDVBSatelliteLNBParameters &lnb_param, long band, int ifreq, int &tunerfreq, unsigned int &tuningword, int guard_offset);
 	RESULT prepareRFmagicCSS(iDVBFrontend &frontend, eDVBSatelliteLNBParameters &lnb_param, long band, int ifreq, int &tunerfreq, unsigned int &tuningword, int guard_offset);
 	void prepareTurnOffSatCR(iDVBFrontend &frontend); // used for unicable

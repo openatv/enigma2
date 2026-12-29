@@ -600,6 +600,9 @@ eDVBFrontend::eDVBFrontend(const char *devicenodename, int fe, int &ok, bool sim
 	m_tuneTimer = eTimer::create(eApp);
 	CONNECT(m_tuneTimer->timeout, eDVBFrontend::tuneLoop);
 
+	m_warmTuneTimer = eTimer::create(eApp);
+	CONNECT(m_warmTuneTimer->timeout, eDVBFrontend::resumeWarmTune);
+
 	for (int i=0; i<eDVBFrontend::NUM_DATA_ENTRIES; ++i)
 		m_data[i] = -1;
 
@@ -937,6 +940,7 @@ int eDVBFrontend::openFrontend()
 
 int eDVBFrontend::closeFrontend(bool force, bool no_delayed)
 {
+	finishWarmTuneThread();
 	[[maybe_unused]] bool isLinked = false;
 	bool isUnicable = (m_type == feSatellite) && (m_data[SATCR] != -1);
 	eDebugNoSimulate("[eDVBFrontend] try to close frontend %d", m_dvbid);
@@ -2678,6 +2682,233 @@ int eDVBFrontend::tuneLoopInt()  // called by m_tuneTimer
 	return delay;
 }
 
+bool eDVBFrontend::startWarmTuneSat()
+{
+	// Resolve all jumps here. The thread gets a plain list and does not touch the sequence.
+	std::vector<eSecCommand> commands;
+	const std::string limiting = "/proc/stb/frontend/" + std::to_string(m_dvbid) + "/static_current_limiting";
+	const bool hasLimiting = !::access(limiting.c_str(), F_OK);
+	int voltage = inputData(CUR_VOLTAGE);
+	int tone = inputData(CUR_TONE);
+	bool possible = !m_simulate && m_sn && m_state == stateTuning && !has_prev();
+	bool tuned = false;
+
+	m_tuneTimer->stop();
+	m_timeout->stop();
+	m_sec_sequence.current() = m_sec_sequence.begin();
+	while (possible && m_sec_sequence.current() != m_sec_sequence.end() && (!tuned || hasLimiting))
+	{
+		const eSecCommand command = *m_sec_sequence.current();
+		int steps = 1;
+		switch (command.cmd)
+		{
+			case eSecCommand::GOTO:
+				steps = command.steps;
+				break;
+			case eSecCommand::IF_VOLTAGE_GOTO:
+				if (command.compare.voltage == voltage)
+					steps = command.compare.steps;
+				break;
+			case eSecCommand::IF_NOT_VOLTAGE_GOTO:
+				if (command.compare.voltage != voltage)
+					steps = command.compare.steps;
+				break;
+			case eSecCommand::IF_TONE_GOTO:
+				if (command.compare.tone == tone)
+					steps = command.compare.steps;
+				break;
+			case eSecCommand::SET_VOLTAGE:
+				voltage = command.voltage;
+				possible = voltage != iDVBFrontend::voltageOff;
+				commands.push_back(command);
+				break;
+			case eSecCommand::SET_TONE:
+				tone = command.tone;
+				commands.push_back(command);
+				break;
+			case eSecCommand::SET_FRONTEND:
+				tuned = true;
+				commands.push_back(command);
+				break;
+			case eSecCommand::SET_POWER_LIMITING_MODE:
+				if (hasLimiting)
+					commands.push_back(command);
+				break;
+			case eSecCommand::SLEEP:
+			case eSecCommand::SEND_DISEQC:
+			case eSecCommand::SEND_TONEBURST:
+				commands.push_back(command);
+				break;
+			case eSecCommand::START_TUNE_TIMEOUT:
+				m_warmTuneTimeout = command.timeout;
+				break;
+			case eSecCommand::INVALIDATE_CURRENT_SWITCHPARMS:
+			case eSecCommand::UPDATE_CURRENT_SWITCHPARMS:
+				break; // see below
+			default: // rotor or linked tuner
+				possible = false;
+		}
+		if (steps < 1) // no loops
+			possible = false;
+		else
+			setSecSequencePos(steps);
+	}
+	m_sec_sequence.current() = m_sec_sequence.end();
+	if (!possible || !tuned || m_warmTuneTimeout <= 0)
+		return false;
+
+	inputData(CSW) = inputData(NEW_CSW);
+	inputData(UCSW) = inputData(NEW_UCSW);
+	inputData(TONEBURST) = inputData(NEW_TONEBURST);
+	m_warmSatcr = m_data[SATCR];
+	m_warmPin = m_data[PIN];
+	m_warmTuneCancel = false;
+	m_warmTuneDone = false;
+	m_warmTuneThread = std::thread(&eDVBFrontend::warmTuneThread, this, std::move(commands));
+	return true;
+}
+
+// Until this thread is joined, nobody else uses the device, the voltage and the tone of this frontend.
+void eDVBFrontend::warmTuneThread(const std::vector<eSecCommand> &commands)
+{
+	for (const eSecCommand &command : commands)
+	{
+		const auto start = std::chrono::steady_clock::now();
+		int duration = 0; // the whole command, some drivers return before it is sent
+		switch (command.cmd)
+		{
+			case eSecCommand::SLEEP:
+				duration = command.msec;
+				break;
+			case eSecCommand::SET_VOLTAGE:
+				setVoltage(command.voltage);
+				break;
+			case eSecCommand::SET_TONE:
+				setTone(command.tone);
+				break;
+			case eSecCommand::SEND_DISEQC:
+				sendDiseqc(command.diseqc);
+				duration = command.diseqc.len * 14 + 10;
+				break;
+			case eSecCommand::SEND_TONEBURST:
+				sendToneburst(command.toneburst);
+				duration = 24;
+				break;
+			case eSecCommand::SET_POWER_LIMITING_MODE:
+				CFile::writeStr(("/proc/stb/frontend/" + std::to_string(m_dvbid) + "/static_current_limiting").c_str(),
+					command.mode == eSecCommand::modeStatic ? "on" : "off");
+				break;
+			case eSecCommand::SET_FRONTEND:
+				setFrontend(false); // resumeWarmTune() enables the events
+				break;
+		}
+		std::unique_lock<std::mutex> lock(m_warmTuneMutex);
+		if (m_warmTuneCondition.wait_until(lock, start + std::chrono::milliseconds(duration), [this] { return m_warmTuneCancel; }))
+			return;
+	}
+	m_warmTuneDone = true;
+}
+
+void eDVBFrontend::finishWarmTuneThread()
+{
+	if (!m_warmTuneThread.joinable())
+		return;
+	m_warmTuneTimer->stop();
+	{
+		std::lock_guard<std::mutex> lock(m_warmTuneMutex);
+		m_warmTuneCancel = true;
+	}
+	m_warmTuneCondition.notify_all();
+	m_warmTuneThread.join();
+	m_warmTuneTimeout = 0;
+	if (m_warmTuneDone)
+	{
+		m_data[SATCR] = m_warmSatcr;
+		m_data[PIN] = m_warmPin;
+	}
+	else
+	{
+		// Unknown switch state, start again from power off.
+		m_data[SATCR] = -1;
+		setTone(iDVBFrontend::toneOff);
+		setVoltage(iDVBFrontend::voltageOff);
+	}
+}
+
+bool eDVBFrontend::startWarmTune()
+{
+	m_warmTuneTimeout = 0;
+	int type = -1;
+	if (!oparm.getSystem(type) && type == feSatellite)
+		return startWarmTuneSat();
+
+	bool possible = !m_simulate && m_state == stateTuning;
+	for (auto &command : m_sec_sequence)
+	{
+		switch (command.cmd)
+		{
+			case eSecCommand::START_TUNE_TIMEOUT:
+				m_warmTuneTimeout = command.timeout;
+				break;
+			case eSecCommand::SET_TONE:
+			case eSecCommand::SET_VOLTAGE:
+			case eSecCommand::CHANGE_TUNER_TYPE:
+			case eSecCommand::SET_FRONTEND:
+				break;
+			default: // anything else can wait or jump
+				possible = false;
+		}
+	}
+
+	if (possible && m_warmTuneTimeout > 0)
+	{
+		// A failed command can start a new tune, so do not loop until the end is reached.
+		for (size_t i = m_sec_sequence.size(); i; --i)
+			tuneLoopInt();
+		possible = m_state == stateTuning && m_sec_sequence.current() == m_sec_sequence.end();
+	}
+	else
+		possible = false;
+
+	// Both would be overdue when the main loop starts. It handles timers before
+	// frontend events, so the timeout would discard a lock which is already there.
+	m_tuneTimer->stop();
+	m_timeout->stop();
+	return possible;
+}
+
+void eDVBFrontend::stopWarmTune()
+{
+	finishWarmTuneThread();
+	m_tuneTimer->stop();
+	m_timeout->stop();
+	m_sec_sequence.clear();
+	m_warmTuneTimeout = 0;
+}
+
+void eDVBFrontend::resumeWarmTune()
+{
+	if (!m_warmTuneTimeout)
+		return;
+	if (m_warmTuneThread.joinable())
+	{
+		if (!m_warmTuneDone)
+		{
+			m_warmTuneTimer->start(20, true);
+			return;
+		}
+		const int timeout = m_warmTuneTimeout;
+		finishWarmTuneThread();
+		m_warmTuneTimeout = timeout;
+		m_sn->start();
+	}
+	// Also needed with a lock, timeout() ends the tuning phase.
+	m_timeout->start(m_warmTuneTimeout, true);
+	m_warmTuneTimeout = 0;
+	if (m_sn)
+		feEvent(0);
+}
+
 void eDVBFrontend::setFrontend(bool recvEvents)
 {
 	if (!m_simulate)
@@ -3244,6 +3475,7 @@ RESULT eDVBFrontend::tune(const iDVBFrontendParameters &where, bool blindscan)
 	int type;
 	eDebugNoSimulate("[eDVBFrontend%d] tune", m_dvbid);
 
+	finishWarmTuneThread();
 	m_timeout->stop();
 	m_signalStats = SignalStats();
 

@@ -1,4 +1,5 @@
 #include <lib/dvb/warmstart.h>
+#include <lib/dvb/dvb.h>
 #include <lib/dvb/frontend.h>
 #include <lib/base/eenv.h>
 #include <lib/base/eerror.h>
@@ -20,12 +21,14 @@ namespace
 struct Profile
 {
 	std::string device, signature, service;
+	std::string secConfig; // DVB-S only
 	int voltage = 0;
 	int bootTime = 0;
+	bool tune = false;
 };
 
 std::map<eDVBFrontend *, Profile> prepared;
-Profile lastTuned;
+Profile lastTuned, pendingTune;
 eDVBFrontend *poweredFrontend = nullptr;
 bool closeDeferred = false;
 std::chrono::steady_clock::time_point poweredAt;
@@ -33,6 +36,12 @@ std::chrono::steady_clock::time_point poweredAt;
 std::string cachePath()
 {
 	return eEnv::resolve("${sysconfdir}/enigma2/dvb-warmstart");
+}
+
+bool normalStart(std::map<std::string, std::string> &settings)
+{
+	return (settings["config.usage.shutdownOK"].empty() || settings["config.usage.shutdownOK"] == "True") && settings["config.misc.firstrun"] == "False"
+		&& (settings["config.usage.boot_action"].empty() || settings["config.usage.boot_action"] == "normal");
 }
 
 std::string startService(std::map<std::string, std::string> &settings)
@@ -97,6 +106,32 @@ bool signature(std::string &result, std::map<std::string, std::string> &settings
 	result = output.str();
 	return true;
 }
+
+// Only frontends which can be tuned without the configuration from NimManager.
+bool canTuneEarly(eDVBFrontend &frontend, const std::string &service)
+{
+	const eServiceReferenceDVB ref(service);
+	return ref.type == eServiceReference::idDVB && !ref.flags && ref.path.empty()
+		&& !frontend.getDeviceName().compare(0, 26, "/dev/dvb/adapter0/frontend")
+		&& !frontend.is_FBCTuner() && !frontend.readFrontendData(iFrontendInformation_ENUMS::isUsbTuner)
+		&& frontend.getSlotID() == frontend.getDVBID() && frontend.getSharedSatInput() < 0 && frontend.getSharedCTInput() < 0
+		// These switch the reception type by closing the frontend and waiting for the driver.
+		&& ::access(("/proc/stb/frontend/" + std::to_string(frontend.getDVBID()) + "/mode").c_str(), F_OK)
+		&& !eSimpleConfig::getBool("config.usage.enable_delivery_system_workaround", false);
+}
+}
+
+// Python has not started yet. The tuner can lock while Python is busy.
+void eDVBWarmStart::tune()
+{
+	if (pendingTune.device.empty())
+		return;
+	ePtr<eDVBResourceManager> manager;
+	eDVBChannelID channel;
+	eServiceReferenceDVB(pendingTune.service).getChannelID(channel);
+	const bool tuning = !eDVBResourceManager::getInstance(manager) && manager->warmTune(pendingTune.device, channel, pendingTune.secConfig);
+	eDebug("[DVBWarmStart] %s %s for '%s'", tuning ? "tuning" : "cannot tune", pendingTune.device.c_str(), pendingTune.service.c_str());
+	pendingTune = Profile();
 }
 
 bool eDVBWarmStart::load(std::string &device, int &voltage)
@@ -110,13 +145,21 @@ bool eDVBWarmStart::load(std::string &device, int &voltage)
 	std::string magic, currentSignature, trailing;
 	Profile profile;
 	std::map<std::string, std::string> settings;
-	if (!(input >> magic >> std::quoted(profile.device) >> profile.voltage >> profile.bootTime >> profile.signature >> std::quoted(profile.service))
+	input >> magic >> std::quoted(profile.device);
+	if (magic == "E2DVBTUNE1")
+	{
+		if ((input >> profile.signature >> std::quoted(profile.service) >> std::quoted(profile.secConfig)) && !(input >> trailing) && signature(currentSignature, settings)
+			&& profile.signature == currentSignature && normalStart(settings) && profile.service == startService(settings))
+			pendingTune = profile; // tune() needs the channel list, which is not available yet
+		else
+			eDebug("[DVBWarmStart] cache rejected; using normal tuning");
+		return false;
+	}
+	if (!(input >> profile.voltage >> profile.bootTime >> profile.signature >> std::quoted(profile.service))
 		|| (input >> trailing) || magic != "E2DVBPOWER1" || profile.bootTime <= 0 || profile.bootTime > 15000
 		|| (profile.voltage != iDVBFrontend::voltage13 && profile.voltage != iDVBFrontend::voltage13_5)
 		|| !signature(currentSignature, settings) || profile.signature != currentSignature
-		|| (!settings["config.usage.shutdownOK"].empty() && settings["config.usage.shutdownOK"] != "True") || settings["config.misc.firstrun"] != "False"
-		|| (!settings["config.usage.boot_action"].empty() && settings["config.usage.boot_action"] != "normal")
-		|| profile.service.empty() || profile.service != startService(settings))
+		|| !normalStart(settings) || profile.service.empty() || profile.service != startService(settings))
 	{
 		eDebug("[DVBWarmStart] cache rejected; using normal SEC startup");
 		return false;
@@ -162,27 +205,45 @@ bool eDVBWarmStart::deferClose(eDVBFrontend &frontend)
 	return true;
 }
 
-void eDVBWarmStart::prepare(eDVBFrontend &frontend, eDVBFrontend &secFrontend, bool eligible, int voltage, int bootTime)
+void eDVBWarmStart::prepare(eDVBFrontend &frontend, eDVBFrontend &secFrontend, bool eligible, int voltage, int bootTime, const std::string &secConfig)
 {
 	prepared.erase(&frontend);
-	if (!eligible || frontend.is_simulate() || bootTime <= 0 || bootTime > 15000)
+	if (!eligible || frontend.is_simulate() || bootTime > 15000)
 		return;
 	Profile profile;
 	profile.device = secFrontend.getDeviceName();
-	std::map<std::string, std::string> settings;
 	// USB/remote tuners need their own hotplug and power handling.
-	if (profile.device.compare(0, 26, "/dev/dvb/adapter0/frontend") != 0 || !signature(profile.signature, settings))
+	if (profile.device.compare(0, 26, "/dev/dvb/adapter0/frontend") != 0)
 		return;
 	profile.voltage = voltage;
 	profile.bootTime = bootTime;
+	profile.secConfig = secConfig;
 	prepared[&frontend] = profile;
 }
 
 void eDVBWarmStart::tuned(eDVBFrontend &frontend, const std::string &service)
 {
-	auto entry = prepared.find(&frontend);
-	lastTuned = entry == prepared.end() || frontend.getCurrentType() != iDVBFrontend::feSatellite ? Profile() : entry->second;
-	lastTuned.service = service;
+	const int type = frontend.getCurrentType();
+	Profile profile;
+	std::map<std::string, std::string> settings;
+	lastTuned = Profile();
+	if (type == iDVBFrontend::feSatellite)
+	{
+		auto entry = prepared.find(&frontend);
+		if (entry == prepared.end())
+			return;
+		profile = entry->second;
+	}
+	else if (type == iDVBFrontend::feCable || type == iDVBFrontend::feTerrestrial)
+		profile.device = frontend.getDeviceName();
+	else
+		return;
+	profile.tune = canTuneEarly(frontend, service);
+	// Otherwise only the LNB power of a Unicable input can be prepared.
+	if ((!profile.tune && profile.bootTime <= 0) || !signature(profile.signature, settings))
+		return;
+	profile.service = service;
+	lastTuned = profile;
 }
 
 void eDVBWarmStart::save(int exitCode)
@@ -199,11 +260,16 @@ void eDVBWarmStart::save(int exitCode)
 	}
 	const std::string temporary = path + ".tmp";
 	std::ofstream output(temporary, std::ios::trunc);
-	output << "E2DVBPOWER1\n" << std::quoted(lastTuned.device) << '\n' << lastTuned.voltage << '\n'
-		<< lastTuned.bootTime << '\n' << lastTuned.signature << '\n' << std::quoted(lastTuned.service) << '\n';
+	const bool power = !lastTuned.tune;
+	output << (power ? "E2DVBPOWER1\n" : "E2DVBTUNE1\n") << std::quoted(lastTuned.device) << '\n';
+	if (power)
+		output << lastTuned.voltage << '\n' << lastTuned.bootTime << '\n';
+	output << lastTuned.signature << '\n' << std::quoted(lastTuned.service) << '\n';
+	if (!power)
+		output << std::quoted(lastTuned.secConfig) << '\n';
 	output.close();
 	if (!output.fail() && !::chmod(temporary.c_str(), 0600) && !::rename(temporary.c_str(), path.c_str()))
-		eDebug("[DVBWarmStart] saved Unicable power profile for %s", lastTuned.device.c_str());
+		eDebug("[DVBWarmStart] saved %s profile for %s", power ? "Unicable power" : "tuning", lastTuned.device.c_str());
 	else
 		::unlink(temporary.c_str());
 }

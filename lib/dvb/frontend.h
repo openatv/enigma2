@@ -7,8 +7,13 @@
 
 #include <map>
 #include <array>
+#include <atomic>
 #include <chrono>
+#include <condition_variable>
 #include <memory>
+#include <mutex>
+#include <thread>
+#include <vector>
 #include <lib/dvb/idvb.h>
 #include <lib/dvb/frontendparms.h>
 
@@ -151,6 +156,18 @@ private:
 	int m_idleInputpower[2];  // 13V .. 18V
 	int m_runningInputpower;
 
+	int m_warmTuneTimeout = 0; // tune timeout of a warm start, runs from resumeWarmTune()
+	/* DVB-S needs waiting times. This thread sends the commands while Python blocks the main loop. */
+	std::thread m_warmTuneThread;
+	std::mutex m_warmTuneMutex;
+	std::condition_variable m_warmTuneCondition;
+	bool m_warmTuneCancel = false; // protected by m_warmTuneMutex
+	std::atomic<bool> m_warmTuneDone{false};
+	ePtr<eTimer> m_warmTuneTimer;
+	long m_warmSatcr = -1, m_warmPin = -1; // NimManager resets them in the frontend
+	bool startWarmTuneSat();
+	void warmTuneThread(const std::vector<eSecCommand> &commands);
+	void finishWarmTuneThread();
 	int m_timeoutCount; // needed for timeout
 	int m_retryCount; // diseqc retry for rotor
 	int m_configRetuneNoPatEntry;
@@ -195,6 +212,11 @@ public:
 	bool sharedInputInUse(int type, bool incompatibleOnly = false);
 	void overrideType(int type){m_type = type;} //workaraound for dvb api < 5
 	RESULT tune(const iDVBFrontendParameters &where, bool blindscan = false);
+	/* Send the commands of the last tune() without the main loop. False if this is not possible. */
+	bool startWarmTune();
+	void stopWarmTune();
+	/* The main loop runs now: read the pending lock event and start the tune timeout. */
+	void resumeWarmTune();
 	RESULT prepare_sat(const eDVBFrontendParametersSatellite &, unsigned int timeout);
 	RESULT prepare_cable(const eDVBFrontendParametersCable &);
 	RESULT prepare_terrestrial(const eDVBFrontendParametersTerrestrial &);

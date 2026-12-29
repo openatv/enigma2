@@ -170,6 +170,7 @@ public:
 		m_epgcache = new eEPGCache();
 		m_epgtransponderdatareader = new eEPGTransponderDataReader();
 		m_mgr->setChannelList(m_dvbdb);
+		eDVBWarmStart::tune();
 	}
 
 	~eMain()

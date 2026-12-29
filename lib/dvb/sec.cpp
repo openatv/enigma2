@@ -7,6 +7,7 @@
 #include <lib/dvb/warmstart.h>
 
 #include <set>
+#include <sstream>
 
 #include <lib/base/eerror.h>
 
@@ -603,10 +604,10 @@ RESULT eDVBSatelliteEquipmentControl::prepare(iDVBFrontend &frontend, const eDVB
 				int bootTime = std::max(m_params[DELAY_AFTER_ENABLE_VOLTAGE_BEFORE_SWITCH_CMDS], lnb_param.BootUpTime);
 				eDVBFrontend &physicalFrontend = *static_cast<eDVBFrontend *>(sec_fe);
 				eDVBWarmStart::prepare(*static_cast<eDVBFrontend *>(&frontend), physicalFrontend,
-					is_unicable && lnb_param.BootUpTime > 0 && sec_fe == &frontend && (m_not_linked_slot_mask & slot_id)
+					sec_fe == &frontend && (m_not_linked_slot_mask & slot_id)
 					&& diseqc_mode != eDVBSatelliteDiseqcParameters::V1_2 && !useExternalRotorCmd
 					&& satposDependPtr == -1 && lnb_param.m_advanced_satposdepends == -1,
-					VOLTAGE(13), bootTime);
+					VOLTAGE(13), is_unicable && lnb_param.BootUpTime > 0 ? bootTime : 0, getWarmConfig(lnb_param, sw_param));
 				int remaining = eDVBWarmStart::remaining(physicalFrontend, bootTime);
 				if (remaining)
 					sec_sequence.push_back(eSecCommand(eSecCommand::SLEEP, remaining));
@@ -1469,6 +1470,96 @@ RESULT eDVBSatelliteEquipmentControl::prepare(iDVBFrontend &frontend, const eDVB
 		sat.modulation == eDVBFrontendParametersSatellite::Modulation_16APSK ? "16APSK" : "32APSK",
 		sat.orbital_position );
 	return -1;
+}
+
+std::string eDVBSatelliteEquipmentControl::getWarmConfig(const eDVBSatelliteLNBParameters &lnb, const eDVBSatelliteSwitchParameters &sw)
+{
+	const eDVBSatelliteDiseqcParameters &diseqc = lnb.m_diseqc_parameters;
+	std::ostringstream output;
+	for (int param : m_params)
+		output << param << ' ';
+	output << lnb.m_lof_lo << ' ' << lnb.m_lof_hi << ' ' << lnb.m_lof_threshold << ' ' << lnb.m_increased_voltage
+		<< ' ' << sw.m_voltage_mode << ' ' << sw.m_22khz_signal << ' ' << diseqc.m_diseqc_mode;
+	// NimManager does not set the parameters of unused features.
+	if (diseqc.m_diseqc_mode != eDVBSatelliteDiseqcParameters::NONE)
+		output << ' ' << diseqc.m_toneburst_param << ' ' << int(diseqc.m_committed_cmd)
+			<< ' ' << diseqc.m_committed_cmd_horizontal << ' ' << diseqc.m_committed_cmd_vertical
+			<< ' ' << int(diseqc.m_uncommitted_cmd) << ' ' << int(diseqc.m_repeats) << ' ' << diseqc.m_use_fast
+			<< ' ' << diseqc.m_seq_repeat << ' ' << int(diseqc.m_command_order);
+	output << ' ' << lnb.SatCR_idx;
+	if (lnb.SatCR_idx != -1)
+		output << ' ' << lnb.SatCR_format << ' ' << lnb.SatCRvco << ' ' << lnb.SatCR_pin << ' ' << lnb.SatCR_positions
+			<< ' ' << lnb.SatCR_positionnumber << ' ' << (lnb.SatCR_switch_reliable | (lnb.SatCR_RetuneNoPatEntry << 1)) << ' ' << lnb.BootUpTime;
+	return output.str();
+}
+
+// Same order as getWarmConfig(). The caller must clear() the configuration after the tune.
+bool eDVBSatelliteEquipmentControl::loadWarmConfig(const std::string &config, int slot, int orbital_position)
+{
+	std::istringstream input(config);
+	auto next = [&input]() {
+		int value = 0;
+		input >> value;
+		return value;
+	};
+	clear();
+	if (addLNB())
+		return false;
+	for (int &param : m_params)
+		param = next();
+	setLNBSlotMask(1 << slot);
+	setSlotNotLinked(slot);
+	setLNBLOFL(next());
+	setLNBLOFH(next());
+	setLNBThreshold(next());
+	setLNBIncreasedVoltage(next());
+	addSatellite(orbital_position);
+	setVoltageMode(next());
+	setToneMode(next());
+	setRotorPosNum(0);
+	const int diseqcMode = next();
+	setDiSEqCMode(diseqcMode);
+	setToneburst(eDVBSatelliteDiseqcParameters::NO);
+	setCommittedCommand(eDVBSatelliteDiseqcParameters::SENDNO);
+	setUncommittedCommand(0);
+	if (diseqcMode != eDVBSatelliteDiseqcParameters::NONE)
+	{
+		setToneburst(next());
+		setCommittedCommand(next());
+		const int horizontal = next();
+		const int vertical = next();
+		setCommittedCommandByPolarization(horizontal, vertical);
+		setUncommittedCommand(next());
+		setRepeats(next());
+		setFastDiSEqC(next());
+		setSeqRepeat(next());
+		setCommandOrder(next());
+	}
+	const int satcr = next();
+	bool valid = !setLNBSatCR(satcr);
+	setLNBSatCRTuningAlgo(0);
+	setLNBBootupTime(0);
+	setLNBSatCRpositions(1);
+	if (satcr != -1)
+	{
+		valid = !setLNBSatCRformat(next()) && valid;
+		valid = !setLNBSatCRvco(next()) && valid;
+		valid = !setLNBSatCRpin(next()) && valid;
+		valid = !setLNBSatCRpositions(next()) && valid;
+		setLNBSatCRpositionnumber(next());
+		valid = !setLNBSatCRTuningAlgo(next()) && valid;
+		valid = !setLNBBootupTime(next()) && valid;
+	}
+	return valid && !input.fail();
+}
+
+bool eDVBSatelliteEquipmentControl::isWarmConfig(const std::string &config, eDVBFrontend &frontend, const eDVBFrontendParametersSatellite &sat)
+{
+	int idx = -1;
+	if (!canTune(sat, &frontend, 1 << frontend.getSlotID(), &idx) || idx < 0)
+		return false;
+	auto entry = m_lnbs[idx].m_satellites.find(sat.orbital_position);
+	return entry != m_lnbs[idx].m_satellites.end() && getWarmConfig(m_lnbs[idx], entry->second) == config;
 }
 
 void eDVBSatelliteEquipmentControl::prepareTurnOffSatCR(iDVBFrontend &frontend)
