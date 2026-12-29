@@ -660,7 +660,10 @@ class MoviePlayer(InfoBarAspectSelection, InfoBarSimpleEventView, InfoBarBase, I
 		if answer in ("quit", "quitanddeleteconfirmed"):
 			self.close()
 		elif answer in ("movielist", "deleteandmovielistconfirmed"):
-			if config.movielist.stop_service.value:
+			libraryState = MovieLibraryView.returnState
+			if libraryState and libraryState[2] == self.cur_service.getPath():
+				ref = self.cur_service  # Live TV may already be playing, but the library page belongs to the movie.
+			elif config.movielist.stop_service.value:
 				ref = self.session.nav.getCurrentlyPlayingServiceOrGroup()
 			else:
 				ref = self.lastservice
