@@ -440,9 +440,12 @@ def runScreenTest():
 			session.open(screen, *args)
 
 	config.misc.startCounter.value += 1
+	enigma.eProfileWrite("EarlyService")
+	from Tools.EarlyService import earlyService
+	earlyService.start()
 	enigma.eProfileWrite("ReadPluginList")
 	enigma.pauseInit()
-	plugins.readPluginList(resolveFilename(SCOPE_PLUGINS))
+	plugins.readPluginList(resolveFilename(SCOPE_PLUGINS), progress=earlyService.process)
 	enigma.resumeInit()
 	enigma.eProfileWrite("Session")
 	toast = Toast()  # noqa F841
@@ -505,6 +508,7 @@ def runScreenTest():
 	enigma.eProfileWrite("VideoModeAutoStart")
 	from Screens.VideoMode import autostart
 	autostart(session)
+	earlyService.startTimer()
 	enigma.eProfileWrite("RunReactor")
 	enigma.eProfileDone()
 	if BOX_TYPE in ("sf8", "classm", "axodin", "axodinc", "starsatlx", "genius", "evo"):

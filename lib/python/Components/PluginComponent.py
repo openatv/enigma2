@@ -46,7 +46,7 @@ class PluginComponent:
 			if where == PluginDescriptor.WHERE_AUTOSTART:
 				plugin(reason=PluginDescriptor.REASON_STOP)
 
-	def readPluginList(self, directory):
+	def readPluginList(self, directory, progress=None):
 		"""Enumerates plugins."""
 		newPlugins = []
 		blacklist = readPluginBlacklist()
@@ -62,6 +62,8 @@ class PluginComponent:
 					continue
 				path = join(pluginPath, pluginName)
 				if isdir(path):
+					if progress:
+						progress()
 					eProfileWrite("Plugin %s" % pluginName)
 					try:
 						plugin = my_import(".".join(["Plugins", pluginDirectory, pluginName, "plugin"]))

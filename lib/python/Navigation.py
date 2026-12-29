@@ -22,6 +22,7 @@ import Screens.Standby
 from Screens.Toast import Toast
 from Tools.BoundFunction import boundFunction
 from Tools.Directories import fileWriteLine
+from Tools.EarlyService import earlyService
 from Tools.StbHardware import getFPWasTimerWakeup
 
 MODULE_NAME = __name__.split(".")[-1]
@@ -50,7 +51,7 @@ class Navigation:
 		self.indicatorRecordingsCount = None
 		self.anyRecordingsCount = None
 		self.realRecordingsCount = None
-		self.pnav = pNavigation()
+		self.pnav = earlyService.getNavigation()
 		self.pnav.m_event.get().append(self.dispatchEvent)
 		self.pnav.m_record_event.get().append(self.dispatchRecordEvent)
 		eStreamServer.getInstance().streamStatusChanged.get().append(self.streamStatusChangedCB)
@@ -293,6 +294,8 @@ class Navigation:
 			Tools.Notifications.AddNotification(Screens.Standby.Standby)
 
 	def dispatchEvent(self, i):
+		if earlyService.isActive():
+			return  # These events follow when playService() takes the service over.
 		if i == iPlayableService.evStreamError:
 			self.scheduleStreamRetry()
 		elif i == iPlayableService.evEOF and self.streamRetryService is not None:
@@ -555,7 +558,8 @@ class Navigation:
 					and oldref and oldref.type == 4115 and playref.type == 4115
 					and oldref.getPath().startswith("dab://rtlsdr/") and oldref.getPath() == playref.getPath())
 				if (not BoxInfo.getItem("FCCactive") and not keepSDRReceiver) or (forceRestart and oldref and oldref.type == 4115):
-					self.pnav.stopService()
+					if not earlyService.isActive():
+						self.pnav.stopService()
 				else:
 					self.skipServiceReferenceReset = True
 				# The addon registers only verified equivalents. The native resolver
@@ -601,6 +605,7 @@ class Navigation:
 				if InfoBarInstance and InfoBarInstance.servicelist.servicelist.setCurrent(ref, adjust):
 					self.currentlyPlayingServiceOrGroup = InfoBarInstance.servicelist.servicelist.getCurrent()
 				# self.skipServiceReferenceReset = True
+				isRunning = earlyService.takeOver(None if isAsyncPlay else playref, self.dispatchEvent)
 				if (config.misc.softcam_streamrelay_delay.value and self.isCurrentServiceStreamRelay) or (self.firstStart and isStreamRelay):
 					self.skipServiceReferenceReset = False
 					self.isCurrentServiceStreamRelay = False
@@ -615,7 +620,7 @@ class Navigation:
 					self.firstStart = False
 					self.retryServicePlayTimer.start(delay, True)
 					return 0
-				elif not isAsyncPlay and self.pnav.playService(playref):
+				elif not isAsyncPlay and not isRunning and self.pnav.playService(playref):
 					if self.dvbiFailureService is not None:
 						# A synchronous native tune failure already queued recovery.
 						# Keep its references alive for the deferred identity check.
@@ -807,6 +812,8 @@ class Navigation:
 		return rec
 
 	def getCurrentService(self):
+		if earlyService.isActive():
+			return None
 		if not self.currentlyPlayingService:
 			self.currentlyPlayingService = self.pnav and self.pnav.getCurrentService()
 		return self.currentlyPlayingService
@@ -831,6 +838,7 @@ class Navigation:
 		self.cancelStreamRetry()
 		self.cancelServiceRetry()
 		self.isCurrentServiceDVBI = False
+		earlyService.stop()
 		if self.pnav:
 			self.pnav.stopService()
 		self.currentlyPlayingServiceReference = None
