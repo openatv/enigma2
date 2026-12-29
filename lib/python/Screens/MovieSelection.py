@@ -550,7 +550,7 @@ class MovieSelection(Screen, SelectionEventInfo, InfoBarBase, ProtectedScreen):
 		}
 
 	def getinitUserDefinedActionsDescription(self, key):
-		return _(userDefinedActions.get(eval(f"config.movielist.{key}.value"), _("Not Defined")))
+		return userDefinedActions.get(getattr(config.movielist, key).value, _("Not Defined"))
 
 	def _callButton(self, name):
 		if name.startswith("@"):
