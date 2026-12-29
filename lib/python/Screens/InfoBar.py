@@ -18,6 +18,7 @@ from Components.SystemInfo import BoxInfo, getBoxDisplayName  # noqa F401
 from Plugins.Plugin import PluginDescriptor
 from Screens.ButtonSetup import InfoBarButtonSetup
 from Screens.MessageBox import MessageBox
+from Screens.MovieLibrary import MovieLibraryView
 from Screens.MovieSelectionActions import MoviePlayerFileActions
 from Screens.Screen import Screen
 from Tools.Directories import fileExists
@@ -677,6 +678,9 @@ class MoviePlayer(InfoBarAspectSelection, InfoBarSimpleEventView, InfoBarBase, I
 				if config.usage.next_movie_msg.value:
 					self.displayPlayedName(next_service, item, length)
 				self.session.nav.playService(next_service, forceRestart=next_service == self.cur_service)  # A loop can return to the same movie.
+				libraryState = MovieLibraryView.returnState
+				if libraryState and libraryState[2] == self.cur_service.getPath() and self.session.nav.getCurrentlyPlayingServiceOrGroup() == next_service:
+					MovieLibraryView.returnState = (libraryState[0], libraryState[1], next_service.getPath())  # STOP still returns to the same library page.
 				self.cur_service = next_service
 			else:
 				if answer == "playlist":
