@@ -9,7 +9,7 @@ from twisted.python.threadpool import ThreadPool
 from enigma import eTimer
 
 from Components.config import ConfigSelection, config
-from Tools.MovieFileOperations import movieChangeJournal, readMovieProgress
+from Tools.MovieFileOperations import MovieCutList, movieChangeJournal
 from Tools.MovieInfoParser import MovieMetaInfo, getExtendedMovieDescription
 
 
@@ -224,7 +224,7 @@ class MovieLibraryRegistry:
 						items.setdefault(path, {}).setdefault(field, value)
 				for path in parameters["paths"]:
 					item = items.setdefault(path, {})
-					item["progress"] = readMovieProgress(path, item.get("duration", 0), parameters.get("resume", {}).get(path))
+					item["progress"] = MovieCutList.readProgress(path, item.get("duration", 0), parameters.get("resume", {}).get(path))
 			elif operation in ("browse", "members"):
 				if parameters.get("databaseOnly"):
 					if operation == "browse" and not result.get("physical"):
@@ -243,7 +243,7 @@ class MovieLibraryRegistry:
 						for field, value in values.get("recording", {}).items():
 							item.setdefault(field, value)
 					if operation == "members" or result.get("physical"):
-						item["progress"] = readMovieProgress(item["path"], item.get("duration", 0))
+						item["progress"] = MovieCutList.readProgress(item["path"], item.get("duration", 0))
 					else:
 						# Group representatives do not describe every episode or file version.
 						for field in ("progress", "season", "episode"):
@@ -256,7 +256,7 @@ class MovieLibraryRegistry:
 				item.update(item.pop("recording", {}))
 			if operation == "details" and not parameters.get("databaseOnly"):
 				for path in parameters["paths"]:
-					items.setdefault(path, {})["progress"] = readMovieProgress(path, resume=parameters.get("resume", {}).get(path))
+					items.setdefault(path, {})["progress"] = MovieCutList.readProgress(path, resume=parameters.get("resume", {}).get(path))
 			return {"error": "unavailable", "items": items}
 
 

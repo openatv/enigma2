@@ -42,7 +42,6 @@ def hasLockedMovieFolder(path):
 class MovieFileBundle:
 	FULL_SUFFIXES = (".meta", ".cuts", ".ap", ".sc")
 	BASE_SUFFIXES = (".eit", ".srt", ".ass", ".ssa", ".vtt", ".sub", ".idx", ".txt", ".info", ".nfo", ".jpg", ".jpeg", ".png")
-	CUTS = Struct(">QI")
 
 	def __init__(self, path, directoryNames=None, allowShared=False, allowDirectory=False):
 		self.path = normpath(path)
@@ -133,12 +132,17 @@ def writeMovieText(path, text):
 
 class MovieCutList:
 	MAX_SIZE = 4 * 1024 * 1024
+	CUTS = Struct(">QI")
+	TYPE_MARK = 2
+	TYPE_LAST = 3
+	TYPE_SAVED_LAST = 4
+	TYPE_LENGTH = 5
 
 	@staticmethod
 	def readPlaybackInfo(path):
 		position = length = None
 		remaining = MovieCutList.MAX_SIZE
-		record = MovieFileBundle.CUTS
+		record = MovieCutList.CUTS
 		try:
 			with open(f"{path}.cuts", "rb") as stream:
 				while data := stream.read(4096 * record.size):
@@ -146,13 +150,22 @@ class MovieCutList:
 					if remaining < 0 or len(data) % record.size:
 						return None, None
 					for value, kind in record.iter_unpack(data):
-						if kind == 3:
+						if kind == MovieCutList.TYPE_LAST:
 							position = value
-						elif kind == 5:
+						elif kind == MovieCutList.TYPE_LENGTH:
 							length = value
 		except OSError:
 			return None, None
 		return position, length
+
+	@staticmethod
+	def readProgress(path, duration=0, resume=None):
+		position, length = MovieCutList.readPlaybackInfo(path)
+		if resume:
+			position = resume[1] if position is None else position
+			length = length or resume[2]
+		length = length or duration * 90000
+		return None if position is None else min(100, 100 * position // length) if length else 0
 
 	@staticmethod
 	def update(path, action="status", position=None):
@@ -162,32 +175,32 @@ class MovieCutList:
 				data = stream.read(MovieCutList.MAX_SIZE + 1)
 		except FileNotFoundError:
 			data = b""
-		if len(data) > MovieCutList.MAX_SIZE or len(data) % MovieFileBundle.CUTS.size:
+		if len(data) > MovieCutList.MAX_SIZE or len(data) % MovieCutList.CUTS.size:
 			raise ValueError(_("The cut list is damaged; it was left unchanged."))
-		entries = list(MovieFileBundle.CUTS.iter_unpack(data))
-		lastPosition = next((x[0] for x in reversed(entries) if x[1] == 3), None)
-		length = next((x[0] for x in reversed(entries) if x[1] == 5), None)
+		entries = list(MovieCutList.CUTS.iter_unpack(data))
+		lastPosition = next((x[0] for x in reversed(entries) if x[1] == MovieCutList.TYPE_LAST), None)
+		length = next((x[0] for x in reversed(entries) if x[1] == MovieCutList.TYPE_LENGTH), None)
 		if action == "clearMarkers":
-			entries = [x for x in entries if x[1] != 2]
+			entries = [x for x in entries if x[1] != MovieCutList.TYPE_MARK]
 			position = lastPosition
 		elif action in ("status", "restoreResume"):
 			if action == "restoreResume":
-				position = next((x[0] for x in reversed(entries) if x[1] == 4), None)
+				position = next((x[0] for x in reversed(entries) if x[1] == MovieCutList.TYPE_SAVED_LAST), None)
 				if position is None:
 					raise ValueError(_("No saved playback position is available."))
 			elif position is not None and position <= 0:
 				raise ValueError(_("The movie duration is unknown."))
-			entries = [x for x in entries if x[1] != 3]
+			entries = [x for x in entries if x[1] != MovieCutList.TYPE_LAST]
 			if lastPosition is not None and lastPosition != position:
-				entries = [x for x in entries if x[1] != 4] + [(lastPosition, 4)]
+				entries = [x for x in entries if x[1] != MovieCutList.TYPE_SAVED_LAST] + [(lastPosition, MovieCutList.TYPE_SAVED_LAST)]
 			if position is not None:
-				entries.append((position, 3))
+				entries.append((position, MovieCutList.TYPE_LAST))
 				if action == "status" and length is None:  # Keep the watched end position as length.
-					entries.append((position, 5))
+					entries.append((position, MovieCutList.TYPE_LENGTH))
 					length = position
 		else:
 			raise ValueError("Unknown cut list operation")
-		newData = b"".join(MovieFileBundle.CUTS.pack(*x) for x in sorted(entries))
+		newData = b"".join(MovieCutList.CUTS.pack(*x) for x in sorted(entries))
 		if newData != data:  # Unchanged cut lists need no write access.
 			MovieCutList.write(cutsPath, newData)
 		return {"position": position, "length": length}
@@ -226,7 +239,7 @@ def createMovieEit(path, metadata):
 	if not description:
 		raise ValueError(_("No movie description is available to create an EIT file."))
 	# Files often have no length or creation time before playback, so use the cuts length and file time.
-	duration = int(metadata.get("duration") or int(metadata.get("runtime") or 0) * 60 or readMovieLength(path))
+	duration = int(metadata.get("duration") or int(metadata.get("runtime") or 0) * 60 or (MovieCutList.readPlaybackInfo(path)[1] or 0) // 90000)
 	start = datetime.fromtimestamp(metadata.get("recordedAt") or int(getmtime(path)), timezone.utc)
 	event = EITFile(eitPath, "und", 0, start, duration, title, metadata.get("tagline") or "", description)
 	created = False
@@ -244,20 +257,6 @@ def createMovieEit(path, metadata):
 			unlink(eitPath)
 		raise
 	return True
-
-
-def readMovieLength(path):
-	length = MovieCutList.readPlaybackInfo(path)[1]
-	return (length or 0) // 90000
-
-
-def readMovieProgress(path, duration=0, resume=None):
-	position, length = MovieCutList.readPlaybackInfo(path)
-	if resume:
-		position = resume[1] if position is None else position
-		length = length or resume[2]
-	length = length or duration * 90000
-	return None if position is None else min(100, 100 * position // length) if length else 0
 
 
 class MovieChangeJournal:

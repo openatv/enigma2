@@ -7,7 +7,7 @@ from time import monotonic, time
 
 from Components.FileList import KNOWN_EXTENSIONS, MOVIE_EXTENSIONS
 from Components.Task import Job, PythonTask
-from Tools.MovieFileOperations import MOVIE_LOCK_FILE, isMovieFolderLocked, readMovieProgress
+from Tools.MovieFileOperations import MOVIE_LOCK_FILE, MovieCutList, isMovieFolderLocked
 from Tools.Trashcan import TRASHCAN
 
 
@@ -198,7 +198,7 @@ class MovieCatalogueScan(PythonTask):
 								item.update(title=lines[1][:512] or entry.name, description=lines[2][:4096], recordedAt=int(lines[3]), serviceReference=lines[0])
 						except (OSError, ValueError):
 							pass
-						item["progress"] = readMovieProgress(entry.path, resume=self.job.resumes.get(entry.path))
+						item["progress"] = MovieCutList.readProgress(entry.path, resume=self.job.resumes.get(entry.path))
 						self.job.items[entry.path] = item
 						if len(self.job.items) > 20000:
 							raise ValueError(_("Too many movies. Scan a smaller movie folder."))
@@ -314,7 +314,7 @@ class MovieMaintenanceScan(PythonTask):
 		lastUsed = max(status.st_mtime, cutSignature[3] / 1000000000 if cutSignature else 0, resume[0] if resume else 0)
 		if lastUsed >= self.cutoff:
 			return
-		progress = readMovieProgress(path, resume=resume)
+		progress = MovieCutList.readProgress(path, resume=resume)
 		if progress is not None and progress >= self.watchedPercent:
 			self.job.candidates.append({"path": path, "expected": {path: self.signature(path), cuts: cutSignature}})
 
