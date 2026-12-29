@@ -1276,16 +1276,7 @@ class FileCommander(Screen, NumericalTextInput, StatInfo):
 					if "PAR" in answer:
 						cmdline = f"{cmdline} '{parameter}'"
 				elif answer == "VIEW":
-					try:
-						yfile = stat(path)
-					except OSError as err:
-						self.session.open(MessageBox, f"{path}: {err.strerror}", MessageBox.TYPE_ERROR, windowTitle=self.baseTitle)
-						return
-					if path:
-						if yfile.st_size < MAX_EDIT_SIZE:
-							self.session.open(FileCommanderTextEditor, path)
-						else:
-							self.session.open(FileCommanderFileViewer, path, isText=self.isFileText(path), initialView="T")
+					self.keyViewEdit(path, allowPreview=True)
 				if answer != "VIEW":
 					if answer.endswith("_BG"):
 						global taskSTDOut, taskSTDErr
@@ -1429,9 +1420,10 @@ class FileCommander(Screen, NumericalTextInput, StatInfo):
 					elif fileType in IMAGE_EXTENSIONS:
 						self.session.openWithCallback(imageCallback, FileCommanderPictureViewer, self.sourceColumn.getFileList(), self.sourceColumn.getCurrentIndex(), self.sourceColumn.getCurrentDirectory(), basename(path))  # DEBUG: path is not needed!
 					elif fileType in (".sh", ".py", ".pyc"):
+						viewLabel = _("Display file as hexadecimal") if fileType == ".pyc" else _("View or edit this %s script") % (_("shell") if fileType == ".sh" else _("Python"))
 						choiceList = [
 							(_("Cancel"), ""),
-							(_("View or edit this %s script") % (_("shell") if path.endswith(".sh") else _("Python")), "VIEW"),
+							(viewLabel, "VIEW"),
 							(_("Run script"), "YES"),
 							(_("Run script in background"), "YES_BG")
 						]
@@ -1619,23 +1611,35 @@ class FileCommander(Screen, NumericalTextInput, StatInfo):
 	def keyToggleAll(self):
 		self.sourceColumn.toggleAllSelections()
 
-	def keyViewEdit(self, path=None):
+	def keyViewEdit(self, path=None, allowPreview=False):
+		def editCallback():
+			try:
+				changed = stat(path).st_mtime != fileInfo.st_mtime
+			except OSError:
+				changed = True
+			if changed:
+				self.sourceColumn.refresh()
+
 		if path is None:
 			path = self.sourceColumn.getPath()
-		if self.checkStillExists(path):
-			if self.isFileText(path):
-				if stat(path).st_size < MAX_EDIT_SIZE:
-					modTime = stat(path).st_mtime
-					self.session.open(FileCommanderTextEditor, path)
-					if modTime != stat(path).st_mtime:
-						self.sourceColumn.refresh()
-				else:
-					self.fileTooBig()
+		if not path or not self.checkStillExists(path):
+			return
+		try:
+			fileInfo = stat(path)
+		except OSError as err:
+			self.session.open(MessageBox, f"{path}: {err.strerror}", MessageBox.TYPE_ERROR, windowTitle=self.baseTitle)
+			return
+		if fileInfo.st_size >= MAX_EDIT_SIZE and not allowPreview:
+			self.fileTooBig()
+		elif self.isFileText(path):
+			if fileInfo.st_size < MAX_EDIT_SIZE:
+				self.session.openWithCallback(editCallback, FileCommanderTextEditor, path)
 			else:
-				if stat(path).st_size < MAX_HEXVIEW_SIZE:
-					self.session.open(FileCommanderFileViewer, path, isText=False, initialView="H")
-				else:
-					self.fileTooBig()
+				self.session.open(FileCommanderFileViewer, path, isText=True, initialView="T")
+		elif fileInfo.st_size < MAX_HEXVIEW_SIZE:
+			self.session.open(FileCommanderFileViewer, path, isText=False, initialView="H")
+		else:
+			self.fileTooBig()
 
 	def shortcutAction(self, program):
 		def shortcutInstallCallback(answer):
@@ -1721,11 +1725,12 @@ class FileCommander(Screen, NumericalTextInput, StatInfo):
 		self.session.open(MessageBox, _("This function is not available as processing of large files may take too long to run on this hardware."), MessageBox.TYPE_WARNING, timeout=5, close_on_any_key=True, windowTitle=self.baseTitle)
 
 	def isFileText(self, path):
-		text = True
+		if splitext(path)[1].lower() == ".pyc":
+			return False
 		try:
-			with open(path, encoding="UTF-8", errors="strict") as fd:
-				fd.read(BLOCK_CHUNK_SIZE)
-		except Exception:
+			with open(path, encoding="UTF-8") as fd:
+				text = "\0" not in fd.read(BLOCK_CHUNK_SIZE)
+		except (OSError, UnicodeDecodeError):
 			text = False
 		return text
 
@@ -2240,15 +2245,22 @@ class FileCommanderFileViewer(Screen):
 		self["data"].setText("\n".join(data))
 
 	def keyText(self):
-		data = []
 		try:
-			with open(self.path) as fd:
-				data = fd.read(MAX_EDIT_SIZE).splitlines()
+			with open(self.path, encoding="UTF-8") as fd:
+				text = fd.read(MAX_EDIT_SIZE)
+			size = getsize(self.path)
+		except UnicodeDecodeError:
+			text = None
 		except OSError as err:
 			# TRANSLATORS: The first placeholder is the system error number and the last one the system error text.
-			data = [_("Error %d: Unable to read '%s'!  (%s)") % (err.errno, self.path, err.strerror)]
-		self["data"].setText("\n".join(data))
-		if stat(self.path).st_size < MAX_HEXVIEW_SIZE:
+			self["data"].setText(_("Error %d: Unable to read '%s'!  (%s)") % (err.errno, self.path, err.strerror))
+			return
+		if text is None or "\0" in text:
+			self.isText = False
+			self.keyHex()
+			return
+		self["data"].setText("\n".join(text.splitlines()))
+		if size < MAX_HEXVIEW_SIZE:
 			self["key_green"].setText(_("Hexadecimal"))
 			self["key_yellow"].setText(_("Octal"))
 			self["key_blue"].setText("")
@@ -2700,7 +2712,16 @@ class FileCommanderTextEditor(Screen):
 
 	def layoutFinished(self):
 		self["data"].enableAutoNavigation(False)  # Override listbox navigation.
-		self.data = fileReadLines(self.path, default=[], source=MODULE_NAME)
+		# The initial text check only examines the first block. Never edit a lossy copy.
+		try:
+			lines = fileReadLines(self.path, source=MODULE_NAME)
+		except UnicodeDecodeError:
+			lines = None
+		if lines is None or any("\0" in x for x in lines):
+			Toast.instance.showToast(_("Cannot open '%s' as UTF-8 text.") % basename(self.path), Toast.TYPE_ERROR, 10)
+			self.close()
+			return
+		self.data = lines
 		self["data"].setList(self.data)
 		self["data"].onSelectionChanged.append(self.updateStatus)
 		self.updateStatus()
