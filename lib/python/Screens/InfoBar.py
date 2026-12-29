@@ -22,7 +22,7 @@ from Screens.MovieLibrary import MovieLibraryView
 from Screens.MovieSelectionActions import MoviePlayerFileActions
 from Screens.Screen import Screen
 from Tools.Directories import fileExists
-from Tools.MoviePlaylist import findPlayableMovie, showSkippedMovies
+from Tools.MoviePlaylist import moviePlayQueue
 
 import enigma
 eProfileWrite("LOAD:enigma")
@@ -843,8 +843,8 @@ class MoviePlayer(InfoBarAspectSelection, InfoBarSimpleEventView, InfoBarBase, I
 				indexes = list(range(i + 1, len(playlist)))
 				if config.usage.on_movie_eof.value == "loop":
 					indexes.extend(range(i + 1))
-				index, skipped = findPlayableMovie(playlist, indexes)
-				showSkippedMovies(skipped)
+				index, skipped = moviePlayQueue.findPlayable(playlist, indexes)
+				moviePlayQueue.showSkipped(skipped)
 				if index is not None:
 					return playlist[index], index + 1, len(playlist)
 				break

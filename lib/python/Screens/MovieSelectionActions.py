@@ -28,7 +28,7 @@ from Screens.TagEditor import TagEditor
 from Screens.VirtualKeyBoard import VirtualKeyBoard
 from Tools.MovieFileOperations import MOVIE_LOCK_FILE, MovieFileJob, hasLockedMovieFolder, isMovieFolderLocked
 from Tools.MovieMaintenance import MovieCatalogueJob, MovieMaintenanceJob, MovieOrphanJob, movieMaintenanceState
-from Tools.MoviePlaylist import moviePlayQueue, readMoviePlaylist, writeMoviePlaylist
+from Tools.MoviePlaylist import moviePlayQueue
 from Tools.Notifications import showError, showInfo
 from Tools.Trashcan import TRASHCAN
 
@@ -972,7 +972,7 @@ class MovieSelectionActions:
 
 	def queueFileStart(self, saving, path, overwrite=False):
 		arguments = (path, [dict(item) for item in moviePlayQueue.items], overwrite) if saving else (path,)
-		deferToThreadPool(reactor, movieLibrary.getPool(), writeMoviePlaylist if saving else readMoviePlaylist, *arguments).addBoth(self.queueFileDone, saving, path)
+		deferToThreadPool(reactor, movieLibrary.getPool(), moviePlayQueue.writePlaylist if saving else moviePlayQueue.readPlaylist, *arguments).addBoth(self.queueFileDone, saving, path)
 
 	def queueFileDone(self, result, saving, path=None):
 		if self.screen is not None:
