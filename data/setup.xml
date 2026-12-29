@@ -914,6 +914,7 @@
 		<item level="0" text="Enable automatic shares" description="When enabled, allow each storage device detected to be automatically exported as a Samba share.">config.samba.enableAutoShare</item>
 		<item level="0" text="Access mode" description="Select the mode of access, Read/Write or Read-Only, applied to all automatically exported Samba shares." conditional="config.samba.enableAutoShare.value">config.samba.autoShareAccess</item>
 		<item level="0" text="Allow guest access" description="When enabled, allow Samba network access without a password.">self.guest</item>
+		<item level="0" text="Allow NTLMv1 authentication" description="When enabled, allow Samba logins from old devices or Windows systems that still use NTLMv1. Not recommended: NTLMv1 is insecure and can expose your receiver and network to attackers. Only enable this as a last resort if login fails with the correct password.">self.ntlmv1</item>
 		<item level="0" text="Workgroup name" description="Enter the workgroup name to be used by this server for Samba based connections. (Default is 'WORKGROUP'.)">self.workgroup</item>
 	</setup>
 	<setup key="NetworkWiFi" title="Network Wi-Fi Settings">
