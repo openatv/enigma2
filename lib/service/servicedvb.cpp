@@ -701,6 +701,7 @@ class eStaticServiceDVBPVRInformation: public iStaticServiceInformation
 	DECLARE_REF(eStaticServiceDVBPVRInformation);
 	eServiceReference m_ref;
 	eDVBMetaParser m_parser;
+	bool m_txt_read = false;
 	std::string m_txtdescription;
 public:
 	eStaticServiceDVBPVRInformation(const eServiceReference &ref);
@@ -720,7 +721,6 @@ eStaticServiceDVBPVRInformation::eStaticServiceDVBPVRInformation(const eServiceR
 {
 	m_ref = ref;
 	m_parser.parseFile(ref.path);
-	m_txtdescription = m_parser.parseTxtFile(ref.path);
 }
 
 static bool looksLikeRecording(const std::string& n)
@@ -840,6 +840,11 @@ std::string eStaticServiceDVBPVRInformation::getInfoString(const eServiceReferen
 	case iServiceInformation::sDescription:
 		return m_parser.m_description;
 	case iServiceInformation::sExtendedDescription:
+		if (!m_txt_read) // Looking for a missing file is slow in large directories on network shares.
+		{
+			m_txt_read = true;
+			m_txtdescription = m_parser.parseTxtFile(m_ref.path);
+		}
 		return m_txtdescription;
 	case iServiceInformation::sServiceref:
 		return m_parser.m_ref.toString();
@@ -1137,9 +1142,15 @@ RESULT eDVBServiceList::getContent(std::list<eServiceReference> &list, bool sort
 		list.push_back(ref);
 
 	if (sorted)
-		list.sort(iListableServiceCompare(this));
+		sort(list);
 
 	return 0;
+}
+
+void eDVBServiceList::sort(std::list<eServiceReference> &list)
+{
+	if (auto *query = dynamic_cast<eDVBDBQueryBase*>(static_cast<iDVBChannelListQuery*>(m_query)); !query || !query->sortByName(list))
+		list.sort(iListableServiceCompare(this));
 }
 
 //   The first argument of this function is a format string to specify the order and
@@ -1627,15 +1638,18 @@ void eDVBServicePlay::updateEpgCacheNowNext()
 		if (!current || !ptr || current->getEventId() != ptr->getEventId())
 		{
 			update = true;
-			m_event_handler.inject(ptr, 0);
+			m_event_handler.inject(ptr, 0, false);
 			time_t next_time = ptr->getBeginTime() + ptr->getDuration();
 			if (eEPGCache::getInstance()->lookupEventTime(ref, next_time, ptr) >= 0)
 			{
 				next = ptr;
-				m_event_handler.inject(ptr, 1);
+				m_event_handler.inject(ptr, 1, false);
 			}
 		}
 	}
+
+	if (update)
+		gotNewEvent(0); // One notification for now and next together.
 
 	int refreshtime = 60;
 	if (!next)
@@ -1649,7 +1663,6 @@ void eDVBServicePlay::updateEpgCacheNowNext()
 		if (refreshtime <= 0 || refreshtime > 60) refreshtime = 60;
 	}
 	m_nownext_timer->startLongTimer(refreshtime);
-	if (update) m_event((iPlayableService*)this, evUpdatedEventInfo);
 }
 
 void eDVBServicePlay::dvbiSignalLost()
@@ -1769,7 +1782,8 @@ void eDVBServicePlay::serviceEvent(int event)
 
 		if (!m_timeshift_active)
 			updateDecoder();
-		if (m_first_program_info & 1 && m_is_pvr)
+		// The source is read before the decoder runs, so go back to the start. This includes Blu-ray, which is played as a stream.
+		if (m_first_program_info & 1 && !m_timeshift_active && isCurrentlySeekable())
 		{
 			m_first_program_info &= ~1;
 			seekTo(0);
@@ -2208,7 +2222,11 @@ RESULT eDVBServicePlay::start()
 	}
 
 	m_first_program_info = 1;
-	ePtr<iTsSource> source = createTsSource(service, packetsize);
+	ePtr<iTsSource> source;
+	ePtr<eDVBResourceManager> res_mgr;
+	/* no source when the stream is already running, e.g. being recorded: tuneExt then shares that connection */
+	if (!eSettings::iptv_single_connection || type != eDVBServicePMTHandler::streamclient || scrambled || eDVBResourceManager::getInstance(res_mgr) || !res_mgr->findStreamChannel(service.path))
+		source = createTsSource(service, packetsize);
 	ret = m_service_handler.tuneExt(service, source, service.path.c_str(), m_cue, false, m_dvb_service, type, scrambled);
 
 	if (m_is_pvr)
@@ -2221,7 +2239,7 @@ RESULT eDVBServicePlay::start()
 		if (!event->parseFrom(filename, (service.getTransportStreamID().get()<<16)|service.getOriginalNetworkID().get(), service.getServiceID().get()))
 		{
 			ePtr<eServiceEvent> empty;
-			m_event_handler.inject(event, 0);
+			m_event_handler.inject(event, 0, false);
 			m_event_handler.inject(empty, 1);
 		}
 		m_event(this, evStart);
@@ -2240,6 +2258,11 @@ RESULT eDVBServicePlay::stop()
 		pts_t play_position, length = 0;
 		if (!getPlayPosition(play_position))
 		{
+			bool extendedCuesheet = eSimpleConfig::getBool("config.usage.nativeCuesheetSupport", false);
+			pts_t previousPosition = -1;
+			for (const auto &entry : m_cue_entries)
+				if (entry.what == 3)
+					previousPosition = entry.where;
 				/* remove last position */
 			for (std::multiset<struct cueEntry>::iterator i(m_cue_entries.begin()); i != m_cue_entries.end();)
 			{
@@ -2258,6 +2281,20 @@ RESULT eDVBServicePlay::stop()
 			if (length)
 			{
 				m_cue_entries.insert(cueEntry(play_position, 3)); /* last play position */
+			}
+			if (extendedCuesheet)
+			{
+				for (auto i = m_cue_entries.begin(); i != m_cue_entries.end();)
+				{
+					if ((i->what == 4 && previousPosition >= 0) || (i->what == 5 && length > 0))
+						i = m_cue_entries.erase(i);
+					else
+						++i;
+				}
+				if (previousPosition >= 0)
+					m_cue_entries.insert(cueEntry(previousPosition, 4));
+				if (length > 0)
+					m_cue_entries.insert(cueEntry(length, 5));
 			}
 			m_cuesheet_changed = 1;
 		}
@@ -4497,8 +4534,9 @@ void eDVBServicePlay::loadCuesheet()
 			where = be64toh(where);
 			what = ntohl(what);
 
-			if (what > 3)
-				break;
+			// Preserve extended markers (saved resume = 4, media length = 5), like servicemp3.
+			if (what >= 256)
+				continue;
 
 			m_cue_entries.insert(cueEntry(where, what));
 		}
@@ -4856,11 +4894,10 @@ void eDVBServicePlay::newSubtitlePage(const eDVBTeletextSubtitlePage &page)
 		eDVBTeletextSubtitlePage tmppage = page;
 		pts_t diff = tmppage.m_pts - pts;
 
-		// No usable timing (PES without PTS, or an absurd diff): show now instead of dropping the page.
+		// Use the decoder clock as the base for pages without a usable PTS.
 		if (diff <= 0 || diff >= (MAX_SUBTITLE_LIFESPAN * 90000))
 			tmppage.m_pts = pts;
 
-		tmppage.m_pts += (m_is_pvr || m_timeshift_enabled) ? 0 : eSubtitleSettings::subtitle_bad_timing_delay;
 		m_subtitle_pages.push_back(tmppage);
 		m_subtitle_pages.sort(compare_pts);
 
@@ -4904,10 +4941,11 @@ void eDVBServicePlay::checkSubtitleTiming()
 		else
 			return;
 
-		int diff = show_time - pos;
-		// eDebug("[eDVBServicePlay] checkSubtitleTiming show %d page.pts=%lld pts=%lld diff=%d", type, show_time, pos, diff);
+		// Keep the manual teletext delay out of the PTS sanity check. DVB pages are already adjusted.
+		const pts_t diff = show_time - pos;
+		const pts_t wait = diff + (type == TELETEXT ? eSubtitleSettings::subtitle_bad_timing_delay : 0);
 
-		if (diff < 20 * 90 || diff > MAX_SUBTITLE_LIFESPAN * 90000)
+		if (wait < 20 * 90 || diff > MAX_SUBTITLE_LIFESPAN * 90000)
 		{
 			if (type == TELETEXT)
 			{
@@ -4921,7 +4959,7 @@ void eDVBServicePlay::checkSubtitleTiming()
 			}
 		} else
 		{
-			m_subtitle_sync_timer->start(diff / 90, 1);
+			m_subtitle_sync_timer->start(wait / 90, 1);
 			break;
 		}
 	}

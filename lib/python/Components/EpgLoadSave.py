@@ -26,11 +26,13 @@ def EpgCacheSaveCheck(session=None, **kwargs):
 class EpgCacheLoadCheckPoller:
 	def __init__(self):
 		self.timer = eTimer()
+		self.firstRun = False
 
 	def start(self):
 		print('[EPGC Loads] Poller enabled.')
 		if self.epgcacheloadcheck not in self.timer.callback:
 			self.timer.callback.append(self.epgcacheloadcheck)
+		self.firstRun = True  # The first run only sets up the schedule. Enigma2 has just read the EPG data when it starts.
 		self.timer.startLongTimer(0)
 
 	def stop(self):
@@ -44,10 +46,11 @@ class EpgCacheLoadCheckPoller:
 
 	def createLoadCheckJob(self):
 		job = Components.Task.Job(_("EPG Cache Check"))
-		if config.epg.cacheloadsched.value:
+		if config.epg.cacheloadsched.value and not self.firstRun:
 			task = Components.Task.PythonTask(job, _("Reloading EPG Cache..."))
 			task.work = self.JobEpgCacheLoad
 			task.weighting = 1
+		self.firstRun = False
 		task = Components.Task.PythonTask(job, _("Adding schedule..."))
 		task.work = self.JobSched
 		task.weighting = 1
@@ -66,11 +69,13 @@ class EpgCacheLoadCheckPoller:
 class EpgCacheSaveCheckPoller:
 	def __init__(self):
 		self.timer = eTimer()
+		self.firstRun = False
 
 	def start(self):
 		print('[EPGC Save] Poller enabled.')
 		if self.epgcachesavecheck not in self.timer.callback:
 			self.timer.callback.append(self.epgcachesavecheck)
+		self.firstRun = True  # The first run only sets up the schedule. Saving right at the start would write what was just read.
 		self.timer.startLongTimer(0)
 
 	def stop(self):
@@ -84,10 +89,11 @@ class EpgCacheSaveCheckPoller:
 
 	def createSaveCheckJob(self):
 		job = Components.Task.Job(_("EPG Cache Check"))
-		if config.epg.cachesavesched.value:
+		if config.epg.cachesavesched.value and not self.firstRun:
 			task = Components.Task.PythonTask(job, _("Saving EPG Cache..."))
 			task.work = self.JobEpgCacheSave
 			task.weighting = 1
+		self.firstRun = False
 		task = Components.Task.PythonTask(job, _("Adding schedule..."))
 		task.work = self.JobSched
 		task.weighting = 1

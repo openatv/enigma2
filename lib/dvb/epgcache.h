@@ -11,6 +11,8 @@
 
 #ifndef SWIG
 
+#include <atomic>
+#include <cstdio>
 #include <vector>
 #include <tr1/unordered_map>
 
@@ -81,7 +83,10 @@ struct hash_uniqueEPGKey
 {
 	inline size_t operator()( const uniqueEPGKey &x) const
 	{
-		return (x.onid << 16) | x.tsid;
+		// All services of a transponder share onid and tsid, so without the sid
+		// they would end up in one and the same bucket.
+		const size_t transponder = (static_cast<size_t>(x.onid & 0xffff) << 16) | (x.tsid & 0xffff);
+		return transponder * 31 + (x.sid & 0xffff);
 	}
 };
 
@@ -154,8 +159,8 @@ private:
 	ePtr<eTimer> cleanTimer;
 	bool load_epg;
 	PSignal0<void> epgCacheStarted;
-	bool m_debug;
-	bool m_saveepg;
+	std::atomic<bool> m_debug;
+	std::atomic<bool> m_saveepg;
 	bool m_icetv_enabled;
 
 #ifdef ENABLE_PRIVATE_EPG
@@ -163,6 +168,11 @@ private:
 #endif
 
 	void thread();  // thread function
+	std::string cacheFileName(bool useDefault = false);
+	void loadCache(const std::string &filename);
+	void saveCache(const std::string &filename);
+	bool canSaveCache() const;
+	bool writeCache(FILE *f, const char *filename);
 
 #ifdef ENABLE_PRIVATE_EPG
 	void privateSectionRead(const uniqueEPGKey &, const uint8_t *);
@@ -178,7 +188,10 @@ private:
 	eServiceReference *m_timeQueryRef;
 	time_t m_timeQueryBegin;
 	int m_timeQueryMinutes;
-	int m_timeQueryCount;  // counts the returned events; getNextTimeEntry returns always the m_timeQueryCount'th event
+	int m_timeQueryCount;  // counts the returned events
+	time_t m_timeQueryLast = 0;  // start time of the event returned last, getNextTimeEntry continues behind it
+	std::vector<uint16_t> m_timeQueryEventIds;  // ids of the returned events, sorted
+	timeMap::iterator nextTimeQueryEvent(timeMap &timemap, const timeMap::iterator &timemap_end);
 #else
 	eEPGCache();
 	~eEPGCache();

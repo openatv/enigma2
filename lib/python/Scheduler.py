@@ -326,6 +326,7 @@ class Scheduler(Timer):
 		else:  # Yes, process repeated, and re-add.
 			if timer.repeated:
 				timer.processRepeated()
+				self.cleanupLog(timer, config.recording.keep_timers.value)  # Remove old log entries as set in config.
 				timer.state = SchedulerEntry.StateWaiting
 				self.addTimerEntry(timer)
 			else:

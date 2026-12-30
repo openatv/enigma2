@@ -1,6 +1,6 @@
 from glob import glob
 from os import listdir, unlink
-from os.path import dirname, getmtime, isfile, join as pathjoin, splitext
+from os.path import dirname, getmtime, isfile, join, splitext
 from re import fullmatch
 from traceback import print_exc
 from xml.etree.ElementTree import Element, ElementTree, fromstring
@@ -129,6 +129,7 @@ def InitSkins():
 	# Add the subtitle skin.
 	loadSkin(SUBTITLE_SKIN, scope=SCOPE_GUISKIN, desktop=getDesktop(GUI_SKIN_ID), screenID=GUI_SKIN_ID)
 	# Add the main GUI skin.
+	currentPrimarySkin = None
 	result = []
 	for skin, name in [(config.skin.primary_skin.value, "current"), (DEFAULT_SKIN, "default")]:
 		if skin in result:  # Don't try to add a skin that has already failed.
@@ -152,11 +153,11 @@ def InitSkins():
 		result.append(skin)
 	# Add the activated optional skin parts.
 	if currentPrimarySkin is not None:
-		partsDir = resolveFilename(SCOPE_GUISKIN, pathjoin(dirname(currentPrimarySkin), "mySkin", ""))
+		partsDir = resolveFilename(SCOPE_GUISKIN, join(dirname(currentPrimarySkin), "mySkin", ""))
 		if pathExists(partsDir) and currentPrimarySkin != DEFAULT_SKIN:
 			for file in sorted(listdir(partsDir)):
 				if file.startswith("skin_") and file.endswith(".xml"):
-					partsFile = pathjoin(partsDir, file)
+					partsFile = join(partsDir, file)
 					if not loadSkin(partsFile, scope=SCOPE_GUISKIN, desktop=getDesktop(GUI_SKIN_ID), screenID=GUI_SKIN_ID):
 						print(f"[Skin] Error: Failed to load modular skin file '{partsFile}'!")
 	# Add an optional skin related user skin "user_skin_<SkinName>.xml".  If there is
@@ -272,11 +273,19 @@ def reloadSkins():
 #
 def loadSkinTemplates(skinTemplatesFileNames):
 	def addTemplate(template, fileName):
-		if template.get("component", "") in ("serviceList",):  # Only serviceList now more comming
+		if template.get("component", "") in ("serviceList", "movieList"):
 			componentTemplates.add(template, fileName)
 
+	defaultTemplatesFile = resolveFilename(SCOPE_SKINS, "skinTemplates.xml")
+	if isfile(defaultTemplatesFile):
+		defaultTemplates = fileReadXML(defaultTemplatesFile, source=MODULE_NAME)
+		if defaultTemplates is not None:
+			for template in defaultTemplates.findall("template"):
+				addTemplate(template, defaultTemplatesFile)
 	if skinTemplatesFileNames:
 		for skinTemplatesFileName in skinTemplatesFileNames:
+			if skinTemplatesFileName == defaultTemplatesFile:
+				continue
 			print(f"[Skin] Loading XML templates from '{skinTemplatesFileName}'.")
 			domStyles = fileReadXML(skinTemplatesFileName, source=MODULE_NAME)
 			if domStyles is not None:
@@ -294,10 +303,11 @@ def loadSkinTemplates(skinTemplatesFileNames):
 def reloadSkinTemplates(clear=False):
 	if clear:
 		componentTemplates.clear()
-	skinTemplatesFileName = resolveFilename(SCOPE_GUISKIN, pathjoin(dirname(currentPrimarySkin), "skinTemplates.xml"))
 	skinTemplatesFileNames = []
-	if isfile(skinTemplatesFileName):
-		skinTemplatesFileNames.append(skinTemplatesFileName)
+	if currentPrimarySkin is not None:
+		skinTemplatesFileName = resolveFilename(SCOPE_GUISKIN, join(dirname(currentPrimarySkin), "skinTemplates.xml"))
+		if isfile(skinTemplatesFileName):
+			skinTemplatesFileNames.append(skinTemplatesFileName)
 	skinTemplatesFileName = resolveFilename(SCOPE_GUISKIN, "skinUserTemplates.xml")
 	if isfile(skinTemplatesFileName):
 		skinTemplatesFileNames.append(skinTemplatesFileName)
@@ -667,10 +677,13 @@ def parseOrientation(value):
 		"orRightToLeft": 0x01,
 		"orVertical": 0x10,
 		"orTopToBottom": 0x10,
-		"orBottomToTop": 0x11
+		"orBottomToTop": 0x11,
+		"orCircular": 0x20,
+		"orClockwise": 0x20,
+		"orCounterClockwise": 0x21
 	}
 	value = parseOptions(options, "orientation", value, 0x00)
-	return (value & 0x10, value & 0x01)  # (orHorizontal / orVertical, not swapped / swapped).
+	return (value & 0x30, value & 0x01)  # (orHorizontal / orVertical / orCircular, not swapped / swapped).
 
 
 # Convert a parameter string into a value based on string triggers.  The type
@@ -1312,6 +1325,9 @@ class AttributeParser:
 
 	def scrollbarBorderColor(self, value):
 		self.guiObject.setScrollbarBorderColor(parseColor(value, 0x00FFFFFF))
+
+	def ringWidth(self, value):  # Used by eSlider with orientation="orCircular".
+		self.guiObject.setRingWidth(self.applyVerticalScale(value))
 
 	def scrollbarBorderWidth(self, value):
 		self.guiObject.setScrollbarBorderWidth(self.applyHorizontalScale(value))

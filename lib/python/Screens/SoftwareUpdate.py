@@ -482,7 +482,7 @@ class RunSoftwareUpdate(Screen, ProtectedScreen):
 				self["update"].appendText(f"{ngettext("%d package was configured.", "%d packages were configured.", self.configureCount) % self.configureCount}\n")
 				if self.deselectCount:
 					self["update"].appendText(f"{ngettext("%d package was deselected.", "%d packages were deselected.", self.deselectCount) % self.deselectCount}\n")
-					self["update"].appendText(f"\n{_("Deselected packages usually occur because those packaged are incompatible with existing packages. While this is mostly harmless it is possible that your %s %s may experience issues.") % getBoxDisplayName()}\n")
+					self["update"].appendText(f"\n{_("Deselected packages usually occur because those packages are incompatible with existing packages. While this is mostly harmless it is possible that your %s %s may experience issues.") % getBoxDisplayName()}\n")
 				if event == OpkgComponent.EVENT_ERROR:
 					self["update"].appendText(f"\n\n{_("Error")}:\n{_("Your receiver might be now be unstable. Please consult the manual for further assistance before rebooting your %s %s.") % getBoxDisplayName()}\n")
 				self.activity = -1

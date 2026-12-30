@@ -540,16 +540,16 @@ def runScreenTest():
 	if config.misc.SyncTimeUsing.value != "0" or BOX_TYPE.startswith("gb") or BRAND.startswith("ini"):
 		print("[StartEnigma] DVB time sync disabled, so set RTC now to current Linux time!  (%s)" % strftime("%Y/%m/%d %H:%M", localtime(nowTime)))
 		setRTCtime(nowTime)
-	# Record timer.
-	if session.nav.isRecordTimerImageStandard:  # Check RecordTimer instance.
+	# Record and zap timers. Only the built-in timer supports the wakeup arguments.
+	if session.nav.isRecordTimerImageStandard:
 		tmp = session.nav.RecordTimer.getNextRecordingTime(getNextStbPowerOn=True)
 		nextRecordTime = tmp[0]
 		nextRecordTimeInStandby = tmp[1]
+		nextZapTime = session.nav.RecordTimer.getNextZapTime(forWakeup=True)
 	else:
 		nextRecordTime = session.nav.RecordTimer.getNextRecordingTime()
 		nextRecordTimeInStandby = session.nav.RecordTimer.isNextRecordAfterEventActionAuto()
-	# Zap timer.
-	nextZapTime = session.nav.RecordTimer.getNextZapTime(forWakeup=True)
+		nextZapTime = session.nav.RecordTimer.getNextZapTime()
 	nextZapTimeInStandby = 0
 	# Scheduler timer.
 	tmp = session.nav.Scheduler.getNextPowerManagerTime(getNextStbPowerOn=True)
@@ -782,6 +782,8 @@ defaultLocale = {
 	"Beyonwiz": "en_AU"
 }.get(DISPLAYBRAND, "de_DE")
 config.misc.locale = ConfigText(default=defaultLocale)
+config.misc.locale.saveForced = True  # This is read from the settings file by /etc/profile.d/locale.sh.
+config.misc.locale.save()
 config.misc.locale.addNotifier(localeNotifier)
 config.misc.language = ConfigText(default=international.getLanguage(defaultLocale))
 config.misc.country = ConfigText(default=international.getCountry(defaultLocale))

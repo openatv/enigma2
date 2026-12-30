@@ -2,6 +2,7 @@
 #include <lib/gdi/epoint.h>
 #include <lib/gdi/region.h>
 #include <lib/base/eerror.h>
+#include <algorithm>
 
 #undef max
 #define max(a,b)  ((a) > (b) ? (a) : (b))
@@ -352,8 +353,41 @@ void gRegion::intersect(const gRegion &r1, const gRegion &r2)
 	regionOp(r1, r2, OP_INTERSECT, overlap);
 }
 
-void gRegion::subtract(const gRegion &r1, const gRegion &r2)
+static void removeEmptyRects(gRegion &region)
 {
+	auto &rects = region.rects;
+	auto out = rects.begin();
+	eRect bounds;
+	for (const eRect &rect : rects)
+	{
+		if (rect.empty())
+			continue;
+		*out++ = rect;
+		bounds |= rect;
+	}
+	rects.erase(out, rects.end());
+	region.extends = rects.empty() ? eRect::emptyRect() : bounds;
+}
+
+// Union and subtraction can copy whole bands without clipping each rectangle.
+// Keep the original regions untouched and only allocate a copy for bad input.
+static const gRegion &checkedRegion(const gRegion &region, gRegion &filtered)
+{
+	const auto bad = std::find_if(region.rects.begin(), region.rects.end(), [](const eRect &rect) { return rect.empty(); });
+	if (bad == region.rects.end())
+		return region;
+
+	eWarning("[gRegion] Ignoring empty rectangles in region of %zu, first (%d,%d)-(%d,%d)", region.rects.size(), bad->left(), bad->top(), bad->right(), bad->bottom());
+	filtered = region;
+	removeEmptyRects(filtered);
+	return filtered;
+}
+
+void gRegion::subtract(const gRegion &reg1, const gRegion &reg2)
+{
+	gRegion filtered1, filtered2;
+	const gRegion &r1 = checkedRegion(reg1, filtered1);
+	const gRegion &r2 = checkedRegion(reg2, filtered2);
 	if (r1.rects.empty() || r2.rects.empty())
 	{
 		*this = r1;
@@ -364,8 +398,11 @@ void gRegion::subtract(const gRegion &r1, const gRegion &r2)
 	regionOp(r1, r2, OP_SUBTRACT, overlap);
 }
 
-void gRegion::merge(const gRegion &r1, const gRegion &r2)
+void gRegion::merge(const gRegion &reg1, const gRegion &reg2)
 {
+	gRegion filtered1, filtered2;
+	const gRegion &r1 = checkedRegion(reg1, filtered1);
+	const gRegion &r2 = checkedRegion(reg2, filtered2);
 	if (r1.rects.empty())
 	{
 		*this = r2;
@@ -438,9 +475,13 @@ void gRegion::moveBy(ePoint offset)
 
 void gRegion::scale(int x_n, int x_d, int y_n, int y_d)
 {
-	unsigned int i;
-	for (i=0; i<rects.size(); ++i)
-		rects[i].scale(x_n, x_d, y_n, y_d);
+	if (rects.empty())
+		return; // Preserve invalidRegion() as well as empty regions.
+
+	// Integer scaling can collapse either axis, including an entire outer band.
+	for (eRect &rect : rects)
+		rect.scale(x_n, x_d, y_n, y_d);
+	removeEmptyRects(*this);
 }
 
 bool operator == (const gRegion &r1, const gRegion &r2)

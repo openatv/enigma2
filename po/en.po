@@ -2540,19 +2540,19 @@ msgstr ""
 msgid "Allows the TV remote to be used to control the receiver."
 msgstr ""
 
-msgid "Allows you to adjust the amount of time the resolution information display on screen."
+msgid "Allows you to adjust how long the resolution information is displayed on screen."
 msgstr ""
 
 msgid "Select the function to be assigned to this button."
 msgstr ""
 
-msgid "Allows you to enable the GStreamer debug log. They contain very detailed information of everything the GStreamer system does."
+msgid "When enabled, GStreamer debug log files will be created. GStreamer log files contain detailed information documenting most of the GStreamer actions and functions. These logs can assist the developers to find and fix issues in GStreamer."
 msgstr ""
 
-msgid "Allows you to enable the GStreamer pipeline graphs. These are .dot files that describe the topology of your pipeline, along with the caps negotiated in each link."
+msgid "When enabled, GStreamer pipeline graph files will be created for software decoded media files. These are '.dot' files that describe the topology of the media playback pipeline, along with the capabilities negotiated in each link."
 msgstr ""
 
-msgid "Allows you to enable the debug log. They contain very detailed information of everything the system does."
+msgid "When enabled, log files will be created. Log files contain detailed information documenting most of the system actions and functions. These logs can assist the developers to find and fix issues in the system."
 msgstr ""
 
 msgid "Allows you to enable/disable displaying icons on the front panel."
@@ -2561,13 +2561,13 @@ msgstr ""
 msgid "Allows you to hide the extensions of known file types."
 msgstr ""
 
-msgid "Allows you to set the maximum size of the Debug log size (MB). When that size is reached, a new file will be created."
+msgid "Select the maximum size of any single log file. Larger files are trimmed regularly by removing the oldest entries."
 msgstr ""
 
 msgid "Allows you to show/hide CCcam in extensions (BLUE button)."
 msgstr ""
 
-msgid "Allows you to show/hide Log Manager in the Extension Menu screen (BLUE button)."
+msgid "When enabled, show the Log Manager option in the Extensions screen."
 msgstr ""
 
 msgid "Allows you to show/hide OScam in extensions (BLUE button)."
@@ -3883,7 +3883,7 @@ msgstr ""
 msgid "Cancel any changed tags and exit"
 msgstr ""
 
-msgid "Cancel any changes the active locale/language and exit all menus"
+msgid "Cancel any changes to the active locale/language and exit all menus"
 msgstr ""
 
 msgid "Cancel any changes to the active locale/language and exit"
@@ -4223,7 +4223,7 @@ msgid "Choice Box"
 msgstr ""
 
 #, python-format
-msgid "Choice where to put \"%s\""
+msgid "Choose where to put \"%s\""
 msgstr ""
 
 msgid "Choose Bouquet"
@@ -4271,7 +4271,7 @@ msgstr ""
 msgid "Choose the front panel display formatting style for times. 'H'/'HH' is the hour for a 24 hour clock, 'h'/'hh' is the hour for a 12 hour clock, 'mm' is the minutes. ('HH' and 'hh' have leading zeros for single digit values.) The front panel display will be based on your choice but can be influenced any applicable skin."
 msgstr ""
 
-msgid "Choose the location for crash and debug logs."
+msgid "Choose the location for crash and debug log files."
 msgstr ""
 
 msgid "Choose the location where the EPG data will be stored when the %s %s is shut down. The location must be available at boot time."
@@ -5600,7 +5600,7 @@ msgstr ""
 msgid "Debug log '%s' (%d/%d)"
 msgstr ""
 
-msgid "Debug log time format *"
+msgid "Debug log time format"
 msgstr ""
 
 msgid "Decryption & Parental Control"
@@ -5615,7 +5615,7 @@ msgstr ""
 msgid "Default"
 msgstr ""
 
-msgid "Default  (keymap.xml)"
+msgid "Default (keymap.xml)"
 msgstr ""
 
 msgid "Default 'After event' *"
@@ -5930,10 +5930,10 @@ msgid "Deselect"
 msgstr ""
 
 #, python-format
-msgid "Deselected packages usually occur because those packaged are incompatible with existing packages. While this is mostly harmless it is possible that your %s %s may experience issues."
+msgid "Deselected packages usually occur because those packages are incompatible with existing packages. While this is mostly harmless it is possible that your %s %s may experience issues."
 msgstr ""
 
-msgid "Detail of GStreamer log."
+msgid "Select the level of detail to be added to the GStreamer log files."
 msgstr ""
 
 msgid "Details for plugin: "
@@ -6793,10 +6793,10 @@ msgstr ""
 msgid "Enable Focus Animation"
 msgstr ""
 
-msgid "Enable GStreamer debug log *"
+msgid "Enable GStreamer debug log"
 msgstr ""
 
-msgid "Enable GStreamer pipeline graphs *"
+msgid "Enable GStreamer pipeline graphs"
 msgstr ""
 
 msgid "Enable IceTV"
@@ -6875,9 +6875,6 @@ msgstr ""
 msgid "Enable debug log"
 msgstr ""
 
-msgid "Enable debug log *"
-msgstr ""
-
 msgid "Enable digital downmix"
 msgstr ""
 
@@ -6923,19 +6920,19 @@ msgstr ""
 msgid "Enable to display the current value of the slider at end of the slider bar."
 msgstr ""
 
-msgid "Enable this option to add action map / remote control mapping data to the debug log file."
+msgid "When enabled, action map data will be added to the debug log file."
 msgstr ""
 
-msgid "Enable this option to add keyboard key map data to the debug log file."
+msgid "When enabled, available keyboard key map file details will be added to the debug log file."
 msgstr ""
 
-msgid "Enable this option to add opkg output data to the debug log file."
+msgid "When enabled, opkg package manager output data will be added to the debug log file."
 msgstr ""
 
-msgid "Enable this option to add remote control data to the debug log file."
+msgid "When enabled, remote control definition and mapping data will be added to the debug log file."
 msgstr ""
 
-msgid "Enable this option to add screen names and resolution data to the debug log file."
+msgid "When enabled, screen names and resolution data will be added to the debug log file."
 msgstr ""
 
 msgid "Enable this setting if your aerial system needs power."
@@ -8094,10 +8091,10 @@ msgstr ""
 msgid "GREEN (Long press)"
 msgstr ""
 
-msgid "GStreamer debug log category *"
+msgid "GStreamer debug log category"
 msgstr ""
 
-msgid "GStreamer debug log level *"
+msgid "GStreamer debug log level"
 msgstr ""
 
 msgid "GStreamer version"
@@ -8867,10 +8864,10 @@ msgstr ""
 msgid "Ido"
 msgstr ""
 
-msgid "If 'never', will force restart despite that after 100 crashes."
+msgid "Select the number of crashes for which a recovery will be attempted before a GUI restart is forced. If 'Never' is selected a GUI restart will be forced after 100 crashes."
 msgstr ""
 
-msgid "If 'never', will write crash log despite that for the first crash."
+msgid "Select the number of Python crashes that will show the crash screen and write a crash log. Later crashes are hidden until the restart limit has been reached. If 'Never' is selected the first crash will still be logged."
 msgstr ""
 
 msgid "If an action is user-configurable, its help entry will be flagged with a '(C)' suffix."
@@ -8897,7 +8894,7 @@ msgstr ""
 msgid "If enabled, a time window is used to detect wake-ups from Deep Standby triggered by a timer. The default setting is disabled, which uses a special signal from the receiver. However, some devices send an incorrect or no signal, causing wake-up detection to fail."
 msgstr ""
 
-msgid "If logs are using the set maximum space used the eldest will be deleted."
+msgid "When the sum of the log file sizes exceeds the selected quota the oldest log files will be deleted until the quota limit is restored."
 msgstr ""
 
 msgid "If muted, hide mute icon or mute information after few seconds."
@@ -9093,7 +9090,7 @@ msgstr ""
 msgid "Include action map data"
 msgstr ""
 
-msgid "Include keyboard data"
+msgid "Include keyboard key map data"
 msgstr ""
 
 msgid "Include opkg output data"
@@ -9924,7 +9921,7 @@ msgstr ""
 msgid "Limit character set for recording filenames"
 msgstr ""
 
-msgid "Limit debug log size (MB)"
+msgid "Log file size limit"
 msgstr ""
 
 msgid "Limit east"
@@ -10147,10 +10144,10 @@ msgstr ""
 msgid "Logs Settings"
 msgstr ""
 
-msgid "Logs location"
+msgid "Log file location"
 msgstr ""
 
-msgid "Logs older then the set no of days will be deleted."
+msgid "Log files older than the retention period will be deleted."
 msgstr ""
 
 msgid "Long <</>>"
@@ -10423,13 +10420,13 @@ msgstr ""
 msgid "Maximum minutes to jump %d!"
 msgstr ""
 
-msgid "Maximum no of days"
+msgid "Log file retention"
 msgstr ""
 
 msgid "Maximum number of days in EPG"
 msgstr ""
 
-msgid "Maximum space used (MB)"
+msgid "Log file quota"
 msgstr ""
 
 msgid "Mayotte"
@@ -11066,7 +11063,7 @@ msgstr ""
 msgid "Native"
 msgstr ""
 
-msgid "Native name (Ascdending)"
+msgid "Native name (Ascending)"
 msgstr ""
 
 msgid "Native name (Descending)"
@@ -11189,7 +11186,7 @@ msgstr ""
 msgid "Neue Medien"
 msgstr ""
 
-msgid "Neutrino  (keymap.ntr)"
+msgid "Neutrino (keymap.ntr)"
 msgstr ""
 
 msgid "Never decrypt the content while recording. This overrides the individual timer settings globally. If enabled, recordings are stored in crypted presentation and must be decrypted afterwards (sometimes called offline decoding)."
@@ -11298,10 +11295,7 @@ msgstr ""
 msgid "No HDD found or HDD not initialized!"
 msgstr ""
 
-msgid ""
-"No Settings loaded !!\n"
-"\n"
-"Please install first a settinglist"
+msgid "No settings loaded!\n\nPlease install a settings list first."
 msgstr ""
 
 msgid "No TS recorder available"
@@ -11771,7 +11765,7 @@ msgstr ""
 msgid "Only free scan"
 msgstr ""
 
-msgid "Only log debug information of GStreamer category. * means all categories."
+msgid "Select the GStreamer categories to be logged."
 msgstr ""
 
 msgid "Only move the dish quickly after this hour."
@@ -12221,7 +12215,7 @@ msgstr ""
 msgid "Pausing"
 msgstr ""
 
-msgid "Peak load (max queued requests per workerthread)"
+msgid "Peak load (max queued requests per worker thread)"
 msgstr ""
 
 msgid "Percentage"
@@ -13997,7 +13991,7 @@ msgstr ""
 msgid "Restart network and remount connections"
 msgstr ""
 
-msgid "Restart network to with current setup"
+msgid "Restart network with current setup"
 msgstr ""
 
 msgid "Restart softcam"
@@ -15155,7 +15149,7 @@ msgstr ""
 msgid "Senegal"
 msgstr ""
 
-msgid "Seperate titles with a main menu"
+msgid "Separate titles with a main menu"
 msgstr ""
 
 msgid "Sequence repeat"
@@ -15470,7 +15464,7 @@ msgstr ""
 msgid "Select the action that this button will perform."
 msgstr ""
 
-msgid "Set to yes for debugging the root cause of a spinner."
+msgid "When enabled, extra information will be added to the log file to try and explain the reason why the spinner is being displayed."
 msgstr ""
 
 msgid "Set voltage and 22KHz"
@@ -15841,7 +15835,7 @@ msgstr ""
 msgid "Show Log"
 msgstr ""
 
-msgid "Show Log Manager in Extension Menu"
+msgid "Show Log Manager in Extensions"
 msgstr ""
 
 msgid "Show Main Menu as"
@@ -15977,7 +15971,7 @@ msgstr ""
 msgid "Show contents of zip file"
 msgstr ""
 
-msgid "Show crash info on screen and write crash log for x times"
+msgid "Number of crashes to show and log"
 msgstr ""
 
 msgid "Show crypto icons"
@@ -16346,7 +16340,7 @@ msgstr ""
 msgid "Showiframe"
 msgstr ""
 
-msgid "Shows Plugins Browser. Here you can setup installed Plugin"
+msgid "Shows the Plugin Browser. Here you can set up installed plugins."
 msgstr ""
 
 msgid "Shows available plugins. Here you can download and install them"
@@ -16768,7 +16762,7 @@ msgstr ""
 msgid "Sorry no backups found!"
 msgstr ""
 
-msgid "Sorry it is only possible to record 2 channels at once!"
+msgid "Sorry, it is only possible to record 2 channels at once!"
 msgstr ""
 
 msgid "Sorry uShare Config is Missing"
@@ -18270,7 +18264,7 @@ msgstr ""
 msgid "This option set the level of suppression of mosquito noise (Mosquito Noise is random aliasing as a result of strong compression). Obviously this goes at the cost of picture details."
 msgstr ""
 
-msgid "This option sets  the picture contrast."
+msgid "This option sets the picture contrast."
 msgstr ""
 
 msgid "This option sets the picture brightness."
@@ -18309,7 +18303,7 @@ msgstr ""
 msgid "This plugin will be removed."
 msgstr ""
 
-msgid "This sets the prefix for each line in the debug log. The 'Boot time' is the number of seconds since your %s %s was last booted."
+msgid "Set the time prefix for each line in the log file. The 'Boot time' is the number of seconds since your %s %s was last booted."
 msgstr ""
 
 msgid "This setting allows the tuner configuration to be a duplication of another configured tuner."
@@ -18770,7 +18764,7 @@ msgstr ""
 msgid "Try to find used transponders in terrestrial network.. please wait..."
 msgstr ""
 
-msgid "Try to prevent reboots for software errors and maintain of the availability for the receiver."
+msgid "When enabled, try to prevent restarts for recoverable software errors so as to maintain the availability of the receiver."
 msgstr ""
 
 msgid "Try to send repeated commands if not all commands were executed (e.g. TV wake up, but not switched to correct input)."
@@ -18948,7 +18942,7 @@ msgstr ""
 msgid "UI 3D setup"
 msgstr ""
 
-msgid "UP80  (keymap.u80)"
+msgid "UP80 (keymap.u80)"
 msgstr ""
 
 msgid "URL"
@@ -19438,7 +19432,7 @@ msgstr ""
 msgid "Used:"
 msgstr ""
 
-msgid "User  (keymap.usr)"
+msgid "User (keymap.usr)"
 msgstr ""
 
 msgid "User - Bouquets"
@@ -20678,7 +20672,7 @@ msgstr ""
 msgid "Your current collection will get lost!"
 msgstr ""
 
-msgid "Your email address is used to login to IceTV services."
+msgid "Your email address is used to log in to IceTV services."
 msgstr ""
 
 msgid "Your existing IceTV password."

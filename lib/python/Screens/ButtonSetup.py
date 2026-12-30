@@ -336,6 +336,7 @@ class ButtonSetup(Screen):
 		count = len(BUTTON_SETUP_KEYS) or 10
 		self.buttonList = []
 		for button in BUTTON_SETUP_KEYS:
+			# TRANSLATORS: %s is the name of a remote control button, "long" means a long key press.
 			self.buttonList.append(ChoiceEntryComponent("dummy", ((_("%s long") % button[0]) if "_long" in button[1] else button[0], button[1])))
 		self["list"] = ChoiceList(list=self.buttonList[:config.misc.ButtonSetup.additional_keys.value and count], selection=0)
 		self["choosen"] = ChoiceList(list=[])
@@ -592,6 +593,7 @@ class InfoBarButtonSetup():
 		return selected
 
 	def getName(self, key):
+		# TRANSLATORS: %s is the name of a remote control button, "long" means a long key press.
 		return tuple([(_("%s long") % x[0]) if "_long" in x[1] else x[0] for x in BUTTON_SETUP_KEYS if x[1] == key])[0]
 
 	def getHelpText(self, key):
@@ -600,6 +602,7 @@ class InfoBarButtonSetup():
 			return
 		if len(selected) == 1:
 			button = selected[0]
+			# TRANSLATORS: %s is the name of a remote control button, "long" means a long key press.
 			return (_("%s long") % button[0]) if "_long" in button[1] else button[0]
 		else:
 			return f"{_('ButtonSetup')} {self.getName(key)}"

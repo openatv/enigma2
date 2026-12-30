@@ -67,6 +67,7 @@ class eStaticServiceM2TSInformation: public iStaticServiceInformation
 	DECLARE_REF(eStaticServiceM2TSInformation);
 	eServiceReference m_ref;
 	eDVBMetaParser m_parser;
+	bool m_txt_read = false;
 	std::string m_txtdescription;
 public:
 	eStaticServiceM2TSInformation(const eServiceReference &ref);
@@ -85,7 +86,6 @@ eStaticServiceM2TSInformation::eStaticServiceM2TSInformation(const eServiceRefer
 {
 	m_ref = ref;
 	m_parser.parseFile(ref.path);
-	m_txtdescription = m_parser.parseTxtFile(ref.path);
 }
 
 RESULT eStaticServiceM2TSInformation::getName(const eServiceReference &ref, std::string &name)
@@ -167,6 +167,11 @@ std::string eStaticServiceM2TSInformation::getInfoString(const eServiceReference
 	case iServiceInformation::sDescription:
 		return m_parser.m_description;
 	case iServiceInformation::sExtendedDescription:
+		if (!m_txt_read) // Looking for a missing file is slow in large directories on network shares.
+		{
+			m_txt_read = true;
+			m_txtdescription = m_parser.parseTxtFile(m_ref.path);
+		}
 		return m_txtdescription;
 	case iServiceInformation::sServiceref:
 		return m_parser.m_ref.toString();
@@ -490,7 +495,7 @@ eM2TSFile::eM2TSFile(const char *filename):
 			}
 		}
 
-		if (!discPath.empty() && title >= 0)
+		if (!discPath.empty())
 		{
 			m_bluray = bd_open(discPath.c_str(), keyfile.empty() ? NULL : keyfile.c_str());
 			if (m_bluray)
@@ -507,7 +512,9 @@ eM2TSFile::eM2TSFile(const char *filename):
 				if (region)
 					bd_set_player_setting(m_bluray, BLURAY_PLAYER_SETTING_REGION_CODE, region);
 				int titleCount = bd_get_titles(m_bluray, TITLES_RELEVANT, 180);
-				if (title >= titleCount || !bd_select_title(m_bluray, title))
+				if (title < 0 && titleCount > 0)
+					title = bd_get_main_title(m_bluray);
+				if (title < 0 || title >= titleCount || !bd_select_title(m_bluray, title))
 				{
 					eWarning("[eM2TSFile] unable to select Blu-ray title %d from '%s'", title, discPath.c_str());
 					bd_close(m_bluray);

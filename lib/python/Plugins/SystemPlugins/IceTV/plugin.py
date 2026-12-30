@@ -1452,7 +1452,7 @@ class IceTVNewUserSetup(ConfigListScreen, Screen, IceTVUIBase):
         self["key_blue"] = Label(_("Keyboard"))
         self.list = [
              getConfigListEntry(self._email, config.plugins.icetv.member.email_address,
-                                _("Your email address is used to login to IceTV services.")),
+                                _("Your email address is used to log in to IceTV services.")),
              getConfigListEntry(self._password, config.plugins.icetv.member.password,
                                 _("Your password must have at least 5 characters.")),
              getConfigListEntry(self._label, config.plugins.icetv.device.label,

@@ -8,6 +8,7 @@ from ServiceReference import ServiceReference
 from skin import getSkinFactor, parameters as skinparameter, parseColor, parseFont
 from Components.config import config
 from Components.GUIComponent import GUIComponent
+from Components.International import international
 from Components.MultiContent import MultiContentEntryPixmapAlphaBlend, MultiContentEntryPixmapAlphaTest, MultiContentEntryText
 from Components.Renderer.Picon import getChannelSelectionPiconName
 from Tools.Alternatives import CompareWithAlternatives
@@ -1351,6 +1352,7 @@ class TimelineText(GUIComponent):
 				elif ServiceWidth > 129:
 					datestr = strftime(_("%a %d %b"), localtime(time_base))
 				elif ServiceWidth > 119:
+					# TRANSLATORS: This is a strftime format: short weekday and day of the month.
 					datestr = strftime(_("%a %d"), localtime(time_base))
 				elif ServiceWidth > 109:
 					datestr = strftime(_("%A"), localtime(time_base))
@@ -1562,6 +1564,7 @@ class EPGListMulti(EPGListBase):
 						r2.x, r2.y + borderw, r2.w, r2.h, percent, borderw),
 					(eListboxPythonMultiContent.TYPE_TEXT, r5.x, r5.y, r5.w, r5.h,
 						1, RT_HALIGN_RIGHT | RT_VALIGN_CENTER,
+						# TRANSLATORS: %s is an optional "+" sign and %d the minutes left of the event.
 						_("%s%d min") % (prefix, remaining)),
 				))
 
@@ -1838,7 +1841,7 @@ class EPGListSingle(EPGListBase):
 		if self.list:
 			event_id = self.getSelectedEventId()
 			if sort_type == 1:
-				self.list.sort(key=lambda x: (x[4] and x[4].lower(), x[2]))
+				self.list.sort(key=lambda x: (international.alphabeticSortKey(x[4]), x[2]))
 			else:
 				self.list.sort(key=lambda x: x[2])
 			self.l.invalidate()
@@ -1863,6 +1866,7 @@ class EPGListVertical(EPGListBase):
 		"TimeBackgroundColor": "backColorTime",
 		"PrimeTimeForegroundColor": "foreColorPrimeTime",
 		"PrimeTimeBackgroundColor": "backColorPrimeTime",
+		"EntryBorderColor": "borderColor",
 	})
 	skinFonts = {
 		"EventFontVertical": ("eventFontNameVertical", "eventFontSizeVertical"),

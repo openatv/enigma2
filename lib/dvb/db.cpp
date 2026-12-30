@@ -1,4 +1,5 @@
 #include <array>
+#include <limits>
 #include <utility>
 #include <errno.h>
 #include <unistd.h>
@@ -471,8 +472,21 @@ DEFINE_REF(eDVBDB);
 
 void eDVBDB::reloadServicelist()
 {
+	/* dxIsParentalProtected is never loaded from the file. Keep it, otherwise the services
+	 * that are hidden by the parental control would be shown again after every reload. */
+	std::vector<eServiceReferenceDVB> hidden;
+	for (const auto &service : m_services)
+	{
+		if (service.second->m_flags & eDVBService::dxIsParentalProtected)
+			hidden.push_back(service.first);
+	}
+	// Keep the filter consistent while loadServicelist() repopulates it via addService().
+	std::lock_guard<std::recursive_mutex> lock(m_eitLock);
+	m_disabledBroadcastEIT.clear();
 	m_services.clear();
 	loadServicelist(eEnv::resolve("${sysconfdir}/enigma2/lamedb").c_str());
+	for (const auto &service : hidden)
+		addFlag(service, eDVBService::dxIsParentalProtected);
 }
 
 void eDVBDB::loadIPTVCachefile(const char *file)
@@ -1240,7 +1254,8 @@ RESULT eDVBDB::writeServicelist(const std::string &filename)
 				fprintf(g, ",C:%x", *ca);
 		}
 
-		int sflags = i->second->m_flags &= ~eDVBService::dxIntIsinBouquet; // ignore in bouquet flag
+		// these flags are only for internal use, don't save them and don't change them
+		const int sflags = i->second->m_flags & ~(eDVBService::dxIntIsinBouquet | eDVBService::dxIsParentalProtected);
 
 		if (sflags) {
 			fprintf(f, ",f:%x", sflags);
@@ -1358,6 +1373,8 @@ bool eDVBDB::loadBouquet(const char *path)
 			if (entry->d_type == DT_REG)
 			{
 				std::string filename = entry->d_name;
+				if (!filename.compare(0, 11, "subbouquet.")) // only linked from other bouquets, the rest of the name can contain "userbouquet"
+					continue;
 				if (filename.find("userbouquet") != std::string::npos && filename.find(extension, (filename.length() - extension.size())) != std::string::npos)
 					userbouquetsfiles.push_back(filename);
 			}
@@ -2353,6 +2370,7 @@ RESULT eDVBDB::removeService(const eServiceReference &ref)
 		std::map<eServiceReferenceDVB, ePtr<eDVBService> >::iterator it(m_services.find(service));
 		if (it != m_services.end())
 		{
+			updateBroadcastEIT(it->first, it->second->m_flags, 0);
 			m_services.erase(it);
 			return 0;
 		}
@@ -2426,7 +2444,10 @@ RESULT eDVBDB::removeServices(eDVBChannelID chid, unsigned int orbpos)
 			service->first.getChannelID(chid);
 			std::set<eDVBChannelID>::iterator it(removed_chids.find(chid));
 			if (it != removed_chids.end())
+			{
+				updateBroadcastEIT(service->first, service->second->m_flags, 0);
 				m_services.erase(service++);
+			}
 			else
 				++service;
 			ret=0;
@@ -2465,7 +2486,10 @@ RESULT eDVBDB::removeServices(iDVBFrontendParameters *feparm)
 			service->first.getChannelID(chid);
 			std::set<eDVBChannelID>::iterator it(removed_chids.find(chid));
 			if (it != removed_chids.end())
+			{
+				updateBroadcastEIT(service->first, service->second->m_flags, 0);
 				m_services.erase(service++);
+			}
 			else
 				++service;
 		}
@@ -2542,6 +2566,30 @@ RESULT eDVBDB::addCAID(const eServiceReference &ref, unsigned int caid)
 	return -1;
 }
 
+void eDVBDB::updateBroadcastEIT(const eServiceReferenceDVB &ref, int oldFlags, int newFlags)
+{
+	if (!((oldFlags ^ newFlags) & eDVBService::dxDisableBroadcastEIT))
+		return;
+
+	std::lock_guard<std::recursive_mutex> lock(m_eitLock);
+	if (newFlags & eDVBService::dxDisableBroadcastEIT)
+		m_disabledBroadcastEIT.emplace(ref);
+	else
+	{
+		// Multiple service references can share one EPG key.
+		auto it = m_disabledBroadcastEIT.find(ref);
+		if (it != m_disabledBroadcastEIT.end())
+			m_disabledBroadcastEIT.erase(it);
+	}
+}
+
+bool eDVBDB::isBroadcastEITDisabled(const uniqueEPGKey &key) const
+{
+	// The EPG reader runs on another thread. Never traverse m_services here.
+	std::lock_guard<std::recursive_mutex> lock(m_eitLock);
+	return m_disabledBroadcastEIT.find(key) != m_disabledBroadcastEIT.end();
+}
+
 RESULT eDVBDB::addFlag(const eServiceReference &ref, unsigned int flagmask)
 {
 	if (ref.type == eServiceReference::idDVB)
@@ -2549,7 +2597,10 @@ RESULT eDVBDB::addFlag(const eServiceReference &ref, unsigned int flagmask)
 		eServiceReferenceDVB &service = (eServiceReferenceDVB&)ref;
 		std::map<eServiceReferenceDVB, ePtr<eDVBService> >::iterator it(m_services.find(service));
 		if (it != m_services.end())
+		{
+			updateBroadcastEIT(it->first, it->second->m_flags, it->second->m_flags | flagmask);
 			it->second->m_flags |= flagmask;
+		}
 		return 0;
 	}
 	return -1;
@@ -2562,7 +2613,10 @@ RESULT eDVBDB::removeFlag(const eServiceReference &ref, unsigned int flagmask)
 		eServiceReferenceDVB &service = (eServiceReferenceDVB&)ref;
 		std::map<eServiceReferenceDVB, ePtr<eDVBService> >::iterator it(m_services.find(service));
 		if (it != m_services.end())
+		{
+			updateBroadcastEIT(it->first, it->second->m_flags, it->second->m_flags & ~flagmask);
 			it->second->m_flags &= ~flagmask;
+		}
 		return 0;
 	}
 	return -1;
@@ -2573,6 +2627,7 @@ void eDVBDB::removeServicesFlag(unsigned int flagmask)
 	for (std::map<eServiceReferenceDVB, ePtr<eDVBService> >::iterator i(m_services.begin());
 		i != m_services.end(); ++i)
 	{
+		updateBroadcastEIT(i->first, i->second->m_flags, i->second->m_flags & ~flagmask);
 		i->second->m_flags &= ~flagmask;
 	}
 }
@@ -2631,7 +2686,10 @@ RESULT eDVBDB::removeFlags(unsigned int flagmask, eDVBChannelID chid, unsigned i
 			service->first.getChannelID(chid);
 			std::set<eDVBChannelID>::iterator it(removed_chids.find(chid));
 			if (it != removed_chids.end())
+			{
+				updateBroadcastEIT(service->first, service->second->m_flags, service->second->m_flags & ~flagmask);
 				service->second->m_flags &= ~flagmask;
+			}
 			++service;
 		}
 	}
@@ -2931,13 +2989,17 @@ RESULT eDVBDB::addService(const eServiceReferenceDVB &serviceref, eDVBService *s
 {
 	std::map<eServiceReferenceDVB, ePtr<eDVBService> >::iterator it(m_services.find(serviceref));
 	if (it == m_services.end())
+	{
 		m_services.insert(std::pair<eServiceReferenceDVB, ePtr<eDVBService> >(serviceref, service));
+		updateBroadcastEIT(serviceref, 0, service->m_flags);
+	}
 	return 0;
 }
 
 RESULT eDVBDB::addOrUpdateService(const eServiceReferenceDVB &serviceref, eDVBService *service)
 {
 	std::map<eServiceReferenceDVB, ePtr<eDVBService> >::iterator it(m_services.find(serviceref));
+	updateBroadcastEIT(serviceref, it == m_services.end() ? 0 : it->second->m_flags, service->m_flags);
 	if (it == m_services.end())
 		m_services.insert(std::pair<eServiceReferenceDVB, ePtr<eDVBService> >(serviceref, service));
 	else
@@ -3007,51 +3069,85 @@ RESULT eDVBDB::startQuery(ePtr<iDVBChannelListQuery> &query, eDVBChannelQuery *q
 	return 0;
 }
 
+namespace
+{
+	/* The first reference that can exist for a triplet, with the type and the service type of "like" */
+	eServiceReferenceDVB firstOfTriplet(const eServiceReferenceDVB &like, int tsid, int onid, int sid)
+	{
+		eServiceReferenceDVB reference;
+		reference.type = like.type;
+		reference.setServiceType(like.getServiceType());
+		reference.setServiceID(eServiceID(sid));
+		reference.setTransportStreamID(eTransportStreamID(tsid));
+		reference.setOriginalNetworkID(eOriginalNetworkID(onid));
+		return reference;
+	}
+
+	/* The last reference that can exist with the type and the service type of "like" */
+	eServiceReferenceDVB lastOfServiceType(const eServiceReferenceDVB &like)
+	{
+		eServiceReferenceDVB reference = firstOfTriplet(like, -1, -1, -1);
+		reference.setDVBNamespace(eDVBNamespace(-1));
+		reference.setParentServiceID(eServiceID(-1));
+		reference.setParentTransportStreamID(eTransportStreamID(-1));
+		reference.setSourceID(-1);
+		return reference;
+	}
+
+	bool sameServiceType(const eServiceReferenceDVB &a, const eServiceReferenceDVB &b)
+	{
+		return a.type == b.type && a.getServiceType() == b.getServiceType();
+	}
+
+	bool sameTriplet(const eServiceReferenceDVB &a, const eServiceReferenceDVB &b)
+	{
+		return a.getServiceID() == b.getServiceID() && a.getTransportStreamID() == b.getTransportStreamID() &&
+			a.getOriginalNetworkID() == b.getOriginalNetworkID();
+	}
+
+	/* Returns the services with the given triplet in the order of the map, not more than limit.
+	   The map is ordered by the type of the reference and then by the bytes of its data, which
+	   are the service type, service id, transport stream id, original network id and so on. So
+	   the services of a triplet follow each other for each service type and can be looked up
+	   there. Walking through all services takes too long for this, every parsed EPG event with a
+	   CRID asks for its service. */
+	std::vector<const eServiceReferenceDVB*> findServicesByTriplet(const std::map<eServiceReferenceDVB, ePtr<eDVBService>> &services,
+		int tsid, int onid, int sid, size_t limit = std::numeric_limits<size_t>::max())
+	{
+		std::vector<const eServiceReferenceDVB*> found;
+		auto it = services.begin();
+		while (it != services.end() && found.size() < limit)
+		{
+			const eServiceReferenceDVB first = firstOfTriplet(it->first, tsid, onid, sid);
+			for (auto match = services.lower_bound(first);
+				match != services.end() && found.size() < limit && sameServiceType(match->first, first) && sameTriplet(match->first, first); ++match)
+				found.push_back(&match->first);
+
+			// go on with the next service type
+			const eServiceReferenceDVB last = lastOfServiceType(first);
+			it = services.upper_bound(last);
+			while (it != services.end() && sameServiceType(it->first, last))
+				++it;
+		}
+		return found;
+	}
+}
+
 bool eDVBDB::isValidService(int tsid, int onid, int sid)
 {
-	eServiceID Sid(sid);
-	eTransportStreamID Tsid(tsid);
-	eOriginalNetworkID Onid(onid);
-	for (std::map<eServiceReferenceDVB, ePtr<eDVBService> >::iterator sit(m_services.begin());
-		sit != m_services.end(); ++sit)
-	{
-		if (sit->first.getTransportStreamID() == Tsid &&
-			sit->first.getOriginalNetworkID() == Onid &&
-			sit->first.getServiceID() == Sid)
-			return true;
-	}
-	return false;
+	return !findServicesByTriplet(m_services, tsid, onid, sid, 1).empty();
 }
 
 eServiceReference eDVBDB::searchReference(int tsid, int onid, int sid)
 {
-	eServiceID Sid(sid);
-	eTransportStreamID Tsid(tsid);
-	eOriginalNetworkID Onid(onid);
-	for (std::map<eServiceReferenceDVB, ePtr<eDVBService> >::iterator sit(m_services.begin());
-		sit != m_services.end(); ++sit)
-	{
-		if (sit->first.getTransportStreamID() == Tsid &&
-			sit->first.getOriginalNetworkID() == Onid &&
-			sit->first.getServiceID() == Sid)
-			return sit->first;
-	}
-	return eServiceReference();
+	const auto found = findServicesByTriplet(m_services, tsid, onid, sid, 1);
+	return found.empty() ? eServiceReference() : eServiceReference(*found.front());
 }
 
 void eDVBDB::searchAllReferences(std::vector<eServiceReference> &result, int tsid, int onid, int sid)
 {
-	eServiceID Sid(sid);
-	eTransportStreamID Tsid(tsid);
-	eOriginalNetworkID Onid(onid);
-	for (std::map<eServiceReferenceDVB, ePtr<eDVBService> >::iterator sit(m_services.begin());
-		sit != m_services.end(); ++sit)
-	{
-		if (sit->first.getTransportStreamID() == Tsid &&
-			sit->first.getOriginalNetworkID() == Onid &&
-			sit->first.getServiceID() == Sid)
-			result.push_back(sit->first);
-	}
+	for (const eServiceReferenceDVB *reference : findServicesByTriplet(m_services, tsid, onid, sid))
+		result.push_back(*reference);
 }
 
 PyObject *eDVBDB::getAllServicesRaw(int type)
@@ -3119,10 +3215,15 @@ int eDVBDBQueryBase::compareLessEqual(const eServiceReferenceDVB &a, const eServ
 
 	if ((sortmode == eDVBChannelQuery::tName) || (sortmode == eDVBChannelQuery::tProvider))
 	{
-		if (a.name.empty() && m_db->getService(a, a_service))
-			return 1;
-		if (b.name.empty() && m_db->getService(b, b_service))
-			return 1;
+		// A service that is not found is neither less than a known one nor less than another
+		// unknown one. So the unknown ones end up behind the known ones and keep their order.
+		// The provider is only known from the service list, so that sort mode looks up every
+		// service, also one that has a name of its own.
+		const bool by_provider = sortmode == eDVBChannelQuery::tProvider;
+		const bool a_unknown = (by_provider || a.name.empty()) && m_db->getService(a, a_service);
+		const bool b_unknown = (by_provider || b.name.empty()) && m_db->getService(b, b_service);
+		if (a_unknown || b_unknown)
+			return !a_unknown && b_unknown;
 	}
 
 	switch (sortmode)
@@ -3163,6 +3264,46 @@ int eDVBDBQueryBase::compareLessEqual(const eServiceReferenceDVB &a, const eServ
 	default:
 		return 1;
 	}
+}
+
+bool eDVBDBQueryBase::sortByName(std::list<eServiceReference> &list)
+{
+	if (m_query && m_query->m_sort != eDVBChannelQuery::tName)
+		return false;
+
+	struct sortEntry
+	{
+		std::list<eServiceReference>::iterator position;
+		ePtr<eDVBService> service;
+		std::string upper_name;
+		const std::string *name = nullptr; // stays nullptr if the service is unknown
+	};
+	std::list<sortEntry> entries;
+	for (auto it = list.begin(); it != list.end(); ++it)
+	{
+		sortEntry &entry = entries.emplace_back();
+		entry.position = it;
+		if (!it->name.empty())
+		{
+			entry.upper_name = it->name;
+			makeUpper(entry.upper_name);
+			entry.name = &entry.upper_name;
+		}
+		else if (!m_db->getService(static_cast<const eServiceReferenceDVB&>(*it), entry.service))
+			entry.name = &entry.service->m_service_name_sort;
+	}
+
+	// has to return the same as compareLessEqual() in every case
+	entries.sort([](const sortEntry &a, const sortEntry &b)
+	{
+		if (!a.name || !b.name)
+			return a.name && !b.name;
+		return *a.name < *b.name;
+	});
+
+	for (const sortEntry &entry : entries)
+		list.splice(list.end(), list, entry.position);
+	return true;
 }
 
 eDVBDBQuery::eDVBDBQuery(eDVBDB *db, const eServiceReference &source, eDVBChannelQuery *query)

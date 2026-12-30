@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: OpenATV Enigma2\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-03 13:20+0100\n"
+"POT-Creation-Date: 2026-12-30 14:56+0000\n"
 "PO-Revision-Date: 2026-08-16 18:21+0000\n"
 "Last-Translator: Hamed Beyrami <h.beyrami@outlook.com>\n"
 "Language-Team: Persian <https://hosted.weblate.org/projects/openatv/enigma2-7-0-po/fa/>\n"
@@ -95,6 +95,16 @@ msgstr ""
 msgid "# = Reboot required if this item is changed."
 msgstr ""
 
+#, python-format
+msgid "%(count)d of %(total)d selected movies is being recorded."
+msgid_plural "%(count)d of %(total)d selected movies are being recorded."
+msgstr[0] ""
+
+#. TRANSLATORS: Virtual folder title, %(title)s is the folder name and %(count)d the number of movies.
+#, python-format
+msgid "%(title)s (%(count)d)"
+msgstr ""
+
 #, fuzzy
 msgid "%-H:%M"
 msgstr "%ساعت:%دقیقه"
@@ -116,14 +126,17 @@ msgid "%.2f Second"
 msgid_plural "%.2f Seconds"
 msgstr[0] ""
 
+#. TRANSLATORS: Short date, the numbers are day and month.
 #, fuzzy, python-format
 msgid "%02d.%02d."
 msgstr "%2d:%02d"
 
+#. TRANSLATORS: Date, the numbers are day, month and year.
 #, fuzzy, python-format
 msgid "%02d.%02d.%d"
 msgstr "%2d:%02d:%02d"
 
+#. TRANSLATORS: Time, the numbers are hours and minutes.
 #, fuzzy, python-format
 msgid "%02d:%02d"
 msgstr "%2d:%02d"
@@ -150,12 +163,14 @@ msgstr "%A %d %B"
 msgid "%H:%M"
 msgstr "%ساعت:%دقیقه"
 
+#. TRANSLATORS: This is a strftime date format, translate it to the local date order.
 msgid "%Y-%m-%d"
 msgstr ""
 
 msgid "%a"
 msgstr ""
 
+#. TRANSLATORS: This is a strftime format: short weekday and day of the month.
 #, fuzzy
 msgid "%a %d"
 msgstr "%a %e/%m"
@@ -168,6 +183,7 @@ msgstr "%a %e/%m"
 msgid "%a %d %b"
 msgstr "%a %e/%m"
 
+#. TRANSLATORS: Margin before, event duration and margin after the event in minutes.
 #, python-format
 msgid "%d + %d + %d Minute"
 msgid_plural "%d + %d + %d Minutes"
@@ -292,9 +308,25 @@ msgstr "%d کیلوبایت"
 msgid "%d min"
 msgstr "%d دقیقه"
 
+#. TRANSLATORS: %d is the number of minutes recorded so far of a running recording.
 #, python-format
-msgid "%d minutes"
-msgstr "%d دقیقه"
+msgid "%d min recorded"
+msgstr ""
+
+#, python-format
+msgid "%d missing file was skipped."
+msgid_plural "%d missing files were skipped."
+msgstr[0] ""
+
+#, python-format
+msgid "%d movie"
+msgid_plural "%d movies"
+msgstr[0] ""
+
+#, python-format
+msgid "%d movie selected"
+msgid_plural "%d movies selected"
+msgstr[0] ""
 
 #, python-format
 msgid "%d ms"
@@ -304,6 +336,11 @@ msgstr "%d میلی ثانیه"
 msgid "%d network found."
 msgid_plural "%d networks found."
 msgstr[0] ""
+
+#. TRANSLATORS: %d is the number of new recordings in the folder, shown in the folder row.
+#, python-format
+msgid "%d new"
+msgstr ""
 
 #, python-format
 msgid "%d obsolete manufacturer STARTUP files will be replaced or removed."
@@ -402,10 +439,6 @@ msgid "%d radio bouquets created"
 msgstr ""
 
 #, python-format
-msgid "%d sec"
-msgstr "%d ثانیه"
-
-#, python-format
 msgid "%d service found."
 msgid_plural "%d services found."
 msgstr[0] ""
@@ -419,6 +452,11 @@ msgid "%d times"
 msgstr "زمان پایان"
 
 #, python-format
+msgid "%d unchanged or incomplete entry was skipped."
+msgid_plural "%d unchanged or incomplete entries were skipped."
+msgstr[0] ""
+
+#, python-format
 msgid "%d.%03d GB"
 msgstr "%d.%03d گیگابایت"
 
@@ -429,6 +467,7 @@ msgstr ""
 msgid "%e/%m, %-H:%M"
 msgstr "%a %e/%m  %-H:%M"
 
+#. TRANSLATORS: Short date of the past week, %s is the weekday followed by day and month numbers.
 #, fuzzy, python-format
 msgid "%s %02d.%02d."
 msgstr "%2d:%02d:%02d"
@@ -454,6 +493,7 @@ msgstr ""
 msgid "%s %s remote control (native)"
 msgstr "ریموت کنترل دستگاه (محلی)"
 
+#. TRANSLATORS: File size, the first %s is the number and the second %s the unit prefix such as "M" or "G".
 #, python-format
 msgid "%s %sB"
 msgstr ""
@@ -464,6 +504,10 @@ msgstr ""
 
 #, python-format
 msgid "%s (motor)"
+msgstr ""
+
+#, python-format
+msgid "%s (second attempt)"
 msgstr ""
 
 #, fuzzy, python-format
@@ -538,6 +582,7 @@ msgstr ""
 msgid "%s is no longer used. Should it be deleted?"
 msgstr ""
 
+#. TRANSLATORS: %s is the name of a remote control button, "long" means a long key press.
 #, python-format
 msgid "%s long"
 msgstr ""
@@ -558,6 +603,7 @@ msgstr ""
 msgid "%s webif disabled"
 msgstr ""
 
+#. TRANSLATORS: %s is an optional "+" sign and %d the minutes left of the event.
 #, python-format
 msgid "%s%d min"
 msgstr "%s%d دقیقه"
@@ -571,6 +617,7 @@ msgstr ""
 msgid "%s. (Lowest)"
 msgstr ""
 
+#. TRANSLATORS: Position in the playlist, number of entries and the movie name.
 #, python-format
 msgid "%s/%s: %s"
 msgstr "%s/%s: %s"
@@ -946,8 +993,18 @@ msgstr ""
 msgid "A completed task wants to shut down your %s %s. Shutdown now?"
 msgstr ""
 
+msgid "A control word arrived too late, playback cannot be delayed further"
+msgstr ""
+
+msgid "A control word arrived too late, playback is now delayed further"
+msgstr ""
+
+#. TRANSLATORS: The first %s is the word "not" or empty and the second %s the crash log folder.
 #, python-format
 msgid "A crash log was %s created in '%s'"
+msgstr ""
+
+msgid "A destination file already exists. No files were overwritten."
 msgstr ""
 
 #, fuzzy, python-format
@@ -993,6 +1050,18 @@ msgstr ""
 "به خاموشی کامل ببرد ، انجام شود ؟"
 
 msgid "A highlight on the remote control image shows which button the help refers to. If more than one button performs the indicated function, more than one highlight will be shown. Text below the list lists the active buttons and whether the function requires a long press or SHIFT of the button(s)."
+msgstr ""
+
+msgid "A mount point or a folder containing mounted filesystems cannot be moved to the trashcan."
+msgstr ""
+
+msgid "A movie companion file is a symbolic link."
+msgstr ""
+
+msgid "A movie filename cannot be represented in M3U format."
+msgstr ""
+
+msgid "A movie maintenance scan is already running. Its progress is shown in Tasks."
 msgstr ""
 
 msgid "A new storage device has been connected:"
@@ -1252,6 +1321,9 @@ msgstr ""
 msgid "Active only"
 msgstr ""
 
+msgid "Actor"
+msgstr ""
+
 msgid "Adapter"
 msgstr ""
 
@@ -1330,6 +1402,9 @@ msgstr "اضافه کردن کانال به لیست"
 
 msgid "Add Service To Favorites"
 msgstr "اضافه کردن کانال به مورد علاقه"
+
+msgid "Add Sub-Bouquet"
+msgstr ""
 
 msgid "Add Timer"
 msgstr ""
@@ -1446,6 +1521,12 @@ msgstr ""
 msgid "Add recording (Stop after current event)"
 msgstr ""
 
+msgid "Add selected movies"
+msgstr ""
+
+msgid "Add selected movies to the play queue"
+msgstr ""
+
 #, fuzzy
 msgid "Add service"
 msgstr "اضافه کردن کانال"
@@ -1526,6 +1607,9 @@ msgstr ""
 msgid "Adjust the vertical position of the letters used for teletext."
 msgstr ""
 
+msgid "Adjust times to EPG"
+msgstr ""
+
 msgid "Adult"
 msgstr ""
 
@@ -1536,6 +1620,9 @@ msgid "Adult Hits"
 msgstr ""
 
 msgid "Adult movie/Drama"
+msgstr ""
+
+msgid "Advance Movie List"
 msgstr ""
 
 msgid "Advanced"
@@ -1600,10 +1687,10 @@ msgstr "در حال ضبط"
 msgid "After zap"
 msgstr ""
 
-msgid "Aggregate data only"
+msgid "Age rating"
 msgstr ""
 
-msgid "Aggressive"
+msgid "Aggregate data only"
 msgstr ""
 
 msgid "Akan"
@@ -1657,6 +1744,12 @@ msgstr ""
 msgid "All data on the selected device will be erased. Create one shared data partition with %d additional MultiBoot slots, a 512 MiB swap partition and the internal slot 1 kernel?"
 msgstr ""
 
+msgid "All dates"
+msgstr ""
+
+msgid "All episodes"
+msgstr ""
+
 msgid "All events down"
 msgstr ""
 
@@ -1664,6 +1757,15 @@ msgid "All events up"
 msgstr ""
 
 msgid "All files"
+msgstr ""
+
+msgid "All media"
+msgstr ""
+
+msgid "All movie files"
+msgstr ""
+
+msgid "All movie folders"
 msgstr ""
 
 msgid "All packages"
@@ -1709,6 +1811,12 @@ msgstr ""
 msgid "Allow %s-bit"
 msgstr ""
 
+msgid "Allow NTLMv1 authentication"
+msgstr ""
+
+msgid "Allow duplicate recordings"
+msgstr ""
+
 msgid "Allow guest access"
 msgstr ""
 
@@ -1737,28 +1845,13 @@ msgstr ""
 msgid "Allows the TV remote to be used to control the receiver."
 msgstr ""
 
-msgid "Allows you to adjust the amount of time the resolution information display on screen."
-msgstr ""
-
-msgid "Allows you to enable the GStreamer debug log. They contain very detailed information of everything the GStreamer system does."
-msgstr ""
-
-msgid "Allows you to enable the GStreamer pipeline graphs. These are .dot files that describe the topology of your pipeline, along with the caps negotiated in each link."
-msgstr ""
-
-msgid "Allows you to enable the debug log. They contain very detailed information of everything the system does."
+msgid "Allows you to adjust how long the resolution information is displayed on screen."
 msgstr ""
 
 msgid "Allows you to enable/disable displaying icons on the front panel."
 msgstr ""
 
 msgid "Allows you to hide the extensions of known file types."
-msgstr ""
-
-msgid "Allows you to set the maximum size of the Debug log size (MB). When that size is reached, a new file will be created."
-msgstr ""
-
-msgid "Allows you to show/hide Log Manager in the Extension Menu screen (BLUE button)."
 msgstr ""
 
 msgid "Allows you to show/hide OScam/CCcam in the Extension Menu screen (BLUE button)."
@@ -1842,6 +1935,9 @@ msgstr ""
 msgid "Always use smart1080p mode"
 msgstr ""
 
+msgid "Ambiguous companion file names."
+msgstr ""
+
 msgid "American Samoa"
 msgstr ""
 
@@ -1849,9 +1945,6 @@ msgid "American football"
 msgstr ""
 
 msgid "Amharic"
-msgstr ""
-
-msgid "Amlogic"
 msgstr ""
 
 msgid "Amlogic remote"
@@ -1934,6 +2027,12 @@ msgstr ""
 msgid "Aperture F number"
 msgstr ""
 
+#. TRANSLATORS: %(action)s is the name of the menu action and %(count)d the number of selected movies.
+#, python-format
+msgid "Apply '%(action)s' to %(count)d selected movie?"
+msgid_plural "Apply '%(action)s' to %(count)d selected movies?"
+msgstr[0] ""
+
 msgid "Apply any changes to the active locale/language and exit"
 msgstr ""
 
@@ -1980,6 +2079,7 @@ msgstr "آیا مطمئن هستید که میخواهید از این هدای�
 msgid "Are you sure to purge all deleted user bouquets?"
 msgstr ""
 
+#. TRANSLATORS: Orbital position of the satellite, for example 19.2°E.
 #, python-format
 msgid "Are you sure to remove all %d.%d%s%s services?"
 msgstr ""
@@ -1988,6 +2088,9 @@ msgid "Are you sure to remove all cable services?"
 msgstr ""
 
 msgid "Are you sure to remove all terrestrial services?"
+msgstr ""
+
+msgid "Are you sure to remove this bouquet and all its sub-bouquets?"
 msgstr ""
 
 #, fuzzy
@@ -2082,6 +2185,9 @@ msgstr ""
 msgid "Ask for confirmation before moving individual files to the trashcan. Folder and permanent deletion confirmations remain unchanged."
 msgstr ""
 
+msgid "Ask to switch to the recording channel"
+msgstr ""
+
 msgid "Ask user"
 msgstr "پرسش از کاربر"
 
@@ -2149,6 +2255,9 @@ msgstr ""
 msgid "At end: %s"
 msgstr ""
 
+msgid "At the end of a running recording"
+msgstr ""
+
 msgid "Athletics"
 msgstr ""
 
@@ -2194,7 +2303,13 @@ msgstr ""
 msgid "Audio bit rate"
 msgstr ""
 
+msgid "Audio channels"
+msgstr ""
+
 msgid "Audio decoding"
+msgstr ""
+
+msgid "Audio description"
 msgstr ""
 
 msgid "Audio language selection 1"
@@ -2318,7 +2433,13 @@ msgstr "اسکن خودکار"
 msgid "Automatic Service Searching"
 msgstr "اسکن خودکار"
 
+msgid "Automatic frequency correction"
+msgstr ""
+
 msgid "Automatic gain"
+msgstr ""
+
+msgid "Automatic preview delay (ms)"
 msgstr ""
 
 #, fuzzy
@@ -2423,6 +2544,9 @@ msgid "BLUE switch: BLUE/BLUE long"
 msgstr ""
 
 msgid "BSSID"
+msgstr ""
+
+msgid "Back / Clear movie selection"
 msgstr ""
 
 #, fuzzy
@@ -2584,11 +2708,14 @@ msgstr ""
 msgid "Battery"
 msgstr ""
 
-msgid "Before changing these settings try to disable any overscan settings on th TV / display screen. To calibrate the On-Screen-Display (OSD) adjust the position and size values until the red box is *just* visible and touches the edges of the screen."
+msgid "Before changing these settings try to disable any overscan settings on the TV / display screen. To calibrate the On-Screen-Display (OSD) adjust the position and size values until the red box is *just* visible and touches the edges of the screen."
 msgstr ""
 
 msgid "Begin time"
 msgstr "زمان شروع"
+
+msgid "Beginning"
+msgstr ""
 
 msgid "Behave like STOP button"
 msgstr ""
@@ -2674,6 +2801,12 @@ msgstr ""
 msgid "Blank screen"
 msgstr ""
 
+msgid "Blink the power LED while recording"
+msgstr ""
+
+msgid "Blinking Display"
+msgstr ""
+
 msgid "Blinking REC"
 msgstr ""
 
@@ -2728,6 +2861,11 @@ msgid "Bookmark added."
 msgstr ""
 
 msgid "Bookmark removed."
+msgstr ""
+
+#. TRANSLATORS: %s is the folder path of the bookmark.
+#, python-format
+msgid "Bookmark: %s"
 msgstr ""
 
 msgid "Bookmarks"
@@ -2854,13 +2992,13 @@ msgstr ""
 msgid "Broadcasting/Press"
 msgstr ""
 
-msgid "Broadcom"
-msgstr ""
-
 msgid "Broadcom default"
 msgstr ""
 
 msgid "Browse"
+msgstr ""
+
+msgid "Browse grouped movies and series or all indexed movie files without reading movie storage."
 msgstr ""
 
 msgid "Browse, install or remove plugins on a one by one basis."
@@ -3114,6 +3252,9 @@ msgstr ""
 msgid "CPU temperature"
 msgstr ""
 
+msgid "CW delay compensation"
+msgstr ""
+
 msgid "CaID: "
 msgstr ""
 
@@ -3129,11 +3270,17 @@ msgstr ""
 msgid "Cable input"
 msgstr ""
 
+msgid "Cache file lists"
+msgstr ""
+
 #, fuzzy
 msgid "Cache thumbnails"
 msgstr "ذخیره کردن عکس های کوچک"
 
 msgid "Cached"
+msgstr ""
+
+msgid "Cached folder · refresh from the menu"
 msgstr ""
 
 msgid "Calculate"
@@ -3246,9 +3393,6 @@ msgid ""
 "Switch to live TV and restart time shift?"
 msgstr ""
 
-msgid "Can't move to trashcan!"
-msgstr "نمیتوان به سطل زباله انتقال داد"
-
 msgid ""
 "Can't play the next time shift buffer file!\n"
 "Switch to live TV and restart time shift?"
@@ -3286,12 +3430,12 @@ msgstr "انتخاب کانال"
 msgid "Cancel any changed tags and exit"
 msgstr ""
 
-#, fuzzy
-msgid "Cancel any changes the active locale/language and exit all menus"
-msgstr "انتخاب کانال"
-
 msgid "Cancel any changes to the active locale/language and exit"
 msgstr ""
+
+#, fuzzy
+msgid "Cancel any changes to the active locale/language and exit all menus"
+msgstr "انتخاب کانال"
 
 msgid "Cancel any text changes and exit"
 msgstr ""
@@ -3369,6 +3513,9 @@ msgstr ""
 msgid "Cancelled upon user request"
 msgstr ""
 
+msgid "Cannot create a trashcan on this mounted filesystem. No files were deleted."
+msgstr ""
+
 msgid "Cannot delete file"
 msgstr ""
 
@@ -3378,6 +3525,16 @@ msgid "Cannot determine %s limit ..., aborting!"
 msgstr ""
 
 msgid "Cannot find any signal ..., aborting!"
+msgstr ""
+
+#, python-format
+msgid "Cannot open '%s' as UTF-8 text."
+msgstr ""
+
+msgid "Capacity unit range"
+msgstr ""
+
+msgid "Capacity units (CU)"
 msgstr ""
 
 msgid "Cape Verde"
@@ -3415,6 +3572,9 @@ msgid "Case insensitive"
 msgstr ""
 
 msgid "Case sensitive"
+msgstr ""
+
+msgid "Cast"
 msgstr ""
 
 msgid "Catalan / Valencian"
@@ -3505,6 +3665,9 @@ msgstr "تغییر اندازه step"
 msgid "Change slots"
 msgstr ""
 
+msgid "Change sorting for all folders"
+msgstr ""
+
 msgid "Change step size"
 msgstr "تغییر اندازه step"
 
@@ -3519,6 +3682,10 @@ msgstr ""
 
 msgid "Channel"
 msgstr "کانال"
+
+#, python-format
+msgid "Channel %d is not a valid channel!"
+msgstr ""
 
 msgid "Channel +/- button mode"
 msgstr ""
@@ -3589,6 +3756,9 @@ msgid "Channel buttons invert"
 msgstr "کانال در لیست کانال ها وجود ندارد"
 
 msgid "Channel down"
+msgstr ""
+
+msgid "Channel layout"
 msgstr ""
 
 msgid "Channel list cursor behavior"
@@ -3758,10 +3928,6 @@ msgstr ""
 msgid "Choice List Selection Actions"
 msgstr ""
 
-#, python-format
-msgid "Choice where to put \"%s\""
-msgstr ""
-
 msgid "Choose Tuner"
 msgstr ""
 
@@ -3774,16 +3940,25 @@ msgstr ""
 msgid "Choose a label that will identify this device within IceTV services."
 msgstr ""
 
+msgid "Choose all indexed or scanned folders, the default movie location, or the current folder including subfolders. Hidden folders are excluded."
+msgstr ""
+
 msgid "Choose how often to connect to IceTV server to check for updates."
+msgstr ""
+
+msgid "Choose season and episode order, title, recording date, release year or rating."
 msgstr ""
 
 msgid "Choose the amount of additional slots."
 msgstr ""
 
+msgid "Choose the default sorting for this collection. The temporary view menu can override it."
+msgstr ""
+
 msgid "Choose the fallback font."
 msgstr ""
 
-msgid "Choose the location for crash and debug logs."
+msgid "Choose the location for crash and debug log files."
 msgstr ""
 
 msgid "Choose the location where the EPG data will be stored when the %s %s is shut down. The location must be available at boot time."
@@ -3825,6 +4000,10 @@ msgstr ""
 msgid "Choose where to mount your devices to:"
 msgstr ""
 
+#, python-format
+msgid "Choose where to put \"%s\""
+msgstr ""
+
 msgid "Choose which level of menu/setting's to display. 'Expert'-level shows all items."
 msgstr ""
 
@@ -3853,6 +4032,12 @@ msgid "City"
 msgstr ""
 
 msgid "Classic Rock"
+msgstr ""
+
+msgid "Classic movie list (EMC)"
+msgstr ""
+
+msgid "Classic movie list with description (EMC)"
 msgstr ""
 
 msgid "Classical"
@@ -3892,12 +4077,21 @@ msgstr ""
 msgid "Clear before scan"
 msgstr "پاک سازی قبل از اسکن"
 
+msgid "Clear filters"
+msgstr ""
+
 msgid "Clear fixed"
+msgstr ""
+
+msgid "Clear movie selection"
 msgstr ""
 
 #, fuzzy
 msgid "Clear play list"
 msgstr "پاک سازی لیست پخش"
+
+msgid "Clear play queue"
+msgstr ""
 
 msgid "Clear search"
 msgstr ""
@@ -3937,7 +4131,7 @@ msgstr ""
 msgid "Close"
 msgstr "بستن"
 
-msgid "Close CA device at programm end"
+msgid "Close CA device at program end"
 msgstr ""
 
 #, fuzzy
@@ -4057,6 +4251,9 @@ msgstr ""
 msgid "Colorimetry for HDR content"
 msgstr ""
 
+msgid "Combine series or matching recording titles in the view. Movie files stay in their original locations. Grouping can be disabled for individual folders from the context menu."
+msgstr ""
+
 msgid "Combined"
 msgstr ""
 
@@ -4133,6 +4330,12 @@ msgstr ""
 msgid "Comoros"
 msgstr ""
 
+msgid "Compact list"
+msgstr ""
+
+msgid "Companion files are shared by multiple media files. Rename or move the variants separately after resolving their companion files."
+msgstr ""
+
 msgid "Compatibility And Emulation"
 msgstr ""
 
@@ -4144,6 +4347,12 @@ msgstr "کامل"
 
 msgid "Complete Backup"
 msgstr ""
+
+#. TRANSLATORS: %(done)d is the number of finished movies and %(total)d the number of movies in the job.
+#, python-format
+msgid "Completed: %(done)d of %(total)d movie"
+msgid_plural "Completed: %(done)d of %(total)d movies"
+msgstr[0] ""
 
 msgid "Complex (allows mixing audio tracks and aspects)"
 msgstr "مختلط (اجازه میدهد که قطعات موسیقی و مناظر ترکیب شوند)"
@@ -4339,6 +4548,12 @@ msgid "Configure the end coordinate in x of the teletext display area."
 msgstr ""
 
 msgid "Configure the end coordinate in y of the teletext display area."
+msgstr ""
+
+msgid "Configure the existing movie player resume behavior."
+msgstr ""
+
+msgid "Configure the existing movie player stop action."
 msgstr ""
 
 msgid "Configure the first audio language (highest priority)."
@@ -4659,6 +4874,9 @@ msgstr ""
 msgid "Contacting IceTV server and setting up your %s %s."
 msgstr ""
 
+msgid "Container"
+msgstr ""
+
 msgid "Content"
 msgstr ""
 
@@ -4674,6 +4892,9 @@ msgstr ""
 msgid "Continue in background"
 msgstr ""
 
+msgid "Continue in the last direction"
+msgstr ""
+
 msgid "Continue playback"
 msgstr ""
 
@@ -4681,6 +4902,9 @@ msgid "Continue playing"
 msgstr "ادامه پخش کردن"
 
 msgid "Continue to run the task in the background"
+msgstr ""
+
+msgid "Continue watching"
 msgstr ""
 
 msgid "Continue with package download and installation"
@@ -4802,9 +5026,6 @@ msgstr ""
 msgid "Copying files"
 msgstr "نام های طولانی فایل"
 
-msgid "Core dumps are helpful for developers in case of a FATAL SIGNAL crash in the C++ code. Typical core dump size is 110 MB so adjust maximum space used and choose proper location."
-msgstr ""
-
 #, fuzzy
 msgid "Cornish"
 msgstr "دانمارکی"
@@ -4857,10 +5078,16 @@ msgstr ""
 msgid "Could not save configuration file %s!"
 msgstr ""
 
+msgid "Could not save the channel list. Check the free space in internal storage."
+msgstr ""
+
 msgid ""
 "Could not verify the saved Wi-Fi network.\n"
 "\n"
 "Do you want to change the settings again?"
+msgstr ""
+
+msgid "Countries"
 msgstr ""
 
 msgid "Country"
@@ -4881,9 +5108,6 @@ msgid "Crash Handling"
 msgstr ""
 
 msgid "Crash Logs"
-msgstr ""
-
-msgid "Crash at skin error for debug reasons"
 msgstr ""
 
 msgid "Create"
@@ -4947,6 +5171,17 @@ msgstr ""
 msgid "Create kernel dump."
 msgstr ""
 
+msgid "Create missing EIT file"
+msgstr ""
+
+#, python-format
+msgid "Create missing EIT file for %d movie"
+msgid_plural "Create missing EIT files for %d movies"
+msgstr[0] ""
+
+msgid "Create missing EIT files"
+msgstr ""
+
 msgid "Create or remove the RTL2832 DVB module blacklist. A full receiver reboot is required; while enabled, this USB tuner is available for DAB+ but not for DVB-T/T2."
 msgstr ""
 
@@ -4987,6 +5222,9 @@ msgstr ""
 msgid "Create the flash expander in the selected device"
 msgstr ""
 
+msgid "Create virtual collection"
+msgstr ""
+
 msgid "Create working directories."
 msgstr ""
 
@@ -5025,6 +5263,9 @@ msgid "Credentials for '%s'"
 msgstr ""
 
 msgid "Cree"
+msgstr ""
+
+msgid "Crew"
 msgstr ""
 
 #, fuzzy
@@ -5082,6 +5323,10 @@ msgstr ""
 msgid "Current CPU Frequency other cores: %s MHz"
 msgstr ""
 
+#, python-format
+msgid "Current CPU frequency: %s MHz"
+msgstr ""
+
 msgid "Current CPU speed"
 msgstr ""
 
@@ -5122,6 +5367,12 @@ msgstr ""
 
 #, python-format
 msgid "Current directory (%s)"
+msgstr ""
+
+msgid "Current folder and subfolders"
+msgstr ""
+
+msgid "Current image (/)"
 msgstr ""
 
 #, fuzzy
@@ -5173,6 +5424,9 @@ msgstr ""
 msgid "Currently Remembered Volume Levels:"
 msgstr ""
 
+msgid "Cursor after marking a movie"
+msgstr ""
+
 #, fuzzy
 msgid "Custom"
 msgstr "سفارشی"
@@ -5207,6 +5461,11 @@ msgstr ""
 msgid "Cut"
 msgstr "برش"
 
+#. TRANSLATORS: Number of a cut copy, %s is the three digit number from the filename (for example 001).
+#, python-format
+msgid "Cut %s"
+msgstr ""
+
 msgid "CutList Skipping"
 msgstr ""
 
@@ -5222,6 +5481,9 @@ msgstr "ویرایشگر برش لیست"
 
 msgid "Cutlist editor..."
 msgstr "ویرایشگر برش لیست"
+
+msgid "Cuts and the resume position are kept."
+msgstr ""
 
 msgid "Cyan"
 msgstr ""
@@ -5323,6 +5585,9 @@ msgid ""
 "Update now?"
 msgstr ""
 
+msgid "DTS Digital Surround (DTS Core)"
+msgstr ""
+
 msgid "DTS HD downmix"
 msgstr ""
 
@@ -5416,6 +5681,12 @@ msgstr ""
 msgid "Darts"
 msgstr ""
 
+msgid "Database sort order"
+msgstr ""
+
+msgid "Database view"
+msgstr ""
+
 msgid "Date"
 msgstr "تاریخ"
 
@@ -5450,7 +5721,15 @@ msgid "Date/time input"
 msgstr ""
 
 #, python-format
+msgid "Date: %s   Author & Commit: %s"
+msgstr ""
+
+#, python-format
 msgid "Date: %s   Author: %s"
+msgstr ""
+
+#, python-format
+msgid "Date: %s   Author: %s   Commit by: %s"
 msgstr ""
 
 msgid "Day Date Month Year"
@@ -5496,7 +5775,7 @@ msgstr ""
 msgid "Debug Information"
 msgstr ""
 
-msgid "Debug Log Content"
+msgid "Debug Log Files"
 msgstr ""
 
 msgid "Debug Log Information"
@@ -5508,16 +5787,10 @@ msgstr ""
 msgid "Debug Logs"
 msgstr ""
 
-msgid "Debug log time format *"
-msgstr ""
-
-msgid "Decoder release strategy"
+msgid "Debug log time format"
 msgstr ""
 
 msgid "Decoder start delay"
-msgstr ""
-
-msgid "Decoder start timeout"
 msgstr ""
 
 #, fuzzy
@@ -5530,9 +5803,6 @@ msgstr "خاموشی کامل"
 msgid "Default"
 msgstr "پیش فرض"
 
-msgid "Default  (keymap.xml)"
-msgstr ""
-
 #, fuzzy
 msgid "Default 'After event' *"
 msgstr "بعد از رویداد"
@@ -5540,6 +5810,9 @@ msgstr "بعد از رویداد"
 #, fuzzy
 msgid "Default 'Timer type' *"
 msgstr "نوع ضبط"
+
+msgid "Default (keymap.xml)"
+msgstr ""
 
 msgid "Default Astra (13e-19e)"
 msgstr ""
@@ -5566,8 +5839,14 @@ msgstr ""
 msgid "Default left column directory"
 msgstr ""
 
+msgid "Default movie location"
+msgstr ""
+
 #, python-format
 msgid "Default movie location (%s)"
+msgstr ""
+
+msgid "Default movie location after standby"
 msgstr ""
 
 msgid "Default movie selection location"
@@ -5578,6 +5857,9 @@ msgid "Default recording type"
 msgstr "نوع ضبط"
 
 msgid "Default right column directory"
+msgstr ""
+
+msgid "Default skin layout"
 msgstr ""
 
 msgid "Default sort order for directories in the left column."
@@ -5724,6 +6006,9 @@ msgstr ""
 msgid "Delay: %s"
 msgstr ""
 
+msgid "Delays playback so that late descrambling keys (CWs) do not cause dropouts. 'Automatic' increases the delay when needed; a fixed value sets the starting point. Applies from the next channel change."
+msgstr ""
+
 msgid "Delete"
 msgstr "حذف"
 
@@ -5792,6 +6077,9 @@ msgstr ""
 msgid "Delete character under cursor or select PM times"
 msgstr ""
 
+msgid "Delete collection (keep movie files)"
+msgstr ""
+
 #, fuzzy
 msgid "Delete current line"
 msgstr "حذف مورد"
@@ -5825,6 +6113,12 @@ msgid "Delete log"
 msgstr ""
 
 msgid "Delete only highlighted file"
+msgstr ""
+
+msgid "Delete only movies not being recorded"
+msgstr ""
+
+msgid "Delete permanently"
 msgstr ""
 
 #, fuzzy
@@ -5958,7 +6252,10 @@ msgid "Deselect only highlighted file"
 msgstr ""
 
 #, python-format
-msgid "Deselected packages usually occur because those packaged are incompatible with existing packages. While this is mostly harmless it is possible that your %s %s may experience issues."
+msgid "Deselected packages usually occur because those packages are incompatible with existing packages. While this is mostly harmless it is possible that your %s %s may experience issues."
+msgstr ""
+
+msgid "Design"
 msgstr ""
 
 msgid "Destination of fallback remote receiver for ATSC"
@@ -5971,9 +6268,6 @@ msgid "Destination of fallback remote receiver for DVB-T"
 msgstr ""
 
 msgid "Destination of fallback remote receiver."
-msgstr ""
-
-msgid "Detail of GStreamer log."
 msgstr ""
 
 msgid "Details"
@@ -6013,6 +6307,9 @@ msgid "Device name:"
 msgstr "نام وسیله:"
 
 msgid "Device number"
+msgstr ""
+
+msgid "Device tree"
 msgstr ""
 
 #, python-format
@@ -6128,6 +6425,12 @@ msgstr ""
 msgid "Disable Animations"
 msgstr ""
 
+msgid "Disable Broadcast EIT for This Provider"
+msgstr ""
+
+msgid "Disable Broadcast EIT for This Service"
+msgstr ""
+
 msgid "Disable Chkroot"
 msgstr ""
 
@@ -6169,6 +6472,9 @@ msgid "Disable intro screen"
 msgstr ""
 
 msgid "Disable operator profiles"
+msgstr ""
+
+msgid "Disable previews, start them manually, or start after resting on a movie. Automatic previews access movie storage and do not interrupt timeshift or an already playing movie."
 msgstr ""
 
 msgid "Disable saved Wi-Fi network"
@@ -6280,6 +6586,9 @@ msgid "Display the virtual keyboard for data entry"
 msgstr ""
 
 msgid "Display type"
+msgstr ""
+
+msgid "Displayed movie title"
 msgstr ""
 
 msgid "Distance"
@@ -6656,6 +6965,9 @@ msgstr ""
 msgid "Duplicate the current line"
 msgstr ""
 
+msgid "Duration"
+msgstr ""
+
 msgid "During this time, the transmitter and recording destination are checked. If the destination (e.g., NAS) isn't ready in time, this time can be increased."
 msgstr ""
 
@@ -6848,6 +7160,20 @@ msgstr "ویرایش فصل های عنوان فعلی"
 msgid "Edit current line"
 msgstr "ویرایش فصل های عنوان فعلی"
 
+msgid "Edit movie"
+msgstr ""
+
+msgid "Edit play queue"
+msgstr ""
+
+#, python-format
+msgid "Edit play queue (%d movie)"
+msgid_plural "Edit play queue (%d movies)"
+msgstr[0] ""
+
+msgid "Edit recording information"
+msgstr ""
+
 msgid "Edit settings"
 msgstr "ویرایش تنظیمات"
 
@@ -6892,6 +7218,9 @@ msgid "Edit the upgrade source address."
 msgstr "ویرایش آدرس منبع به روز رسانی"
 
 msgid "Edit the username."
+msgstr ""
+
+msgid "Edit title and description"
 msgstr ""
 
 #, fuzzy
@@ -6961,6 +7290,12 @@ msgstr "فعال شد"
 msgid "Enable Bouquet Edit"
 msgstr "فعال کردن ویرایش لیست"
 
+msgid "Enable Broadcast EIT for This Provider"
+msgstr ""
+
+msgid "Enable Broadcast EIT for This Service"
+msgstr ""
+
 msgid "Enable Chkroot MultiBoot"
 msgstr ""
 
@@ -6982,10 +7317,10 @@ msgstr ""
 msgid "Enable FreeSat EPG"
 msgstr ""
 
-msgid "Enable GStreamer debug log *"
+msgid "Enable GStreamer debug log"
 msgstr ""
 
-msgid "Enable GStreamer pipeline graphs *"
+msgid "Enable GStreamer pipeline graphs"
 msgstr ""
 
 #, fuzzy
@@ -7045,6 +7380,12 @@ msgstr ""
 msgid "Enable adapter"
 msgstr ""
 
+msgid "Enable an installed movie database in Movie Selection settings to open the library."
+msgstr ""
+
+msgid "Enable an installed movie library provider for metadata, artwork and the Advance Movie List. Local folders remain available if the provider is unavailable."
+msgstr ""
+
 msgid "Enable and set the duration of the second InfoBar (press 'OK' twice) that may include additional information."
 msgstr ""
 
@@ -7067,6 +7408,9 @@ msgstr ""
 msgid "Enable autorefresh templates."
 msgstr ""
 
+msgid "Enable blinking of the power LED during recordings."
+msgstr ""
+
 msgid "Enable blinking rec symbol on the LCD Display in Standby."
 msgstr ""
 
@@ -7079,7 +7423,7 @@ msgstr ""
 msgid "Enable command line function"
 msgstr ""
 
-msgid "Enable core dumps *"
+msgid "Enable core dumps"
 msgstr ""
 
 msgid "Enable cut file support for audio files"
@@ -7097,10 +7441,10 @@ msgstr ""
 msgid "Enable debug log"
 msgstr ""
 
-msgid "Enable debug log *"
+msgid "Enable digital downmix"
 msgstr ""
 
-msgid "Enable digital downmix"
+msgid "Enable dmxcsa"
 msgstr ""
 
 msgid "Enable extended cut file support"
@@ -7156,66 +7500,6 @@ msgid "Enable teletext caching"
 msgstr "فعال کردن ذخیره کردن تله تکست"
 
 msgid "Enable the advanced HDMI-CEC setting options."
-msgstr ""
-
-msgid "Enable this option to add MultiBoot information detected during system boot to the debug log file."
-msgstr ""
-
-msgid "Enable this option to add action map / remote control mapping data to the debug log file."
-msgstr ""
-
-msgid "Enable this option to add bouquet database information to the debug log file."
-msgstr ""
-
-msgid "Enable this option to add detailed DAB+ receiver, packet, MOT and SPI information to the debug log file."
-msgstr ""
-
-msgid "Enable this option to add extra DVB details to the debug log file."
-msgstr ""
-
-msgid "Enable this option to add extra DVB scan data to the debug log file."
-msgstr ""
-
-msgid "Enable this option to add extra DVB time sync data to the debug log file."
-msgstr ""
-
-msgid "Enable this option to add extra EPG data to the debug log file."
-msgstr ""
-
-msgid "Enable this option to add extra teletext details to the debug log file."
-msgstr ""
-
-msgid "Enable this option to add international language and country load information detected during system boot to the debug log file."
-msgstr ""
-
-msgid "Enable this option to add keyboard key map data to the debug log file."
-msgstr ""
-
-msgid "Enable this option to add network information to the debug log file."
-msgstr ""
-
-msgid "Enable this option to add opkg output data to the debug log file."
-msgstr ""
-
-msgid "Enable this option to add remote control data to the debug log file."
-msgstr ""
-
-msgid "Enable this option to add screen names and resolution data to the debug log file."
-msgstr ""
-
-msgid "Enable this option to add seek/time shift debugging data to the debug log file."
-msgstr ""
-
-msgid "Enable this option to add storage device information detected during system boot and hot plug events to the debug log file."
-msgstr ""
-
-msgid "Enable this option to add text encoding information to the debug log file."
-msgstr ""
-
-msgid "Enable this option to add timer debugging data to the debug log file."
-msgstr ""
-
-msgid "Enable this option to add verbose SEC/DiSEqC debug data to the debug log file."
 msgstr ""
 
 msgid "Enable this option to show all the available Information screens in the Information menu item list."
@@ -7363,6 +7647,9 @@ msgid "Enter a description for this timer."
 msgstr ""
 
 msgid "Enter a directory or process a file (play/view/edit/install/extract/run)"
+msgstr ""
+
+msgid "Enter a movie title."
 msgstr ""
 
 msgid "Enter a name for this timer."
@@ -7550,58 +7837,72 @@ msgstr ""
 msgid "Error"
 msgstr "خطا"
 
+#. TRANSLATORS: %d is the system error number and %s the system error text.
 #, python-format
 msgid "Error %d: %s"
 msgstr ""
 
+#. TRANSLATORS: The first placeholder is the system error number and the last one the system error text.
 #, python-format
 msgid "Error %d: File '%s' cannot be opened!  (%s)"
 msgstr ""
 
+#. TRANSLATORS: The first placeholder is the system error number and the last one the system error text.
 #, python-format
 msgid "Error %d: Log file '%s' not deleted!  (%s)"
 msgstr ""
 
+#. TRANSLATORS: The first placeholder is the system error number and the last one the system error text.
 #, python-format
 msgid "Error %d: System information file '%s' can't be read!  (%s)"
 msgstr ""
 
+#. TRANSLATORS: The first placeholder is the system error number and the last one the system error text.
 #, python-format
 msgid "Error %d: Unable to change password!  (%s)"
 msgstr ""
 
+#. TRANSLATORS: The first placeholder is the system error number and the last one the system error text.
 #, python-format
 msgid "Error %d: Unable to check space!  (%s)"
 msgstr ""
 
+#. TRANSLATORS: The first placeholder is the system error number and the last one the system error text.
 #, python-format
 msgid "Error %d: Unable to create directory '%s'!  (%s)"
 msgstr ""
 
+#. TRANSLATORS: The first placeholder is the system error number and the last one the system error text.
 #, python-format
 msgid "Error %d: Unable to create package directory '%s'!  (%s)"
 msgstr ""
 
+#. TRANSLATORS: The first placeholder is the system error number and the last one the system error text.
 #, python-format
 msgid "Error %d: Unable to delete downloaded image '%s'!  (%s)"
 msgstr ""
 
+#. TRANSLATORS: The first placeholder is the system error number and the last one the system error text.
 #, python-format
 msgid "Error %d: Unable to link '%s' as '%s'!  (%s)"
 msgstr ""
 
+#. TRANSLATORS: The first placeholder is the system error number and the last one the system error text.
 #, python-format
 msgid "Error %d: Unable to read '%s'!  (%s)"
 msgstr ""
 
+#. TRANSLATORS: The first placeholder is the system error number and the last one the system error text.
 #, python-format
 msgid "Error %d: Unable to rename directory/file '%s' to '%s'!  (%s)"
 msgstr ""
 
+#. TRANSLATORS: The first placeholder is the system error number and the last one the system error text.
 #, python-format
 msgid "Error %d: Unable to rename related file '%s' to '%s'!  (%s)"
 msgstr ""
 
+#. TRANSLATORS: The first placeholder is the system error number and the last one the system error text.
 #, python-format
 msgid "Error %d: Unable to set access mode on '%s'!  (%s)"
 msgstr ""
@@ -7610,10 +7911,12 @@ msgstr ""
 msgid "Error %d: Unable to start 'passwd' command!"
 msgstr ""
 
+#. TRANSLATORS: The first placeholder is the system error number and the last one the system error text.
 #, python-format
 msgid "Error %s: Unable to get information for '%s'!  (%s)"
 msgstr ""
 
+#. TRANSLATORS: The first placeholder is the system error number and the last one the system error text.
 #, python-format
 msgid "Error %s: Unable to retrieve the '%s' file!  (%s)"
 msgstr ""
@@ -7718,10 +8021,6 @@ msgstr ""
 msgid "Error: Creating directory '%s' failed!"
 msgstr "ایجاد شاخه %s ناموفق "
 
-#, python-format
-msgid "Error: Creating picon target directory: (%s)"
-msgstr ""
-
 #, fuzzy, python-format
 msgid "Error: Directory '%s' does not exist!"
 msgstr "پوشه %s وجود ندارد"
@@ -7811,7 +8110,7 @@ msgstr ""
 msgid "Error: There was an issue in the reset of the feeds! Please reboot the %s %s and check the file system for any errors before trying this command again."
 msgstr ""
 
-msgid "Error: Unable to check existing mounts so the HDD replacement has not be changed!"
+msgid "Error: Unable to check existing mounts so the HDD replacement has not been changed!"
 msgstr ""
 
 msgid "Error: Unable to create the additional STARTUP files!"
@@ -7823,7 +8122,7 @@ msgstr ""
 msgid "Error: Unable to create the required directories on the target device (e.g. USB stick or hard disk)! Please verify device and try again."
 msgstr ""
 
-msgid "Error: Unable to read the UUID of the new MultiBoot partition so the STARTUP files has not been changed!"
+msgid "Error: Unable to read the UUID of the new MultiBoot partition so the STARTUP files have not been changed!"
 msgstr ""
 
 #, python-format
@@ -7973,6 +8272,9 @@ msgstr ""
 #, fuzzy
 msgid "Exit Movie Selection"
 msgstr "خروج از لیست فیلم"
+
+msgid "Exit Movie Selection / Clear movie selection"
+msgstr ""
 
 #, fuzzy
 msgid "Exit Quad Channel Selection"
@@ -8266,6 +8568,10 @@ msgstr ""
 msgid "Fan %d"
 msgstr "فن %d"
 
+#, python-format
+msgid "Fan: %s"
+msgstr ""
+
 msgid "Fantasy"
 msgstr ""
 
@@ -8466,6 +8772,15 @@ msgstr ""
 msgid "File compression"
 msgstr ""
 
+msgid "File information"
+msgstr ""
+
+msgid "File name"
+msgstr ""
+
+msgid "File operations require a regular movie file."
+msgstr ""
+
 msgid "File sorting mode"
 msgstr ""
 
@@ -8485,6 +8800,12 @@ msgstr "نام فایل"
 msgid "Files And Directories"
 msgstr ""
 
+msgid "Files and folders"
+msgstr ""
+
+msgid "Files or database"
+msgstr ""
+
 msgid "Files/folders to exclude from backup"
 msgstr ""
 
@@ -8495,6 +8816,9 @@ msgid "Film-noir"
 msgstr ""
 
 msgid "Film/Cinema"
+msgstr ""
+
+msgid "Filter"
 msgstr ""
 
 msgid "Filter extensions"
@@ -8524,6 +8848,12 @@ msgid "Find Currently Playing Service"
 msgstr ""
 
 msgid "Find connected events"
+msgstr ""
+
+msgid "Find old watched movies"
+msgstr ""
+
+msgid "Find orphaned movie companion files"
 msgstr ""
 
 #, python-format
@@ -8556,6 +8886,9 @@ msgstr ""
 
 msgid "Finnish"
 msgstr "پایان"
+
+msgid "First chapter marker"
+msgstr ""
 
 msgid "First playable time shift file!"
 msgstr ""
@@ -8660,6 +8993,33 @@ msgstr "موقعیت مداری"
 msgid "Flush Cache and Rescan"
 msgstr ""
 
+msgid "Folder locked"
+msgstr ""
+
+msgid "Folder movie counts and sizes updated."
+msgstr ""
+
+msgid "Folder movie information"
+msgstr ""
+
+msgid "Folder sorting"
+msgstr ""
+
+msgid "Folder unlocked"
+msgstr ""
+
+msgid "Folders"
+msgstr ""
+
+msgid "Folders and bookmarks"
+msgstr ""
+
+msgid "Folders and collections"
+msgstr ""
+
+msgid "Folders first"
+msgstr ""
+
 msgid "Folk Music"
 msgstr ""
 
@@ -8667,6 +9027,15 @@ msgid "Folk and Country"
 msgstr ""
 
 msgid "Folk/Traditional music"
+msgstr ""
+
+msgid "Follow changes to the EPG start and end times, keeping the recording margins. Missing EPG data or timer conflicts leave the times unchanged."
+msgstr ""
+
+msgid "Follow linked folders in snapshots"
+msgstr ""
+
+msgid "Follow symbolic links during the read-only movie snapshot task. Loops and duplicate directory targets are skipped. Cleanup tasks never follow symbolic links."
 msgstr ""
 
 #, fuzzy
@@ -8723,6 +9092,9 @@ msgid "Force enabled"
 msgstr "فعال شد"
 
 msgid "Force progressive for streams and files"
+msgstr ""
+
+msgid "Forced"
 msgstr ""
 
 msgid "Foreign Language"
@@ -8824,6 +9196,9 @@ msgstr "جمعه"
 msgid "From :"
 msgstr "از :"
 
+msgid "From the context menu"
+msgstr ""
+
 msgid "Front"
 msgstr ""
 
@@ -8888,10 +9263,10 @@ msgstr "دکمه قرمز"
 msgid "GREEN (Long press)"
 msgstr ""
 
-msgid "GStreamer debug log category *"
+msgid "GStreamer debug log category"
 msgstr ""
 
-msgid "GStreamer debug log level *"
+msgid "GStreamer debug log level"
 msgstr ""
 
 msgid "GUI Skin"
@@ -9020,9 +9395,6 @@ msgstr ""
 msgid "Go back to the previous step"
 msgstr ""
 
-msgid "Go down the list"
-msgstr "برو پایین لیست"
-
 msgid "Go to deep standby"
 msgstr "رفتن به خاموشی کامل"
 
@@ -9049,9 +9421,6 @@ msgstr ""
 
 msgid "Go to the previous page of documentation"
 msgstr ""
-
-msgid "Go up the list"
-msgstr "برو بالای لیست"
 
 msgid "Gold"
 msgstr ""
@@ -9165,6 +9534,9 @@ msgstr ""
 msgid "Group"
 msgstr ""
 
+msgid "Group recordings into virtual folders"
+msgstr ""
+
 msgid "Grow drop"
 msgstr ""
 
@@ -9225,6 +9597,9 @@ msgstr ""
 #, fuzzy
 msgid "HDMI Recording Settings"
 msgstr "در حال ضبط"
+
+msgid "HDMI audio output"
+msgstr ""
 
 msgid "HDMI color depth"
 msgstr ""
@@ -9333,6 +9708,9 @@ msgstr ""
 msgid "Heard Island and McDonald Islands"
 msgstr ""
 
+msgid "Hearing impaired"
+msgstr ""
+
 msgid "Hebrew"
 msgstr "عبری"
 
@@ -9391,13 +9769,13 @@ msgstr ""
 msgid "Hexadecimal"
 msgstr ""
 
-msgid "HiSilicon"
-msgstr ""
-
 msgid "HiSilicon specific information"
 msgstr ""
 
 msgid "HiSilicon specific information not found."
+msgstr ""
+
+msgid "Hidden folders"
 msgstr ""
 
 msgid "Hidden network"
@@ -9455,6 +9833,9 @@ msgid "Hide the InfoBar"
 msgstr ""
 
 msgid "Hide the OSD after a period without key presses. Screens and background jobs keep running. The first key press only restores the OSD, and newly opened dialogs make it visible again. Hold 0 to pause until the next GUI restart, or hold 0 again to resume."
+msgstr ""
+
+msgid "Hide this folder"
 msgstr ""
 
 msgid "Hide zap errors"
@@ -9605,9 +9986,6 @@ msgid "Hours Minutes"
 msgstr ""
 
 msgid "Hours Minutes Seconds"
-msgstr ""
-
-msgid "How to release the hardware decoder when switching to software descrambling. 'Quick' releases immediately (faster zapping). 'Normal' performs a clean shutdown first (more stable on some boxes). 'Aggressive' performs a full descrambler reset between encrypted channels."
 msgstr ""
 
 msgid "Http(s) stream start delay"
@@ -9795,12 +10173,6 @@ msgstr ""
 msgid "Ido"
 msgstr ""
 
-msgid "If 'never', will force restart despite that after 100 crashes."
-msgstr ""
-
-msgid "If 'never', will write crash log despite that for the first crash."
-msgstr ""
-
 msgid "If EPG available"
 msgstr ""
 
@@ -9826,9 +10198,6 @@ msgid "If enabled, a time window is used to detect wake-ups from Deep Standby tr
 msgstr ""
 
 msgid "If enabled, the new GStreamer playback engine will be used."
-msgstr ""
-
-msgid "If logs are using the set maximum space used the eldest will be deleted."
 msgstr ""
 
 msgid "If the Deep Standby workaround is enabled wait until the system time is synchronized. Depending on the requirement the device wake up will continuing after a maximum of 2 minutes."
@@ -9882,6 +10251,9 @@ msgid "Ignore Standby"
 msgstr ""
 
 msgid "Ignore services on satellites that are not configured in the tuner settings."
+msgstr ""
+
+msgid "Ignore the resume position when the configured watched percentage has been reached."
 msgstr ""
 
 msgid "Ignore unexpectedly wake up and stay in Standby"
@@ -9958,6 +10330,9 @@ msgstr ""
 msgid "In progress"
 msgstr "در حال اجرا"
 
+msgid "In progress from (%)"
+msgstr ""
+
 msgid "In use by DAB+"
 msgstr ""
 
@@ -10003,7 +10378,7 @@ msgstr "شامل EIT در جریان های http"
 msgid "Include EPG data"
 msgstr ""
 
-msgid "Include MultiBoot data *"
+msgid "Include MultiBoot data"
 msgstr ""
 
 msgid "Include SDT and BAT in http streams"
@@ -10018,11 +10393,11 @@ msgstr ""
 msgid "Include bouquet DB data"
 msgstr ""
 
-msgid "Include international data *"
+msgid "Include international data"
 msgstr ""
 
 #, fuzzy
-msgid "Include keyboard data"
+msgid "Include keyboard key map data"
 msgstr "نقشه صفحه کلید"
 
 msgid "Include network data"
@@ -10129,6 +10504,9 @@ msgstr ""
 
 msgid "Information"
 msgstr "اطلاعات"
+
+msgid "Information list"
+msgstr ""
 
 msgid "Informational/Educational/School programs"
 msgstr ""
@@ -10313,6 +10691,12 @@ msgstr "فقط هارد داخلی"
 msgid "Internal flash"
 msgstr "فلش داخلی"
 
+msgid "Internal flash allows up to 8,000 files and 10 MiB per picon package. Select a disk or SD card in Plugin Browser settings for larger packages."
+msgstr ""
+
+msgid "Internal flash only allows small picon packages."
+msgstr ""
+
 #, python-format
 msgid "Internal flash:  %s %s "
 msgstr ""
@@ -10340,9 +10724,18 @@ msgstr "محل نامعتبر"
 msgid "Invalid Help Page"
 msgstr ""
 
+msgid "Invalid JSON response from WebIF. Status information may be out of date."
+msgstr ""
+
+msgid "Invalid filename."
+msgstr ""
+
 #, fuzzy
 msgid "Invalid location!"
 msgstr "محل نامعتبر"
+
+msgid "Invalid original movie location."
+msgstr ""
 
 msgid "Invalid swap file size."
 msgstr ""
@@ -10529,9 +10922,18 @@ msgstr ""
 msgid "Kazakhstan"
 msgstr ""
 
+msgid "Keep previous playback position as chapter marker"
+msgstr ""
+
 #, fuzzy
 msgid "Keep service"
 msgstr "اضافه کردن کانال"
+
+msgid "Keep the newest recordings up to this limit before applying the selected display order."
+msgstr ""
+
+msgid "Keep the play queue across GUI restarts. The queue is stored in the receiver configuration without accessing movie storage."
+msgstr ""
 
 msgid "Keep warning"
 msgid_plural "Keep warnings"
@@ -10774,11 +11176,32 @@ msgstr ""
 msgid "Large"
 msgstr "بزرگ"
 
+msgid "Large tiles"
+msgstr ""
+
+msgid "Last 24 hours"
+msgstr ""
+
+msgid "Last 30 days"
+msgstr ""
+
+msgid "Last 7 days"
+msgstr ""
+
+msgid "Last 90 days"
+msgstr ""
+
 #
 msgid "Last config"
 msgstr "آخرین پیکربندی"
 
 msgid "Last flash"
+msgstr ""
+
+msgid "Last folder"
+msgstr ""
+
+msgid "Last playback position"
 msgstr ""
 
 msgid "Last speed"
@@ -10800,6 +11223,24 @@ msgctxt "third event: 'third' event label"
 msgid "Later"
 msgstr ""
 
+msgid "Latest recordings"
+msgstr ""
+
+msgid "Latest recordings collection"
+msgstr ""
+
+msgid "Latest recordings folders"
+msgstr ""
+
+msgid "Latest recordings maximum"
+msgstr ""
+
+msgid "Latest recordings period"
+msgstr ""
+
+msgid "Latest recordings sorting"
+msgstr ""
+
 #, fuzzy
 msgid "Latin"
 msgstr "صبر کردن"
@@ -10814,6 +11255,12 @@ msgid "Latvian"
 msgstr "لتونی"
 
 msgid "Layout And Fonts"
+msgstr ""
+
+msgid "Learn the USB tuner's frequency offset from a stable DAB+ signal and apply it the next time the tuner starts. Disable this to use a manual offset."
+msgstr ""
+
+msgid "Learned frequency correction"
 msgstr ""
 
 msgid "Leave"
@@ -10932,9 +11379,6 @@ msgstr ""
 msgid "Limit character set for recording filenames"
 msgstr ""
 
-msgid "Limit debug log size (MB)"
-msgstr ""
-
 msgid "Limit east"
 msgstr "محدودیت شرق"
 
@@ -11006,6 +11450,12 @@ msgstr ""
 msgid "List of storage devices"
 msgstr "لیست وسیله های ذخیره سازی"
 
+msgid "List or grid style for this list"
+msgstr ""
+
+msgid "List style"
+msgstr ""
+
 msgid "Lists reloaded!"
 msgstr ""
 
@@ -11037,7 +11487,13 @@ msgstr ""
 msgid "Load play list"
 msgstr "آماده سازی لیست پخش"
 
+msgid "Load playlist"
+msgstr ""
+
 msgid "Load tags from the timer and recordings"
+msgstr ""
+
+msgid "Load the selected playlist or open the selected directory"
 msgstr ""
 
 msgid "Load unlinked user bouquets"
@@ -11048,6 +11504,9 @@ msgid "Load: %s %%"
 msgstr ""
 
 msgid "Loading information, please wait..."
+msgstr ""
+
+msgid "Loading movie library..."
 msgstr ""
 
 msgid "Loading skin..."
@@ -11129,6 +11588,13 @@ msgstr ""
 msgid "Location: %s"
 msgstr ""
 
+msgid "Lock or unlock this folder"
+msgstr ""
+
+#, python-format
+msgid "Lock the folder '%s' and its subfolders? Movies in it can no longer be deleted, moved, renamed or edited."
+msgstr ""
+
 msgid "Lock:"
 msgstr "قفل:"
 
@@ -11145,15 +11611,27 @@ msgstr ""
 msgid "Log Manager"
 msgstr ""
 
-msgid "Log Retention And Access"
-msgstr ""
-
 #, python-format
 msgid "Log file '%s' deleted."
 msgstr ""
 
+msgid "Log file location"
+msgstr ""
+
+msgid "Log file quota"
+msgstr ""
+
+msgid "Log file retention"
+msgstr ""
+
+msgid "Log file size limit"
+msgstr ""
+
 #, python-format
 msgid "Log file: '%s'  (%s)"
+msgstr ""
+
+msgid "Log files older than the retention period will be deleted."
 msgstr ""
 
 msgid "Log python stack trace on spinner"
@@ -11178,12 +11656,6 @@ msgid "Logo"
 msgstr ""
 
 msgid "Logs Settings"
-msgstr ""
-
-msgid "Logs location"
-msgstr ""
-
-msgid "Logs older then the set no of days will be deleted."
 msgstr ""
 
 msgid "Long <</>>"
@@ -11312,6 +11784,14 @@ msgstr "منوی اصلی"
 msgid "Maintain your multi boot device."
 msgstr ""
 
+#, python-format
+msgid "Maintenance scan finished: %d candidate. Review it from Movie maintenance in the context menu."
+msgid_plural "Maintenance scan finished: %d candidates. Review them from Movie maintenance in the context menu."
+msgstr[0] ""
+
+msgid "Maintenance scan finished: no candidates found."
+msgstr ""
+
 msgid "Make"
 msgstr ""
 
@@ -11374,10 +11854,12 @@ msgstr ""
 msgid "Manage network mounts"
 msgstr ""
 
+#. TRANSLATORS: %s is the package type, for example "plugin".
 #, python-format
 msgid "Manage the highlighted %s"
 msgstr ""
 
+#. TRANSLATORS: %s is the singular and the second %s the plural of the package type, for example "plugin" and "plugins".
 #, python-format
 msgid "Manage the highlighted %s / list of %s"
 msgstr ""
@@ -11444,7 +11926,25 @@ msgstr "حاشیه قبل از ضبط (دقیقه)"
 msgid "Margin before zap"
 msgstr ""
 
+msgid "Mark / unmark movie"
+msgstr ""
+
 msgid "Mark As Dedicated 3D Service"
+msgstr ""
+
+msgid "Mark as unwatched and reset position"
+msgstr ""
+
+msgid "Mark as watched"
+msgstr ""
+
+msgid "Mark movie"
+msgstr ""
+
+msgid "Mark new recordings"
+msgstr ""
+
+msgid "Mark unwatched recordings from the last 24 hours or since the previous visit. Returning from playback keeps the same visit."
 msgstr ""
 
 #, fuzzy
@@ -11492,20 +11992,14 @@ msgstr ""
 msgid "Maxdown: "
 msgstr ""
 
+msgid "Maximum CPU frequency"
+msgstr ""
+
 #, python-format
 msgid "Maximum minutes to jump %d!"
 msgstr ""
 
-msgid "Maximum no of days"
-msgstr ""
-
 msgid "Maximum number of days in EPG"
-msgstr ""
-
-msgid "Maximum space used (MB)"
-msgstr ""
-
-msgid "Maximum time to wait for the first descrambling key (CW) before starting the decoder. 'Disabled' starts the decoder immediately without waiting."
 msgstr ""
 
 msgid "Mayotte"
@@ -11528,6 +12022,9 @@ msgid "Media Player Settings"
 msgstr ""
 
 msgid "Media Stream"
+msgstr ""
+
+msgid "Media information is currently unavailable."
 msgstr ""
 
 msgid "Media playback Remaining/Elapsed as"
@@ -11670,11 +12167,26 @@ msgstr ""
 msgid "MiniTV with OSD"
 msgstr ""
 
+msgid "Minimum CPU frequency"
+msgstr ""
+
 #, python-format
 msgid "Minimum age %d years"
 msgstr ""
 
+msgid "Minimum age for watched movie maintenance (days)"
+msgstr ""
+
 msgid "Minimum difference between idle and moving current."
+msgstr ""
+
+msgid "Minimum playback percentage for the in-progress status. A movie without a playback position remains unwatched."
+msgstr ""
+
+msgid "Minimum playback percentage for the watched status, watched-movie restart and manual maintenance."
+msgstr ""
+
+msgid "Minimum recordings per virtual folder"
 msgstr ""
 
 #, fuzzy
@@ -11852,6 +12364,20 @@ msgstr ""
 msgid "Move"
 msgstr "جابجایی"
 
+#, python-format
+msgid "Move %d selected movie and its companion files to the trashcan?"
+msgid_plural "Move %d selected movies and their companion files to the trashcan?"
+msgstr[0] ""
+
+#, python-format
+msgid "Move %d selected watched movie and its companion files to the trashcan?"
+msgid_plural "Move %d selected watched movies and their companion files to the trashcan?"
+msgstr[0] ""
+
+#, python-format
+msgid "Move '%s' and its companion files to the trashcan?"
+msgstr ""
+
 msgid "Move Down"
 msgstr ""
 
@@ -11876,6 +12402,9 @@ msgstr ""
 msgid "Move PiP to main picture"
 msgstr "انتقال تصویر در تصویر به تصویر اصلی"
 
+msgid "Move To Bouquet"
+msgstr ""
+
 msgid "Move Up"
 msgstr ""
 
@@ -11886,6 +12415,9 @@ msgid "Move all related files"
 msgstr ""
 
 msgid "Move directory/file to target directory"
+msgstr ""
+
+msgid "Move down"
 msgstr ""
 
 #, fuzzy
@@ -11952,10 +12484,16 @@ msgstr ""
 msgid "Move job queued."
 msgstr ""
 
+msgid "Move left / Move up a screen"
+msgstr ""
+
 msgid "Move left a item"
 msgstr ""
 
 msgid "Move only highlighted file"
+msgstr ""
+
+msgid "Move right / Move down a screen"
 msgstr ""
 
 msgid "Move right a item"
@@ -12082,6 +12620,12 @@ msgstr ""
 msgid "Move to the previous item in list"
 msgstr ""
 
+msgid "Move to trashcan"
+msgstr ""
+
+msgid "Move up"
+msgstr ""
+
 #, fuzzy
 msgid "Move up a line"
 msgstr "برو بالای لیست"
@@ -12166,10 +12710,67 @@ msgstr "محل فیلم"
 msgid "Movie Selection Actions"
 msgstr "محل فیلم"
 
+msgid "Movie Selection Context Menu Actions"
+msgstr ""
+
+msgid "Movie Selection Context Menu Navigation Actions"
+msgstr ""
+
 msgid "Movie Selection Settings"
 msgstr ""
 
+msgid "Movie artwork"
+msgstr ""
+
+msgid "Movie count"
+msgstr ""
+
+msgid "Movie count and size"
+msgstr ""
+
+msgid "Movie count, size and new movies"
+msgstr ""
+
+msgid "Movie database"
+msgstr ""
+
+msgid "Movie database unavailable"
+msgstr ""
+
+msgid "Movie database unavailable. Select files and folders from View in the menu."
+msgstr ""
+
+msgid "Movie date format"
+msgstr ""
+
+msgid "Movie file operations"
+msgstr ""
+
+msgid "Movie front display"
+msgstr ""
+
+msgid "Movie information"
+msgstr ""
+
+msgid "Movie library"
+msgstr ""
+
+msgid "Movie maintenance"
+msgstr ""
+
 msgid "Movie playback may not use an invalid/inappropriate directory."
+msgstr ""
+
+msgid "Movie player style"
+msgstr ""
+
+msgid "Movie playlists support local files and mounted storage only."
+msgstr ""
+
+msgid "Movie preview"
+msgstr ""
+
+msgid "Movie size"
 msgstr ""
 
 msgid "Movie/Drama"
@@ -12180,6 +12781,9 @@ msgid "Movieplayer"
 msgstr "مخفی کردن پخش کننده"
 
 msgid "Movies"
+msgstr ""
+
+msgid "Movies and series"
 msgstr ""
 
 msgid "Moving"
@@ -12193,6 +12797,9 @@ msgid "Moving files"
 msgstr "نام های طولانی فایل"
 
 msgid "Moving rotor and tuning DAB+ satellite feed..."
+msgstr ""
+
+msgid "Moving the bouquet failed!"
 msgstr ""
 
 msgid "Moving to position"
@@ -12249,6 +12856,9 @@ msgstr ""
 
 msgid "Multiple service support"
 msgstr "پشتیبانی از چند کانال"
+
+msgid "Multiple transponders"
+msgstr ""
 
 msgid "Multisat"
 msgstr "چندین ماهواره"
@@ -12370,14 +12980,11 @@ msgstr ""
 msgid "National Music"
 msgstr ""
 
-msgid "National music"
-msgstr ""
-
 #, fuzzy
 msgid "Native"
 msgstr "مربوط"
 
-msgid "Native name (Ascdending)"
+msgid "Native name (Ascending)"
 msgstr ""
 
 msgid "Native name (Descending)"
@@ -12443,9 +13050,6 @@ msgstr ""
 
 msgid "Network Credentials"
 msgstr ""
-
-msgid "Network ID"
-msgstr "ID شبکه"
 
 msgid "Network Information"
 msgstr ""
@@ -12587,7 +13191,7 @@ msgstr "تست شبکه..."
 msgid "Network-ID"
 msgstr ""
 
-msgid "Neutrino  (keymap.ntr)"
+msgid "Neutrino (keymap.ntr)"
 msgstr ""
 
 msgid "Never"
@@ -12638,6 +13242,15 @@ msgstr "نسخه جدید:"
 msgid "New media"
 msgstr ""
 
+msgid "New movie filename (without extension)"
+msgstr ""
+
+msgid "New movies"
+msgstr ""
+
+msgid "New movies: update folder statistics"
+msgstr ""
+
 #
 #, fuzzy
 msgid "New password"
@@ -12659,6 +13272,9 @@ msgid "NewCamd DES Key"
 msgstr ""
 
 msgid "NewDirectory"
+msgstr ""
+
+msgid "Newest recordings first"
 msgstr ""
 
 msgid "News"
@@ -12701,6 +13317,12 @@ msgstr "تغییر داده نشود"
 #, fuzzy
 msgid "Next higher resolution"
 msgstr "تفکیک پذیری و دقت"
+
+msgid "Next movie"
+msgstr ""
+
+msgid "Next page"
+msgstr ""
 
 msgid "Next quad PiP channel"
 msgstr ""
@@ -12758,12 +13380,6 @@ msgstr ""
 msgid "No Name"
 msgstr ""
 
-msgid ""
-"No Settings loaded !!\n"
-"\n"
-"Please install first a settinglist"
-msgstr ""
-
 #
 #, fuzzy
 msgid "No TS recorder available"
@@ -12817,6 +13433,9 @@ msgstr "بدون تاخیر"
 msgid "No demux available"
 msgstr "هیچ توضیحی در دسترس نیست"
 
+msgid "No description available."
+msgstr ""
+
 #
 msgid "No displayable files on this medium found!"
 msgstr "هیچ فایل قابل نمایشی روی این رسانه یافت نشد"
@@ -12849,6 +13468,9 @@ msgstr ""
 msgid "No hard disks detected."
 msgstr ""
 
+msgid "No hidden folders"
+msgstr ""
+
 msgid "No hosts found yet - still scanning..."
 msgstr ""
 
@@ -12858,9 +13480,21 @@ msgstr ""
 msgid "No log files found so debug logs are unavailable!"
 msgstr ""
 
+msgid "No maintenance candidates found."
+msgstr ""
+
 #, fuzzy
 msgid "No matching place names found"
 msgstr "هیچ شبکه ای یافت نشد"
+
+msgid "No movie description is available to create an EIT file."
+msgstr ""
+
+msgid "No movies found."
+msgstr ""
+
+msgid "No movies found. Scan them in the movie database plugin."
+msgstr ""
 
 msgid "No network adapters enabled/available!"
 msgstr ""
@@ -12880,6 +13514,9 @@ msgstr ""
 msgid "No pictures available"
 msgstr ""
 
+msgid "No playable entries found in this playlist."
+msgstr ""
+
 msgid "No positioner capable frontend found."
 msgstr ""
 
@@ -12892,6 +13529,9 @@ msgstr ""
 msgid "No satellite, terrestrial or cable tuner is configured. Please check your tuner setup."
 msgstr ""
 
+msgid "No saved playback position is available."
+msgstr ""
+
 #, fuzzy
 msgid "No service"
 msgstr "اضافه کردن کانال"
@@ -12900,6 +13540,12 @@ msgstr "اضافه کردن کانال"
 #, fuzzy
 msgid "No services/providers selected"
 msgstr "هیچ کانال و یا ارائه کننده ای انتخاب نشده است"
+
+msgid ""
+"No settings loaded!\n"
+"\n"
+"Please install a settings list first."
+msgstr ""
 
 msgid "No shares found."
 msgstr ""
@@ -12912,6 +13558,9 @@ msgid "No standby"
 msgstr "خاموشی موقت خیر"
 
 msgid "No storage or hard disks detected."
+msgstr ""
+
+msgid "No suitable MultiBoot slots are available for flashing."
 msgstr ""
 
 msgid "No suitable backup locations found!"
@@ -12969,6 +13618,9 @@ msgstr ""
 "لطفا قبل از شروع اسکن کانال ابتدا تنظیمات تیونر را انجام دهید"
 
 msgid "No tuners are currently streaming."
+msgstr ""
+
+msgid "No unambiguous series filenames are available. A series name, season and episode are required."
 msgstr ""
 
 msgid "No unused swap file name is available."
@@ -13129,6 +13781,9 @@ msgstr "فضای کافی وجود ندارد ، لطفا مقداری فضا خ
 msgid "Not enough free space for this swap file."
 msgstr ""
 
+msgid "Not enough free space to install the channel list. Please free up space and try again."
+msgstr ""
+
 msgid "Not found"
 msgstr ""
 
@@ -13151,6 +13806,9 @@ msgstr ""
 #, fuzzy
 msgid "Not tested:"
 msgstr "تست شبکه:"
+
+msgid "Not yet measured"
+msgstr ""
 
 #, fuzzy
 msgid "Nothing"
@@ -13193,6 +13851,9 @@ msgid "Number of IP Addresses"
 msgstr ""
 
 msgid "Number of Slots"
+msgstr ""
+
+msgid "Number of crashes to show and log"
 msgstr ""
 
 msgid "Number of digits in service number"
@@ -13340,6 +14001,9 @@ msgstr ""
 msgid "Ojibwa"
 msgstr ""
 
+msgid "Oldest recordings first"
+msgstr ""
+
 msgid "Oldies"
 msgstr ""
 
@@ -13407,6 +14071,9 @@ msgstr ""
 msgid "Only HD"
 msgstr ""
 
+msgid "Only create a group when at least this many matching recordings are present."
+msgstr ""
+
 #, fuzzy
 msgid "Only free scan"
 msgstr "فقط کانال های مجانی"
@@ -13414,7 +14081,7 @@ msgstr "فقط کانال های مجانی"
 msgid "Only in Standby"
 msgstr ""
 
-msgid "Only log debug information of GStreamer category. * means all categories."
+msgid "Only include recordings made during this period."
 msgstr ""
 
 msgid "Only move the dish quickly after this hour."
@@ -13458,6 +14125,9 @@ msgstr ""
 msgid "Open AutoTimer Overview"
 msgstr "خودکار flesh"
 
+msgid "Open BDMV and BRD folder structures with the native Blu-ray service."
+msgstr ""
+
 #, fuzzy
 msgid "Open Bouquet selection"
 msgstr "پایان ویرایش لیست"
@@ -13466,6 +14136,12 @@ msgid "Open Box Portal"
 msgstr ""
 
 msgid "Open Capability"
+msgstr ""
+
+msgid "Open DVD images individually with the DVD player."
+msgstr ""
+
+msgid "Open DVD images individually with the DVD player. Play queues support video and audio files."
 msgstr ""
 
 msgid "Open EPG"
@@ -13575,9 +14251,18 @@ msgstr "نمایش پخش کننده تلوزیون"
 msgid "Open Usage and GUI Settings"
 msgstr ""
 
+msgid "Open VIDEO_TS and DVD folder structures directly with the DVD player."
+msgstr ""
+
 #, fuzzy
 msgid "Open VideoMode"
 msgstr "نمایش منوی برچسب"
+
+msgid "Open a movie directly when its filename matches its containing folder. File operations still treat the containing folder as a folder."
+msgstr ""
+
+msgid "Open collection"
+msgstr ""
 
 msgid "Open context menu"
 msgstr ""
@@ -13593,6 +14278,12 @@ msgid "Open external subtitle management screen"
 msgstr ""
 
 msgid "Open file sort menu"
+msgstr ""
+
+msgid "Open selected movie or series"
+msgstr ""
+
+msgid "Open selected movie or series / Mark or unmark movie"
 msgstr ""
 
 msgid "Open service list and select next service"
@@ -13617,6 +14308,9 @@ msgid "Open the Image information"
 msgstr ""
 
 msgid "Open the Mount Context Menu"
+msgstr ""
+
+msgid "Open the Movie Selection Settings screen"
 msgstr ""
 
 msgid "Open the Network Adapter Settings for the selected item"
@@ -13646,7 +14340,13 @@ msgstr ""
 msgid "Open the context menu"
 msgstr ""
 
+msgid "Open the last folder, the default movie location, or return to the default location after standby. Returning from playback keeps the selected movie."
+msgstr ""
+
 msgid "Open the multi service EPG view"
+msgstr ""
+
+msgid "Open the selected bookmark"
 msgstr ""
 
 msgid "Open the single service EPG view"
@@ -13673,6 +14373,9 @@ msgstr ""
 msgid "OpenWebif picon path"
 msgstr ""
 
+msgid "Opening movie folder"
+msgstr ""
+
 msgid "Opening network adapter configuration..."
 msgstr ""
 
@@ -13686,6 +14389,9 @@ msgid "Operating LED status in Standby"
 msgstr ""
 
 msgid "Operating LED status while running"
+msgstr ""
+
+msgid "Operation cancelled."
 msgstr ""
 
 msgid "Opkg Actions"
@@ -13733,10 +14439,16 @@ msgstr ""
 msgid "Original language"
 msgstr ""
 
+msgid "Original title"
+msgstr ""
+
 msgid "Oriya"
 msgstr ""
 
 msgid "Oromo"
+msgstr ""
+
+msgid "Orphaned companion files removed."
 msgstr ""
 
 msgid "Oscam Information"
@@ -13915,6 +14627,12 @@ msgstr ""
 msgid "Packages and associated locales"
 msgstr ""
 
+#. TRANSLATORS: %(page)d is the page number and %(count)d the number of entries on this page.
+#, python-format
+msgid "Page %(page)d · %(count)d entry"
+msgid_plural "Page %(page)d · %(count)d entries"
+msgstr[0] ""
+
 msgid "Page down"
 msgstr ""
 
@@ -14054,7 +14772,7 @@ msgstr ""
 msgid "Pausing"
 msgstr "مکث"
 
-msgid "Peak load (max queued requests per workerthread)"
+msgid "Peak load (max queued requests per worker thread)"
 msgstr ""
 
 msgid "Percentage"
@@ -14088,6 +14806,20 @@ msgid "Period '.'"
 msgstr ""
 
 msgid "Period and space '. '"
+msgstr ""
+
+#, python-format
+msgid "Permanently delete %d selected movie and its companion files?"
+msgid_plural "Permanently delete %d selected movies and their companion files?"
+msgstr[0] ""
+
+#, python-format
+msgid "Permanently delete %d selected orphaned companion file?"
+msgid_plural "Permanently delete %d selected orphaned companion files?"
+msgstr[0] ""
+
+#, python-format
+msgid "Permanently delete '%s' and its companion files?"
 msgstr ""
 
 msgid "Permanently delete all recordings in the trashcan?"
@@ -14243,6 +14975,9 @@ msgstr ""
 msgid "Pixel Test"
 msgstr ""
 
+msgid "Pixel format"
+msgstr ""
+
 msgid "Pixels\n"
 msgstr ""
 
@@ -14277,6 +15012,9 @@ msgstr ""
 msgid "Play all audio files in the directory"
 msgstr ""
 
+msgid "Play all in random order"
+msgstr ""
+
 msgid "Play audio in background"
 msgstr ""
 
@@ -14293,6 +15031,9 @@ msgstr ""
 #, fuzzy
 msgid "Play entry"
 msgstr "پخش مورد"
+
+msgid "Play from here"
+msgstr ""
 
 #, fuzzy
 msgid "Play from next mark or play list entry"
@@ -14324,6 +15065,23 @@ msgstr ""
 msgid "Play previous"
 msgstr "پخش قبلی"
 
+msgid "Play queue"
+msgstr ""
+
+msgid "Play queue / playlists"
+msgstr ""
+
+msgid "Play queue cleared"
+msgstr ""
+
+#, python-format
+msgid "Play queue: %d movie (maximum 1024)"
+msgid_plural "Play queue: %d movies (maximum 1024)"
+msgstr[0] ""
+
+msgid "Play selected movies"
+msgstr ""
+
 msgid "Play selected service in a PiP window"
 msgstr ""
 
@@ -14354,10 +15112,31 @@ msgstr ""
 msgid "Playback Time:"
 msgstr ""
 
+msgid "Playback changed. Select the movie again before deleting it."
+msgstr ""
+
+msgid "Playback status and markers"
+msgstr ""
+
 msgid "Playback, Recording & Time Shift"
 msgstr ""
 
+msgid "Playing"
+msgstr ""
+
 msgid "Playlist"
+msgstr ""
+
+msgid "Playlist filename (.m3u or .m3u8)"
+msgstr ""
+
+msgid "Playlist loaded"
+msgstr ""
+
+msgid "Playlist saved"
+msgstr ""
+
+msgid "Playlists"
 msgstr ""
 
 msgid "Playpause"
@@ -14389,6 +15168,9 @@ msgstr "لطفا نام پوشه جدید را وارد کنید"
 
 msgid "Please enter a name for the new marker"
 msgstr "لطفا یک نام برای علامت جدید وارد کنید"
+
+msgid "Please enter a name for the new sub-bouquet"
+msgstr ""
 
 msgid "Please enter a new filename, the extension may not be changed:"
 msgstr ""
@@ -14448,6 +15230,9 @@ msgid "Please select a play list..."
 msgstr "لطفا یک لیست پخش انتخاب کنید"
 
 msgid "Please select a resolution..."
+msgstr ""
+
+msgid "Please select a target directory."
 msgstr ""
 
 msgid "Please select an aspect ratio..."
@@ -14732,6 +15517,12 @@ msgstr "تنظیمات مکان یاب"
 msgid "Possible causes could be:"
 msgstr ""
 
+msgid "Poster grid"
+msgstr ""
+
+msgid "Poster list"
+msgstr ""
+
 msgid "Power"
 msgstr ""
 
@@ -14830,7 +15621,19 @@ msgstr ""
 msgid "Preparation time for recording"
 msgstr "ترکیب نام های فایل های ضبط"
 
+msgid "Preparing latest recordings. Progress is shown in Tasks."
+msgstr ""
+
+msgid "Preparing picon storage. Existing picons will be preserved. Please wait..."
+msgstr ""
+
+msgid "Preparing picon storage. Please wait..."
+msgstr ""
+
 msgid "Preparing recording, please wait..."
+msgstr ""
+
+msgid "Preparing series filenames..."
 msgstr ""
 
 msgid "Preparing... Please wait"
@@ -14967,6 +15770,15 @@ msgstr "پیش نمایش"
 msgid "Preview menu"
 msgstr "منوی قبلی"
 
+msgid "Preview offset (seconds)"
+msgstr ""
+
+msgid "Preview series filenames"
+msgstr ""
+
+msgid "Preview starting point"
+msgstr ""
+
 msgid "Previous"
 msgstr ""
 
@@ -14979,6 +15791,9 @@ msgid "Previous Page"
 msgstr "پخش قبلی"
 
 msgid "Previous channel page"
+msgstr ""
+
+msgid "Previous page"
 msgstr ""
 
 msgid "Previous/Next page"
@@ -15042,6 +15857,11 @@ msgstr ""
 msgid "Processing"
 msgstr ""
 
+#, python-format
+msgid "Processing %d movie in the background"
+msgid_plural "Processing %d movies in the background"
+msgstr[0] ""
+
 msgid "Processor information"
 msgstr ""
 
@@ -15058,7 +15878,7 @@ msgstr ""
 msgid "Program '%s' needs to be installed to perform this action. Do you want to install the '%s' package to install the program?"
 msgstr ""
 
-msgid "Programme type (PTY)"
+msgid "Program type (PTY)"
 msgstr ""
 
 msgid "Programmlisten History"
@@ -15422,11 +16242,19 @@ msgstr "تصادفی"
 msgid "Random Password"
 msgstr ""
 
+msgid "Rating"
+msgstr ""
+
 #, python-format
 msgid "Rating defined by broadcaster - %d"
 msgstr ""
 
 msgid "Rating undefined"
+msgstr ""
+
+#. TRANSLATORS: %s is the rating from the movie database, for example 7.5.
+#, python-format
+msgid "Rating: %s"
 msgstr ""
 
 msgid "Re-enter new PIN"
@@ -15435,13 +16263,13 @@ msgstr ""
 msgid "Reachable"
 msgstr ""
 
-msgid "Read Only"
-msgstr ""
-
 msgid "Read Userdata from 'oscam.conf'"
 msgstr ""
 
 msgid "Read block size"
+msgstr ""
+
+msgid "Read movie folders"
 msgstr ""
 
 msgid "Read-Only"
@@ -15451,6 +16279,12 @@ msgid "Read/Write"
 msgstr ""
 
 msgid "Reader"
+msgstr ""
+
+msgid "Reading media information timed out."
+msgstr ""
+
+msgid "Reading media information..."
 msgstr ""
 
 msgid "Ready"
@@ -15567,6 +16401,15 @@ msgstr ""
 msgid "Reception sources to scan"
 msgstr ""
 
+msgid "Recognize Blu-ray folders"
+msgstr ""
+
+msgid "Recognize DVD folders"
+msgstr ""
+
+msgid "Recognize movie folders"
+msgstr ""
+
 msgid "Record"
 msgstr "ضبط"
 
@@ -15602,6 +16445,9 @@ msgstr ""
 msgid "Recordable media toolbox"
 msgstr ""
 
+msgid "Recorded"
+msgstr ""
+
 msgid "Recording"
 msgstr "در حال ضبط"
 
@@ -15631,6 +16477,12 @@ msgstr "نوع ضبط"
 msgid "Recording failed"
 msgstr "نوع ضبط"
 
+#, python-format
+msgid ""
+"Recording failed because the channel's programme information could not be received.\n"
+"%s"
+msgstr ""
+
 #, fuzzy
 msgid "Recording finished"
 msgstr "ضبط شده ها"
@@ -15655,6 +16507,15 @@ msgstr ""
 #, fuzzy
 msgid "Recording stopped"
 msgstr "نوع ضبط"
+
+msgid "Recording title"
+msgstr ""
+
+msgid "Recording title and separator"
+msgstr ""
+
+msgid "Recording title separator"
+msgstr ""
 
 #, fuzzy
 msgid "Recording tuning failed"
@@ -15736,6 +16597,9 @@ msgstr ""
 msgid "Refresh list of RTL-SDR USB tuners"
 msgstr ""
 
+msgid "Refresh movie folder"
+msgstr ""
+
 msgid "Refresh rate"
 msgstr ""
 
@@ -15768,7 +16632,16 @@ msgstr "قالب فایل"
 msgid "Relative"
 msgstr "مربوط"
 
+msgid "Relative date"
+msgstr ""
+
 msgid "Release Notes"
+msgstr ""
+
+msgid "Release date"
+msgstr ""
+
+msgid "Release year"
 msgstr ""
 
 msgid "Relevant PIDs Routing"
@@ -15804,6 +16677,9 @@ msgstr ""
 msgid "Reload the skin without restarting the GUI when switching skins."
 msgstr ""
 
+msgid "Reload view"
+msgstr ""
+
 msgid "Reloading EPG Cache..."
 msgstr ""
 
@@ -15834,6 +16710,9 @@ msgid "Remarkable people"
 msgstr ""
 
 msgid "Remember last service in PiP"
+msgstr ""
+
+msgid "Remember play queue"
 msgstr ""
 
 msgid "Remember service PIN"
@@ -15963,6 +16842,9 @@ msgstr ""
 msgid "Remove all user interface data"
 msgstr ""
 
+msgid "Remove chapter markers"
+msgstr ""
+
 msgid "Remove completed timers after"
 msgstr ""
 
@@ -15972,10 +16854,19 @@ msgstr ""
 msgid "Remove currently selected title"
 msgstr "حذف عنوان انتخاب شده فعلی"
 
+msgid "Remove from queue"
+msgstr ""
+
 msgid "Remove highlighted directory from bookmarks"
 msgstr ""
 
+msgid "Remove orphaned movie companion files"
+msgstr ""
+
 msgid "Remove previously stored services from scanned DAB+ multiplexes. Disable this option to retain services when a multiplex is temporarily unavailable."
+msgstr ""
+
+msgid "Remove selected movies from collection"
 msgstr ""
 
 msgid "Remove service from AutoCam"
@@ -16015,8 +16906,19 @@ msgstr ""
 msgid "Removing partition table"
 msgstr "حذف عنوان"
 
+msgid "Removing the bouquet failed!"
+msgstr ""
+
+msgid "Removing the bouquet files failed!"
+msgstr ""
+
 msgid "Rename"
 msgstr "تغییر نام"
+
+#, python-format
+msgid "Rename %d movie with its companion files?"
+msgid_plural "Rename %d movies with their companion files?"
+msgstr[0] ""
 
 msgid "Rename Directory"
 msgstr ""
@@ -16028,10 +16930,19 @@ msgstr "حذف مورد"
 msgid "Rename all related files"
 msgstr ""
 
+msgid "Rename collection"
+msgstr ""
+
 msgid "Rename directory/file"
 msgstr ""
 
 msgid "Rename failed!"
+msgstr ""
+
+msgid "Rename folder"
+msgstr ""
+
+msgid "Rename movie file and companion files"
 msgstr ""
 
 msgid "Rename name and description for new events"
@@ -16112,6 +17023,10 @@ msgid ""
 msgstr ""
 
 msgid "Replace the static radio background with pictures transmitted by the current DAB+ station."
+msgstr ""
+
+#, python-format
+msgid "Repository: %s"
 msgstr ""
 
 msgid "Require a PIN code before resetting the receiver configuration."
@@ -16226,9 +17141,6 @@ msgstr ""
 msgid "Reset persistent PIN code"
 msgstr ""
 
-msgid "Reset playback position"
-msgstr "بازنشانی مکان پخش"
-
 msgid "Reset sort order"
 msgstr ""
 
@@ -16294,7 +17206,7 @@ msgstr ""
 msgid "Restart network and remount connections"
 msgstr ""
 
-msgid "Restart network to with current setup"
+msgid "Restart network with current setup"
 msgstr ""
 
 msgid "Restart test"
@@ -16331,6 +17243,9 @@ msgstr "بازگردانی تنظیمات سیستم"
 msgid "Restore backups"
 msgstr "بازگردانی نسخه های پشتیبان"
 
+msgid "Restore previous playback position"
+msgstr ""
+
 msgid "Restore settings from a backup"
 msgstr ""
 
@@ -16338,6 +17253,9 @@ msgid "Restore settings now"
 msgstr ""
 
 msgid "Restore the highlighted slot"
+msgstr ""
+
+msgid "Restore to original location"
 msgstr ""
 
 msgid "Restore your %s %s settings."
@@ -16423,6 +17341,9 @@ msgstr ""
 msgid "Return to previous service"
 msgstr "بازگشت به کانال قبلی"
 
+msgid "Reuse recently read folders for this duration. The cache is limited to 32 folders and 10000 entries. Refresh from the context menu to see external changes immediately."
+msgstr ""
+
 msgid "Reverse bouquet buttons"
 msgstr ""
 
@@ -16430,6 +17351,9 @@ msgid "Reverse list"
 msgstr ""
 
 msgid "Review"
+msgstr ""
+
+msgid "Review last maintenance scan"
 msgstr ""
 
 msgid "Rewind"
@@ -16580,6 +17504,9 @@ msgstr ""
 msgid "Running only"
 msgstr ""
 
+msgid "Runtime"
+msgstr ""
+
 msgid "Russian"
 msgstr "روسی"
 
@@ -16616,6 +17543,7 @@ msgstr ""
 msgid "SD"
 msgstr ""
 
+#. TRANSLATORS: %s is the slot number, the second %s the optional device name.
 #, python-format
 msgid "SDcard slot %s%s"
 msgstr ""
@@ -16703,6 +17631,9 @@ msgid "Samoa"
 msgstr ""
 
 msgid "Samoan"
+msgstr ""
+
+msgid "Sample rate"
 msgstr ""
 
 msgid "San Marino"
@@ -16800,6 +17731,9 @@ msgstr ""
 msgid "Save and stop"
 msgstr ""
 
+msgid "Save available movie information beside video files, including MKV. Existing EIT files are kept. Automatic creation applies to selected files in the folder view; database browsing does not write to sleeping storage."
+msgstr ""
+
 msgid "Save directory on EXIT"
 msgstr "ذخیره آخرین شاخه هنگام خروج"
 
@@ -16820,10 +17754,16 @@ msgstr "ذخیره لیست پخش"
 msgid "Save play list on EXIT"
 msgstr "ذخیره لیست پخش هنگام خروج"
 
+msgid "Save queue as M3U playlist"
+msgstr ""
+
 msgid "Save right directory on exit"
 msgstr ""
 
 msgid "Save settings and EPG data."
+msgstr ""
+
+msgid "Save sorting for this folder"
 msgstr ""
 
 msgid "Save the commands and output to the log file?"
@@ -16836,6 +17776,9 @@ msgid "Save the log changes and exit"
 msgstr ""
 
 msgid "Save the log of the console messages to a file"
+msgstr ""
+
+msgid "Save the previous playback position and movie duration in the standard .cuts file."
 msgstr ""
 
 msgid "Save the right column directory location on exit."
@@ -16879,6 +17822,9 @@ msgstr ""
 msgid "Saving EPG Cache..."
 msgstr ""
 
+msgid "Saving the bouquet failed!"
+msgstr ""
+
 msgid "Saving time shift files"
 msgstr ""
 
@@ -16899,6 +17845,7 @@ msgstr ""
 msgid "Scan "
 msgstr "اسکن"
 
+#. TRANSLATORS: %s is a modulation, for example QAM16.
 #, python-format
 msgid "Scan %s"
 msgstr ""
@@ -16914,6 +17861,9 @@ msgstr ""
 msgid "Scan additional SR"
 msgstr ""
 
+msgid "Scan cancelled or folder limit reached."
+msgstr ""
+
 #, fuzzy
 msgid "Scan files..."
 msgstr "اسکن فایل ها"
@@ -16926,6 +17876,9 @@ msgid "Scan for local extensions and install them."
 msgstr "اسکن برای بسته های محلی و نصب آنها"
 
 msgid "Scan for terrestrial LCNs and create LCN bouquets"
+msgstr ""
+
+msgid "Scan movie folders"
 msgstr ""
 
 msgid "Scan region"
@@ -16965,6 +17918,9 @@ msgid_plural "Scanning completed, %d services found."
 msgstr[0] ""
 
 msgid "Scanning for shares..."
+msgstr ""
+
+msgid "Scanning movie folders in the background"
 msgstr ""
 
 msgid "Scanning swap devices..."
@@ -17031,16 +17987,28 @@ msgstr ""
 msgid "Scope"
 msgstr ""
 
+msgid "Screen layout for this list"
+msgstr ""
+
 msgid "Screen saver mode"
 msgstr ""
 
 msgid "Screen saver movement"
 msgstr ""
 
+msgid "Screen style"
+msgstr ""
+
 msgid "Script Manager"
 msgstr ""
 
 msgid "ScriptRunner"
+msgstr ""
+
+msgid "Scroll down"
+msgstr ""
+
+msgid "Scroll up"
 msgstr ""
 
 msgid "Scrolling Speed"
@@ -17073,6 +18041,9 @@ msgstr ""
 msgid "Search in the current view"
 msgstr ""
 
+msgid "Search movie library"
+msgstr ""
+
 msgid "Search packages by name or description"
 msgstr ""
 
@@ -17090,6 +18061,21 @@ msgstr ""
 
 msgid "Searching west ..."
 msgstr "جستجوی غرب"
+
+#. TRANSLATORS: %(season)s is the season number and %(episode)s the episode number.
+#, python-format
+msgid "Season %(season)s · Episode %(episode)s"
+msgstr ""
+
+#, python-format
+msgid "Season %d"
+msgstr ""
+
+msgid "Season and episode"
+msgstr ""
+
+msgid "Season unknown"
+msgstr ""
 
 msgid "Second cable of motorized LNB"
 msgstr ""
@@ -17160,9 +18146,6 @@ msgid "Select 'Enable' to start the CI+ helper."
 msgstr ""
 
 msgid "Select 'Enabled' if this tuner has a signal cable connected, otherwise select 'Nothing connected'."
-msgstr ""
-
-msgid "Select 'No' to only write a log message to the debug log file."
 msgstr ""
 
 msgid "Select 'Polarization' if using a 'Universal' LNB, otherwise consult your LNB specifications."
@@ -17420,9 +18403,6 @@ msgstr ""
 msgid "Select 'Yes' to use PDC data, if available on the current service, to accurately stop the instant recording at the end of the event."
 msgstr ""
 
-msgid "Select 'Yes' to use alternate GitHub feed IP addresses. This can be helpful if you use a VPN and the normal feeds can't be accessed via the published DNS names."
-msgstr ""
-
 msgid "Select 'Yes' to use legacy navigation where CH+/- swaps the active column. Select 'No' to use the newer unified navigation option for consistent navigation with other screens where LEFT/RIGHT swaps the active column and CH+/- pages up and down the list."
 msgstr ""
 
@@ -17523,6 +18503,9 @@ msgstr ""
 msgid "Select a bouquet"
 msgstr "انتخاب لیست"
 
+msgid "Select a connected disk or SD card for the picons."
+msgstr ""
+
 msgid "Select a debug log file to view:"
 msgstr ""
 
@@ -17550,6 +18533,12 @@ msgstr ""
 msgid "Select a duration to be added to the streaming buffer after a streaming error. This extra buffer can help to avoid further streaming issues due to a lack of buffer space."
 msgstr ""
 
+msgid "Select a folder to show again. This does not change database scan paths."
+msgstr ""
+
+msgid "Select a list or grid style. Text styles also work without a movie database. Poster styles require an installed metadata provider. Select legacy mode to use the existing list settings."
+msgstr ""
+
 #, python-format
 msgid "Select a location into which to extract '%s':"
 msgstr ""
@@ -17562,6 +18551,12 @@ msgstr ""
 
 msgid "Select a movie"
 msgstr "انتخاب فیلم"
+
+msgid "Select a movie folder outside the trashcan."
+msgstr ""
+
+msgid "Select a movie information bar supplied by the skin."
+msgstr ""
 
 msgid "Select a network adapter"
 msgstr "انتخاب آداپتور شبکه"
@@ -17625,7 +18620,16 @@ msgstr ""
 msgid "Select all lines"
 msgstr ""
 
+msgid "Select all movies in this list"
+msgstr ""
+
+msgid "Select all movies on this page"
+msgstr ""
+
 msgid "Select all related files"
+msgstr ""
+
+msgid "Select an absolute playlist path."
 msgstr ""
 
 msgid "Select an action for the current device"
@@ -17661,6 +18665,11 @@ msgstr ""
 
 msgid "Select default File Commander directory:"
 msgstr ""
+
+#, python-format
+msgid "Select destination for %d movie"
+msgid_plural "Select destination for %d movies"
+msgstr[0] ""
 
 msgid "Select destination for:"
 msgstr "انتخاب مقصد برای:"
@@ -17706,9 +18715,6 @@ msgid "Select how quickly the dish should move between satellites."
 msgstr ""
 
 msgid "Select how the arrow buttons 'UP', 'DOWN', 'LEFT' or 'RIGHT' will act during seek actions."
-msgstr ""
-
-msgid "Select how the descrambled data stream is processed. 'Automatic' uses asynchronous writes (lower CPU usage) with automatic fallback to synchronous if kernel AIO is not supported. 'Synchronous' forces blocking writes (stable, most compatible)."
 msgstr ""
 
 msgid "Select how the number buttons will act during seek actions."
@@ -17792,9 +18798,23 @@ msgstr "انتخاب وسیله ورودی"
 msgid "Select last browsed service"
 msgstr ""
 
-#, fuzzy
-msgid "Select movie"
-msgstr "انتخاب فیلم"
+msgid "Select maintenance candidates"
+msgstr ""
+
+msgid "Select movie / Mark or unmark movie"
+msgstr ""
+
+msgid "Select movie information or artwork for the receiver display. Small displays fall back to a text layout."
+msgstr ""
+
+msgid "Select movies inside or outside the trashcan separately."
+msgstr ""
+
+msgid "Select one movie to edit its information."
+msgstr ""
+
+msgid "Select one movie to rename its file."
+msgstr ""
 
 msgid "Select only highlighted file"
 msgstr ""
@@ -17843,6 +18863,9 @@ msgid "Select the AM/PM indication for a 12 hour clock. This is ignored for a 24
 msgstr ""
 
 msgid "Select the DNS server(s) that will be used to lookup hostnames to resolve IP addresses."
+msgstr ""
+
+msgid "Select the GStreamer categories to be logged."
 msgstr ""
 
 msgid "Select the HDMI colorimetry to be used while HDR content is shown. This option is only used if 'HDMI colorimetry' is set to 'Auto'."
@@ -18078,6 +19101,9 @@ msgstr ""
 msgid "Select the end time before which this timer can be activated. After this time the timer won't be activated even if other conditions are met."
 msgstr ""
 
+msgid "Select the existing movie player behavior for the EXIT button."
+msgstr ""
+
 msgid "Select the fast scan provider and press BLUE to start the scan."
 msgstr ""
 
@@ -18110,6 +19136,9 @@ msgstr ""
 msgid "Select the initial position of the timeline marker. The marker is the vertical line drawn on the EPG that shows the current time. The larger the value the more the marker will move to the right showing more history and less of upcoming events."
 msgstr ""
 
+msgid "Select the initial view when a movie database is enabled. The View action switches between local folders and the movie library."
+msgstr ""
+
 msgid "Select the input connector you want to use."
 msgstr ""
 
@@ -18128,6 +19157,9 @@ msgstr ""
 msgid "Select the layout of the installed plugins in the Plugin Browser screen. NOTE: The change is not immediate but will be seen when Plugin Browser is restarted!"
 msgstr ""
 
+msgid "Select the level of detail to be added to the GStreamer log files."
+msgstr ""
+
 msgid "Select the list of LCN rules to be applied to the scan."
 msgstr ""
 
@@ -18141,10 +19173,16 @@ msgstr ""
 msgid "Select the location where the picon files will be installed."
 msgstr ""
 
+msgid "Select the lowest frequency these CPU cores may run at."
+msgstr ""
+
 msgid "Select the lowest frequency these CPU cores may run at. This frequency is also used in standby."
 msgstr ""
 
 msgid "Select the manufacturer of your SCR device. If the manufacturer is not listed, set 'SCR' to 'User defined' and enter the device parameters manually according to its specifications."
+msgstr ""
+
+msgid "Select the maximum size of any single log file. Larger files are trimmed regularly by removing the oldest entries."
 msgstr ""
 
 msgid "Select the method of restoring screen resolution and framebuffer when leaving teletext."
@@ -18168,9 +19206,15 @@ msgstr ""
 msgid "Select the mountpoint for the device."
 msgstr ""
 
+msgid "Select the movie folder to scan, including subfolders"
+msgstr ""
+
 #, fuzzy
 msgid "Select the movie path"
 msgstr "انتخاب مسیر فیلم"
+
+msgid "Select the movie selection screen layout supplied by the skin."
+msgstr ""
 
 msgid "Select the network data rate below which the timer should activate as specified. Traffic above this rate with deactivate the timer."
 msgstr ""
@@ -18191,6 +19235,12 @@ msgstr ""
 msgid "Select the next item in the list"
 msgstr ""
 
+msgid "Select the number of Python crashes that will show the crash screen and write a crash log. Later crashes are hidden until the restart limit has been reached. If 'Never' is selected the first crash will still be logged."
+msgstr ""
+
+msgid "Select the number of crashes for which a recovery will be attempted before a GUI restart is forced. If 'Never' is selected a GUI restart will be forced after 100 crashes."
+msgstr ""
+
 msgid "Select the number of events to be kept in the time shift buffer. Events in excess of this limit will be removed during cleanup. A buffer may contain several physical file parts, which count as one. Buffers still in use remain protected, so the limit may be temporarily exceeded."
 msgstr ""
 
@@ -18198,6 +19248,9 @@ msgid "Select the number of services to be shown in the list."
 msgstr ""
 
 msgid "Select the number of times to retry a task if an error occurs when running the task."
+msgstr ""
+
+msgid "Select the playlist to load."
 msgstr ""
 
 msgid "Select the preferred service information to display, in addition to the service number, for the service selection pop up screen."
@@ -18391,6 +19444,9 @@ msgstr "انتخاب حالت تصویر"
 msgid "Select video output port with UP/DOWN buttons"
 msgstr ""
 
+msgid "Select view and sorting for this movie list"
+msgstr ""
+
 msgid "Select what action to take when reaching the end of a media file during playback."
 msgstr ""
 
@@ -18564,7 +19620,7 @@ msgstr ""
 msgid "Sensibility skips"
 msgstr ""
 
-msgid "Seperate titles with a main menu"
+msgid "Separate titles with a main menu"
 msgstr "جدا کردن عناوین با یک منوی اصلی"
 
 msgid "Sequence repeat"
@@ -18584,6 +19640,15 @@ msgid "Serial No"
 msgstr ""
 
 msgid "Serial number"
+msgstr ""
+
+msgid "Series"
+msgstr ""
+
+msgid "Series episode sort order"
+msgstr ""
+
+msgid "Series information and episode numbers"
 msgstr ""
 
 msgid "Serious Classical"
@@ -18951,6 +20016,9 @@ msgid ""
 "Press YELLOW to set the time zone via geolocation."
 msgstr ""
 
+msgid "Set the time prefix for each line in the log file. The 'Boot time' is the number of seconds since your %s %s was last booted."
+msgstr ""
+
 msgid "Set the time to hide the InfoBar."
 msgstr ""
 
@@ -19007,10 +20075,10 @@ msgstr ""
 msgid "Set to 'Yes' to enable sending the same TV commands for Deep Standby as for regular Standby."
 msgstr ""
 
-msgid "Set to yes for debugging the root cause of a spinner."
+msgid "Set up network"
 msgstr ""
 
-msgid "Set up network"
+msgid "Set up the Plugin Browser. Here you can select which plugins are shown in the Plugin Browser."
 msgstr ""
 
 msgid "Set up tuner [TUNER]"
@@ -19082,9 +20150,6 @@ msgid "Setup Network Services (Samba, Ftp, NFS, ...)"
 msgstr ""
 
 msgid "Setup Plugin Browser"
-msgstr ""
-
-msgid "Setup PluginBrowser. Here you can select which Plugins are showed in the PluginBrowser"
 msgstr ""
 
 #, fuzzy
@@ -19305,6 +20370,9 @@ msgstr ""
 msgid "Show CI messages"
 msgstr ""
 
+msgid "Show CW notifications"
+msgstr ""
+
 msgid "Show Capabilities"
 msgstr ""
 
@@ -19382,7 +20450,7 @@ msgid "Show Log"
 msgstr ""
 
 #, fuzzy
-msgid "Show Log Manager in Extension Menu"
+msgid "Show Log Manager in Extensions"
 msgstr "نمایش منوی انتخاب لیست"
 
 msgid "Show M2k packages"
@@ -19480,6 +20548,9 @@ msgstr ""
 msgid "Show System Plugin packages"
 msgstr ""
 
+msgid "Show TS, MKV and other formats in the file information field. Classic layouts append this information to the title."
+msgstr ""
+
 msgid "Show Timer List"
 msgstr ""
 
@@ -19500,6 +20571,9 @@ msgid "Show Vertical EPG"
 msgstr "عمودی"
 
 msgid "Show Web Link packages"
+msgstr ""
+
+msgid "Show a dynamic collection across movie folders. With a movie database it uses indexed files; otherwise a read-only background task creates a snapshot."
 msgstr ""
 
 msgid "Show a spinning logo when the system is busy."
@@ -19535,10 +20609,16 @@ msgstr ""
 msgid "Show background when tuned to a radio channel."
 msgstr ""
 
+msgid "Show bookmarks in the movie list"
+msgstr ""
+
 msgid "Show bouquet on launch"
 msgstr ""
 
 msgid "Show build information"
+msgstr ""
+
+msgid "Show cached movie counts and sizes. Update the cache explicitly from Movie maintenance in the context menu. Browsing does not scan subfolders."
 msgstr ""
 
 #, python-format
@@ -19565,9 +20645,6 @@ msgstr "نمایش ستون"
 msgid "Show commit log information"
 msgstr ""
 
-msgid "Show crash info on screen and write crash log for x times"
-msgstr ""
-
 msgid "Show crypto icons"
 msgstr "نمایش آیکون های کدگذاری"
 
@@ -19575,6 +20652,12 @@ msgid "Show crypto info in InfoBar"
 msgstr "نمایش اطلاعات کد گذاری در نوار اطلاعات"
 
 msgid "Show current directory"
+msgstr ""
+
+msgid "Show current recording length"
+msgstr ""
+
+msgid "Show cut copy number"
 msgstr ""
 
 msgid "Show debug log information"
@@ -19624,6 +20707,9 @@ msgstr "نمایش پیشرفت رویداد در انتخاب کانال"
 msgid "Show eventinfo plugins"
 msgstr ""
 
+msgid "Show existing movie bookmarks as virtual folder entries. Their targets are accessed only when opened."
+msgstr ""
+
 #, fuzzy
 msgid "Show extended description"
 msgstr "نمایش توضیحات طولانی"
@@ -19641,6 +20727,9 @@ msgid "Show files backed up by default"
 msgstr ""
 
 msgid "Show first picture"
+msgstr ""
+
+msgid "Show folders"
 msgstr ""
 
 msgid "Show free space in timer view"
@@ -19682,6 +20771,9 @@ msgstr ""
 msgid "Show last picture"
 msgstr ""
 
+msgid "Show links to files and folders. Broken links are omitted when the directory is refreshed."
+msgstr ""
+
 msgid "Show list of bouquets"
 msgstr ""
 
@@ -19707,6 +20799,12 @@ msgstr "نمایش منوی برچسب"
 
 msgid "Show message when recording starts"
 msgstr "نمایش پیام هنگامی که ضبط شروع میشود"
+
+msgid "Show movie format"
+msgstr ""
+
+msgid "Show movie information"
+msgstr ""
 
 msgid "Show movie lengths in movie list"
 msgstr "نمایش طول فیلم در لیست فیلم"
@@ -19769,6 +20867,9 @@ msgstr ""
 #, fuzzy
 msgid "Show persistent InfoBar while paused"
 msgstr "نمایش نوار اطلاعات هنگام تعویض رخداد"
+
+msgid "Show physical folders. Parent navigation, the trashcan, bookmarks, virtual collections and recognized movie structures remain accessible."
+msgstr ""
 
 msgid "Show picon background color"
 msgstr ""
@@ -19900,6 +21001,9 @@ msgstr "انتخاب زیرنویس"
 msgid "Show subtitle selection"
 msgstr ""
 
+msgid "Show symbolic links"
+msgstr ""
+
 msgid "Show system information"
 msgstr ""
 
@@ -19931,7 +21035,13 @@ msgstr ""
 msgid "Show the about screen"
 msgstr ""
 
+msgid "Show the cut copy suffix, such as _001, even when the recording title comes from metadata. This is not the number of chapter markers."
+msgstr ""
+
 msgid "Show the last opkg command's output"
+msgstr ""
+
+msgid "Show the measured length of active recordings in the file information field, updated once a minute in the file view. Database views use cached metadata."
 msgstr ""
 
 msgid "Show the task list"
@@ -19971,6 +21081,9 @@ msgstr ""
 msgid "Show vertical Program Guide"
 msgstr "راهنمای الکترونیکی برنامه"
 
+msgid "Show virtual folders first, or sort them among movies by the current title or recording date order."
+msgstr ""
+
 msgid "Show warning before restart"
 msgstr ""
 
@@ -19999,10 +21112,10 @@ msgstr ""
 msgid "Showiframe"
 msgstr ""
 
-msgid "Shows Plugins Browser. Here you can setup installed Plugin"
+msgid "Shows a QR code to open the online manual on your phone or PC"
 msgstr ""
 
-msgid "Shows a QR code to open the online manual on your phone or PC"
+msgid "Shows a short message on screen when a descrambling key (CW) arrives too late or does not open the channel. The details are always written to the debug log."
 msgstr ""
 
 msgid "Shows available plugins. Here you can download and install them"
@@ -20012,6 +21125,9 @@ msgid "Shows available softcams. Here you can download and install them"
 msgstr ""
 
 msgid "Shows live TV or informations on LCD."
+msgstr ""
+
+msgid "Shows the Plugin Browser. Here you can set up installed plugins."
 msgstr ""
 
 msgid "Shows the icons when new/unseen, else will not show an icon."
@@ -20042,9 +21158,6 @@ msgstr ""
 
 msgid "Sierra Leone"
 msgstr "سیرا لئون"
-
-msgid "Sigma Designs"
-msgstr ""
 
 msgid "Signal Finder"
 msgstr ""
@@ -20079,6 +21192,9 @@ msgid "SimpleUmount"
 msgstr "ساده"
 
 msgid "Simplified Chinese"
+msgstr ""
+
+msgid "Since the previous visit"
 msgstr ""
 
 msgid "Sindhi"
@@ -20199,12 +21315,16 @@ msgstr ""
 msgid "Skip sensibility for '%s' button"
 msgstr ""
 
+msgid "Skip this many seconds after the chosen preview starting point."
+msgstr ""
+
 msgid "Skip time for '%s' button"
 msgstr ""
 
 msgid "Skip time for '%s'/'%s' buttons"
 msgstr ""
 
+#. TRANSLATORS: Both %s are the number key 1 to 9. "%s0%%" becomes 10% to 90% and "%s%%" adds 1% to 9%.
 #, python-format
 msgid "Skip to %s0%% position (Add %s%% on second press)"
 msgstr ""
@@ -20317,10 +21437,12 @@ msgstr ""
 msgid "Slot %s: %s as USB Recovery"
 msgstr ""
 
+#. TRANSLATORS: %s is the slot number and the second %s the slot type such as eMMC or USB.
 #, python-format
 msgid "Slot '%s' %s"
 msgstr ""
 
+#. TRANSLATORS: Slot number, slot type, image name and an optional marker for the current image.
 #, python-format
 msgid "Slot '%s' %s: %s%s"
 msgstr ""
@@ -20341,7 +21463,7 @@ msgid "Slot count"
 msgstr ""
 
 #, python-format
-msgid "Slots have been extended by %d..\n"
+msgid "Slots have been extended by %d.\n"
 msgstr ""
 
 msgid "Slovak"
@@ -20534,9 +21656,6 @@ msgstr ""
 msgid "Sorry feeds are down for maintenance, please try again later."
 msgstr ""
 
-msgid "Sorry it is only possible to record 2 channels at once!"
-msgstr ""
-
 msgid "Sorry no backups found!"
 msgstr ""
 
@@ -20545,6 +21664,9 @@ msgstr ""
 
 #, python-format
 msgid "Sorry, %s has not been installed!"
+msgstr ""
+
+msgid "Sorry, it is only possible to record 2 channels at once!"
 msgstr ""
 
 msgid "Sorry, no backups found!"
@@ -20588,6 +21710,9 @@ msgstr ""
 msgid "Sort by default"
 msgstr ""
 
+msgid "Sort folders with movies"
+msgstr ""
+
 msgid "Sort list by"
 msgstr ""
 
@@ -20598,6 +21723,12 @@ msgid "Sort order for the language list."
 msgstr ""
 
 msgid "Sort playlists"
+msgstr ""
+
+msgid "Sort the whole catalogue before pagination. Long PVR/File temporarily selects another order."
+msgstr ""
+
+msgid "Sort this movie list"
 msgstr ""
 
 #, python-format
@@ -20622,6 +21753,9 @@ msgid "Sound carrier"
 msgstr "حمل کننده صدا"
 
 msgid "Source Packages"
+msgstr ""
+
+msgid "Source and destination are identical."
 msgstr ""
 
 msgid "Source request"
@@ -20772,6 +21906,12 @@ msgstr ""
 msgid "Start an instant recording"
 msgstr ""
 
+msgid "Start at the first early chapter marker"
+msgstr ""
+
+msgid "Start at the resume position, the beginning or the first early chapter marker. Preview does not save playback positions or change watch status."
+msgstr ""
+
 msgid "Start date"
 msgstr ""
 
@@ -20806,6 +21946,9 @@ msgstr "شروع رمز گشایی آفلاین"
 msgid "Start or Stop service"
 msgstr ""
 
+msgid "Start or end multi selection"
+msgstr ""
+
 msgid "Start or stop the selected swap"
 msgstr ""
 
@@ -20838,6 +21981,12 @@ msgid "Start time"
 msgstr "زمان شروع"
 
 msgid "Start time shift"
+msgstr ""
+
+msgid "Start view"
+msgstr ""
+
+msgid "Start watched movies from the beginning"
 msgstr ""
 
 msgid "Start/stop slide show"
@@ -20917,6 +22066,12 @@ msgstr ""
 msgid "Stay in time shift at buffer end (for plugins)"
 msgstr ""
 
+msgid "Stay on the marked movie, move to the next movie, or continue in the last navigation direction."
+msgstr ""
+
+msgid "Stay on the movie"
+msgstr ""
+
 msgid "Step"
 msgstr ""
 
@@ -20961,6 +22116,9 @@ msgstr ""
 #, fuzzy
 msgid "Stop entry"
 msgstr "توقف مورد"
+
+msgid "Stop playback or preview before changing this movie."
+msgstr ""
 
 msgid "Stop playing this movie?"
 msgstr "توقف پخش این فیلم؟"
@@ -21142,6 +22300,9 @@ msgid "Stripes"
 msgstr ""
 
 msgid "Style:"
+msgstr ""
+
+msgid "Subchannel ID"
 msgstr ""
 
 msgid "Subnet mask"
@@ -21355,7 +22516,16 @@ msgstr "مراجعه به لیست فایل ها"
 msgid "Switch config"
 msgstr ""
 
+msgid "Switch movie and file information"
+msgstr ""
+
+msgid "Switch off HDMI sound when listening through an optical receiver."
+msgstr ""
+
 msgid "Switch off the TV to correct input"
+msgstr ""
+
+msgid "Switch the fan on at"
 msgstr ""
 
 msgid "Switch to 720p video"
@@ -21410,6 +22580,9 @@ msgstr ""
 msgid "Switch to the other column"
 msgstr ""
 
+msgid "Switch to the recording channel"
+msgstr ""
+
 msgid "Switch to the right column"
 msgstr ""
 
@@ -21443,9 +22616,6 @@ msgstr ""
 msgid "Synchronize system time using transponder or Internet."
 msgstr ""
 
-msgid "Synchronous"
-msgstr ""
-
 msgid "Syrian Arab Republic"
 msgstr ""
 
@@ -21469,6 +22639,12 @@ msgid "System Plugin Packages"
 msgstr ""
 
 msgid "System Setup"
+msgstr ""
+
+msgid "System date and time"
+msgstr ""
+
+msgid "System date format"
 msgstr ""
 
 msgid "System information"
@@ -21548,9 +22724,15 @@ msgstr ""
 msgid "Tagalog"
 msgstr ""
 
+msgid "Tagline"
+msgstr ""
+
 #
 msgid "Tags"
 msgstr "برچسب ها"
+
+msgid "Tags can only be edited for recordings with a .meta file."
+msgstr ""
 
 #, fuzzy
 msgid "Tahitian"
@@ -21773,7 +22955,7 @@ msgid "The %s %s stores the EPG data every selected number of hours."
 msgstr ""
 
 #, python-format
-msgid "The %s %s will reboot within 1 seconds."
+msgid "The %s %s will reboot within 1 second."
 msgstr ""
 
 #, python-format
@@ -21908,6 +23090,9 @@ msgstr ""
 msgid "The backup can take up to about 15 minutes to complete."
 msgstr ""
 
+msgid "The bookmarked folder is not available."
+msgstr ""
+
 msgid ""
 "The channel may support VPS\n"
 " Do you want to enable VPS?"
@@ -21916,7 +23101,16 @@ msgstr ""
 msgid "The command to wake from Standby will be sent multiple times."
 msgstr ""
 
+msgid "The companion file changed or belongs to a movie again."
+msgstr ""
+
+msgid "The complete movie is at the destination, but some source files could not be removed."
+msgstr ""
+
 msgid "The continuation recording could not be identified safely. Both recordings have been kept and will not be merged."
+msgstr ""
+
+msgid "The control word received does not open this channel"
 msgstr ""
 
 msgid "The current time shift buffer is no longer available."
@@ -21926,12 +23120,22 @@ msgstr ""
 msgid "The custom mount point for '%s' is empty!"
 msgstr ""
 
+msgid "The cut list is damaged; it was left unchanged."
+msgstr ""
+
 msgid ""
 "The default backup selection cannot be changed.\n"
 "Please use the 'additional' and 'excluded' backup selection."
 msgstr ""
 
 msgid "The default settings are wake up time - 5 minutes and timer begin time + 5 minutes. This setting changed the time window before the wake up time. So can be detected a wake up by a timer even at very early starting receivers."
+msgstr ""
+
+#, python-format
+msgid "The destination '%s' already exists. Choose an empty destination or move the picons manually."
+msgstr ""
+
+msgid "The destination changed during the operation."
 msgstr ""
 
 msgid "The detailed information is intended for developers only."
@@ -21948,6 +23152,10 @@ msgid ""
 "The energy timer wants to set the %s %s to %s.\n"
 "\n"
 "Press OK to continue using the %s %s."
+msgstr ""
+
+#, python-format
+msgid "The fan switches on when the SoC or the RAM reaches this temperature and off again %d °C below it."
 msgstr ""
 
 #, python-format
@@ -21990,6 +23198,9 @@ msgstr ""
 msgid "The loopthrough setting is wrong."
 msgstr ""
 
+msgid "The manual maintenance scan offers watched movies only when neither the movie nor its playback position has changed within this many days. Review and select candidates in the context menu before moving them to the trashcan."
+msgstr ""
+
 msgid "The manufacturer STARTUP device cannot be mounted for inspection."
 msgstr ""
 
@@ -22011,13 +23222,68 @@ msgstr ""
 msgid "The mount point '%s' is used by more than one share."
 msgstr ""
 
+msgid "The movie duration is unknown."
+msgstr ""
+
+msgid "The movie file is still being written. Try again later."
+msgstr ""
+
+msgid "The movie folder or companion file changed."
+msgstr ""
+
+msgid "The movie is currently being recorded."
+msgstr ""
+
+msgid "The movie or its playback position changed since the maintenance scan. Scan again."
+msgstr ""
+
+#. TRANSLATORS: %s is a comma separated list of file paths.
+#, python-format
+msgid "The operation failed. Some files remain at the destination: %s"
+msgstr ""
+
+msgid "The original location is unknown. Use Move to select a destination."
+msgstr ""
+
 msgid "The panic channel was not found. Please select it again in Channel Selection Settings."
 msgstr ""
 
-msgid "The picon directory already exists and must be removed. Do you want to proceed?"
+msgid "The picon destination has too few free file entries (inodes). Select a smaller picon package or another storage device."
+msgstr ""
+
+msgid "The picon destination is read-only or does not have enough free space."
+msgstr ""
+
+msgid "The picon destination must be outside the existing picon directory."
+msgstr ""
+
+msgid "The picon package could not be installed. Check the install location, free space and available file entries (inodes) on the image and the destination."
+msgstr ""
+
+#, python-format
+msgid "The picon path '%s' is not a directory."
+msgstr ""
+
+msgid "The picon storage device is read-only or full."
+msgstr ""
+
+msgid "The play queue is empty"
+msgstr ""
+
+#, python-format
+msgid "The playlist '%s' already exists. Do you want to replace it?"
+msgstr ""
+
+msgid "The playlist contains too many movies."
+msgstr ""
+
+msgid "The playlist is too large."
 msgstr ""
 
 msgid "The positioner tuner is currently unavailable. Stop recordings or other services using this tuner and try again."
+msgstr ""
+
+msgid "The preview shows the first 20 filenames."
 msgstr ""
 
 msgid "The previous mount point is already in use."
@@ -22027,7 +23293,16 @@ msgstr ""
 msgid "The process will take approximately %d minutes to complete."
 msgstr ""
 
+msgid "The recording changed while the operation was running."
+msgstr ""
+
 msgid "The recording end time has already passed."
+msgstr ""
+
+msgid "The recording is still running. Switch to its live channel?"
+msgstr ""
+
+msgid "The recording metadata is too large; it was left unchanged."
 msgstr ""
 
 msgid "The requested recording conflicts with other timers. What do you want to do?"
@@ -22049,10 +23324,16 @@ msgstr ""
 msgid "The running Enigma2 version cannot safely save an active time shift buffer."
 msgstr ""
 
+msgid "The running image slot could not be identified. Nothing was flashed."
+msgstr ""
+
 msgid "The running system's file system cannot be checked."
 msgstr ""
 
 msgid "The saved PIN was cleared."
+msgstr ""
+
+msgid "The selected MultiBoot slot is unavailable. Nothing was flashed."
 msgstr ""
 
 msgid ""
@@ -22066,7 +23347,14 @@ msgstr ""
 msgid "The selected device is too small. At least 3 GB is required."
 msgstr ""
 
+#. TRANSLATORS: %(count)d is the number of movies being recorded and %(total)d the number of selected movies.
+msgid "The selected movie is being recorded."
+msgstr ""
+
 msgid "The selected storage device is no longer available."
+msgstr ""
+
+msgid "The selection has changed. Please open the menu again."
 msgstr ""
 
 msgid "The service list is reloaded."
@@ -22121,6 +23409,21 @@ msgstr ""
 msgid "The timer file '%s' is corrupt and could not be loaded."
 msgstr ""
 
+msgid "The trash index is damaged."
+msgstr ""
+
+msgid "The trash index is too large."
+msgstr ""
+
+msgid "The trash index must not be a symbolic link."
+msgstr ""
+
+msgid "The trashcan and the movie must be on the same mounted filesystem. No files were copied."
+msgstr ""
+
+msgid "The trashcan must be a directory on the movie's filesystem."
+msgstr ""
+
 msgid ""
 "The unicable connection setting is wrong.\n"
 "Maybe recursive connection of tuners."
@@ -22156,6 +23459,9 @@ msgid "There are no actions available to process '%s'!"
 msgstr ""
 
 msgid "There are no items currently available for this screen."
+msgstr ""
+
+msgid "There are no movies to play in this list."
 msgstr ""
 
 msgid "There are no repositories defined so commit logs are unavailable!"
@@ -22228,8 +23534,14 @@ msgstr ""
 msgid "This device has multiple mount points. Unmount them before checking the file system."
 msgstr ""
 
+msgid "This directory is locked for movie file changes."
+msgstr ""
+
 #, python-format
 msgid "This field allows you to search an additional symbol rate up to %s."
+msgstr ""
+
+msgid "This folder is locked by a parent folder."
 msgstr ""
 
 msgid "This function is not available as processing of large files may take too long to run on this hardware."
@@ -22262,6 +23574,9 @@ msgid "This menu contains selections to display information about the receiver."
 msgstr ""
 
 msgid "This menu offers options related managing the software on the %s %s."
+msgstr ""
+
+msgid "This movie is currently unavailable. Check its storage device or network mount."
 msgstr ""
 
 msgid "This offset will only be used if the channel does not have its own volume offset."
@@ -22408,13 +23723,13 @@ msgstr ""
 msgid "This option set the level of suppression of mosquito noise (Mosquito Noise is random aliasing as a result of strong compression). Obviously this goes at the cost of picture details."
 msgstr ""
 
-msgid "This option sets  the picture contrast."
-msgstr ""
-
 msgid "This option sets the picture brightness."
 msgstr ""
 
 msgid "This option sets the picture color space."
+msgstr ""
+
+msgid "This option sets the picture contrast."
 msgstr ""
 
 msgid "This option sets the picture flesh tones."
@@ -22435,14 +23750,20 @@ msgstr ""
 msgid "This option sets up the picture sharpness, used when the picture is being upscaled."
 msgstr ""
 
+msgid "This playlist contains unsupported files. Play queues support video and audio files; open DVD images individually."
+msgstr ""
+
+msgid "This provider supplies movie information but no browsable library."
+msgstr ""
+
 msgid "This recording has already ended."
+msgstr ""
+
+msgid "This service is not a local movie file."
 msgstr ""
 
 msgid "This service is protected by a parental control PIN!"
 msgstr "این کانال توسط رمز کنترل والدین حفاظت شده است"
-
-msgid "This sets the prefix for each line in the debug log. The 'Boot time' is the number of seconds since your %s %s was last booted."
-msgstr ""
 
 msgid "This setting allows the tuner configuration to be a duplication of another configured tuner."
 msgstr ""
@@ -22491,6 +23812,9 @@ msgid "Tibetan"
 msgstr ""
 
 msgid "Tigrinya"
+msgstr ""
+
+msgid "Tiles"
 msgstr ""
 
 msgid "Time"
@@ -22700,6 +24024,12 @@ msgstr ""
 msgid "Title"
 msgstr "عنوان"
 
+msgid "Title (A–Z)"
+msgstr ""
+
+msgid "Title (Z–A)"
+msgstr ""
+
 #
 msgid "Title properties"
 msgstr "مشخصات عنوان"
@@ -22801,6 +24131,9 @@ msgstr ""
 msgid "Toggle selections"
 msgstr ""
 
+msgid "Toggle series grouping for this folder"
+msgstr ""
+
 #, fuzzy
 msgid "Toggle service name display"
 msgstr "نام وسیله :"
@@ -22830,6 +24163,18 @@ msgid "Tone mode"
 msgstr "حالت Tone"
 
 msgid "Tonga"
+msgstr ""
+
+msgid "Too many candidates. Scan a smaller movie folder."
+msgstr ""
+
+msgid "Too many entries. Scan a smaller movie folder."
+msgstr ""
+
+msgid "Too many movies. Scan a smaller movie folder."
+msgstr ""
+
+msgid "Too many pending movie database changes. Reconnect the database first."
 msgstr ""
 
 msgid "Top"
@@ -22875,6 +24220,9 @@ msgstr ""
 msgid "Track"
 msgstr "آهنگ"
 
+msgid "Track language"
+msgstr ""
+
 msgid "Traditional"
 msgstr ""
 
@@ -22889,6 +24237,9 @@ msgid "Transcode"
 msgstr "فرستنده"
 
 msgid "Transcoding"
+msgstr ""
+
+msgid "Transfer characteristics"
 msgstr ""
 
 msgid "Translate Subs On This Service"
@@ -22984,9 +24335,6 @@ msgid "Try to find used transponders in cable network.. please wait..."
 msgstr ""
 
 msgid "Try to find used transponders in terrestrial network.. please wait..."
-msgstr ""
-
-msgid "Try to prevent reboots for software errors and maintain of the availability for the receiver."
 msgstr ""
 
 msgid "Try to send repeated commands if not all commands were executed (e.g. TV wake up, but not switched to correct input)."
@@ -23228,7 +24576,7 @@ msgstr ""
 msgid "UP/DOWN buttons also for 'all up/down'"
 msgstr ""
 
-msgid "UP80  (keymap.u80)"
+msgid "UP80 (keymap.u80)"
 msgstr ""
 
 msgid "URL"
@@ -23294,9 +24642,20 @@ msgid "Ukrainian"
 msgstr ""
 
 #, python-format
+msgid "Unable to access '%s'."
+msgstr ""
+
+msgid "Unable to access the script directory."
+msgstr ""
+
+#, python-format
 msgid ""
 "Unable to change swap state for '%s'.\n"
 "%s"
+msgstr ""
+
+#, python-format
+msgid "Unable to change the picon storage location: %s"
 msgstr ""
 
 #, python-format
@@ -23320,8 +24679,15 @@ msgstr ""
 msgid "Unable to load package information!"
 msgstr ""
 
+msgid "Unable to move the movie without overwriting existing files."
+msgstr ""
+
 #, python-format
 msgid "Unable to open tuner (%d)"
+msgstr ""
+
+#, python-format
+msgid "Unable to prepare picon storage: %s"
 msgstr ""
 
 msgid "Unable to prepare the bouquet update. The scan will continue without updating bouquets."
@@ -23375,13 +24741,17 @@ msgstr ""
 msgid "Unable to validate the Unicable position for LNB %d: %s!"
 msgstr ""
 
-msgid "Unable to write the time shift event information."
+msgid "Unassigned / pending recordings"
 msgstr ""
 
 msgid "Unattended upgrade without GUI"
 msgstr ""
 
 msgid "Unavailable"
+msgstr ""
+
+#, python-format
+msgid "Unavailable: %s"
 msgstr ""
 
 #, fuzzy
@@ -23488,7 +24858,17 @@ msgstr ""
 msgid "Unless set to 'disabled' you get a preview of channels inside the EPG list."
 msgstr ""
 
+msgid "Unlimited"
+msgstr ""
+
+#, python-format
+msgid "Unlock the folder '%s'?"
+msgstr ""
+
 msgid "Unmark As Dedicated 3D Service"
+msgstr ""
+
+msgid "Unmark movie"
 msgstr ""
 
 msgid "Unmount"
@@ -23522,6 +24902,9 @@ msgstr "تا خاموشی موقت یا راه اندازی مجدد"
 msgid "Unused %s"
 msgstr ""
 
+msgid "Unwatched"
+msgstr ""
+
 msgid "Unzipping Image"
 msgstr ""
 
@@ -23529,6 +24912,9 @@ msgid "Up"
 msgstr ""
 
 msgid "Up / Active"
+msgstr ""
+
+msgid "Up to 256 folders can be hidden."
 msgstr ""
 
 msgid "Up to 50 Mbps"
@@ -23560,6 +24946,15 @@ msgstr "عمل رایت ناموفق شد"
 msgid "Update finished!"
 msgstr "به روز رسانی پایان یافت"
 
+msgid "Update folder statistics"
+msgstr ""
+
+msgid "Update latest recordings"
+msgstr ""
+
+msgid "Update movie folder snapshot"
+msgstr ""
+
 msgid "Update outdated bouquet entries"
 msgstr ""
 
@@ -23588,6 +24983,12 @@ msgstr ""
 
 msgid "Updating"
 msgstr "در حال به روز رسانی"
+
+msgid "Updating library index..."
+msgstr ""
+
+msgid "Updating movie folder snapshot in Tasks"
+msgstr ""
 
 msgid "Updating package list."
 msgstr ""
@@ -23741,7 +25142,7 @@ msgstr ""
 msgid "Use a DNS cache to locally store recent DNS lookups to improve performance, reduce latency and outgoing traffic."
 msgstr ""
 
-msgid "Use alternate GitHub DNS"
+msgid "Use an absolute filename ending in .m3u or .m3u8."
 msgstr ""
 
 msgid "Use an alternative smaller screen."
@@ -23766,6 +25167,9 @@ msgid "Use best / Controlled by HDMI"
 msgstr ""
 
 msgid "Use circular LNB"
+msgstr ""
+
+msgid "Use configured defaults"
 msgstr ""
 
 msgid "Use defaults"
@@ -23807,7 +25211,13 @@ msgstr ""
 msgid "Use legacy navigation"
 msgstr ""
 
+msgid "Use normal end-of-movie action"
+msgstr ""
+
 msgid "Use official channel numbering"
+msgstr ""
+
+msgid "Use one connection for IPTV playback and recording"
 msgstr ""
 
 msgid "Use only DNSSEC servers"
@@ -23830,6 +25240,12 @@ msgstr ""
 
 msgid "Use power measurement"
 msgstr "استفاده از اندازه گیری توان"
+
+msgid "Use relative dates or the configured system date format, with or without the time."
+msgstr ""
+
+msgid "Use selected sorting"
+msgstr ""
 
 msgid "Use skin default"
 msgstr ""
@@ -23888,7 +25304,22 @@ msgstr ""
 msgid "Use the current selection and exit"
 msgstr ""
 
+msgid "Use the database title when available, the original recording title, or the filename. Title cleanup applies after this choice. Grouped series keep their series title."
+msgstr ""
+
+msgid "Use the existing default playback location. Press OK to select a folder."
+msgstr ""
+
 msgid "Use the extended List"
+msgstr ""
+
+msgid "Use the normal end action, ask, or switch to the recording channel when playback catches up with a local recording that is still running."
+msgstr ""
+
+msgid "Use the selected sort order, keep folders first, or sort folders together with movie files."
+msgstr ""
+
+msgid "Use the title before this separator as the virtual folder name. An empty separator groups identical titles."
 msgstr ""
 
 msgid "Use the wizard to set up basic features"
@@ -23929,7 +25360,7 @@ msgstr ""
 msgid "Used: %s"
 msgstr ""
 
-msgid "User  (keymap.usr)"
+msgid "User (keymap.usr)"
 msgstr ""
 
 msgid "User - Bouquets"
@@ -23996,9 +25427,6 @@ msgstr "ازبکستان"
 
 msgid "VCR Scart Settings"
 msgstr "VCR scart"
-
-msgid "VMC"
-msgstr ""
 
 msgid "VMGM (intro trailer)"
 msgstr "VMGM (intro trailer)"
@@ -24161,6 +25589,7 @@ msgstr ""
 msgid "Video clipping setup"
 msgstr ""
 
+#. TRANSLATORS: Width x height, "i" or "p" for interlaced or progressive and the frame rate.
 #, python-format
 msgid "Video content: %ix%i%s %iHz"
 msgstr ""
@@ -24254,6 +25683,9 @@ msgstr ""
 msgid "View as list"
 msgstr ""
 
+msgid "View for this movie list only"
+msgstr ""
+
 msgid "View mode"
 msgstr ""
 
@@ -24305,6 +25737,15 @@ msgstr ""
 msgid "Virtual Keyboard Text:"
 msgstr ""
 
+msgid "Virtual collections"
+msgstr ""
+
+msgid "Virtual folder — movie files stay in their original locations."
+msgstr ""
+
+msgid "Virtual folders before movies"
+msgstr ""
+
 msgid "Visual impaired commentary"
 msgstr ""
 
@@ -24353,6 +25794,9 @@ msgstr ""
 msgid "Volume/Mute display timer"
 msgstr ""
 
+msgid "Votes"
+msgstr ""
+
 msgid "Vu+ MultiBoot"
 msgstr ""
 
@@ -24383,6 +25827,9 @@ msgstr "WSS روی 4:3"
 msgid "Wait for timesync at startup"
 msgstr ""
 
+msgid "Wait this long after moving the selection before starting a preview."
+msgstr ""
+
 msgid "Waiting"
 msgstr "صبر کردن"
 
@@ -24390,6 +25837,9 @@ msgid "Waiting for IP address..."
 msgstr ""
 
 msgid "Waiting for partition"
+msgstr ""
+
+msgid "Waiting for recording to stop..."
 msgstr ""
 
 msgid "Wake from Shutdown allowed"
@@ -24467,6 +25917,12 @@ msgstr ""
 #, fuzzy
 msgid "Watch movies..."
 msgstr "پخش فیلم های ضبط شده"
+
+msgid "Watched"
+msgstr ""
+
+msgid "Watched from (%)"
+msgstr ""
 
 msgid "Water sport"
 msgstr ""
@@ -24595,13 +26051,28 @@ msgstr ""
 msgid "When 'Enabled', the timer view will show the free space on the target device. This will wake the device from sleep mode."
 msgstr ""
 
+msgid "When disabled, skip recordings already indexed by E2MDB with the same title and descriptions. If the database is unavailable or the match is uncertain, record normally."
+msgstr ""
+
 msgid "When enabled, AIT data will be included in http streams. This allows a client receiver to use HbbTV."
 msgstr ""
 
 msgid "When enabled, EIT data will be included in http streams. This allows a client receiver to show EPG."
 msgstr ""
 
+msgid "When enabled, GStreamer debug log files will be created. GStreamer log files contain detailed information documenting most of the GStreamer actions and functions. These logs can assist the developers to find and fix issues in GStreamer."
+msgstr ""
+
+msgid "When enabled, GStreamer pipeline graph files will be created for software decoded media files. These are '.dot' files that describe the topology of the media playback pipeline, along with the capabilities negotiated in each link."
+msgstr ""
+
+msgid "When enabled, MultiBoot information detected during system boot will be added to the debug log file."
+msgstr ""
+
 msgid "When enabled, SDT and BAT data will be included in http streams."
+msgstr ""
+
+msgid "When enabled, SEC/DiSEqC debug data will be added to the debug log file."
 msgstr ""
 
 msgid "When enabled, a new buffer is started for each event. When disabled, a continuous buffer is kept across different events. File systems such as FAT32 still require physical file parts, which are played as one buffer. Cleanup does not limit the size of an active buffer."
@@ -24626,6 +26097,12 @@ msgid "When enabled, a recording is allowed to interrupt live TV, when there are
 msgstr ""
 
 msgid "When enabled, a warning will be displayed if a command will stop time shift. An option to stop or to continue the time shift will be displayed."
+msgstr ""
+
+msgid "When enabled, action map data will be added to the debug log file."
+msgstr ""
+
+msgid "When enabled, allow Samba logins from old devices or Windows systems that still use NTLMv1. Not recommended: NTLMv1 is insecure and can expose your receiver and network to attackers. Only enable this as a last resort if login fails with the correct password."
 msgstr ""
 
 msgid "When enabled, allow Samba network access without a password."
@@ -24661,6 +26138,12 @@ msgstr ""
 msgid "When enabled, automatically save completed time shift buffers as recordings. This applies to newly started buffers. With event splitting disabled, saving starts when the buffer is stopped. Saved recordings are not removed by the time shift cleanup."
 msgstr ""
 
+msgid "When enabled, available keyboard key map file details will be added to the debug log file."
+msgstr ""
+
+msgid "When enabled, bouquet database information will be added to the debug log file."
+msgstr ""
+
 msgid "When enabled, bypass HDMI EDID checking."
 msgstr ""
 
@@ -24673,7 +26156,13 @@ msgstr ""
 msgid "When enabled, continue to the next bouquet when the last channel of the current bouquet is reached while changing channels."
 msgstr ""
 
+msgid "When enabled, core dump files will be created. Core dumps are helpful for developers in case of a FATAL SIGNAL crash in the C++ code. Core dump files can be large so adjust the log space quota and select an appropriate log file location."
+msgstr ""
+
 msgid "When enabled, deleted recordings are moved to the trashcan, instead of being deleted immediately."
+msgstr ""
+
+msgid "When enabled, detailed DAB+ receiver, packet, MOT and SPI information will be added to the debug log file."
 msgstr ""
 
 msgid "When enabled, do not automatically switch to live TV when playback reaches the end of the time shift buffer. Enable this only for plugins that require continued time shift playback, such as alternative audio plugins."
@@ -24682,10 +26171,31 @@ msgstr ""
 msgid "When enabled, external subtitles will be always turned on for playback movie."
 msgstr ""
 
+msgid "When enabled, extra DVB details will be added to the debug log file."
+msgstr ""
+
+msgid "When enabled, extra DVB scan data will be added to the debug log file."
+msgstr ""
+
+msgid "When enabled, extra DVB time sync data will be added to the debug log file."
+msgstr ""
+
+msgid "When enabled, extra EPG data will be added to the debug log file."
+msgstr ""
+
+msgid "When enabled, extra information will be added to the log file to try and explain the reason why the spinner is being displayed."
+msgstr ""
+
+msgid "When enabled, extra teletext details will be added to the debug log file."
+msgstr ""
+
 msgid "When enabled, graphical DVB subtitles are preferred over teletext subtitles, when both types are available."
 msgstr ""
 
 msgid "When enabled, graphical DVB subtitles will be displayed at their original position."
+msgstr ""
+
+msgid "When enabled, international language and country information detected during system boot will be added to the debug log file."
 msgstr ""
 
 msgid "When enabled, it is possible to leave the movie player with exit."
@@ -24694,10 +26204,16 @@ msgstr ""
 msgid "When enabled, keep the Wi-Fi adapter in low-power scan mode during Standby to allow the receiver to be powered on by a remote network signal (Magic Packet)."
 msgstr ""
 
+msgid "When enabled, log files will be created. Log files contain detailed information documenting most of the system actions and functions. These logs can assist the developers to find and fix issues in the system."
+msgstr ""
+
 msgid "When enabled, map root to nobody (more secure). When disabled, full root access is available."
 msgstr ""
 
 msgid "When enabled, measure power consumption to detect when the rotor stops turning (when supported by the tuner)."
+msgstr ""
+
+msgid "When enabled, network information will be added to the debug log file."
 msgstr ""
 
 msgid "When enabled, network trashcans are probed for cleaning."
@@ -24709,13 +26225,28 @@ msgstr ""
 msgid "When enabled, obtain the IP address, subnet mask, gateway, and DNS settings automatically via DHCP."
 msgstr ""
 
+msgid "When enabled, opkg package manager output data will be added to the debug log file."
+msgstr ""
+
+msgid "When enabled, playback and recording of the same IPTV stream (service type 1) share one connection to the provider. Use this when your provider allows only one connection at a time."
+msgstr ""
+
 msgid "When enabled, pressing '0' will zap you to the selected panic channel and delete your zap-history."
 msgstr ""
 
 msgid "When enabled, reformat subtitles to match the width of the screen."
 msgstr ""
 
+msgid "When enabled, remote control definition and mapping data will be added to the debug log file."
+msgstr ""
+
+msgid "When enabled, screen names and resolution data will be added to the debug log file."
+msgstr ""
+
 msgid "When enabled, seconds will be shown in time displays. The seconds display will be based on your selection but will be influenced by code and space requirements and the skin."
+msgstr ""
+
+msgid "When enabled, seek/time shift debugging data will be added to the debug log file."
 msgstr ""
 
 msgid "When enabled, services without EPG data will be hidden."
@@ -24727,10 +26258,16 @@ msgstr ""
 msgid "When enabled, show status or error messages."
 msgstr ""
 
+msgid "When enabled, show the Log Manager option in the Extensions screen."
+msgstr ""
+
 msgid "When enabled, specify custom DNS settings for this adapter instead of using the global DNS settings."
 msgstr ""
 
 msgid "When enabled, stops time shift from being used if a recording is in progress. This is advisable for USB sticks or other slow media."
+msgstr ""
+
+msgid "When enabled, storage device information detected during system boot and hot plug events will be added to the debug log file."
 msgstr ""
 
 msgid "When enabled, subtitles for the hearing impaired can be used."
@@ -24746,6 +26283,9 @@ msgid "When enabled, teletext pages will be cached, allowing faster access."
 msgstr ""
 
 msgid "When enabled, teletext subtitles will be displayed at their original position."
+msgstr ""
+
+msgid "When enabled, text encoding information will be added to the debug log file."
 msgstr ""
 
 msgid "When enabled, the PiP can be closed by pressing the EXIT button."
@@ -24805,6 +26345,15 @@ msgstr ""
 msgid "When enabled, time shift starts automatically in background after the selected time."
 msgstr ""
 
+msgid "When enabled, timer debugging data will be added to the debug log file."
+msgstr ""
+
+msgid "When enabled, try to prevent restarts for recoverable software errors so as to maintain the availability of the receiver."
+msgstr ""
+
+msgid "When enabled, turn on the software descrambling of CSA-ALT services. Takes effect with the next channel switch."
+msgstr ""
+
 msgid "When enabled, unused time shift buffers are deleted when changing services. When disabled, the buffers are managed as normal. Keeping temporary buffers does not create permanent recordings. Saved recordings are not affected."
 msgstr ""
 
@@ -24812,6 +26361,9 @@ msgid "When enabled, you can customize the OpenWebIf settings for the fallback t
 msgstr ""
 
 msgid "When enabled, your receiver will detect activity on the VCR SCART input."
+msgstr ""
+
+msgid "When movie information is displayed"
 msgstr ""
 
 msgid "When nonzero, a recording will start the nominated period before the starting time indicated in the EPG."
@@ -24835,6 +26387,12 @@ msgstr ""
 msgid "When set to 'Yes' a specific Softcam can be assigned to each encrypted service."
 msgstr ""
 
+msgid "When starting a movie, keep its previous playback position as a chapter marker. Existing chapter markers remain available."
+msgstr ""
+
+msgid "When starting from the beginning, skip the recording lead-in using an early chapter marker. Resume positions and cut boundaries are respected."
+msgstr ""
+
 msgid "When the content has an aspect ratio of 16:9, choose whether to scale/stretch the picture."
 msgstr ""
 
@@ -24851,6 +26409,9 @@ msgid "When the receiver wakes from Standby, announce it as the active source so
 msgstr ""
 
 msgid "When the red box is correctly visible press the GREEN button to save the settings and exit."
+msgstr ""
+
+msgid "When the sum of the log file sizes exceeds the selected quota the oldest log files will be deleted until the quota limit is restored."
 msgstr ""
 
 msgid "When tuned to a service, the system normally scans the transponder for changes and saves them. Enable only if you know what you're doing."
@@ -25223,7 +26784,7 @@ msgstr ""
 msgid "Your current collection will get lost!"
 msgstr "مجموعه فعلی شما گم خواهد شد"
 
-msgid "Your email address is used to login to IceTV services."
+msgid "Your email address is used to log in to IceTV services."
 msgstr ""
 
 msgid "Your existing IceTV password."
@@ -25480,9 +27041,6 @@ msgstr ""
 msgid "by date"
 msgstr ""
 
-msgid "by hmmmdada"
-msgstr ""
-
 msgid "caid:"
 msgstr ""
 
@@ -25531,6 +27089,7 @@ msgstr "غیر فعال شد"
 msgid "eMMC"
 msgstr ""
 
+#. TRANSLATORS: %s is the slot number, the second %s the optional device name.
 #, python-format
 msgid "eMMC slot %s%s"
 msgstr ""
@@ -25636,9 +27195,6 @@ msgstr "ارتفاع"
 msgid "help..."
 msgstr ""
 
-msgid "hops:"
-msgstr ""
-
 msgid "inactive"
 msgstr ""
 
@@ -25676,9 +27232,6 @@ msgstr "پرش به جلو عنوان بعدی"
 
 msgid "jump to chapter by number"
 msgstr ""
-
-msgid "left"
-msgstr "چپ"
 
 msgid "left column"
 msgstr ""
@@ -25820,9 +27373,6 @@ msgstr "معکوس توسط تاریخ"
 msgid "rewind to the previous chapter"
 msgstr "بازگشت به فصل قبلی"
 
-msgid "right"
-msgstr "راست"
-
 msgid "right column"
 msgstr ""
 
@@ -25889,9 +27439,6 @@ msgstr "شروع برش اینجا"
 
 msgid "step size"
 msgstr ""
-
-msgid "stereo"
-msgstr "استریو"
 
 msgid "successful"
 msgstr ""
@@ -26032,6 +27579,49 @@ msgstr "بله نگه داشتن feeds"
 
 msgid "®"
 msgstr ""
+
+#~ msgid "Reset playback position"
+#~ msgstr "بازنشانی مکان پخش"
+
+#~ msgid "Back"
+#~ msgstr "بازگشت"
+
+#, fuzzy
+#~ msgid "Select movie"
+#~ msgstr "انتخاب فیلم"
+
+#, python-format
+#~ msgid "%d minutes"
+#~ msgstr "%d دقیقه"
+
+#, python-format
+#~ msgid "%d sec"
+#~ msgstr "%d ثانیه"
+
+#, fuzzy
+#~ msgid "15 minutes"
+#~ msgstr "دقیقه"
+
+#~ msgid "Go down the list"
+#~ msgstr "برو پایین لیست"
+
+#~ msgid "Go up the list"
+#~ msgstr "برو بالای لیست"
+
+#~ msgid "Network ID"
+#~ msgstr "ID شبکه"
+
+#~ msgid "left"
+#~ msgstr "چپ"
+
+#~ msgid "right"
+#~ msgstr "راست"
+
+#~ msgid "stereo"
+#~ msgstr "استریو"
+
+#~ msgid "Can't move to trashcan!"
+#~ msgstr "نمیتوان به سطل زباله انتقال داد"
 
 #, fuzzy
 #~ msgid "%-H:%M:%S"
@@ -26570,9 +28160,6 @@ msgstr ""
 
 #~ msgid "Are you sure you want to restart your network interfaces?"
 #~ msgstr "آیا مطمئن هستید که میخواهید رابط های شبکه خود را دوباره راه اندازی کنید ؟"
-
-#~ msgid "Back"
-#~ msgstr "بازگشت"
 
 #~ msgid "Configure interface"
 #~ msgstr "رابط مشترک"
@@ -27439,10 +29026,6 @@ msgstr ""
 
 #, fuzzy
 #~ msgid "10 minutes"
-#~ msgstr "دقیقه"
-
-#, fuzzy
-#~ msgid "15 minutes"
 #~ msgstr "دقیقه"
 
 #, fuzzy

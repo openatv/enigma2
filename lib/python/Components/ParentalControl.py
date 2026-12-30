@@ -1,3 +1,4 @@
+from os import fsync, rename
 from time import time
 
 from enigma import eDVBDB, eServiceCenter, eServiceReference, eTimer, getDVBIMinimumAge, iServiceInformation
@@ -8,7 +9,7 @@ from Components.ServiceList import refreshServiceList
 from Screens.InputBox import PinInput
 from Screens.MessageBox import MessageBox
 from Tools.BoundFunction import boundFunction
-from Tools.Directories import SCOPE_CONFIG, fileReadLines, fileWriteLines, resolveFilename
+from Tools.Directories import SCOPE_CONFIG, fileReadLines, resolveFilename
 from Tools.Notifications import AddNotificationParentalControl, AddPopup, RemovePopup
 
 MODULE_NAME = __name__.split(".")[-1]
@@ -17,6 +18,9 @@ TYPE_SERVICE = "SERVICE"
 TYPE_BOUQUETSERVICE = "BOUQUETSERVICE"
 TYPE_BOUQUET = "BOUQUET"
 LIST_BLACKLIST = "blacklist"
+
+FLAG_DONT_SHOW = 2  # Defined in lib/dvb/idvb.h as dxDontshow = 2 and dxIsParentalProtected = 256.
+FLAG_IS_PARENTAL_PROTECTED = 256
 
 config.ParentalControl = ConfigSubsection()
 config.ParentalControl.storeservicepin = ConfigSelection(default="never", choices=[("never", _("Never"))] + [(str(x), ngettext("%d Minute", "%d Minutes", x) % x) for x in [5, 30, 60]] + [("standby", _("Until standby/restart"))])
@@ -30,6 +34,7 @@ config.ParentalControl.servicepin = ConfigSubList()
 config.ParentalControl.servicepin.append(ConfigPIN(default=0))
 config.ParentalControl.age = ConfigSelection(default=18, choices=[(0, _("No age block"))] + [(x, "%d+" % x) for x in range(3, 19)])
 config.ParentalControl.hideBlacklist = ConfigYesNo(default=False)
+config.ParentalControl.serviceFlagsMigrated = ConfigYesNo(default=False)
 config.ParentalControl.config_sections = ConfigSubsection()
 config.ParentalControl.config_sections.main_menu = ConfigYesNo(default=False)
 config.ParentalControl.config_sections.configuration = ConfigYesNo(default=False)
@@ -78,21 +83,30 @@ class ParentalControl:
 	# It takes either a Service-Reference or a Bouquet-Reference and passes either
 	# the service or all services contained in the bouquet to the method given. That
 	# way all other functions do not need to distinguish between service and bouquet.
+	# The services of sub-bouquets and alternatives belong to the bouquet as well.
 	#
 	def serviceMethodWrapper(self, service, method, *args):
 		if "FROM BOUQUET" in service:
 			method(service, TYPE_BOUQUET, *args)
-			servicelist = self.readServicesFromBouquet(service, "C")
-			for ref in servicelist:
-				sRef = str(ref[0])
-				method(sRef, TYPE_BOUQUETSERVICE, *args)
+			visited = {service}  # Bouquets can contain each other.
+			bouquets = [service]
+			while bouquets:
+				for ref in self.readServicesFromBouquet(bouquets.pop(), "C"):
+					sRef = str(ref[0])
+					if sRef in visited:
+						continue
+					method(sRef, TYPE_BOUQUETSERVICE, *args)
+					if "FROM BOUQUET" in sRef:
+						visited.add(sRef)
+						bouquets.append(sRef)
 		else:
 			ref = ServiceReference(service)
 			sRef = str(ref)
 			method(sRef, TYPE_SERVICE, *args)
 
-	def isServicePlayable(self, ref, callback, session=None):
-		self.session = session
+	# For a group (alternatives), groupService is the service that is going to be played. It is checked as well.
+	#
+	def isServicePlayable(self, ref, callback, session=None, groupService=None):  # Without a callback the PIN is not asked.
 		if not config.ParentalControl.servicepinactive.value:
 			return True
 		# Check if configuration has already been read or if the significant values have changed.
@@ -114,8 +128,11 @@ class ParentalControl:
 		if (age and age >= config.ParentalControl.age.value) or service and service in self.blacklist:
 			if self.sessionPinCached:  # Check if the session PIN is cached.
 				return True
+			if callback is None:
+				return False
+			self.session = session
 			self.callback = callback
-			title = "FROM BOUQUET \"userbouquet." in service and _("This bouquet is protected by a parental control PIN!") or _("This service is protected by a parental control PIN!")
+			title = ("FROM BOUQUET \"userbouquet." in service or "FROM BOUQUET \"subbouquet." in service) and _("This bouquet is protected by a parental control PIN!") or _("This service is protected by a parental control PIN!")
 			if session:
 				RemovePopup("Parental control")
 				if self.PinDlg:
@@ -124,18 +141,51 @@ class ParentalControl:
 			else:
 				AddNotificationParentalControl(boundFunction(self.servicePinEntered, ref), PinInput, triesEntry=config.ParentalControl.retries.servicepin, pinList=self.getPinList(), service=ServiceReference(ref).getServiceName(), title=title, windowTitle=_("Parental Control"))
 			return False
+		elif groupService and ref.flags & eServiceReference.isGroup:  # The callback still gets the group.
+			return self.isServicePlayable(groupService, lambda ref, group=ref, **options: callback(ref=group, **options), session)
 		else:
 			return True
 
 	def protectService(self, service):
 		if service not in self.blacklist:
 			self.serviceMethodWrapper(service, self.addServiceToList, self.blacklist)
-			if config.ParentalControl.hideBlacklist.value and not self.sessionPinCached:
-				eDVBDB.getInstance().addFlag(eServiceReference(service), 2)
+			self.hideBlacklist(refresh=False)  # The context menu reloads the current list.
 
 	def unProtectService(self, service):
 		if service in self.blacklist:
+			oldBlacklist = self.blacklist.copy()
 			self.serviceMethodWrapper(service, self.removeServiceFromList, self.blacklist)
+			self.updateBlacklist(release=True)  # The PIN was entered. A service can be in more than one protected bouquet.
+			for oldService, types in oldBlacklist.items():
+				self.unhideService(oldService, types)
+			refreshServiceList()
+
+	def unhideService(self, service, type):  # A service that is no longer protected must not stay hidden by hideBlacklist.
+		if TYPE_BOUQUET not in service and service not in self.blacklist:
+			eDVBDB.getInstance().removeFlag(eServiceReference(service), FLAG_IS_PARENTAL_PROTECTED)
+
+	# Read the services of the protected bouquets again. Services are only released on request,
+	# because the PIN is not needed to delete a protected bouquet or to remove services from it.
+	#
+	def updateBlacklist(self, release=False):
+		blacklist = {} if release else self.blacklist
+		for service, types in list(self.blacklist.items()):
+			if TYPE_SERVICE in types or TYPE_BOUQUET in types:
+				self.serviceMethodWrapper(service, self.addServiceToList, blacklist)
+		self.blacklist = blacklist
+
+	# Services that were added to a protected bouquet are protected at once. Reading large bouquets
+	# takes some time, so nothing is done if the edited bouquet is not protected. As long as the
+	# files are not opened there is nothing to do, the bouquets are read when the list is needed.
+	#
+	def bouquetsEdited(self, bouquet=None):
+		if self.filesOpened and (bouquet is None or self.isBouquetProtected(bouquet)):
+			self.updateBlacklist()
+			self.hideBlacklist(refresh=False)
+
+	def isBouquetProtected(self, bouquet):
+		name = bouquet.toCompareString().split("FROM BOUQUET")[-1]  # In single bouquet mode there is a filter in front of it.
+		return any(service.endswith(name) for service in self.blacklist)
 
 	def getProtectionLevel(self, service):
 		return service not in self.blacklist and -1 or 0
@@ -162,6 +212,7 @@ class ParentalControl:
 		self.resetSessionPin()
 
 	def resetSessionPin(self):  # Reset the session PIN, stop the timer.
+		self.updateBlacklist(release=self.sessionPinCached)  # The bouquets can also be edited by other tools, for example by the web interface.
 		self.sessionPinCached = False
 		self.hideBlacklist()
 
@@ -203,7 +254,17 @@ class ParentalControl:
 				lines.append(str(sService))
 		if lines:
 			lines.append("")
-		fileWriteLines(resolveFilename(SCOPE_CONFIG, sWhichList), "\n".join(lines), source=MODULE_NAME)
+		filename = resolveFilename(SCOPE_CONFIG, sWhichList)
+		try:  # The old list is only replaced after the new one was written completely.
+			with open(f"{filename}.writing", "w", encoding="UTF-8") as fd:
+				fd.write("\n".join(lines))
+				fd.flush()
+				fsync(fd.fileno())
+			rename(f"{filename}.writing", filename)
+		except OSError as err:
+			print(f"[{MODULE_NAME}] Error {err.errno}: Unable to write '{filename}'!  ({err.strerror})")
+			return False
+		return True
 
 	# Replaces openWhiteList and openBlackList. (I don't like
 	# to have two functions with identical code.)
@@ -235,33 +296,90 @@ class ParentalControl:
 	def readServicesFromBouquet(self, sBouquetSelection, formatstring):  # This method gives back a list of services for a given bouquet.
 		serviceHandler = eServiceCenter.getInstance()
 		root = eServiceReference(sBouquetSelection)
+		path = root.getPath()
+		bouquetStart = path.find("FROM BOUQUET")
+		if bouquetStart >= 0:  # A bouquet query skips hidden services unless a filter rejects them, and "bouquet" never matches, so all members are returned. This also replaces a service type filter.
+			root.setPath(f"(bouquet == all) {path[bouquetStart:]}")
 		serviceList = serviceHandler.list(root)
 		if serviceList is not None:
 			return serviceList.getContent("CN", True)  # (ServiceCompareString, Name)
+		return []
+
+	# Read the services of the protected bouquets again after a bouquet was moved. Only movedServices can lose their
+	# inherited protection. Other services can still be protected although no protected bouquet contains them any more,
+	# because the PIN is not needed to remove a service from a bouquet. This does not use the blacklist file, so the
+	# protection can't get lost if the file can't be written or read.
+	#
+	def rebuildBlacklist(self, movedServices):
+		movedServices = [x for x in movedServices if TYPE_BOUQUETSERVICE in self.blacklist.get(x, [])]
+		for service in movedServices:
+			self.removeServiceFromList(service, TYPE_BOUQUETSERVICE, self.blacklist)
+		for bouquet in [ref for ref, types in self.blacklist.items() if TYPE_BOUQUET in types]:
+			self.serviceMethodWrapper(bouquet, self.addServiceToList, self.blacklist)
+		for service in movedServices:
+			self.unhideService(service, TYPE_BOUQUETSERVICE)
+		self.hideBlacklist()
 
 	def save(self):
-		if self.filesOpened:
-			self.saveListToFile(LIST_BLACKLIST, self.blacklist)
+		return self.saveListToFile(LIST_BLACKLIST, self.blacklist) if self.filesOpened else True
 
 	def open(self):
+		oldBlacklist = self.blacklist if self.filesOpened else {}
 		self.blacklist = self.openListFromFile(LIST_BLACKLIST)
+		if not self.filesOpened and not config.ParentalControl.serviceFlagsMigrated.value:
+			self.migrateServiceFlags()
+		for service, types in oldBlacklist.items():
+			self.unhideService(service, types)
 		self.hideBlacklist()
+		if oldBlacklist and not self.blacklist:  # Without protected services hideBlacklist does not refresh the service list.
+			refreshServiceList()
 		if not self.filesOpened:  # Reset PIN cache on standby. Use StandbyCounter-Config-Callback.
 			config.misc.standbyCounter.addNotifier(self.standbyCounterCallback, initial_call=False)
 			self.filesOpened = True
 			refreshServiceList()
 
-	def hideBlacklist(self):
+	# Older versions used FLAG_DONT_SHOW to hide the protected services and the direct members of the protected
+	# bouquets. It is saved in the lamedb, so these services would stay hidden when the PIN was entered. This is
+	# only done once, and only with the settings that hide the services at startup. With other settings the older
+	# versions removed the flag again, so it belongs to a service that was hidden for another reason.
+	#
+	def migrateServiceFlags(self):
+		settings = config.ParentalControl
+		if settings.servicepinactive.value and settings.storeservicepin.value != "never" and settings.hideBlacklist.value:
+			services = set()
+			for service, types in self.blacklist.items():
+				if TYPE_SERVICE in types:
+					services.add(service)
+				elif TYPE_BOUQUET in types:
+					services.update(ref[0] for ref in self.readServicesFromBouquet(service, "C"))
+			database = eDVBDB.getInstance()
+			hidden = [ref for ref in map(eServiceReference, services) if database.getFlag(ref) & FLAG_DONT_SHOW]
+			for service in hidden:
+				database.removeFlag(service, FLAG_DONT_SHOW)
+			if hidden and database.flush() != 0:
+				for service in hidden:
+					database.addFlag(service, FLAG_DONT_SHOW)
+				print(f"[{MODULE_NAME}] Unable to save the migrated service flags. This is tried again at the next start.")
+				return
+		settings.serviceFlagsMigrated.value = True
+		settings.serviceFlagsMigrated.save()
+
+	# FLAG_IS_PARENTAL_PROTECTED is not saved in the lamedb, so a service that is no longer protected can not
+	# stay hidden after a restart. FLAG_DONT_SHOW is not changed, it belongs to services that are hidden for
+	# another reason.
+	#
+	def hideBlacklist(self, refresh=True):
 		if self.blacklist:
 			if config.ParentalControl.servicepinactive.value and config.ParentalControl.storeservicepin.value != "never" and config.ParentalControl.hideBlacklist.value and not self.sessionPinCached:
 				for ref in self.blacklist:
 					if TYPE_BOUQUET not in ref:
-						eDVBDB.getInstance().addFlag(eServiceReference(ref), 2)
+						eDVBDB.getInstance().addFlag(eServiceReference(ref), FLAG_IS_PARENTAL_PROTECTED)
 			else:
 				for ref in self.blacklist:
 					if TYPE_BOUQUET not in ref:
-						eDVBDB.getInstance().removeFlag(eServiceReference(ref), 2)
-			refreshServiceList()
+						eDVBDB.getInstance().removeFlag(eServiceReference(ref), FLAG_IS_PARENTAL_PROTECTED)
+			if refresh:
+				refreshServiceList()
 
 
 parentalControl = ParentalControl()

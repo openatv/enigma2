@@ -57,7 +57,8 @@ public:
 		isMarker=64,			// Marker
 		isGroup=128,			// is a group of services
 		isNumberedMarker=256, //use together with isMarker, to force the marker to be numbered
-		isInvisible=512 // use to make services or markers in a list invisable
+		isInvisible=512, // use to make services or markers in a list invisable
+		isIdleFileLink=1024 // File listing only. Reading metadata would trigger an automount.
 	};
 	int flags; // flags will NOT be compared.
 
@@ -447,7 +448,9 @@ public:
 		sDABSampleRate = sUser + 13, /* source audio sample rate in Hz, after SBR */
 		sDABSubChId = sUser + 14,
 		sDABCuStart = sUser + 15, /* first capacity unit of the selected audio subchannel */
-		sDABCuSize = sUser + 16 /* number of capacity units of the selected audio subchannel */
+		sDABCuSize = sUser + 16, /* number of capacity units of the selected audio subchannel */
+		sDABServiceLabel = sUser + 17, /* current broadcast label, independent of the bouquet name */
+		sDABServiceCount = sUser + 18 /* services in the current ensemble */
 	};
 	enum {
 		resNA = -1,

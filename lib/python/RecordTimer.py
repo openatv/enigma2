@@ -470,6 +470,7 @@ class RecordTimer(Timer):
 					timer.begin, timer.end = timer.autoAdjustBegin, timer.autoAdjustEnd
 					timer.autoAdjustBegin = timer.autoAdjustEnd = None
 				timer.processRepeated(findNextEvent=bool(timer.failed or adjusted or skippedDuplicate))
+				self.cleanupLog(timer, config.recording.keep_timers.value)  # Remove old log entries as set in config.
 				if adjusted:
 					timer.eventBegin = timer.begin + timer.marginBefore
 					timer.eventEnd = timer.end - timer.marginAfter

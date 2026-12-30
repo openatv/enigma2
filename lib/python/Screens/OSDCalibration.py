@@ -154,7 +154,7 @@ class OSDCalibration(Setup):
 		Setup.__init__(self, session, "OSDCalibration")
 		self.skinName = ["OSDCalibration"]  # Don't use the standard Setup screen.
 		text = []
-		text.append(_("Before changing these settings try to disable any overscan settings on th TV / display screen. To calibrate the On-Screen-Display (OSD) adjust the position and size values until the red box is *just* visible and touches the edges of the screen."))
+		text.append(_("Before changing these settings try to disable any overscan settings on the TV / display screen. To calibrate the On-Screen-Display (OSD) adjust the position and size values until the red box is *just* visible and touches the edges of the screen."))
 		text.append(_("When the red box is correctly visible press the GREEN button to save the settings and exit."))
 		self["text"] = Label("\n".join(text))
 		self.screenWidthScale = getDesktop(0).size().width() / 720.0

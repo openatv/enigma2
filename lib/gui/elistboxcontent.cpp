@@ -1224,8 +1224,9 @@ void eListboxPythonConfigContent::paint(gPainter &painter, eWindowStyle &style, 
 						int flags = value_alignment_left ? gPainter::RT_HALIGN_LEFT : gPainter::RT_HALIGN_RIGHT;
 						int markedpos = -1;
 						int cursor = cursorGet();
-						if (m_text_offset.find(cursor) == m_text_offset.end())
-							m_text_offset[cursor] = 0;
+						std::shared_ptr<int> &textOffset = m_text_offset[cursor];
+						if (!textOffset)
+							textOffset = std::make_shared<int>(0);
 
 						if (!strcmp(atype, "mtext"))
 						{
@@ -1255,7 +1256,7 @@ void eListboxPythonConfigContent::paint(gPainter &painter, eWindowStyle &style, 
 						   Label is already clipped to labelMaxWidth so there is no overlap. */
 						eRect valueRect(ePoint(offset.x() + leftOffset, offset.y()),
 						                eSize(m_itemsize.width() - 2 * leftOffset, m_itemsize.height()));
-						painter.renderText(valueRect, text, alphablendflag | flags | gPainter::RT_VALIGN_CENTER, border_color, border_size, markedpos, &m_text_offset[cursor]);
+						painter.renderText(valueRect, text, alphablendflag | flags | gPainter::RT_VALIGN_CENTER, border_color, border_size, markedpos, textOffset);
 						/* pvalue is borrowed */
 					}
 					else if (!strcmp(atype, "slider"))
@@ -1599,29 +1600,34 @@ static void clearRegion(gPainter &painter, eWindowStyle &style, eListboxStyle *l
 	}
 }
 
+// A template can refer to an optional field missing from a shorter row.
+// Check the index first so the next Python callback doesn't inherit an IndexError.
+static ePyObject lookupTemplateData(ePyObject data, int64_t index)
+{
+	if (!data || !PyTuple_Check(data) || index < 0 || index >= PyTuple_Size(data))
+		return ePyObject();
+	return PyTuple_GetItem(data, static_cast<Py_ssize_t>(index));
+}
+
+static ePyObject resolveTemplateValue(ePyObject value, ePyObject data)
+{
+	if (!data || !value || !PyLong_Check(value))
+		return value;
+
+	int overflow = 0;
+	long index = PyLong_AsLongAndOverflow(value, &overflow);
+	return overflow ? ePyObject() : lookupTemplateData(data, index);
+}
+
 static ePyObject lookupColor(ePyObject color, ePyObject data)
 {
-	if (color == Py_None)
-		return ePyObject();
-
-	if ((!color) && (!data))
-		return color;
-
-	unsigned int icolor = PyLong_AsUnsignedLongMask(color);
-
-	/* check if we have the "magic" template color */
-	if (data && (icolor & 0xFF000000) == 0xFF000000)
+	if (data && color && PyLong_Check(color))
 	{
-		int index = icolor & 0xFFFFFF;
-		if (PyTuple_GetItem(data, index) == Py_None)
-			return ePyObject();
-		return PyTuple_GetItem(data, index);
+		unsigned int icolor = PyLong_AsUnsignedLongMask(color);
+		if ((icolor & 0xFF000000) == 0xFF000000)
+			color = lookupTemplateData(data, icolor & 0xFFFFFF);
 	}
-
-	if (color == Py_None)
-		return ePyObject();
-
-	return color;
+	return color == Py_None ? ePyObject() : color;
 }
 
 int eListboxPythonMultiContent::getMaxItemTextWidth()
@@ -1704,10 +1710,11 @@ int eListboxPythonMultiContent::getMaxItemTextWidth()
 				{
 					case TYPE_TEXT: // text
 					{
+						if (size < 8)
+							continue;
 						ePyObject px = PyTuple_GET_ITEM(item, 1), pfnt = PyTuple_GET_ITEM(item, 5), pstring = PyTuple_GET_ITEM(item, 7);
 
-						if (PyLong_Check(pstring) && data) /* if the string is in fact a number, it refers to the 'data' list. */
-							pstring = PyTuple_GetItem(data, PyLong_AsLong(pstring));
+						pstring = resolveTemplateValue(pstring, data);
 
 						if (pfnt) {
 							int fnt_i = PyLong_AsLong(pfnt);
@@ -1715,7 +1722,7 @@ int eListboxPythonMultiContent::getMaxItemTextWidth()
 						}
 
 						/* don't do anything if we have 'None' as string */
-						if (pstring == Py_None)
+						if (!pstring || pstring == Py_None)
 							continue;
 
 						eListboxPythonText displayText(pstring);
@@ -2100,6 +2107,8 @@ void eListboxPythonMultiContent::paint(gPainter &painter, eWindowStyle &style, c
 				/*
 					(0, x, y, width, height, fnt, flags, "bla" [, color, colorSelected, backColor, backColorSelected, borderWidth, borderColor] )
 				*/
+				if (size < 8)
+					continue;
 				ePyObject px = PyTuple_GET_ITEM(item, 1),
 						  py = PyTuple_GET_ITEM(item, 2),
 						  pwidth = PyTuple_GET_ITEM(item, 3),
@@ -2108,12 +2117,6 @@ void eListboxPythonMultiContent::paint(gPainter &painter, eWindowStyle &style, c
 						  pflags = PyTuple_GET_ITEM(item, 6),
 						  pstring = PyTuple_GET_ITEM(item, 7),
 						  pforeColor, pforeColorSelected, pbackColor, pbackColorSelected, pborderWidth, pborderColor, pTextBorderWidth, pTextBorderColor;
-
-				if (!(px && py && pwidth && pheight && pfnt && pflags && pstring))
-				{
-					eDebug("[eListboxPythonMultiContent] tuple too small (must be (TYPE_TEXT, x, y, width, height, font, flags, string [, color, colorSelected, backColor, backColorSelected, borderWidth, borderColor])");
-					goto error_out;
-				}
 
 				if (size > 8)
 					pforeColor = lookupColor(PyTuple_GET_ITEM(item, 8), data);
@@ -2173,8 +2176,7 @@ void eListboxPythonMultiContent::paint(gPainter &painter, eWindowStyle &style, c
 					paddingBottom = PyFloat_Check(pPadding) ? (int)PyFloat_AsDouble(pPadding) : PyLong_AsLong(pPadding);
 				}
 
-				if (PyLong_Check(pstring) && data) /* if the string is in fact a number, it refers to the 'data' list. */
-					pstring = PyTuple_GetItem(data, PyLong_AsLong(pstring));
+				pstring = resolveTemplateValue(pstring, data);
 
 				/* don't do anything if we have 'None' as string */
 				if (!pstring || pstring == Py_None)
@@ -2384,6 +2386,8 @@ void eListboxPythonMultiContent::paint(gPainter &painter, eWindowStyle &style, c
 				/*
 					(1, x, y, width, height, filled_percent [, borderWidth, foreColor, foreColorSelected, backColor, backColorSelected] )
 				*/
+				if (size < (type == TYPE_PROGRESS_PIXMAP ? 7 : 6))
+					continue;
 				ePyObject px = PyTuple_GET_ITEM(item, 1),
 						  py = PyTuple_GET_ITEM(item, 2),
 						  pwidth = PyTuple_GET_ITEM(item, 3),
@@ -2393,24 +2397,11 @@ void eListboxPythonMultiContent::paint(gPainter &painter, eWindowStyle &style, c
 						  pstartColor, pmidColor, pendColor, pstartColorSelected, pmidColorSelected, pendColorSelected, pborderColor, pborderColorSelected;
 
 				int idx = 6;
-				if (type == TYPE_PROGRESS)
+				if (type == TYPE_PROGRESS_PIXMAP)
 				{
-					if (!(px && py && pwidth && pheight && pfilled_perc))
-					{
-						eDebug("[eListboxPythonMultiContent] tuple too small (must be (TYPE_PROGRESS, x, y, width, height, filled percent [, borderWidth, color, colorSelected, backColor, backColorSelected, borderColor, borderColorSelected]))");
-						goto error_out;
-					}
-				}
-				else
-				{
-					ppixmap = PyTuple_GET_ITEM(item, idx++);
+					ppixmap = resolveTemplateValue(PyTuple_GET_ITEM(item, idx++), data);
 					if (!ppixmap || ppixmap == Py_None)
 						continue;
-					if (!(px && py && pwidth && pheight && pfilled_perc, ppixmap))
-					{
-						eDebug("[eListboxPythonMultiContent] tuple too small (must be (TYPE_PROGRESS_PIXMAP, x, y, width, height, filled percent, pixmap, [,borderWidth, color, colorSelected, backColor, backColorSelected, borderColor, borderColorSelected]))");
-						goto error_out;
-					}
 				}
 
 				if (size > idx)
@@ -2496,8 +2487,17 @@ void eListboxPythonMultiContent::paint(gPainter &painter, eWindowStyle &style, c
 				int height = PyFloat_Check(pheight) ? (int)PyFloat_AsDouble(pheight) : PyLong_AsLong(pheight);
 				int filled = PyFloat_Check(pfilled_perc) ? (int)PyFloat_AsDouble(pfilled_perc) : PyLong_AsLong(pfilled_perc);
 
-				if ((filled < 0) && data) /* if the string is in a negative number, it refers to the 'data' list. */
-					filled = PyLong_AsLong(PyTuple_GetItem(data, -filled));
+				if (filled < 0 && data)
+				{
+					ePyObject percent = lookupTemplateData(data, -static_cast<int64_t>(filled));
+					if (!percent || !PyLong_Check(percent))
+						continue;
+					int overflow = 0;
+					long value = PyLong_AsLongAndOverflow(percent, &overflow);
+					if (overflow || value < 0 || value > 100)
+						continue;
+					filled = static_cast<int>(value);
+				}
 
 				/* don't do anything if percent out of range */
 				if ((filled < 0) || (filled > 100))
@@ -2625,9 +2625,6 @@ void eListboxPythonMultiContent::paint(gPainter &painter, eWindowStyle &style, c
 				if (ppixmap)
 				{
 					ePtr<gPixmap> pixmap;
-					if (PyLong_Check(ppixmap) && data) /* if the pixmap is in fact a number, it refers to the data list */
-						ppixmap = PyTuple_GetItem(data, PyLong_AsLong(ppixmap));
-
 					if (SwigFromPython(pixmap, ppixmap))
 					{
 						eDebug("[eListboxPythonMultiContent] progressbar get pixmap failed");
@@ -2815,7 +2812,8 @@ void eListboxPythonMultiContent::paint(gPainter &painter, eWindowStyle &style, c
 				/*
 					(2, x, y, width, height, pixmap [, backColor, backColorSelected, flags] )
 				*/
-
+				if (size < 6)
+					continue;
 				ePyObject px = PyTuple_GET_ITEM(item, 1),
 						  py = PyTuple_GET_ITEM(item, 2),
 						  pwidth = PyTuple_GET_ITEM(item, 3),
@@ -2823,14 +2821,7 @@ void eListboxPythonMultiContent::paint(gPainter &painter, eWindowStyle &style, c
 						  ppixmap = PyTuple_GET_ITEM(item, 5),
 						  pbackColor, pbackColorSelected;
 
-				if (!(px && py && pwidth && pheight && ppixmap))
-				{
-					eDebug("[eListboxPythonMultiContent] tuple too small (must be (TYPE_PIXMAP, x, y, width, height, pixmap [, backColor, backColorSelected, flags] ))");
-					goto error_out;
-				}
-
-				if (PyLong_Check(ppixmap) && data) /* if the pixmap is in fact a number, it refers to the 'data' list. */
-					ppixmap = PyTuple_GetItem(data, PyLong_AsLong(ppixmap));
+				ppixmap = resolveTemplateValue(ppixmap, data);
 
 				/* don't do anything if we have 'None' as pixmap */
 				if (!ppixmap || ppixmap == Py_None)

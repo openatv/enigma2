@@ -69,7 +69,7 @@ class PluginComponent:
 					except Exception as err:
 						if pluginName != "WebInterface":  # Ignore old WebInterface plugin
 							print("[PluginComponent] Error: Plugin '%s/%s' failed to load!  (%s)" % (pluginDirectory, pluginName, str(err)))
-							for filename in ("plugin.py", "plugin.pyc"):  # Suppress errors due to missing plugin.py* files (badly removed plugin).
+							for filename in ("plugin.py", "plugin.pyc", "plugin.so"):  # Only clean up directories without a plugin entry point.
 								if exists(join(path, filename)):
 									warning = (join(pluginDirectory, pluginName), str(err))
 									if warning not in self.pluginWarnings:

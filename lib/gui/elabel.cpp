@@ -52,7 +52,7 @@ int eLabel::event(int event, void* data, void* data2) {
 				int visibleH = size().height() - m_padding.y() - m_padding.height();
 				eSize s = eSize(visibleW, visibleH);
 				eRect rec = eRect(ePoint(m_padding.x(), m_padding.y()), s);
-				painter.blit(m_textPixmap, eRect(ePoint(-srcX + m_padding.x(), -srcY + m_padding.y()), s), rec, 0);
+				painter.blit(m_textPixmap, eRect(ePoint(-srcX + m_padding.x(), -srcY + m_padding.y()), s), rec, isTransparent() ? gPainter::BT_ALPHABLEND : 0);
 
 				m_paint_pixmap = false;
 				// skip the normal renderText logic for scrolling
@@ -136,7 +136,7 @@ int eLabel::event(int event, void* data, void* data2) {
 				painter.resetClip(clipRect);
 			}
 
-			painter.renderText(shadowposition, m_text, flags, m_text_border_color, m_text_border_width, m_pos, &m_text_offset, m_tab_width);
+			painter.renderText(shadowposition, m_text, flags, m_text_border_color, m_text_border_width, m_pos, m_text_offset, m_tab_width);
 
 			// draw main text (foreground or shadowed)
 			if (m_have_shadow_color) {
@@ -146,7 +146,7 @@ int eLabel::event(int event, void* data, void* data2) {
 					painter.setForegroundColor(m_foreground_color);
 
 				painter.setBackgroundColor(m_shadow_color);
-				painter.renderText(position, m_text, flags, gRGB(), 0, m_pos, &m_text_shaddowoffset, m_tab_width);
+				painter.renderText(position, m_text, flags, gRGB(), 0, m_pos, m_text_shaddowoffset, m_tab_width);
 			}
 
 			return 0;
@@ -158,7 +158,10 @@ int eLabel::event(int event, void* data, void* data2) {
 			invalidate();
 			return 0;
 		case evtParentVisibilityChanged:
-			if (!isVisible()) {
+			if (isVisible() && m_scroll_config.direction != eScrollConfig::scrollNone) {
+				updateTextSize();
+				invalidate();
+			} else if (!isVisible()) {
 				stopScroll();
 			}
 			return 0;
@@ -271,7 +274,10 @@ void eLabel::createScrollPixmap() {
 	p.setFont(m_font);
 	p.resetClip(eRect(ePoint(0, 0), s));
 
-	if (m_have_background_color)
+	// Transparent labels must preserve the parent's background when the cache is blitted.
+	if (isTransparent())
+		p.setBackgroundColor(gRGB(0, 0, 0, 255));
+	else if (m_have_background_color)
 		p.setBackgroundColor(m_background_color);
 
 	p.clear();
@@ -290,7 +296,7 @@ void eLabel::createScrollPixmap() {
 
 	auto shadowposition = eRect(position.x() - m_shadow_offset.x(), position.y() - m_shadow_offset.y(), position.width() - m_shadow_offset.x(), position.height() - m_shadow_offset.y());
 
-	p.renderText(shadowposition, m_text, flags, m_text_border_color, m_text_border_width, m_pos, &m_text_offset, m_tab_width);
+	p.renderText(shadowposition, m_text, flags, m_text_border_color, m_text_border_width, m_pos, m_text_offset, m_tab_width);
 
 	if (m_have_shadow_color) {
 		if (!m_have_foreground_color)
@@ -299,7 +305,7 @@ void eLabel::createScrollPixmap() {
 			p.setForegroundColor(m_foreground_color);
 
 		p.setBackgroundColor(m_shadow_color);
-		p.renderText(position, m_text, flags, gRGB(), 0, m_pos, &m_text_shaddowoffset, m_tab_width);
+		p.renderText(position, m_text, flags, gRGB(), 0, m_pos, m_text_shaddowoffset, m_tab_width);
 	}
 
 	if (m_scroll_config.mode == eScrollConfig::scrollModeRoll) {
@@ -315,7 +321,7 @@ void eLabel::createScrollPixmap() {
 
 		auto shadowposition = eRect(position.x() - m_shadow_offset.x(), position.y() - m_shadow_offset.y(), position.width() - m_shadow_offset.x(), position.height() - m_shadow_offset.y());
 
-		p.renderText(shadowposition, m_text, flags, m_text_border_color, m_text_border_width, m_pos, &m_text_offset, m_tab_width);
+		p.renderText(shadowposition, m_text, flags, m_text_border_color, m_text_border_width, m_pos, m_text_offset, m_tab_width);
 
 		if (m_have_shadow_color) {
 			if (!m_have_foreground_color)
@@ -324,7 +330,7 @@ void eLabel::createScrollPixmap() {
 				p.setForegroundColor(m_foreground_color);
 
 			p.setBackgroundColor(m_shadow_color);
-			p.renderText(position, m_text, flags, gRGB(), 0, m_pos, &m_text_shaddowoffset, m_tab_width);
+			p.renderText(position, m_text, flags, gRGB(), 0, m_pos, m_text_shaddowoffset, m_tab_width);
 		}
 	}
 
@@ -542,6 +548,8 @@ void eLabel::updateScrollPosition() {
 				m_scroll_started = false;
 				scrollTimer->stop();
 				scrollTimer->start(bounceDelay);
+				m_paint_pixmap = m_scroll_config.cached && m_textPixmap;
+				invalidate();
 				return;
 			}
 		} else {
@@ -553,6 +561,8 @@ void eLabel::updateScrollPosition() {
 				scrollTimer->start(m_scroll_config.endDelay);
 				if (m_scroll_config.repeat != -1)
 					m_repeat_count++;
+				m_paint_pixmap = m_scroll_config.cached && m_textPixmap;
+				invalidate();
 				return;
 			}
 
@@ -569,6 +579,8 @@ void eLabel::updateScrollPosition() {
 					m_scroll_pos = max_scroll;
 
 				m_scroll_started = false;
+				m_end_delay_active = false;
+				m_paint_pixmap = m_scroll_config.cached && m_textPixmap;
 				scrollTimer->stop();
 				scrollTimer->start(m_scroll_config.startDelay);
 				invalidate();

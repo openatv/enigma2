@@ -44,6 +44,8 @@ public:
 	/* get (approximate) offset corresponding to PTS */
 	int getOffset(off_t &offset, pts_t &pts, int marg=0);
 	int getNextAccessPoint(pts_t &ts, const pts_t &start, int direction);
+	/* getNextAccessPoint() from the .sc data, for files without .ap (time shift, running recording) */
+	int getNextAccessPointFromStructure(pts_t &ts, off_t &offset, const pts_t &start, int direction);
 		/* this fixes up PTS to end up in a [0..len) range.
 		   discontinuities etc. are handled here.
 		  input:

@@ -7,10 +7,10 @@ msgid ""
 msgstr ""
 "Project-Id-Version: OpenATV Enigma2\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-03 13:20+0100\n"
+"POT-Creation-Date: 2026-12-30 14:56+0000\n"
 "PO-Revision-Date: 2026-08-16 18:17+0000\n"
 "Last-Translator: \n"
-"Language-Team: \n"
+"Language-Team: Vietnamese <https://hosted.weblate.org/projects/openatv/enigma2-7-0-po/vi/>\n"
 "Language: vi\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -100,6 +100,16 @@ msgstr "!! Nâng cấp bộ nạp khởi động !!"
 msgid "# = Reboot required if this item is changed."
 msgstr ""
 
+#, python-format
+msgid "%(count)d of %(total)d selected movies is being recorded."
+msgid_plural "%(count)d of %(total)d selected movies are being recorded."
+msgstr[0] ""
+
+#. TRANSLATORS: Virtual folder title, %(title)s is the folder name and %(count)d the number of movies.
+#, python-format
+msgid "%(title)s (%(count)d)"
+msgstr ""
+
 msgid "%-H:%M"
 msgstr "%H:%M"
 
@@ -120,14 +130,17 @@ msgid "%.2f Second"
 msgid_plural "%.2f Seconds"
 msgstr[0] ""
 
+#. TRANSLATORS: Short date, the numbers are day and month.
 #, python-format
 msgid "%02d.%02d."
 msgstr "%02d.%02d."
 
+#. TRANSLATORS: Date, the numbers are day, month and year.
 #, python-format
 msgid "%02d.%02d.%d"
 msgstr "%02d.%02d.%d"
 
+#. TRANSLATORS: Time, the numbers are hours and minutes.
 #, python-format
 msgid "%02d:%02d"
 msgstr "%02d:%02d"
@@ -153,12 +166,14 @@ msgstr "%A %d %B"
 msgid "%H:%M"
 msgstr "%H:%M"
 
+#. TRANSLATORS: This is a strftime date format, translate it to the local date order.
 msgid "%Y-%m-%d"
 msgstr "%Y-%m-%d"
 
 msgid "%a"
 msgstr "%a"
 
+#. TRANSLATORS: This is a strftime format: short weekday and day of the month.
 msgid "%a %d"
 msgstr "%a %d"
 
@@ -168,6 +183,7 @@ msgstr "%a %d %B"
 msgid "%a %d %b"
 msgstr "%a %d %b"
 
+#. TRANSLATORS: Margin before, event duration and margin after the event in minutes.
 #, python-format
 msgid "%d + %d + %d Minute"
 msgid_plural "%d + %d + %d Minutes"
@@ -292,9 +308,25 @@ msgstr "%d kB"
 msgid "%d min"
 msgstr "%d phút"
 
+#. TRANSLATORS: %d is the number of minutes recorded so far of a running recording.
 #, python-format
-msgid "%d minutes"
-msgstr "%d phút"
+msgid "%d min recorded"
+msgstr ""
+
+#, python-format
+msgid "%d missing file was skipped."
+msgid_plural "%d missing files were skipped."
+msgstr[0] ""
+
+#, python-format
+msgid "%d movie"
+msgid_plural "%d movies"
+msgstr[0] ""
+
+#, python-format
+msgid "%d movie selected"
+msgid_plural "%d movies selected"
+msgstr[0] ""
 
 #, python-format
 msgid "%d ms"
@@ -304,6 +336,11 @@ msgstr "%d ms"
 msgid "%d network found."
 msgid_plural "%d networks found."
 msgstr[0] ""
+
+#. TRANSLATORS: %d is the number of new recordings in the folder, shown in the folder row.
+#, python-format
+msgid "%d new"
+msgstr ""
 
 #, python-format
 msgid "%d obsolete manufacturer STARTUP files will be replaced or removed."
@@ -402,10 +439,6 @@ msgid "%d radio bouquets created"
 msgstr ""
 
 #, python-format
-msgid "%d sec"
-msgstr "%d giây"
-
-#, python-format
 msgid "%d service found."
 msgid_plural "%d services found."
 msgstr[0] ""
@@ -419,6 +452,11 @@ msgid "%d times"
 msgstr "%d thời gian"
 
 #, python-format
+msgid "%d unchanged or incomplete entry was skipped."
+msgid_plural "%d unchanged or incomplete entries were skipped."
+msgstr[0] ""
+
+#, python-format
 msgid "%d.%03d GB"
 msgstr "%d.%03d GB"
 
@@ -428,6 +466,7 @@ msgstr ""
 msgid "%e/%m, %-H:%M"
 msgstr "%e/%m, %-H:%M"
 
+#. TRANSLATORS: Short date of the past week, %s is the weekday followed by day and month numbers.
 #, python-format
 msgid "%s %02d.%02d."
 msgstr "%s %02d.%02d."
@@ -452,6 +491,7 @@ msgstr "%s%s ir chuột"
 msgid "%s %s remote control (native)"
 msgstr "%s%s điều khiển từ xa (tự nhiên)"
 
+#. TRANSLATORS: File size, the first %s is the number and the second %s the unit prefix such as "M" or "G".
 #, python-format
 msgid "%s %sB"
 msgstr ""
@@ -462,6 +502,10 @@ msgstr ""
 
 #, python-format
 msgid "%s (motor)"
+msgstr ""
+
+#, python-format
+msgid "%s (second attempt)"
 msgstr ""
 
 #, python-format
@@ -536,6 +580,7 @@ msgstr ""
 msgid "%s is no longer used. Should it be deleted?"
 msgstr "% s không còn được sử dụng. Có nên xóa nó không?"
 
+#. TRANSLATORS: %s is the name of a remote control button, "long" means a long key press.
 #, python-format
 msgid "%s long"
 msgstr ""
@@ -555,6 +600,7 @@ msgstr ""
 msgid "%s webif disabled"
 msgstr ""
 
+#. TRANSLATORS: %s is an optional "+" sign and %d the minutes left of the event.
 #, python-format
 msgid "%s%d min"
 msgstr "% s%d phút"
@@ -568,6 +614,7 @@ msgstr ""
 msgid "%s. (Lowest)"
 msgstr ""
 
+#. TRANSLATORS: Position in the playlist, number of entries and the movie name.
 #, python-format
 msgid "%s/%s: %s"
 msgstr "%s/%s: %s"
@@ -935,9 +982,19 @@ msgstr ""
 msgid "A completed task wants to shut down your %s %s. Shutdown now?"
 msgstr ""
 
+msgid "A control word arrived too late, playback cannot be delayed further"
+msgstr ""
+
+msgid "A control word arrived too late, playback is now delayed further"
+msgstr ""
+
+#. TRANSLATORS: The first %s is the word "not" or empty and the second %s the crash log folder.
 #, python-format
 msgid "A crash log was %s created in '%s'"
 msgstr "Một crashlog được %s tạo ra trong '%s'"
+
+msgid "A destination file already exists. No files were overwritten."
+msgstr ""
 
 #, python-format
 msgid ""
@@ -979,6 +1036,18 @@ msgstr ""
 "Làm điều đó bây giờ?"
 
 msgid "A highlight on the remote control image shows which button the help refers to. If more than one button performs the indicated function, more than one highlight will be shown. Text below the list lists the active buttons and whether the function requires a long press or SHIFT of the button(s)."
+msgstr ""
+
+msgid "A mount point or a folder containing mounted filesystems cannot be moved to the trashcan."
+msgstr ""
+
+msgid "A movie companion file is a symbolic link."
+msgstr ""
+
+msgid "A movie filename cannot be represented in M3U format."
+msgstr ""
+
+msgid "A movie maintenance scan is already running. Its progress is shown in Tasks."
 msgstr ""
 
 msgid "A new storage device has been connected:"
@@ -1245,6 +1314,9 @@ msgstr "Khách hàng tích cực"
 msgid "Active only"
 msgstr ""
 
+msgid "Actor"
+msgstr ""
+
 msgid "Adapter"
 msgstr ""
 
@@ -1321,6 +1393,9 @@ msgstr "thêm dịch vụ vào gói kênh"
 
 msgid "Add Service To Favorites"
 msgstr "thêm dịch vụ vào mục yêu thích"
+
+msgid "Add Sub-Bouquet"
+msgstr ""
 
 msgid "Add Timer"
 msgstr "Thêm thời gian"
@@ -1427,6 +1502,12 @@ msgstr "Thêm ghi âm (vô thời hạn)"
 msgid "Add recording (Stop after current event)"
 msgstr "Thêm ghi âm (dừng sau sự kiện hiện tại)"
 
+msgid "Add selected movies"
+msgstr ""
+
+msgid "Add selected movies to the play queue"
+msgstr ""
+
 msgid "Add service"
 msgstr "Thêm dịch vụ"
 
@@ -1506,6 +1587,9 @@ msgstr ""
 msgid "Adjust the vertical position of the letters used for teletext."
 msgstr "Điều chỉnh vị trí dọc của các chữ cái được sử dụng cho teletext."
 
+msgid "Adjust times to EPG"
+msgstr ""
+
 msgid "Adult"
 msgstr ""
 
@@ -1517,6 +1601,9 @@ msgstr ""
 
 msgid "Adult movie/Drama"
 msgstr "phim / phim người lớn"
+
+msgid "Advance Movie List"
+msgstr ""
 
 msgid "Advanced"
 msgstr "Nâng cao"
@@ -1575,10 +1662,10 @@ msgstr "Sau khi ghi âm"
 msgid "After zap"
 msgstr ""
 
-msgid "Aggregate data only"
+msgid "Age rating"
 msgstr ""
 
-msgid "Aggressive"
+msgid "Aggregate data only"
 msgstr ""
 
 msgid "Akan"
@@ -1630,6 +1717,12 @@ msgstr "Mọi lứa tuổi"
 msgid "All data on the selected device will be erased. Create one shared data partition with %d additional MultiBoot slots, a 512 MiB swap partition and the internal slot 1 kernel?"
 msgstr ""
 
+msgid "All dates"
+msgstr ""
+
+msgid "All episodes"
+msgstr ""
+
 msgid "All events down"
 msgstr "tất cả các sự kiện xuống"
 
@@ -1637,6 +1730,15 @@ msgid "All events up"
 msgstr "tất cả các sự kiện lên"
 
 msgid "All files"
+msgstr ""
+
+msgid "All media"
+msgstr ""
+
+msgid "All movie files"
+msgstr ""
+
+msgid "All movie folders"
 msgstr ""
 
 msgid "All packages"
@@ -1679,6 +1781,12 @@ msgstr "Phân bổ một số cho LNB vật lý mà bạn đang cấu hình. B�
 msgid "Allow %s-bit"
 msgstr ""
 
+msgid "Allow NTLMv1 authentication"
+msgstr ""
+
+msgid "Allow duplicate recordings"
+msgstr ""
+
 msgid "Allow guest access"
 msgstr ""
 
@@ -1706,29 +1814,14 @@ msgstr "Cho phép % s% s lưu trữ dữ liệu EPG thường xuyên."
 msgid "Allows the TV remote to be used to control the receiver."
 msgstr ""
 
-msgid "Allows you to adjust the amount of time the resolution information display on screen."
+msgid "Allows you to adjust how long the resolution information is displayed on screen."
 msgstr "Cho phép bạn điều chỉnh lượng thời gian hiển thị thông tin độ phân giải trên màn hình."
-
-msgid "Allows you to enable the GStreamer debug log. They contain very detailed information of everything the GStreamer system does."
-msgstr ""
-
-msgid "Allows you to enable the GStreamer pipeline graphs. These are .dot files that describe the topology of your pipeline, along with the caps negotiated in each link."
-msgstr ""
-
-msgid "Allows you to enable the debug log. They contain very detailed information of everything the system does."
-msgstr "Cho phép bạn kích hoạt nhật ký gỡ lỗi. Chúng chứa thông tin rất chi tiết về mọi thứ hệ thống làm."
 
 msgid "Allows you to enable/disable displaying icons on the front panel."
 msgstr "Cho phép bạn bật / tắt hiển thị các biểu tượng trên frontpanel."
 
 msgid "Allows you to hide the extensions of known file types."
 msgstr "Cho phép bạn ẩn phần mở rộng của các loại tệp đã biết."
-
-msgid "Allows you to set the maximum size of the Debug log size (MB). When that size is reached, a new file will be created."
-msgstr "Cho phép bạn đặt kích thước tối đa của kích thước nhật ký Gỡ lỗi (MB). Khi đạt được kích thước đó, một tệp mới sẽ được tạo."
-
-msgid "Allows you to show/hide Log Manager in the Extension Menu screen (BLUE button)."
-msgstr "Cho phép bạn hiển thị / ẩn Trình quản lý nhật ký trong tiện ích mở rộng (nút màu xanh)."
 
 msgid "Allows you to show/hide OScam/CCcam in the Extension Menu screen (BLUE button)."
 msgstr ""
@@ -1808,6 +1901,9 @@ msgstr "Luôn luôn hiển thị gói kênh"
 msgid "Always use smart1080p mode"
 msgstr "Luôn sử dụng chế độ smart1080p"
 
+msgid "Ambiguous companion file names."
+msgstr ""
+
 msgid "American Samoa"
 msgstr "American Samoa"
 
@@ -1816,9 +1912,6 @@ msgid "American football"
 msgstr "American Samoa"
 
 msgid "Amharic"
-msgstr ""
-
-msgid "Amlogic"
 msgstr ""
 
 msgid "Amlogic remote"
@@ -1901,6 +1994,12 @@ msgstr "bất kỳ bản ghi âm"
 msgid "Aperture F number"
 msgstr ""
 
+#. TRANSLATORS: %(action)s is the name of the menu action and %(count)d the number of selected movies.
+#, python-format
+msgid "Apply '%(action)s' to %(count)d selected movie?"
+msgid_plural "Apply '%(action)s' to %(count)d selected movies?"
+msgstr[0] ""
+
 msgid "Apply any changes to the active locale/language and exit"
 msgstr ""
 
@@ -1946,6 +2045,7 @@ msgstr "Bạn có chắc chắn để xóa tất cả các vết cắt và dấu
 msgid "Are you sure to purge all deleted user bouquets?"
 msgstr "Bạn có chắc chắn để xóa tất cả các gói kênh đã xóa?"
 
+#. TRANSLATORS: Orbital position of the satellite, for example 19.2°E.
 #, python-format
 msgid "Are you sure to remove all %d.%d%s%s services?"
 msgstr "Bạn có chắc chắn xóa tất cả các dịch vụ %d. %d%s %s không?"
@@ -1955,6 +2055,9 @@ msgstr "Bạn có chắc chắn để loại bỏ tất cả các dịch vụ c�
 
 msgid "Are you sure to remove all terrestrial services?"
 msgstr "Bạn có chắc chắn loại bỏ tất cả các dịch vụ trên mặt đất?"
+
+msgid "Are you sure to remove this bouquet and all its sub-bouquets?"
+msgstr ""
 
 msgid "Are you sure to remove this entry?"
 msgstr "Bạn có chắc chắn để loại bỏ mục này?"
@@ -2057,6 +2160,9 @@ msgstr ""
 msgid "Ask for confirmation before moving individual files to the trashcan. Folder and permanent deletion confirmations remain unchanged."
 msgstr ""
 
+msgid "Ask to switch to the recording channel"
+msgstr ""
+
 msgid "Ask user"
 msgstr "Hỏi người dùng"
 
@@ -2120,6 +2226,9 @@ msgstr ""
 msgid "At end: %s"
 msgstr ""
 
+msgid "At the end of a running recording"
+msgstr ""
+
 #, fuzzy
 msgid "Athletics"
 msgstr "điền kinh"
@@ -2165,7 +2274,13 @@ msgstr ""
 msgid "Audio bit rate"
 msgstr ""
 
+msgid "Audio channels"
+msgstr ""
+
 msgid "Audio decoding"
+msgstr ""
+
+msgid "Audio description"
 msgstr ""
 
 msgid "Audio language selection 1"
@@ -2280,7 +2395,13 @@ msgstr "Quét tự động"
 msgid "Automatic Service Searching"
 msgstr "Tìm kiếm dịch vụ tự động"
 
+msgid "Automatic frequency correction"
+msgstr ""
+
 msgid "Automatic gain"
+msgstr ""
+
+msgid "Automatic preview delay (ms)"
 msgstr ""
 
 msgid "Automatic resolution"
@@ -2382,6 +2503,9 @@ msgid "BLUE switch: BLUE/BLUE long"
 msgstr "BlueSwitch: Blue-Short / Blue-Long"
 
 msgid "BSSID"
+msgstr ""
+
+msgid "Back / Clear movie selection"
 msgstr ""
 
 msgid "Back USB"
@@ -2540,11 +2664,14 @@ msgstr "Basque"
 msgid "Battery"
 msgstr ""
 
-msgid "Before changing these settings try to disable any overscan settings on th TV / display screen. To calibrate the On-Screen-Display (OSD) adjust the position and size values until the red box is *just* visible and touches the edges of the screen."
+msgid "Before changing these settings try to disable any overscan settings on the TV / display screen. To calibrate the On-Screen-Display (OSD) adjust the position and size values until the red box is *just* visible and touches the edges of the screen."
 msgstr ""
 
 msgid "Begin time"
 msgstr "Thời gian bắt đầu"
+
+msgid "Beginning"
+msgstr ""
 
 msgid "Behave like STOP button"
 msgstr "Xử dụng như nút dừng"
@@ -2630,6 +2757,12 @@ msgstr ""
 msgid "Blank screen"
 msgstr ""
 
+msgid "Blink the power LED while recording"
+msgstr ""
+
+msgid "Blinking Display"
+msgstr ""
+
 msgid "Blinking REC"
 msgstr "Nhấp nháy khi ghi"
 
@@ -2681,6 +2814,11 @@ msgid "Bookmark added."
 msgstr ""
 
 msgid "Bookmark removed."
+msgstr ""
+
+#. TRANSLATORS: %s is the folder path of the bookmark.
+#, python-format
+msgid "Bookmark: %s"
 msgstr ""
 
 msgid "Bookmarks"
@@ -2806,13 +2944,13 @@ msgstr ""
 msgid "Broadcasting/Press"
 msgstr "phát thanh / báo chí"
 
-msgid "Broadcom"
-msgstr ""
-
 msgid "Broadcom default"
 msgstr ""
 
 msgid "Browse"
+msgstr ""
+
+msgid "Browse grouped movies and series or all indexed movie files without reading movie storage."
 msgstr ""
 
 msgid "Browse, install or remove plugins on a one by one basis."
@@ -3065,6 +3203,9 @@ msgstr ""
 msgid "CPU temperature"
 msgstr ""
 
+msgid "CW delay compensation"
+msgstr ""
+
 msgid "CaID: "
 msgstr "CaID: "
 
@@ -3080,10 +3221,16 @@ msgstr ""
 msgid "Cable input"
 msgstr ""
 
+msgid "Cache file lists"
+msgstr ""
+
 msgid "Cache thumbnails"
 msgstr "Hình thu nhỏ bộ nhớ cache"
 
 msgid "Cached"
+msgstr ""
+
+msgid "Cached folder · refresh from the menu"
 msgstr ""
 
 msgid "Calculate"
@@ -3199,9 +3346,6 @@ msgstr ""
 "Không thể lên truyền hình trực tiếp!\n"
 "Chuyển sang truyền hình trực tiếp và khởi động lại Timeshift?"
 
-msgid "Can't move to trashcan!"
-msgstr "Không thể di chuyển đến thùng rác"
-
 msgid ""
 "Can't play the next time shift buffer file!\n"
 "Switch to live TV and restart time shift?"
@@ -3242,12 +3386,12 @@ msgid "Cancel any changed tags and exit"
 msgstr ""
 
 #, fuzzy
-msgid "Cancel any changes the active locale/language and exit all menus"
-msgstr "Chọn kênh"
-
-#, fuzzy
 msgid "Cancel any changes to the active locale/language and exit"
 msgstr "Hủy bỏ mọi thay đổi văn bản và thoát"
+
+#, fuzzy
+msgid "Cancel any changes to the active locale/language and exit all menus"
+msgstr "Chọn kênh"
 
 msgid "Cancel any text changes and exit"
 msgstr "Hủy bỏ mọi thay đổi văn bản và thoát"
@@ -3324,6 +3468,9 @@ msgstr ""
 msgid "Cancelled upon user request"
 msgstr "Hủy theo yêu cầu của người dùng"
 
+msgid "Cannot create a trashcan on this mounted filesystem. No files were deleted."
+msgstr ""
+
 msgid "Cannot delete file"
 msgstr "Không thể xóa tập tin"
 
@@ -3334,6 +3481,16 @@ msgstr ""
 
 msgid "Cannot find any signal ..., aborting!"
 msgstr "Không thể tìm thấy bất kỳ tín hiệu nào ..., hủy bỏ!"
+
+#, python-format
+msgid "Cannot open '%s' as UTF-8 text."
+msgstr ""
+
+msgid "Capacity unit range"
+msgstr ""
+
+msgid "Capacity units (CU)"
+msgstr ""
 
 #, fuzzy
 msgid "Cape Verde"
@@ -3371,6 +3528,9 @@ msgid "Case insensitive"
 msgstr ""
 
 msgid "Case sensitive"
+msgstr ""
+
+msgid "Cast"
 msgstr ""
 
 msgid "Catalan / Valencian"
@@ -3458,6 +3618,9 @@ msgstr "Thay đổi vẻ bề ngoài"
 msgid "Change slots"
 msgstr ""
 
+msgid "Change sorting for all folders"
+msgstr ""
+
 msgid "Change step size"
 msgstr "Thay đổi kích thước bước"
 
@@ -3472,6 +3635,10 @@ msgstr ""
 
 msgid "Channel"
 msgstr "Kênh"
+
+#, python-format
+msgid "Channel %d is not a valid channel!"
+msgstr ""
 
 msgid "Channel +/- button mode"
 msgstr "Chế độ nút +/-kênh"
@@ -3539,6 +3706,9 @@ msgstr "Nút kênh đảo ngược"
 msgid "Channel down"
 msgstr "Chuyển kênh xuống"
 
+msgid "Channel layout"
+msgstr ""
+
 msgid "Channel list cursor behavior"
 msgstr "Tùy chỉnh con trỏ danh sách kênh"
 
@@ -3594,7 +3764,7 @@ msgid "Chapter"
 msgstr "Chương"
 
 msgid "Character device"
-msgstr "Thiêt bị hiện tại"
+msgstr "Thiết bị hiện tại"
 
 msgid "Character set"
 msgstr ""
@@ -3707,10 +3877,6 @@ msgstr ""
 msgid "Choice List Selection Actions"
 msgstr ""
 
-#, python-format
-msgid "Choice where to put \"%s\""
-msgstr "Lựa chọn nơi đặt \"% s\""
-
 msgid "Choose Tuner"
 msgstr "Chọn bộ chỉnh"
 
@@ -3723,16 +3889,25 @@ msgstr ""
 msgid "Choose a label that will identify this device within IceTV services."
 msgstr ""
 
+msgid "Choose all indexed or scanned folders, the default movie location, or the current folder including subfolders. Hidden folders are excluded."
+msgstr ""
+
 msgid "Choose how often to connect to IceTV server to check for updates."
+msgstr ""
+
+msgid "Choose season and episode order, title, recording date, release year or rating."
 msgstr ""
 
 msgid "Choose the amount of additional slots."
 msgstr ""
 
+msgid "Choose the default sorting for this collection. The temporary view menu can override it."
+msgstr ""
+
 msgid "Choose the fallback font."
 msgstr ""
 
-msgid "Choose the location for crash and debug logs."
+msgid "Choose the location for crash and debug log files."
 msgstr "Chọn vị trí cho sự cố và gỡ lỗi."
 
 msgid "Choose the location where the EPG data will be stored when the %s %s is shut down. The location must be available at boot time."
@@ -3774,6 +3949,10 @@ msgstr "Chọn những gì bạn muốn nút '0' để làm khi PIP hoạt độ
 msgid "Choose where to mount your devices to:"
 msgstr "Chọn nơi gắn thiết bị của bạn vào:"
 
+#, python-format
+msgid "Choose where to put \"%s\""
+msgstr "Lựa chọn nơi đặt \"% s\""
+
 msgid "Choose which level of menu/setting's to display. 'Expert'-level shows all items."
 msgstr "Chọn mức độ của menu / cài đặt để hiển thị. 'Cấp chuyên gia' hiển thị tất cả các mục."
 
@@ -3802,6 +3981,12 @@ msgid "City"
 msgstr ""
 
 msgid "Classic Rock"
+msgstr ""
+
+msgid "Classic movie list (EMC)"
+msgstr ""
+
+msgid "Classic movie list with description (EMC)"
 msgstr ""
 
 msgid "Classical"
@@ -3840,11 +4025,20 @@ msgstr ""
 msgid "Clear before scan"
 msgstr "Xóa trước khi quét"
 
+msgid "Clear filters"
+msgstr ""
+
 msgid "Clear fixed"
 msgstr "Xóa cố định"
 
+msgid "Clear movie selection"
+msgstr ""
+
 msgid "Clear play list"
 msgstr "Xóa danh sách phát"
+
+msgid "Clear play queue"
+msgstr ""
 
 msgid "Clear search"
 msgstr ""
@@ -3883,7 +4077,7 @@ msgstr "Sao chép màn hình TV sang LCD"
 msgid "Close"
 msgstr "Đóng"
 
-msgid "Close CA device at programm end"
+msgid "Close CA device at program end"
 msgstr ""
 
 msgid "Close PiP on exit"
@@ -4000,6 +4194,9 @@ msgstr ""
 msgid "Colorimetry for HDR content"
 msgstr ""
 
+msgid "Combine series or matching recording titles in the view. Movie files stay in their original locations. Grouping can be disabled for individual folders from the context menu."
+msgstr ""
+
 msgid "Combined"
 msgstr ""
 
@@ -4076,6 +4273,12 @@ msgstr ""
 msgid "Comoros"
 msgstr "Comoros"
 
+msgid "Compact list"
+msgstr ""
+
+msgid "Companion files are shared by multiple media files. Rename or move the variants separately after resolving their companion files."
+msgstr ""
+
 msgid "Compatibility And Emulation"
 msgstr ""
 
@@ -4087,6 +4290,12 @@ msgstr "Hoàn thành"
 
 msgid "Complete Backup"
 msgstr "Hoàn thành sao lưu"
+
+#. TRANSLATORS: %(done)d is the number of finished movies and %(total)d the number of movies in the job.
+#, python-format
+msgid "Completed: %(done)d of %(total)d movie"
+msgid_plural "Completed: %(done)d of %(total)d movies"
+msgstr[0] ""
 
 msgid "Complex (allows mixing audio tracks and aspects)"
 msgstr "Phức tạp (cho phép trộn các rãnh âm thanh và các khía cạnh)"
@@ -4279,6 +4488,12 @@ msgstr "Định cấu hình tọa độ kết thúc theo x của vùng hiển th
 
 msgid "Configure the end coordinate in y of the teletext display area."
 msgstr "Định cấu hình tọa độ cuối trong y của vùng hiển thị teletext."
+
+msgid "Configure the existing movie player resume behavior."
+msgstr ""
+
+msgid "Configure the existing movie player stop action."
+msgstr ""
 
 msgid "Configure the first audio language (highest priority)."
 msgstr "Cấu hình ngôn ngữ âm thanh đầu tiên (ưu tiên cao nhất)."
@@ -4596,6 +4811,9 @@ msgstr "Tham khảo bảng thông số kỹ thuật của động cơ của bạ
 msgid "Contacting IceTV server and setting up your %s %s."
 msgstr ""
 
+msgid "Container"
+msgstr ""
+
 msgid "Content"
 msgstr "Nội dung"
 
@@ -4611,6 +4829,9 @@ msgstr ""
 msgid "Continue in background"
 msgstr "Tiếp tục trong nền"
 
+msgid "Continue in the last direction"
+msgstr ""
+
 msgid "Continue playback"
 msgstr "Tiếp tục phát lại"
 
@@ -4618,6 +4839,9 @@ msgid "Continue playing"
 msgstr "Tiếp tục chơi"
 
 msgid "Continue to run the task in the background"
+msgstr ""
+
+msgid "Continue watching"
 msgstr ""
 
 msgid "Continue with package download and installation"
@@ -4738,9 +4962,6 @@ msgstr ""
 msgid "Copying files"
 msgstr "Sao chép các tập tin"
 
-msgid "Core dumps are helpful for developers in case of a FATAL SIGNAL crash in the C++ code. Typical core dump size is 110 MB so adjust maximum space used and choose proper location."
-msgstr ""
-
 #, fuzzy
 msgid "Cornish"
 msgstr "Người Đan Mạch"
@@ -4793,10 +5014,16 @@ msgstr "Không thể ghi do dịch vụ không hợp lệ%s"
 msgid "Could not save configuration file %s!"
 msgstr "Không thể lưu cấu hình%s!"
 
+msgid "Could not save the channel list. Check the free space in internal storage."
+msgstr ""
+
 msgid ""
 "Could not verify the saved Wi-Fi network.\n"
 "\n"
 "Do you want to change the settings again?"
+msgstr ""
+
+msgid "Countries"
 msgstr ""
 
 msgid "Country"
@@ -4819,9 +5046,6 @@ msgstr ""
 
 msgid "Crash Logs"
 msgstr "Nhật ký sự cố"
-
-msgid "Crash at skin error for debug reasons"
-msgstr "Tai nạn tại lỗi da vì lý do gỡ lỗi?"
 
 msgid "Create"
 msgstr "Tạo"
@@ -4883,6 +5107,17 @@ msgstr ""
 msgid "Create kernel dump."
 msgstr ""
 
+msgid "Create missing EIT file"
+msgstr ""
+
+#, python-format
+msgid "Create missing EIT file for %d movie"
+msgid_plural "Create missing EIT files for %d movies"
+msgstr[0] ""
+
+msgid "Create missing EIT files"
+msgstr ""
+
 msgid "Create or remove the RTL2832 DVB module blacklist. A full receiver reboot is required; while enabled, this USB tuner is available for DAB+ but not for DVB-T/T2."
 msgstr ""
 
@@ -4923,6 +5158,9 @@ msgstr ""
 msgid "Create the flash expander in the selected device"
 msgstr ""
 
+msgid "Create virtual collection"
+msgstr ""
+
 msgid "Create working directories."
 msgstr ""
 
@@ -4959,6 +5197,9 @@ msgid "Credentials for '%s'"
 msgstr ""
 
 msgid "Cree"
+msgstr ""
+
+msgid "Crew"
 msgstr ""
 
 #, fuzzy
@@ -5015,6 +5256,10 @@ msgstr ""
 msgid "Current CPU Frequency other cores: %s MHz"
 msgstr ""
 
+#, python-format
+msgid "Current CPU frequency: %s MHz"
+msgstr ""
+
 msgid "Current CPU speed"
 msgstr ""
 
@@ -5055,6 +5300,12 @@ msgstr ""
 
 #, python-format
 msgid "Current directory (%s)"
+msgstr ""
+
+msgid "Current folder and subfolders"
+msgstr ""
+
+msgid "Current image (/)"
 msgstr ""
 
 msgid "Current installed"
@@ -5104,6 +5355,9 @@ msgstr ""
 msgid "Currently Remembered Volume Levels:"
 msgstr ""
 
+msgid "Cursor after marking a movie"
+msgstr ""
+
 msgid "Custom"
 msgstr "Tập quán"
 
@@ -5137,6 +5391,11 @@ msgstr "Tùy chỉnh cài đặt cá nhân enigma2"
 msgid "Cut"
 msgstr "Cắt"
 
+#. TRANSLATORS: Number of a cut copy, %s is the three digit number from the filename (for example 001).
+#, python-format
+msgid "Cut %s"
+msgstr ""
+
 msgid "CutList Skipping"
 msgstr ""
 
@@ -5151,6 +5410,9 @@ msgstr "Biên tập danh sách cắt"
 
 msgid "Cutlist editor..."
 msgstr "Biên tập viên danh sách ..."
+
+msgid "Cuts and the resume position are kept."
+msgstr ""
 
 msgid "Cyan"
 msgstr ""
@@ -5256,6 +5518,9 @@ msgstr ""
 "KHÔNG TẮT ĐIỆN THIẾT BỊ CỦA BẠN KHI CẬP NHẬT!\n"
 "Cập nhật bây giờ?"
 
+msgid "DTS Digital Surround (DTS Core)"
+msgstr ""
+
 msgid "DTS HD downmix"
 msgstr "DTS HD downmix"
 
@@ -5345,6 +5610,12 @@ msgstr ""
 msgid "Darts"
 msgstr ""
 
+msgid "Database sort order"
+msgstr ""
+
+msgid "Database view"
+msgstr ""
+
 msgid "Date"
 msgstr "Ngày"
 
@@ -5379,7 +5650,15 @@ msgid "Date/time input"
 msgstr "Ngày / thời gian đầu vào"
 
 #, python-format
+msgid "Date: %s   Author & Commit: %s"
+msgstr ""
+
+#, python-format
 msgid "Date: %s   Author: %s"
+msgstr ""
+
+#, python-format
+msgid "Date: %s   Author: %s   Commit by: %s"
 msgstr ""
 
 msgid "Day Date Month Year"
@@ -5425,7 +5704,7 @@ msgstr ""
 msgid "Debug Information"
 msgstr ""
 
-msgid "Debug Log Content"
+msgid "Debug Log Files"
 msgstr ""
 
 msgid "Debug Log Information"
@@ -5437,16 +5716,10 @@ msgstr ""
 msgid "Debug Logs"
 msgstr "Gỡ lỗi để tập tin"
 
-msgid "Debug log time format *"
-msgstr ""
-
-msgid "Decoder release strategy"
+msgid "Debug log time format"
 msgstr ""
 
 msgid "Decoder start delay"
-msgstr ""
-
-msgid "Decoder start timeout"
 msgstr ""
 
 msgid "Decryption & Parental Control"
@@ -5458,14 +5731,14 @@ msgstr "Chế độ chờ"
 msgid "Default"
 msgstr "Mặc định"
 
-msgid "Default  (keymap.xml)"
-msgstr "Mặc định (keymap.xml)"
-
 msgid "Default 'After event' *"
 msgstr "Mặc định 'Sau sự kiện' *"
 
 msgid "Default 'Timer type' *"
 msgstr "Mặc định 'Kiểu hẹn giờ' *"
+
+msgid "Default (keymap.xml)"
+msgstr "Mặc định (keymap.xml)"
 
 msgid "Default Astra (13e-19e)"
 msgstr "astra mặc định (13e-19e)"
@@ -5491,8 +5764,14 @@ msgstr ""
 msgid "Default left column directory"
 msgstr ""
 
+msgid "Default movie location"
+msgstr ""
+
 #, python-format
 msgid "Default movie location (%s)"
+msgstr ""
+
+msgid "Default movie location after standby"
 msgstr ""
 
 msgid "Default movie selection location"
@@ -5502,6 +5781,9 @@ msgid "Default recording type"
 msgstr "Kiểu ghi mặc định"
 
 msgid "Default right column directory"
+msgstr ""
+
+msgid "Default skin layout"
 msgstr ""
 
 msgid "Default sort order for directories in the left column."
@@ -5647,6 +5929,9 @@ msgstr "Chậm trễ:"
 msgid "Delay: %s"
 msgstr ""
 
+msgid "Delays playback so that late descrambling keys (CWs) do not cause dropouts. 'Automatic' increases the delay when needed; a fixed value sets the starting point. Applies from the next channel change."
+msgstr ""
+
 msgid "Delete"
 msgstr "Xóa bỏ"
 
@@ -5714,6 +5999,9 @@ msgstr ""
 msgid "Delete character under cursor or select PM times"
 msgstr ""
 
+msgid "Delete collection (keep movie files)"
+msgstr ""
+
 msgid "Delete current line"
 msgstr "Xóa dòng hiện tại"
 
@@ -5745,6 +6033,12 @@ msgid "Delete log"
 msgstr ""
 
 msgid "Delete only highlighted file"
+msgstr ""
+
+msgid "Delete only movies not being recorded"
+msgstr ""
+
+msgid "Delete permanently"
 msgstr ""
 
 msgid "Delete play list entry"
@@ -5878,7 +6172,10 @@ msgid "Deselect only highlighted file"
 msgstr ""
 
 #, python-format
-msgid "Deselected packages usually occur because those packaged are incompatible with existing packages. While this is mostly harmless it is possible that your %s %s may experience issues."
+msgid "Deselected packages usually occur because those packages are incompatible with existing packages. While this is mostly harmless it is possible that your %s %s may experience issues."
+msgstr ""
+
+msgid "Design"
 msgstr ""
 
 msgid "Destination of fallback remote receiver for ATSC"
@@ -5892,9 +6189,6 @@ msgstr "Đích đến của máy thu từ xa dự phòng cho DVB-T"
 
 msgid "Destination of fallback remote receiver."
 msgstr "Đích đến của máy thu từ xa dự phòng"
-
-msgid "Detail of GStreamer log."
-msgstr ""
 
 msgid "Details"
 msgstr ""
@@ -5933,6 +6227,9 @@ msgid "Device name:"
 msgstr "Tên thiết bị:"
 
 msgid "Device number"
+msgstr ""
+
+msgid "Device tree"
 msgstr ""
 
 #, python-format
@@ -6048,6 +6345,12 @@ msgstr ""
 msgid "Disable Animations"
 msgstr "Vô hiệu hóa màn hình"
 
+msgid "Disable Broadcast EIT for This Provider"
+msgstr ""
+
+msgid "Disable Broadcast EIT for This Service"
+msgstr ""
+
 msgid "Disable Chkroot"
 msgstr ""
 
@@ -6089,6 +6392,9 @@ msgid "Disable intro screen"
 msgstr "Vô hiệu hóa màn hình giới thiệu"
 
 msgid "Disable operator profiles"
+msgstr ""
+
+msgid "Disable previews, start them manually, or start after resting on a movie. Automatic previews access movie storage and do not interrupt timeshift or an already playing movie."
 msgstr ""
 
 msgid "Disable saved Wi-Fi network"
@@ -6200,6 +6506,9 @@ msgid "Display the virtual keyboard for data entry"
 msgstr ""
 
 msgid "Display type"
+msgstr ""
+
+msgid "Displayed movie title"
 msgstr ""
 
 msgid "Distance"
@@ -6580,6 +6889,9 @@ msgstr ""
 msgid "Duplicate the current line"
 msgstr ""
 
+msgid "Duration"
+msgstr ""
+
 msgid "During this time, the transmitter and recording destination are checked. If the destination (e.g., NAS) isn't ready in time, this time can be increased."
 msgstr "Trong thời gian này, máy phát và đích ghi được kiểm tra. Nếu đích ghi (ví dụ NAS) không sẵn sàng để ghi, thời gian này có thể tăng lên."
 
@@ -6775,6 +7087,20 @@ msgstr "Chỉnh sửa các chương của tiêu đề hiện tại"
 msgid "Edit current line"
 msgstr "Chỉnh sửa các chương của tiêu đề hiện tại"
 
+msgid "Edit movie"
+msgstr ""
+
+msgid "Edit play queue"
+msgstr ""
+
+#, python-format
+msgid "Edit play queue (%d movie)"
+msgid_plural "Edit play queue (%d movies)"
+msgstr[0] ""
+
+msgid "Edit recording information"
+msgstr ""
+
 msgid "Edit settings"
 msgstr "Chỉnh sửa cài đặt"
 
@@ -6818,6 +7144,9 @@ msgid "Edit the upgrade source address."
 msgstr "Chỉnh sửa địa chỉ nguồn nâng cấp."
 
 msgid "Edit the username."
+msgstr ""
+
+msgid "Edit title and description"
 msgstr ""
 
 #, fuzzy
@@ -6887,6 +7216,12 @@ msgstr "Kích hoạt âm thanh BT"
 msgid "Enable Bouquet Edit"
 msgstr "cho phép chỉnh sửa gói kênh"
 
+msgid "Enable Broadcast EIT for This Provider"
+msgstr ""
+
+msgid "Enable Broadcast EIT for This Service"
+msgstr ""
+
 msgid "Enable Chkroot MultiBoot"
 msgstr ""
 
@@ -6908,10 +7243,10 @@ msgstr "Kích hoạt tính năng tập trung"
 msgid "Enable FreeSat EPG"
 msgstr "Kích hoạt EPG freesat"
 
-msgid "Enable GStreamer debug log *"
+msgid "Enable GStreamer debug log"
 msgstr ""
 
-msgid "Enable GStreamer pipeline graphs *"
+msgid "Enable GStreamer pipeline graphs"
 msgstr ""
 
 #, fuzzy
@@ -6970,6 +7305,12 @@ msgstr ""
 msgid "Enable adapter"
 msgstr ""
 
+msgid "Enable an installed movie database in Movie Selection settings to open the library."
+msgstr ""
+
+msgid "Enable an installed movie library provider for metadata, artwork and the Advance Movie List. Local folders remain available if the provider is unavailable."
+msgstr ""
+
 msgid "Enable and set the duration of the second InfoBar (press 'OK' twice) that may include additional information."
 msgstr "Bật và đặt thời lượng của infobar thứ hai (nhấn OK hai lần) có thể bao gồm nhiều thông tin hơn về dịch vụ hiện tại."
 
@@ -6992,6 +7333,9 @@ msgstr ""
 msgid "Enable autorefresh templates."
 msgstr ""
 
+msgid "Enable blinking of the power LED during recordings."
+msgstr ""
+
 msgid "Enable blinking rec symbol on the LCD Display in Standby."
 msgstr "Trong Bản ghi chờ trên màn hình LCD"
 
@@ -7005,7 +7349,7 @@ msgstr "Cho phép hỗ trợ chương cho các tệp video"
 msgid "Enable command line function"
 msgstr "Kích hoạt nút hoảng loạn"
 
-msgid "Enable core dumps *"
+msgid "Enable core dumps"
 msgstr ""
 
 msgid "Enable cut file support for audio files"
@@ -7023,11 +7367,11 @@ msgstr "Cho phép cắt hỗ trợ tệp cho các tệp không * .ts. (ví dụ:
 msgid "Enable debug log"
 msgstr "Bật nhật ký gỡ lỗi"
 
-msgid "Enable debug log *"
-msgstr "Bật nhật ký gỡ lỗi *"
-
 msgid "Enable digital downmix"
 msgstr "Kích hoạt tính năng kỹ thuật số"
+
+msgid "Enable dmxcsa"
+msgstr ""
 
 msgid "Enable extended cut file support"
 msgstr ""
@@ -7081,66 +7425,6 @@ msgid "Enable teletext caching"
 msgstr "Kích hoạt bộ đệm ẩn teletext"
 
 msgid "Enable the advanced HDMI-CEC setting options."
-msgstr ""
-
-msgid "Enable this option to add MultiBoot information detected during system boot to the debug log file."
-msgstr ""
-
-msgid "Enable this option to add action map / remote control mapping data to the debug log file."
-msgstr ""
-
-msgid "Enable this option to add bouquet database information to the debug log file."
-msgstr ""
-
-msgid "Enable this option to add detailed DAB+ receiver, packet, MOT and SPI information to the debug log file."
-msgstr ""
-
-msgid "Enable this option to add extra DVB details to the debug log file."
-msgstr ""
-
-msgid "Enable this option to add extra DVB scan data to the debug log file."
-msgstr ""
-
-msgid "Enable this option to add extra DVB time sync data to the debug log file."
-msgstr ""
-
-msgid "Enable this option to add extra EPG data to the debug log file."
-msgstr ""
-
-msgid "Enable this option to add extra teletext details to the debug log file."
-msgstr ""
-
-msgid "Enable this option to add international language and country load information detected during system boot to the debug log file."
-msgstr ""
-
-msgid "Enable this option to add keyboard key map data to the debug log file."
-msgstr ""
-
-msgid "Enable this option to add network information to the debug log file."
-msgstr ""
-
-msgid "Enable this option to add opkg output data to the debug log file."
-msgstr ""
-
-msgid "Enable this option to add remote control data to the debug log file."
-msgstr ""
-
-msgid "Enable this option to add screen names and resolution data to the debug log file."
-msgstr ""
-
-msgid "Enable this option to add seek/time shift debugging data to the debug log file."
-msgstr ""
-
-msgid "Enable this option to add storage device information detected during system boot and hot plug events to the debug log file."
-msgstr ""
-
-msgid "Enable this option to add text encoding information to the debug log file."
-msgstr ""
-
-msgid "Enable this option to add timer debugging data to the debug log file."
-msgstr ""
-
-msgid "Enable this option to add verbose SEC/DiSEqC debug data to the debug log file."
 msgstr ""
 
 msgid "Enable this option to show all the available Information screens in the Information menu item list."
@@ -7287,6 +7571,9 @@ msgid "Enter a description for this timer."
 msgstr ""
 
 msgid "Enter a directory or process a file (play/view/edit/install/extract/run)"
+msgstr ""
+
+msgid "Enter a movie title."
 msgstr ""
 
 msgid "Enter a name for this timer."
@@ -7474,58 +7761,72 @@ msgstr ""
 msgid "Error"
 msgstr "Lỗi"
 
+#. TRANSLATORS: %d is the system error number and %s the system error text.
 #, python-format
 msgid "Error %d: %s"
 msgstr ""
 
+#. TRANSLATORS: The first placeholder is the system error number and the last one the system error text.
 #, python-format
 msgid "Error %d: File '%s' cannot be opened!  (%s)"
 msgstr ""
 
+#. TRANSLATORS: The first placeholder is the system error number and the last one the system error text.
 #, python-format
 msgid "Error %d: Log file '%s' not deleted!  (%s)"
 msgstr ""
 
+#. TRANSLATORS: The first placeholder is the system error number and the last one the system error text.
 #, python-format
 msgid "Error %d: System information file '%s' can't be read!  (%s)"
 msgstr ""
 
+#. TRANSLATORS: The first placeholder is the system error number and the last one the system error text.
 #, python-format
 msgid "Error %d: Unable to change password!  (%s)"
 msgstr ""
 
+#. TRANSLATORS: The first placeholder is the system error number and the last one the system error text.
 #, python-format
 msgid "Error %d: Unable to check space!  (%s)"
 msgstr ""
 
+#. TRANSLATORS: The first placeholder is the system error number and the last one the system error text.
 #, python-format
 msgid "Error %d: Unable to create directory '%s'!  (%s)"
 msgstr ""
 
+#. TRANSLATORS: The first placeholder is the system error number and the last one the system error text.
 #, python-format
 msgid "Error %d: Unable to create package directory '%s'!  (%s)"
 msgstr ""
 
+#. TRANSLATORS: The first placeholder is the system error number and the last one the system error text.
 #, python-format
 msgid "Error %d: Unable to delete downloaded image '%s'!  (%s)"
 msgstr ""
 
+#. TRANSLATORS: The first placeholder is the system error number and the last one the system error text.
 #, python-format
 msgid "Error %d: Unable to link '%s' as '%s'!  (%s)"
 msgstr ""
 
+#. TRANSLATORS: The first placeholder is the system error number and the last one the system error text.
 #, python-format
 msgid "Error %d: Unable to read '%s'!  (%s)"
 msgstr ""
 
+#. TRANSLATORS: The first placeholder is the system error number and the last one the system error text.
 #, python-format
 msgid "Error %d: Unable to rename directory/file '%s' to '%s'!  (%s)"
 msgstr ""
 
+#. TRANSLATORS: The first placeholder is the system error number and the last one the system error text.
 #, python-format
 msgid "Error %d: Unable to rename related file '%s' to '%s'!  (%s)"
 msgstr ""
 
+#. TRANSLATORS: The first placeholder is the system error number and the last one the system error text.
 #, python-format
 msgid "Error %d: Unable to set access mode on '%s'!  (%s)"
 msgstr ""
@@ -7534,10 +7835,12 @@ msgstr ""
 msgid "Error %d: Unable to start 'passwd' command!"
 msgstr ""
 
+#. TRANSLATORS: The first placeholder is the system error number and the last one the system error text.
 #, python-format
 msgid "Error %s: Unable to get information for '%s'!  (%s)"
 msgstr ""
 
+#. TRANSLATORS: The first placeholder is the system error number and the last one the system error text.
 #, python-format
 msgid "Error %s: Unable to retrieve the '%s' file!  (%s)"
 msgstr ""
@@ -7645,10 +7948,6 @@ msgid "Error: Creating directory '%s' failed!"
 msgstr "Tạo thư mục%s không thành công."
 
 #, python-format
-msgid "Error: Creating picon target directory: (%s)"
-msgstr ""
-
-#, python-format
 msgid "Error: Directory '%s' does not exist!"
 msgstr "Thư mục%s không tồn tại."
 
@@ -7737,7 +8036,7 @@ msgstr ""
 msgid "Error: There was an issue in the reset of the feeds! Please reboot the %s %s and check the file system for any errors before trying this command again."
 msgstr ""
 
-msgid "Error: Unable to check existing mounts so the HDD replacement has not be changed!"
+msgid "Error: Unable to check existing mounts so the HDD replacement has not been changed!"
 msgstr ""
 
 msgid "Error: Unable to create the additional STARTUP files!"
@@ -7749,7 +8048,7 @@ msgstr ""
 msgid "Error: Unable to create the required directories on the target device (e.g. USB stick or hard disk)! Please verify device and try again."
 msgstr "Không thể tạo các thư mục cần thiết trên phương tiện (ví dụ: thẻ nhớ USB hoặc Ổ cứng) - Vui lòng xác minh phương tiện và thử lại!"
 
-msgid "Error: Unable to read the UUID of the new MultiBoot partition so the STARTUP files has not been changed!"
+msgid "Error: Unable to read the UUID of the new MultiBoot partition so the STARTUP files have not been changed!"
 msgstr ""
 
 #, python-format
@@ -7896,6 +8195,9 @@ msgstr ""
 
 msgid "Exit Movie Selection"
 msgstr "Thoát khỏi danh sách phim"
+
+msgid "Exit Movie Selection / Clear movie selection"
+msgstr ""
 
 msgid "Exit Quad Channel Selection"
 msgstr "Thoát lựa chọn kênh Quad"
@@ -8182,6 +8484,10 @@ msgstr ""
 msgid "Fan %d"
 msgstr "Quạt %d"
 
+#, python-format
+msgid "Fan: %s"
+msgstr ""
+
 msgid "Fantasy"
 msgstr ""
 
@@ -8383,6 +8689,15 @@ msgstr "Tập tin có vẻ bận rộn.\n"
 msgid "File compression"
 msgstr ""
 
+msgid "File information"
+msgstr ""
+
+msgid "File name"
+msgstr ""
+
+msgid "File operations require a regular movie file."
+msgstr ""
+
 msgid "File sorting mode"
 msgstr ""
 
@@ -8402,6 +8717,12 @@ msgstr "tên tệp"
 msgid "Files And Directories"
 msgstr ""
 
+msgid "Files and folders"
+msgstr ""
+
+msgid "Files or database"
+msgstr ""
+
 msgid "Files/folders to exclude from backup"
 msgstr "Tập tin / thư mục để loại trừ khỏi bản sao lưu"
 
@@ -8413,6 +8734,9 @@ msgstr ""
 
 msgid "Film/Cinema"
 msgstr "phim / rạp chiếu phim"
+
+msgid "Filter"
+msgstr ""
 
 msgid "Filter extensions"
 msgstr ""
@@ -8440,6 +8764,12 @@ msgid "Find Currently Playing Service"
 msgstr "tìm dịch vụ hiện đang chơi"
 
 msgid "Find connected events"
+msgstr ""
+
+msgid "Find old watched movies"
+msgstr ""
+
+msgid "Find orphaned movie companion files"
 msgstr ""
 
 #, python-format
@@ -8472,6 +8802,9 @@ msgstr "Phần Lan"
 
 msgid "Finnish"
 msgstr "Phần Lan"
+
+msgid "First chapter marker"
+msgstr ""
 
 msgid "First playable time shift file!"
 msgstr "Tập tin timeshift đầu tiên có thể chơi!"
@@ -8575,6 +8908,33 @@ msgstr "Vị trí cuối cùng tại"
 msgid "Flush Cache and Rescan"
 msgstr ""
 
+msgid "Folder locked"
+msgstr ""
+
+msgid "Folder movie counts and sizes updated."
+msgstr ""
+
+msgid "Folder movie information"
+msgstr ""
+
+msgid "Folder sorting"
+msgstr ""
+
+msgid "Folder unlocked"
+msgstr ""
+
+msgid "Folders"
+msgstr ""
+
+msgid "Folders and bookmarks"
+msgstr ""
+
+msgid "Folders and collections"
+msgstr ""
+
+msgid "Folders first"
+msgstr ""
+
 msgid "Folk Music"
 msgstr ""
 
@@ -8583,6 +8943,15 @@ msgstr ""
 
 msgid "Folk/Traditional music"
 msgstr "nhạc dân gian / truyền thống"
+
+msgid "Follow changes to the EPG start and end times, keeping the recording margins. Missing EPG data or timer conflicts leave the times unchanged."
+msgstr ""
+
+msgid "Follow linked folders in snapshots"
+msgstr ""
+
+msgid "Follow symbolic links during the read-only movie snapshot task. Loops and duplicate directory targets are skipped. Cleanup tasks never follow symbolic links."
+msgstr ""
 
 msgid "Font size"
 msgstr "Cỡ chữ"
@@ -8634,6 +9003,9 @@ msgid "Force enabled"
 msgstr "kích hoạt lực"
 
 msgid "Force progressive for streams and files"
+msgstr ""
+
+msgid "Forced"
 msgstr ""
 
 msgid "Foreign Language"
@@ -8734,6 +9106,9 @@ msgstr "Thứ sáu"
 msgid "From :"
 msgstr "Từ :"
 
+msgid "From the context menu"
+msgstr ""
+
 msgid "Front"
 msgstr ""
 
@@ -8798,10 +9173,10 @@ msgstr "Nút màu xanh lá cây"
 msgid "GREEN (Long press)"
 msgstr "Xanh dài"
 
-msgid "GStreamer debug log category *"
+msgid "GStreamer debug log category"
 msgstr ""
 
-msgid "GStreamer debug log level *"
+msgid "GStreamer debug log level"
 msgstr ""
 
 msgid "GUI Skin"
@@ -8933,9 +9308,6 @@ msgstr ""
 msgid "Go back to the previous step"
 msgstr ""
 
-msgid "Go down the list"
-msgstr "Đi xuống danh sách"
-
 msgid "Go to deep standby"
 msgstr "đi đến chế độ chờ sâu"
 
@@ -8962,9 +9334,6 @@ msgstr ""
 
 msgid "Go to the previous page of documentation"
 msgstr ""
-
-msgid "Go up the list"
-msgstr "Lên danh sách"
 
 msgid "Gold"
 msgstr "Vàng"
@@ -9074,6 +9443,9 @@ msgstr "Xám"
 msgid "Group"
 msgstr ""
 
+msgid "Group recordings into virtual folders"
+msgstr ""
+
 msgid "Grow drop"
 msgstr "Tăng giảm"
 
@@ -9134,6 +9506,9 @@ msgstr "Loại HDMI HDR"
 
 msgid "HDMI Recording Settings"
 msgstr "Ghi âm HDMI"
+
+msgid "HDMI audio output"
+msgstr ""
 
 msgid "HDMI color depth"
 msgstr "Cổng thông tin HDMI"
@@ -9241,6 +9616,9 @@ msgstr ""
 msgid "Heard Island and McDonald Islands"
 msgstr "Đảo Heard và Quần đảo McDonald"
 
+msgid "Hearing impaired"
+msgstr ""
+
 msgid "Hebrew"
 msgstr "Tiếng Do Thái"
 
@@ -9299,13 +9677,13 @@ msgstr ""
 msgid "Hexadecimal"
 msgstr ""
 
-msgid "HiSilicon"
-msgstr ""
-
 msgid "HiSilicon specific information"
 msgstr ""
 
 msgid "HiSilicon specific information not found."
+msgstr ""
+
+msgid "Hidden folders"
 msgstr ""
 
 msgid "Hidden network"
@@ -9362,6 +9740,9 @@ msgid "Hide the InfoBar"
 msgstr "Làm mờ Infobar trên ẩn"
 
 msgid "Hide the OSD after a period without key presses. Screens and background jobs keep running. The first key press only restores the OSD, and newly opened dialogs make it visible again. Hold 0 to pause until the next GUI restart, or hold 0 again to resume."
+msgstr ""
+
+msgid "Hide this folder"
 msgstr ""
 
 msgid "Hide zap errors"
@@ -9511,9 +9892,6 @@ msgstr "Giờ tối thiểu"
 
 msgid "Hours Minutes Seconds"
 msgstr "Giờ phút giây"
-
-msgid "How to release the hardware decoder when switching to software descrambling. 'Quick' releases immediately (faster zapping). 'Normal' performs a clean shutdown first (more stable on some boxes). 'Aggressive' performs a full descrambler reset between encrypted channels."
-msgstr ""
 
 msgid "Http(s) stream start delay"
 msgstr ""
@@ -9700,12 +10078,6 @@ msgstr "Thời gian nhàn rỗi: "
 msgid "Ido"
 msgstr ""
 
-msgid "If 'never', will force restart despite that after 100 crashes."
-msgstr "Nếu 'không bao giờ', sẽ buộc khởi động lại mặc dù sau 100 lần gặp sự cố."
-
-msgid "If 'never', will write crash log despite that for the first crash."
-msgstr "Nếu 'không bao giờ', sẽ viết nhật ký sự cố mặc dù đó là lần đầu tiên."
-
 msgid "If EPG available"
 msgstr ""
 
@@ -9732,9 +10104,6 @@ msgstr "Nếu được bật, sử dụng cửa sổ thời gian để phát hi�
 
 msgid "If enabled, the new GStreamer playback engine will be used."
 msgstr ""
-
-msgid "If logs are using the set maximum space used the eldest will be deleted."
-msgstr "Nếu các bản ghi đang sử dụng không gian tối đa đã đặt, phần lớn nhất sẽ bị xóa."
 
 msgid "If the Deep Standby workaround is enabled wait until the system time is synchronized. Depending on the requirement the device wake up will continuing after a maximum of 2 minutes."
 msgstr ""
@@ -9791,6 +10160,9 @@ msgid "Ignore Standby"
 msgstr ""
 
 msgid "Ignore services on satellites that are not configured in the tuner settings."
+msgstr ""
+
+msgid "Ignore the resume position when the configured watched percentage has been reached."
 msgstr ""
 
 msgid "Ignore unexpectedly wake up and stay in Standby"
@@ -9865,6 +10237,9 @@ msgstr ""
 msgid "In progress"
 msgstr "Trong tiến trình"
 
+msgid "In progress from (%)"
+msgstr ""
+
 msgid "In use by DAB+"
 msgstr ""
 
@@ -9910,7 +10285,7 @@ msgstr "Bao gồm thuế TNDN trong các luồng http"
 msgid "Include EPG data"
 msgstr ""
 
-msgid "Include MultiBoot data *"
+msgid "Include MultiBoot data"
 msgstr ""
 
 msgid "Include SDT and BAT in http streams"
@@ -9926,11 +10301,11 @@ msgstr "Bao gồm AIT trong các luồng http"
 msgid "Include bouquet DB data"
 msgstr ""
 
-msgid "Include international data *"
+msgid "Include international data"
 msgstr ""
 
 #, fuzzy
-msgid "Include keyboard data"
+msgid "Include keyboard key map data"
 msgstr "Nhập dữ liệu bàn phím"
 
 msgid "Include network data"
@@ -10035,6 +10410,9 @@ msgstr ""
 
 msgid "Information"
 msgstr "Thông tin"
+
+msgid "Information list"
+msgstr ""
 
 msgid "Informational/Educational/School programs"
 msgstr "thông tin / giáo dục / chương trình học"
@@ -10210,6 +10588,12 @@ msgstr "Chỉ hdd nội bộ"
 msgid "Internal flash"
 msgstr "Đèn flash bên trong"
 
+msgid "Internal flash allows up to 8,000 files and 10 MiB per picon package. Select a disk or SD card in Plugin Browser settings for larger packages."
+msgstr ""
+
+msgid "Internal flash only allows small picon packages."
+msgstr ""
+
 #, python-format
 msgid "Internal flash:  %s %s "
 msgstr ""
@@ -10236,8 +10620,17 @@ msgstr "Không hợp lệ"
 msgid "Invalid Help Page"
 msgstr ""
 
+msgid "Invalid JSON response from WebIF. Status information may be out of date."
+msgstr ""
+
+msgid "Invalid filename."
+msgstr ""
+
 msgid "Invalid location!"
 msgstr "Vị trí không hợp lệ"
+
+msgid "Invalid original movie location."
+msgstr ""
 
 msgid "Invalid swap file size."
 msgstr ""
@@ -10423,8 +10816,17 @@ msgstr "Kazakhstan"
 msgid "Kazakhstan"
 msgstr "Kazakhstan"
 
+msgid "Keep previous playback position as chapter marker"
+msgstr ""
+
 msgid "Keep service"
 msgstr "Giữ dịch vụ"
+
+msgid "Keep the newest recordings up to this limit before applying the selected display order."
+msgstr ""
+
+msgid "Keep the play queue across GUI restarts. The queue is stored in the receiver configuration without accessing movie storage."
+msgstr ""
 
 msgid "Keep warning"
 msgid_plural "Keep warnings"
@@ -10669,10 +11071,31 @@ msgstr "Cộng hòa Dân chủ nhân dân Lào"
 msgid "Large"
 msgstr ""
 
+msgid "Large tiles"
+msgstr ""
+
+msgid "Last 24 hours"
+msgstr ""
+
+msgid "Last 30 days"
+msgstr ""
+
+msgid "Last 7 days"
+msgstr ""
+
+msgid "Last 90 days"
+msgstr ""
+
 msgid "Last config"
 msgstr "Cấu hình cuối cùng"
 
 msgid "Last flash"
+msgstr ""
+
+msgid "Last folder"
+msgstr ""
+
+msgid "Last playback position"
 msgstr ""
 
 msgid "Last speed"
@@ -10694,6 +11117,24 @@ msgctxt "third event: 'third' event label"
 msgid "Later"
 msgstr "Hiện tại không thể truy xuất nhật ký cam kết vui lòng thử lại sau"
 
+msgid "Latest recordings"
+msgstr ""
+
+msgid "Latest recordings collection"
+msgstr ""
+
+msgid "Latest recordings folders"
+msgstr ""
+
+msgid "Latest recordings maximum"
+msgstr ""
+
+msgid "Latest recordings period"
+msgstr ""
+
+msgid "Latest recordings sorting"
+msgstr ""
+
 #, fuzzy
 msgid "Latin"
 msgstr "Đang chờ đợi"
@@ -10708,6 +11149,12 @@ msgid "Latvian"
 msgstr "Tiếng Latvia"
 
 msgid "Layout And Fonts"
+msgstr ""
+
+msgid "Learn the USB tuner's frequency offset from a stable DAB+ signal and apply it the next time the tuner starts. Disable this to use a manual offset."
+msgstr ""
+
+msgid "Learned frequency correction"
 msgstr ""
 
 msgid "Leave"
@@ -10824,9 +11271,6 @@ msgstr ""
 msgid "Limit character set for recording filenames"
 msgstr "Giới hạn bộ ký tự để ghi tên tệp"
 
-msgid "Limit debug log size (MB)"
-msgstr "Giới hạn kích thước nhật ký gỡ lỗi (MB)"
-
 msgid "Limit east"
 msgstr "Giới hạn phía đông"
 
@@ -10898,6 +11342,12 @@ msgstr ""
 msgid "List of storage devices"
 msgstr "Danh sách các thiết bị lưu trữ"
 
+msgid "List or grid style for this list"
+msgstr ""
+
+msgid "List style"
+msgstr ""
+
 msgid "Lists reloaded!"
 msgstr "Danh sách tải lại!"
 
@@ -10929,7 +11379,13 @@ msgstr ""
 msgid "Load play list"
 msgstr "Tải danh sách phát"
 
+msgid "Load playlist"
+msgstr ""
+
 msgid "Load tags from the timer and recordings"
+msgstr ""
+
+msgid "Load the selected playlist or open the selected directory"
 msgstr ""
 
 msgid "Load unlinked user bouquets"
@@ -10940,6 +11396,9 @@ msgid "Load: %s %%"
 msgstr ""
 
 msgid "Loading information, please wait..."
+msgstr ""
+
+msgid "Loading movie library..."
 msgstr ""
 
 msgid "Loading skin..."
@@ -11020,6 +11479,13 @@ msgstr ""
 msgid "Location: %s"
 msgstr ""
 
+msgid "Lock or unlock this folder"
+msgstr ""
+
+#, python-format
+msgid "Lock the folder '%s' and its subfolders? Movies in it can no longer be deleted, moved, renamed or edited."
+msgstr ""
+
 msgid "Lock:"
 msgstr "Khóa:"
 
@@ -11036,16 +11502,28 @@ msgstr ""
 msgid "Log Manager"
 msgstr "Trình quản lý nhật ký"
 
-msgid "Log Retention And Access"
-msgstr ""
-
 #, python-format
 msgid "Log file '%s' deleted."
 msgstr ""
 
+msgid "Log file location"
+msgstr "Nhật ký vị trí"
+
+msgid "Log file quota"
+msgstr "Dung lượng tối đa được sử dụng"
+
+msgid "Log file retention"
+msgstr "Tối đa không có ngày:"
+
+msgid "Log file size limit"
+msgstr "Giới hạn kích thước nhật ký gỡ lỗi"
+
 #, python-format
 msgid "Log file: '%s'  (%s)"
 msgstr ""
+
+msgid "Log files older than the retention period will be deleted."
+msgstr "Nhật ký cũ hơn sau đó bộ không có ngày sẽ bị xóa."
 
 msgid "Log python stack trace on spinner"
 msgstr "Đăng nhập python stack dấu vết trên spinner?"
@@ -11071,12 +11549,6 @@ msgstr ""
 
 msgid "Logs Settings"
 msgstr "Nhật ký cài đặt"
-
-msgid "Logs location"
-msgstr "Nhật ký vị trí"
-
-msgid "Logs older then the set no of days will be deleted."
-msgstr "Nhật ký cũ hơn sau đó bộ không có ngày sẽ bị xóa."
 
 msgid "Long <</>>"
 msgstr "Dài << / >>"
@@ -11206,6 +11678,14 @@ msgstr "Menu chính"
 msgid "Maintain your multi boot device."
 msgstr "Duy trì thiết bị đa khởi động của bạn."
 
+#, python-format
+msgid "Maintenance scan finished: %d candidate. Review it from Movie maintenance in the context menu."
+msgid_plural "Maintenance scan finished: %d candidates. Review them from Movie maintenance in the context menu."
+msgstr[0] ""
+
+msgid "Maintenance scan finished: no candidates found."
+msgstr ""
+
 msgid "Make"
 msgstr ""
 
@@ -11272,10 +11752,12 @@ msgstr ""
 msgid "Manage network mounts"
 msgstr "Quản lý kết nối mạng"
 
+#. TRANSLATORS: %s is the package type, for example "plugin".
 #, python-format
 msgid "Manage the highlighted %s"
 msgstr ""
 
+#. TRANSLATORS: %s is the singular and the second %s the plural of the package type, for example "plugin" and "plugins".
 #, python-format
 msgid "Manage the highlighted %s / list of %s"
 msgstr ""
@@ -11341,8 +11823,26 @@ msgstr "Ký quỹ trước khi ghi (phút)"
 msgid "Margin before zap"
 msgstr ""
 
+msgid "Mark / unmark movie"
+msgstr ""
+
 msgid "Mark As Dedicated 3D Service"
 msgstr "Đánh dấu dịch vụ là dịch vụ 3D chuyên dụng"
+
+msgid "Mark as unwatched and reset position"
+msgstr ""
+
+msgid "Mark as watched"
+msgstr ""
+
+msgid "Mark movie"
+msgstr ""
+
+msgid "Mark new recordings"
+msgstr ""
+
+msgid "Mark unwatched recordings from the last 24 hours or since the previous visit. Returning from playback keeps the same visit."
+msgstr ""
 
 #, fuzzy
 msgid "Marker Actions"
@@ -11388,21 +11888,15 @@ msgstr "Tối đa -"
 msgid "Maxdown: "
 msgstr "Tối đa: "
 
+msgid "Maximum CPU frequency"
+msgstr ""
+
 #, python-format
 msgid "Maximum minutes to jump %d!"
 msgstr "Số phút tối đa để nhảy %d!"
 
-msgid "Maximum no of days"
-msgstr "Tối đa không có ngày:"
-
 msgid "Maximum number of days in EPG"
 msgstr "Đa số không có ngày EPG"
-
-msgid "Maximum space used (MB)"
-msgstr "Dung lượng tối đa được sử dụng (MB):"
-
-msgid "Maximum time to wait for the first descrambling key (CW) before starting the decoder. 'Disabled' starts the decoder immediately without waiting."
-msgstr ""
 
 msgid "Mayotte"
 msgstr "Mayotte"
@@ -11423,6 +11917,9 @@ msgid "Media Player Settings"
 msgstr ""
 
 msgid "Media Stream"
+msgstr ""
+
+msgid "Media information is currently unavailable."
 msgstr ""
 
 msgid "Media playback Remaining/Elapsed as"
@@ -11566,11 +12063,26 @@ msgstr ""
 msgid "MiniTV with OSD"
 msgstr "MiniTV với OSD"
 
+msgid "Minimum CPU frequency"
+msgstr ""
+
 #, python-format
 msgid "Minimum age %d years"
 msgstr "Tuổi tối thiểu%d năm"
 
+msgid "Minimum age for watched movie maintenance (days)"
+msgstr ""
+
 msgid "Minimum difference between idle and moving current."
+msgstr ""
+
+msgid "Minimum playback percentage for the in-progress status. A movie without a playback position remains unwatched."
+msgstr ""
+
+msgid "Minimum playback percentage for the watched status, watched-movie restart and manual maintenance."
+msgstr ""
+
+msgid "Minimum recordings per virtual folder"
 msgstr ""
 
 msgid "Minimum send interval"
@@ -11747,6 +12259,20 @@ msgstr "Núi"
 msgid "Move"
 msgstr "Di chuyển"
 
+#, python-format
+msgid "Move %d selected movie and its companion files to the trashcan?"
+msgid_plural "Move %d selected movies and their companion files to the trashcan?"
+msgstr[0] ""
+
+#, python-format
+msgid "Move %d selected watched movie and its companion files to the trashcan?"
+msgid_plural "Move %d selected watched movies and their companion files to the trashcan?"
+msgstr[0] ""
+
+#, python-format
+msgid "Move '%s' and its companion files to the trashcan?"
+msgstr ""
+
 msgid "Move Down"
 msgstr ""
 
@@ -11768,6 +12294,9 @@ msgstr "Di chuyển PIP"
 msgid "Move PiP to main picture"
 msgstr "Di chuyển PiP sang hình ảnh chính"
 
+msgid "Move To Bouquet"
+msgstr ""
+
 msgid "Move Up"
 msgstr ""
 
@@ -11778,6 +12307,9 @@ msgid "Move all related files"
 msgstr ""
 
 msgid "Move directory/file to target directory"
+msgstr ""
+
+msgid "Move down"
 msgstr ""
 
 #, fuzzy
@@ -11842,10 +12374,16 @@ msgstr ""
 msgid "Move job queued."
 msgstr ""
 
+msgid "Move left / Move up a screen"
+msgstr ""
+
 msgid "Move left a item"
 msgstr ""
 
 msgid "Move only highlighted file"
+msgstr ""
+
+msgid "Move right / Move down a screen"
 msgstr ""
 
 msgid "Move right a item"
@@ -11980,6 +12518,12 @@ msgstr ""
 msgid "Move to the previous item in list"
 msgstr ""
 
+msgid "Move to trashcan"
+msgstr ""
+
+msgid "Move up"
+msgstr ""
+
 #, fuzzy
 msgid "Move up a line"
 msgstr "Chuyển lên một trang"
@@ -12059,10 +12603,67 @@ msgstr "Lựa chọn phim"
 msgid "Movie Selection Actions"
 msgstr "Lựa chọn phim"
 
+msgid "Movie Selection Context Menu Actions"
+msgstr ""
+
+msgid "Movie Selection Context Menu Navigation Actions"
+msgstr ""
+
 msgid "Movie Selection Settings"
 msgstr "Thiết lập danh sách phim"
 
+msgid "Movie artwork"
+msgstr ""
+
+msgid "Movie count"
+msgstr ""
+
+msgid "Movie count and size"
+msgstr ""
+
+msgid "Movie count, size and new movies"
+msgstr ""
+
+msgid "Movie database"
+msgstr ""
+
+msgid "Movie database unavailable"
+msgstr ""
+
+msgid "Movie database unavailable. Select files and folders from View in the menu."
+msgstr ""
+
+msgid "Movie date format"
+msgstr ""
+
+msgid "Movie file operations"
+msgstr ""
+
+msgid "Movie front display"
+msgstr ""
+
+msgid "Movie information"
+msgstr ""
+
+msgid "Movie library"
+msgstr ""
+
+msgid "Movie maintenance"
+msgstr ""
+
 msgid "Movie playback may not use an invalid/inappropriate directory."
+msgstr ""
+
+msgid "Movie player style"
+msgstr ""
+
+msgid "Movie playlists support local files and mounted storage only."
+msgstr ""
+
+msgid "Movie preview"
+msgstr ""
+
+msgid "Movie size"
 msgstr ""
 
 msgid "Movie/Drama"
@@ -12072,6 +12673,9 @@ msgid "Movieplayer"
 msgstr "Người xem phim"
 
 msgid "Movies"
+msgstr ""
+
+msgid "Movies and series"
 msgstr ""
 
 msgid "Moving"
@@ -12084,6 +12688,9 @@ msgid "Moving files"
 msgstr "Di chuyển tập tin"
 
 msgid "Moving rotor and tuning DAB+ satellite feed..."
+msgstr ""
+
+msgid "Moving the bouquet failed!"
 msgstr ""
 
 msgid "Moving to position"
@@ -12139,6 +12746,9 @@ msgstr ""
 
 msgid "Multiple service support"
 msgstr "Hỗ trợ nhiều dịch vụ"
+
+msgid "Multiple transponders"
+msgstr ""
 
 msgid "Multisat"
 msgstr "Nhiều trang"
@@ -12259,13 +12869,10 @@ msgstr ""
 msgid "National Music"
 msgstr ""
 
-msgid "National music"
-msgstr ""
-
 msgid "Native"
 msgstr "Tự nhiên"
 
-msgid "Native name (Ascdending)"
+msgid "Native name (Ascending)"
 msgstr ""
 
 msgid "Native name (Descending)"
@@ -12335,9 +12942,6 @@ msgstr "Trình duyệt mạng"
 
 msgid "Network Credentials"
 msgstr ""
-
-msgid "Network ID"
-msgstr "ID mạng"
 
 msgid "Network Information"
 msgstr "Thông tin mạng"
@@ -12477,7 +13081,7 @@ msgstr "Kiểm tra mạng...."
 msgid "Network-ID"
 msgstr ""
 
-msgid "Neutrino  (keymap.ntr)"
+msgid "Neutrino (keymap.ntr)"
 msgstr "Neutrino (keymap.ntr)"
 
 msgid "Never"
@@ -12527,6 +13131,15 @@ msgstr "Thông tin sự kiện"
 msgid "New media"
 msgstr "phương tiện truyền thông mới"
 
+msgid "New movie filename (without extension)"
+msgstr ""
+
+msgid "New movies"
+msgstr ""
+
+msgid "New movies: update folder statistics"
+msgstr ""
+
 msgid "New password"
 msgstr "Mật khẩu mới"
 
@@ -12547,6 +13160,9 @@ msgid "NewCamd DES Key"
 msgstr ""
 
 msgid "NewDirectory"
+msgstr ""
+
+msgid "Newest recordings first"
 msgstr ""
 
 msgid "News"
@@ -12588,6 +13204,12 @@ msgstr "trang tiếp theo của sự kiện"
 
 msgid "Next higher resolution"
 msgstr "nghị quyết cao hơn tiếp theo"
+
+msgid "Next movie"
+msgstr ""
+
+msgid "Next page"
+msgstr ""
 
 msgid "Next quad PiP channel"
 msgstr "Kênh quad PiP tiếp theo"
@@ -12644,15 +13266,6 @@ msgstr ""
 msgid "No Name"
 msgstr ""
 
-msgid ""
-"No Settings loaded !!\n"
-"\n"
-"Please install first a settinglist"
-msgstr ""
-"Không có cài đặt nào được tải !!\n"
-"\n"
-"Vui lòng cài đặt trước một danh sách cài đặt"
-
 #, fuzzy
 msgid "No TS recorder available"
 msgstr "Không có chỉ số miễn phí có sẵn"
@@ -12704,6 +13317,9 @@ msgstr "Không chậm trễ"
 msgid "No demux available"
 msgstr "Không có chỉ số miễn phí có sẵn"
 
+msgid "No description available."
+msgstr ""
+
 msgid "No displayable files on this medium found!"
 msgstr "Không tìm thấy tập tin nào trên phương tiện này!"
 
@@ -12732,6 +13348,9 @@ msgstr ""
 msgid "No hard disks detected."
 msgstr ""
 
+msgid "No hidden folders"
+msgstr ""
+
 msgid "No hosts found yet - still scanning..."
 msgstr ""
 
@@ -12741,8 +13360,20 @@ msgstr ""
 msgid "No log files found so debug logs are unavailable!"
 msgstr ""
 
+msgid "No maintenance candidates found."
+msgstr ""
+
 msgid "No matching place names found"
 msgstr "Không tìm thấy tên địa điểm phù hợp"
+
+msgid "No movie description is available to create an EIT file."
+msgstr ""
+
+msgid "No movies found."
+msgstr ""
+
+msgid "No movies found. Scan them in the movie database plugin."
+msgstr ""
 
 msgid "No network adapters enabled/available!"
 msgstr ""
@@ -12762,6 +13393,9 @@ msgstr ""
 msgid "No pictures available"
 msgstr ""
 
+msgid "No playable entries found in this playlist."
+msgstr ""
+
 msgid "No positioner capable frontend found."
 msgstr "Không tìm thấy vị trí có khả năng frontend."
 
@@ -12774,11 +13408,23 @@ msgstr "không có người quản lý tài nguyên"
 msgid "No satellite, terrestrial or cable tuner is configured. Please check your tuner setup."
 msgstr "Không có bộ điều chỉnh vệ tinh, mặt đất hoặc cáp được cấu hình. Vui lòng kiểm tra thiết lập bộ chỉnh của bạn."
 
+msgid "No saved playback position is available."
+msgstr ""
+
 msgid "No service"
 msgstr "Không dịch vụ"
 
 msgid "No services/providers selected"
 msgstr "Không có dịch vụ / nhà cung cấp nào được chọn"
+
+msgid ""
+"No settings loaded!\n"
+"\n"
+"Please install a settings list first."
+msgstr ""
+"Không có cài đặt nào được tải !!\n"
+"\n"
+"Vui lòng cài đặt trước một danh sách cài đặt"
 
 msgid "No shares found."
 msgstr ""
@@ -12790,6 +13436,9 @@ msgid "No standby"
 msgstr "Không có chế độ chờ"
 
 msgid "No storage or hard disks detected."
+msgstr ""
+
+msgid "No suitable MultiBoot slots are available for flashing."
 msgstr ""
 
 msgid "No suitable backup locations found!"
@@ -12846,6 +13495,9 @@ msgstr ""
 "Vui lòng thiết lập cài đặt bộ chỉnh tần số trước khi bạn bắt đầu quét dịch vụ."
 
 msgid "No tuners are currently streaming."
+msgstr ""
+
+msgid "No unambiguous series filenames are available. A series name, season and episode are required."
 msgstr ""
 
 msgid "No unused swap file name is available."
@@ -13005,6 +13657,9 @@ msgstr "Không đủ dung lượng đĩa. Vui lòng giải phóng không gian đ
 msgid "Not enough free space for this swap file."
 msgstr ""
 
+msgid "Not enough free space to install the channel list. Please free up space and try again."
+msgstr ""
+
 msgid "Not found"
 msgstr ""
 
@@ -13026,6 +13681,9 @@ msgstr ""
 
 msgid "Not tested:"
 msgstr "Không được kiểm tra:"
+
+msgid "Not yet measured"
+msgstr ""
 
 msgid "Nothing"
 msgstr "Không làm gì cả"
@@ -13070,6 +13728,9 @@ msgstr ""
 
 msgid "Number of Slots"
 msgstr ""
+
+msgid "Number of crashes to show and log"
+msgstr "Hiển thị thông tin sự cố trên màn hình và viết nhật ký sự cố cho x lần"
 
 msgid "Number of digits in service number"
 msgstr "Số chữ số trong số kênh"
@@ -13214,6 +13875,9 @@ msgstr ""
 msgid "Ojibwa"
 msgstr ""
 
+msgid "Oldest recordings first"
+msgstr ""
+
 msgid "Oldies"
 msgstr ""
 
@@ -13280,13 +13944,16 @@ msgstr ""
 msgid "Only HD"
 msgstr "chỉ HD"
 
+msgid "Only create a group when at least this many matching recordings are present."
+msgstr ""
+
 msgid "Only free scan"
 msgstr "Chỉ quét miễn phí"
 
 msgid "Only in Standby"
 msgstr "chỉ trong chế độ chờ"
 
-msgid "Only log debug information of GStreamer category. * means all categories."
+msgid "Only include recordings made during this period."
 msgstr ""
 
 msgid "Only move the dish quickly after this hour."
@@ -13329,6 +13996,9 @@ msgstr "Mở AutoTimer"
 msgid "Open AutoTimer Overview"
 msgstr "Mở danh sách tự động ..."
 
+msgid "Open BDMV and BRD folder structures with the native Blu-ray service."
+msgstr ""
+
 #, fuzzy
 msgid "Open Bouquet selection"
 msgstr "Mở danh sách gói kênh ..."
@@ -13338,6 +14008,12 @@ msgid "Open Box Portal"
 msgstr "Hiển thị Cổng thông tin ..."
 
 msgid "Open Capability"
+msgstr ""
+
+msgid "Open DVD images individually with the DVD player."
+msgstr ""
+
+msgid "Open DVD images individually with the DVD player. Play queues support video and audio files."
 msgstr ""
 
 msgid "Open EPG"
@@ -13448,9 +14124,18 @@ msgstr "Hiển thị trình phát tv ..."
 msgid "Open Usage and GUI Settings"
 msgstr ""
 
+msgid "Open VIDEO_TS and DVD folder structures directly with the DVD player."
+msgstr ""
+
 #, fuzzy
 msgid "Open VideoMode"
 msgstr "Hiển thị thiết lập định dạng ..."
+
+msgid "Open a movie directly when its filename matches its containing folder. File operations still treat the containing folder as a folder."
+msgstr ""
+
+msgid "Open collection"
+msgstr ""
 
 msgid "Open context menu"
 msgstr ""
@@ -13465,6 +14150,12 @@ msgid "Open external subtitle management screen"
 msgstr ""
 
 msgid "Open file sort menu"
+msgstr ""
+
+msgid "Open selected movie or series"
+msgstr ""
+
+msgid "Open selected movie or series / Mark or unmark movie"
 msgstr ""
 
 msgid "Open service list and select next service"
@@ -13489,6 +14180,9 @@ msgid "Open the Image information"
 msgstr ""
 
 msgid "Open the Mount Context Menu"
+msgstr ""
+
+msgid "Open the Movie Selection Settings screen"
 msgstr ""
 
 msgid "Open the Network Adapter Settings for the selected item"
@@ -13518,7 +14212,13 @@ msgstr ""
 msgid "Open the context menu"
 msgstr ""
 
+msgid "Open the last folder, the default movie location, or return to the default location after standby. Returning from playback keeps the selected movie."
+msgstr ""
+
 msgid "Open the multi service EPG view"
+msgstr ""
+
+msgid "Open the selected bookmark"
 msgstr ""
 
 msgid "Open the single service EPG view"
@@ -13545,6 +14245,9 @@ msgstr ""
 msgid "OpenWebif picon path"
 msgstr ""
 
+msgid "Opening movie folder"
+msgstr ""
+
 msgid "Opening network adapter configuration..."
 msgstr ""
 
@@ -13559,6 +14262,9 @@ msgstr "Trạng thái đèn LED hoạt động ở chế độ chờ"
 
 msgid "Operating LED status while running"
 msgstr "Trạng thái đèn LED hoạt động trong khi chạy"
+
+msgid "Operation cancelled."
+msgstr ""
 
 msgid "Opkg Actions"
 msgstr ""
@@ -13605,10 +14311,16 @@ msgstr ""
 msgid "Original language"
 msgstr ""
 
+msgid "Original title"
+msgstr ""
+
 msgid "Oriya"
 msgstr ""
 
 msgid "Oromo"
+msgstr ""
+
+msgid "Orphaned companion files removed."
 msgstr ""
 
 msgid "Oscam Information"
@@ -13788,6 +14500,12 @@ msgstr ""
 msgid "Packages and associated locales"
 msgstr ""
 
+#. TRANSLATORS: %(page)d is the page number and %(count)d the number of entries on this page.
+#, python-format
+msgid "Page %(page)d · %(count)d entry"
+msgid_plural "Page %(page)d · %(count)d entries"
+msgstr[0] ""
+
 msgid "Page down"
 msgstr "Trang dưới"
 
@@ -13922,7 +14640,7 @@ msgstr "Tạm dừng / Tiếp tục phát lại"
 msgid "Pausing"
 msgstr "sử dụng:"
 
-msgid "Peak load (max queued requests per workerthread)"
+msgid "Peak load (max queued requests per worker thread)"
 msgstr "Tải tối đa (yêu cầu xếp hàng tối đa trên mỗi workerthread)"
 
 msgid "Percentage"
@@ -13955,6 +14673,20 @@ msgid "Period '.'"
 msgstr ""
 
 msgid "Period and space '. '"
+msgstr ""
+
+#, python-format
+msgid "Permanently delete %d selected movie and its companion files?"
+msgid_plural "Permanently delete %d selected movies and their companion files?"
+msgstr[0] ""
+
+#, python-format
+msgid "Permanently delete %d selected orphaned companion file?"
+msgid_plural "Permanently delete %d selected orphaned companion files?"
+msgstr[0] ""
+
+#, python-format
+msgid "Permanently delete '%s' and its companion files?"
 msgstr ""
 
 msgid "Permanently delete all recordings in the trashcan?"
@@ -14103,6 +14835,9 @@ msgstr "Chó pitcairn"
 msgid "Pixel Test"
 msgstr ""
 
+msgid "Pixel format"
+msgstr ""
+
 msgid "Pixels\n"
 msgstr ""
 
@@ -14136,6 +14871,9 @@ msgstr ""
 msgid "Play all audio files in the directory"
 msgstr ""
 
+msgid "Play all in random order"
+msgstr ""
+
 msgid "Play audio in background"
 msgstr "Phát âm thanh trong nền"
 
@@ -14150,6 +14888,9 @@ msgstr ""
 
 msgid "Play entry"
 msgstr "Chơi nhập cảnh"
+
+msgid "Play from here"
+msgstr ""
 
 msgid "Play from next mark or play list entry"
 msgstr "Phát từ mục tiếp theo hoặc danh sách phát"
@@ -14177,6 +14918,23 @@ msgstr "Chơi tiếp (quay lại dịch vụ trước)"
 
 msgid "Play previous"
 msgstr "Chơi trước"
+
+msgid "Play queue"
+msgstr ""
+
+msgid "Play queue / playlists"
+msgstr ""
+
+msgid "Play queue cleared"
+msgstr ""
+
+#, python-format
+msgid "Play queue: %d movie (maximum 1024)"
+msgid_plural "Play queue: %d movies (maximum 1024)"
+msgstr[0] ""
+
+msgid "Play selected movies"
+msgstr ""
 
 msgid "Play selected service in a PiP window"
 msgstr ""
@@ -14208,11 +14966,32 @@ msgstr ""
 msgid "Playback Time:"
 msgstr ""
 
+msgid "Playback changed. Select the movie again before deleting it."
+msgstr ""
+
+msgid "Playback status and markers"
+msgstr ""
+
 msgid "Playback, Recording & Time Shift"
 msgstr "Ghi âm & Timeshift"
 
+msgid "Playing"
+msgstr ""
+
 msgid "Playlist"
 msgstr "Danh sách phát"
+
+msgid "Playlist filename (.m3u or .m3u8)"
+msgstr ""
+
+msgid "Playlist loaded"
+msgstr ""
+
+msgid "Playlist saved"
+msgstr ""
+
+msgid "Playlists"
+msgstr ""
 
 msgid "Playpause"
 msgstr "Tạm dừng chơi"
@@ -14243,6 +15022,9 @@ msgstr "Vui lòng nhập tên của thư mục mới"
 
 msgid "Please enter a name for the new marker"
 msgstr "Vui lòng nhập tên cho điểm đánh dấu mới"
+
+msgid "Please enter a name for the new sub-bouquet"
+msgstr ""
 
 msgid "Please enter a new filename, the extension may not be changed:"
 msgstr ""
@@ -14302,6 +15084,9 @@ msgstr "Vui lòng chọn danh sách phát ..."
 
 msgid "Please select a resolution..."
 msgstr "Vui lòng chọn độ phân giải ..."
+
+msgid "Please select a target directory."
+msgstr ""
 
 msgid "Please select an aspect ratio..."
 msgstr "Vui lòng chọn tỷ lệ khung hình ..."
@@ -14579,6 +15364,12 @@ msgstr "Thiết lập định vị"
 msgid "Possible causes could be:"
 msgstr ""
 
+msgid "Poster grid"
+msgstr ""
+
+msgid "Poster list"
+msgstr ""
+
 msgid "Power"
 msgstr "Quyền lực"
 
@@ -14675,7 +15466,19 @@ msgstr "Bộ điều chỉnh ưa thích cho bản ghi, cho phép nhiều lựa c
 msgid "Preparation time for recording"
 msgstr "Thời gian chuẩn bị để ghi âm (giây)"
 
+msgid "Preparing latest recordings. Progress is shown in Tasks."
+msgstr ""
+
+msgid "Preparing picon storage. Existing picons will be preserved. Please wait..."
+msgstr ""
+
+msgid "Preparing picon storage. Please wait..."
+msgstr ""
+
 msgid "Preparing recording, please wait..."
+msgstr ""
+
+msgid "Preparing series filenames..."
 msgstr ""
 
 msgid "Preparing... Please wait"
@@ -14810,6 +15613,15 @@ msgstr "Xem trước"
 msgid "Preview menu"
 msgstr "Menu xem trước"
 
+msgid "Preview offset (seconds)"
+msgstr ""
+
+msgid "Preview series filenames"
+msgstr ""
+
+msgid "Preview starting point"
+msgstr ""
+
 msgid "Previous"
 msgstr "Trước"
 
@@ -14823,6 +15635,9 @@ msgstr "Trước"
 
 msgid "Previous channel page"
 msgstr "trang kênh trước"
+
+msgid "Previous page"
+msgstr ""
 
 msgid "Previous/Next page"
 msgstr "trang trước / trang tiếp theo"
@@ -14885,6 +15700,11 @@ msgstr "Xử lý đầu vào từ TV"
 msgid "Processing"
 msgstr ""
 
+#, python-format
+msgid "Processing %d movie in the background"
+msgid_plural "Processing %d movies in the background"
+msgstr[0] ""
+
 msgid "Processor information"
 msgstr ""
 
@@ -14901,7 +15721,7 @@ msgstr "Hồ sơ: Hộp người dùng"
 msgid "Program '%s' needs to be installed to perform this action. Do you want to install the '%s' package to install the program?"
 msgstr ""
 
-msgid "Programme type (PTY)"
+msgid "Program type (PTY)"
 msgstr ""
 
 msgid "Programmlisten History"
@@ -15256,6 +16076,9 @@ msgstr "Ngẫu nhiên"
 msgid "Random Password"
 msgstr ""
 
+msgid "Rating"
+msgstr ""
+
 #, python-format
 msgid "Rating defined by broadcaster - %d"
 msgstr "Xếp hạng được xác định bởi đài phát - %d"
@@ -15263,19 +16086,24 @@ msgstr "Xếp hạng được xác định bởi đài phát - %d"
 msgid "Rating undefined"
 msgstr "Xếp hạng không xác định"
 
+#. TRANSLATORS: %s is the rating from the movie database, for example 7.5.
+#, python-format
+msgid "Rating: %s"
+msgstr ""
+
 msgid "Re-enter new PIN"
 msgstr "Nhập lại mã PIN mới"
 
 msgid "Reachable"
 msgstr ""
 
-msgid "Read Only"
-msgstr ""
-
 msgid "Read Userdata from 'oscam.conf'"
 msgstr "Đọc Userdata từ oscam.conf"
 
 msgid "Read block size"
+msgstr ""
+
+msgid "Read movie folders"
 msgstr ""
 
 msgid "Read-Only"
@@ -15286,6 +16114,12 @@ msgstr ""
 
 msgid "Reader"
 msgstr "Người đọc"
+
+msgid "Reading media information timed out."
+msgstr ""
+
+msgid "Reading media information..."
+msgstr ""
 
 msgid "Ready"
 msgstr ""
@@ -15398,6 +16232,15 @@ msgstr ""
 msgid "Reception sources to scan"
 msgstr ""
 
+msgid "Recognize Blu-ray folders"
+msgstr ""
+
+msgid "Recognize DVD folders"
+msgstr ""
+
+msgid "Recognize movie folders"
+msgstr ""
+
 msgid "Record"
 msgstr "Ghi lại"
 
@@ -15431,6 +16274,9 @@ msgstr ""
 msgid "Recordable media toolbox"
 msgstr "Hộp công cụ ghi có thể ghi"
 
+msgid "Recorded"
+msgstr ""
+
 msgid "Recording"
 msgstr "Ghi âm"
 
@@ -15460,6 +16306,12 @@ msgstr "Bản ghi hủy bỏ PIP"
 msgid "Recording failed"
 msgstr "Kiểu ghi âm"
 
+#, python-format
+msgid ""
+"Recording failed because the channel's programme information could not be received.\n"
+"%s"
+msgstr ""
+
 #, fuzzy
 msgid "Recording finished"
 msgstr "Cài đặt ghi âm"
@@ -15484,6 +16336,15 @@ msgstr "Ghi lại bắt đầu! Dừng timeshift ngay bây giờ ..."
 #, fuzzy
 msgid "Recording stopped"
 msgstr "Kiểu ghi âm"
+
+msgid "Recording title"
+msgstr ""
+
+msgid "Recording title and separator"
+msgstr ""
+
+msgid "Recording title separator"
+msgstr ""
 
 #, fuzzy
 msgid "Recording tuning failed"
@@ -15515,7 +16376,7 @@ msgid "Recordings abort streaming"
 msgstr "Bản ghi hủy bỏ phát trực tuyến"
 
 msgid "Recordings always have priority"
-msgstr "Ghi chép luôGhi chép luôn được ưu tiênn được ưu tiên"
+msgstr "Ghi chép luôn được ưu tiên"
 
 msgid "Recordings may not work correctly without an acceptable directory."
 msgstr ""
@@ -15569,6 +16430,9 @@ msgstr "Làm mới mỗi (tính theo giờ)"
 msgid "Refresh list of RTL-SDR USB tuners"
 msgstr ""
 
+msgid "Refresh movie folder"
+msgstr ""
+
 msgid "Refresh rate"
 msgstr "Tốc độ quét"
 
@@ -15599,8 +16463,17 @@ msgstr "Tập tin thường xuyên"
 msgid "Relative"
 msgstr "Quan hệ"
 
+msgid "Relative date"
+msgstr ""
+
 msgid "Release Notes"
 msgstr "Ghi chú phát hành"
+
+msgid "Release date"
+msgstr ""
+
+msgid "Release year"
+msgstr ""
 
 msgid "Relevant PIDs Routing"
 msgstr "Định tuyến PID có liên quan"
@@ -15636,6 +16509,9 @@ msgstr "Tải lại danh sách đen"
 msgid "Reload the skin without restarting the GUI when switching skins."
 msgstr ""
 
+msgid "Reload view"
+msgstr ""
+
 msgid "Reloading EPG Cache..."
 msgstr "Đang tải lại bộ đệm EPG ..."
 
@@ -15668,6 +16544,9 @@ msgstr "người đáng chú ý"
 
 msgid "Remember last service in PiP"
 msgstr "Ghi nhớ dịch vụ cuối cùng trong PiP"
+
+msgid "Remember play queue"
+msgstr ""
 
 msgid "Remember service PIN"
 msgstr "Ghi nhớ mã PIN dịch vụ"
@@ -15793,6 +16672,9 @@ msgstr ""
 msgid "Remove all user interface data"
 msgstr ""
 
+msgid "Remove chapter markers"
+msgstr ""
+
 msgid "Remove completed timers after"
 msgstr "Xóa bộ định thời đã hoàn thành sau (ngày)"
 
@@ -15802,10 +16684,19 @@ msgstr "Xóa thư mục hiện tại khỏi bookmark"
 msgid "Remove currently selected title"
 msgstr "Xóa tiêu đề hiện được chọn"
 
+msgid "Remove from queue"
+msgstr ""
+
 msgid "Remove highlighted directory from bookmarks"
 msgstr "Xóa thư mục đã chọn khỏi dấu trang"
 
+msgid "Remove orphaned movie companion files"
+msgstr ""
+
 msgid "Remove previously stored services from scanned DAB+ multiplexes. Disable this option to retain services when a multiplex is temporarily unavailable."
+msgstr ""
+
+msgid "Remove selected movies from collection"
 msgstr ""
 
 msgid "Remove service from AutoCam"
@@ -15844,8 +16735,19 @@ msgstr "Xóa dịch vụ"
 msgid "Removing partition table"
 msgstr "Xóa bảng phân vùng"
 
+msgid "Removing the bouquet failed!"
+msgstr ""
+
+msgid "Removing the bouquet files failed!"
+msgstr ""
+
 msgid "Rename"
 msgstr "Đổi tên"
+
+#, python-format
+msgid "Rename %d movie with its companion files?"
+msgid_plural "Rename %d movies with their companion files?"
+msgstr[0] ""
 
 msgid "Rename Directory"
 msgstr ""
@@ -15856,11 +16758,20 @@ msgstr "đổi tên mục nhập"
 msgid "Rename all related files"
 msgstr ""
 
+msgid "Rename collection"
+msgstr ""
+
 msgid "Rename directory/file"
 msgstr ""
 
 msgid "Rename failed!"
 msgstr "Đổi tên thất bại!"
+
+msgid "Rename folder"
+msgstr ""
+
+msgid "Rename movie file and companion files"
+msgstr ""
 
 msgid "Rename name and description for new events"
 msgstr "Đổi tên và mô tả cho các sự kiện mới"
@@ -15938,6 +16849,10 @@ msgid ""
 msgstr ""
 
 msgid "Replace the static radio background with pictures transmitted by the current DAB+ station."
+msgstr ""
+
+#, python-format
+msgid "Repository: %s"
 msgstr ""
 
 msgid "Require a PIN code before resetting the receiver configuration."
@@ -16051,9 +16966,6 @@ msgstr ""
 msgid "Reset persistent PIN code"
 msgstr "Đặt lại mã PIN liên tục"
 
-msgid "Reset playback position"
-msgstr "Đặt lại vị trí phát lại"
-
 msgid "Reset sort order"
 msgstr ""
 
@@ -16115,7 +17027,7 @@ msgstr ""
 msgid "Restart network and remount connections"
 msgstr "Khởi động lại mạng và kết nối lại"
 
-msgid "Restart network to with current setup"
+msgid "Restart network with current setup"
 msgstr "Khởi động lại mạng với thiết lập hiện tại"
 
 msgid "Restart test"
@@ -16152,6 +17064,9 @@ msgstr "Khôi phục cài đặt hệ thống"
 msgid "Restore backups"
 msgstr "Khôi phục bản sao lưu"
 
+msgid "Restore previous playback position"
+msgstr ""
+
 msgid "Restore settings from a backup"
 msgstr "Khôi phục cài đặt từ bản sao lưu"
 
@@ -16159,6 +17074,9 @@ msgid "Restore settings now"
 msgstr ""
 
 msgid "Restore the highlighted slot"
+msgstr ""
+
+msgid "Restore to original location"
 msgstr ""
 
 msgid "Restore your %s %s settings."
@@ -16240,6 +17158,9 @@ msgstr ""
 msgid "Return to previous service"
 msgstr "Quay trở lại dịch vụ trước"
 
+msgid "Reuse recently read folders for this duration. The cache is limited to 32 folders and 10000 entries. Refresh from the context menu to see external changes immediately."
+msgstr ""
+
 msgid "Reverse bouquet buttons"
 msgstr "Nút gói kênh"
 
@@ -16247,6 +17168,9 @@ msgid "Reverse list"
 msgstr "Danh sách ngược"
 
 msgid "Review"
+msgstr ""
+
+msgid "Review last maintenance scan"
 msgstr ""
 
 msgid "Rewind"
@@ -16396,6 +17320,9 @@ msgstr ""
 msgid "Running only"
 msgstr ""
 
+msgid "Runtime"
+msgstr ""
+
 msgid "Russian"
 msgstr "Tiếng nga"
 
@@ -16433,6 +17360,7 @@ msgstr "Điều chỉnh thời gian SCR, kết hợp với ổ cắm SCR và ho�
 msgid "SD"
 msgstr "SD"
 
+#. TRANSLATORS: %s is the slot number, the second %s the optional device name.
 #, python-format
 msgid "SDcard slot %s%s"
 msgstr ""
@@ -16494,7 +17422,7 @@ msgid "Saint Martin (French part)"
 msgstr "Saint Martin (phần tiếng Pháp)"
 
 msgid "Saint Pierre and Miquelon"
-msgstr "Tthánh pierre và miquelon"
+msgstr "Thánh pierre và miquelon"
 
 msgid "Saint Vincent and the Grenadines"
 msgstr "Thánh vincent và Grenadines"
@@ -16520,6 +17448,9 @@ msgstr "Samoa"
 #, fuzzy
 msgid "Samoan"
 msgstr "Samoa"
+
+msgid "Sample rate"
+msgstr ""
 
 msgid "San Marino"
 msgstr "San Marino"
@@ -16613,6 +17544,9 @@ msgstr "Lưu và ghi lại"
 msgid "Save and stop"
 msgstr "Lưu và dừng lại"
 
+msgid "Save available movie information beside video files, including MKV. Existing EIT files are kept. Automatic creation applies to selected files in the folder view; database browsing does not write to sleeping storage."
+msgstr ""
+
 msgid "Save directory on EXIT"
 msgstr "lưu thư mục cuối cùng khi thoát"
 
@@ -16632,11 +17566,17 @@ msgstr "Lưu danh sách phát"
 msgid "Save play list on EXIT"
 msgstr "lưu danh sách phát khi thoát"
 
+msgid "Save queue as M3U playlist"
+msgstr ""
+
 msgid "Save right directory on exit"
 msgstr ""
 
 msgid "Save settings and EPG data."
 msgstr "Lưu cài đặt và dữ liệu EPG"
+
+msgid "Save sorting for this folder"
+msgstr ""
 
 msgid "Save the commands and output to the log file?"
 msgstr "Lưu các lệnh và đầu ra vào một tập tin?"
@@ -16648,6 +17588,9 @@ msgid "Save the log changes and exit"
 msgstr ""
 
 msgid "Save the log of the console messages to a file"
+msgstr ""
+
+msgid "Save the previous playback position and movie duration in the standard .cuts file."
 msgstr ""
 
 msgid "Save the right column directory location on exit."
@@ -16691,6 +17634,9 @@ msgstr ""
 msgid "Saving EPG Cache..."
 msgstr "Lưu bộ nhớ cache EPG ..."
 
+msgid "Saving the bouquet failed!"
+msgstr ""
+
 msgid "Saving time shift files"
 msgstr "Lưu tập tin Timeshift"
 
@@ -16709,6 +17655,7 @@ msgstr "Quét"
 msgid "Scan "
 msgstr "Quét tự động "
 
+#. TRANSLATORS: %s is a modulation, for example QAM16.
 #, python-format
 msgid "Scan %s"
 msgstr "Quét%s"
@@ -16724,6 +17671,9 @@ msgstr ""
 msgid "Scan additional SR"
 msgstr "Quét thêm SR"
 
+msgid "Scan cancelled or folder limit reached."
+msgstr ""
+
 msgid "Scan files..."
 msgstr "Quét tập tin ..."
 
@@ -16734,6 +17684,9 @@ msgid "Scan for local extensions and install them."
 msgstr "Quét các tiện ích mở rộng cục bộ và cài đặt chúng."
 
 msgid "Scan for terrestrial LCNs and create LCN bouquets"
+msgstr ""
+
+msgid "Scan movie folders"
 msgstr ""
 
 msgid "Scan region"
@@ -16773,6 +17726,9 @@ msgid_plural "Scanning completed, %d services found."
 msgstr[0] ""
 
 msgid "Scanning for shares..."
+msgstr ""
+
+msgid "Scanning movie folders in the background"
 msgstr ""
 
 msgid "Scanning swap devices..."
@@ -16839,10 +17795,16 @@ msgstr "khoa học viễn tưởng / giả tưởng / kinh dị"
 msgid "Scope"
 msgstr ""
 
+msgid "Screen layout for this list"
+msgstr ""
+
 msgid "Screen saver mode"
 msgstr ""
 
 msgid "Screen saver movement"
+msgstr ""
+
+msgid "Screen style"
 msgstr ""
 
 msgid "Script Manager"
@@ -16850,6 +17812,12 @@ msgstr ""
 
 msgid "ScriptRunner"
 msgstr "ScriptRunner"
+
+msgid "Scroll down"
+msgstr ""
+
+msgid "Scroll up"
+msgstr ""
 
 msgid "Scrolling Speed"
 msgstr "Tốc độ cuộn"
@@ -16881,6 +17849,9 @@ msgstr "Tìm kiếm chia sẻ mạng"
 msgid "Search in the current view"
 msgstr ""
 
+msgid "Search movie library"
+msgstr ""
+
 msgid "Search packages by name or description"
 msgstr ""
 
@@ -16898,6 +17869,21 @@ msgstr ""
 
 msgid "Searching west ..."
 msgstr "Tìm kiếm về phía tây ..."
+
+#. TRANSLATORS: %(season)s is the season number and %(episode)s the episode number.
+#, python-format
+msgid "Season %(season)s · Episode %(episode)s"
+msgstr ""
+
+#, python-format
+msgid "Season %d"
+msgstr ""
+
+msgid "Season and episode"
+msgstr ""
+
+msgid "Season unknown"
+msgstr ""
 
 msgid "Second cable of motorized LNB"
 msgstr "Cáp thứ hai của LNB cơ giới"
@@ -16968,9 +17954,6 @@ msgstr ""
 
 msgid "Select 'Enabled' if this tuner has a signal cable connected, otherwise select 'Nothing connected'."
 msgstr "Chọn 'được bật' nếu bộ chỉnh này có cáp tín hiệu được kết nối, nếu không thì chọn 'không có gì được kết nối'."
-
-msgid "Select 'No' to only write a log message to the debug log file."
-msgstr "nếu được đặt thành 'không', chỉ một thông báo gỡ lỗi được ghi vào nhật ký gỡ lỗi "
 
 msgid "Select 'Polarization' if using a 'Universal' LNB, otherwise consult your LNB specifications."
 msgstr "Chọn 'phân cực' nếu sử dụng LNB 'phổ quát', nếu không hãy tham khảo bảng thông số LNB của bạn."
@@ -17227,9 +18210,6 @@ msgstr ""
 msgid "Select 'Yes' to use PDC data, if available on the current service, to accurately stop the instant recording at the end of the event."
 msgstr ""
 
-msgid "Select 'Yes' to use alternate GitHub feed IP addresses. This can be helpful if you use a VPN and the normal feeds can't be accessed via the published DNS names."
-msgstr ""
-
 msgid "Select 'Yes' to use legacy navigation where CH+/- swaps the active column. Select 'No' to use the newer unified navigation option for consistent navigation with other screens where LEFT/RIGHT swaps the active column and CH+/- pages up and down the list."
 msgstr ""
 
@@ -17329,6 +18309,9 @@ msgstr ""
 msgid "Select a bouquet"
 msgstr "Chọn một gói kênh"
 
+msgid "Select a connected disk or SD card for the picons."
+msgstr ""
+
 msgid "Select a debug log file to view:"
 msgstr ""
 
@@ -17356,6 +18339,12 @@ msgstr ""
 msgid "Select a duration to be added to the streaming buffer after a streaming error. This extra buffer can help to avoid further streaming issues due to a lack of buffer space."
 msgstr ""
 
+msgid "Select a folder to show again. This does not change database scan paths."
+msgstr ""
+
+msgid "Select a list or grid style. Text styles also work without a movie database. Poster styles require an installed metadata provider. Select legacy mode to use the existing list settings."
+msgstr ""
+
 #, python-format
 msgid "Select a location into which to extract '%s':"
 msgstr ""
@@ -17368,6 +18357,12 @@ msgstr ""
 
 msgid "Select a movie"
 msgstr "Chọn một bộ phim"
+
+msgid "Select a movie folder outside the trashcan."
+msgstr ""
+
+msgid "Select a movie information bar supplied by the skin."
+msgstr ""
 
 msgid "Select a network adapter"
 msgstr "Chọn bộ điều hợp mạng"
@@ -17430,7 +18425,16 @@ msgstr ""
 msgid "Select all lines"
 msgstr ""
 
+msgid "Select all movies in this list"
+msgstr ""
+
+msgid "Select all movies on this page"
+msgstr ""
+
 msgid "Select all related files"
+msgstr ""
+
+msgid "Select an absolute playlist path."
 msgstr ""
 
 msgid "Select an action for the current device"
@@ -17465,6 +18469,11 @@ msgstr "Vui lòng chọn loại EPG mặc định ..."
 
 msgid "Select default File Commander directory:"
 msgstr ""
+
+#, python-format
+msgid "Select destination for %d movie"
+msgid_plural "Select destination for %d movies"
+msgstr[0] ""
 
 msgid "Select destination for:"
 msgstr "Chọn điểm đến cho:"
@@ -17509,9 +18518,6 @@ msgid "Select how quickly the dish should move between satellites."
 msgstr "Chọn cách nhanh chóng các chảo nên di chuyển giữa các vệ tinh."
 
 msgid "Select how the arrow buttons 'UP', 'DOWN', 'LEFT' or 'RIGHT' will act during seek actions."
-msgstr ""
-
-msgid "Select how the descrambled data stream is processed. 'Automatic' uses asynchronous writes (lower CPU usage) with automatic fallback to synchronous if kernel AIO is not supported. 'Synchronous' forces blocking writes (stable, most compatible)."
 msgstr ""
 
 msgid "Select how the number buttons will act during seek actions."
@@ -17595,8 +18601,23 @@ msgstr "Chọn thiết bị đầu vào."
 msgid "Select last browsed service"
 msgstr ""
 
-msgid "Select movie"
-msgstr "Chọn phim"
+msgid "Select maintenance candidates"
+msgstr ""
+
+msgid "Select movie / Mark or unmark movie"
+msgstr ""
+
+msgid "Select movie information or artwork for the receiver display. Small displays fall back to a text layout."
+msgstr ""
+
+msgid "Select movies inside or outside the trashcan separately."
+msgstr ""
+
+msgid "Select one movie to edit its information."
+msgstr ""
+
+msgid "Select one movie to rename its file."
+msgstr ""
 
 msgid "Select only highlighted file"
 msgstr ""
@@ -17645,6 +18666,9 @@ msgid "Select the AM/PM indication for a 12 hour clock. This is ignored for a 24
 msgstr ""
 
 msgid "Select the DNS server(s) that will be used to lookup hostnames to resolve IP addresses."
+msgstr ""
+
+msgid "Select the GStreamer categories to be logged."
 msgstr ""
 
 msgid "Select the HDMI colorimetry to be used while HDR content is shown. This option is only used if 'HDMI colorimetry' is set to 'Auto'."
@@ -17881,6 +18905,9 @@ msgstr "Định cấu hình thời lượng tính bằng phút cho trình bảo 
 msgid "Select the end time before which this timer can be activated. After this time the timer won't be activated even if other conditions are met."
 msgstr ""
 
+msgid "Select the existing movie player behavior for the EXIT button."
+msgstr ""
+
 msgid "Select the fast scan provider and press BLUE to start the scan."
 msgstr ""
 
@@ -17913,6 +18940,9 @@ msgstr ""
 msgid "Select the initial position of the timeline marker. The marker is the vertical line drawn on the EPG that shows the current time. The larger the value the more the marker will move to the right showing more history and less of upcoming events."
 msgstr ""
 
+msgid "Select the initial view when a movie database is enabled. The View action switches between local folders and the movie library."
+msgstr ""
+
 msgid "Select the input connector you want to use."
 msgstr ""
 
@@ -17931,6 +18961,9 @@ msgstr ""
 msgid "Select the layout of the installed plugins in the Plugin Browser screen. NOTE: The change is not immediate but will be seen when Plugin Browser is restarted!"
 msgstr ""
 
+msgid "Select the level of detail to be added to the GStreamer log files."
+msgstr ""
+
 msgid "Select the list of LCN rules to be applied to the scan."
 msgstr ""
 
@@ -17944,11 +18977,18 @@ msgstr ""
 msgid "Select the location where the picon files will be installed."
 msgstr ""
 
+msgid "Select the lowest frequency these CPU cores may run at."
+msgstr ""
+
 msgid "Select the lowest frequency these CPU cores may run at. This frequency is also used in standby."
 msgstr ""
 
 msgid "Select the manufacturer of your SCR device. If the manufacturer is not listed, set 'SCR' to 'User defined' and enter the device parameters manually according to its specifications."
 msgstr "Chọn nhà sản xuất thiết bị SCR của bạn. Nếu nhà sản xuất không được liệt kê, hãy đặt 'SCR' thành 'người dùng xác định' và nhập thủ công các thông số thiết bị theo bảng thông số kỹ thuật của nó."
+
+#, fuzzy
+msgid "Select the maximum size of any single log file. Larger files are trimmed regularly by removing the oldest entries."
+msgstr "Cho phép bạn đặt kích thước tối đa của kích thước nhật ký Gỡ lỗi (MB). Khi đạt được kích thước đó, một tệp mới sẽ được tạo."
 
 msgid "Select the method of restoring screen resolution and framebuffer when leaving teletext."
 msgstr "Chọn phương pháp khôi phục độ phân giải màn hình và bộ đệm khung khi rời teletext."
@@ -17971,8 +19011,14 @@ msgstr ""
 msgid "Select the mountpoint for the device."
 msgstr ""
 
+msgid "Select the movie folder to scan, including subfolders"
+msgstr ""
+
 msgid "Select the movie path"
 msgstr "Chọn đường dẫn phim"
+
+msgid "Select the movie selection screen layout supplied by the skin."
+msgstr ""
 
 msgid "Select the network data rate below which the timer should activate as specified. Traffic above this rate with deactivate the timer."
 msgstr ""
@@ -17993,6 +19039,12 @@ msgstr ""
 msgid "Select the next item in the list"
 msgstr ""
 
+msgid "Select the number of Python crashes that will show the crash screen and write a crash log. Later crashes are hidden until the restart limit has been reached. If 'Never' is selected the first crash will still be logged."
+msgstr "Nếu 'không bao giờ', sẽ viết nhật ký sự cố mặc dù đó là lần đầu tiên."
+
+msgid "Select the number of crashes for which a recovery will be attempted before a GUI restart is forced. If 'Never' is selected a GUI restart will be forced after 100 crashes."
+msgstr "Nếu 'không bao giờ', sẽ buộc khởi động lại mặc dù sau 100 lần gặp sự cố."
+
 msgid "Select the number of events to be kept in the time shift buffer. Events in excess of this limit will be removed during cleanup. A buffer may contain several physical file parts, which count as one. Buffers still in use remain protected, so the limit may be temporarily exceeded."
 msgstr ""
 
@@ -18000,6 +19052,9 @@ msgid "Select the number of services to be shown in the list."
 msgstr "Cấu hình số lượng hàng được hiển thị."
 
 msgid "Select the number of times to retry a task if an error occurs when running the task."
+msgstr ""
+
+msgid "Select the playlist to load."
 msgstr ""
 
 msgid "Select the preferred service information to display, in addition to the service number, for the service selection pop up screen."
@@ -18194,6 +19249,9 @@ msgstr "Chọn chế độ video"
 msgid "Select video output port with UP/DOWN buttons"
 msgstr ""
 
+msgid "Select view and sorting for this movie list"
+msgstr ""
+
 msgid "Select what action to take when reaching the end of a media file during playback."
 msgstr "Khi đến cuối tệp trong khi phát lại, bạn có thể chọn hành vi của hộp."
 
@@ -18377,7 +19435,7 @@ msgstr "Sê-nê-gan"
 msgid "Sensibility skips"
 msgstr ""
 
-msgid "Seperate titles with a main menu"
+msgid "Separate titles with a main menu"
 msgstr "Các tiêu đề riêng biệt với một menu chính"
 
 msgid "Sequence repeat"
@@ -18396,6 +19454,15 @@ msgid "Serial No"
 msgstr "Không có nối tiếp"
 
 msgid "Serial number"
+msgstr ""
+
+msgid "Series"
+msgstr ""
+
+msgid "Series episode sort order"
+msgstr ""
+
+msgid "Series information and episode numbers"
 msgstr ""
 
 msgid "Serious Classical"
@@ -18756,6 +19823,9 @@ msgid ""
 "Press YELLOW to set the time zone via geolocation."
 msgstr ""
 
+msgid "Set the time prefix for each line in the log file. The 'Boot time' is the number of seconds since your %s %s was last booted."
+msgstr ""
+
 msgid "Set the time to hide the InfoBar."
 msgstr "Đặt thời gian để ẩn infobar."
 
@@ -18812,10 +19882,10 @@ msgstr ""
 msgid "Set to 'Yes' to enable sending the same TV commands for Deep Standby as for regular Standby."
 msgstr ""
 
-msgid "Set to yes for debugging the root cause of a spinner."
-msgstr "Đặt thành có để gỡ lỗi nguyên nhân gốc của spinner."
-
 msgid "Set up network"
+msgstr ""
+
+msgid "Set up the Plugin Browser. Here you can select which plugins are shown in the Plugin Browser."
 msgstr ""
 
 msgid "Set up tuner [TUNER]"
@@ -18886,9 +19956,6 @@ msgid "Setup Network Services (Samba, Ftp, NFS, ...)"
 msgstr "Thiết lập dịch vụ mạng (Samba, Ftp, NFS, ...)"
 
 msgid "Setup Plugin Browser"
-msgstr ""
-
-msgid "Setup PluginBrowser. Here you can select which Plugins are showed in the PluginBrowser"
 msgstr ""
 
 msgid "Setup Plugins"
@@ -19105,6 +20172,9 @@ msgstr ""
 msgid "Show CI messages"
 msgstr "Hiển thị tin nhắn CI"
 
+msgid "Show CW notifications"
+msgstr ""
+
 msgid "Show Capabilities"
 msgstr ""
 
@@ -19180,7 +20250,7 @@ msgstr "Hiển thị trực tiếp trong MiniTV"
 msgid "Show Log"
 msgstr "Hiển thị nhật ký"
 
-msgid "Show Log Manager in Extension Menu"
+msgid "Show Log Manager in Extensions"
 msgstr "Hiển thị Trình quản lý nhật ký trong danh sách tiện ích mở rộng?"
 
 msgid "Show M2k packages"
@@ -19276,6 +20346,9 @@ msgstr ""
 msgid "Show System Plugin packages"
 msgstr ""
 
+msgid "Show TS, MKV and other formats in the file information field. Classic layouts append this information to the title."
+msgstr ""
+
 msgid "Show Timer List"
 msgstr "Hiển thị danh sách hẹn giờ"
 
@@ -19295,6 +20368,9 @@ msgid "Show Vertical EPG"
 msgstr "Hiển thị EPG dọc"
 
 msgid "Show Web Link packages"
+msgstr ""
+
+msgid "Show a dynamic collection across movie folders. With a movie database it uses indexed files; otherwise a read-only background task creates a snapshot."
 msgstr ""
 
 msgid "Show a spinning logo when the system is busy."
@@ -19330,10 +20406,16 @@ msgstr "Hiển thị nền trong Chế độ radio"
 msgid "Show background when tuned to a radio channel."
 msgstr "Hiển thị nền khi điều chỉnh đến một kênh radio."
 
+msgid "Show bookmarks in the movie list"
+msgstr ""
+
 msgid "Show bouquet on launch"
 msgstr "Hiển thị gói kênh khi ra mắt"
 
 msgid "Show build information"
+msgstr ""
+
+msgid "Show cached movie counts and sizes. Update the cache explicitly from Movie maintenance in the context menu. Browsing does not scan subfolders."
 msgstr ""
 
 #, python-format
@@ -19358,9 +20440,6 @@ msgstr "Hiển thị cột"
 msgid "Show commit log information"
 msgstr ""
 
-msgid "Show crash info on screen and write crash log for x times"
-msgstr "Hiển thị thông tin sự cố trên màn hình và viết nhật ký sự cố cho x lần"
-
 msgid "Show crypto icons"
 msgstr "Hiển thị biểu tượng  điện tử"
 
@@ -19368,6 +20447,12 @@ msgid "Show crypto info in InfoBar"
 msgstr "Hiển thị thông tin về t điện tử trong infobar"
 
 msgid "Show current directory"
+msgstr ""
+
+msgid "Show current recording length"
+msgstr ""
+
+msgid "Show cut copy number"
 msgstr ""
 
 msgid "Show debug log information"
@@ -19415,6 +20500,9 @@ msgstr "Hiển thị tiến trình sự kiện trong lựa chọn kênh"
 msgid "Show eventinfo plugins"
 msgstr "Hiển thị plugin eventinfo"
 
+msgid "Show existing movie bookmarks as virtual folder entries. Their targets are accessed only when opened."
+msgstr ""
+
 msgid "Show extended description"
 msgstr "Hiển thị mô tả mở rộng"
 
@@ -19431,6 +20519,9 @@ msgid "Show files backed up by default"
 msgstr "Hiển thị tập tin được sao lưu theo mặc định"
 
 msgid "Show first picture"
+msgstr ""
+
+msgid "Show folders"
 msgstr ""
 
 msgid "Show free space in timer view"
@@ -19470,6 +20561,9 @@ msgstr "Hiển thị nhiệm vụ công việc trong phần mở rộng"
 msgid "Show last picture"
 msgstr ""
 
+msgid "Show links to files and folders. Broken links are omitted when the directory is refreshed."
+msgstr ""
+
 msgid "Show list of bouquets"
 msgstr ""
 
@@ -19493,6 +20587,12 @@ msgstr "Hiển thị menu"
 
 msgid "Show message when recording starts"
 msgstr "Hiển thị thông báo khi bắt đầu ghi"
+
+msgid "Show movie format"
+msgstr ""
+
+msgid "Show movie information"
+msgstr ""
 
 msgid "Show movie lengths in movie list"
 msgstr "Hiển thị thời lượng phim trong Movielist"
@@ -19553,6 +20653,9 @@ msgstr "Hiển thị dòng chia tay giữa các sự kiện."
 
 msgid "Show persistent InfoBar while paused"
 msgstr "Hiển thị infobar vĩnh viễn trong khi tạm dừng"
+
+msgid "Show physical folders. Parent navigation, the trashcan, bookmarks, virtual collections and recognized movie structures remain accessible."
+msgstr ""
 
 msgid "Show picon background color"
 msgstr "Hiển thị màu nền picon"
@@ -19678,6 +20781,9 @@ msgstr "Hiển thị menu phụ đề nhanh"
 msgid "Show subtitle selection"
 msgstr "Hiển thị lựa chọn phụ đề"
 
+msgid "Show symbolic links"
+msgstr ""
+
 msgid "Show system information"
 msgstr ""
 
@@ -19708,7 +20814,13 @@ msgstr ""
 msgid "Show the about screen"
 msgstr ""
 
+msgid "Show the cut copy suffix, such as _001, even when the recording title comes from metadata. This is not the number of chapter markers."
+msgstr ""
+
 msgid "Show the last opkg command's output"
+msgstr ""
+
+msgid "Show the measured length of active recordings in the file information field, updated once a minute in the file view. Database views use cached metadata."
 msgstr ""
 
 msgid "Show the task list"
@@ -19748,6 +20860,9 @@ msgstr "Hiển thị định dạng video không xác định là"
 msgid "Show vertical Program Guide"
 msgstr "Hiển thị Hướng dẫn chương trình dọc"
 
+msgid "Show virtual folders first, or sort them among movies by the current title or recording date order."
+msgstr ""
+
 msgid "Show warning before restart"
 msgstr "Hiển thị cảnh báo trước khi khởi động lại"
 
@@ -19776,10 +20891,10 @@ msgstr ""
 msgid "Showiframe"
 msgstr ""
 
-msgid "Shows Plugins Browser. Here you can setup installed Plugin"
-msgstr "Hiển thị trình duyệt Plugins. Tại đây bạn có thể thiết lập Plugin đã cài đặt"
-
 msgid "Shows a QR code to open the online manual on your phone or PC"
+msgstr ""
+
+msgid "Shows a short message on screen when a descrambling key (CW) arrives too late or does not open the channel. The details are always written to the debug log."
 msgstr ""
 
 msgid "Shows available plugins. Here you can download and install them"
@@ -19790,6 +20905,9 @@ msgstr "Hiển thị các softcam có sẵn. Tại đây bạn có thể tải x
 
 msgid "Shows live TV or informations on LCD."
 msgstr "Hiển thị truyền hình trực tiếp hoặc thông tin trên LCD."
+
+msgid "Shows the Plugin Browser. Here you can set up installed plugins."
+msgstr "Hiển thị trình duyệt Plugins. Tại đây bạn có thể thiết lập Plugin đã cài đặt"
 
 msgid "Shows the icons when new/unseen, else will not show an icon."
 msgstr "Hiển thị các biểu tượng khi mới / chưa thấy, người khác sẽ không hiển thị biểu tượng."
@@ -19818,9 +20936,6 @@ msgstr "Cạnh bên nhau"
 
 msgid "Sierra Leone"
 msgstr "Sierra Leone"
-
-msgid "Sigma Designs"
-msgstr ""
 
 msgid "Signal Finder"
 msgstr "Công cụ tìm tín hiệu"
@@ -19854,6 +20969,9 @@ msgstr "Đơn giản"
 
 msgid "Simplified Chinese"
 msgstr "Tiếng Trung - Đơn giản hóa"
+
+msgid "Since the previous visit"
+msgstr ""
 
 msgid "Sindhi"
 msgstr ""
@@ -19971,12 +21089,16 @@ msgstr ""
 msgid "Skip sensibility for '%s' button"
 msgstr ""
 
+msgid "Skip this many seconds after the chosen preview starting point."
+msgstr ""
+
 msgid "Skip time for '%s' button"
 msgstr ""
 
 msgid "Skip time for '%s'/'%s' buttons"
 msgstr ""
 
+#. TRANSLATORS: Both %s are the number key 1 to 9. "%s0%%" becomes 10% to 90% and "%s%%" adds 1% to 9%.
 #, python-format
 msgid "Skip to %s0%% position (Add %s%% on second press)"
 msgstr ""
@@ -20087,10 +21209,12 @@ msgstr ""
 msgid "Slot %s: %s as USB Recovery"
 msgstr ""
 
+#. TRANSLATORS: %s is the slot number and the second %s the slot type such as eMMC or USB.
 #, python-format
 msgid "Slot '%s' %s"
 msgstr ""
 
+#. TRANSLATORS: Slot number, slot type, image name and an optional marker for the current image.
 #, python-format
 msgid "Slot '%s' %s: %s%s"
 msgstr ""
@@ -20111,7 +21235,7 @@ msgid "Slot count"
 msgstr ""
 
 #, python-format
-msgid "Slots have been extended by %d..\n"
+msgid "Slots have been extended by %d.\n"
 msgstr ""
 
 msgid "Slovak"
@@ -20302,9 +21426,6 @@ msgstr "Xin lỗi, cấu hình MiniDLNA bị thiếu"
 msgid "Sorry feeds are down for maintenance, please try again later."
 msgstr "Xin lỗi, nguồn cấp dữ liệu bị ngừng bảo trì, vui lòng thử lại sau."
 
-msgid "Sorry it is only possible to record 2 channels at once!"
-msgstr "Xin lỗi chỉ có thể ghi 2 kênh cùng một lúc"
-
 msgid "Sorry no backups found!"
 msgstr "Xin lỗi không tìm thấy bản sao lưu!"
 
@@ -20314,6 +21435,9 @@ msgstr "Xin lỗi uShare Config bị thiếu"
 #, python-format
 msgid "Sorry, %s has not been installed!"
 msgstr "Xin lỗi,%s chưa được cài đặt!"
+
+msgid "Sorry, it is only possible to record 2 channels at once!"
+msgstr "Xin lỗi chỉ có thể ghi 2 kênh cùng một lúc"
 
 msgid "Sorry, no backups found!"
 msgstr "Xin lỗi, không tìm thấy bản sao lưu!"
@@ -20358,6 +21482,9 @@ msgstr ""
 msgid "Sort by default"
 msgstr "Sắp xếp theo mặc định"
 
+msgid "Sort folders with movies"
+msgstr ""
+
 msgid "Sort list by"
 msgstr "Sắp xếp danh sách theo"
 
@@ -20370,6 +21497,12 @@ msgstr "Sắp xếp thứ tự cho các mục menu"
 
 msgid "Sort playlists"
 msgstr "sắp xếp danh sách phát"
+
+msgid "Sort the whole catalogue before pagination. Long PVR/File temporarily selects another order."
+msgstr ""
+
+msgid "Sort this movie list"
+msgstr ""
 
 #, python-format
 msgid "Sort: Directories by %s %s; Files by %s %s."
@@ -20392,6 +21525,9 @@ msgid "Sound carrier"
 msgstr "Tốc độ chuyền âm thanh"
 
 msgid "Source Packages"
+msgstr ""
+
+msgid "Source and destination are identical."
 msgstr ""
 
 msgid "Source request"
@@ -20543,6 +21679,12 @@ msgstr ""
 msgid "Start an instant recording"
 msgstr ""
 
+msgid "Start at the first early chapter marker"
+msgstr ""
+
+msgid "Start at the resume position, the beginning or the first early chapter marker. Preview does not save playback positions or change watch status."
+msgstr ""
+
 msgid "Start date"
 msgstr ""
 
@@ -20574,6 +21716,9 @@ msgid "Start offline decode"
 msgstr "Bắt đầu giải mã ngoại tuyến"
 
 msgid "Start or Stop service"
+msgstr ""
+
+msgid "Start or end multi selection"
 msgstr ""
 
 msgid "Start or stop the selected swap"
@@ -20608,6 +21753,12 @@ msgstr "Thời gian bắt đầu"
 
 msgid "Start time shift"
 msgstr "Bắt đầu timeshift"
+
+msgid "Start view"
+msgstr ""
+
+msgid "Start watched movies from the beginning"
+msgstr ""
 
 msgid "Start/stop slide show"
 msgstr "Bắt đầu / dừng trình chiếu"
@@ -20687,6 +21838,12 @@ msgstr ""
 msgid "Stay in time shift at buffer end (for plugins)"
 msgstr ""
 
+msgid "Stay on the marked movie, move to the next movie, or continue in the last navigation direction."
+msgstr ""
+
+msgid "Stay on the movie"
+msgstr ""
+
 msgid "Step"
 msgstr ""
 
@@ -20728,6 +21885,9 @@ msgstr ""
 
 msgid "Stop entry"
 msgstr "Dừng nhập cảnh"
+
+msgid "Stop playback or preview before changing this movie."
+msgstr ""
 
 msgid "Stop playing this movie?"
 msgstr "Dừng chơi phim này?"
@@ -20906,6 +22066,9 @@ msgstr "Sọc"
 
 msgid "Style:"
 msgstr "Phong cách:"
+
+msgid "Subchannel ID"
+msgstr ""
 
 msgid "Subnet mask"
 msgstr ""
@@ -21114,8 +22277,17 @@ msgstr "Chuyển đổi giữa filelist / danh sách phát"
 msgid "Switch config"
 msgstr "Chuyển cấu hình"
 
+msgid "Switch movie and file information"
+msgstr ""
+
+msgid "Switch off HDMI sound when listening through an optical receiver."
+msgstr ""
+
 msgid "Switch off the TV to correct input"
 msgstr "Tắt TV để nhập chính xác"
+
+msgid "Switch the fan on at"
+msgstr ""
 
 msgid "Switch to 720p video"
 msgstr ""
@@ -21167,6 +22339,9 @@ msgstr ""
 msgid "Switch to the other column"
 msgstr ""
 
+msgid "Switch to the recording channel"
+msgstr ""
+
 msgid "Switch to the right column"
 msgstr ""
 
@@ -21200,9 +22375,6 @@ msgstr "Đồng bộ hóa thời gian sử dụng"
 msgid "Synchronize system time using transponder or Internet."
 msgstr "Đồng bộ hóa thời gian hệ thống bằng cách sử dụng transponder hoặc internet."
 
-msgid "Synchronous"
-msgstr ""
-
 msgid "Syrian Arab Republic"
 msgstr "Cộng Hòa Arab Syrian"
 
@@ -21226,6 +22398,12 @@ msgstr ""
 
 msgid "System Setup"
 msgstr "Thiết lập hệ thống"
+
+msgid "System date and time"
+msgstr ""
+
+msgid "System date format"
+msgstr ""
 
 msgid "System information"
 msgstr ""
@@ -21303,8 +22481,14 @@ msgstr ""
 msgid "Tagalog"
 msgstr ""
 
+msgid "Tagline"
+msgstr ""
+
 msgid "Tags"
 msgstr "Cột thẻ"
+
+msgid "Tags can only be edited for recordings with a .meta file."
+msgstr ""
 
 #, fuzzy
 msgid "Tahitian"
@@ -21525,7 +22709,7 @@ msgid "The %s %s stores the EPG data every selected number of hours."
 msgstr "Lưu% s% s trữ dữ liệu EPG mỗi (giờ)."
 
 #, python-format
-msgid "The %s %s will reboot within 1 seconds."
+msgid "The %s %s will reboot within 1 second."
 msgstr ""
 
 #, python-format
@@ -21674,6 +22858,9 @@ msgstr ""
 msgid "The backup can take up to about 15 minutes to complete."
 msgstr ""
 
+msgid "The bookmarked folder is not available."
+msgstr ""
+
 msgid ""
 "The channel may support VPS\n"
 " Do you want to enable VPS?"
@@ -21682,7 +22869,16 @@ msgstr ""
 msgid "The command to wake from Standby will be sent multiple times."
 msgstr ""
 
+msgid "The companion file changed or belongs to a movie again."
+msgstr ""
+
+msgid "The complete movie is at the destination, but some source files could not be removed."
+msgstr ""
+
 msgid "The continuation recording could not be identified safely. Both recordings have been kept and will not be merged."
+msgstr ""
+
+msgid "The control word received does not open this channel"
 msgstr ""
 
 msgid "The current time shift buffer is no longer available."
@@ -21690,6 +22886,9 @@ msgstr ""
 
 #, python-format
 msgid "The custom mount point for '%s' is empty!"
+msgstr ""
+
+msgid "The cut list is damaged; it was left unchanged."
 msgstr ""
 
 msgid ""
@@ -21701,6 +22900,13 @@ msgstr ""
 
 msgid "The default settings are wake up time - 5 minutes and timer begin time + 5 minutes. This setting changed the time window before the wake up time. So can be detected a wake up by a timer even at very early starting receivers."
 msgstr "Cài đặt mặc định là thời gian thức dậy - 5 phút và thời gian bắt đầu hẹn giờ + 5 phút. Cài đặt này đã thay đổi cửa sổ thời gian trước thời gian thức dậy. Vì vậy, có thể được phát hiện một thức dậy bởi một bộ đếm thời gian ngay cả ở các máy thu bắt đầu rất sớm."
+
+#, python-format
+msgid "The destination '%s' already exists. Choose an empty destination or move the picons manually."
+msgstr ""
+
+msgid "The destination changed during the operation."
+msgstr ""
 
 msgid "The detailed information is intended for developers only."
 msgstr ""
@@ -21716,6 +22922,10 @@ msgid ""
 "The energy timer wants to set the %s %s to %s.\n"
 "\n"
 "Press OK to continue using the %s %s."
+msgstr ""
+
+#, python-format
+msgid "The fan switches on when the SoC or the RAM reaches this temperature and off again %d °C below it."
 msgstr ""
 
 #, python-format
@@ -21757,6 +22967,9 @@ msgstr ""
 msgid "The loopthrough setting is wrong."
 msgstr "Cài đặt vòng lặp là sai."
 
+msgid "The manual maintenance scan offers watched movies only when neither the movie nor its playback position has changed within this many days. Review and select candidates in the context menu before moving them to the trashcan."
+msgstr ""
+
 msgid "The manufacturer STARTUP device cannot be mounted for inspection."
 msgstr ""
 
@@ -21778,13 +22991,68 @@ msgstr ""
 msgid "The mount point '%s' is used by more than one share."
 msgstr ""
 
+msgid "The movie duration is unknown."
+msgstr ""
+
+msgid "The movie file is still being written. Try again later."
+msgstr ""
+
+msgid "The movie folder or companion file changed."
+msgstr ""
+
+msgid "The movie is currently being recorded."
+msgstr ""
+
+msgid "The movie or its playback position changed since the maintenance scan. Scan again."
+msgstr ""
+
+#. TRANSLATORS: %s is a comma separated list of file paths.
+#, python-format
+msgid "The operation failed. Some files remain at the destination: %s"
+msgstr ""
+
+msgid "The original location is unknown. Use Move to select a destination."
+msgstr ""
+
 msgid "The panic channel was not found. Please select it again in Channel Selection Settings."
 msgstr ""
 
-msgid "The picon directory already exists and must be removed. Do you want to proceed?"
+msgid "The picon destination has too few free file entries (inodes). Select a smaller picon package or another storage device."
+msgstr ""
+
+msgid "The picon destination is read-only or does not have enough free space."
+msgstr ""
+
+msgid "The picon destination must be outside the existing picon directory."
+msgstr ""
+
+msgid "The picon package could not be installed. Check the install location, free space and available file entries (inodes) on the image and the destination."
+msgstr ""
+
+#, python-format
+msgid "The picon path '%s' is not a directory."
+msgstr ""
+
+msgid "The picon storage device is read-only or full."
+msgstr ""
+
+msgid "The play queue is empty"
+msgstr ""
+
+#, python-format
+msgid "The playlist '%s' already exists. Do you want to replace it?"
+msgstr ""
+
+msgid "The playlist contains too many movies."
+msgstr ""
+
+msgid "The playlist is too large."
 msgstr ""
 
 msgid "The positioner tuner is currently unavailable. Stop recordings or other services using this tuner and try again."
+msgstr ""
+
+msgid "The preview shows the first 20 filenames."
 msgstr ""
 
 msgid "The previous mount point is already in use."
@@ -21794,7 +23062,16 @@ msgstr ""
 msgid "The process will take approximately %d minutes to complete."
 msgstr ""
 
+msgid "The recording changed while the operation was running."
+msgstr ""
+
 msgid "The recording end time has already passed."
+msgstr ""
+
+msgid "The recording is still running. Switch to its live channel?"
+msgstr ""
+
+msgid "The recording metadata is too large; it was left unchanged."
 msgstr ""
 
 msgid "The requested recording conflicts with other timers. What do you want to do?"
@@ -21816,11 +23093,17 @@ msgstr ""
 msgid "The running Enigma2 version cannot safely save an active time shift buffer."
 msgstr ""
 
+msgid "The running image slot could not be identified. Nothing was flashed."
+msgstr ""
+
 msgid "The running system's file system cannot be checked."
 msgstr ""
 
 msgid "The saved PIN was cleared."
 msgstr "Mã PIN đã lưu đã bị xóa."
+
+msgid "The selected MultiBoot slot is unavailable. Nothing was flashed."
+msgstr ""
 
 msgid ""
 "The selected channel doesn't support VPS for manually programmed timers!\n"
@@ -21833,7 +23116,14 @@ msgstr ""
 msgid "The selected device is too small. At least 3 GB is required."
 msgstr ""
 
+#. TRANSLATORS: %(count)d is the number of movies being recorded and %(total)d the number of selected movies.
+msgid "The selected movie is being recorded."
+msgstr ""
+
 msgid "The selected storage device is no longer available."
+msgstr ""
+
+msgid "The selection has changed. Please open the menu again."
 msgstr ""
 
 msgid "The service list is reloaded."
@@ -21890,6 +23180,21 @@ msgstr ""
 msgid "The timer file '%s' is corrupt and could not be loaded."
 msgstr ""
 
+msgid "The trash index is damaged."
+msgstr ""
+
+msgid "The trash index is too large."
+msgstr ""
+
+msgid "The trash index must not be a symbolic link."
+msgstr ""
+
+msgid "The trashcan and the movie must be on the same mounted filesystem. No files were copied."
+msgstr ""
+
+msgid "The trashcan must be a directory on the movie's filesystem."
+msgstr ""
+
 msgid ""
 "The unicable connection setting is wrong.\n"
 "Maybe recursive connection of tuners."
@@ -21925,6 +23230,9 @@ msgid "There are no actions available to process '%s'!"
 msgstr ""
 
 msgid "There are no items currently available for this screen."
+msgstr ""
+
+msgid "There are no movies to play in this list."
 msgstr ""
 
 msgid "There are no repositories defined so commit logs are unavailable!"
@@ -22000,9 +23308,15 @@ msgstr ""
 msgid "This device has multiple mount points. Unmount them before checking the file system."
 msgstr ""
 
+msgid "This directory is locked for movie file changes."
+msgstr ""
+
 #, python-format
 msgid "This field allows you to search an additional symbol rate up to %s."
 msgstr "Trường này cho phép bạn tìm kiếm tỷ lệ biểu tượng bổ sung lên đến%s."
+
+msgid "This folder is locked by a parent folder."
+msgstr ""
 
 msgid "This function is not available as processing of large files may take too long to run on this hardware."
 msgstr ""
@@ -22034,6 +23348,9 @@ msgid "This menu contains selections to display information about the receiver."
 msgstr ""
 
 msgid "This menu offers options related managing the software on the %s %s."
+msgstr ""
+
+msgid "This movie is currently unavailable. Check its storage device or network mount."
 msgstr ""
 
 msgid "This offset will only be used if the channel does not have its own volume offset."
@@ -22182,14 +23499,14 @@ msgstr "Tùy chọn này cấu hình độ trễ âm thanh chung của các rãn
 msgid "This option set the level of suppression of mosquito noise (Mosquito Noise is random aliasing as a result of strong compression). Obviously this goes at the cost of picture details."
 msgstr "Tùy chọn này đặt mức độ triệt tiêu tiếng ồn của muỗi (Tiếng ồn của muỗi là răng cưa ngẫu nhiên do nén mạnh). Rõ ràng điều này đi với chi phí hình ảnh chi tiết."
 
-msgid "This option sets  the picture contrast."
-msgstr "Tùy chọn này đặt độ tương phản hình ảnh."
-
 msgid "This option sets the picture brightness."
 msgstr "Tùy chọn này đặt độ sáng của hình ảnh."
 
 msgid "This option sets the picture color space."
 msgstr "Tùy chọn này đặt không gian màu hình ảnh."
+
+msgid "This option sets the picture contrast."
+msgstr "Tùy chọn này đặt độ tương phản hình ảnh."
 
 msgid "This option sets the picture flesh tones."
 msgstr "Tùy chọn này đặt tông màu  hình ảnh."
@@ -22209,14 +23526,20 @@ msgstr "Tùy chọn này đặt việc triệt tiêu các đường viền kỹ 
 msgid "This option sets up the picture sharpness, used when the picture is being upscaled."
 msgstr "Tùy chọn này thiết lập độ sắc nét của hình ảnh, được sử dụng khi hình ảnh được nâng cấp."
 
+msgid "This playlist contains unsupported files. Play queues support video and audio files; open DVD images individually."
+msgstr ""
+
+msgid "This provider supplies movie information but no browsable library."
+msgstr ""
+
 msgid "This recording has already ended."
+msgstr ""
+
+msgid "This service is not a local movie file."
 msgstr ""
 
 msgid "This service is protected by a parental control PIN!"
 msgstr "dịch vụ này được bảo vệ bởi pin kiểm soát của phụ huynh"
-
-msgid "This sets the prefix for each line in the debug log. The 'Boot time' is the number of seconds since your %s %s was last booted."
-msgstr ""
 
 msgid "This setting allows the tuner configuration to be a duplication of another configured tuner."
 msgstr "Cài đặt này cho phép cấu hình bộ chỉnh tần trùng lặp với cách cấu hình bộ chỉnh khác."
@@ -22266,6 +23589,9 @@ msgid "Tibetan"
 msgstr ""
 
 msgid "Tigrinya"
+msgstr ""
+
+msgid "Tiles"
 msgstr ""
 
 msgid "Time"
@@ -22473,6 +23799,12 @@ msgstr "Timor-Leste"
 msgid "Title"
 msgstr "Chức vụ"
 
+msgid "Title (A–Z)"
+msgstr ""
+
+msgid "Title (Z–A)"
+msgstr ""
+
 msgid "Title properties"
 msgstr "Thuộc tính tiêu đề"
 
@@ -22573,6 +23905,9 @@ msgstr ""
 msgid "Toggle selections"
 msgstr ""
 
+msgid "Toggle series grouping for this folder"
+msgstr ""
+
 #, fuzzy
 msgid "Toggle service name display"
 msgstr "Sắp xếp tên dịch vụ"
@@ -22604,6 +23939,18 @@ msgstr "Chế độ tone"
 
 msgid "Tonga"
 msgstr "Lưỡi"
+
+msgid "Too many candidates. Scan a smaller movie folder."
+msgstr ""
+
+msgid "Too many entries. Scan a smaller movie folder."
+msgstr ""
+
+msgid "Too many movies. Scan a smaller movie folder."
+msgstr ""
+
+msgid "Too many pending movie database changes. Reconnect the database first."
+msgstr ""
 
 msgid "Top"
 msgstr "hàng đầu"
@@ -22648,6 +23995,9 @@ msgstr "du lịch / du lịch"
 msgid "Track"
 msgstr "Theo dõi"
 
+msgid "Track language"
+msgstr ""
+
 msgid "Traditional"
 msgstr ""
 
@@ -22661,6 +24011,9 @@ msgid "Transcode"
 msgstr "Chuyển mã"
 
 msgid "Transcoding"
+msgstr ""
+
+msgid "Transfer characteristics"
 msgstr ""
 
 msgid "Translate Subs On This Service"
@@ -22754,9 +24107,6 @@ msgstr "Hãy thử tìm bộ tiếp sóng đã sử dụng trong mạng cáp .. 
 
 msgid "Try to find used transponders in terrestrial network.. please wait..."
 msgstr "Hãy thử tìm các bộ tiếp sóng đã sử dụng trong mạng mặt đất .. vui lòng đợi ..."
-
-msgid "Try to prevent reboots for software errors and maintain of the availability for the receiver."
-msgstr "Cố gắng ngăn chặn khởi động lại cho lỗi phần mềm và duy trì tính khả dụng cho người nhận."
 
 msgid "Try to send repeated commands if not all commands were executed (e.g. TV wake up, but not switched to correct input)."
 msgstr ""
@@ -22989,7 +24339,7 @@ msgstr "Chế độ nút Lên / Xuống"
 msgid "UP/DOWN buttons also for 'all up/down'"
 msgstr "Nút lên / xuống cũng cho 'tất cả lên / xuống'?"
 
-msgid "UP80  (keymap.u80)"
+msgid "UP80 (keymap.u80)"
 msgstr "UP80  (keymap.u80)"
 
 msgid "URL"
@@ -23055,9 +24405,20 @@ msgid "Ukrainian"
 msgstr "Tiếng Ukraina"
 
 #, python-format
+msgid "Unable to access '%s'."
+msgstr ""
+
+msgid "Unable to access the script directory."
+msgstr ""
+
+#, python-format
 msgid ""
 "Unable to change swap state for '%s'.\n"
 "%s"
+msgstr ""
+
+#, python-format
+msgid "Unable to change the picon storage location: %s"
 msgstr ""
 
 #, python-format
@@ -23081,8 +24442,15 @@ msgstr ""
 msgid "Unable to load package information!"
 msgstr ""
 
+msgid "Unable to move the movie without overwriting existing files."
+msgstr ""
+
 #, python-format
 msgid "Unable to open tuner (%d)"
+msgstr ""
+
+#, python-format
+msgid "Unable to prepare picon storage: %s"
 msgstr ""
 
 msgid "Unable to prepare the bouquet update. The scan will continue without updating bouquets."
@@ -23136,13 +24504,17 @@ msgstr ""
 msgid "Unable to validate the Unicable position for LNB %d: %s!"
 msgstr ""
 
-msgid "Unable to write the time shift event information."
+msgid "Unassigned / pending recordings"
 msgstr ""
 
 msgid "Unattended upgrade without GUI"
 msgstr "Nâng cấp không giám sát mà không cần GUI"
 
 msgid "Unavailable"
+msgstr ""
+
+#, python-format
+msgid "Unavailable: %s"
 msgstr ""
 
 #, fuzzy
@@ -23248,8 +24620,18 @@ msgstr ""
 msgid "Unless set to 'disabled' you get a preview of channels inside the EPG list."
 msgstr "Trừ khi được đặt thành 'bị vô hiệu hóa, bạn sẽ có bản xem trước các kênh trong danh sách EPG."
 
+msgid "Unlimited"
+msgstr ""
+
+#, python-format
+msgid "Unlock the folder '%s'?"
+msgstr ""
+
 msgid "Unmark As Dedicated 3D Service"
 msgstr "Bỏ đánh dấu dịch vụ dưới dạng dịch vụ 3D chuyên dụng"
+
+msgid "Unmark movie"
+msgstr ""
 
 msgid "Unmount"
 msgstr "Vô song"
@@ -23282,6 +24664,9 @@ msgstr "cho đến khi chờ / khởi động lại"
 msgid "Unused %s"
 msgstr ""
 
+msgid "Unwatched"
+msgstr ""
+
 msgid "Unzipping Image"
 msgstr "Giải nén hình ảnh"
 
@@ -23289,6 +24674,9 @@ msgid "Up"
 msgstr "Lên"
 
 msgid "Up / Active"
+msgstr ""
+
+msgid "Up to 256 folders can be hidden."
 msgstr ""
 
 msgid "Up to 50 Mbps"
@@ -23317,6 +24705,15 @@ msgstr "Cập nhật thất bại!"
 
 msgid "Update finished!"
 msgstr "Cập nhật xong!"
+
+msgid "Update folder statistics"
+msgstr ""
+
+msgid "Update latest recordings"
+msgstr ""
+
+msgid "Update movie folder snapshot"
+msgstr ""
 
 msgid "Update outdated bouquet entries"
 msgstr ""
@@ -23348,6 +24745,12 @@ msgstr "Cập nhật có sẵn:"
 
 msgid "Updating"
 msgstr "Nâng cấp"
+
+msgid "Updating library index..."
+msgstr ""
+
+msgid "Updating movie folder snapshot in Tasks"
+msgstr ""
 
 msgid "Updating package list."
 msgstr ""
@@ -23504,7 +24907,7 @@ msgstr ""
 msgid "Use a DNS cache to locally store recent DNS lookups to improve performance, reduce latency and outgoing traffic."
 msgstr ""
 
-msgid "Use alternate GitHub DNS"
+msgid "Use an absolute filename ending in .m3u or .m3u8."
 msgstr ""
 
 msgid "Use an alternative smaller screen."
@@ -23530,6 +24933,9 @@ msgstr "sử dụng tốt nhất / được kiểm soát bởi HDMI"
 
 msgid "Use circular LNB"
 msgstr "Sử dụng LNB tròn"
+
+msgid "Use configured defaults"
+msgstr ""
 
 msgid "Use defaults"
 msgstr ""
@@ -23570,8 +24976,14 @@ msgstr "Sử dụng Keymap *"
 msgid "Use legacy navigation"
 msgstr ""
 
+msgid "Use normal end-of-movie action"
+msgstr ""
+
 msgid "Use official channel numbering"
 msgstr "Sử dụng đánh số kênh chính thức"
+
+msgid "Use one connection for IPTV playback and recording"
+msgstr ""
 
 msgid "Use only DNSSEC servers"
 msgstr ""
@@ -23593,6 +25005,12 @@ msgstr "Sử dụng các cài đặt riêng cho từng thư mục"
 
 msgid "Use power measurement"
 msgstr "Sử dụng đo năng lượng"
+
+msgid "Use relative dates or the configured system date format, with or without the time."
+msgstr ""
+
+msgid "Use selected sorting"
+msgstr ""
 
 msgid "Use skin default"
 msgstr ""
@@ -23651,8 +25069,23 @@ msgstr ""
 msgid "Use the current selection and exit"
 msgstr ""
 
+msgid "Use the database title when available, the original recording title, or the filename. Title cleanup applies after this choice. Grouped series keep their series title."
+msgstr ""
+
+msgid "Use the existing default playback location. Press OK to select a folder."
+msgstr ""
+
 msgid "Use the extended List"
 msgstr "Sử dụng Danh sách mở rộng"
+
+msgid "Use the normal end action, ask, or switch to the recording channel when playback catches up with a local recording that is still running."
+msgstr ""
+
+msgid "Use the selected sort order, keep folders first, or sort folders together with movie files."
+msgstr ""
+
+msgid "Use the title before this separator as the virtual folder name. An empty separator groups identical titles."
+msgstr ""
 
 msgid "Use the wizard to set up basic features"
 msgstr "Sử dụng trình hướng dẫn để thiết lập các tính năng cơ bản"
@@ -23691,7 +25124,7 @@ msgstr "Đã sử dụng:"
 msgid "Used: %s"
 msgstr ""
 
-msgid "User  (keymap.usr)"
+msgid "User (keymap.usr)"
 msgstr "Người dùng  (keymap.usr)"
 
 msgid "User - Bouquets"
@@ -23758,10 +25191,6 @@ msgstr "Uzbekistan"
 
 msgid "VCR Scart Settings"
 msgstr "VCR scart"
-
-#, fuzzy
-msgid "VMC"
-msgstr "MAC"
 
 msgid "VMGM (intro trailer)"
 msgstr "VMGM (đoạn giới thiệu)"
@@ -23924,6 +25353,7 @@ msgstr "Cắt video"
 msgid "Video clipping setup"
 msgstr "Thiết lập cắt video"
 
+#. TRANSLATORS: Width x height, "i" or "p" for interlaced or progressive and the frame rate.
 #, python-format
 msgid "Video content: %ix%i%s %iHz"
 msgstr "Nội dung video:% ix% i% s% iHz"
@@ -24012,6 +25442,9 @@ msgstr ""
 msgid "View as list"
 msgstr ""
 
+msgid "View for this movie list only"
+msgstr ""
+
 msgid "View mode"
 msgstr "Chế độ xem sự kiện"
 
@@ -24062,6 +25495,15 @@ msgstr ""
 msgid "Virtual Keyboard Text:"
 msgstr "Văn bản KeyBoard ảo:"
 
+msgid "Virtual collections"
+msgstr ""
+
+msgid "Virtual folder — movie files stay in their original locations."
+msgstr ""
+
+msgid "Virtual folders before movies"
+msgstr ""
+
 msgid "Visual impaired commentary"
 msgstr ""
 
@@ -24110,6 +25552,9 @@ msgstr "Tăng âm lượng"
 msgid "Volume/Mute display timer"
 msgstr ""
 
+msgid "Votes"
+msgstr ""
+
 msgid "Vu+ MultiBoot"
 msgstr ""
 
@@ -24140,6 +25585,9 @@ msgstr "WSS on 4:3"
 msgid "Wait for timesync at startup"
 msgstr "Đợi thời gian đồng bộ khi khởi động"
 
+msgid "Wait this long after moving the selection before starting a preview."
+msgstr ""
+
 msgid "Waiting"
 msgstr "Đang chờ đợi"
 
@@ -24148,6 +25596,9 @@ msgstr ""
 
 msgid "Waiting for partition"
 msgstr "Chờ phân vùng"
+
+msgid "Waiting for recording to stop..."
+msgstr ""
 
 msgid "Wake from Shutdown allowed"
 msgstr ""
@@ -24223,6 +25674,12 @@ msgstr "Cảnh báo: không có LNB; sử dụng mặc định nhà máy."
 
 msgid "Watch movies..."
 msgstr "Xem phim..."
+
+msgid "Watched"
+msgstr ""
+
+msgid "Watched from (%)"
+msgstr ""
 
 msgid "Water sport"
 msgstr "thể thao dưới nước"
@@ -24355,13 +25812,28 @@ msgstr ""
 msgid "When 'Enabled', the timer view will show the free space on the target device. This will wake the device from sleep mode."
 msgstr ""
 
+msgid "When disabled, skip recordings already indexed by E2MDB with the same title and descriptions. If the database is unavailable or the match is uncertain, record normally."
+msgstr ""
+
 msgid "When enabled, AIT data will be included in http streams. This allows a client receiver to use HbbTV."
 msgstr "Khi được bật, dữ liệu AIT sẽ được bao gồm trong các luồng http. Điều này cho phép một máy thu khách sử dụng HbbTV."
 
 msgid "When enabled, EIT data will be included in http streams. This allows a client receiver to show EPG."
 msgstr "Khi được bật, dữ liệu EIT sẽ được bao gồm trong các luồng http. Điều này cho phép một máy thu khách hiển thị EPG."
 
+msgid "When enabled, GStreamer debug log files will be created. GStreamer log files contain detailed information documenting most of the GStreamer actions and functions. These logs can assist the developers to find and fix issues in GStreamer."
+msgstr ""
+
+msgid "When enabled, GStreamer pipeline graph files will be created for software decoded media files. These are '.dot' files that describe the topology of the media playback pipeline, along with the capabilities negotiated in each link."
+msgstr ""
+
+msgid "When enabled, MultiBoot information detected during system boot will be added to the debug log file."
+msgstr ""
+
 msgid "When enabled, SDT and BAT data will be included in http streams."
+msgstr ""
+
+msgid "When enabled, SEC/DiSEqC debug data will be added to the debug log file."
 msgstr ""
 
 msgid "When enabled, a new buffer is started for each event. When disabled, a continuous buffer is kept across different events. File systems such as FAT32 still require physical file parts, which are played as one buffer. Cleanup does not limit the size of an active buffer."
@@ -24386,6 +25858,12 @@ msgid "When enabled, a recording is allowed to interrupt live TV, when there are
 msgstr "Khi được bật, một bản ghi được phép làm gián đoạn truyền hình trực tiếp, khi không có bộ chỉnh miễn phí."
 
 msgid "When enabled, a warning will be displayed if a command will stop time shift. An option to stop or to continue the time shift will be displayed."
+msgstr ""
+
+msgid "When enabled, action map data will be added to the debug log file."
+msgstr ""
+
+msgid "When enabled, allow Samba logins from old devices or Windows systems that still use NTLMv1. Not recommended: NTLMv1 is insecure and can expose your receiver and network to attackers. Only enable this as a last resort if login fails with the correct password."
 msgstr ""
 
 msgid "When enabled, allow Samba network access without a password."
@@ -24421,6 +25899,12 @@ msgstr "Khi được bật, cần xác thực để xem luồng http."
 msgid "When enabled, automatically save completed time shift buffers as recordings. This applies to newly started buffers. With event splitting disabled, saving starts when the buffer is stopped. Saved recordings are not removed by the time shift cleanup."
 msgstr ""
 
+msgid "When enabled, available keyboard key map file details will be added to the debug log file."
+msgstr ""
+
+msgid "When enabled, bouquet database information will be added to the debug log file."
+msgstr ""
+
 msgid "When enabled, bypass HDMI EDID checking."
 msgstr ""
 
@@ -24433,8 +25917,14 @@ msgstr "Khi được bật, nội dung có tỷ lệ khung hình 4: 3 sẽ đư�
 msgid "When enabled, continue to the next bouquet when the last channel of the current bouquet is reached while changing channels."
 msgstr "Khi được bật, tiếp tục đến bó hoa tiếp theo khi đạt đến kênh cuối cùng của bó hoa hiện tại trong khi thay đổi kênh."
 
+msgid "When enabled, core dump files will be created. Core dumps are helpful for developers in case of a FATAL SIGNAL crash in the C++ code. Core dump files can be large so adjust the log space quota and select an appropriate log file location."
+msgstr ""
+
 msgid "When enabled, deleted recordings are moved to the trashcan, instead of being deleted immediately."
 msgstr "Khi được bật, các bản ghi bị xóa sẽ được chuyển vào thùng rác, thay vì bị xóa ngay lập tức."
+
+msgid "When enabled, detailed DAB+ receiver, packet, MOT and SPI information will be added to the debug log file."
+msgstr ""
 
 msgid "When enabled, do not automatically switch to live TV when playback reaches the end of the time shift buffer. Enable this only for plugins that require continued time shift playback, such as alternative audio plugins."
 msgstr ""
@@ -24442,11 +25932,32 @@ msgstr ""
 msgid "When enabled, external subtitles will be always turned on for playback movie."
 msgstr "Khi được bật, phụ đề bên ngoài sẽ luôn được bật để phát lại phim."
 
+msgid "When enabled, extra DVB details will be added to the debug log file."
+msgstr ""
+
+msgid "When enabled, extra DVB scan data will be added to the debug log file."
+msgstr ""
+
+msgid "When enabled, extra DVB time sync data will be added to the debug log file."
+msgstr ""
+
+msgid "When enabled, extra EPG data will be added to the debug log file."
+msgstr ""
+
+msgid "When enabled, extra information will be added to the log file to try and explain the reason why the spinner is being displayed."
+msgstr "Đặt thành có để gỡ lỗi nguyên nhân gốc của spinner."
+
+msgid "When enabled, extra teletext details will be added to the debug log file."
+msgstr ""
+
 msgid "When enabled, graphical DVB subtitles are preferred over teletext subtitles, when both types are available."
 msgstr "Khi được bật, phụ đề DVB đồ họa được ưu tiên hơn phụ đề teletext, khi cả hai loại đều có sẵn."
 
 msgid "When enabled, graphical DVB subtitles will be displayed at their original position."
 msgstr "Khi được bật, phụ đề DVB đồ họa sẽ được hiển thị ở vị trí ban đầu."
+
+msgid "When enabled, international language and country information detected during system boot will be added to the debug log file."
+msgstr ""
 
 msgid "When enabled, it is possible to leave the movie player with exit."
 msgstr "Khi được bật, có thể rời khỏi trình phát phim với lối ra."
@@ -24454,11 +25965,17 @@ msgstr "Khi được bật, có thể rời khỏi trình phát phim với lối
 msgid "When enabled, keep the Wi-Fi adapter in low-power scan mode during Standby to allow the receiver to be powered on by a remote network signal (Magic Packet)."
 msgstr ""
 
+msgid "When enabled, log files will be created. Log files contain detailed information documenting most of the system actions and functions. These logs can assist the developers to find and fix issues in the system."
+msgstr "Cho phép bạn kích hoạt nhật ký gỡ lỗi. Chúng chứa thông tin rất chi tiết về mọi thứ hệ thống làm."
+
 msgid "When enabled, map root to nobody (more secure). When disabled, full root access is available."
 msgstr ""
 
 msgid "When enabled, measure power consumption to detect when the rotor stops turning (when supported by the tuner)."
 msgstr "Khi được bật, đo mức tiêu thụ năng lượng để phát hiện khi rôto dừng quay (khi được bộ chỉnh tần hỗ trợ)."
+
+msgid "When enabled, network information will be added to the debug log file."
+msgstr ""
 
 msgid "When enabled, network trashcans are probed for cleaning."
 msgstr "Khi được bật, thùng rác mạng được thăm dò để làm sạch."
@@ -24469,13 +25986,28 @@ msgstr ""
 msgid "When enabled, obtain the IP address, subnet mask, gateway, and DNS settings automatically via DHCP."
 msgstr ""
 
+msgid "When enabled, opkg package manager output data will be added to the debug log file."
+msgstr ""
+
+msgid "When enabled, playback and recording of the same IPTV stream (service type 1) share one connection to the provider. Use this when your provider allows only one connection at a time."
+msgstr ""
+
 msgid "When enabled, pressing '0' will zap you to the selected panic channel and delete your zap-history."
 msgstr ""
 
 msgid "When enabled, reformat subtitles to match the width of the screen."
 msgstr "Khi được bật, định dạng lại phụ đề cho phù hợp với chiều rộng của màn hình."
 
+msgid "When enabled, remote control definition and mapping data will be added to the debug log file."
+msgstr ""
+
+msgid "When enabled, screen names and resolution data will be added to the debug log file."
+msgstr ""
+
 msgid "When enabled, seconds will be shown in time displays. The seconds display will be based on your selection but will be influenced by code and space requirements and the skin."
+msgstr ""
+
+msgid "When enabled, seek/time shift debugging data will be added to the debug log file."
 msgstr ""
 
 msgid "When enabled, services without EPG data will be hidden."
@@ -24487,10 +26019,16 @@ msgstr "Khi được bật, hiển thị số kênh trong màn hình chọn kên
 msgid "When enabled, show status or error messages."
 msgstr "Khi được bật, hiển thị trạng thái hoặc thông báo lỗi."
 
+msgid "When enabled, show the Log Manager option in the Extensions screen."
+msgstr "Cho phép bạn hiển thị / ẩn Trình quản lý nhật ký trong tiện ích mở rộng (nút màu xanh)."
+
 msgid "When enabled, specify custom DNS settings for this adapter instead of using the global DNS settings."
 msgstr ""
 
 msgid "When enabled, stops time shift from being used if a recording is in progress. This is advisable for USB sticks or other slow media."
+msgstr ""
+
+msgid "When enabled, storage device information detected during system boot and hot plug events will be added to the debug log file."
 msgstr ""
 
 msgid "When enabled, subtitles for the hearing impaired can be used."
@@ -24507,6 +26045,9 @@ msgstr "Khi được bật, các trang teletext sẽ được lưu trữ, cho ph
 
 msgid "When enabled, teletext subtitles will be displayed at their original position."
 msgstr "Khi được bật, phụ đề teletext sẽ được hiển thị ở vị trí ban đầu."
+
+msgid "When enabled, text encoding information will be added to the debug log file."
+msgstr ""
 
 msgid "When enabled, the PiP can be closed by pressing the EXIT button."
 msgstr "Khi được bật, PiP có thể được đóng bằng nút thoát."
@@ -24565,6 +26106,15 @@ msgstr "Khi được bật, cài đặt này có trọng lượng lớn hơn 'B�
 msgid "When enabled, time shift starts automatically in background after the selected time."
 msgstr ""
 
+msgid "When enabled, timer debugging data will be added to the debug log file."
+msgstr ""
+
+msgid "When enabled, try to prevent restarts for recoverable software errors so as to maintain the availability of the receiver."
+msgstr "Cố gắng ngăn chặn khởi động lại cho lỗi phần mềm và duy trì tính khả dụng cho người nhận."
+
+msgid "When enabled, turn on the software descrambling of CSA-ALT services. Takes effect with the next channel switch."
+msgstr ""
+
 msgid "When enabled, unused time shift buffers are deleted when changing services. When disabled, the buffers are managed as normal. Keeping temporary buffers does not create permanent recordings. Saved recordings are not affected."
 msgstr ""
 
@@ -24573,6 +26123,9 @@ msgstr "Khi được bật, bạn có thể tùy chỉnh cài đặt OpenWeb If 
 
 msgid "When enabled, your receiver will detect activity on the VCR SCART input."
 msgstr "Khi được bật, bộ thu của bạn sẽ phát hiện hoạt động trên đầu vào VCR SCART."
+
+msgid "When movie information is displayed"
+msgstr ""
 
 msgid "When nonzero, a recording will start the nominated period before the starting time indicated in the EPG."
 msgstr "Khi khác, một bản ghi sẽ bắt đầu sớm hơn thời gian bắt đầu được chỉ định bởi EPG."
@@ -24595,6 +26148,12 @@ msgstr "Khi được đặt, PIG sẽ trở lại trực tiếp sau khi phim ng�
 msgid "When set to 'Yes' a specific Softcam can be assigned to each encrypted service."
 msgstr ""
 
+msgid "When starting a movie, keep its previous playback position as a chapter marker. Existing chapter markers remain available."
+msgstr ""
+
+msgid "When starting from the beginning, skip the recording lead-in using an early chapter marker. Resume positions and cut boundaries are respected."
+msgstr ""
+
 msgid "When the content has an aspect ratio of 16:9, choose whether to scale/stretch the picture."
 msgstr "Khi nội dung có tỷ lệ khung hình là 16: 9, hãy chọn có chia tỷ lệ / kéo dài hình ảnh hay không."
 
@@ -24612,6 +26171,9 @@ msgstr ""
 
 msgid "When the red box is correctly visible press the GREEN button to save the settings and exit."
 msgstr ""
+
+msgid "When the sum of the log file sizes exceeds the selected quota the oldest log files will be deleted until the quota limit is restored."
+msgstr "Nếu các bản ghi đang sử dụng không gian tối đa đã đặt, phần lớn nhất sẽ bị xóa."
 
 msgid "When tuned to a service, the system normally scans the transponder for changes and saves them. Enable only if you know what you're doing."
 msgstr "Khi được điều chỉnh đến một dịch vụ, hệ thống thường sẽ quét bộ phát đáp xem có bất kỳ thay đổi nào không và lưu chúng. Chỉ đặt thành 'có' nếu bạn hoàn toàn chắc chắn những gì bạn đang làm."
@@ -24986,7 +26548,7 @@ msgstr ""
 msgid "Your current collection will get lost!"
 msgstr "Bộ sưu tập hiện tại của bạn sẽ bị mất!"
 
-msgid "Your email address is used to login to IceTV services."
+msgid "Your email address is used to log in to IceTV services."
 msgstr ""
 
 msgid "Your existing IceTV password."
@@ -25250,9 +26812,6 @@ msgstr "ghi âm thanh ghi (%s)"
 msgid "by date"
 msgstr "theo ngày"
 
-msgid "by hmmmdada"
-msgstr ""
-
 msgid "caid:"
 msgstr "caid:"
 
@@ -25301,6 +26860,7 @@ msgstr "cho phép/không cho phép"
 msgid "eMMC"
 msgstr "eMMC"
 
+#. TRANSLATORS: %s is the slot number, the second %s the optional device name.
 #, python-format
 msgid "eMMC slot %s%s"
 msgstr ""
@@ -25404,9 +26964,6 @@ msgstr "chiều cao"
 msgid "help..."
 msgstr "cứu giúp..."
 
-msgid "hops:"
-msgstr "hops:"
-
 msgid "inactive"
 msgstr ""
 
@@ -25443,9 +27000,6 @@ msgstr "nhảy tới tiêu đề tiếp theo"
 
 msgid "jump to chapter by number"
 msgstr "nhảy đến chương theo số"
-
-msgid "left"
-msgstr "trái"
 
 msgid "left column"
 msgstr ""
@@ -25583,9 +27137,6 @@ msgstr "đảo ngược theo ngày"
 msgid "rewind to the previous chapter"
 msgstr "tua lại chương trước"
 
-msgid "right"
-msgstr "phải"
-
 msgid "right column"
 msgstr ""
 
@@ -25656,9 +27207,6 @@ msgstr "bắt đầu cắt ở đây"
 
 msgid "step size"
 msgstr "kích cỡ"
-
-msgid "stereo"
-msgstr "âm thanh nổi"
 
 msgid "successful"
 msgstr "thành công"
@@ -25797,6 +27345,64 @@ msgstr "có (giữ thức ăn)"
 
 msgid "®"
 msgstr ""
+
+#~ msgid "Crash at skin error for debug reasons"
+#~ msgstr "Tai nạn tại lỗi da vì lý do gỡ lỗi?"
+
+#~ msgid "Select 'No' to only write a log message to the debug log file."
+#~ msgstr "nếu được đặt thành 'không', chỉ một thông báo gỡ lỗi được ghi vào nhật ký gỡ lỗi "
+
+#~ msgid "Reset playback position"
+#~ msgstr "Đặt lại vị trí phát lại"
+
+#~ msgid "Back"
+#~ msgstr "Trở lại"
+
+#~ msgid "Select movie"
+#~ msgstr "Chọn phim"
+
+#, python-format
+#~ msgid "%d minutes"
+#~ msgstr "%d phút"
+
+#, python-format
+#~ msgid "%d sec"
+#~ msgstr "%d giây"
+
+#, fuzzy
+#~ msgid "15 minutes"
+#~ msgstr "5 phút"
+
+#~ msgid "5 minutes"
+#~ msgstr "5 phút"
+
+#~ msgid "Go down the list"
+#~ msgstr "Đi xuống danh sách"
+
+#~ msgid "Go up the list"
+#~ msgstr "Lên danh sách"
+
+#~ msgid "Network ID"
+#~ msgstr "ID mạng"
+
+#, fuzzy
+#~ msgid "VMC"
+#~ msgstr "MAC"
+
+#~ msgid "hops:"
+#~ msgstr "hops:"
+
+#~ msgid "left"
+#~ msgstr "trái"
+
+#~ msgid "right"
+#~ msgstr "phải"
+
+#~ msgid "stereo"
+#~ msgstr "âm thanh nổi"
+
+#~ msgid "Can't move to trashcan!"
+#~ msgstr "Không thể di chuyển đến thùng rác"
 
 #~ msgid "%-H:%M:%S"
 #~ msgstr "%-H:%M:%S"
@@ -27169,9 +28775,6 @@ msgstr ""
 
 #~ msgid "Are you sure you want to restart your network interfaces?"
 #~ msgstr "Bạn có chắc chắn muốn khởi động lại giao diện mạng của mình không?"
-
-#~ msgid "Back"
-#~ msgstr "Trở lại"
 
 #~ msgid "Configure interface"
 #~ msgstr "Cấu hình giao diện"
@@ -29163,10 +30766,6 @@ msgstr ""
 #~ msgid "128 Mb"
 #~ msgstr "128 Mb"
 
-#, fuzzy
-#~ msgid "15 minutes"
-#~ msgstr "5 phút"
-
 #~ msgid "1536 Mb"
 #~ msgstr "1536 Mb"
 
@@ -29208,9 +30807,6 @@ msgstr ""
 #, fuzzy
 #~ msgid "5 hours"
 #~ msgstr "%d giờ"
-
-#~ msgid "5 minutes"
-#~ msgstr "5 phút"
 
 #~ msgid "512 Mb"
 #~ msgstr "512 Mb"

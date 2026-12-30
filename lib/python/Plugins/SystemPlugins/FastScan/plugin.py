@@ -204,9 +204,10 @@ class FastScanStatus(Screen):
 		self["scan_state"] = Label()
 		self["scan_progress"] = ProgressBar()
 		self["actions"] = HelpableActionMap(self, ["OkCancelActions"], {
-			"ok": (self.keyOk, _("Close the screen after the scan has finished")),
+			"ok": (self.keyCancel, _("Close the screen after the scan has finished")),
 			"cancel": (self.keyCancel, _("Close the screen and stop a running scan"))
 		}, prio=0, description=_("Fast Scan Actions"))
+		self["actions"].setEnabledAction("ok", False)  # Enabled when the scan has finished.
 		if hasattr(self.session, "pipshown") and self.session.pipshown:
 			from Screens.InfoBar import InfoBar
 			InfoBar.instance and hasattr(InfoBar.instance, "showPiP") and InfoBar.instance.showPiP()
@@ -245,14 +246,11 @@ class FastScanStatus(Screen):
 
 	def scanCompleted(self, result):
 		self.isDone = True
+		self["actions"].setEnabledAction("ok", True)
 		if result < 0:
 			self["scan_state"].setText(_("Error: Scan failed!"))
 		else:
 			self["scan_state"].setText(ngettext("Fast Scan version %d: Found %d channel.", "Fast Scan version %d: Found %d channels.", result) % (self.scan.getVersion(), result))
-
-	def keyOk(self):
-		if self.isDone:
-			self.keyCancel()
 
 	def keyCancel(self):
 		if self.scan:

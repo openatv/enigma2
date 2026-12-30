@@ -97,16 +97,24 @@ class InputDevices:
 	# 	__s32 value;            -> DEFAULTS: 700(REP_DELAY) or 100(REP_PERIOD)
 	# }; -> size = 16
 	#
+	def writeDeviceEvents(self, device, *events):
+		try:
+			fd = osopen(join("/dev/input", device), O_RDWR)
+			try:
+				for event in events:
+					oswrite(fd, event)
+			finally:
+				osclose(fd)
+		except OSError as error:
+			print(f"[InputDevice] Warning: Unable to update '{device}': {error}")
+
 	def setDeviceDefaults(self, device):
 		print(f"[InputDevice] setDeviceDefaults DEBUG: Device '{device}'.")
 		self.setDeviceAttribute(device, "configuredName", None)
 		defaults = self.devices.get(device, {})
 		eventRepeat = pack("LLHHi", 0, 0, 0x14, 0x01, defaults.get("defaultRepeat", 100))
 		eventDelay = pack("LLHHi", 0, 0, 0x14, 0x00, defaults.get("defaultDelay", 700))
-		fd = osopen(join("/dev/input", device), O_RDWR)
-		oswrite(fd, eventRepeat)
-		oswrite(fd, eventDelay)
-		osclose(fd)
+		self.writeDeviceEvents(device, eventRepeat, eventDelay)
 
 	def setDeviceEnabled(self, device, value):
 		oldVal = self.getDeviceAttribute(device, "enabled")
@@ -128,17 +136,13 @@ class InputDevices:
 		if self.getDeviceAttribute(device, "enabled"):
 			# print(f"[InputDevices] setDeviceDelay for device '{device}' to {value} ms.")
 			event = pack("LLHHi", 0, 0, 0x14, 0x00, int(value))
-			fd = osopen(join("/dev/input", device), O_RDWR)
-			oswrite(fd, event)
-			osclose(fd)
+			self.writeDeviceEvents(device, event)
 
 	def setDeviceRepeat(self, device, value):  # REP_PERIOD.
 		if self.getDeviceAttribute(device, "enabled"):
 			# print(f"[InputDevices] setDeviceRepeat for device '{device}' to {value} ms.")
 			event = pack("LLHHi", 0, 0, 0x14, 0x01, int(value))
-			fd = osopen(join("/dev/input", device), O_RDWR)
-			oswrite(fd, event)
-			osclose(fd)
+			self.writeDeviceEvents(device, event)
 
 	def getDeviceAttribute(self, device, attribute):
 		if device in self.devices and attribute in self.devices[device]:

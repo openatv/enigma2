@@ -1,6 +1,7 @@
 from ctypes import ArgumentError, CDLL, POINTER, byref, c_char, c_char_p, c_int, c_uint32, c_void_p, create_string_buffer
 from glob import glob
-from os import makedirs, replace, uname, unlink
+from hashlib import sha256
+from os import environ, makedirs, replace, uname, unlink
 from os.path import basename, exists, join, realpath
 from re import fullmatch, split
 from threading import Thread
@@ -292,7 +293,7 @@ def _dvbFrontends(path):
 	return frontends
 
 
-def usbDevices():
+def usbDevices(identityOnly=False):
 	devices = []
 	for path in sorted(glob("/sys/bus/usb/devices/*")):
 		vendor = _read(join(path, "idVendor"))
@@ -301,30 +302,35 @@ def usbDevices():
 			continue
 		deviceId = (vendor.lower(), productId.lower())
 		knownModel = RTLSDR_USB_DEVICES.get(deviceId, "")
-		drivers = _driverNames(path) if knownModel else []
-		devices.append({
+		if identityOnly and not knownModel:
+			continue
+		device = {
 			"port": basename(path),
 			"vendorId": vendor.lower(),
 			"productId": productId.lower(),
 			"knownModel": knownModel,
-			"manufacturer": _read(join(path, "manufacturer")),
-			"product": _read(join(path, "product")),
-			"serial": _read(join(path, "serial")),
-			"speed": _read(join(path, "speed")),
-			"driver": ", ".join(drivers),
-			"frontends": _dvbFrontends(path) if knownModel else []
-		})
+			"serial": _read(join(path, "serial"))
+		}
+		if not identityOnly:
+			device.update({
+				"manufacturer": _read(join(path, "manufacturer")),
+				"product": _read(join(path, "product")),
+				"speed": _read(join(path, "speed")),
+				"driver": ", ".join(_driverNames(path)) if knownModel else "",
+				"frontends": _dvbFrontends(path) if knownModel else []
+			})
+		devices.append(device)
 	return devices
 
 
-def enumerateRTLSDRSysfsDevices():
+def enumerateRTLSDRSysfsDevices(identityOnly=False):
 	"""Enumerate supported receivers without calling or opening librtlsdr.
 
 	The setup screen runs this on the Enigma2 main thread, so it must only read
 	the kernel's already available sysfs attributes.  Cached tuner details are
 	added when a receiver has previously been opened by the DAB service.
 	"""
-	devices = [device for device in usbDevices() if (device["vendorId"], device["productId"]) in RTLSDR_USB_DEVICES]
+	devices = [x for x in usbDevices(identityOnly) if x["knownModel"]]
 	serialCounts = {}
 	for device in devices:
 		serial = device.get("serial", "")
@@ -338,9 +344,10 @@ def enumerateRTLSDRSysfsDevices():
 			key = f"port:{port}"
 		else:
 			key = f"index:{index}"
+		device.update({"index": index, "key": key})
+		if identityOnly:
+			continue
 		device.update({
-			"index": index,
-			"key": key,
 			"name": device.get("knownModel") or device.get("product") or _("RTL-SDR USB tuner"),
 			"available": True,
 			"errorCode": 0,
@@ -404,6 +411,37 @@ def setRTLSDRDVBKernelDriverBlacklist(enabled):
 		replace(temporary, RTLSDR_DVB_BLACKLIST_PATH)
 	elif exists(RTLSDR_DVB_BLACKLIST_PATH):
 		unlink(RTLSDR_DVB_BLACKLIST_PATH)
+
+
+class RTLSDRCalibration:
+	# The native DAB worker inherits this setting when it starts Welle. Older
+	# backends still receive the original manual -p argument.
+	VARIABLE = "E2_DAB_PPM_FILE"
+
+	@staticmethod
+	def fileName(device):
+		# The existing device key uses the USB port for generic or duplicate serials.
+		identity = f"{device['vendorId']}:{device['productId']}:{device['key']}"
+		digest = sha256(identity.encode()).hexdigest()[:16]
+		return resolveFilename(SCOPE_CONFIG, f"dab-rtlsdr-{digest}.ppm")
+
+	@classmethod
+	def update(cls, hasUSB):
+		settings = config.dab.rtlsdr
+		if hasUSB and settings.enabled.value and settings.automaticPPM.value:
+			devices = enumerateRTLSDRSysfsDevices(identityOnly=True)
+			index = settings.deviceIndex.value
+			if 0 <= index < len(devices):
+				environ[cls.VARIABLE] = cls.fileName(devices[index])
+				return
+		environ.pop(cls.VARIABLE, None)
+
+	@classmethod
+	def getCorrection(cls, device):
+		value = _read(cls.fileName(device))
+		if fullmatch(r"[+-]?[0-9]{1,3}", value) and -200 <= int(value) <= 200:
+			return f"{int(value):+d} ppm"
+		return _("Not yet measured")
 
 
 class RTLSDRLibrary:
@@ -608,6 +646,8 @@ def canScanRTLSDR(hasUSB=None):
 
 def updateDABBoxInfo(configElement=None, refreshUSB=True):
 	hasUSB = hasRTLSDRUSBHardware() if refreshUSB else BoxInfo.getItem("HasRTLSDR", False)
+	if refreshUSB:
+		RTLSDRCalibration.update(hasUSB)
 	satellites = getDABSatelliteDefinitions(availableOnly=True)
 	ensureDABSatelliteConfig(satellites)
 	BoxInfo.setMutableItem("HasRTLSDR", hasUSB)
@@ -721,6 +761,7 @@ if not hasattr(config.dab, "rtlsdr"):
 	# The Welle backend maps this value onto the receiver's discrete gain table.  It
 	# is a percentage, not a physical dB value.
 	config.dab.rtlsdr.gain = ConfigSelectionNumber(min=0, max=100, stepwidth=1, default=35, units="%")
+	config.dab.rtlsdr.automaticPPM = ConfigYesNo(default=True)
 	config.dab.rtlsdr.ppm = ConfigInteger(default=0, limits=(-200, 200))
 
 ensureDABSatelliteConfig()

@@ -49,6 +49,7 @@ public:
 	RESULT getContent(std::list<eServiceReference>& list, bool sorted = false);
 	RESULT getNext(eServiceReference& ptr);
 	inline int compareLessEqual(const eServiceReference& a, const eServiceReference& b);
+	void sort(std::list<eServiceReference>& list);
 
 	RESULT startEdit(ePtr<iMutableServiceList>&);
 	RESULT flushChanges();

@@ -233,7 +233,7 @@
 			<item level="1" text="REC Symbol in Standby" description="Enable blinking rec symbol on the LCD Display in Standby." indent="1">config.usage.blinking_display_clock_during_recording</item>
 		</if>
 		<item level="1" text="switch 12 to 8 character display mode" description="12, show Latin-1 characters except for greek and cyrillic, switch to 8 if needed." requires="XcoreVFD" indent="1">config.usage.vfd_xcorevfd</item>
-		<item level="1" text="Show Display Icons" description="Allows you to enable/disable displaying icons on the front panel." indent="1">config.lcd.mode</item>
+		<item level="1" text="Show Display Icons" description="Allows you to enable/disable displaying icons on the front panel." requires="!DisplayDigitsOnly" indent="1">config.lcd.mode</item>
 		<if requires="ConfigDisplay">
 			<item level="1" text="Show time remaining/elapsed" description="This option allows you to choose how to display the remaining time, the elapsed time, or both." indent="1">config.usage.swap_time_remaining_on_vfd</item>
 			<item level="1" text="Show transponder remaining/elapsed as" description="This option allows you to choose how to display the remaining/elapsed time for live TV." indent="1">config.usage.swap_time_display_on_vfd</item>
@@ -684,49 +684,49 @@
 		<item level="0" text="Locale list sort order" description="Sort order for the language list.">config.locales.localesSortBy</item>
 	</setup>
 	<setup key="Logs" title="Logs Settings" level="2" showOpenWebif="yes">
+		<item level="2" text="Debug Log Files" />
+		<item level="2" text="Log file location" description="Choose the location for crash and debug log files." restart="gui" indent="1">config.crash.debug_path</item>
+		<item level="2" text="Log file size limit" description="Select the maximum size of any single log file. Larger files are trimmed regularly by removing the oldest entries." indent="1">config.crash.debugloglimit</item>
+		<item level="2" text="Log file quota" description="When the sum of the log file sizes exceeds the selected quota the oldest log files will be deleted until the quota limit is restored." indent="1">config.crash.sizeloglimit</item>
+		<item level="2" text="Log file retention" description="Log files older than the retention period will be deleted." indent="1">config.crash.daysloglimit</item>
+		<item level="2" text="Enable debug log" description="When enabled, log files will be created. Log files contain detailed information documenting most of the system actions and functions. These logs can assist the developers to find and fix issues in the system." restart="gui" indent="1">config.crash.debugLevel</item>
+		<item level="2" text="Debug log time format" description="Set the time prefix for each line in the log file. The 'Boot time' is the number of seconds since your %s %s was last booted." restart="gui" indent="1">config.crash.debugTimeFormat</item>
+		<!-- <if conditional="config.crash.debugLevel.value"> -->
+		<item level="2" text="Include action map data" description="When enabled, action map data will be added to the debug log file." indent="1">config.crash.debugActionMaps</item>
+		<item level="2" text="Include bouquet DB data" description="When enabled, bouquet database information will be added to the debug log file." restart="gui" indent="1">config.crash.debugDVBDB</item>
+		<item level="2" text="Include DAB+ data" description="When enabled, detailed DAB+ receiver, packet, MOT and SPI information will be added to the debug log file." restart="gui" indent="1">config.crash.debugDAB</item>
+		<item level="2" text="Include DVB details" description="When enabled, extra DVB details will be added to the debug log file." restart="gui" indent="1">config.crash.debugDVB</item>
+		<item level="2" text="Include DVB scan data" description="When enabled, extra DVB scan data will be added to the debug log file." restart="gui" indent="1">config.crash.debugDVBScan</item>
+		<item level="2" text="Include DVB timesync data" description="When enabled, extra DVB time sync data will be added to the debug log file." restart="gui" indent="1">config.crash.debugDVBTime</item>
+		<item level="2" text="Include EPG data" description="When enabled, extra EPG data will be added to the debug log file." indent="1">config.crash.debugEPG</item>
+		<item level="2" text="Include international data" description="When enabled, international language and country information detected during system boot will be added to the debug log file." restart="gui" indent="1">config.crash.debugInternational</item>
+		<item level="2" text="Include keyboard key map data" description="When enabled, available keyboard key map file details will be added to the debug log file." indent="1">config.crash.debugKeyboards</item>
+		<item level="2" text="Include MultiBoot data" description="When enabled, MultiBoot information detected during system boot will be added to the debug log file." restart="gui" indent="1">config.crash.debugMultiBoot</item>
+		<item level="2" text="Include network data" description="When enabled, network information will be added to the debug log file." restart="gui" indent="1">config.crash.debugNetwork</item>
+		<item level="2" text="Include opkg output data" description="When enabled, opkg package manager output data will be added to the debug log file." indent="1">config.crash.debugOpkg</item>
+		<item level="2" text="Include remote control data" description="When enabled, remote control definition and mapping data will be added to the debug log file." indent="1">config.crash.debugRemoteControls</item>
+		<item level="2" text="Include screen load data" description="When enabled, screen names and resolution data will be added to the debug log file." indent="1">config.crash.debugScreens</item>
+		<item level="2" text="Include SEC/DiSEqC data" description="When enabled, SEC/DiSEqC debug data will be added to the debug log file." indent="1">config.crash.debugSec</item>
+		<item level="2" text="Include seek data" description="When enabled, seek/time shift debugging data will be added to the debug log file." restart="gui" indent="1">config.crash.debugSeek</item>
+		<item level="2" text="Include storage device data" description="When enabled, storage device information detected during system boot and hot plug events will be added to the debug log file." indent="1">config.crash.debugStorage</item>
+		<item level="2" text="Include teletext details" description="When enabled, extra teletext details will be added to the debug log file." restart="gui" indent="1">config.crash.debugTeletext</item>
+		<item level="2" text="Include text encoding data" description="When enabled, text encoding information will be added to the debug log file." restart="gui" indent="1">config.crash.debugTextEncoding</item>
+		<item level="2" text="Include timer data" description="When enabled, timer debugging data will be added to the debug log file." restart="gui" indent="1">config.crash.debugTimers</item>
+		<!-- </if> -->
+		<item level="2" text="Show Log Manager in Extensions" description="When enabled, show the Log Manager option in the Extensions screen." indent="1">config.logmanager.showinextensions</item>
 		<item level="2" text="Crash Handling" />
-		<item level="2" text="Logs location" description="Choose the location for crash and debug logs." indent="1">config.crash.debug_path</item>
-		<item level="2" text="Handle Python crashes" description="Try to prevent reboots for software errors and maintain of the availability for the receiver." indent="1">config.crash.bsodpython</item>
-		<item level="2" text="Show crash info on screen and write crash log for x times" description="If 'never', will write crash log despite that for the first crash." requires="config.crash.bsodpython" indent="1">config.crash.bsodhide</item>
-		<item level="2" text="Restart GUI after x crashes" description="If 'never', will force restart despite that after 100 crashes." requires="config.crash.bsodpython" indent="1">config.crash.bsodmax</item>
-		<item level="2" text="Debug Log Content" />
-		<item level="2" text="Enable debug log *" description="Allows you to enable the debug log. They contain very detailed information of everything the system does." indent="1">config.crash.debugLevel</item>
-		<item level="2" text="Include international data *" description="Enable this option to add international language and country load information detected during system boot to the debug log file." indent="1">config.crash.debugInternational</item>
-		<item level="2" text="Include MultiBoot data *" description="Enable this option to add MultiBoot information detected during system boot to the debug log file." indent="1">config.crash.debugMultiBoot</item>
-		<item level="2" text="Include keyboard data" description="Enable this option to add keyboard key map data to the debug log file." indent="1">config.crash.debugKeyboards</item>
-		<item level="2" text="Include remote control data" description="Enable this option to add remote control data to the debug log file." indent="1">config.crash.debugRemoteControls</item>
-		<item level="2" text="Include action map data" description="Enable this option to add action map / remote control mapping data to the debug log file." indent="1">config.crash.debugActionMaps</item>
-		<item level="2" text="Include screen load data" description="Enable this option to add screen names and resolution data to the debug log file." indent="1">config.crash.debugScreens</item>
-		<item level="2" text="Include opkg output data" description="Enable this option to add opkg output data to the debug log file." indent="1">config.crash.debugOpkg</item>
-		<item level="2" text="Include timer data" description="Enable this option to add timer debugging data to the debug log file." indent="1">config.crash.debugTimers</item>
-		<item level="2" text="Include seek data" description="Enable this option to add seek/time shift debugging data to the debug log file." indent="1">config.crash.debugSeek</item>
-		<item level="2" text="Include EPG data" description="Enable this option to add extra EPG data to the debug log file." indent="1">config.crash.debugEPG</item>
-		<item level="2" text="Include DAB+ data" description="Enable this option to add detailed DAB+ receiver, packet, MOT and SPI information to the debug log file." restart="gui" indent="1">config.crash.debugDAB</item>
-		<item level="2" text="Include DVB scan data" description="Enable this option to add extra DVB scan data to the debug log file." restart="gui" indent="1">config.crash.debugDVBScan</item>
-		<item level="2" text="Include DVB timesync data" description="Enable this option to add extra DVB time sync data to the debug log file." restart="gui" indent="1">config.crash.debugDVBTime</item>
-		<item level="2" text="Include DVB details" description="Enable this option to add extra DVB details to the debug log file." restart="gui" indent="1">config.crash.debugDVB</item>
-		<item level="2" text="Include teletext details" description="Enable this option to add extra teletext details to the debug log file." restart="gui" indent="1">config.crash.debugTeletext</item>
-		<item level="2" text="Include storage device data" description="Enable this option to add storage device information detected during system boot and hot plug events to the debug log file." indent="1">config.crash.debugStorage</item>
-		<item level="2" text="Include bouquet DB data" description="Enable this option to add bouquet database information to the debug log file." restart="gui" indent="1">config.crash.debugDVBDB</item>
-		<item level="2" text="Include text encoding data" description="Enable this option to add text encoding information to the debug log file." restart="gui" indent="1">config.crash.debugTextEncoding</item>
-		<item level="2" text="Include network data" description="Enable this option to add network information to the debug log file." restart="gui" indent="1">config.crash.debugNetwork</item>
-		<item level="2" text="Include SEC/DiSEqC data" description="Enable this option to add verbose SEC/DiSEqC debug data to the debug log file." indent="1">config.crash.debugSec</item>
-		<item level="2" text="Log Retention And Access" />
-		<item level="2" text="Limit debug log size (MB)" description="Allows you to set the maximum size of the Debug log size (MB). When that size is reached, a new file will be created." indent="1">config.crash.debugloglimit</item>
-		<item level="2" text="Show Log Manager in Extension Menu" description="Allows you to show/hide Log Manager in the Extension Menu screen (BLUE button)." indent="1">config.logmanager.showinextensions</item>
-		<item level="2" text="Maximum no of days" description="Logs older then the set no of days will be deleted." indent="1">config.crash.daysloglimit</item>
-		<item level="2" text="Maximum space used (MB)" description="If logs are using the set maximum space used the eldest will be deleted." indent="1">config.crash.sizeloglimit</item>
+		<item level="2" text="Handle Python crashes" description="When enabled, try to prevent restarts for recoverable software errors so as to maintain the availability of the receiver." indent="1">config.crash.bsodpython</item>
+		<item level="2" text="Number of crashes to show and log" description="Select the number of Python crashes that will show the crash screen and write a crash log. Later crashes are hidden until the restart limit has been reached. If 'Never' is selected the first crash will still be logged." requires="config.crash.bsodpython" indent="1">config.crash.bsodhide</item>
+		<item level="2" text="Restart GUI after x crashes" description="Select the number of crashes for which a recovery will be attempted before a GUI restart is forced. If 'Never' is selected a GUI restart will be forced after 100 crashes." requires="config.crash.bsodpython" indent="1">config.crash.bsodmax</item>
 		<item level="2" text="Advanced Diagnostics" />
-		<item level="2" text="Crash at skin error for debug reasons" description="Select 'No' to only write a log message to the debug log file." indent="1">config.crash.skin_error_crash</item>
-		<item level="2" text="Log python stack trace on spinner" description="Set to yes for debugging the root cause of a spinner." indent="1">config.crash.pystackonspinner</item>
-		<item level="2" text="Debug log time format *" description="This sets the prefix for each line in the debug log. The 'Boot time' is the number of seconds since your %s %s was last booted." indent="1">config.crash.debugTimeFormat</item>
-		<item level="2" text="Enable GStreamer debug log *" description="Allows you to enable the GStreamer debug log. They contain very detailed information of everything the GStreamer system does." indent="1">config.crash.gstdebug</item>
+		<item level="2" text="Log python stack trace on spinner" description="When enabled, extra information will be added to the log file to try and explain the reason why the spinner is being displayed." indent="1">config.crash.pystackonspinner</item>
+		<item level="2" text="Enable GStreamer debug log" description="When enabled, GStreamer debug log files will be created. GStreamer log files contain detailed information documenting most of the GStreamer actions and functions. These logs can assist the developers to find and fix issues in GStreamer." restart="gui" indent="1">config.crash.gstdebug</item>
 		<if conditional="config.crash.gstdebug.value">
-			<item level="2" text="GStreamer debug log category *" description="Only log debug information of GStreamer category. * means all categories." indent="1">config.crash.gstdebugcategory</item>
-			<item level="2" text="GStreamer debug log level *" description="Detail of GStreamer log." indent="1">config.crash.gstdebuglevel</item>
+			<item level="2" text="GStreamer debug log category" description="Select the GStreamer categories to be logged." restart="gui" indent="2">config.crash.gstdebugcategory</item>
+			<item level="2" text="GStreamer debug log level" description="Select the level of detail to be added to the GStreamer log files." restart="gui" indent="2">config.crash.gstdebuglevel</item>
 		</if>
-		<item level="2" text="Enable GStreamer pipeline graphs *" description="Allows you to enable the GStreamer pipeline graphs. These are .dot files that describe the topology of your pipeline, along with the caps negotiated in each link." indent="1">config.crash.gstdot</item>
-		<item level="2" text="Enable core dumps *" description="Core dumps are helpful for developers in case of a FATAL SIGNAL crash in the C++ code. Typical core dump size is 110 MB so adjust maximum space used and choose proper location." indent="1">config.crash.coredump</item>
+		<item level="2" text="Enable GStreamer pipeline graphs" description="When enabled, GStreamer pipeline graph files will be created for software decoded media files. These are '.dot' files that describe the topology of the media playback pipeline, along with the capabilities negotiated in each link." restart="gui" indent="1">config.crash.gstdot</item>
+		<item level="2" text="Enable core dumps" description="When enabled, core dump files will be created. Core dumps are helpful for developers in case of a FATAL SIGNAL crash in the C++ code. Core dump files can be large so adjust the log space quota and select an appropriate log file location." restart="gui" indent="1">config.crash.coredump</item>
 	</setup>
 	<setup key="MovieSelection" title="Movie Selection Settings" showOpenWebif="yes">
 		<item level="0" text="Trash And Deletion" />
@@ -737,23 +737,79 @@
 		<item level="0" text="Space to reserve for recordings (GB)" description="Configure the minimum amount of disk space to be available for recordings. When the amount of space drops below this value, deleted items will be removed from the trashcan." indent="1">config.usage.movielist_trashcan_reserve</item>
 		<item level="0" text="Background delete option" description="Configure on which devices the background delete option should be used." indent="1">config.misc.erase_flags</item>
 		<item level="0" text="Background delete speed" description="Configure the speed of the background deletion process. Lower speed will consume less hard disk drive performance." indent="1">config.misc.erase_speed</item>
+		<item level="1" text="Minimum age for watched movie maintenance (days)" description="The manual maintenance scan offers watched movies only when neither the movie nor its playback position has changed within this many days. Review and select candidates in the context menu before moving them to the trashcan." indent="1">config.movielist.maintenanceAge</item>
 		<item level="0" text="List Appearance And Sorting" />
-		<item level="0" text="Font size" description="This allows you to change the font size relative to skin size, so 1 increases by 1 point size, and -1 decreases by 1 point size." indent="1">config.movielist.fontsize</item>
-		<item level="0" text="Number of rows" description="Number of rows to display." indent="1">config.movielist.itemsperpage</item>
-		<item level="0" text="Use small screen" description="Use an alternative smaller screen." indent="1">config.movielist.useslim</item>
-		<item level="0" text="Use extended List" description="Use the extended List" indent="1">config.movielist.useextlist</item>
+		<item level="0" text="Screen style" description="Select the movie selection screen layout supplied by the skin." conditional="len(config.movielist.screenStyle.choices) > 1" indent="1">config.movielist.screenStyle</item>
+		<item level="0" text="List style" description="Select a list or grid style. Text styles also work without a movie database. Poster styles require an installed metadata provider. Select legacy mode to use the existing list settings." indent="1">config.movielist.widgetStyle</item>
+		<item level="0" text="Movie database" description="Enable an installed movie library provider for metadata, artwork and the Advance Movie List. Local folders remain available if the provider is unavailable." indent="1">config.movielist.libraryProvider</item>
+		<item level="0" text="Start view" description="Select the initial view when a movie database is enabled. The View action switches between local folders and the movie library." conditional="config.movielist.libraryProvider.value != 'off'" indent="2">config.movielist.startView</item>
+		<item level="0" text="Database view" description="Browse grouped movies and series or all indexed movie files without reading movie storage." conditional="config.movielist.libraryProvider.value != 'off'" indent="2">config.movielist.libraryGrouping</item>
+		<item level="0" text="Database sort order" description="Sort the whole catalogue before pagination. Long PVR/File temporarily selects another order." conditional="config.movielist.libraryProvider.value != 'off'" indent="2">config.movielist.librarySort</item>
+		<item level="1" text="Series episode sort order" description="Choose season and episode order, title, recording date, release year or rating." conditional="config.movielist.libraryProvider.value != 'off'" indent="2">config.movielist.libraryEpisodeSort</item>
+		<item level="0" text="Movie player style" description="Select a movie information bar supplied by the skin." indent="1">config.movielist.playerStyle</item>
+		<item level="0" text="Movie front display" description="Select movie information or artwork for the receiver display. Small displays fall back to a text layout." indent="1">config.movielist.displayStyle</item>
+		<item level="1" text="Create missing EIT files" description="Save available movie information beside video files, including MKV. Existing EIT files are kept. Automatic creation applies to selected files in the folder view; database browsing does not write to sleeping storage." indent="1">config.movielist.eitMode</item>
+		<item level="0" text="Group recordings into virtual folders" description="Combine series or matching recording titles in the view. Movie files stay in their original locations. Grouping can be disabled for individual folders from the context menu." indent="1">config.movielist.virtualGrouping</item>
+		<item level="1" text="Recording title separator" description="Use the title before this separator as the virtual folder name. An empty separator groups identical titles." conditional="config.movielist.virtualGrouping.value == 'title'" indent="2">config.movielist.groupSeparator</item>
+		<item level="1" text="Minimum recordings per virtual folder" description="Only create a group when at least this many matching recordings are present." conditional="config.movielist.virtualGrouping.value != 'off'" indent="2">config.movielist.groupMinimum</item>
+		<item level="1" text="Virtual folders before movies" description="Show virtual folders first, or sort them among movies by the current title or recording date order." indent="1">config.movielist.groupFoldersFirst</item>
+		<item level="0" text="Font size" description="This allows you to change the font size relative to skin size, so 1 increases by 1 point size, and -1 decreases by 1 point size." conditional="not config.movielist.widgetStyle.value" indent="1">config.movielist.fontsize</item>
+		<item level="0" text="Number of rows" description="Number of rows to display." conditional="not config.movielist.widgetStyle.value" indent="1">config.movielist.itemsperpage</item>
+		<item level="0" text="Use small screen" description="Use an alternative smaller screen." conditional="not config.movielist.screenStyle.value" indent="1">config.movielist.useslim</item>
+		<item level="0" text="Use extended List" description="Use the extended List" conditional="not config.movielist.widgetStyle.value" indent="1">config.movielist.useextlist</item>
 		<item level="0" text="Update delay for Events in List" description="Update delay for events in list. Scrolling in list is faster with higher delay, especially on big lists!" indent="1">config.movielist.eventinfo_delay</item>
 		<item level="0" text="Sort" description="Set the default sorting method." indent="1">config.movielist.moviesort</item>
 		<item level="0" text="Show extended description" description="Show or hide the extended description. This functionality may be skin dependent." indent="1">config.movielist.description</item>
 		<item level="0" text="Use per directory settings" description="When set each folder will show the previous state used, when off the default values will be shown." indent="1">config.movielist.settings_per_directory</item>
+		<item level="0" text="Displayed movie title" description="Use the database title when available, the original recording title, or the filename. Title cleanup applies after this choice. Grouped series keep their series title." indent="1">config.movielist.titleSource</item>
+		<item level="0" text="Movie date format" description="Use relative dates or the configured system date format, with or without the time." indent="1">config.movielist.dateMode</item>
+		<item level="0" text="Cursor after marking a movie" description="Stay on the marked movie, move to the next movie, or continue in the last navigation direction." indent="1">config.movielist.markAdvance</item>
 		<item level="0" text="Playback And Status" />
+		<item level="0" text="Behavior when a movie is started" description="Configure the existing movie player resume behavior." indent="1">config.usage.on_movie_start</item>
+		<item level="0" text="Behavior when a movie is stopped" description="Configure the existing movie player stop action." indent="1">config.usage.on_movie_stop</item>
+		<item level="0" text="Allow quit movie player with exit" description="Select the existing movie player behavior for the EXIT button." indent="1">config.usage.leave_movieplayer_onExit</item>
 		<item level="0" text="Action at end of media" description="Select what action to take when reaching the end of a media file during playback." indent="1">config.usage.on_movie_eof</item>
+		<item level="1" text="At the end of a running recording" description="Use the normal end action, ask, or switch to the recording channel when playback catches up with a local recording that is still running." indent="1">config.movielist.recordingEofAction</item>
+		<item level="1" text="Start watched movies from the beginning" description="Ignore the resume position when the configured watched percentage has been reached." indent="1">config.movielist.rewindWatched</item>
+		<item level="1" text="Start at the first early chapter marker" description="When starting from the beginning, skip the recording lead-in using an early chapter marker. Resume positions and cut boundaries are respected." indent="1">config.movielist.startAtFirstMark</item>
 		<item level="0" text="Stop service on return to movie list" description="Stop previous broadcasted service on return to movie list." indent="1">config.movielist.stop_service</item>
+		<item level="1" text="Keep previous playback position as chapter marker" description="When starting a movie, keep its previous playback position as a chapter marker. Existing chapter markers remain available." indent="1">config.movielist.saveLastAsMarker</item>
+		<item level="1" text="Enable extended cut file support" description="Save the previous playback position and movie duration in the standard .cuts file." indent="1">config.usage.nativeCuesheetSupport</item>
 		<item level="0" text="Show watch status" description="Shows the watched status of the media." indent="1">config.usage.show_icons_in_movielist</item>
-		<item level="0" text="Show icon for new/unseen items" description="Shows the icons when new/unseen, else will not show an icon." conditional="config.usage.show_icons_in_movielist.value" indent="1">config.usage.movielist_unseen</item>
+		<item level="0" text="Show icon for new/unseen items" description="Shows the icons when new/unseen, else will not show an icon." conditional="config.usage.show_icons_in_movielist.value != 'o'" indent="1">config.usage.movielist_unseen</item>
+		<item level="1" text="In progress from (%)" description="Minimum playback percentage for the in-progress status. A movie without a playback position remains unwatched." indent="1">config.movielist.watchingPercent</item>
+		<item level="1" text="Watched from (%)" description="Minimum playback percentage for the watched status, watched-movie restart and manual maintenance." indent="1">config.movielist.watchedPercent</item>
+		<item level="0" text="Remember play queue" description="Keep the play queue across GUI restarts. The queue is stored in the receiver configuration without accessing movie storage." indent="1">config.movielist.rememberQueue</item>
 		<item level="0" text="Play audio in background" description="Keeps MovieList open whilst playing audio files." indent="1">config.movielist.play_audio_internal</item>
 		<item level="0" text="Show live TV when movie stopped" description="When set the PIG will return to live after a movie has stopped playing." indent="1">config.movielist.show_live_tv_in_movielist</item>
+		<item level="0" text="Movie preview" description="Disable previews, start them manually, or start after resting on a movie. Automatic previews access movie storage and do not interrupt timeshift or an already playing movie." indent="1">config.movielist.previewMode</item>
+		<item level="1" text="Automatic preview delay (ms)" description="Wait this long after moving the selection before starting a preview." conditional="config.movielist.previewMode.value == 'auto'" indent="1">config.movielist.previewDelay</item>
+		<item level="1" text="Preview starting point" description="Start at the resume position, the beginning or the first early chapter marker. Preview does not save playback positions or change watch status." conditional="config.movielist.previewMode.value != 'off'" indent="1">config.movielist.previewStart</item>
+		<item level="1" text="Preview offset (seconds)" description="Skip this many seconds after the chosen preview starting point." conditional="config.movielist.previewMode.value != 'off'" indent="1">config.movielist.previewOffset</item>
 		<item level="0" text="Files And Directories" />
+		<item level="0" text="Default movie location" description="Use the existing default playback location. Press OK to select a folder." indent="1">config.usage.default_path</item>
+		<item level="0" text="Opening movie folder" description="Open the last folder, the default movie location, or return to the default location after standby. Returning from playback keeps the selected movie." indent="1">config.movielist.startFolder</item>
+		<item level="0" text="Show bookmarks in the movie list" description="Show existing movie bookmarks as virtual folder entries. Their targets are accessed only when opened." indent="1">config.movielist.showBookmarks</item>
+		<item level="1" text="Folder movie information" description="Show cached movie counts and sizes. Update the cache explicitly from Movie maintenance in the context menu. Browsing does not scan subfolders." indent="1">config.movielist.directoryInfo</item>
+		<item level="1" text="Show folders" description="Show physical folders. Parent navigation, the trashcan, bookmarks, virtual collections and recognized movie structures remain accessible." indent="1">config.movielist.showDirectories</item>
+		<item level="1" text="Folder sorting" description="Use the selected sort order, keep folders first, or sort folders together with movie files." indent="1">config.movielist.directoryOrder</item>
+		<item level="1" text="Show symbolic links" description="Show links to files and folders. Broken links are omitted when the directory is refreshed." indent="1">config.movielist.showSymlinks</item>
+		<item level="1" text="Follow linked folders in snapshots" description="Follow symbolic links during the read-only movie snapshot task. Loops and duplicate directory targets are skipped. Cleanup tasks never follow symbolic links." indent="1">config.movielist.scanLinkedFolders</item>
+		<item level="1" text="Recognize DVD folders" description="Open VIDEO_TS and DVD folder structures directly with the DVD player." indent="1">config.movielist.recognizeDVD</item>
+		<item level="1" text="Recognize Blu-ray folders" description="Open BDMV and BRD folder structures with the native Blu-ray service." indent="1">config.movielist.recognizeBluray</item>
+		<item level="1" text="Recognize movie folders" description="Open a movie directly when its filename matches its containing folder. File operations still treat the containing folder as a folder." indent="1">config.movielist.recognizeMovieFolders</item>
+		<item level="1" text="Cache file lists" description="Reuse recently read folders for this duration. The cache is limited to 32 folders and 10000 entries. Refresh from the context menu to see external changes immediately." indent="1">config.movielist.fileListCache</item>
+		<item level="1" text="Mark new recordings" description="Mark unwatched recordings from the last 24 hours or since the previous visit. Returning from playback keeps the same visit." indent="1">config.movielist.newRecordings</item>
+		<item level="1" text="Show movie format" description="Show TS, MKV and other formats in the file information field. Classic layouts append this information to the title." indent="1">config.movielist.showFormat</item>
+		<item level="1" text="Show cut copy number" description="Show the cut copy suffix, such as _001, even when the recording title comes from metadata. This is not the number of chapter markers." indent="1">config.movielist.showCutNumber</item>
+		<item level="1" text="Show current recording length" description="Show the measured length of active recordings in the file information field, updated once a minute in the file view. Database views use cached metadata." indent="1">config.movielist.showRecordingLength</item>
+		<item level="1" text="Latest recordings collection" description="Show a dynamic collection across movie folders. With a movie database it uses indexed files; otherwise a read-only background task creates a snapshot." indent="1">config.movielist.latestRecordings</item>
+		<if conditional="config.movielist.latestRecordings.value">
+			<item level="1" text="Latest recordings period" description="Only include recordings made during this period." indent="2">config.movielist.latestDays</item>
+			<item level="1" text="Latest recordings maximum" description="Keep the newest recordings up to this limit before applying the selected display order." indent="2">config.movielist.latestLimit</item>
+			<item level="1" text="Latest recordings folders" description="Choose all indexed or scanned folders, the default movie location, or the current folder including subfolders. Hidden folders are excluded." indent="2">config.movielist.latestScope</item>
+			<item level="1" text="Latest recordings sorting" description="Choose the default sorting for this collection. The temporary view menu can override it." indent="2">config.movielist.latestSort</item>
+		</if>
 		<item level="0" text="Root directory" description="Sets the root directory of media list. This removes the '..' entry from being shown in that directory." indent="1">config.movielist.root</item>
 		<item level="0" text="Hide known extensions" description="Allows you to hide the extensions of known file types." indent="1">config.movielist.hide_extensions</item>
 		<item level="0" text="Show underscore characters" description="Set to 'Disabled' to replace underscore characters, '_', in file and directory names with spaces." indent="1">config.movielist.show_underscores</item>
@@ -858,6 +914,7 @@
 		<item level="0" text="Enable automatic shares" description="When enabled, allow each storage device detected to be automatically exported as a Samba share.">config.samba.enableAutoShare</item>
 		<item level="0" text="Access mode" description="Select the mode of access, Read/Write or Read-Only, applied to all automatically exported Samba shares." conditional="config.samba.enableAutoShare.value">config.samba.autoShareAccess</item>
 		<item level="0" text="Allow guest access" description="When enabled, allow Samba network access without a password.">self.guest</item>
+		<item level="0" text="Allow NTLMv1 authentication" description="When enabled, allow Samba logins from old devices or Windows systems that still use NTLMv1. Not recommended: NTLMv1 is insecure and can expose your receiver and network to attackers. Only enable this as a last resort if login fails with the correct password.">self.ntlmv1</item>
 		<item level="0" text="Workgroup name" description="Enter the workgroup name to be used by this server for Samba based connections. (Default is 'WORKGROUP'.)">self.workgroup</item>
 	</setup>
 	<setup key="NetworkWiFi" title="Network Wi-Fi Settings">
@@ -1103,6 +1160,7 @@
 		<item level="2" text="Limit character set for recording filenames" description="Limit the characters that can be used in recording filenames to (7 bit) ASCII. This ensures compatibility with operating systems or file systems with limited character sets." indent="1">config.recording.ascii_filenames</item>
 		<item level="2" text="Composition of the recording filenames" description="Configure how recording filenames are constructed. Standard: Date Time - Channel - Title Very very short: Title Very short: Title - Date Time Short with time: Date Time - Title Short: Date - Title Long: Date Time - Channel - Title - Info." indent="1">config.recording.filename_composition</item>
 		<item level="2" text="Include AIT in recordings" description="If enabled, AIT data is included in recordings." indent="1">config.recording.include_ait</item>
+		<item level="2" text="Use one connection for IPTV playback and recording" description="When enabled, playback and recording of the same IPTV stream (service type 1) share one connection to the provider. Use this when your provider allows only one connection at a time." indent="1">config.recording.iptv_single_connection</item>
 		<item level="1" text="Storage And Deletion" />
 		<item level="1" text="Purge 'Trash' after" description="Configure the number of days after which items are automatically removed from the trashcan." indent="1">config.usage.movielist_trashcan_days</item>
 		<item level="1" text="Clean network 'Trash'" description="When enabled, network trashcans are probed for cleaning." indent="1">config.usage.movielist_trashcan_network_clean</item>
@@ -1215,7 +1273,8 @@
 			<item level="0" text="Scan region" description="Limit a DAB+ USB scan to the frequency blocks defined for this region in the 'dab.xml' file." indent="1">config.dab.rtlsdr.region</item>
 			<item level="0" text="Automatic gain" description="Let the tuner select its RF gain automatically." indent="1">config.dab.rtlsdr.automaticGain</item>
 			<item level="0" text="RF gain" description="Position in the tuner's supported gain range. The back end selects the closest gain step." conditional="not config.dab.rtlsdr.automaticGain.value" indent="1">config.dab.rtlsdr.gain</item>
-			<item level="0" text="Frequency correction offset" description="Adjust the tuner oscillator offset to refine the DAB+ signal reception." indent="1">config.dab.rtlsdr.ppm</item>
+			<item level="0" text="Automatic frequency correction" description="Learn the USB tuner's frequency offset from a stable DAB+ signal and apply it the next time the tuner starts. Disable this to use a manual offset." indent="1">config.dab.rtlsdr.automaticPPM</item>
+			<item level="0" text="Frequency correction offset" description="Adjust the tuner oscillator offset to refine the DAB+ signal reception." conditional="not config.dab.rtlsdr.automaticPPM.value" indent="1">config.dab.rtlsdr.ppm</item>
 		</if>
 	</setup>
 	<setup key="Satellite" title="Satellite Dish Settings">

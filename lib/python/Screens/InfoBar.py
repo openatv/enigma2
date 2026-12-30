@@ -1,7 +1,7 @@
 # flake8: noqa E402
 
 from glob import glob
-from os.path import splitext
+from os.path import normpath, splitext
 
 from enigma import eProfileWrite
 
@@ -9,20 +9,24 @@ from skin import EMERGENCY_SKIN, findSkinScreen
 
 # workaround for required config entry dependencies.
 import Screens.MovieSelection
-from Components.PluginComponent import plugins
-from Plugins.Plugin import PluginDescriptor
-from Screens.Screen import Screen
-from Screens.MessageBox import MessageBox
 from Components.Label import Label
+from Components.MovieInformation import MovieInformation
+from Components.MovieListStyle import movieListStyles
 from Components.Pixmap import MultiPixmap
+from Components.PluginComponent import plugins
 from Components.SystemInfo import BoxInfo, getBoxDisplayName  # noqa F401
-from Tools.Directories import fileExists
+from Plugins.Plugin import PluginDescriptor
 from Screens.ButtonSetup import InfoBarButtonSetup
+from Screens.MessageBox import MessageBox
+from Screens.MovieLibrary import MovieLibraryView
+from Screens.MovieSelectionActions import MoviePlayerFileActions
+from Screens.Screen import Screen
+from Tools.Directories import fileExists
+from Tools.MoviePlaylist import moviePlayQueue
 
 import enigma
 eProfileWrite("LOAD:enigma")
 
-boxtype = BoxInfo.getItem("machinebuild")
 
 eProfileWrite("LOAD:InfoBarGenerics")
 from Screens.InfoBarGenerics import InfoBarShowHide, \
@@ -33,7 +37,7 @@ from Screens.InfoBarGenerics import InfoBarShowHide, \
 	InfoBarServiceNotifications, InfoBarPVRState, InfoBarCueSheetSupport, InfoBarSimpleEventView, InfoBarBuffer, \
 	InfoBarSummarySupport, InfoBarMoviePlayerSummarySupport, InfoBarTimeshiftState, InfoBarTeletextPlugin, InfoBarExtensions, \
 	InfoBarSubtitleSupport, InfoBarPiP, InfoBarPlugins, InfoBarServiceErrorPopupSupport, InfoBarJobman, InfoBarZoom, InfoBarSleepTimer, InfoBarOpenOnTopHelper, InfoBarHandleBsod, \
-	InfoBarHdmi, setResumePoint, delResumePoint
+	InfoBarHdmi, setResumePoint, setResumePointWatched
 
 eProfileWrite("LOAD:InitBar_Components")
 from Components.ActionMap import HelpableActionMap
@@ -186,9 +190,10 @@ class InfoBar(InfoBarBase, InfoBarShowHide,
 			self.servicelist.showFavourites()
 
 	def showTvButton(self):
-		if boxtype.startswith('gb') or boxtype in ('classm', 'genius', 'evo', 'galaxym6', 'gtcombo', 'gtxcombo', 'amlx3sd', 'amlx4sd', 'amlgxlsd', 'sf8008', 'sf8008m', 'sx988', 'ip8', 'og2ott4k', 'og2s4k', 'sfx6008'):
+		mode = BoxInfo.getItem("TVButtonMode")
+		if mode & 1:
 			self.toogleTvRadio()
-		elif boxtype in ('uniboxhd1', 'uniboxhd2', 'uniboxhd3', 'sezam5000hd', 'mbtwin'):
+		elif mode & 2:
 			self.showMovies()
 		else:
 			self.showTv()
@@ -205,10 +210,7 @@ class InfoBar(InfoBarBase, InfoBarShowHide,
 			self.showTvChannelList(True)
 
 	def showRadioButton(self):
-		if boxtype.startswith('gb') or boxtype in ('classm', 'genius', 'evo', 'galaxym6', 'uniboxhd1', 'uniboxhd2', 'uniboxhd3', 'sezam5000hd', 'mbtwin', 'beyonwizt3'):
-			self.toogleTvRadio()
-		else:
-			self.showRadio()
+		(self.toogleTvRadio if BoxInfo.getItem("TVButtonMode") & 4 else self.showRadio)()
 
 	def showRadio(self):
 		if config.usage.e1like_radio_mode.value:
@@ -235,7 +237,7 @@ class InfoBar(InfoBarBase, InfoBarShowHide,
 		self.doShow()
 
 	def showMovies(self, defaultRef=None):
-		if BoxInfo.getItem("displaybrand") == 'GI' or boxtype.startswith('ini') or boxtype.startswith('venton'):
+		if BoxInfo.getItem("BoxPortal"):
 			from Screens.BoxPortal import BoxPortal
 			self.session.open(BoxPortal)
 		else:
@@ -391,7 +393,7 @@ class InfoBar(InfoBarBase, InfoBarShowHide,
 		self.session.open(PluginBrowser)
 
 	def showBoxPortal(self):
-		if BoxInfo.getItem("displaybrand") == 'GI' or boxtype.startswith('ini') or boxtype.startswith('venton'):
+		if BoxInfo.getItem("BoxPortal"):
 			from Screens.BoxPortal import BoxPortal
 			self.session.open(BoxPortal)
 		else:
@@ -480,6 +482,12 @@ class MoviePlayer(InfoBarAspectSelection, InfoBarSimpleEventView, InfoBarBase, I
 
 	def __init__(self, session, service, slist=None, lastservice=None, fromMovieSelection=True):
 		Screen.__init__(self, session, enableHelp=True)
+		# Derived players need their own skin and plugin-specific widgets.
+		if self.skinName == "MoviePlayer":
+			movieListStyles.refreshChoices()
+			self.skinName = movieListStyles.getProviderScreenNames([config.movielist.playerStyle.value, "MoviePlayer"] if config.movielist.playerStyle.value else ["MoviePlayer"])
+		self.movieInformation = MovieInformation(self)
+		self.movieFileActions = MoviePlayerFileActions(self)
 		self.pts_pvrStateDialog = ""
 		self.fromMovieSelection = fromMovieSelection
 
@@ -537,6 +545,10 @@ class MoviePlayer(InfoBarAspectSelection, InfoBarSimpleEventView, InfoBarBase, I
 		self.__evStart()
 
 	def __evStart(self):
+		serviceRef = self.session.nav.getCurrentlyPlayingServiceReference()
+		service = self.session.nav.getCurrentService()
+		info = service.info() if service else None
+		self.movieInformation.select(serviceRef, info.getName() if info else "")
 		self.switchAudioTimer = enigma.eTimer()
 		self.switchAudioTimer.callback.append(self.switchAudio)
 		self.switchAudioTimer.start(750, True)    # 750 is a safe-value
@@ -642,45 +654,16 @@ class MoviePlayer(InfoBarAspectSelection, InfoBarSimpleEventView, InfoBarBase, I
 		if answer is None:
 			return
 		if answer in ("quitanddelete", "quitanddeleteconfirmed", "deleteandmovielist", "deleteandmovielistconfirmed"):
-			ref = self.session.nav.getCurrentlyPlayingServiceOrGroup()
-			serviceHandler = enigma.eServiceCenter.getInstance()
-			if answer in ("quitanddelete", "deleteandmovielist"):
-				msg = ''
-				if config.usage.movielist_trashcan.value:
-					import Tools.Trashcan
-					try:
-						trash = Tools.Trashcan.createTrashcan(ref.getPath())
-						Screens.MovieSelection.moveServiceFiles(ref, trash)
-						# Moved to trash, okay
-						if answer == "quitanddelete":
-							self.close()
-						else:
-							self.movielistAgain()
-						return
-					except Exception as e:
-						print("[InfoBar] Failed to move to .Trash folder:", e)
-						msg = _("Can't move to trashcan!") + "\n" + str(e) + "\n"
-				info = serviceHandler.info(ref)
-				name = info and info.getName(ref) or _("this recording")
-				msg += _("Do you really want to delete '%s'?") % name
-				if answer == "quitanddelete":
-					self.session.openWithCallback(self.deleteConfirmed, MessageBox, msg)
-				elif answer == "deleteandmovielist":
-					self.session.openWithCallback(self.deleteAndMovielistConfirmed, MessageBox, msg)
-				return
-
-			elif answer in ("quitanddeleteconfirmed", "deleteandmovielistconfirmed"):
-				offline = serviceHandler.offlineOperations(ref)
-				if offline.deleteFromDisk(0):
-					self.session.openWithCallback(self.close, MessageBox, _("You cannot delete this!"), MessageBox.TYPE_ERROR)
-					if answer == "deleteandmovielistconfirmed":
-						self.movielistAgain()
-					return
+			self.movieFileActions.delete(answer)
+			return
 
 		if answer in ("quit", "quitanddeleteconfirmed"):
 			self.close()
 		elif answer in ("movielist", "deleteandmovielistconfirmed"):
-			if config.movielist.stop_service.value:
+			libraryState = MovieLibraryView.returnState
+			if libraryState and libraryState[2] == self.cur_service.getPath():
+				ref = self.cur_service  # Live TV may already be playing, but the library page belongs to the movie.
+			elif config.movielist.stop_service.value:
 				ref = self.session.nav.getCurrentlyPlayingServiceOrGroup()
 			else:
 				ref = self.lastservice
@@ -697,7 +680,10 @@ class MoviePlayer(InfoBarAspectSelection, InfoBarSimpleEventView, InfoBarBase, I
 			if next_service is not None:
 				if config.usage.next_movie_msg.value:
 					self.displayPlayedName(next_service, item, length)
-				self.session.nav.playService(next_service)
+				self.session.nav.playService(next_service, forceRestart=next_service == self.cur_service)  # A loop can return to the same movie.
+				libraryState = MovieLibraryView.returnState
+				if libraryState and libraryState[2] == self.cur_service.getPath() and self.session.nav.getCurrentlyPlayingServiceOrGroup() == next_service:
+					MovieLibraryView.returnState = (libraryState[0], libraryState[1], next_service.getPath())  # STOP still returns to the same library page.
 				self.cur_service = next_service
 			else:
 				if answer == "playlist":
@@ -718,9 +704,44 @@ class MoviePlayer(InfoBarAspectSelection, InfoBarSimpleEventView, InfoBarBase, I
 			return
 		if not playing:
 			return
+		mode = config.movielist.recordingEofAction.value
+		channel = self.recordingChannel()
+		seek = self.getSeek()
+		length = seek.getLength() if seek else None
+		position = seek.getPlayPosition() if seek else None
+		caughtUp = length and position and not length[0] and not position[0] and length[1] > 0 and position[1] >= length[1] - 180000
+		if channel is not None and mode != "default" and caughtUp:
+			reference = self.cur_service.toString()
+			if mode == "zap":
+				self.recordingEofConfirmed(reference, True)
+			else:
+				self.session.openWithCallback(lambda answer: self.recordingEofConfirmed(reference, answer), MessageBox, _("The recording is still running. Switch to its live channel?"), type=MessageBox.TYPE_YESNO, default=True)
+			return
+		self.movieEof()
+
+	def recordingChannel(self):
+		path = normpath(self.cur_service.getPath()) if self.cur_service else ""
+		if not path.startswith("/"):
+			return None
+		for timer in self.session.nav.RecordTimer.timer_list:
+			if timer.isRunning() and not timer.justplay and normpath(getattr(timer, "Filename", "") or "") in (path, splitext(path)[0]):
+				return timer.service_ref.ref
+		return None
+
+	def recordingEofConfirmed(self, reference, answer):
+		if not self.cur_service or self.cur_service.toString() != reference:
+			return
+		channel = self.recordingChannel()
+		if answer and channel is not None:
+			self.lastservice = channel
+			self.handleLeave("quit")
+		else:
+			self.movieEof()
+
+	def movieEof(self):
 		ref = self.session.nav.getCurrentlyPlayingServiceOrGroup()
 		if ref:
-			delResumePoint(ref)
+			setResumePointWatched(self.session, ref)
 		self.handleLeave(config.usage.on_movie_eof.value)
 
 	def up(self):
@@ -822,15 +843,19 @@ class MoviePlayer(InfoBarAspectSelection, InfoBarSimpleEventView, InfoBarBase, I
 			if item == service:
 				if config.usage.on_movie_eof.value == "repeatcurrent":
 					return service, i + 1, len(playlist)
-				i += 1
-				if i < len(playlist):
-					return playlist[i], i + 1, len(playlist)
-				elif config.usage.on_movie_eof.value == "loop":
-					return playlist[0], 1, len(playlist)
+				indexes = list(range(i + 1, len(playlist)))
+				if config.usage.on_movie_eof.value == "loop":
+					indexes.extend(range(i + 1))
+				index, skipped = moviePlayQueue.findPlayable(playlist, indexes)
+				moviePlayQueue.showSkipped(skipped)
+				if index is not None:
+					return playlist[index], index + 1, len(playlist)
+				break
 		return None, 0, 0
 
 	def displayPlayedName(self, ref, index, n):
 		import Tools.Notifications
+		# TRANSLATORS: Position in the playlist, number of entries and the movie name.
 		Tools.Notifications.AddPopup(text=_("%s/%s: %s") % (index, n, self.ref2HumanName(ref)), type=MessageBox.TYPE_INFO, timeout=5)
 
 	def ref2HumanName(self, ref):

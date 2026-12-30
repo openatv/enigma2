@@ -98,7 +98,7 @@ FT_Error fontRenderClass::FTC_Face_Requester(FTC_FaceID	face_id, FT_Face* aface)
 	int error;
 	if ((error=FT_New_Face(library, font->filename.c_str(), 0, aface)))
 	{
-		eDebug("[Font] Failed: %s", strerror(error));
+		eDebug("[Font] Failed to open '%s', FreeType error %d!", font->filename.c_str(), error);
 		return error;
 	}
 	FT_Select_Charmap(*aface, ft_encoding_unicode);
@@ -264,8 +264,8 @@ float fontRenderClass::getLineHeight(const gFont& font)
 		return 0;
 	singleLock s(ftlock);
 	FT_Face current_face;
-	if ((FTC_Manager_LookupFace(cacheManager, fnt->scaler.face_id, &current_face) < 0) ||
-	    (FTC_Manager_LookupSize(cacheManager, &fnt->scaler, &fnt->size) < 0))
+	if ((FTC_Manager_LookupFace(cacheManager, fnt->scaler.face_id, &current_face) != 0) ||
+	    (FTC_Manager_LookupSize(cacheManager, &fnt->scaler, &fnt->size) != 0))
 	{
 		eDebug("[Font] FTC_Manager_Lookup_Size failed!");
 		return 0;
@@ -726,23 +726,24 @@ void eTextPara::setFont(Font *fnt, Font *replacement, Font *fallback)
 	{
 		if ((FTC_Manager_LookupFace(fontRenderClass::instance->cacheManager,
 					    replacement_font->scaler.face_id,
-					    &replacement_face) < 0) ||
+					    &replacement_face) != 0) ||
 		    (FTC_Manager_LookupSize(fontRenderClass::instance->cacheManager,
 					    &replacement_font->scaler,
-					    &replacement_font->size) < 0))
+					    &replacement_font->size) != 0))
 		{
 			eDebug("[eTextPara] setFont: FTC_Manager_Lookup_Size replacement_font failed!");
-			return;
+			replacement_font = 0; // Optional, go on without it.
+			replacement_face = 0;
 		}
 	}
 	if (current_font)
 	{
 		if ((FTC_Manager_LookupFace(fontRenderClass::instance->cacheManager,
 					    current_font->scaler.face_id,
-					    &current_face) < 0) ||
+					    &current_face) != 0) ||
 		    (FTC_Manager_LookupSize(fontRenderClass::instance->cacheManager,
 					    &current_font->scaler,
-					    &current_font->size) < 0))
+					    &current_font->size) != 0))
 		{
 			eDebug("[eTextPara] setFont: FTC_Manager_Lookup_Size current_font failed!");
 			return;
@@ -752,13 +753,14 @@ void eTextPara::setFont(Font *fnt, Font *replacement, Font *fallback)
 	{
 		if ((FTC_Manager_LookupFace(fontRenderClass::instance->cacheManager,
 					    fallback_font->scaler.face_id,
-					    &fallback_face) < 0) ||
+					    &fallback_face) != 0) ||
 		    (FTC_Manager_LookupSize(fontRenderClass::instance->cacheManager,
 					    &fallback_font->scaler,
-					    &fallback_font->size) < 0))
+					    &fallback_font->size) != 0))
 		{
-			eDebug("[eTextPara] FTC_Manager_Lookup_Size failed!");
-			return;
+			eDebug("[eTextPara] setFont: FTC_Manager_Lookup_Size fallback_font failed!");
+			fallback_font = 0; // Optional, go on without it.
+			fallback_face = 0;
 		}
 	}
 	previous=0;
@@ -774,10 +776,10 @@ int eTextPara::renderString(const char *string, int rflags, int border, int mark
 
 	if ((FTC_Manager_LookupFace(fontRenderClass::instance->cacheManager,
 				current_font->scaler.face_id,
-				&current_face) < 0) ||
+				&current_face) != 0) ||
 	    (FTC_Manager_LookupSize(fontRenderClass::instance->cacheManager,
 				&current_font->scaler,
-				&current_font->size) < 0))
+				&current_font->size) != 0))
 	{
 		eDebug("[eTextPara] renderString: FTC_Manager_Lookup_Size current_font failed!");
 		return -1;
@@ -982,7 +984,7 @@ int eTextPara::renderString(const char *string, int rflags, int border, int mark
 				isprintable=0;
 				cursor+=ePoint(current_font->tabwidth, 0);
 				cursor-=ePoint(cursor.x()%current_font->tabwidth, 0);
-				if (!(nextflags&GS_ISFIRST))
+				if (!(nextflags & GS_ISFIRST) || (flags & GS_RTL))
 					nextflags|=GS_FIXED;
 				break;
 			case 0x8A:
@@ -1106,10 +1108,10 @@ void eTextPara::blit(gDC &dc, const ePoint &offset, const gRGB &cbackground, con
 
 	if ((FTC_Manager_LookupFace(fontRenderClass::instance->cacheManager,
  				    current_font->scaler.face_id,
- 				    &current_face) < 0) ||
+ 				    &current_face) != 0) ||
 	    (FTC_Manager_LookupSize(fontRenderClass::instance->cacheManager,
 				    &current_font->scaler,
-				    &current_font->size) < 0))
+				    &current_font->size) != 0))
 	{
 		eDebug("[eTextPara] FTC_Manager_Lookup_Size failed!");
 		return;
@@ -1446,7 +1448,7 @@ void eTextPara::realign(int dir, int markedpos, int scrollpos)	// der code hier 
 	if (markedpos > 0xFFFF)
 		markedpos &= 0xFFFF;
 	glyphString::iterator begin(glyphs.begin()), c(glyphs.begin()), end(glyphs.begin()), last;
-	if ((dir == dirLeft || (dir == dirBidi && !hasRtlParagraph)) && markedpos < 0)
+	if ((dir == dirLeft || dir == dirBidi) && !hasRtlParagraph && markedpos < 0)
 		return;
 	while (c != glyphs.end())
 	{
@@ -1468,8 +1470,35 @@ void eTextPara::realign(int dir, int markedpos, int scrollpos)	// der code hier 
 		} while ((end != glyphs.end()) && (!(end->flags&GS_ISFIRST)));
 			// end zeigt jetzt auf begin der naechsten zeile
 
+		// line_begin includes leading (hanging) spaces, shift_begin is where the block text starts.
+		glyphString::iterator line_begin(begin), shift_begin(begin);
+		const bool rtl_line = last->flags & GS_RTL;
+		bool tab = false;
+		if (rtl_line && markedpos < 0)
+		{
+			// A wrapped RTL line starts with the space it was broken at: let it hang outside the area like an LTR trailing space.
+			glyphString::iterator nonspace_begin(begin);
+			while (nonspace_begin != nonspace_end && (nonspace_begin->flags & GS_ISSPACE))
+			{
+				if (nonspace_begin->flags & GS_FIXED)
+					tab = true;
+				++nonspace_begin;
+			}
+			if (nonspace_begin != begin && nonspace_begin != nonspace_end)
+			{
+				int lead = nonspace_begin->x - begin->x;
+				for (c = begin; c != end; ++c)
+				{
+					c->x -= lead;
+					c->bbox.moveBy(-lead, 0);
+				}
+				begin = nonspace_begin;
+			}
+		}
 		for (c=begin; c!=nonspace_end; ++c)
 		{
+			if (c->flags & GS_FIXED)
+				tab = true;
 			if (dir == dirBlock && c->flags&GS_FIXED)
 			{
 				numspaces=0;
@@ -1477,6 +1506,7 @@ void eTextPara::realign(int dir, int markedpos, int scrollpos)	// der code hier 
 				linespace=area.width()-c->x;
 				linelength=0;
 				begin = c;
+				shift_begin = c;
 			}
 			if (c->flags&GS_ISSPACE)
 				numspaces++;
@@ -1484,8 +1514,14 @@ void eTextPara::realign(int dir, int markedpos, int scrollpos)	// der code hier 
 			num++;
 		}
 		c = end;
-		if (dir == dirBidi && !(last->flags & GS_RTL) && markedpos < 0)
+		if (dir == dirBidi && !rtl_line && markedpos < 0)
 			continue;
+		// After a tab the line ends at the pen position of its last glyph, not at the sum of the advances.
+		int penEnd = area.left() + linelength;
+		if (rtl_line && tab)
+			penEnd = std::prev(nonspace_end)->x + std::prev(nonspace_end)->w;
+		if (dir == dirBidi && rtl_line)
+			linelength = penEnd - area.left();
 
 		// Ensure the marked position is visible.
 		bool offset_set = false;
@@ -1562,31 +1598,27 @@ void eTextPara::realign(int dir, int markedpos, int scrollpos)	// der code hier 
 				if (dir==dirCenter)
 					m_offset/=2;
 			}
-			while (begin != end)
+			for (begin = line_begin; begin != end; ++begin)
 			{
 				begin->bbox.moveBy(m_offset,0);
 				begin->x += m_offset;
-				++begin;
 			}
 			break;
 		}
 		case dirBlock:
 		{
-			if (end == glyphs.end())
+			// The last line, a line without spaces or ending with a linefeed is not justified: left for LTR, right for RTL.
+			if (end == glyphs.end() || !numspaces || (last->flags & GS_LF))
 			{
-				/* last line, use left alignment */
-				continue;
-			}
-
-			if (!numspaces)
-			{
-				/* no spaces, use left alignment */
-				continue;
-			}
-
-			if (last->flags & GS_LF)
-			{
-				/* line ends with a linefeed, use left alignment */
+				if (rtl_line)
+				{
+					int off = area.right() - penEnd;
+					for (begin = shift_begin; begin != end; ++begin)
+					{
+						begin->x += off;
+						begin->bbox.moveBy(off, 0);
+					}
+				}
 				continue;
 			}
 

@@ -26,6 +26,7 @@ from Components.Harddisk import findMountPoint, harddiskmanager
 from Components.Input import Input
 from Components.Label import Label
 from Components.MovieList import AUDIO_EXTENSIONS, DVD_EXTENSIONS, MOVIE_EXTENSIONS
+from Components.MovieListSettings import movieListSettings
 from Components.ParentalControl import parentalControl
 from Components.Pixmap import MovingPixmap, MultiPixmap
 from Components.PluginComponent import plugins
@@ -60,7 +61,7 @@ from Screens.PictureInPicture import PictureInPicture
 from Screens.PiPSetup import PiPSetup
 from Screens.PVRState import PVRState, TimeshiftState
 from Screens.RdsDisplay import DABSlideDisplay, RassInteractive, RdsInfoDisplay, RdsInfoDisplaySummary
-from Screens.Screen import Screen
+from Screens.Screen import Screen, ScreenSummary
 from Screens.ScreenSaver import ScreenSaver
 from Screens.Setup import Setup
 import Screens.Standby
@@ -130,6 +131,18 @@ def delResumePoint(ref):
 	except KeyError:
 		pass
 	saveResumePoints()
+
+
+def setResumePointWatched(session, ref):
+	# Called at the end of a movie. The full length as position keeps the movie marked as watched, and it still starts at the beginning.
+	service = session.nav.getCurrentService()
+	seek = service.seek() if service is not None else None
+	length = seek.getLength() if seek is not None else None
+	if ref.type != 1 and ref.getPath().startswith("/") and length and not length[0] and length[1] > 0:  # Ref type 1 has its own memory.
+		resumePointCache[ref.toString()] = [int(time()), length[1], length[1]]
+		saveResumePoints()
+	else:
+		delResumePoint(ref)
 
 
 def getResumePoint(session):
@@ -909,6 +922,7 @@ class SeekBar(Screen):
 
 		def percentageHelp(button):
 			if button:
+				# TRANSLATORS: Both %s are the number key 1 to 9. "%s0%%" becomes 10% to 90% and "%s%%" adds 1% to 9%.
 				helpText = _("Skip to %s0%% position (Add %s%% on second press)") % (button, button)
 			else:
 				# helpText = _("Skip to 0% (start) position (Skip to 100% on second press)")  # Make 00 equal to 100%.
@@ -1399,6 +1413,8 @@ class InfoBarSeek:
 				# print("resolved to PLAY")
 				self.activityTimer.start(int(config.seek.withjumps_repeat_ms.getValue()), False)
 				pauseable.unpause()
+		# Also when a new service starts playing after a pause.
+		BoxInfo.setMutableItem("StatePlayPause", self.seekstate == self.SEEK_STATE_PAUSE)
 		for c in self.onPlayStateChanged:
 			c(self.seekstate)
 		self.checkSkipShowHideLock()
@@ -2145,8 +2161,8 @@ class SecondInfoBar(Screen):
 			"openSimilarList": (self.openSimilarList, _("Open Similar List Channel List")),
 		}, prio=-1, description=_("2nd InfoBar Actions"))
 		self.__event_tracker = ServiceEventTracker(screen=self, eventmap={
-			iPlayableService.evUpdatedEventInfo: self.getEvent,
-			iPlayableService.evUpdateTags: self.getEvent
+			iPlayableService.evUpdatedEventInfo: self.eventChanged,
+			iPlayableService.evUpdateTags: self.eventChanged
 		})
 		self.onShow.append(self.__Show)
 		self.onHide.append(self.__Hide)
@@ -2158,6 +2174,10 @@ class SecondInfoBar(Screen):
 	def pageDown(self):
 		self["epg_description"].pageDown()
 		self["FullDescription"].pageDown()
+
+	def eventChanged(self):
+		if self.shown and self.alreadyShown:  # A hidden screen fetches the event when it is shown.
+			self.getEvent()
 
 	def __Show(self):
 		self["key_red"].setText(_("Similar"))
@@ -2201,6 +2221,13 @@ class SecondInfoBar(Screen):
 			else:
 				self["key_green"].setText(_("Add Timer"))
 			self.setEvent(self.event)
+		else:  # Without an event nothing of the last service may stay.
+			self.setTitle("")
+			self.cbFunc = None
+			self.event = None
+			self.currentService = None
+			self.isRecording = False
+			self["key_green"].setText("")
 
 	def getNowNext(self):
 		epglist = []
@@ -4240,7 +4267,7 @@ class InfoBarInstantRecord:
 		# Keep the existing platform-specific limit; tuner conflicts
 		# on all boxes are checked by TimerSanityCheck, not by counting recordings.
 		if len(self.getInstantRecordings()) >= 2 and BoxInfo.getItem("ChipsetString") in ("meson-6", "meson-64"):
-			Notifications.AddNotification(MessageBox, _("Sorry it is only possible to record 2 channels at once!"), MessageBox.TYPE_ERROR, timeout=5)
+			Notifications.AddNotification(MessageBox, _("Sorry, it is only possible to record 2 channels at once!"), MessageBox.TYPE_ERROR, timeout=5)
 			return None
 		# Check the record path in a thread, a sleeping HDD would block the GUI until spin-up.
 		self.prepareInstantRecordingPath(recording)
@@ -4862,6 +4889,8 @@ class InfoBarCueSheetSupport:
 	CUT_TYPE_OUT = 1
 	CUT_TYPE_MARK = 2
 	CUT_TYPE_LAST = 3
+	CUT_TYPE_SAVEDLAST = 4
+	CUT_TYPE_LENGTH = 5
 
 	ENABLE_RESUME_SUPPORT = False
 
@@ -4885,7 +4914,7 @@ class InfoBarCueSheetSupport:
 		self.resumeTimer.start(1000, True)
 
 	def triggerResumeLogic(self):
-		if self.is_closing:
+		if self.is_closing or isMoviePlayerInfoBar(self) and not self.execing:
 			return
 		# print("[InfoBarGenerics] InfoBarCueSheetSupport: New service started, trying to download cuts.")
 		self.downloadCuesheet()
@@ -4897,13 +4926,19 @@ class InfoBarCueSheetSupport:
 					break
 			else:
 				last = getResumePoint(self.session)
-			if last is None:
-				return
+			if isMoviePlayerInfoBar(self) and config.movielist.saveLastAsMarker.value and last and last > 0 and (last, self.CUT_TYPE_MARK) not in self.cut_list:
+				self.addMark((last, self.CUT_TYPE_MARK))
 			# Only resume if at least 10 seconds ahead, or <10 seconds before the end.
 			seekable = self.__getSeekable()
 			if seekable is None:
 				return  # Should not happen?
 			length = seekable.getLength() or (None, 0)
+			if isMoviePlayerInfoBar(self) and config.movielist.rewindWatched.value and last and length[1] and movieListSettings.watchState(100 * last / length[1]) == "watched":
+				self.startMovieBeginning(length[1], rewind=True)
+				return
+			if last is None:
+				self.startMovieBeginning(length[1])
+				return
 			# print(f"[InfoBarGenerics] InfoBarCueSheetSupport: Length returned is {length}.")
 			# Hmm, this implies we don't resume if the length is unknown.
 			if (last > 900000) and (not length[1] or (last < length[1] - 900000)):
@@ -4913,10 +4948,25 @@ class InfoBarCueSheetSupport:
 					Notifications.AddNotificationWithCallback(self.playLastCB, MessageBox, _("Do you want to resume this playback?") + "\n" + (_("Resume position at %s") % ("%d:%02d:%02d" % (last / 3600, last % 3600 / 60, last % 60))), timeout=30, default="yes" in config.usage.on_movie_start.value)
 				elif config.usage.on_movie_start.value == "resume":
 					Notifications.AddNotificationWithCallback(self.playLastCB, MessageBox, _("Resuming playback"), timeout=2, type=MessageBox.TYPE_INFO)
+				else:
+					self.startMovieBeginning(length[1])
+			else:
+				self.startMovieBeginning(length[1])
+
+	def startMovieBeginning(self, length=0, rewind=False):
+		if isMoviePlayerInfoBar(self) and (rewind or config.movielist.startAtFirstMark.value):
+			if not length:
+				seek = self.__getSeekable()
+				result = seek.getLength() if seek else None
+				length = result[1] if result and not result[0] else 0
+			position = movieListSettings.beginning(self.cut_list, length, config.movielist.startAtFirstMark.value, config.recording.margin_before.value)
+			self.doSeek(position)
 
 	def playLastCB(self, answer):
 		if answer is True and self.resume_point:
 			self.doSeek(self.resume_point)
+		else:
+			self.startMovieBeginning()
 		self.hideAfterResume()
 
 	def hideAfterResume(self):
@@ -5102,7 +5152,7 @@ class InfoBarSummarySupport:
 		return InfoBarSummary
 
 
-class InfoBarMoviePlayerSummary(Screen):
+class InfoBarMoviePlayerSummary(ScreenSummary):
 	skin = """
 	<screen position="0,0" size="132,64">
 		<widget source="global.CurrentTime" render="Label" position="62,46" size="64,18" font="Regular;16" halign="right" >
@@ -5121,7 +5171,7 @@ class InfoBarMoviePlayerSummary(Screen):
 	</screen>"""
 
 	def __init__(self, session, parent):
-		Screen.__init__(self, session, parent=parent)
+		ScreenSummary.__init__(self, session, parent)
 		self["state_summary"] = StaticText()
 		self["speed_summary"] = StaticText()
 		self["statusicon_summary"] = MultiPixmap()
@@ -5461,7 +5511,7 @@ class InfoBarSleepTimer:
 	def setTimer(self, delay, previous, timer, name, showMessage):
 		minutes = delay // 60
 		if delay:
-			message = "%s\n%s %s" % (_("%s has been activated.") % name, _("Delay:"), _("%d minutes") % minutes)
+			message = "%s\n%s %s" % (_("%s has been activated.") % name, _("Delay:"), ngettext("%d Minute", "%d Minutes", minutes) % minutes)
 			timer.startLongTimer(delay)
 			delay = int(time()) + delay
 		else:
@@ -5607,6 +5657,7 @@ class InfoBarHandleBsod:
 				crashText += _("(Attention: There will be a restart after %d crashes.)") % bsodMax
 				if writeLog:
 					crashText += f"\n{"-" * 80}\n"
+					# TRANSLATORS: The first %s is the word "not" or empty and the second %s the crash log folder.
 					crashText += _("A crash log was %s created in '%s'") % ((_("not"), "")[int(writeLog)], config.crash.debug_path.value)
 				if bsodOccurences >= bsodMax:
 					crashText += f"\n{"-" * 80}\n"

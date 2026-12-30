@@ -1977,7 +1977,7 @@ def InitNimManager(nimmgr, update_slots=None):
 	longitude_orientation_choices = [("east", _("East")), ("west", _("West"))]
 	latitude_orientation_choices = [("north", _("North")), ("south", _("South"))]
 	turning_speed_choices = [("fast", _("Fast")), ("slow", _("Slow")), ("fast epoch", _("Fast epoch"))]
-	advanced_satlist_choices = nimmgr.satList + [
+	advancedSatGroups = [
 		(3601, _("All satellites 1 (USALS)"), 1),
 		(3602, _("All satellites 2 (USALS)"), 1),
 		(3603, _("All satellites 3 (USALS)"), 1),
@@ -2307,7 +2307,8 @@ def InitNimManager(nimmgr, update_slots=None):
 							print(f"[NimManager] configModeChanged: slot_id='{slot_id}', rootDefaults='{rootDefaults}'.")
 			nim.advanced = ConfigSubsection()
 			nim.advanced.sat = ConfigSubDict()
-			nim.advanced.sats = getConfigSatlist(sat, advanced_satlist_choices)
+			# The satellite list may have been reloaded since tuner initialization.
+			nim.advanced.sats = getConfigSatlist(sat, nimmgr.satList + advancedSatGroups)
 			nim.advanced.lnb = ConfigSubDict()
 			nim.advanced.lnb[0] = ConfigNothing()
 			for x in nimmgr.satList:

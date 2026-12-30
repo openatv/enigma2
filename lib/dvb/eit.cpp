@@ -159,13 +159,17 @@ void eDVBServiceEITHandler::nextETTsection(const uint8_t *d)
 	m_eit_changed(0);
 }
 
-void eDVBServiceEITHandler::inject(ePtr<eServiceEvent> &event, int nownext)
-{
+void eDVBServiceEITHandler::inject(ePtr<eServiceEvent>& event, int nownext) {
+	inject(event, nownext, true);
+}
+
+void eDVBServiceEITHandler::inject(ePtr<eServiceEvent>& event, int nownext, bool notify) {
 	if (nownext)
 		m_event_next = event;
 	else
 		m_event_now = event;
-	m_eit_changed(0);
+	if (notify)
+		m_eit_changed(0);
 }
 
 eDVBServiceEITHandler::eDVBServiceEITHandler()

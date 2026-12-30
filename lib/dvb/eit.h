@@ -30,6 +30,7 @@ public:
 	~eDVBServiceEITHandler();
 
 	void inject(ePtr<eServiceEvent> &event, int nownext);
+	void inject(ePtr<eServiceEvent>& event, int nownext, bool notify);
 	void start(iDVBDemux *demux, const eServiceReferenceDVB &ref);
 
 	RESULT getEvent(ePtr<eServiceEvent> &event, int nownext);

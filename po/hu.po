@@ -10,7 +10,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: OpenATV Enigma2\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-03 13:20+0100\n"
+"POT-Creation-Date: 2026-12-30 14:56+0000\n"
 "PO-Revision-Date: 2026-08-17 22:31+0000\n"
 "Last-Translator: jbleyel <jbleyel@gmx.net>\n"
 "Language-Team: Hungarian <https://hosted.weblate.org/projects/openatv/enigma2-7-0-po/hu/>\n"
@@ -103,6 +103,17 @@ msgstr "!! Bootloader frissítés !!"
 msgid "# = Reboot required if this item is changed."
 msgstr "# = újraindítás szükséges"
 
+#, python-format
+msgid "%(count)d of %(total)d selected movies is being recorded."
+msgid_plural "%(count)d of %(total)d selected movies are being recorded."
+msgstr[0] ""
+msgstr[1] ""
+
+#. TRANSLATORS: Virtual folder title, %(title)s is the folder name and %(count)d the number of movies.
+#, python-format
+msgid "%(title)s (%(count)d)"
+msgstr ""
+
 msgid "%-H:%M"
 msgstr "%-H:%M"
 
@@ -124,14 +135,17 @@ msgid_plural "%.2f Seconds"
 msgstr[0] "%.2f másodperc"
 msgstr[1] "%.2f másodperc"
 
+#. TRANSLATORS: Short date, the numbers are day and month.
 #, python-format
 msgid "%02d.%02d."
 msgstr "%02d.%02d."
 
+#. TRANSLATORS: Date, the numbers are day, month and year.
 #, python-format
 msgid "%02d.%02d.%d"
 msgstr "%02d.%02d.%d"
 
+#. TRANSLATORS: Time, the numbers are hours and minutes.
 #, python-format
 msgid "%02d:%02d"
 msgstr "%02d:%02d"
@@ -157,12 +171,14 @@ msgstr "%A %d %B"
 msgid "%H:%M"
 msgstr "%H:%M"
 
+#. TRANSLATORS: This is a strftime date format, translate it to the local date order.
 msgid "%Y-%m-%d"
 msgstr "%Y-%m-%d"
 
 msgid "%a"
 msgstr "%a"
 
+#. TRANSLATORS: This is a strftime format: short weekday and day of the month.
 msgid "%a %d"
 msgstr "%a %d"
 
@@ -172,6 +188,7 @@ msgstr "%a %d %B"
 msgid "%a %d %b"
 msgstr "%a %d %b"
 
+#. TRANSLATORS: Margin before, event duration and margin after the event in minutes.
 #, python-format
 msgid "%d + %d + %d Minute"
 msgid_plural "%d + %d + %d Minutes"
@@ -312,9 +329,28 @@ msgstr "%d kB"
 msgid "%d min"
 msgstr "%d perc"
 
+#. TRANSLATORS: %d is the number of minutes recorded so far of a running recording.
 #, python-format
-msgid "%d minutes"
-msgstr "%d perc"
+msgid "%d min recorded"
+msgstr ""
+
+#, python-format
+msgid "%d missing file was skipped."
+msgid_plural "%d missing files were skipped."
+msgstr[0] ""
+msgstr[1] ""
+
+#, python-format
+msgid "%d movie"
+msgid_plural "%d movies"
+msgstr[0] ""
+msgstr[1] ""
+
+#, python-format
+msgid "%d movie selected"
+msgid_plural "%d movies selected"
+msgstr[0] ""
+msgstr[1] ""
 
 #, python-format
 msgid "%d ms"
@@ -325,6 +361,11 @@ msgid "%d network found."
 msgid_plural "%d networks found."
 msgstr[0] ""
 msgstr[1] ""
+
+#. TRANSLATORS: %d is the number of new recordings in the folder, shown in the folder row.
+#, python-format
+msgid "%d new"
+msgstr ""
 
 #, python-format
 msgid "%d obsolete manufacturer STARTUP files will be replaced or removed."
@@ -439,10 +480,6 @@ msgid "%d radio bouquets created"
 msgstr ""
 
 #, python-format
-msgid "%d sec"
-msgstr "%d másodperc"
-
-#, python-format
 msgid "%d service found."
 msgid_plural "%d services found."
 msgstr[0] "%d szolgáltatás található."
@@ -457,6 +494,12 @@ msgid "%d times"
 msgstr "%d alkalommal"
 
 #, python-format
+msgid "%d unchanged or incomplete entry was skipped."
+msgid_plural "%d unchanged or incomplete entries were skipped."
+msgstr[0] ""
+msgstr[1] ""
+
+#, python-format
 msgid "%d.%03d GB"
 msgstr "%d.%03d GB"
 
@@ -466,6 +509,7 @@ msgstr ""
 msgid "%e/%m, %-H:%M"
 msgstr "%m/%d %H:%M"
 
+#. TRANSLATORS: Short date of the past week, %s is the weekday followed by day and month numbers.
 #, python-format
 msgid "%s %02d.%02d."
 msgstr "%s %02d.%02d."
@@ -490,6 +534,7 @@ msgstr "%s %s infravörös egér"
 msgid "%s %s remote control (native)"
 msgstr "%s %s távirányító (natív)"
 
+#. TRANSLATORS: File size, the first %s is the number and the second %s the unit prefix such as "M" or "G".
 #, python-format
 msgid "%s %sB"
 msgstr ""
@@ -500,6 +545,10 @@ msgstr ""
 
 #, python-format
 msgid "%s (motor)"
+msgstr ""
+
+#, python-format
+msgid "%s (second attempt)"
 msgstr ""
 
 #, python-format
@@ -574,6 +623,7 @@ msgstr ""
 msgid "%s is no longer used. Should it be deleted?"
 msgstr "%s nincs többé használatban. Törölhető?"
 
+#. TRANSLATORS: %s is the name of a remote control button, "long" means a long key press.
 #, python-format
 msgid "%s long"
 msgstr ""
@@ -593,6 +643,7 @@ msgstr ""
 msgid "%s webif disabled"
 msgstr ""
 
+#. TRANSLATORS: %s is an optional "+" sign and %d the minutes left of the event.
 #, python-format
 msgid "%s%d min"
 msgstr "%s%d perc"
@@ -606,6 +657,7 @@ msgstr "%s%s(Alapértelmezett: %s)"
 msgid "%s. (Lowest)"
 msgstr ""
 
+#. TRANSLATORS: Position in the playlist, number of entries and the movie name.
 #, python-format
 msgid "%s/%s: %s"
 msgstr "%s/%s: %s"
@@ -825,7 +877,7 @@ msgid "16:9 reset to normal"
 msgstr ""
 
 msgid "1st InfoBar timeout"
-msgstr "Első információs sáv eltünési ideje"
+msgstr "Első információs sáv eltűnési ideje"
 
 msgid "1x"
 msgstr ""
@@ -850,7 +902,7 @@ msgid "2nd InfoBar INFO"
 msgstr "Második információs sáv INFO"
 
 msgid "2nd InfoBar timeout"
-msgstr "Második információs sáv eltünési ideje"
+msgstr "Második információs sáv eltűnési ideje"
 
 msgid "2x"
 msgstr "2x"
@@ -974,9 +1026,19 @@ msgstr ""
 msgid "A completed task wants to shut down your %s %s. Shutdown now?"
 msgstr ""
 
+msgid "A control word arrived too late, playback cannot be delayed further"
+msgstr ""
+
+msgid "A control word arrived too late, playback is now delayed further"
+msgstr ""
+
+#. TRANSLATORS: The first %s is the word "not" or empty and the second %s the crash log folder.
 #, python-format
 msgid "A crash log was %s created in '%s'"
 msgstr "Összeomlási napló %s létrehozva a '%s'"
+
+msgid "A destination file already exists. No files were overwritten."
+msgstr ""
 
 #, python-format
 msgid ""
@@ -1019,6 +1081,18 @@ msgstr ""
 
 msgid "A highlight on the remote control image shows which button the help refers to. If more than one button performs the indicated function, more than one highlight will be shown. Text below the list lists the active buttons and whether the function requires a long press or SHIFT of the button(s)."
 msgstr "A távirányító képén egy kiemelés mutatja, hogy a súgó melyik gombra vonatkozik. Ha egynél több gomb hajtja végre a jelzett funkciót, egynél több kiemelés jelenik meg. A lista alatti szöveg felsorolja az aktív gombokat, és azt, hogy a funkcióhoz szükséges-e a gomb hosszan tartó megnyomása vagy a SHIFT használata."
+
+msgid "A mount point or a folder containing mounted filesystems cannot be moved to the trashcan."
+msgstr ""
+
+msgid "A movie companion file is a symbolic link."
+msgstr ""
+
+msgid "A movie filename cannot be represented in M3U format."
+msgstr ""
+
+msgid "A movie maintenance scan is already running. Its progress is shown in Tasks."
+msgstr ""
 
 msgid "A new storage device has been connected:"
 msgstr ""
@@ -1086,7 +1160,7 @@ msgid ""
 "Disable PiP and try again?\n"
 msgstr ""
 "Az időzítő nem tud felvenni!\n"
-"Leállítsa a Kép-a-Képben megjelenítést és próbálja űjra ?\n"
+"Leállítsa a Kép-a-Képben megjelenítést és próbálja újra ?\n"
 
 msgid ""
 "A timer failed to record!\n"
@@ -1284,6 +1358,9 @@ msgstr "Aktív kliensek"
 msgid "Active only"
 msgstr ""
 
+msgid "Actor"
+msgstr ""
+
 msgid "Adapter"
 msgstr ""
 
@@ -1360,6 +1437,9 @@ msgstr "csatorna hozzáadása csatornacsomaghoz"
 
 msgid "Add Service To Favorites"
 msgstr "csatorna hozzáadása a kedvencekhez"
+
+msgid "Add Sub-Bouquet"
+msgstr ""
 
 msgid "Add Timer"
 msgstr "Időzítés"
@@ -1466,6 +1546,12 @@ msgstr "Felvétel készítése (ameddig le nem állítják)"
 msgid "Add recording (Stop after current event)"
 msgstr "Felvétel készítése (csak az adott műsor felvétele)"
 
+msgid "Add selected movies"
+msgstr ""
+
+msgid "Add selected movies to the play queue"
+msgstr ""
+
 msgid "Add service"
 msgstr "Csatorna hozzáadása"
 
@@ -1545,6 +1631,9 @@ msgstr ""
 msgid "Adjust the vertical position of the letters used for teletext."
 msgstr "Állítsa be a használt teletext betűinek függőleges pozícióját."
 
+msgid "Adjust times to EPG"
+msgstr ""
+
 msgid "Adult"
 msgstr "Felnőtt"
 
@@ -1556,6 +1645,9 @@ msgstr ""
 
 msgid "Adult movie/Drama"
 msgstr "felnőtt/dráma"
+
+msgid "Advance Movie List"
+msgstr ""
 
 msgid "Advanced"
 msgstr "Haladó"
@@ -1614,10 +1706,10 @@ msgstr "Felvétel után"
 msgid "After zap"
 msgstr ""
 
-msgid "Aggregate data only"
+msgid "Age rating"
 msgstr ""
 
-msgid "Aggressive"
+msgid "Aggregate data only"
 msgstr ""
 
 msgid "Akan"
@@ -1667,6 +1759,12 @@ msgstr "Minden korosztály"
 msgid "All data on the selected device will be erased. Create one shared data partition with %d additional MultiBoot slots, a 512 MiB swap partition and the internal slot 1 kernel?"
 msgstr ""
 
+msgid "All dates"
+msgstr ""
+
+msgid "All episodes"
+msgstr ""
+
 msgid "All events down"
 msgstr "minden esemény lefelé"
 
@@ -1674,6 +1772,15 @@ msgid "All events up"
 msgstr "minden esemény fel"
 
 msgid "All files"
+msgstr ""
+
+msgid "All media"
+msgstr ""
+
+msgid "All movie files"
+msgstr ""
+
+msgid "All movie folders"
 msgstr ""
 
 msgid "All packages"
@@ -1716,6 +1823,12 @@ msgstr "Jelöljön ki egy számot a beállított fizikai LNB-hez. Ezt az LNB-t �
 msgid "Allow %s-bit"
 msgstr ""
 
+msgid "Allow NTLMv1 authentication"
+msgstr ""
+
+msgid "Allow duplicate recordings"
+msgstr ""
+
 msgid "Allow guest access"
 msgstr ""
 
@@ -1743,29 +1856,14 @@ msgstr "Engedélyezi a(z) %s %s számára az EPG adatok rendszeres tárolását.
 msgid "Allows the TV remote to be used to control the receiver."
 msgstr "Lehetővé teszi a TV távirányítójának használatát e készülék vezérlésére."
 
-msgid "Allows you to adjust the amount of time the resolution information display on screen."
+msgid "Allows you to adjust how long the resolution information is displayed on screen."
 msgstr "Engedélyezi a felbontási információk megjelenítésének időtartamát a képernyőn."
-
-msgid "Allows you to enable the GStreamer debug log. They contain very detailed information of everything the GStreamer system does."
-msgstr "Lehetővé teszi a GStreamer hibakeresési naplójának engedélyezését. Nagyon részletes információt tartalmaz mindarról, ami a GStreamer rendszerben történik."
-
-msgid "Allows you to enable the GStreamer pipeline graphs. These are .dot files that describe the topology of your pipeline, along with the caps negotiated in each link."
-msgstr "Lehetővé teszi a GStreamer folyamatgrafikonok engedélyezését. Ezek .dot fájlok, amelyek leírják a folyamat topológiáját, valamint az egyes hivatkozásokban egyeztetett korlátokat."
-
-msgid "Allows you to enable the debug log. They contain very detailed information of everything the system does."
-msgstr "Engedélyezheti a hibakeresési naplót. A naplók nagyon részletes információt tartalmaznak a rendszer mindennemű működéséről."
 
 msgid "Allows you to enable/disable displaying icons on the front panel."
 msgstr "Engedélyezi/Tiltja az ikonok megjelenítését az előlapon."
 
 msgid "Allows you to hide the extensions of known file types."
 msgstr "Engedélyezi az ismert fájltípusok kiterjesztésének elrejtését."
-
-msgid "Allows you to set the maximum size of the Debug log size (MB). When that size is reached, a new file will be created."
-msgstr "Beállíthatja a Hibakeresési napló maximális méretét (MB). Amikor az aktuális napló elérte ezt a méretet, akkor a rendszer létrehoz egy új napló fájlt."
-
-msgid "Allows you to show/hide Log Manager in the Extension Menu screen (BLUE button)."
-msgstr "Engedélyezi a Log Manager megjelenítését/elrejtését a bővítmények között (kék gomb)."
 
 msgid "Allows you to show/hide OScam/CCcam in the Extension Menu screen (BLUE button)."
 msgstr ""
@@ -1845,6 +1943,9 @@ msgstr "Csatornacsomagok állandó mutatása"
 msgid "Always use smart1080p mode"
 msgstr "Mindig intelligens 1080p módot használjon"
 
+msgid "Ambiguous companion file names."
+msgstr ""
+
 msgid "American Samoa"
 msgstr "Amerikai Szamoa"
 
@@ -1852,9 +1953,6 @@ msgid "American football"
 msgstr "Amerikai futball"
 
 msgid "Amharic"
-msgstr ""
-
-msgid "Amlogic"
 msgstr ""
 
 msgid "Amlogic remote"
@@ -1936,6 +2034,13 @@ msgstr "minden felvételkor"
 msgid "Aperture F number"
 msgstr ""
 
+#. TRANSLATORS: %(action)s is the name of the menu action and %(count)d the number of selected movies.
+#, python-format
+msgid "Apply '%(action)s' to %(count)d selected movie?"
+msgid_plural "Apply '%(action)s' to %(count)d selected movies?"
+msgstr[0] ""
+msgstr[1] ""
+
 msgid "Apply any changes to the active locale/language and exit"
 msgstr "Alkalmazza a változtatásokat az aktív területi beállításon/nyelven, és lépjen ki"
 
@@ -1981,6 +2086,7 @@ msgstr "Biztosan törli az összes vágást és jelölést?"
 msgid "Are you sure to purge all deleted user bouquets?"
 msgstr "Biztos benne, hogy véglegesen eltávolítja az összes törölt csatornacsomagot?"
 
+#. TRANSLATORS: Orbital position of the satellite, for example 19.2°E.
 #, python-format
 msgid "Are you sure to remove all %d.%d%s%s services?"
 msgstr "Biztos benne, hogy eltávolítja az összes %d.%d%s%s szolgáltatást?"
@@ -1990,6 +2096,9 @@ msgstr "Biztos benne, hogy eltávolítja az összes kábelcsatornát?"
 
 msgid "Are you sure to remove all terrestrial services?"
 msgstr "Biztos benne, hogy eltávolítja az összes földfelszíni csatornát?"
+
+msgid "Are you sure to remove this bouquet and all its sub-bouquets?"
+msgstr ""
 
 msgid "Are you sure to remove this entry?"
 msgstr "Biztos benne, hogy eltávolítja ezt a bejegyzést?"
@@ -2092,6 +2201,9 @@ msgstr ""
 msgid "Ask for confirmation before moving individual files to the trashcan. Folder and permanent deletion confirmations remain unchanged."
 msgstr ""
 
+msgid "Ask to switch to the recording channel"
+msgstr ""
+
 msgid "Ask user"
 msgstr "Felhasználó kérdezése"
 
@@ -2155,6 +2267,9 @@ msgstr ""
 msgid "At end: %s"
 msgstr ""
 
+msgid "At the end of a running recording"
+msgstr ""
+
 msgid "Athletics"
 msgstr "Atlétika"
 
@@ -2199,7 +2314,13 @@ msgstr ""
 msgid "Audio bit rate"
 msgstr ""
 
+msgid "Audio channels"
+msgstr ""
+
 msgid "Audio decoding"
+msgstr ""
+
+msgid "Audio description"
 msgstr ""
 
 msgid "Audio language selection 1"
@@ -2313,7 +2434,13 @@ msgstr "Automatikus keresés"
 msgid "Automatic Service Searching"
 msgstr "Automatikus csatornakeresés"
 
+msgid "Automatic frequency correction"
+msgstr ""
+
 msgid "Automatic gain"
+msgstr ""
+
+msgid "Automatic preview delay (ms)"
 msgstr ""
 
 msgid "Automatic resolution"
@@ -2415,6 +2542,9 @@ msgid "BLUE switch: BLUE/BLUE long"
 msgstr "Kék gomb: Kék röviden/Kék hosszan"
 
 msgid "BSSID"
+msgstr ""
+
+msgid "Back / Clear movie selection"
 msgstr ""
 
 msgid "Back USB"
@@ -2573,11 +2703,14 @@ msgstr "Baszk"
 msgid "Battery"
 msgstr ""
 
-msgid "Before changing these settings try to disable any overscan settings on th TV / display screen. To calibrate the On-Screen-Display (OSD) adjust the position and size values until the red box is *just* visible and touches the edges of the screen."
+msgid "Before changing these settings try to disable any overscan settings on the TV / display screen. To calibrate the On-Screen-Display (OSD) adjust the position and size values until the red box is *just* visible and touches the edges of the screen."
 msgstr ""
 
 msgid "Begin time"
 msgstr "Kezdési idő"
+
+msgid "Beginning"
+msgstr ""
 
 msgid "Behave like STOP button"
 msgstr "Úgy viselkedik, mint a stop gomb"
@@ -2663,6 +2796,12 @@ msgstr ""
 msgid "Blank screen"
 msgstr ""
 
+msgid "Blink the power LED while recording"
+msgstr ""
+
+msgid "Blinking Display"
+msgstr ""
+
 msgid "Blinking REC"
 msgstr "Villogó REC szimbólum"
 
@@ -2714,6 +2853,11 @@ msgid "Bookmark added."
 msgstr ""
 
 msgid "Bookmark removed."
+msgstr ""
+
+#. TRANSLATORS: %s is the folder path of the bookmark.
+#, python-format
+msgid "Bookmark: %s"
 msgstr ""
 
 msgid "Bookmarks"
@@ -2839,13 +2983,13 @@ msgstr ""
 msgid "Broadcasting/Press"
 msgstr "közvetítés/sajtó"
 
-msgid "Broadcom"
-msgstr ""
-
 msgid "Broadcom default"
 msgstr ""
 
 msgid "Browse"
+msgstr ""
+
+msgid "Browse grouped movies and series or all indexed movie files without reading movie storage."
 msgstr ""
 
 msgid "Browse, install or remove plugins on a one by one basis."
@@ -3098,6 +3242,9 @@ msgstr ""
 msgid "CPU temperature"
 msgstr ""
 
+msgid "CW delay compensation"
+msgstr ""
+
 msgid "CaID: "
 msgstr "CaID: "
 
@@ -3113,10 +3260,16 @@ msgstr ""
 msgid "Cable input"
 msgstr ""
 
+msgid "Cache file lists"
+msgstr ""
+
 msgid "Cache thumbnails"
 msgstr "Cache ikonok"
 
 msgid "Cached"
+msgstr ""
+
+msgid "Cached folder · refresh from the menu"
 msgstr ""
 
 msgid "Calculate"
@@ -3225,9 +3378,6 @@ msgstr ""
 "Nem lehet az élő TV adásra váltani!\n"
 "Váltson át az élő adásra és indítsa újra a Timeshift-t?"
 
-msgid "Can't move to trashcan!"
-msgstr "Nem helyezthető a kukába"
-
 msgid ""
 "Can't play the next time shift buffer file!\n"
 "Switch to live TV and restart time shift?"
@@ -3268,12 +3418,12 @@ msgid "Cancel any changed tags and exit"
 msgstr ""
 
 #, fuzzy
-msgid "Cancel any changes the active locale/language and exit all menus"
-msgstr "Kijelölés visszavonása"
-
-#, fuzzy
 msgid "Cancel any changes to the active locale/language and exit"
 msgstr "Szövegmódosítás visszavonása és kilépés"
+
+#, fuzzy
+msgid "Cancel any changes to the active locale/language and exit all menus"
+msgstr "Kijelölés visszavonása"
 
 msgid "Cancel any text changes and exit"
 msgstr "Szövegmódosítás visszavonása és kilépés"
@@ -3350,6 +3500,9 @@ msgstr ""
 msgid "Cancelled upon user request"
 msgstr "Felhasználói kérésre megszakítva"
 
+msgid "Cannot create a trashcan on this mounted filesystem. No files were deleted."
+msgstr ""
+
 msgid "Cannot delete file"
 msgstr "Nem lehet törölni a fájlt"
 
@@ -3360,6 +3513,16 @@ msgstr ""
 
 msgid "Cannot find any signal ..., aborting!"
 msgstr "Nem található jel... művelet megszakítva!"
+
+#, python-format
+msgid "Cannot open '%s' as UTF-8 text."
+msgstr ""
+
+msgid "Capacity unit range"
+msgstr ""
+
+msgid "Capacity units (CU)"
+msgstr ""
 
 #, fuzzy
 msgid "Cape Verde"
@@ -3397,6 +3560,9 @@ msgid "Case insensitive"
 msgstr ""
 
 msgid "Case sensitive"
+msgstr ""
+
+msgid "Cast"
 msgstr ""
 
 msgid "Catalan / Valencian"
@@ -3473,7 +3639,7 @@ msgid "Change recording (End time)"
 msgstr "Felvétel módosítása (befejezés időpontja)"
 
 msgid "Change repeat and delay settings?"
-msgstr "Billentyű ismétlést/késletletést megváltoztatja?"
+msgstr "Billentyű ismétlést/késleltetést megváltoztatja?"
 
 msgid "Change search"
 msgstr ""
@@ -3482,6 +3648,9 @@ msgid "Change skin"
 msgstr "Kinézet (Skin) váltása"
 
 msgid "Change slots"
+msgstr ""
+
+msgid "Change sorting for all folders"
 msgstr ""
 
 msgid "Change step size"
@@ -3498,6 +3667,10 @@ msgstr ""
 
 msgid "Channel"
 msgstr "Csatorna"
+
+#, python-format
+msgid "Channel %d is not a valid channel!"
+msgstr ""
 
 msgid "Channel +/- button mode"
 msgstr "Csatorna +/- gomb módja"
@@ -3564,6 +3737,9 @@ msgstr "Csatorna gombok megfordítása"
 
 msgid "Channel down"
 msgstr "Csatorna léptetése lefelé"
+
+msgid "Channel layout"
+msgstr ""
 
 msgid "Channel list cursor behavior"
 msgstr "Csatornalista kurzor viselkedése"
@@ -3731,10 +3907,6 @@ msgstr ""
 msgid "Choice List Selection Actions"
 msgstr ""
 
-#, python-format
-msgid "Choice where to put \"%s\""
-msgstr "Kiválaszthatja, hova kell elhelyezni a(z) \"%s\""
-
 msgid "Choose Tuner"
 msgstr "Tuner kiválasztása"
 
@@ -3747,16 +3919,25 @@ msgstr "Válasszon egy országsémát az EPG-események minősítési adatainak 
 msgid "Choose a label that will identify this device within IceTV services."
 msgstr "Válasszon olyan címkét, amely azonosítja ezt az eszközt az IceTV szolgáltatásokon belül."
 
+msgid "Choose all indexed or scanned folders, the default movie location, or the current folder including subfolders. Hidden folders are excluded."
+msgstr ""
+
 msgid "Choose how often to connect to IceTV server to check for updates."
 msgstr "Válassza ki, hogy milyen gyakran szeretne csatlakozni az IceTV kiszolgálóhoz a frissítések kereséséhez."
 
+msgid "Choose season and episode order, title, recording date, release year or rating."
+msgstr ""
+
 msgid "Choose the amount of additional slots."
+msgstr ""
+
+msgid "Choose the default sorting for this collection. The temporary view menu can override it."
 msgstr ""
 
 msgid "Choose the fallback font."
 msgstr ""
 
-msgid "Choose the location for crash and debug logs."
+msgid "Choose the location for crash and debug log files."
 msgstr "Válassza ki az összeomlási (crash) és a hibakeresési (debug) naplók helyét."
 
 msgid "Choose the location where the EPG data will be stored when the %s %s is shut down. The location must be available at boot time."
@@ -3798,6 +3979,10 @@ msgstr "Válassza ki, hogy a '0' gomb miként működjön az aktív Kép-a-Képb
 msgid "Choose where to mount your devices to:"
 msgstr "Válassza ki, hova kell csatlakoztatni eszközeit:"
 
+#, python-format
+msgid "Choose where to put \"%s\""
+msgstr "Kiválaszthatja, hova kell elhelyezni a(z) \"%s\""
+
 msgid "Choose which level of menu/setting's to display. 'Expert'-level shows all items."
 msgstr "Válassza ki, hogy a beállítások módját milyen szinten szeretné megjeleníteni. A Haladó szint megmutat minden menü pontot."
 
@@ -3828,11 +4013,17 @@ msgstr ""
 msgid "Classic Rock"
 msgstr ""
 
+msgid "Classic movie list (EMC)"
+msgstr ""
+
+msgid "Classic movie list with description (EMC)"
+msgstr ""
+
 msgid "Classical"
 msgstr ""
 
 msgid "Clean (Just flash and start clean)"
-msgstr "Tiszta (Csak flashelés és tisztitás indítása)"
+msgstr "Tiszta (Csak flashelés és tisztítás indítása)"
 
 msgid "Clean network 'Trash'"
 msgstr "Ürítse ki a hálózati kukát"
@@ -3864,11 +4055,20 @@ msgstr ""
 msgid "Clear before scan"
 msgstr "Keresés előtt törlés"
 
+msgid "Clear filters"
+msgstr ""
+
 msgid "Clear fixed"
 msgstr "Rögzítettek törlése"
 
+msgid "Clear movie selection"
+msgstr ""
+
 msgid "Clear play list"
 msgstr "Lejátszási lista törlése"
+
+msgid "Clear play queue"
+msgstr ""
 
 msgid "Clear search"
 msgstr ""
@@ -3908,7 +4108,7 @@ msgstr "TV kijelző klónozása LCD kijelzőre"
 msgid "Close"
 msgstr "Bezárás"
 
-msgid "Close CA device at programm end"
+msgid "Close CA device at program end"
 msgstr ""
 
 msgid "Close PiP on exit"
@@ -4025,6 +4225,9 @@ msgstr ""
 msgid "Colorimetry for HDR content"
 msgstr ""
 
+msgid "Combine series or matching recording titles in the view. Movie files stay in their original locations. Grouping can be disabled for individual folders from the context menu."
+msgstr ""
+
 msgid "Combined"
 msgstr ""
 
@@ -4101,6 +4304,12 @@ msgstr ""
 msgid "Comoros"
 msgstr "Comore-szigetek"
 
+msgid "Compact list"
+msgstr ""
+
+msgid "Companion files are shared by multiple media files. Rename or move the variants separately after resolving their companion files."
+msgstr ""
+
 msgid "Compatibility And Emulation"
 msgstr ""
 
@@ -4112,6 +4321,13 @@ msgstr "Kész"
 
 msgid "Complete Backup"
 msgstr "Teljes mentés"
+
+#. TRANSLATORS: %(done)d is the number of finished movies and %(total)d the number of movies in the job.
+#, python-format
+msgid "Completed: %(done)d of %(total)d movie"
+msgid_plural "Completed: %(done)d of %(total)d movies"
+msgstr[0] ""
+msgstr[1] ""
 
 msgid "Complex (allows mixing audio tracks and aspects)"
 msgstr "Komplex (engedélyezi a hangfolyamok és méretarányok keverését)"
@@ -4303,6 +4519,12 @@ msgstr "Állítsa be a teletext kijelzési területének \"x\" befejezési koord
 msgid "Configure the end coordinate in y of the teletext display area."
 msgstr "Állítsa be a teletext kijelzési területének \"x\" befejezési koordinátáját."
 
+msgid "Configure the existing movie player resume behavior."
+msgstr ""
+
+msgid "Configure the existing movie player stop action."
+msgstr ""
+
 msgid "Configure the first audio language (highest priority)."
 msgstr "Többnyelvű csatornáknál ezt a hangsávot választja automatikusan, legmagasabb prioritással."
 
@@ -4388,7 +4610,7 @@ msgid "Configure the second audio language."
 msgstr "Többnyelvű csatornáknál ezt a hangsávot választja automatikusan, második prioritással."
 
 msgid "Configure the second subtitle language."
-msgstr "Többnyelvű csatornáknál ezt a feliratot választja automatikusan, másdik prioritással."
+msgstr "Többnyelvű csatornáknál ezt a feliratot választja automatikusan, második prioritással."
 
 msgid "Configure the secondary EPG language."
 msgstr "Többnyelvű EPG-t sugárzó csatornáknál ezt a nyelvet választja automatikusan, második prioritással."
@@ -4424,7 +4646,7 @@ msgid "Configure the subtitle delay when timing information is not available."
 msgstr "A felirat késleltetése, ha nincs benne időzítési információ."
 
 msgid "Configure the teletext screen resolution. Note: Full-HD teletext is not supported by all skins."
-msgstr "Állítsa be a képernyő felbontását a teletexthez (Nem mindegyik kinézet támogatja a full-HD teletexet)."
+msgstr "Állítsa be a képernyő felbontását a teletexthez (Nem mindegyik kinézet támogatja a full-HD teletextet)."
 
 msgid "Configure the third audio language."
 msgstr "Többnyelvű csatornáknál ezt a hangsávot választja automatikusan, harmadik prioritással."
@@ -4618,6 +4840,9 @@ msgstr "Ehhez az információért forduljon a motor specifikációs lapjához, v
 msgid "Contacting IceTV server and setting up your %s %s."
 msgstr "Kapcsolatfelvétel az IceTV kiszolgálóval, és beállítom a következőt: %s %s."
 
+msgid "Container"
+msgstr ""
+
 msgid "Content"
 msgstr "Tartalom"
 
@@ -4633,6 +4858,9 @@ msgstr ""
 msgid "Continue in background"
 msgstr "Folytatás a háttérben"
 
+msgid "Continue in the last direction"
+msgstr ""
+
 msgid "Continue playback"
 msgstr "Lejátszás folytatása"
 
@@ -4640,6 +4868,9 @@ msgid "Continue playing"
 msgstr "Lejátszás folytatása"
 
 msgid "Continue to run the task in the background"
+msgstr ""
+
+msgid "Continue watching"
 msgstr ""
 
 msgid "Continue with package download and installation"
@@ -4759,9 +4990,6 @@ msgstr ""
 msgid "Copying files"
 msgstr "Fájlok másolása"
 
-msgid "Core dumps are helpful for developers in case of a FATAL SIGNAL crash in the C++ code. Typical core dump size is 110 MB so adjust maximum space used and choose proper location."
-msgstr ""
-
 #, fuzzy
 msgid "Cornish"
 msgstr "Dán"
@@ -4814,10 +5042,16 @@ msgstr "Az %s érvénytelen csatorna miatt a felvétel nem lehetséges"
 msgid "Could not save configuration file %s!"
 msgstr "A konfigurációs fájl %s mentése nem sikerült!"
 
+msgid "Could not save the channel list. Check the free space in internal storage."
+msgstr ""
+
 msgid ""
 "Could not verify the saved Wi-Fi network.\n"
 "\n"
 "Do you want to change the settings again?"
+msgstr ""
+
+msgid "Countries"
 msgstr ""
 
 msgid "Country"
@@ -4827,7 +5061,7 @@ msgid "Country for EPG event genre information"
 msgstr "Ország az EPG esemény műfaj információknak"
 
 msgid "Country for EPG event rating information"
-msgstr "Ország az EPG esemény minősítési adatainak informáciájáért"
+msgstr "Ország az EPG esemény minősítési adatainak információjáért"
 
 #, python-format
 msgid "Crash %d/%d"
@@ -4838,9 +5072,6 @@ msgstr ""
 
 msgid "Crash Logs"
 msgstr "Hibanaplók"
-
-msgid "Crash at skin error for debug reasons"
-msgstr "A kinézet hibája is a naplóba kerüljön?"
 
 msgid "Create"
 msgstr "Létrehoz"
@@ -4902,6 +5133,18 @@ msgstr ""
 msgid "Create kernel dump."
 msgstr ""
 
+msgid "Create missing EIT file"
+msgstr ""
+
+#, python-format
+msgid "Create missing EIT file for %d movie"
+msgid_plural "Create missing EIT files for %d movies"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "Create missing EIT files"
+msgstr ""
+
 msgid "Create or remove the RTL2832 DVB module blacklist. A full receiver reboot is required; while enabled, this USB tuner is available for DAB+ but not for DVB-T/T2."
 msgstr ""
 
@@ -4942,6 +5185,9 @@ msgstr ""
 msgid "Create the flash expander in the selected device"
 msgstr ""
 
+msgid "Create virtual collection"
+msgstr ""
+
 msgid "Create working directories."
 msgstr ""
 
@@ -4978,6 +5224,9 @@ msgid "Credentials for '%s'"
 msgstr ""
 
 msgid "Cree"
+msgstr ""
+
+msgid "Crew"
 msgstr ""
 
 msgid "Cricket"
@@ -5033,6 +5282,10 @@ msgstr ""
 msgid "Current CPU Frequency other cores: %s MHz"
 msgstr ""
 
+#, python-format
+msgid "Current CPU frequency: %s MHz"
+msgstr ""
+
 msgid "Current CPU speed"
 msgstr ""
 
@@ -5072,6 +5325,12 @@ msgstr ""
 
 #, python-format
 msgid "Current directory (%s)"
+msgstr ""
+
+msgid "Current folder and subfolders"
+msgstr ""
+
+msgid "Current image (/)"
 msgstr ""
 
 msgid "Current installed"
@@ -5121,6 +5380,9 @@ msgstr ""
 msgid "Currently Remembered Volume Levels:"
 msgstr ""
 
+msgid "Cursor after marking a movie"
+msgstr ""
+
 msgid "Custom"
 msgstr "Egyedi"
 
@@ -5154,6 +5416,11 @@ msgstr "A személyre szabott enigma2 beállítások testre szabása, konfigurác
 msgid "Cut"
 msgstr "Vágás"
 
+#. TRANSLATORS: Number of a cut copy, %s is the three digit number from the filename (for example 001).
+#, python-format
+msgid "Cut %s"
+msgstr ""
+
 msgid "CutList Skipping"
 msgstr ""
 
@@ -5168,6 +5435,9 @@ msgstr "Vágószerkesztő"
 
 msgid "Cutlist editor..."
 msgstr "Vágószerkesztő..."
+
+msgid "Cuts and the resume position are kept."
+msgstr ""
 
 msgid "Cyan"
 msgstr ""
@@ -5273,6 +5543,9 @@ msgstr ""
 "NE KAPCSOLJA KI AZ ESZKÖZÉT MÍG A FRISSÍTÉS MEGY!\n"
 "Frissít most?"
 
+msgid "DTS Digital Surround (DTS Core)"
+msgstr ""
+
 msgid "DTS HD downmix"
 msgstr "DTS HD lekeverése"
 
@@ -5361,6 +5634,12 @@ msgstr ""
 msgid "Darts"
 msgstr ""
 
+msgid "Database sort order"
+msgstr ""
+
+msgid "Database view"
+msgstr ""
+
 msgid "Date"
 msgstr "Dátum"
 
@@ -5395,7 +5674,15 @@ msgid "Date/time input"
 msgstr "Idő/Dátum megadása"
 
 #, python-format
+msgid "Date: %s   Author & Commit: %s"
+msgstr ""
+
+#, python-format
 msgid "Date: %s   Author: %s"
+msgstr ""
+
+#, python-format
+msgid "Date: %s   Author: %s   Commit by: %s"
 msgstr ""
 
 msgid "Day Date Month Year"
@@ -5441,7 +5728,7 @@ msgstr ""
 msgid "Debug Information"
 msgstr ""
 
-msgid "Debug Log Content"
+msgid "Debug Log Files"
 msgstr ""
 
 msgid "Debug Log Information"
@@ -5453,16 +5740,10 @@ msgstr ""
 msgid "Debug Logs"
 msgstr "Hibakeresési naplók"
 
-msgid "Debug log time format *"
-msgstr ""
-
-msgid "Decoder release strategy"
+msgid "Debug log time format"
 msgstr ""
 
 msgid "Decoder start delay"
-msgstr ""
-
-msgid "Decoder start timeout"
 msgstr ""
 
 msgid "Decryption & Parental Control"
@@ -5474,14 +5755,14 @@ msgstr "Kikapcsolás"
 msgid "Default"
 msgstr "Alapértelmezett"
 
-msgid "Default  (keymap.xml)"
-msgstr "Alapértelmezett (keymap.xml)"
-
 msgid "Default 'After event' *"
 msgstr "Alapértelmezett 'Esemény után' *"
 
 msgid "Default 'Timer type' *"
 msgstr "Alapértelmezett 'Időzítés típusa' *"
+
+msgid "Default (keymap.xml)"
+msgstr "Alapértelmezett (keymap.xml)"
 
 msgid "Default Astra (13e-19e)"
 msgstr "alapértelmezett Astra (13e-19e)"
@@ -5507,8 +5788,14 @@ msgstr ""
 msgid "Default left column directory"
 msgstr ""
 
+msgid "Default movie location"
+msgstr ""
+
 #, python-format
 msgid "Default movie location (%s)"
+msgstr ""
+
+msgid "Default movie location after standby"
 msgstr ""
 
 msgid "Default movie selection location"
@@ -5518,6 +5805,9 @@ msgid "Default recording type"
 msgstr "Alapértelmezett felvétel típusa"
 
 msgid "Default right column directory"
+msgstr ""
+
+msgid "Default skin layout"
 msgstr ""
 
 msgid "Default sort order for directories in the left column."
@@ -5663,6 +5953,9 @@ msgstr "Késleltetés:"
 msgid "Delay: %s"
 msgstr ""
 
+msgid "Delays playback so that late descrambling keys (CWs) do not cause dropouts. 'Automatic' increases the delay when needed; a fixed value sets the starting point. Applies from the next channel change."
+msgstr ""
+
 msgid "Delete"
 msgstr "Törlés"
 
@@ -5730,6 +6023,9 @@ msgstr ""
 msgid "Delete character under cursor or select PM times"
 msgstr ""
 
+msgid "Delete collection (keep movie files)"
+msgstr ""
+
 msgid "Delete current line"
 msgstr "Aktuális sor törlése"
 
@@ -5761,6 +6057,12 @@ msgid "Delete log"
 msgstr ""
 
 msgid "Delete only highlighted file"
+msgstr ""
+
+msgid "Delete only movies not being recorded"
+msgstr ""
+
+msgid "Delete permanently"
 msgstr ""
 
 msgid "Delete play list entry"
@@ -5894,7 +6196,10 @@ msgid "Deselect only highlighted file"
 msgstr ""
 
 #, python-format
-msgid "Deselected packages usually occur because those packaged are incompatible with existing packages. While this is mostly harmless it is possible that your %s %s may experience issues."
+msgid "Deselected packages usually occur because those packages are incompatible with existing packages. While this is mostly harmless it is possible that your %s %s may experience issues."
+msgstr ""
+
+msgid "Design"
 msgstr ""
 
 msgid "Destination of fallback remote receiver for ATSC"
@@ -5909,9 +6214,6 @@ msgstr "Tartalék távoli vevő célja DVB-T vételhez"
 msgid "Destination of fallback remote receiver."
 msgstr "Tartalék távoli vevő cél"
 
-msgid "Detail of GStreamer log."
-msgstr ""
-
 msgid "Details"
 msgstr ""
 
@@ -5925,7 +6227,7 @@ msgid "Detective"
 msgstr ""
 
 msgid "Detective/Thriller"
-msgstr "dekektív/thriller"
+msgstr "detektív/thriller"
 
 msgid "Development Packages"
 msgstr ""
@@ -5949,6 +6251,9 @@ msgid "Device name:"
 msgstr "Eszköznév:"
 
 msgid "Device number"
+msgstr ""
+
+msgid "Device tree"
 msgstr ""
 
 #, python-format
@@ -6064,6 +6369,12 @@ msgstr ""
 msgid "Disable Animations"
 msgstr "Animációk letiltása"
 
+msgid "Disable Broadcast EIT for This Provider"
+msgstr ""
+
+msgid "Disable Broadcast EIT for This Service"
+msgstr ""
+
 msgid "Disable Chkroot"
 msgstr ""
 
@@ -6104,6 +6415,9 @@ msgid "Disable intro screen"
 msgstr "Letiltja az intro képernyőt"
 
 msgid "Disable operator profiles"
+msgstr ""
+
+msgid "Disable previews, start them manually, or start after resting on a movie. Automatic previews access movie storage and do not interrupt timeshift or an already playing movie."
 msgstr ""
 
 msgid "Disable saved Wi-Fi network"
@@ -6214,6 +6528,9 @@ msgid "Display the virtual keyboard for data entry"
 msgstr ""
 
 msgid "Display type"
+msgstr ""
+
+msgid "Displayed movie title"
 msgstr ""
 
 msgid "Distance"
@@ -6377,7 +6694,7 @@ msgid ""
 "(choose 'No' to only delete the currently selected file.)"
 msgstr ""
 "Törölni kívánja az összes kiválasztott fájlt:\n"
-"(válassza a 'Nem' lehetőséget, hogy csak a kiválasztott fájlt törlölje)"
+"(válassza a 'Nem' lehetőséget, hogy csak a kiválasztott fájlt törölje)"
 
 msgid "Do you want to delete all the log files?"
 msgstr ""
@@ -6590,6 +6907,9 @@ msgstr ""
 msgid "Duplicate the current line"
 msgstr ""
 
+msgid "Duration"
+msgstr ""
+
 msgid "During this time, the transmitter and recording destination are checked. If the destination (e.g., NAS) isn't ready in time, this time can be increased."
 msgstr "Ez alatt az idő alatt a jeladó és a felvételi cél ellenőrzése. Ha a felvételi cél (pl. NAS) nem áll készen időben a felvételhez, ez az idő növelhető."
 
@@ -6744,7 +7064,7 @@ msgid "EasyMedia"
 msgstr "Média"
 
 msgid "Economics/Social advisory"
-msgstr "gazdaság/szocilális"
+msgstr "gazdaság/szociális"
 
 msgid "Ecuador"
 msgstr "Ecuador"
@@ -6784,6 +7104,21 @@ msgstr "Aktuális cím jeleneteinek módosítása"
 
 msgid "Edit current line"
 msgstr "Aktuális sor szerkesztése"
+
+msgid "Edit movie"
+msgstr ""
+
+msgid "Edit play queue"
+msgstr ""
+
+#, python-format
+msgid "Edit play queue (%d movie)"
+msgid_plural "Edit play queue (%d movies)"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "Edit recording information"
+msgstr ""
 
 msgid "Edit settings"
 msgstr "Beállítások módosítása"
@@ -6828,6 +7163,9 @@ msgid "Edit the upgrade source address."
 msgstr "A szoftver-frissítési forrás címének módosítása."
 
 msgid "Edit the username."
+msgstr ""
+
+msgid "Edit title and description"
 msgstr ""
 
 msgid "Education"
@@ -6886,13 +7224,19 @@ msgid "Enable %s pro:"
 msgstr "Engedélyezve a(z) %s pro:"
 
 msgid "Enable 5V for active antenna"
-msgstr "5V kimenet az akítv antennához engedélyezve"
+msgstr "5V kimenet az aktív antennához engedélyezve"
 
 msgid "Enable BT audio"
 msgstr "BT Audió engedélyezve"
 
 msgid "Enable Bouquet Edit"
 msgstr "csatornacsomag szerkesztés engedélyezése"
+
+msgid "Enable Broadcast EIT for This Provider"
+msgstr ""
+
+msgid "Enable Broadcast EIT for This Service"
+msgstr ""
 
 msgid "Enable Chkroot MultiBoot"
 msgstr ""
@@ -6915,10 +7259,10 @@ msgstr "Élességállítási animáció engedélyezése"
 msgid "Enable FreeSat EPG"
 msgstr "Freesat EPG engedélyezése"
 
-msgid "Enable GStreamer debug log *"
+msgid "Enable GStreamer debug log"
 msgstr ""
 
-msgid "Enable GStreamer pipeline graphs *"
+msgid "Enable GStreamer pipeline graphs"
 msgstr ""
 
 msgid "Enable IceTV"
@@ -6975,6 +7319,12 @@ msgstr ""
 msgid "Enable adapter"
 msgstr ""
 
+msgid "Enable an installed movie database in Movie Selection settings to open the library."
+msgstr ""
+
+msgid "Enable an installed movie library provider for metadata, artwork and the Advance Movie List. Local folders remain available if the provider is unavailable."
+msgstr ""
+
 msgid "Enable and set the duration of the second InfoBar (press 'OK' twice) that may include additional information."
 msgstr "Engedélyezze és állítsa be a második Információs sávot (kétszer nyomja meg az OK gombot), amely több információt tartalmazhat az aktuális csatornákról."
 
@@ -6997,6 +7347,9 @@ msgstr ""
 msgid "Enable autorefresh templates."
 msgstr ""
 
+msgid "Enable blinking of the power LED during recordings."
+msgstr ""
+
 msgid "Enable blinking rec symbol on the LCD Display in Standby."
 msgstr "Felvétel jelzése az LCD kijelzőn készenléti módban"
 
@@ -7009,7 +7362,7 @@ msgstr "A videofájlok fejezet támogatásának engedélyezése"
 msgid "Enable command line function"
 msgstr "Parancssori függvény engedélyezése"
 
-msgid "Enable core dumps *"
+msgid "Enable core dumps"
 msgstr ""
 
 msgid "Enable cut file support for audio files"
@@ -7027,11 +7380,11 @@ msgstr "Engedélyezi, hogy a nem ts fájlok-at vágni lehessen (például: mp4 -
 msgid "Enable debug log"
 msgstr "Hibakeresési mód engedélyezése"
 
-msgid "Enable debug log *"
-msgstr "Hibakeresési mód engedélyezése*"
-
 msgid "Enable digital downmix"
 msgstr "Digitális lekeverés engedélyezése"
+
+msgid "Enable dmxcsa"
+msgstr ""
 
 msgid "Enable extended cut file support"
 msgstr ""
@@ -7076,7 +7429,7 @@ msgid "Enable preview"
 msgstr "Előnézet engedélyezése"
 
 msgid "Enable remote receiver to be tried to tune into services that can't be tuned into locally (e.g. tuner is occupied or service type is unavailable on the local tuner). Specify complete URL including http:// and port number (normally ...:8001), e.g. http://second_receiver:8001."
-msgstr "Lehetővé teszi, hogy egy távoli enigma2 készülékről próbálja meg a csatorna megjelenítését, ha a helyi tuner erre nem képes (pl. a tuner foglalt, mert egy másik csatornát vesz). Adja meg a tljes URL-t, beleértve a 'http://' részt és a port számát is. Pl: http://second_box:8001."
+msgstr "Lehetővé teszi, hogy egy távoli enigma2 készülékről próbálja meg a csatorna megjelenítését, ha a helyi tuner erre nem képes (pl. a tuner foglalt, mert egy másik csatornát vesz). Adja meg a teljes URL-t, beleértve a 'http://' részt és a port számát is. Pl: http://second_box:8001."
 
 msgid "Enable saved Wi-Fi network"
 msgstr ""
@@ -7085,66 +7438,6 @@ msgid "Enable teletext caching"
 msgstr "Teletext gyorsítótárazása"
 
 msgid "Enable the advanced HDMI-CEC setting options."
-msgstr ""
-
-msgid "Enable this option to add MultiBoot information detected during system boot to the debug log file."
-msgstr ""
-
-msgid "Enable this option to add action map / remote control mapping data to the debug log file."
-msgstr ""
-
-msgid "Enable this option to add bouquet database information to the debug log file."
-msgstr ""
-
-msgid "Enable this option to add detailed DAB+ receiver, packet, MOT and SPI information to the debug log file."
-msgstr ""
-
-msgid "Enable this option to add extra DVB details to the debug log file."
-msgstr ""
-
-msgid "Enable this option to add extra DVB scan data to the debug log file."
-msgstr ""
-
-msgid "Enable this option to add extra DVB time sync data to the debug log file."
-msgstr ""
-
-msgid "Enable this option to add extra EPG data to the debug log file."
-msgstr ""
-
-msgid "Enable this option to add extra teletext details to the debug log file."
-msgstr ""
-
-msgid "Enable this option to add international language and country load information detected during system boot to the debug log file."
-msgstr ""
-
-msgid "Enable this option to add keyboard key map data to the debug log file."
-msgstr ""
-
-msgid "Enable this option to add network information to the debug log file."
-msgstr ""
-
-msgid "Enable this option to add opkg output data to the debug log file."
-msgstr ""
-
-msgid "Enable this option to add remote control data to the debug log file."
-msgstr ""
-
-msgid "Enable this option to add screen names and resolution data to the debug log file."
-msgstr ""
-
-msgid "Enable this option to add seek/time shift debugging data to the debug log file."
-msgstr ""
-
-msgid "Enable this option to add storage device information detected during system boot and hot plug events to the debug log file."
-msgstr ""
-
-msgid "Enable this option to add text encoding information to the debug log file."
-msgstr ""
-
-msgid "Enable this option to add timer debugging data to the debug log file."
-msgstr ""
-
-msgid "Enable this option to add verbose SEC/DiSEqC debug data to the debug log file."
 msgstr ""
 
 msgid "Enable this option to show all the available Information screens in the Information menu item list."
@@ -7169,7 +7462,7 @@ msgid "Enable to add some extra spacing to the Information screens. This can imp
 msgstr ""
 
 msgid "Enable to always unscramble received HTTP streams. Uses more resources due to demuxers. Streams with 0x100 in the service type are always unscrambled, regardless of this setting."
-msgstr "Ha engedélyezve van, akkor mindig dekódolva van a fogadott http adatfolyamok. Ez több erőforrást igényel, csak akkor választd, ha szükséges."
+msgstr "Ha engedélyezve van, akkor mindig dekódolva van a fogadott http adatfolyamok. Ez több erőforrást igényel, csak akkor válaszd, ha szükséges."
 
 msgid "Enable to display all True/False, Yes/No, On/Off and Enable/Disable setup options as a graphical switch."
 msgstr "Engedélyezze az összes igaz/hamis, igen/nem, be- és kikapcsolási és enged/tilt beállítások grafikus kapcsolóként való megjelenítését."
@@ -7293,6 +7586,9 @@ msgid "Enter a description for this timer."
 msgstr ""
 
 msgid "Enter a directory or process a file (play/view/edit/install/extract/run)"
+msgstr ""
+
+msgid "Enter a movie title."
 msgstr ""
 
 msgid "Enter a name for this timer."
@@ -7479,58 +7775,72 @@ msgstr ""
 msgid "Error"
 msgstr "Hiba"
 
+#. TRANSLATORS: %d is the system error number and %s the system error text.
 #, python-format
 msgid "Error %d: %s"
 msgstr ""
 
+#. TRANSLATORS: The first placeholder is the system error number and the last one the system error text.
 #, python-format
 msgid "Error %d: File '%s' cannot be opened!  (%s)"
 msgstr ""
 
+#. TRANSLATORS: The first placeholder is the system error number and the last one the system error text.
 #, python-format
 msgid "Error %d: Log file '%s' not deleted!  (%s)"
 msgstr ""
 
+#. TRANSLATORS: The first placeholder is the system error number and the last one the system error text.
 #, python-format
 msgid "Error %d: System information file '%s' can't be read!  (%s)"
 msgstr ""
 
+#. TRANSLATORS: The first placeholder is the system error number and the last one the system error text.
 #, python-format
 msgid "Error %d: Unable to change password!  (%s)"
 msgstr ""
 
+#. TRANSLATORS: The first placeholder is the system error number and the last one the system error text.
 #, python-format
 msgid "Error %d: Unable to check space!  (%s)"
 msgstr ""
 
+#. TRANSLATORS: The first placeholder is the system error number and the last one the system error text.
 #, python-format
 msgid "Error %d: Unable to create directory '%s'!  (%s)"
 msgstr ""
 
+#. TRANSLATORS: The first placeholder is the system error number and the last one the system error text.
 #, python-format
 msgid "Error %d: Unable to create package directory '%s'!  (%s)"
 msgstr ""
 
+#. TRANSLATORS: The first placeholder is the system error number and the last one the system error text.
 #, python-format
 msgid "Error %d: Unable to delete downloaded image '%s'!  (%s)"
 msgstr ""
 
+#. TRANSLATORS: The first placeholder is the system error number and the last one the system error text.
 #, python-format
 msgid "Error %d: Unable to link '%s' as '%s'!  (%s)"
 msgstr ""
 
+#. TRANSLATORS: The first placeholder is the system error number and the last one the system error text.
 #, python-format
 msgid "Error %d: Unable to read '%s'!  (%s)"
 msgstr ""
 
+#. TRANSLATORS: The first placeholder is the system error number and the last one the system error text.
 #, python-format
 msgid "Error %d: Unable to rename directory/file '%s' to '%s'!  (%s)"
 msgstr ""
 
+#. TRANSLATORS: The first placeholder is the system error number and the last one the system error text.
 #, python-format
 msgid "Error %d: Unable to rename related file '%s' to '%s'!  (%s)"
 msgstr ""
 
+#. TRANSLATORS: The first placeholder is the system error number and the last one the system error text.
 #, python-format
 msgid "Error %d: Unable to set access mode on '%s'!  (%s)"
 msgstr ""
@@ -7539,10 +7849,12 @@ msgstr ""
 msgid "Error %d: Unable to start 'passwd' command!"
 msgstr ""
 
+#. TRANSLATORS: The first placeholder is the system error number and the last one the system error text.
 #, python-format
 msgid "Error %s: Unable to get information for '%s'!  (%s)"
 msgstr ""
 
+#. TRANSLATORS: The first placeholder is the system error number and the last one the system error text.
 #, python-format
 msgid "Error %s: Unable to retrieve the '%s' file!  (%s)"
 msgstr ""
@@ -7649,10 +7961,6 @@ msgid "Error: Creating directory '%s' failed!"
 msgstr "A %s mappa létrehozása nem sikerült."
 
 #, python-format
-msgid "Error: Creating picon target directory: (%s)"
-msgstr ""
-
-#, python-format
 msgid "Error: Directory '%s' does not exist!"
 msgstr "A %s mappa nem létezik."
 
@@ -7741,7 +8049,7 @@ msgstr ""
 msgid "Error: There was an issue in the reset of the feeds! Please reboot the %s %s and check the file system for any errors before trying this command again."
 msgstr ""
 
-msgid "Error: Unable to check existing mounts so the HDD replacement has not be changed!"
+msgid "Error: Unable to check existing mounts so the HDD replacement has not been changed!"
 msgstr ""
 
 msgid "Error: Unable to create the additional STARTUP files!"
@@ -7753,7 +8061,7 @@ msgstr ""
 msgid "Error: Unable to create the required directories on the target device (e.g. USB stick or hard disk)! Please verify device and try again."
 msgstr "Nem lehet létrehozni a szükséges könyvtárakat az adathordozón (pl. USB drive vagy Merevlemez) - Ellenőrizze az adathordozót, és próbálja újra!"
 
-msgid "Error: Unable to read the UUID of the new MultiBoot partition so the STARTUP files has not been changed!"
+msgid "Error: Unable to read the UUID of the new MultiBoot partition so the STARTUP files have not been changed!"
 msgstr ""
 
 #, python-format
@@ -7902,6 +8210,9 @@ msgstr ""
 msgid "Exit Movie Selection"
 msgstr "Kilépés a Felvételek listájából"
 
+msgid "Exit Movie Selection / Clear movie selection"
+msgstr ""
+
 msgid "Exit Quad Channel Selection"
 msgstr "Kilépés a Quad Kép-a-Képben választásból"
 
@@ -8023,7 +8334,7 @@ msgid "External Subtitles"
 msgstr ""
 
 msgid "External subtitle color"
-msgstr "Külső feliratok szine"
+msgstr "Külső feliratok színe"
 
 msgid "External subtitle dialog colorization"
 msgstr "Külső feliratok párbeszéd-színe"
@@ -8127,7 +8438,7 @@ msgid "Factual"
 msgstr ""
 
 msgid "Fade the InfoBar on hide."
-msgstr "Az információs sáv elhalványodása az eltünésekor engedélyezett-e vagy nem"
+msgstr "Az információs sáv elhalványodása az eltűnésekor engedélyezett-e vagy nem"
 
 msgid "Fahrenheit"
 msgstr "Fahrenheit"
@@ -8186,6 +8497,10 @@ msgstr "Család"
 #, python-format
 msgid "Fan %d"
 msgstr "%d ventilátor"
+
+#, python-format
+msgid "Fan: %s"
+msgstr ""
 
 msgid "Fantasy"
 msgstr "Fantasy"
@@ -8389,6 +8704,15 @@ msgstr "A fájl használatban van.\n"
 msgid "File compression"
 msgstr ""
 
+msgid "File information"
+msgstr ""
+
+msgid "File name"
+msgstr ""
+
+msgid "File operations require a regular movie file."
+msgstr ""
+
 msgid "File sorting mode"
 msgstr ""
 
@@ -8408,6 +8732,12 @@ msgstr "fájlnév"
 msgid "Files And Directories"
 msgstr ""
 
+msgid "Files and folders"
+msgstr ""
+
+msgid "Files or database"
+msgstr ""
+
 msgid "Files/folders to exclude from backup"
 msgstr "Fájlok/mappák kizárása a mentésből"
 
@@ -8419,6 +8749,9 @@ msgstr "Film-noir"
 
 msgid "Film/Cinema"
 msgstr "mozi"
+
+msgid "Filter"
+msgstr ""
 
 msgid "Filter extensions"
 msgstr ""
@@ -8445,6 +8778,12 @@ msgid "Find Currently Playing Service"
 msgstr "éppen nézett csatorna megkeresése"
 
 msgid "Find connected events"
+msgstr ""
+
+msgid "Find old watched movies"
+msgstr ""
+
+msgid "Find orphaned movie companion files"
 msgstr ""
 
 #, python-format
@@ -8477,6 +8816,9 @@ msgstr "Finnország"
 
 msgid "Finnish"
 msgstr "Finn"
+
+msgid "First chapter marker"
+msgstr ""
 
 msgid "First playable time shift file!"
 msgstr "Ez az első lejátszható Timeshift fájl!"
@@ -8579,6 +8921,33 @@ msgstr "Végleges pozíció"
 msgid "Flush Cache and Rescan"
 msgstr ""
 
+msgid "Folder locked"
+msgstr ""
+
+msgid "Folder movie counts and sizes updated."
+msgstr ""
+
+msgid "Folder movie information"
+msgstr ""
+
+msgid "Folder sorting"
+msgstr ""
+
+msgid "Folder unlocked"
+msgstr ""
+
+msgid "Folders"
+msgstr ""
+
+msgid "Folders and bookmarks"
+msgstr ""
+
+msgid "Folders and collections"
+msgstr ""
+
+msgid "Folders first"
+msgstr ""
+
 msgid "Folk Music"
 msgstr ""
 
@@ -8587,6 +8956,15 @@ msgstr ""
 
 msgid "Folk/Traditional music"
 msgstr "folklór/népzene"
+
+msgid "Follow changes to the EPG start and end times, keeping the recording margins. Missing EPG data or timer conflicts leave the times unchanged."
+msgstr ""
+
+msgid "Follow linked folders in snapshots"
+msgstr ""
+
+msgid "Follow symbolic links during the read-only movie snapshot task. Loops and duplicate directory targets are skipped. Cleanup tasks never follow symbolic links."
+msgstr ""
 
 msgid "Font size"
 msgstr "Betűméret"
@@ -8637,6 +9015,9 @@ msgid "Force enabled"
 msgstr "kényszerített engedélyezés"
 
 msgid "Force progressive for streams and files"
+msgstr ""
+
+msgid "Forced"
 msgstr ""
 
 msgid "Foreign Language"
@@ -8736,6 +9117,9 @@ msgstr "Péntek"
 msgid "From :"
 msgstr "Innen:"
 
+msgid "From the context menu"
+msgstr ""
+
 msgid "Front"
 msgstr ""
 
@@ -8800,10 +9184,10 @@ msgstr "Zöld gomb"
 msgid "GREEN (Long press)"
 msgstr "Zöld hosszan"
 
-msgid "GStreamer debug log category *"
+msgid "GStreamer debug log category"
 msgstr ""
 
-msgid "GStreamer debug log level *"
+msgid "GStreamer debug log level"
 msgstr ""
 
 msgid "GUI Skin"
@@ -8932,9 +9316,6 @@ msgstr ""
 msgid "Go back to the previous step"
 msgstr ""
 
-msgid "Go down the list"
-msgstr "A listán lefelé"
-
 msgid "Go to deep standby"
 msgstr "kikapcsolás"
 
@@ -8961,9 +9342,6 @@ msgstr ""
 
 msgid "Go to the previous page of documentation"
 msgstr ""
-
-msgid "Go up the list"
-msgstr "A listán felfelé"
 
 msgid "Gold"
 msgstr "Arany"
@@ -9005,7 +9383,7 @@ msgid "Goto next bouquet"
 msgstr "Következő csatornacsomagra"
 
 msgid "Goto next channel"
-msgstr "Kövvetkező csatornára"
+msgstr "Következő csatornára"
 
 msgid "Goto next event"
 msgstr "Következő eseményre"
@@ -9073,6 +9451,9 @@ msgstr "Szürke"
 msgid "Group"
 msgstr ""
 
+msgid "Group recordings into virtual folders"
+msgstr ""
+
 msgid "Grow drop"
 msgstr "Növelés eldobása"
 
@@ -9133,6 +9514,9 @@ msgstr "HDMI HDR típus"
 
 msgid "HDMI Recording Settings"
 msgstr "HDMI felvétel"
+
+msgid "HDMI audio output"
+msgstr ""
 
 msgid "HDMI color depth"
 msgstr "HDMI színmélység"
@@ -9240,6 +9624,9 @@ msgstr ""
 msgid "Heard Island and McDonald Islands"
 msgstr "Heard-sziget és McDonald-szigetek"
 
+msgid "Hearing impaired"
+msgstr ""
+
 msgid "Hebrew"
 msgstr "Héber"
 
@@ -9298,13 +9685,13 @@ msgstr ""
 msgid "Hexadecimal"
 msgstr ""
 
-msgid "HiSilicon"
-msgstr ""
-
 msgid "HiSilicon specific information"
 msgstr ""
 
 msgid "HiSilicon specific information not found."
+msgstr ""
+
+msgid "Hidden folders"
 msgstr ""
 
 msgid "Hidden network"
@@ -9360,6 +9747,9 @@ msgid "Hide the InfoBar"
 msgstr "Az információs sáv elhalványodása az eltünésekor engedélyezett-e vagy nem"
 
 msgid "Hide the OSD after a period without key presses. Screens and background jobs keep running. The first key press only restores the OSD, and newly opened dialogs make it visible again. Hold 0 to pause until the next GUI restart, or hold 0 again to resume."
+msgstr ""
+
+msgid "Hide this folder"
 msgstr ""
 
 msgid "Hide zap errors"
@@ -9505,9 +9895,6 @@ msgstr "Óra Perc"
 
 msgid "Hours Minutes Seconds"
 msgstr "Óra Perc Másodperc"
-
-msgid "How to release the hardware decoder when switching to software descrambling. 'Quick' releases immediately (faster zapping). 'Normal' performs a clean shutdown first (more stable on some boxes). 'Aggressive' performs a full descrambler reset between encrypted channels."
-msgstr ""
 
 msgid "Http(s) stream start delay"
 msgstr "Http(s) stream indítás késleltetése"
@@ -9689,12 +10076,6 @@ msgstr "Késleltetési idő: "
 msgid "Ido"
 msgstr ""
 
-msgid "If 'never', will force restart despite that after 100 crashes."
-msgstr "Ha 'soha', akkor újraindítás lesz kikényszerítve annak ellenére, hogy 100 összeomlás volt már."
-
-msgid "If 'never', will write crash log despite that for the first crash."
-msgstr "Ha 'soha', akkor az első összeomlás ellenére is beírja az összeomlási naplóba."
-
 msgid "If EPG available"
 msgstr ""
 
@@ -9721,9 +10102,6 @@ msgstr "Ha engedélyezve van, akkor egy időablak segítségével érzékelheti 
 
 msgid "If enabled, the new GStreamer playback engine will be used."
 msgstr ""
-
-msgid "If logs are using the set maximum space used the eldest will be deleted."
-msgstr "Ha a naplók a beállított maximális hely értékét túllépik, akkor a legidősebb napló törlődik."
 
 msgid "If the Deep Standby workaround is enabled wait until the system time is synchronized. Depending on the requirement the device wake up will continuing after a maximum of 2 minutes."
 msgstr ""
@@ -9756,7 +10134,7 @@ msgid ""
 "Do not care about the bright shades now. They will be set up in the next step.\n"
 "If you are happy with the result, press OK."
 msgstr ""
-"Amennyiben a TV készülékében van fényerő vagy kontraszt javító opció, akkor azt kérem kapcsolja ki. Ha van valamilyen speciális beállítás mint pl. \"dinamikus\" vagy hasonló, azt állítsa alaphelyzetbe. Állítsa be a háttérfény erejét az Önnek megfelelő erősségüre. Vegye le a kontrasztot a TV készüléken amennyire csak lehetséges.\n"
+"Amennyiben a TV készülékében van fényerő vagy kontraszt javító opció, akkor azt kérem kapcsolja ki. Ha van valamilyen speciális beállítás mint pl. \"dinamikus\" vagy hasonló, azt állítsa alaphelyzetbe. Állítsa be a háttérfény erejét az Önnek megfelelő erősségűre. Vegye le a kontrasztot a TV készüléken amennyire csak lehetséges.\n"
 "Majd vegye le a fényerőt olyan alacsonyra amennyire csak lehetséges, de figyelje a két legalsó szürke csíkot, hogy azok éppen megkülönböztethetőek legyenek.\n"
 "Most ne törődjön a fényes csíkokkal. Ezeket a következő lépésben fogjuk beállítani.\n"
 "Amennyiben az eredmény megfelelő, nyomja meg az OK gombot."
@@ -9780,6 +10158,9 @@ msgid "Ignore Standby"
 msgstr ""
 
 msgid "Ignore services on satellites that are not configured in the tuner settings."
+msgstr ""
+
+msgid "Ignore the resume position when the configured watched percentage has been reached."
 msgstr ""
 
 msgid "Ignore unexpectedly wake up and stay in Standby"
@@ -9860,6 +10241,9 @@ msgstr ""
 msgid "In progress"
 msgstr "Folyamatban"
 
+msgid "In progress from (%)"
+msgstr ""
+
 msgid "In use by DAB+"
 msgstr ""
 
@@ -9905,7 +10289,7 @@ msgstr "Legyen EIT a HTTP jelfolyamban"
 msgid "Include EPG data"
 msgstr ""
 
-msgid "Include MultiBoot data *"
+msgid "Include MultiBoot data"
 msgstr ""
 
 msgid "Include SDT and BAT in http streams"
@@ -9921,11 +10305,11 @@ msgstr "Legyen AIT a HTTP jelfolyamba"
 msgid "Include bouquet DB data"
 msgstr ""
 
-msgid "Include international data *"
+msgid "Include international data"
 msgstr ""
 
 #, fuzzy
-msgid "Include keyboard data"
+msgid "Include keyboard key map data"
 msgstr "Billentyűzet adatbevitele"
 
 msgid "Include network data"
@@ -10031,6 +10415,9 @@ msgstr ""
 msgid "Information"
 msgstr "Információk"
 
+msgid "Information list"
+msgstr ""
+
 msgid "Informational/Educational/School programs"
 msgstr "információ/oktatás/isklola"
 
@@ -10118,7 +10505,7 @@ msgid "Install Plugin"
 msgstr ""
 
 msgid "Install Plugins"
-msgstr "Bővítméynek telepítése"
+msgstr "Bővítmények telepítése"
 
 msgid "Install extensions"
 msgstr "Bővítmények telepítése"
@@ -10204,6 +10591,12 @@ msgstr "Csak a belső háttértárról"
 msgid "Internal flash"
 msgstr "Belső Flash"
 
+msgid "Internal flash allows up to 8,000 files and 10 MiB per picon package. Select a disk or SD card in Plugin Browser settings for larger packages."
+msgstr ""
+
+msgid "Internal flash only allows small picon packages."
+msgstr ""
+
 #, python-format
 msgid "Internal flash:  %s %s "
 msgstr ""
@@ -10230,8 +10623,17 @@ msgstr "Érvénytelen"
 msgid "Invalid Help Page"
 msgstr ""
 
+msgid "Invalid JSON response from WebIF. Status information may be out of date."
+msgstr ""
+
+msgid "Invalid filename."
+msgstr ""
+
 msgid "Invalid location!"
 msgstr "Érvénytelen hely"
+
+msgid "Invalid original movie location."
+msgstr ""
 
 msgid "Invalid swap file size."
 msgstr ""
@@ -10417,8 +10819,17 @@ msgstr "Kazahsztán"
 msgid "Kazakhstan"
 msgstr "Kazahsztán"
 
+msgid "Keep previous playback position as chapter marker"
+msgstr ""
+
 msgid "Keep service"
 msgstr "Maradjon a csatornán"
+
+msgid "Keep the newest recordings up to this limit before applying the selected display order."
+msgstr ""
+
+msgid "Keep the play queue across GUI restarts. The queue is stored in the receiver configuration without accessing movie storage."
+msgstr ""
 
 msgid "Keep warning"
 msgid_plural "Keep warnings"
@@ -10664,10 +11075,31 @@ msgstr "Laosz"
 msgid "Large"
 msgstr ""
 
+msgid "Large tiles"
+msgstr ""
+
+msgid "Last 24 hours"
+msgstr ""
+
+msgid "Last 30 days"
+msgstr ""
+
+msgid "Last 7 days"
+msgstr ""
+
+msgid "Last 90 days"
+msgstr ""
+
 msgid "Last config"
 msgstr "Utolsó konfiguráció"
 
 msgid "Last flash"
+msgstr ""
+
+msgid "Last folder"
+msgstr ""
+
+msgid "Last playback position"
 msgstr ""
 
 msgid "Last speed"
@@ -10689,6 +11121,24 @@ msgctxt "third event: 'third' event label"
 msgid "Later"
 msgstr "Később"
 
+msgid "Latest recordings"
+msgstr ""
+
+msgid "Latest recordings collection"
+msgstr ""
+
+msgid "Latest recordings folders"
+msgstr ""
+
+msgid "Latest recordings maximum"
+msgstr ""
+
+msgid "Latest recordings period"
+msgstr ""
+
+msgid "Latest recordings sorting"
+msgstr ""
+
 #, fuzzy
 msgid "Latin"
 msgstr "Ismerkedés"
@@ -10703,6 +11153,12 @@ msgid "Latvian"
 msgstr "Lett"
 
 msgid "Layout And Fonts"
+msgstr ""
+
+msgid "Learn the USB tuner's frequency offset from a stable DAB+ signal and apply it the next time the tuner starts. Disable this to use a manual offset."
+msgstr ""
+
+msgid "Learned frequency correction"
 msgstr ""
 
 msgid "Leave"
@@ -10818,9 +11274,6 @@ msgstr ""
 msgid "Limit character set for recording filenames"
 msgstr "Korlátozott betűkészlet a felvételek fájlneveiben"
 
-msgid "Limit debug log size (MB)"
-msgstr "Hibakeresési napló méretkorlátja (MB)"
-
 msgid "Limit east"
 msgstr "Keleti limit"
 
@@ -10892,6 +11345,12 @@ msgstr ""
 msgid "List of storage devices"
 msgstr "Tárolóeszközök listája"
 
+msgid "List or grid style for this list"
+msgstr ""
+
+msgid "List style"
+msgstr ""
+
 msgid "Lists reloaded!"
 msgstr "Listák újra betöltve!"
 
@@ -10923,7 +11382,13 @@ msgstr ""
 msgid "Load play list"
 msgstr "Lejátszási lista betöltése"
 
+msgid "Load playlist"
+msgstr ""
+
 msgid "Load tags from the timer and recordings"
+msgstr ""
+
+msgid "Load the selected playlist or open the selected directory"
 msgstr ""
 
 msgid "Load unlinked user bouquets"
@@ -10934,6 +11399,9 @@ msgid "Load: %s %%"
 msgstr ""
 
 msgid "Loading information, please wait..."
+msgstr ""
+
+msgid "Loading movie library..."
 msgstr ""
 
 msgid "Loading skin..."
@@ -11014,6 +11482,13 @@ msgstr ""
 msgid "Location: %s"
 msgstr ""
 
+msgid "Lock or unlock this folder"
+msgstr ""
+
+#, python-format
+msgid "Lock the folder '%s' and its subfolders? Movies in it can no longer be deleted, moved, renamed or edited."
+msgstr ""
+
 msgid "Lock:"
 msgstr "Hangolás:"
 
@@ -11030,16 +11505,28 @@ msgstr ""
 msgid "Log Manager"
 msgstr "Napló Kezelő"
 
-msgid "Log Retention And Access"
-msgstr ""
-
 #, python-format
 msgid "Log file '%s' deleted."
 msgstr ""
 
+msgid "Log file location"
+msgstr "Naplók helye"
+
+msgid "Log file quota"
+msgstr "Maximális hely használata"
+
+msgid "Log file retention"
+msgstr "Maximális napok száma:"
+
+msgid "Log file size limit"
+msgstr "Hibakeresési napló méretkorlátja"
+
 #, python-format
 msgid "Log file: '%s'  (%s)"
 msgstr ""
+
+msgid "Log files older than the retention period will be deleted."
+msgstr "A beállított napok száma után a régebbi naplók törlődnek."
 
 msgid "Log python stack trace on spinner"
 msgstr "Naplózza a python stack nyomot a foglaltság esetén?"
@@ -11064,12 +11551,6 @@ msgstr ""
 
 msgid "Logs Settings"
 msgstr "Naplók beállítása"
-
-msgid "Logs location"
-msgstr "Naplók helye"
-
-msgid "Logs older then the set no of days will be deleted."
-msgstr "A beállított napok száma után a régebbi naplók törlődnek."
 
 msgid "Long <</>>"
 msgstr "Hosszan << / >>"
@@ -11198,6 +11679,15 @@ msgstr "Főmenü"
 msgid "Maintain your multi boot device."
 msgstr "Tartsd karban a multiboot eszközt."
 
+#, python-format
+msgid "Maintenance scan finished: %d candidate. Review it from Movie maintenance in the context menu."
+msgid_plural "Maintenance scan finished: %d candidates. Review them from Movie maintenance in the context menu."
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "Maintenance scan finished: no candidates found."
+msgstr ""
+
 msgid "Make"
 msgstr ""
 
@@ -11264,10 +11754,12 @@ msgstr ""
 msgid "Manage network mounts"
 msgstr "Hálózati csatlakozások kezelése"
 
+#. TRANSLATORS: %s is the package type, for example "plugin".
 #, python-format
 msgid "Manage the highlighted %s"
 msgstr ""
 
+#. TRANSLATORS: %s is the singular and the second %s the plural of the package type, for example "plugin" and "plugins".
 #, python-format
 msgid "Manage the highlighted %s / list of %s"
 msgstr ""
@@ -11333,8 +11825,26 @@ msgstr "Felvétel előtti ráhagyás (perc)"
 msgid "Margin before zap"
 msgstr ""
 
+msgid "Mark / unmark movie"
+msgstr ""
+
 msgid "Mark As Dedicated 3D Service"
 msgstr "A csatorna jelölése mint dedikált 3D csatorna"
+
+msgid "Mark as unwatched and reset position"
+msgstr ""
+
+msgid "Mark as watched"
+msgstr ""
+
+msgid "Mark movie"
+msgstr ""
+
+msgid "Mark new recordings"
+msgstr ""
+
+msgid "Mark unwatched recordings from the last 24 hours or since the previous visit. Returning from playback keeps the same visit."
+msgstr ""
 
 #, fuzzy
 msgid "Marker Actions"
@@ -11380,21 +11890,15 @@ msgstr "Maxdown -"
 msgid "Maxdown: "
 msgstr "Maxdown: "
 
+msgid "Maximum CPU frequency"
+msgstr ""
+
 #, python-format
 msgid "Maximum minutes to jump %d!"
 msgstr "Maximális percek a(z) %d ugráshoz!"
 
-msgid "Maximum no of days"
-msgstr "Maximális napok száma:"
-
 msgid "Maximum number of days in EPG"
 msgstr "Maximális napok száma az EPG-ben"
-
-msgid "Maximum space used (MB)"
-msgstr "Maximális hely használata (MB):"
-
-msgid "Maximum time to wait for the first descrambling key (CW) before starting the decoder. 'Disabled' starts the decoder immediately without waiting."
-msgstr ""
 
 msgid "Mayotte"
 msgstr "Mayotte"
@@ -11415,6 +11919,9 @@ msgid "Media Player Settings"
 msgstr ""
 
 msgid "Media Stream"
+msgstr ""
+
+msgid "Media information is currently unavailable."
 msgstr ""
 
 msgid "Media playback Remaining/Elapsed as"
@@ -11555,11 +12062,26 @@ msgstr ""
 msgid "MiniTV with OSD"
 msgstr "MiniTV OSD-vel"
 
+msgid "Minimum CPU frequency"
+msgstr ""
+
 #, python-format
 msgid "Minimum age %d years"
 msgstr "Minimális korhatár %d év"
 
+msgid "Minimum age for watched movie maintenance (days)"
+msgstr ""
+
 msgid "Minimum difference between idle and moving current."
+msgstr ""
+
+msgid "Minimum playback percentage for the in-progress status. A movie without a playback position remains unwatched."
+msgstr ""
+
+msgid "Minimum playback percentage for the watched status, watched-movie restart and manual maintenance."
+msgstr ""
+
+msgid "Minimum recordings per virtual folder"
 msgstr ""
 
 msgid "Minimum send interval"
@@ -11736,6 +12258,22 @@ msgstr "Csatlakozások"
 msgid "Move"
 msgstr "Áthelyezés"
 
+#, python-format
+msgid "Move %d selected movie and its companion files to the trashcan?"
+msgid_plural "Move %d selected movies and their companion files to the trashcan?"
+msgstr[0] ""
+msgstr[1] ""
+
+#, python-format
+msgid "Move %d selected watched movie and its companion files to the trashcan?"
+msgid_plural "Move %d selected watched movies and their companion files to the trashcan?"
+msgstr[0] ""
+msgstr[1] ""
+
+#, python-format
+msgid "Move '%s' and its companion files to the trashcan?"
+msgstr ""
+
 msgid "Move Down"
 msgstr ""
 
@@ -11757,6 +12295,9 @@ msgstr "Kép-A-Képben mozgatása"
 msgid "Move PiP to main picture"
 msgstr "Kép-a-Képben váltása a főképre"
 
+msgid "Move To Bouquet"
+msgstr ""
+
 msgid "Move Up"
 msgstr ""
 
@@ -11767,6 +12308,9 @@ msgid "Move all related files"
 msgstr ""
 
 msgid "Move directory/file to target directory"
+msgstr ""
+
+msgid "Move down"
 msgstr ""
 
 msgid "Move down a line"
@@ -11830,10 +12374,16 @@ msgstr ""
 msgid "Move job queued."
 msgstr ""
 
+msgid "Move left / Move up a screen"
+msgstr ""
+
 msgid "Move left a item"
 msgstr ""
 
 msgid "Move only highlighted file"
+msgstr ""
+
+msgid "Move right / Move down a screen"
 msgstr ""
 
 msgid "Move right a item"
@@ -11968,6 +12518,12 @@ msgstr ""
 msgid "Move to the previous item in list"
 msgstr ""
 
+msgid "Move to trashcan"
+msgstr ""
+
+msgid "Move up"
+msgstr ""
+
 msgid "Move up a line"
 msgstr "Feljebb lép egy sorral"
 
@@ -12046,10 +12602,67 @@ msgstr "Filmválasztás"
 msgid "Movie Selection Actions"
 msgstr "Filmválasztás"
 
+msgid "Movie Selection Context Menu Actions"
+msgstr ""
+
+msgid "Movie Selection Context Menu Navigation Actions"
+msgstr ""
+
 msgid "Movie Selection Settings"
 msgstr "Film Lista Beállítás"
 
+msgid "Movie artwork"
+msgstr ""
+
+msgid "Movie count"
+msgstr ""
+
+msgid "Movie count and size"
+msgstr ""
+
+msgid "Movie count, size and new movies"
+msgstr ""
+
+msgid "Movie database"
+msgstr ""
+
+msgid "Movie database unavailable"
+msgstr ""
+
+msgid "Movie database unavailable. Select files and folders from View in the menu."
+msgstr ""
+
+msgid "Movie date format"
+msgstr ""
+
+msgid "Movie file operations"
+msgstr ""
+
+msgid "Movie front display"
+msgstr ""
+
+msgid "Movie information"
+msgstr ""
+
+msgid "Movie library"
+msgstr ""
+
+msgid "Movie maintenance"
+msgstr ""
+
 msgid "Movie playback may not use an invalid/inappropriate directory."
+msgstr ""
+
+msgid "Movie player style"
+msgstr ""
+
+msgid "Movie playlists support local files and mounted storage only."
+msgstr ""
+
+msgid "Movie preview"
+msgstr ""
+
+msgid "Movie size"
 msgstr ""
 
 msgid "Movie/Drama"
@@ -12059,6 +12672,9 @@ msgid "Movieplayer"
 msgstr "Movieplayer"
 
 msgid "Movies"
+msgstr ""
+
+msgid "Movies and series"
 msgstr ""
 
 msgid "Moving"
@@ -12071,6 +12687,9 @@ msgid "Moving files"
 msgstr "Fájlok mozgatása"
 
 msgid "Moving rotor and tuning DAB+ satellite feed..."
+msgstr ""
+
+msgid "Moving the bouquet failed!"
 msgstr ""
 
 msgid "Moving to position"
@@ -12126,6 +12745,9 @@ msgstr ""
 
 msgid "Multiple service support"
 msgstr "Több csatorna támogatása"
+
+msgid "Multiple transponders"
+msgstr ""
 
 msgid "Multisat"
 msgstr "Multisat"
@@ -12244,13 +12866,10 @@ msgstr ""
 msgid "National Music"
 msgstr ""
 
-msgid "National music"
-msgstr ""
-
 msgid "Native"
 msgstr "Natív"
 
-msgid "Native name (Ascdending)"
+msgid "Native name (Ascending)"
 msgstr ""
 
 msgid "Native name (Descending)"
@@ -12318,9 +12937,6 @@ msgstr "Hálózat kezelő"
 
 msgid "Network Credentials"
 msgstr ""
-
-msgid "Network ID"
-msgstr "Hálózat ID"
 
 msgid "Network Information"
 msgstr "Hálózat Információ"
@@ -12460,7 +13076,7 @@ msgstr "Hálózat ellenőrzése..."
 msgid "Network-ID"
 msgstr ""
 
-msgid "Neutrino  (keymap.ntr)"
+msgid "Neutrino (keymap.ntr)"
 msgstr "Neutrino  (keymap.ntr)"
 
 msgid "Never"
@@ -12509,6 +13125,15 @@ msgstr "Új eseményinformáció"
 msgid "New media"
 msgstr "új média"
 
+msgid "New movie filename (without extension)"
+msgstr ""
+
+msgid "New movies"
+msgstr ""
+
+msgid "New movies: update folder statistics"
+msgstr ""
+
 msgid "New password"
 msgstr "Új jelszó"
 
@@ -12528,6 +13153,9 @@ msgid "NewCamd DES Key"
 msgstr ""
 
 msgid "NewDirectory"
+msgstr ""
+
+msgid "Newest recordings first"
 msgstr ""
 
 msgid "News"
@@ -12566,6 +13194,12 @@ msgstr "következő csatornaoldal"
 
 msgid "Next higher resolution"
 msgstr "következő magasabb felbontás"
+
+msgid "Next movie"
+msgstr ""
+
+msgid "Next page"
+msgstr ""
 
 msgid "Next quad PiP channel"
 msgstr "Következő quad Kép-a-Képben csatorna"
@@ -12622,15 +13256,6 @@ msgstr ""
 msgid "No Name"
 msgstr ""
 
-msgid ""
-"No Settings loaded !!\n"
-"\n"
-"Please install first a settinglist"
-msgstr ""
-"Nincsenek betöltve a Beállítások!\n"
-"\n"
-"Kérjük, telepítsen először egy beállítási listát"
-
 msgid "No TS recorder available"
 msgstr "Nem áll rendelkezésre TS felvevő"
 
@@ -12680,6 +13305,9 @@ msgstr "Nincs késleltetés"
 msgid "No demux available"
 msgstr "Nem áll rendelkezésre demux"
 
+msgid "No description available."
+msgstr ""
+
 msgid "No displayable files on this medium found!"
 msgstr "A hordozón nem található lejátszható fájl!"
 
@@ -12707,6 +13335,9 @@ msgstr ""
 msgid "No hard disks detected."
 msgstr ""
 
+msgid "No hidden folders"
+msgstr ""
+
 msgid "No hosts found yet - still scanning..."
 msgstr ""
 
@@ -12716,8 +13347,20 @@ msgstr ""
 msgid "No log files found so debug logs are unavailable!"
 msgstr ""
 
+msgid "No maintenance candidates found."
+msgstr ""
+
 msgid "No matching place names found"
 msgstr "Nem található megfelelő helynév"
+
+msgid "No movie description is available to create an EIT file."
+msgstr ""
+
+msgid "No movies found."
+msgstr ""
+
+msgid "No movies found. Scan them in the movie database plugin."
+msgstr ""
 
 msgid "No network adapters enabled/available!"
 msgstr ""
@@ -12737,6 +13380,9 @@ msgstr ""
 msgid "No pictures available"
 msgstr ""
 
+msgid "No playable entries found in this playlist."
+msgstr ""
+
 msgid "No positioner capable frontend found."
 msgstr "Nem találtam forgatómotort támogató tunert."
 
@@ -12749,11 +13395,23 @@ msgstr "nincs erőforrás kezelő"
 msgid "No satellite, terrestrial or cable tuner is configured. Please check your tuner setup."
 msgstr "Nincs beállítva műholdas, földi vagy kábeltuner. Kérjük ellenőrizze a tuner beállításait."
 
+msgid "No saved playback position is available."
+msgstr ""
+
 msgid "No service"
 msgstr "Nincs csatorna"
 
 msgid "No services/providers selected"
 msgstr "Nincs szolgáltató kiválasztva"
+
+msgid ""
+"No settings loaded!\n"
+"\n"
+"Please install a settings list first."
+msgstr ""
+"Nincsenek betöltve a Beállítások!\n"
+"\n"
+"Kérjük, telepítsen először egy beállítási listát"
 
 msgid "No shares found."
 msgstr ""
@@ -12765,6 +13423,9 @@ msgid "No standby"
 msgstr "Nincs kikapcsolás"
 
 msgid "No storage or hard disks detected."
+msgstr ""
+
+msgid "No suitable MultiBoot slots are available for flashing."
 msgstr ""
 
 msgid "No suitable backup locations found!"
@@ -12823,6 +13484,9 @@ msgstr ""
 msgid "No tuners are currently streaming."
 msgstr ""
 
+msgid "No unambiguous series filenames are available. A series name, season and episode are required."
+msgstr ""
+
 msgid "No unused swap file name is available."
 msgstr ""
 
@@ -12855,7 +13519,7 @@ msgid "No writable ext2, ext3 or ext4 storage is available for a swap file."
 msgstr ""
 
 msgid "No, but restart from begin"
-msgstr "Nem, de indítsa elölröl"
+msgstr "Nem, de indítsa elölről"
 
 msgid "No, continue with the setup"
 msgstr ""
@@ -12979,6 +13643,9 @@ msgstr "Nincs elég tárhely. Kérem, szabadítson fel némi helyet és próbál
 msgid "Not enough free space for this swap file."
 msgstr ""
 
+msgid "Not enough free space to install the channel list. Please free up space and try again."
+msgstr ""
+
 msgid "Not found"
 msgstr ""
 
@@ -12999,6 +13666,9 @@ msgstr ""
 
 msgid "Not tested:"
 msgstr "Nincs tesztelve:"
+
+msgid "Not yet measured"
+msgstr ""
 
 msgid "Nothing"
 msgstr "Semmi"
@@ -13043,6 +13713,9 @@ msgstr ""
 
 msgid "Number of Slots"
 msgstr ""
+
+msgid "Number of crashes to show and log"
+msgstr "Összeomlási adatok megjelenítése a képernyőn, és összeomlási napló írása x-szer"
 
 msgid "Number of digits in service number"
 msgstr "Számjegyek száma a csatorna számában"
@@ -13187,6 +13860,9 @@ msgstr ""
 msgid "Ojibwa"
 msgstr ""
 
+msgid "Oldest recordings first"
+msgstr ""
+
 msgid "Oldies"
 msgstr ""
 
@@ -13253,13 +13929,16 @@ msgstr ""
 msgid "Only HD"
 msgstr "csak HD"
 
+msgid "Only create a group when at least this many matching recordings are present."
+msgstr ""
+
 msgid "Only free scan"
 msgstr "Csak szabad keresés"
 
 msgid "Only in Standby"
 msgstr "csak készenléti állapotban"
 
-msgid "Only log debug information of GStreamer category. * means all categories."
+msgid "Only include recordings made during this period."
 msgstr ""
 
 msgid "Only move the dish quickly after this hour."
@@ -13302,6 +13981,9 @@ msgstr "AutoTimer megnyitása"
 msgid "Open AutoTimer Overview"
 msgstr "Automatikus Időzítő lista megnyitása..."
 
+msgid "Open BDMV and BRD folder structures with the native Blu-ray service."
+msgstr ""
+
 #, fuzzy
 msgid "Open Bouquet selection"
 msgstr "Csatornacsomag lista megnyitása..."
@@ -13311,6 +13993,12 @@ msgid "Open Box Portal"
 msgstr "Box Portal megnyitása..."
 
 msgid "Open Capability"
+msgstr ""
+
+msgid "Open DVD images individually with the DVD player."
+msgstr ""
+
+msgid "Open DVD images individually with the DVD player. Play queues support video and audio files."
 msgstr ""
 
 msgid "Open EPG"
@@ -13421,9 +14109,18 @@ msgstr "TV csatorna lista..."
 msgid "Open Usage and GUI Settings"
 msgstr ""
 
+msgid "Open VIDEO_TS and DVD folder structures directly with the DVD player."
+msgstr ""
+
 #, fuzzy
 msgid "Open VideoMode"
 msgstr "Formázási Beállítások mutatása..."
+
+msgid "Open a movie directly when its filename matches its containing folder. File operations still treat the containing folder as a folder."
+msgstr ""
+
+msgid "Open collection"
+msgstr ""
 
 msgid "Open context menu"
 msgstr ""
@@ -13438,6 +14135,12 @@ msgid "Open external subtitle management screen"
 msgstr ""
 
 msgid "Open file sort menu"
+msgstr ""
+
+msgid "Open selected movie or series"
+msgstr ""
+
+msgid "Open selected movie or series / Mark or unmark movie"
 msgstr ""
 
 msgid "Open service list and select next service"
@@ -13462,6 +14165,9 @@ msgid "Open the Image information"
 msgstr ""
 
 msgid "Open the Mount Context Menu"
+msgstr ""
+
+msgid "Open the Movie Selection Settings screen"
 msgstr ""
 
 msgid "Open the Network Adapter Settings for the selected item"
@@ -13491,7 +14197,13 @@ msgstr ""
 msgid "Open the context menu"
 msgstr ""
 
+msgid "Open the last folder, the default movie location, or return to the default location after standby. Returning from playback keeps the selected movie."
+msgstr ""
+
 msgid "Open the multi service EPG view"
+msgstr ""
+
+msgid "Open the selected bookmark"
 msgstr ""
 
 msgid "Open the single service EPG view"
@@ -13518,6 +14230,9 @@ msgstr ""
 msgid "OpenWebif picon path"
 msgstr ""
 
+msgid "Opening movie folder"
+msgstr ""
+
 msgid "Opening network adapter configuration..."
 msgstr ""
 
@@ -13532,6 +14247,9 @@ msgstr "A Power LED állapota készenléti üzemmódban"
 
 msgid "Operating LED status while running"
 msgstr "A Power LED állapota futás közben"
+
+msgid "Operation cancelled."
+msgstr ""
 
 msgid "Opkg Actions"
 msgstr ""
@@ -13578,10 +14296,16 @@ msgstr ""
 msgid "Original language"
 msgstr ""
 
+msgid "Original title"
+msgstr ""
+
 msgid "Oriya"
 msgstr ""
 
 msgid "Oromo"
+msgstr ""
+
+msgid "Orphaned companion files removed."
 msgstr ""
 
 msgid "Oscam Information"
@@ -13760,6 +14484,13 @@ msgstr ""
 msgid "Packages and associated locales"
 msgstr ""
 
+#. TRANSLATORS: %(page)d is the page number and %(count)d the number of entries on this page.
+#, python-format
+msgid "Page %(page)d · %(count)d entry"
+msgid_plural "Page %(page)d · %(count)d entries"
+msgstr[0] ""
+msgstr[1] ""
+
 msgid "Page down"
 msgstr "Lapozás lefelé"
 
@@ -13893,7 +14624,7 @@ msgstr "Lejátszás megállítása/folytatása"
 msgid "Pausing"
 msgstr "Szünet"
 
-msgid "Peak load (max queued requests per workerthread)"
+msgid "Peak load (max queued requests per worker thread)"
 msgstr "Csúcsterhelés (maximális kérések száma egy munkafolyamatban)"
 
 msgid "Percentage"
@@ -13924,6 +14655,22 @@ msgid "Period '.'"
 msgstr ""
 
 msgid "Period and space '. '"
+msgstr ""
+
+#, python-format
+msgid "Permanently delete %d selected movie and its companion files?"
+msgid_plural "Permanently delete %d selected movies and their companion files?"
+msgstr[0] ""
+msgstr[1] ""
+
+#, python-format
+msgid "Permanently delete %d selected orphaned companion file?"
+msgid_plural "Permanently delete %d selected orphaned companion files?"
+msgstr[0] ""
+msgstr[1] ""
+
+#, python-format
+msgid "Permanently delete '%s' and its companion files?"
 msgstr ""
 
 msgid "Permanently delete all recordings in the trashcan?"
@@ -14072,6 +14819,9 @@ msgstr "Pitcairn"
 msgid "Pixel Test"
 msgstr ""
 
+msgid "Pixel format"
+msgstr ""
+
 msgid "Pixels\n"
 msgstr ""
 
@@ -14105,6 +14855,9 @@ msgstr ""
 msgid "Play all audio files in the directory"
 msgstr ""
 
+msgid "Play all in random order"
+msgstr ""
+
 msgid "Play audio in background"
 msgstr "Hanglejátszás a háttérben"
 
@@ -14119,6 +14872,9 @@ msgstr ""
 
 msgid "Play entry"
 msgstr "Bejegyzés lejátszása"
+
+msgid "Play from here"
+msgstr ""
 
 msgid "Play from next mark or play list entry"
 msgstr "Lejátszás a következő jelölőtől vagy lépjen be a lejátszási listába"
@@ -14146,6 +14902,24 @@ msgstr "Következő lejátszása (visszatérés az előző csatornára)"
 
 msgid "Play previous"
 msgstr "Előző lejátszása"
+
+msgid "Play queue"
+msgstr ""
+
+msgid "Play queue / playlists"
+msgstr ""
+
+msgid "Play queue cleared"
+msgstr ""
+
+#, python-format
+msgid "Play queue: %d movie (maximum 1024)"
+msgid_plural "Play queue: %d movies (maximum 1024)"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "Play selected movies"
+msgstr ""
 
 msgid "Play selected service in a PiP window"
 msgstr ""
@@ -14177,11 +14951,32 @@ msgstr ""
 msgid "Playback Time:"
 msgstr ""
 
+msgid "Playback changed. Select the movie again before deleting it."
+msgstr ""
+
+msgid "Playback status and markers"
+msgstr ""
+
 msgid "Playback, Recording & Time Shift"
 msgstr "Felvételek és Timeshift"
 
+msgid "Playing"
+msgstr ""
+
 msgid "Playlist"
 msgstr "Lejátszási lista"
+
+msgid "Playlist filename (.m3u or .m3u8)"
+msgstr ""
+
+msgid "Playlist loaded"
+msgstr ""
+
+msgid "Playlist saved"
+msgstr ""
+
+msgid "Playlists"
+msgstr ""
 
 msgid "Playpause"
 msgstr "Szünet"
@@ -14212,6 +15007,9 @@ msgstr "Kérem, adja meg az új mappa nevét"
 
 msgid "Please enter a name for the new marker"
 msgstr "Adja meg az új jelölő nevét"
+
+msgid "Please enter a name for the new sub-bouquet"
+msgstr ""
 
 msgid "Please enter a new filename, the extension may not be changed:"
 msgstr ""
@@ -14251,7 +15049,7 @@ msgstr ""
 "Erre azért van szükség, hogy szolgáltatási bejelentéseket, fiókemlékeztetőket, promóciós ajánlatokat és üdvözlő e-mailt küldjünk Önnek."
 
 msgid "Please note that the previously selected media could not be accessed and therefore the default directory is being used instead."
-msgstr "Az előbb kiválaszott média nem elérhető és ezért inkább az alapmappa lesz használva."
+msgstr "Az előbb kiválasztott média nem elérhető és ezért inkább az alapmappa lesz használva."
 
 msgid "Please open Picture in Picture first"
 msgstr "Kérem, először a Kép-a-Képben funkciót válassza"
@@ -14273,6 +15071,9 @@ msgstr "Válasszon egy lejátszási listát..."
 
 msgid "Please select a resolution..."
 msgstr "Válasszon egy felbontást..."
+
+msgid "Please select a target directory."
+msgstr ""
 
 msgid "Please select an aspect ratio..."
 msgstr "Válasszon egy képarányt..."
@@ -14537,7 +15338,7 @@ msgid "Positioner (selecting satellites)"
 msgstr "Forgatómotor (műholdak választása)"
 
 msgid "Positioner Setup"
-msgstr "Forgatómotor Beálltások"
+msgstr "Forgatómotor Beállítások"
 
 msgid "Positioner Setup Log"
 msgstr "Forgatómotor beállítás napló"
@@ -14549,6 +15350,12 @@ msgid "Positioner setup"
 msgstr "Forgatómotor beállítás"
 
 msgid "Possible causes could be:"
+msgstr ""
+
+msgid "Poster grid"
+msgstr ""
+
+msgid "Poster list"
 msgstr ""
 
 msgid "Power"
@@ -14647,7 +15454,19 @@ msgstr "Tuner(ek) kiválasztása"
 msgid "Preparation time for recording"
 msgstr "A felvétel előkészítésének ideje (másodperc)"
 
+msgid "Preparing latest recordings. Progress is shown in Tasks."
+msgstr ""
+
+msgid "Preparing picon storage. Existing picons will be preserved. Please wait..."
+msgstr ""
+
+msgid "Preparing picon storage. Please wait..."
+msgstr ""
+
 msgid "Preparing recording, please wait..."
+msgstr ""
+
+msgid "Preparing series filenames..."
 msgstr ""
 
 msgid "Preparing... Please wait"
@@ -14783,6 +15602,15 @@ msgstr "Előnézet"
 msgid "Preview menu"
 msgstr "Előnézeti menü"
 
+msgid "Preview offset (seconds)"
+msgstr ""
+
+msgid "Preview series filenames"
+msgstr ""
+
+msgid "Preview starting point"
+msgstr ""
+
 msgid "Previous"
 msgstr "Előző"
 
@@ -14794,6 +15622,9 @@ msgstr "Előző oldal"
 
 msgid "Previous channel page"
 msgstr "előző csatornaoldal"
+
+msgid "Previous page"
+msgstr ""
 
 msgid "Previous/Next page"
 msgstr "előző/következő oldal"
@@ -14856,6 +15687,12 @@ msgstr "Kezelje a bemenetet a TV-ből"
 msgid "Processing"
 msgstr ""
 
+#, python-format
+msgid "Processing %d movie in the background"
+msgid_plural "Processing %d movies in the background"
+msgstr[0] ""
+msgstr[1] ""
+
 msgid "Processor information"
 msgstr ""
 
@@ -14872,7 +15709,7 @@ msgstr "Profil: Helyi box"
 msgid "Program '%s' needs to be installed to perform this action. Do you want to install the '%s' package to install the program?"
 msgstr ""
 
-msgid "Programme type (PTY)"
+msgid "Program type (PTY)"
 msgstr ""
 
 msgid "Programmlisten History"
@@ -15222,6 +16059,9 @@ msgstr "Véletlenszerű"
 msgid "Random Password"
 msgstr "Véletlen jelszó"
 
+msgid "Rating"
+msgstr ""
+
 #, python-format
 msgid "Rating defined by broadcaster - %d"
 msgstr "Adás besorolása - %d"
@@ -15229,19 +16069,24 @@ msgstr "Adás besorolása - %d"
 msgid "Rating undefined"
 msgstr "Nincs besorolás"
 
+#. TRANSLATORS: %s is the rating from the movie database, for example 7.5.
+#, python-format
+msgid "Rating: %s"
+msgstr ""
+
 msgid "Re-enter new PIN"
 msgstr "Írja be újra az új PIN-kód"
 
 msgid "Reachable"
 msgstr ""
 
-msgid "Read Only"
-msgstr ""
-
 msgid "Read Userdata from 'oscam.conf'"
 msgstr "Az Oscam.conf felhasználói adatainak olvasása"
 
 msgid "Read block size"
+msgstr ""
+
+msgid "Read movie folders"
 msgstr ""
 
 msgid "Read-Only"
@@ -15252,6 +16097,12 @@ msgstr ""
 
 msgid "Reader"
 msgstr "Olvasó"
+
+msgid "Reading media information timed out."
+msgstr ""
+
+msgid "Reading media information..."
+msgstr ""
 
 msgid "Ready"
 msgstr ""
@@ -15364,6 +16215,15 @@ msgstr ""
 msgid "Reception sources to scan"
 msgstr ""
 
+msgid "Recognize Blu-ray folders"
+msgstr ""
+
+msgid "Recognize DVD folders"
+msgstr ""
+
+msgid "Recognize movie folders"
+msgstr ""
+
 msgid "Record"
 msgstr "Felvétel"
 
@@ -15397,6 +16257,9 @@ msgstr ""
 msgid "Recordable media toolbox"
 msgstr "Rögzíthető média eszköztár"
 
+msgid "Recorded"
+msgstr ""
+
 msgid "Recording"
 msgstr "Felvétel"
 
@@ -15424,6 +16287,12 @@ msgstr "A felvétel megszakítva"
 msgid "Recording failed"
 msgstr "A felvétel nem sikerült"
 
+#, python-format
+msgid ""
+"Recording failed because the channel's programme information could not be received.\n"
+"%s"
+msgstr ""
+
 msgid "Recording finished"
 msgstr "A felvétel befejeződött"
 
@@ -15444,6 +16313,15 @@ msgstr "A felvétel elkezdődött! A Timeshift megállítása most ..."
 
 msgid "Recording stopped"
 msgstr "A felvétel leállítva"
+
+msgid "Recording title"
+msgstr ""
+
+msgid "Recording title and separator"
+msgstr ""
+
+msgid "Recording title separator"
+msgstr ""
 
 msgid "Recording tuning failed"
 msgstr "A felvétel hangolása nem sikerült"
@@ -15528,6 +16406,9 @@ msgstr "Ennyi óránként frissít mindent"
 msgid "Refresh list of RTL-SDR USB tuners"
 msgstr ""
 
+msgid "Refresh movie folder"
+msgstr ""
+
 msgid "Refresh rate"
 msgstr "Képernyő-frissítés"
 
@@ -15558,8 +16439,17 @@ msgstr "Rendszeres fájl"
 msgid "Relative"
 msgstr "Relatív"
 
+msgid "Relative date"
+msgstr ""
+
 msgid "Release Notes"
 msgstr "Kiadási megjegyzések"
+
+msgid "Release date"
+msgstr ""
+
+msgid "Release year"
+msgstr ""
 
 msgid "Relevant PIDs Routing"
 msgstr "Megfelelő PID-k útválasztása"
@@ -15594,6 +16484,9 @@ msgstr "Feketelista újratöltése"
 msgid "Reload the skin without restarting the GUI when switching skins."
 msgstr ""
 
+msgid "Reload view"
+msgstr ""
+
 msgid "Reloading EPG Cache..."
 msgstr "EPG gyorsítótár újra töltésé..."
 
@@ -15623,6 +16516,9 @@ msgstr "nevezetes emberek"
 
 msgid "Remember last service in PiP"
 msgstr "Utolsó csatorna megjegyzése Kép-a-Képben módban"
+
+msgid "Remember play queue"
+msgstr ""
 
 msgid "Remember service PIN"
 msgstr "Szerviz-PIN megjegyzése"
@@ -15665,7 +16561,7 @@ msgid "Remove All Alternatives"
 msgstr "összes alternatíva törlése"
 
 msgid "Remove All New Found Flags"
-msgstr "minden újtalálat jelzö törlése"
+msgstr "minden újtalálat jelző törlése"
 
 msgid "Remove Bookmark"
 msgstr "Könyvjelző eltávolítása"
@@ -15748,6 +16644,9 @@ msgstr ""
 msgid "Remove all user interface data"
 msgstr ""
 
+msgid "Remove chapter markers"
+msgstr ""
+
 msgid "Remove completed timers after"
 msgstr "Lejárt időzítések törlése ennyi nap után"
 
@@ -15757,10 +16656,19 @@ msgstr "Aktuális mappa eltávolítása könyvjelzőkből"
 msgid "Remove currently selected title"
 msgstr "Kijelölt címek eltávolítása"
 
+msgid "Remove from queue"
+msgstr ""
+
 msgid "Remove highlighted directory from bookmarks"
 msgstr "Kijelölt mappa eltávolítása könyvjelzőkből"
 
+msgid "Remove orphaned movie companion files"
+msgstr ""
+
 msgid "Remove previously stored services from scanned DAB+ multiplexes. Disable this option to retain services when a multiplex is temporarily unavailable."
+msgstr ""
+
+msgid "Remove selected movies from collection"
 msgstr ""
 
 msgid "Remove service from AutoCam"
@@ -15799,8 +16707,20 @@ msgstr "Csatorna Eltávolítása"
 msgid "Removing partition table"
 msgstr "Partíciós tábla eltávolítása"
 
+msgid "Removing the bouquet failed!"
+msgstr ""
+
+msgid "Removing the bouquet files failed!"
+msgstr ""
+
 msgid "Rename"
 msgstr "Átnevezés"
+
+#, python-format
+msgid "Rename %d movie with its companion files?"
+msgid_plural "Rename %d movies with their companion files?"
+msgstr[0] ""
+msgstr[1] ""
 
 msgid "Rename Directory"
 msgstr ""
@@ -15811,11 +16731,20 @@ msgstr "átnevezés"
 msgid "Rename all related files"
 msgstr ""
 
+msgid "Rename collection"
+msgstr ""
+
 msgid "Rename directory/file"
 msgstr ""
 
 msgid "Rename failed!"
 msgstr "Átnevezés sikertelen!"
+
+msgid "Rename folder"
+msgstr ""
+
+msgid "Rename movie file and companion files"
+msgstr ""
 
 msgid "Rename name and description for new events"
 msgstr "Új események nevének és leírásának szerkesztése"
@@ -15892,6 +16821,10 @@ msgid ""
 msgstr ""
 
 msgid "Replace the static radio background with pictures transmitted by the current DAB+ station."
+msgstr ""
+
+#, python-format
+msgid "Repository: %s"
 msgstr ""
 
 msgid "Require a PIN code before resetting the receiver configuration."
@@ -16005,9 +16938,6 @@ msgstr ""
 msgid "Reset persistent PIN code"
 msgstr "Tartós PIN-kód visszaállítása"
 
-msgid "Reset playback position"
-msgstr "Lejátszási pozíció nullázása"
-
 msgid "Reset sort order"
 msgstr ""
 
@@ -16069,7 +16999,7 @@ msgstr ""
 msgid "Restart network and remount connections"
 msgstr "A hálózat és a leválasztott csatlakozások újraindítása"
 
-msgid "Restart network to with current setup"
+msgid "Restart network with current setup"
 msgstr "Hálózat újraindítása az aktuális beállításokkal"
 
 msgid "Restart test"
@@ -16106,6 +17036,9 @@ msgstr "Rendszerbeállítások visszaállítása"
 msgid "Restore backups"
 msgstr "Mentések visszaállítása"
 
+msgid "Restore previous playback position"
+msgstr ""
+
 msgid "Restore settings from a backup"
 msgstr "Beállítások visszaállítása mentésből"
 
@@ -16113,6 +17046,9 @@ msgid "Restore settings now"
 msgstr ""
 
 msgid "Restore the highlighted slot"
+msgstr ""
+
+msgid "Restore to original location"
 msgstr ""
 
 msgid "Restore your %s %s settings."
@@ -16194,6 +17130,9 @@ msgstr ""
 msgid "Return to previous service"
 msgstr "Visszatérés az előző csatornához"
 
+msgid "Reuse recently read folders for this duration. The cache is limited to 32 folders and 10000 entries. Refresh from the context menu to see external changes immediately."
+msgstr ""
+
 msgid "Reverse bouquet buttons"
 msgstr "Csatornacsomag gombok megfordítása"
 
@@ -16201,6 +17140,9 @@ msgid "Reverse list"
 msgstr "Fordított lista"
 
 msgid "Review"
+msgstr ""
+
+msgid "Review last maintenance scan"
 msgstr ""
 
 msgid "Rewind"
@@ -16286,7 +17228,7 @@ msgid "Rotor is not configured"
 msgstr ""
 
 msgid "Rotor turning speed"
-msgstr "Fogratómotor sebesség"
+msgstr "Forgatómotor sebesség"
 
 #, python-format
 msgid "Rotor: %d satellites"
@@ -16349,6 +17291,9 @@ msgstr ""
 msgid "Running only"
 msgstr ""
 
+msgid "Runtime"
+msgstr ""
+
 msgid "Russian"
 msgstr "Orosz"
 
@@ -16386,6 +17331,7 @@ msgstr "SCR időzítés beállítása, együtt SCR aljzat és a több SCR eszkö
 msgid "SD"
 msgstr "SD"
 
+#. TRANSLATORS: %s is the slot number, the second %s the optional device name.
 #, python-format
 msgid "SDcard slot %s%s"
 msgstr ""
@@ -16473,6 +17419,9 @@ msgstr "Szamoa"
 msgid "Samoan"
 msgstr "Szamoa"
 
+msgid "Sample rate"
+msgstr ""
+
 msgid "San Marino"
 msgstr "San Marino"
 
@@ -16505,13 +17454,13 @@ msgid "Satellite DAB+ feeds cannot be scanned while a recording is in progress, 
 msgstr ""
 
 msgid "Satellite Dish Settings"
-msgstr "Műholdvevö antenna beállítása"
+msgstr "Műholdvevő antenna beállítása"
 
 msgid "Satellite configuration mode"
 msgstr "Műhold konfigurációs mód"
 
 msgid "Satellite equipment setup"
-msgstr "Műholdvevö eszköz beállítása"
+msgstr "Műholdvevő eszköz beállítása"
 
 msgid "Satellite feeds to scan"
 msgstr ""
@@ -16565,6 +17514,9 @@ msgstr "Mentés és felvétel"
 msgid "Save and stop"
 msgstr "Mentés és leállítás"
 
+msgid "Save available movie information beside video files, including MKV. Existing EIT files are kept. Automatic creation applies to selected files in the folder view; database browsing does not write to sleeping storage."
+msgstr ""
+
 msgid "Save directory on EXIT"
 msgstr "az utolsó mappa mentése kilépéskor"
 
@@ -16584,11 +17536,17 @@ msgstr "Lejátszási lista mentése"
 msgid "Save play list on EXIT"
 msgstr "lejátszási lista mentése kilépéskor"
 
+msgid "Save queue as M3U playlist"
+msgstr ""
+
 msgid "Save right directory on exit"
 msgstr ""
 
 msgid "Save settings and EPG data."
 msgstr "Beállítások és EPG-adatok mentése"
+
+msgid "Save sorting for this folder"
+msgstr ""
 
 msgid "Save the commands and output to the log file?"
 msgstr "Menti a parancsokat és a kimenetet egy fájlba?"
@@ -16600,6 +17558,9 @@ msgid "Save the log changes and exit"
 msgstr ""
 
 msgid "Save the log of the console messages to a file"
+msgstr ""
+
+msgid "Save the previous playback position and movie duration in the standard .cuts file."
 msgstr ""
 
 msgid "Save the right column directory location on exit."
@@ -16643,6 +17604,9 @@ msgstr ""
 msgid "Saving EPG Cache..."
 msgstr "EPG gyorsítótár mentése..."
 
+msgid "Saving the bouquet failed!"
+msgstr ""
+
 msgid "Saving time shift files"
 msgstr "Timeshift fájljának mentése"
 
@@ -16661,6 +17625,7 @@ msgstr "Keresés"
 msgid "Scan "
 msgstr "Keresés "
 
+#. TRANSLATORS: %s is a modulation, for example QAM16.
 #, python-format
 msgid "Scan %s"
 msgstr "%s keresés"
@@ -16676,6 +17641,9 @@ msgstr ""
 msgid "Scan additional SR"
 msgstr "Egyéb SR-ek szkennelése"
 
+msgid "Scan cancelled or folder limit reached."
+msgstr ""
+
 msgid "Scan files..."
 msgstr "Fájlok keresése..."
 
@@ -16686,6 +17654,9 @@ msgid "Scan for local extensions and install them."
 msgstr "Helyileg bemásolt bővítmények keresése, telepítése."
 
 msgid "Scan for terrestrial LCNs and create LCN bouquets"
+msgstr ""
+
+msgid "Scan movie folders"
 msgstr ""
 
 msgid "Scan region"
@@ -16727,6 +17698,9 @@ msgstr[0] ""
 msgstr[1] ""
 
 msgid "Scanning for shares..."
+msgstr ""
+
+msgid "Scanning movie folders in the background"
 msgstr ""
 
 msgid "Scanning swap devices..."
@@ -16794,10 +17768,16 @@ msgstr "szcifi/fantasy/horror"
 msgid "Scope"
 msgstr ""
 
+msgid "Screen layout for this list"
+msgstr ""
+
 msgid "Screen saver mode"
 msgstr ""
 
 msgid "Screen saver movement"
+msgstr ""
+
+msgid "Screen style"
 msgstr ""
 
 msgid "Script Manager"
@@ -16805,6 +17785,12 @@ msgstr ""
 
 msgid "ScriptRunner"
 msgstr "Script Runner"
+
+msgid "Scroll down"
+msgstr ""
+
+msgid "Scroll up"
+msgstr ""
 
 msgid "Scrolling Speed"
 msgstr "Görgetési sebesség"
@@ -16836,6 +17822,9 @@ msgstr "Hálózati megosztások keresése"
 msgid "Search in the current view"
 msgstr ""
 
+msgid "Search movie library"
+msgstr ""
+
 msgid "Search packages by name or description"
 msgstr ""
 
@@ -16853,6 +17842,21 @@ msgstr ""
 
 msgid "Searching west ..."
 msgstr "Keresés nyugatra..."
+
+#. TRANSLATORS: %(season)s is the season number and %(episode)s the episode number.
+#, python-format
+msgid "Season %(season)s · Episode %(episode)s"
+msgstr ""
+
+#, python-format
+msgid "Season %d"
+msgstr ""
+
+msgid "Season and episode"
+msgstr ""
+
+msgid "Season unknown"
+msgstr ""
 
 msgid "Second cable of motorized LNB"
 msgstr "Forgatómotoros fej második kábele"
@@ -16924,9 +17928,6 @@ msgstr ""
 msgid "Select 'Enabled' if this tuner has a signal cable connected, otherwise select 'Nothing connected'."
 msgstr "Válassza az 'engedélyezve' lehetőséget, ha a tunerhez van egy jelkábel, különben válassza a 'semmi csatlakoztatva' lehetőséget."
 
-msgid "Select 'No' to only write a log message to the debug log file."
-msgstr "a kinézet (Skin) összeomlási hibái is a naplóba kerüljenek rögzítésre "
-
 msgid "Select 'Polarization' if using a 'Universal' LNB, otherwise consult your LNB specifications."
 msgstr "Ha 'univerzális' LNB-t használ, válassza a 'polarizáció' lehetőséget, máskülönben forduljon az LNB specifikációs lapjához."
 
@@ -16952,7 +17953,7 @@ msgid "Select 'Yes' if this tuner is connected to the SCR device through another
 msgstr "Válassza az 'igen' lehetőséget, ha ez a tuner egy másik tuneren keresztül csatlakozik az SCR eszközhöz, ellenkező esetben válassza a 'nem' lehetőséget."
 
 msgid "Select 'Yes' if you are using a multi-switch which requires a DiSEqC Port-A command signal. Select 'No' for all other setups."
-msgstr "Csak akkor válassza az 'igen' beállítást, ha multiswich-t használ, amelyhez DiSEqC Port-A parancs jelet igényel. Az összes többi beállításhoz válassza a 'nem' lehetőséget."
+msgstr "Csak akkor válassza az 'igen' beállítást, ha multiswitch-t használ, amelyhez DiSEqC Port-A parancs jelet igényel. Az összes többi beállításhoz válassza a 'nem' lehetőséget."
 
 msgid "Select 'Yes' if you want to wake the TV for a 'Zap and Record' recording timer is starting."
 msgstr ""
@@ -17018,7 +18019,7 @@ msgid "Select 'Yes' to enable preview of channels while in the EPG list. Press '
 msgstr "Ha az 'igen'-t választja, a csatornát előnézetben tekintheti meg. Nyomja meg az \"OK\" gombot a csatorna előnézetéhez, nyomja meg másodszor az \"OK\" gombot a csatornaváltáshoz és kilépéshez. Nyomja meg az \"EXIT\" gombot a visszatéréshez."
 
 msgid "Select 'Yes' to enable the loading of unlinked user bouquets. That is, user bouquets that are not included in the bouquets.tv or bouquets.radio files will be loaded. This allows you to, for example, create bouquets that do not conflict with, or get replaced by, bouquets that came from settings packages."
-msgstr "Ha engedélyezi, a leválasztott felhasználói csatornacsomagok is betöltődnek. Ez azt jelenti, hogy az olyan felhasználói csatornacsomagok is betöltődnek, amelyek léteznek, de nincsnek benne a bouquets.tv vagy bouquets.radio fájlban. Ez lehetőséget ad arra, hogy a saját csatornacsomagjait megtartsa, ha a csatornák frissülnek"
+msgstr "Ha engedélyezi, a leválasztott felhasználói csatornacsomagok is betöltődnek. Ez azt jelenti, hogy az olyan felhasználói csatornacsomagok is betöltődnek, amelyek léteznek, de nincsenek benne a bouquets.tv vagy bouquets.radio fájlban. Ez lehetőséget ad arra, hogy a saját csatornacsomagjait megtartsa, ha a csatornák frissülnek"
 
 msgid "Select 'Yes' to enable the monitoring UI web interface for the DNSCrypt subsystem."
 msgstr ""
@@ -17182,9 +18183,6 @@ msgstr ""
 msgid "Select 'Yes' to use PDC data, if available on the current service, to accurately stop the instant recording at the end of the event."
 msgstr ""
 
-msgid "Select 'Yes' to use alternate GitHub feed IP addresses. This can be helpful if you use a VPN and the normal feeds can't be accessed via the published DNS names."
-msgstr ""
-
 msgid "Select 'Yes' to use legacy navigation where CH+/- swaps the active column. Select 'No' to use the newer unified navigation option for consistent navigation with other screens where LEFT/RIGHT swaps the active column and CH+/- pages up and down the list."
 msgstr ""
 
@@ -17284,6 +18282,9 @@ msgstr ""
 msgid "Select a bouquet"
 msgstr "Csatornacsomag kiválasztása"
 
+msgid "Select a connected disk or SD card for the picons."
+msgstr ""
+
 msgid "Select a debug log file to view:"
 msgstr ""
 
@@ -17311,6 +18312,12 @@ msgstr ""
 msgid "Select a duration to be added to the streaming buffer after a streaming error. This extra buffer can help to avoid further streaming issues due to a lack of buffer space."
 msgstr ""
 
+msgid "Select a folder to show again. This does not change database scan paths."
+msgstr ""
+
+msgid "Select a list or grid style. Text styles also work without a movie database. Poster styles require an installed metadata provider. Select legacy mode to use the existing list settings."
+msgstr ""
+
 #, python-format
 msgid "Select a location into which to extract '%s':"
 msgstr ""
@@ -17323,6 +18330,12 @@ msgstr ""
 
 msgid "Select a movie"
 msgstr "Felvétel kiválasztása"
+
+msgid "Select a movie folder outside the trashcan."
+msgstr ""
+
+msgid "Select a movie information bar supplied by the skin."
+msgstr ""
 
 msgid "Select a network adapter"
 msgstr "Válasszon hálózati adaptert"
@@ -17385,7 +18398,16 @@ msgstr ""
 msgid "Select all lines"
 msgstr ""
 
+msgid "Select all movies in this list"
+msgstr ""
+
+msgid "Select all movies on this page"
+msgstr ""
+
 msgid "Select all related files"
+msgstr ""
+
+msgid "Select an absolute playlist path."
 msgstr ""
 
 msgid "Select an action for the current device"
@@ -17420,6 +18442,12 @@ msgstr "Válasszon egy alapértelmezett EPG típust..."
 
 msgid "Select default File Commander directory:"
 msgstr ""
+
+#, python-format
+msgid "Select destination for %d movie"
+msgid_plural "Select destination for %d movies"
+msgstr[0] ""
+msgstr[1] ""
 
 msgid "Select destination for:"
 msgstr "Cél kiválasztása ehhez:"
@@ -17464,9 +18492,6 @@ msgid "Select how quickly the dish should move between satellites."
 msgstr "Válassza ki, hogy milyen gyorsan mozogjon az 'dish' a műholdak között."
 
 msgid "Select how the arrow buttons 'UP', 'DOWN', 'LEFT' or 'RIGHT' will act during seek actions."
-msgstr ""
-
-msgid "Select how the descrambled data stream is processed. 'Automatic' uses asynchronous writes (lower CPU usage) with automatic fallback to synchronous if kernel AIO is not supported. 'Synchronous' forces blocking writes (stable, most compatible)."
 msgstr ""
 
 msgid "Select how the number buttons will act during seek actions."
@@ -17550,8 +18575,23 @@ msgstr "Válasszon beviteli eszközt."
 msgid "Select last browsed service"
 msgstr ""
 
-msgid "Select movie"
-msgstr "Felvétel kiválasztása"
+msgid "Select maintenance candidates"
+msgstr ""
+
+msgid "Select movie / Mark or unmark movie"
+msgstr ""
+
+msgid "Select movie information or artwork for the receiver display. Small displays fall back to a text layout."
+msgstr ""
+
+msgid "Select movies inside or outside the trashcan separately."
+msgstr ""
+
+msgid "Select one movie to edit its information."
+msgstr ""
+
+msgid "Select one movie to rename its file."
+msgstr ""
 
 msgid "Select only highlighted file"
 msgstr ""
@@ -17600,6 +18640,9 @@ msgid "Select the AM/PM indication for a 12 hour clock. This is ignored for a 24
 msgstr ""
 
 msgid "Select the DNS server(s) that will be used to lookup hostnames to resolve IP addresses."
+msgstr ""
+
+msgid "Select the GStreamer categories to be logged."
 msgstr ""
 
 msgid "Select the HDMI colorimetry to be used while HDR content is shown. This option is only used if 'HDMI colorimetry' is set to 'Auto'."
@@ -17836,6 +18879,9 @@ msgstr "Állítsa be a képernyővédő időtartamát percekben."
 msgid "Select the end time before which this timer can be activated. After this time the timer won't be activated even if other conditions are met."
 msgstr ""
 
+msgid "Select the existing movie player behavior for the EXIT button."
+msgstr ""
+
 msgid "Select the fast scan provider and press BLUE to start the scan."
 msgstr ""
 
@@ -17868,6 +18914,9 @@ msgstr ""
 msgid "Select the initial position of the timeline marker. The marker is the vertical line drawn on the EPG that shows the current time. The larger the value the more the marker will move to the right showing more history and less of upcoming events."
 msgstr ""
 
+msgid "Select the initial view when a movie database is enabled. The View action switches between local folders and the movie library."
+msgstr ""
+
 msgid "Select the input connector you want to use."
 msgstr ""
 
@@ -17886,6 +18935,9 @@ msgstr ""
 msgid "Select the layout of the installed plugins in the Plugin Browser screen. NOTE: The change is not immediate but will be seen when Plugin Browser is restarted!"
 msgstr ""
 
+msgid "Select the level of detail to be added to the GStreamer log files."
+msgstr ""
+
 msgid "Select the list of LCN rules to be applied to the scan."
 msgstr ""
 
@@ -17899,11 +18951,18 @@ msgstr ""
 msgid "Select the location where the picon files will be installed."
 msgstr ""
 
+msgid "Select the lowest frequency these CPU cores may run at."
+msgstr ""
+
 msgid "Select the lowest frequency these CPU cores may run at. This frequency is also used in standby."
 msgstr ""
 
 msgid "Select the manufacturer of your SCR device. If the manufacturer is not listed, set 'SCR' to 'User defined' and enter the device parameters manually according to its specifications."
 msgstr "Válassza ki az SCR eszköz gyártóját. Ha a gyártó nincs felsorolva, állítsa az 'SCR' értéket 'felhasználó által definiált' értékre, és adja meg manuálisan az eszköz paramétereit a specifikációs lapjának megfelelően."
+
+#, fuzzy
+msgid "Select the maximum size of any single log file. Larger files are trimmed regularly by removing the oldest entries."
+msgstr "Beállíthatja a Hibakeresési napló maximális méretét (MB). Amikor az aktuális napló elérte ezt a méretet, akkor a rendszer létrehoz egy új napló fájlt."
 
 msgid "Select the method of restoring screen resolution and framebuffer when leaving teletext."
 msgstr "A teletext elhagyásakor válassza ki a képernyőfelbontás és a framebuffer helyreállításának módját."
@@ -17926,8 +18985,14 @@ msgstr ""
 msgid "Select the mountpoint for the device."
 msgstr ""
 
+msgid "Select the movie folder to scan, including subfolders"
+msgstr ""
+
 msgid "Select the movie path"
 msgstr "Válassza ki a felvételek útvonalát"
+
+msgid "Select the movie selection screen layout supplied by the skin."
+msgstr ""
 
 msgid "Select the network data rate below which the timer should activate as specified. Traffic above this rate with deactivate the timer."
 msgstr ""
@@ -17948,6 +19013,12 @@ msgstr ""
 msgid "Select the next item in the list"
 msgstr ""
 
+msgid "Select the number of Python crashes that will show the crash screen and write a crash log. Later crashes are hidden until the restart limit has been reached. If 'Never' is selected the first crash will still be logged."
+msgstr "Ha 'soha', akkor az első összeomlás ellenére is beírja az összeomlási naplóba."
+
+msgid "Select the number of crashes for which a recovery will be attempted before a GUI restart is forced. If 'Never' is selected a GUI restart will be forced after 100 crashes."
+msgstr "Ha 'soha', akkor újraindítás lesz kikényszerítve annak ellenére, hogy 100 összeomlás volt már."
+
 msgid "Select the number of events to be kept in the time shift buffer. Events in excess of this limit will be removed during cleanup. A buffer may contain several physical file parts, which count as one. Buffers still in use remain protected, so the limit may be temporarily exceeded."
 msgstr ""
 
@@ -17955,6 +19026,9 @@ msgid "Select the number of services to be shown in the list."
 msgstr "Állítsa be a megjelenített sorok számát."
 
 msgid "Select the number of times to retry a task if an error occurs when running the task."
+msgstr ""
+
+msgid "Select the playlist to load."
 msgstr ""
 
 msgid "Select the preferred service information to display, in addition to the service number, for the service selection pop up screen."
@@ -18148,6 +19222,9 @@ msgstr "Válassza ki a video módot"
 msgid "Select video output port with UP/DOWN buttons"
 msgstr ""
 
+msgid "Select view and sorting for this movie list"
+msgstr ""
+
 msgid "Select what action to take when reaching the end of a media file during playback."
 msgstr "Amikor lejátszás közben elér egy fájlt, kiválaszthatja a doboz viselkedését."
 
@@ -18330,7 +19407,7 @@ msgstr "Szenegál"
 msgid "Sensibility skips"
 msgstr ""
 
-msgid "Seperate titles with a main menu"
+msgid "Separate titles with a main menu"
 msgstr "Külön címeket tartalmaz egy főmenüvel"
 
 msgid "Sequence repeat"
@@ -18349,6 +19426,15 @@ msgid "Serial No"
 msgstr "Sorozatszám"
 
 msgid "Serial number"
+msgstr ""
+
+msgid "Series"
+msgstr ""
+
+msgid "Series episode sort order"
+msgstr ""
+
+msgid "Series information and episode numbers"
 msgstr ""
 
 msgid "Serious Classical"
@@ -18708,6 +19794,9 @@ msgid ""
 "Press YELLOW to set the time zone via geolocation."
 msgstr ""
 
+msgid "Set the time prefix for each line in the log file. The 'Boot time' is the number of seconds since your %s %s was last booted."
+msgstr ""
+
 msgid "Set the time to hide the InfoBar."
 msgstr "Állítsa be az Információs sáv elrejtéséhez szükséges időt."
 
@@ -18764,10 +19853,10 @@ msgstr ""
 msgid "Set to 'Yes' to enable sending the same TV commands for Deep Standby as for regular Standby."
 msgstr ""
 
-msgid "Set to yes for debugging the root cause of a spinner."
-msgstr "Állítsa 'yes'-re a foglaltság (spinner) fő okainak hibakeresésére."
-
 msgid "Set up network"
+msgstr ""
+
+msgid "Set up the Plugin Browser. Here you can select which plugins are shown in the Plugin Browser."
 msgstr ""
 
 msgid "Set up tuner [TUNER]"
@@ -18814,7 +19903,7 @@ msgid "Setup Audio Sync"
 msgstr "Audió Sync beállítás"
 
 msgid "Setup Audio Sync settings"
-msgstr "Audió Sync beéllítások"
+msgstr "Audió Sync beállítások"
 
 msgid "Setup Audiomode"
 msgstr "Audiomode beállítás"
@@ -18838,9 +19927,6 @@ msgid "Setup Network Services (Samba, Ftp, NFS, ...)"
 msgstr "Hálózati szolgáltatások (Samba, ftp, NFS, ...)"
 
 msgid "Setup Plugin Browser"
-msgstr ""
-
-msgid "Setup PluginBrowser. Here you can select which Plugins are showed in the PluginBrowser"
 msgstr ""
 
 msgid "Setup Plugins"
@@ -18949,7 +20035,7 @@ msgid "Setup your remote buttons"
 msgstr "A távirányító gombjainak beállítása"
 
 msgid "Setup your satellite equipment"
-msgstr "Műholvevő-berendezés"
+msgstr "Műholdvevő-berendezés"
 
 msgid "Seychelles"
 msgstr "Seychelle-szigetek"
@@ -19054,6 +20140,9 @@ msgstr ""
 msgid "Show CI messages"
 msgstr "CI üzenetek mutatása"
 
+msgid "Show CW notifications"
+msgstr ""
+
 msgid "Show Capabilities"
 msgstr ""
 
@@ -19129,7 +20218,7 @@ msgstr "Az élőkép mutatása a MiniTV-ben"
 msgid "Show Log"
 msgstr "Napló megjelenítése"
 
-msgid "Show Log Manager in Extension Menu"
+msgid "Show Log Manager in Extensions"
 msgstr "Megjelenjen a Log Manager a bővítmények listában?"
 
 msgid "Show M2k packages"
@@ -19225,8 +20314,11 @@ msgstr ""
 msgid "Show System Plugin packages"
 msgstr ""
 
+msgid "Show TS, MKV and other formats in the file information field. Classic layouts append this information to the title."
+msgstr ""
+
 msgid "Show Timer List"
-msgstr "Időzitőlista megjelenítése"
+msgstr "Időzítőlista megjelenítése"
 
 msgid "Show Transponder Information"
 msgstr ""
@@ -19244,6 +20336,9 @@ msgid "Show Vertical EPG"
 msgstr "Függőleges EPG megjelenítése"
 
 msgid "Show Web Link packages"
+msgstr ""
+
+msgid "Show a dynamic collection across movie folders. With a movie database it uses indexed files; otherwise a read-only background task creates a snapshot."
 msgstr ""
 
 msgid "Show a spinning logo when the system is busy."
@@ -19279,10 +20374,16 @@ msgstr "Rádió módban háttérkép megjelenítése"
 msgid "Show background when tuned to a radio channel."
 msgstr "A rádió csatorna hangolása esetén a háttér megjelenítése."
 
+msgid "Show bookmarks in the movie list"
+msgstr ""
+
 msgid "Show bouquet on launch"
 msgstr "Csatornacsomag választása induláskor"
 
 msgid "Show build information"
+msgstr ""
+
+msgid "Show cached movie counts and sizes. Update the cache explicitly from Movie maintenance in the context menu. Browsing does not scan subfolders."
 msgstr ""
 
 #, python-format
@@ -19307,9 +20408,6 @@ msgstr "Oszlopok megjelenítése"
 msgid "Show commit log information"
 msgstr ""
 
-msgid "Show crash info on screen and write crash log for x times"
-msgstr "Összeomlási adatok megjelenítése a képernyőn, és összeomlási napló írása x-szer"
-
 msgid "Show crypto icons"
 msgstr "Kódolt ikon megjelenítése"
 
@@ -19317,6 +20415,12 @@ msgid "Show crypto info in InfoBar"
 msgstr "Kódolási információ megjelenítése az infosorban"
 
 msgid "Show current directory"
+msgstr ""
+
+msgid "Show current recording length"
+msgstr ""
+
+msgid "Show cut copy number"
 msgstr ""
 
 msgid "Show debug log information"
@@ -19363,6 +20467,9 @@ msgstr "A folyamat kijelzésének típusa a csatornalistában"
 msgid "Show eventinfo plugins"
 msgstr "Eseménynapló-bővítmények megjelenítése"
 
+msgid "Show existing movie bookmarks as virtual folder entries. Their targets are accessed only when opened."
+msgstr ""
+
 msgid "Show extended description"
 msgstr "Bővített leírás megjelenítése"
 
@@ -19379,6 +20486,9 @@ msgid "Show files backed up by default"
 msgstr "Alapértelmezés szerint mentett fájlok megjelenítése"
 
 msgid "Show first picture"
+msgstr ""
+
+msgid "Show folders"
 msgstr ""
 
 msgid "Show free space in timer view"
@@ -19418,6 +20528,9 @@ msgstr "Munkafolyamatok megjelenítése a bővítmények között"
 msgid "Show last picture"
 msgstr ""
 
+msgid "Show links to files and folders. Broken links are omitted when the directory is refreshed."
+msgstr ""
+
 msgid "Show list of bouquets"
 msgstr ""
 
@@ -19440,7 +20553,13 @@ msgid "Show menu"
 msgstr "Menü megjelenítése"
 
 msgid "Show message when recording starts"
-msgstr "Üzenet megjelenítése amikor a felévtel indul"
+msgstr "Üzenet megjelenítése amikor a felvétel indul"
+
+msgid "Show movie format"
+msgstr ""
+
+msgid "Show movie information"
+msgstr ""
 
 msgid "Show movie lengths in movie list"
 msgstr "A felvételek hosszának megjelenítése a Felvételi listában"
@@ -19501,6 +20620,9 @@ msgstr "Az események közötti elválasztási sorok megjelenítése."
 
 msgid "Show persistent InfoBar while paused"
 msgstr "Információs sáv mindig látható Pause módban"
+
+msgid "Show physical folders. Parent navigation, the trashcan, bookmarks, virtual collections and recognized movie structures remain accessible."
+msgstr ""
 
 msgid "Show picon background color"
 msgstr "A pikon háttérszínének megjelenítése"
@@ -19626,6 +20748,9 @@ msgstr "Felirat gyors menü mutatása"
 msgid "Show subtitle selection"
 msgstr "Felirat kiválasztás mutatása"
 
+msgid "Show symbolic links"
+msgstr ""
+
 msgid "Show system information"
 msgstr ""
 
@@ -19656,7 +20781,13 @@ msgstr ""
 msgid "Show the about screen"
 msgstr ""
 
+msgid "Show the cut copy suffix, such as _001, even when the recording title comes from metadata. This is not the number of chapter markers."
+msgstr ""
+
 msgid "Show the last opkg command's output"
+msgstr ""
+
+msgid "Show the measured length of active recordings in the file information field, updated once a minute in the file view. Database views use cached metadata."
 msgstr ""
 
 msgid "Show the task list"
@@ -19695,6 +20826,9 @@ msgstr "Ismeretlen videó formátum megjelenítése"
 msgid "Show vertical Program Guide"
 msgstr "Függőleges Műsorújság megjelenítése"
 
+msgid "Show virtual folders first, or sort them among movies by the current title or recording date order."
+msgstr ""
+
 msgid "Show warning before restart"
 msgstr "Figyelmeztetés mutatása újraindítás előtt"
 
@@ -19722,10 +20856,10 @@ msgstr ""
 msgid "Showiframe"
 msgstr ""
 
-msgid "Shows Plugins Browser. Here you can setup installed Plugin"
-msgstr "Bővítménykezelő mutatása. Itt tudja beállítani a telepített bővítményeket"
-
 msgid "Shows a QR code to open the online manual on your phone or PC"
+msgstr ""
+
+msgid "Shows a short message on screen when a descrambling key (CW) arrives too late or does not open the channel. The details are always written to the debug log."
 msgstr ""
 
 msgid "Shows available plugins. Here you can download and install them"
@@ -19736,6 +20870,9 @@ msgstr "Megjeleníti a rendelkezésre álló softcam-okat. Itt letöltheti és t
 
 msgid "Shows live TV or informations on LCD."
 msgstr "Élő TV-adást vagy egyéb információkat jelenít meg az LCD kijelzőn."
+
+msgid "Shows the Plugin Browser. Here you can set up installed plugins."
+msgstr "Bővítménykezelő mutatása. Itt tudja beállítani a telepített bővítményeket"
 
 msgid "Shows the icons when new/unseen, else will not show an icon."
 msgstr "Megjeleníti az ikonokat, amikor Új/Láthatatlan, egyébként nem jelenik meg ikon."
@@ -19765,9 +20902,6 @@ msgstr "Egymás mellett"
 msgid "Sierra Leone"
 msgstr "Sierra Leone"
 
-msgid "Sigma Designs"
-msgstr ""
-
 msgid "Signal Finder"
 msgstr "Jelkereső"
 
@@ -19790,7 +20924,7 @@ msgid "Simple fade"
 msgstr "Egyszerű fade"
 
 msgid "Simple titleset (compatibility for legacy players)"
-msgstr "Egyszerű tétellista (kompatibilis régebbi lejátszókal)"
+msgstr "Egyszerű tétellista (kompatibilis régebbi lejátszókkal)"
 
 msgid "Simple zoom"
 msgstr "Egyszerű nagyítás"
@@ -19800,6 +20934,9 @@ msgstr "SimpleUmount"
 
 msgid "Simplified Chinese"
 msgstr "Egyszerűsített kínai"
+
+msgid "Since the previous visit"
+msgstr ""
 
 msgid "Sindhi"
 msgstr ""
@@ -19919,12 +21056,16 @@ msgstr ""
 msgid "Skip sensibility for '%s' button"
 msgstr ""
 
+msgid "Skip this many seconds after the chosen preview starting point."
+msgstr ""
+
 msgid "Skip time for '%s' button"
 msgstr ""
 
 msgid "Skip time for '%s'/'%s' buttons"
 msgstr ""
 
+#. TRANSLATORS: Both %s are the number key 1 to 9. "%s0%%" becomes 10% to 90% and "%s%%" adds 1% to 9%.
 #, python-format
 msgid "Skip to %s0%% position (Add %s%% on second press)"
 msgstr ""
@@ -20037,10 +21178,12 @@ msgstr ""
 msgid "Slot %s: %s as USB Recovery"
 msgstr ""
 
+#. TRANSLATORS: %s is the slot number and the second %s the slot type such as eMMC or USB.
 #, python-format
 msgid "Slot '%s' %s"
 msgstr ""
 
+#. TRANSLATORS: Slot number, slot type, image name and an optional marker for the current image.
 #, python-format
 msgid "Slot '%s' %s: %s%s"
 msgstr ""
@@ -20061,7 +21204,7 @@ msgid "Slot count"
 msgstr ""
 
 #, python-format
-msgid "Slots have been extended by %d..\n"
+msgid "Slots have been extended by %d.\n"
 msgstr ""
 
 msgid "Slovak"
@@ -20071,10 +21214,10 @@ msgid "Slovakia"
 msgstr "Szlovákia"
 
 msgid "Slovenia"
-msgstr "Szolvénia"
+msgstr "Szlovénia"
 
 msgid "Slovenian"
-msgstr "Szolvén"
+msgstr "Szlovén"
 
 msgid "Slow"
 msgstr "Lassú"
@@ -20252,9 +21395,6 @@ msgstr "Sajnálom, de a MiniDLNA Config hiányzik"
 msgid "Sorry feeds are down for maintenance, please try again later."
 msgstr "Sajnos a szolgáltatás le van állítva a karbantartás miatt. Kérem, próbálja meg később."
 
-msgid "Sorry it is only possible to record 2 channels at once!"
-msgstr "Sajnos, csak két csatorna rögzítésére van lehetőség egyszerre"
-
 msgid "Sorry no backups found!"
 msgstr "Sajnáljuk, mentések nem találhatók!"
 
@@ -20264,6 +21404,9 @@ msgstr "Sajnálom, de az uShare Config hiányzik"
 #, python-format
 msgid "Sorry, %s has not been installed!"
 msgstr "Sajnálom, a %s nincs feltelepítve!"
+
+msgid "Sorry, it is only possible to record 2 channels at once!"
+msgstr "Sajnos, csak két csatorna rögzítésére van lehetőség egyszerre"
 
 msgid "Sorry, no backups found!"
 msgstr "Nincs rendszerbeállítás mentés!"
@@ -20308,6 +21451,9 @@ msgstr ""
 msgid "Sort by default"
 msgstr "Rendezés alapértelmezettek szerint"
 
+msgid "Sort folders with movies"
+msgstr ""
+
 msgid "Sort list by"
 msgstr "Lista rendezése"
 
@@ -20320,6 +21466,12 @@ msgstr "Menü bejegyzések rendezése"
 
 msgid "Sort playlists"
 msgstr "lejátszási listák rendezése"
+
+msgid "Sort the whole catalogue before pagination. Long PVR/File temporarily selects another order."
+msgstr ""
+
+msgid "Sort this movie list"
+msgstr ""
 
 #, python-format
 msgid "Sort: Directories by %s %s; Files by %s %s."
@@ -20342,6 +21494,9 @@ msgid "Sound carrier"
 msgstr "Hangvivő"
 
 msgid "Source Packages"
+msgstr ""
+
+msgid "Source and destination are identical."
 msgstr ""
 
 msgid "Source request"
@@ -20491,6 +21646,12 @@ msgstr ""
 msgid "Start an instant recording"
 msgstr ""
 
+msgid "Start at the first early chapter marker"
+msgstr ""
+
+msgid "Start at the resume position, the beginning or the first early chapter marker. Preview does not save playback positions or change watch status."
+msgstr ""
+
 msgid "Start date"
 msgstr ""
 
@@ -20522,6 +21683,9 @@ msgid "Start offline decode"
 msgstr "Offline dekódolás indítása"
 
 msgid "Start or Stop service"
+msgstr ""
+
+msgid "Start or end multi selection"
 msgstr ""
 
 msgid "Start or stop the selected swap"
@@ -20556,6 +21720,12 @@ msgstr "Kezdési időpont"
 
 msgid "Start time shift"
 msgstr "Timeshift elindítása"
+
+msgid "Start view"
+msgstr ""
+
+msgid "Start watched movies from the beginning"
+msgstr ""
 
 msgid "Start/stop slide show"
 msgstr "Diavetítés indítása/leállítása"
@@ -20634,6 +21804,12 @@ msgstr ""
 msgid "Stay in time shift at buffer end (for plugins)"
 msgstr ""
 
+msgid "Stay on the marked movie, move to the next movie, or continue in the last navigation direction."
+msgstr ""
+
+msgid "Stay on the movie"
+msgstr ""
+
 msgid "Step"
 msgstr ""
 
@@ -20675,6 +21851,9 @@ msgstr ""
 
 msgid "Stop entry"
 msgstr "Bejegyzés leállítása"
+
+msgid "Stop playback or preview before changing this movie."
+msgstr ""
 
 msgid "Stop playing this movie?"
 msgstr "Megállítsam ezt a lejátszást?"
@@ -20849,6 +22028,9 @@ msgstr "Sávok"
 
 msgid "Style:"
 msgstr "Stílus:"
+
+msgid "Subchannel ID"
+msgstr ""
 
 msgid "Subnet mask"
 msgstr ""
@@ -21057,8 +22239,17 @@ msgstr "Fájllista és lejátszási lista közötti váltás"
 msgid "Switch config"
 msgstr "Kapcsoló beállítása"
 
+msgid "Switch movie and file information"
+msgstr ""
+
+msgid "Switch off HDMI sound when listening through an optical receiver."
+msgstr ""
+
 msgid "Switch off the TV to correct input"
 msgstr "Kapcsolja ki a TV-készüléket a megfelelő bemenetre"
+
+msgid "Switch the fan on at"
+msgstr ""
 
 msgid "Switch to 720p video"
 msgstr ""
@@ -21110,6 +22301,9 @@ msgstr ""
 msgid "Switch to the other column"
 msgstr ""
 
+msgid "Switch to the recording channel"
+msgstr ""
+
 msgid "Switch to the right column"
 msgstr ""
 
@@ -21132,7 +22326,7 @@ msgid "Sync NTP every"
 msgstr "NTP szinkronizálási ideje"
 
 msgid "Sync failure moving back to origin!"
-msgstr "Szinkronhiba 0-hoz visszatérésk!"
+msgstr "Szinkronhiba 0-hoz visszatéréskor!"
 
 msgid "Sync mode"
 msgstr ""
@@ -21142,9 +22336,6 @@ msgstr "Az idő szinkronizálás módja"
 
 msgid "Synchronize system time using transponder or Internet."
 msgstr "A rendszer idő szinkronizálása a Transzponder ideje alapján vagy az internetről (NTP szerver) történjen."
-
-msgid "Synchronous"
-msgstr ""
 
 msgid "Syrian Arab Republic"
 msgstr "Szíriai Arab Köztársaság"
@@ -21169,6 +22360,12 @@ msgstr ""
 
 msgid "System Setup"
 msgstr "Rendszerbeállítás"
+
+msgid "System date and time"
+msgstr ""
+
+msgid "System date format"
+msgstr ""
 
 msgid "System information"
 msgstr ""
@@ -21252,8 +22449,14 @@ msgstr ""
 msgid "Tagalog"
 msgstr ""
 
+msgid "Tagline"
+msgstr ""
+
 msgid "Tags"
 msgstr "Metaadatok"
+
+msgid "Tags can only be edited for recordings with a .meta file."
+msgstr ""
 
 #, fuzzy
 msgid "Tahitian"
@@ -21473,7 +22676,7 @@ msgid "The %s %s stores the EPG data every selected number of hours."
 msgstr "A(z) %s %s tárolja az EPG adatokat minden órában."
 
 #, python-format
-msgid "The %s %s will reboot within 1 seconds."
+msgid "The %s %s will reboot within 1 second."
 msgstr ""
 
 #, python-format
@@ -21624,6 +22827,9 @@ msgstr ""
 msgid "The backup can take up to about 15 minutes to complete."
 msgstr ""
 
+msgid "The bookmarked folder is not available."
+msgstr ""
+
 msgid ""
 "The channel may support VPS\n"
 " Do you want to enable VPS?"
@@ -21632,7 +22838,16 @@ msgstr ""
 msgid "The command to wake from Standby will be sent multiple times."
 msgstr ""
 
+msgid "The companion file changed or belongs to a movie again."
+msgstr ""
+
+msgid "The complete movie is at the destination, but some source files could not be removed."
+msgstr ""
+
 msgid "The continuation recording could not be identified safely. Both recordings have been kept and will not be merged."
+msgstr ""
+
+msgid "The control word received does not open this channel"
 msgstr ""
 
 msgid "The current time shift buffer is no longer available."
@@ -21640,6 +22855,9 @@ msgstr ""
 
 #, python-format
 msgid "The custom mount point for '%s' is empty!"
+msgstr ""
+
+msgid "The cut list is damaged; it was left unchanged."
 msgstr ""
 
 msgid ""
@@ -21651,6 +22869,13 @@ msgstr ""
 
 msgid "The default settings are wake up time - 5 minutes and timer begin time + 5 minutes. This setting changed the time window before the wake up time. So can be detected a wake up by a timer even at very early starting receivers."
 msgstr "Az alapértelmezett beállítás: az ébresztési idő - 5 perc és az időzítő kezdési ideje + 5 perc. Ez a beállítás megváltoztatja az felébresztési idő előtti idősávot."
+
+#, python-format
+msgid "The destination '%s' already exists. Choose an empty destination or move the picons manually."
+msgstr ""
+
+msgid "The destination changed during the operation."
+msgstr ""
 
 msgid "The detailed information is intended for developers only."
 msgstr ""
@@ -21666,6 +22891,10 @@ msgid ""
 "The energy timer wants to set the %s %s to %s.\n"
 "\n"
 "Press OK to continue using the %s %s."
+msgstr ""
+
+#, python-format
+msgid "The fan switches on when the SoC or the RAM reaches this temperature and off again %d °C below it."
 msgstr ""
 
 #, python-format
@@ -21707,6 +22936,9 @@ msgstr ""
 msgid "The loopthrough setting is wrong."
 msgstr "Az átfűzés beállítása hibás."
 
+msgid "The manual maintenance scan offers watched movies only when neither the movie nor its playback position has changed within this many days. Review and select candidates in the context menu before moving them to the trashcan."
+msgstr ""
+
 msgid "The manufacturer STARTUP device cannot be mounted for inspection."
 msgstr ""
 
@@ -21728,13 +22960,68 @@ msgstr ""
 msgid "The mount point '%s' is used by more than one share."
 msgstr ""
 
+msgid "The movie duration is unknown."
+msgstr ""
+
+msgid "The movie file is still being written. Try again later."
+msgstr ""
+
+msgid "The movie folder or companion file changed."
+msgstr ""
+
+msgid "The movie is currently being recorded."
+msgstr ""
+
+msgid "The movie or its playback position changed since the maintenance scan. Scan again."
+msgstr ""
+
+#. TRANSLATORS: %s is a comma separated list of file paths.
+#, python-format
+msgid "The operation failed. Some files remain at the destination: %s"
+msgstr ""
+
+msgid "The original location is unknown. Use Move to select a destination."
+msgstr ""
+
 msgid "The panic channel was not found. Please select it again in Channel Selection Settings."
 msgstr ""
 
-msgid "The picon directory already exists and must be removed. Do you want to proceed?"
+msgid "The picon destination has too few free file entries (inodes). Select a smaller picon package or another storage device."
+msgstr ""
+
+msgid "The picon destination is read-only or does not have enough free space."
+msgstr ""
+
+msgid "The picon destination must be outside the existing picon directory."
+msgstr ""
+
+msgid "The picon package could not be installed. Check the install location, free space and available file entries (inodes) on the image and the destination."
+msgstr ""
+
+#, python-format
+msgid "The picon path '%s' is not a directory."
+msgstr ""
+
+msgid "The picon storage device is read-only or full."
+msgstr ""
+
+msgid "The play queue is empty"
+msgstr ""
+
+#, python-format
+msgid "The playlist '%s' already exists. Do you want to replace it?"
+msgstr ""
+
+msgid "The playlist contains too many movies."
+msgstr ""
+
+msgid "The playlist is too large."
 msgstr ""
 
 msgid "The positioner tuner is currently unavailable. Stop recordings or other services using this tuner and try again."
+msgstr ""
+
+msgid "The preview shows the first 20 filenames."
 msgstr ""
 
 msgid "The previous mount point is already in use."
@@ -21744,7 +23031,16 @@ msgstr ""
 msgid "The process will take approximately %d minutes to complete."
 msgstr ""
 
+msgid "The recording changed while the operation was running."
+msgstr ""
+
 msgid "The recording end time has already passed."
+msgstr ""
+
+msgid "The recording is still running. Switch to its live channel?"
+msgstr ""
+
+msgid "The recording metadata is too large; it was left unchanged."
 msgstr ""
 
 msgid "The requested recording conflicts with other timers. What do you want to do?"
@@ -21766,11 +23062,17 @@ msgstr ""
 msgid "The running Enigma2 version cannot safely save an active time shift buffer."
 msgstr ""
 
+msgid "The running image slot could not be identified. Nothing was flashed."
+msgstr ""
+
 msgid "The running system's file system cannot be checked."
 msgstr ""
 
 msgid "The saved PIN was cleared."
 msgstr "Mentett PIN törölve."
+
+msgid "The selected MultiBoot slot is unavailable. Nothing was flashed."
+msgstr ""
 
 msgid ""
 "The selected channel doesn't support VPS for manually programmed timers!\n"
@@ -21783,7 +23085,14 @@ msgstr ""
 msgid "The selected device is too small. At least 3 GB is required."
 msgstr ""
 
+#. TRANSLATORS: %(count)d is the number of movies being recorded and %(total)d the number of selected movies.
+msgid "The selected movie is being recorded."
+msgstr ""
+
 msgid "The selected storage device is no longer available."
+msgstr ""
+
+msgid "The selection has changed. Please open the menu again."
 msgstr ""
 
 msgid "The service list is reloaded."
@@ -21840,6 +23149,21 @@ msgstr ""
 msgid "The timer file '%s' is corrupt and could not be loaded."
 msgstr ""
 
+msgid "The trash index is damaged."
+msgstr ""
+
+msgid "The trash index is too large."
+msgstr ""
+
+msgid "The trash index must not be a symbolic link."
+msgstr ""
+
+msgid "The trashcan and the movie must be on the same mounted filesystem. No files were copied."
+msgstr ""
+
+msgid "The trashcan must be a directory on the movie's filesystem."
+msgstr ""
+
 msgid ""
 "The unicable connection setting is wrong.\n"
 "Maybe recursive connection of tuners."
@@ -21875,6 +23199,9 @@ msgid "There are no actions available to process '%s'!"
 msgstr ""
 
 msgid "There are no items currently available for this screen."
+msgstr ""
+
+msgid "There are no movies to play in this list."
 msgstr ""
 
 msgid "There are no repositories defined so commit logs are unavailable!"
@@ -21948,9 +23275,15 @@ msgstr ""
 msgid "This device has multiple mount points. Unmount them before checking the file system."
 msgstr ""
 
+msgid "This directory is locked for movie file changes."
+msgstr ""
+
 #, python-format
 msgid "This field allows you to search an additional symbol rate up to %s."
 msgstr "Ebben a mezőben további szimbólumsebességben kereshet %s-ig."
+
+msgid "This folder is locked by a parent folder."
+msgstr ""
 
 msgid "This function is not available as processing of large files may take too long to run on this hardware."
 msgstr ""
@@ -21982,6 +23315,9 @@ msgid "This menu contains selections to display information about the receiver."
 msgstr ""
 
 msgid "This menu offers options related managing the software on the %s %s."
+msgstr ""
+
+msgid "This movie is currently unavailable. Check its storage device or network mount."
 msgstr ""
 
 msgid "This offset will only be used if the channel does not have its own volume offset."
@@ -22048,10 +23384,10 @@ msgid "This option allows you to choose how to display the remaining time, the e
 msgstr "Ezzel az opcióval kiválaszthatja, hogyan jelenítse meg a hátralévő időt, az eltelt időt vagy mindkettőt."
 
 msgid "This option allows you to choose how to display the remaining/elapsed time for live TV."
-msgstr "Ezzel az opcióval kiválaszthatja, hogyan jelenítse meg az élő TV adás Hátralévő/Eltelt időjét."
+msgstr "Ezzel az opcióval kiválaszthatja, hogyan jelenítse meg az élő TV adás Hátralévő/Eltelt idejét."
 
 msgid "This option allows you to choose how to display the remaining/elapsed time for media playback."
-msgstr "Ezzel az opcióval kiválaszthatja, hogyan jelenítse meg az Média adás Hátralévő/Eltelt időjét."
+msgstr "Ezzel az opcióval kiválaszthatja, hogyan jelenítse meg az Média adás Hátralévő/Eltelt idejét."
 
 msgid "This option allows you to choose if the display shows the time or nothing in Standby."
 msgstr "Ezzel az opcióval kiválaszthatja, hogy miként jelenjen meg az Idő vagy a semmi a készenléti állapotban"
@@ -22128,14 +23464,14 @@ msgstr "A sztereó hangsávjainak késleltetését tudja itt beállítani."
 msgid "This option set the level of suppression of mosquito noise (Mosquito Noise is random aliasing as a result of strong compression). Obviously this goes at the cost of picture details."
 msgstr "Ez az opció beállítja a musquito zaj szupresszióját (a Musquito Noise véletlenszerű aliasing az erős tömörítés hatására). Nyilvánvaló, hogy ez a kép részleteinek elvesztésével jár."
 
-msgid "This option sets  the picture contrast."
-msgstr "Ez az opció beállítja a kép kontrasztját."
-
 msgid "This option sets the picture brightness."
 msgstr "Ez az opció beállítja a kép fényerejét."
 
 msgid "This option sets the picture color space."
 msgstr "Ez az opció beállítja a kép színterét."
+
+msgid "This option sets the picture contrast."
+msgstr "Ez az opció beállítja a kép kontrasztját."
 
 msgid "This option sets the picture flesh tones."
 msgstr "Ez az opció beállítja a kép flesh tone-ját."
@@ -22155,14 +23491,20 @@ msgstr "Ezzel beállítja a hibás digitális körvonalak elfojtását."
 msgid "This option sets up the picture sharpness, used when the picture is being upscaled."
 msgstr "Ezzel beállítja a kép élességét, amelyet a kép felskálázásnál használ."
 
+msgid "This playlist contains unsupported files. Play queues support video and audio files; open DVD images individually."
+msgstr ""
+
+msgid "This provider supplies movie information but no browsable library."
+msgstr ""
+
 msgid "This recording has already ended."
+msgstr ""
+
+msgid "This service is not a local movie file."
 msgstr ""
 
 msgid "This service is protected by a parental control PIN!"
 msgstr "ez a csatorna gyermekzárral védett"
-
-msgid "This sets the prefix for each line in the debug log. The 'Boot time' is the number of seconds since your %s %s was last booted."
-msgstr ""
 
 msgid "This setting allows the tuner configuration to be a duplication of another configured tuner."
 msgstr "Ez a beállítás lehetővé teszi, hogy a tuner konfigurációja egy másik tuner már konfigurált megkettőzése legyen."
@@ -22212,6 +23554,9 @@ msgid "Tibetan"
 msgstr ""
 
 msgid "Tigrinya"
+msgstr ""
+
+msgid "Tiles"
 msgstr ""
 
 msgid "Time"
@@ -22416,6 +23761,12 @@ msgstr "Kelet-Timor"
 msgid "Title"
 msgstr "Cím"
 
+msgid "Title (A–Z)"
+msgstr ""
+
+msgid "Title (Z–A)"
+msgstr ""
+
 msgid "Title properties"
 msgstr "Tétel tulajdonságai"
 
@@ -22508,12 +23859,15 @@ msgid "Toggle multi-selection mode"
 msgstr ""
 
 msgid "Toggle new text inserts before or overwrites existing text"
-msgstr "Váltás az új szöveg beszúrásra a meglévő szöveg felülírása elött"
+msgstr "Váltás az új szöveg beszúrásra a meglévő szöveg felülírása előtt"
 
 msgid "Toggle selection of the current tag"
 msgstr ""
 
 msgid "Toggle selections"
+msgstr ""
+
+msgid "Toggle series grouping for this folder"
 msgstr ""
 
 #, fuzzy
@@ -22547,6 +23901,18 @@ msgstr "Tone mód"
 
 msgid "Tonga"
 msgstr "Tonga"
+
+msgid "Too many candidates. Scan a smaller movie folder."
+msgstr ""
+
+msgid "Too many entries. Scan a smaller movie folder."
+msgstr ""
+
+msgid "Too many movies. Scan a smaller movie folder."
+msgstr ""
+
+msgid "Too many pending movie database changes. Reconnect the database first."
+msgstr ""
 
 msgid "Top"
 msgstr "teteje"
@@ -22591,6 +23957,9 @@ msgstr "turizmus/utazás"
 msgid "Track"
 msgstr "Sáv"
 
+msgid "Track language"
+msgstr ""
+
 msgid "Traditional"
 msgstr ""
 
@@ -22604,6 +23973,9 @@ msgid "Transcode"
 msgstr "Transcode"
 
 msgid "Transcoding"
+msgstr ""
+
+msgid "Transfer characteristics"
 msgstr ""
 
 msgid "Translate Subs On This Service"
@@ -22697,9 +24069,6 @@ msgstr "Felhasználói transzponderek keresése a kábeles hálózaton.. Kérem,
 
 msgid "Try to find used transponders in terrestrial network.. please wait..."
 msgstr "Próbálja megtalálni a használt Transzpondereket a földfelszíni hálózatban. Kérem, várjon..."
-
-msgid "Try to prevent reboots for software errors and maintain of the availability for the receiver."
-msgstr "Próbálja meg megakadályozni a szoftverhibák miatti újraindítást a vevőegység rendelkezésre állása miatt."
 
 msgid "Try to send repeated commands if not all commands were executed (e.g. TV wake up, but not switched to correct input)."
 msgstr ""
@@ -22931,7 +24300,7 @@ msgstr "Fel/Le billentyű mód"
 msgid "UP/DOWN buttons also for 'all up/down'"
 msgstr "Fel/Le gombok is hasonlóan az 'összes Fel/Le' használatához?"
 
-msgid "UP80  (keymap.u80)"
+msgid "UP80 (keymap.u80)"
 msgstr "UP80  (keymap.u80)"
 
 msgid "URL"
@@ -22997,9 +24366,20 @@ msgid "Ukrainian"
 msgstr "Ukrán"
 
 #, python-format
+msgid "Unable to access '%s'."
+msgstr ""
+
+msgid "Unable to access the script directory."
+msgstr ""
+
+#, python-format
 msgid ""
 "Unable to change swap state for '%s'.\n"
 "%s"
+msgstr ""
+
+#, python-format
+msgid "Unable to change the picon storage location: %s"
 msgstr ""
 
 #, python-format
@@ -23023,8 +24403,15 @@ msgstr ""
 msgid "Unable to load package information!"
 msgstr ""
 
+msgid "Unable to move the movie without overwriting existing files."
+msgstr ""
+
 #, python-format
 msgid "Unable to open tuner (%d)"
+msgstr ""
+
+#, python-format
+msgid "Unable to prepare picon storage: %s"
 msgstr ""
 
 msgid "Unable to prepare the bouquet update. The scan will continue without updating bouquets."
@@ -23078,13 +24465,17 @@ msgstr ""
 msgid "Unable to validate the Unicable position for LNB %d: %s!"
 msgstr ""
 
-msgid "Unable to write the time shift event information."
+msgid "Unassigned / pending recordings"
 msgstr ""
 
 msgid "Unattended upgrade without GUI"
 msgstr "Felügyelet nélküli frissítés GUI nélkül"
 
 msgid "Unavailable"
+msgstr ""
+
+#, python-format
+msgid "Unavailable: %s"
 msgstr ""
 
 msgid "Undefined"
@@ -23187,8 +24578,18 @@ msgstr ""
 msgid "Unless set to 'disabled' you get a preview of channels inside the EPG list."
 msgstr "Ha nincs beállítva a 'letiltva', akkor az EPG listán belül a csatornák előnézetét kapja."
 
+msgid "Unlimited"
+msgstr ""
+
+#, python-format
+msgid "Unlock the folder '%s'?"
+msgstr ""
+
 msgid "Unmark As Dedicated 3D Service"
 msgstr "A csatorna megjelölés 'dedikált 3D csatorna' eltávolítása"
+
+msgid "Unmark movie"
+msgstr ""
 
 msgid "Unmount"
 msgstr "Leválasztás"
@@ -23221,6 +24622,9 @@ msgstr "kikapcsolásig/újra indításig"
 msgid "Unused %s"
 msgstr ""
 
+msgid "Unwatched"
+msgstr ""
+
 msgid "Unzipping Image"
 msgstr "Lemezkép kibontása"
 
@@ -23228,6 +24632,9 @@ msgid "Up"
 msgstr "Fel"
 
 msgid "Up / Active"
+msgstr ""
+
+msgid "Up to 256 folders can be hidden."
 msgstr ""
 
 msgid "Up to 50 Mbps"
@@ -23256,6 +24663,15 @@ msgstr "A frissítés sikertelen!"
 
 msgid "Update finished!"
 msgstr "Frissítés befejezve!"
+
+msgid "Update folder statistics"
+msgstr ""
+
+msgid "Update latest recordings"
+msgstr ""
+
+msgid "Update movie folder snapshot"
+msgstr ""
 
 msgid "Update outdated bouquet entries"
 msgstr ""
@@ -23287,6 +24703,12 @@ msgstr "Elérhető frissítések:"
 
 msgid "Updating"
 msgstr "Frissítés"
+
+msgid "Updating library index..."
+msgstr ""
+
+msgid "Updating movie folder snapshot in Tasks"
+msgstr ""
 
 msgid "Updating package list."
 msgstr ""
@@ -23442,7 +24864,7 @@ msgstr ""
 msgid "Use a DNS cache to locally store recent DNS lookups to improve performance, reduce latency and outgoing traffic."
 msgstr ""
 
-msgid "Use alternate GitHub DNS"
+msgid "Use an absolute filename ending in .m3u or .m3u8."
 msgstr ""
 
 msgid "Use an alternative smaller screen."
@@ -23468,6 +24890,9 @@ msgstr "a legjobb / a HDMI által vezérelt"
 
 msgid "Use circular LNB"
 msgstr "Körpoláros fej használata"
+
+msgid "Use configured defaults"
+msgstr ""
 
 msgid "Use defaults"
 msgstr ""
@@ -23508,8 +24933,14 @@ msgstr "Melyik Keymapot választja *"
 msgid "Use legacy navigation"
 msgstr ""
 
+msgid "Use normal end-of-movie action"
+msgstr ""
+
 msgid "Use official channel numbering"
 msgstr "Hivatalos csatornaszámozás használata"
+
+msgid "Use one connection for IPTV playback and recording"
+msgstr ""
 
 msgid "Use only DNSSEC servers"
 msgstr ""
@@ -23531,6 +24962,12 @@ msgstr "Beállítások mentése egyedileg mappánként"
 
 msgid "Use power measurement"
 msgstr "Teljesítmény-felvétel mérése"
+
+msgid "Use relative dates or the configured system date format, with or without the time."
+msgstr ""
+
+msgid "Use selected sorting"
+msgstr ""
 
 msgid "Use skin default"
 msgstr ""
@@ -23589,8 +25026,23 @@ msgstr ""
 msgid "Use the current selection and exit"
 msgstr ""
 
+msgid "Use the database title when available, the original recording title, or the filename. Title cleanup applies after this choice. Grouped series keep their series title."
+msgstr ""
+
+msgid "Use the existing default playback location. Press OK to select a folder."
+msgstr ""
+
 msgid "Use the extended List"
 msgstr "Használja a kiterjesztett listát"
+
+msgid "Use the normal end action, ask, or switch to the recording channel when playback catches up with a local recording that is still running."
+msgstr ""
+
+msgid "Use the selected sort order, keep folders first, or sort folders together with movie files."
+msgstr ""
+
+msgid "Use the title before this separator as the virtual folder name. An empty separator groups identical titles."
+msgstr ""
 
 msgid "Use the wizard to set up basic features"
 msgstr "Használja a varázslót az alapbeállításokhoz"
@@ -23629,7 +25081,7 @@ msgstr "Felhasználva:"
 msgid "Used: %s"
 msgstr ""
 
-msgid "User  (keymap.usr)"
+msgid "User (keymap.usr)"
 msgstr "User  (keymap.usr)"
 
 msgid "User - Bouquets"
@@ -23696,10 +25148,6 @@ msgstr "Üzbegisztán"
 
 msgid "VCR Scart Settings"
 msgstr "VCR scart"
-
-#, fuzzy
-msgid "VMC"
-msgstr "MAC"
 
 msgid "VMGM (intro trailer)"
 msgstr "VMGM (Intro trailer)"
@@ -23860,6 +25308,7 @@ msgstr "Videó vágás"
 msgid "Video clipping setup"
 msgstr "Videó vágás beállítása"
 
+#. TRANSLATORS: Width x height, "i" or "p" for interlaced or progressive and the frame rate.
 #, python-format
 msgid "Video content: %ix%i%s %iHz"
 msgstr "Videótartalom: %ix%i%s %iHz"
@@ -23948,6 +25397,9 @@ msgstr ""
 msgid "View as list"
 msgstr ""
 
+msgid "View for this movie list only"
+msgstr ""
+
 msgid "View mode"
 msgstr "Megjelenítési mód"
 
@@ -23998,6 +25450,15 @@ msgstr ""
 msgid "Virtual Keyboard Text:"
 msgstr "Virtuális Billentyűzet szöveg:"
 
+msgid "Virtual collections"
+msgstr ""
+
+msgid "Virtual folder — movie files stay in their original locations."
+msgstr ""
+
+msgid "Virtual folders before movies"
+msgstr ""
+
 msgid "Visual impaired commentary"
 msgstr ""
 
@@ -24046,6 +25507,9 @@ msgstr "Hangerő fel"
 msgid "Volume/Mute display timer"
 msgstr ""
 
+msgid "Votes"
+msgstr ""
+
 msgid "Vu+ MultiBoot"
 msgstr ""
 
@@ -24076,6 +25540,9 @@ msgstr "WSS 4:3-on"
 msgid "Wait for timesync at startup"
 msgstr "Időszinkronizálásra várás az indításkor"
 
+msgid "Wait this long after moving the selection before starting a preview."
+msgstr ""
+
 msgid "Waiting"
 msgstr "Várakozás"
 
@@ -24084,6 +25551,9 @@ msgstr ""
 
 msgid "Waiting for partition"
 msgstr "Várakozás a partícióra"
+
+msgid "Waiting for recording to stop..."
+msgstr ""
 
 msgid "Wake from Shutdown allowed"
 msgstr ""
@@ -24159,8 +25629,14 @@ msgstr "Figyelem, nincs fej! Gyári alapbeállítások használata."
 msgid "Watch movies..."
 msgstr "Felvett filmek lejátszása..."
 
+msgid "Watched"
+msgstr ""
+
+msgid "Watched from (%)"
+msgstr ""
+
 msgid "Water sport"
-msgstr "vizi sport"
+msgstr "vízi sport"
 
 msgid "Watersports"
 msgstr ""
@@ -24288,13 +25764,28 @@ msgstr ""
 msgid "When 'Enabled', the timer view will show the free space on the target device. This will wake the device from sleep mode."
 msgstr ""
 
+msgid "When disabled, skip recordings already indexed by E2MDB with the same title and descriptions. If the database is unavailable or the match is uncertain, record normally."
+msgstr ""
+
 msgid "When enabled, AIT data will be included in http streams. This allows a client receiver to use HbbTV."
 msgstr "A HTTP jelfolyamba kerüljön bele a DVB-ből származó AID adatcsomag is. Ezáltal a fogadó készülék képes lesz HbbTV-t is kezelni."
 
 msgid "When enabled, EIT data will be included in http streams. This allows a client receiver to show EPG."
 msgstr "A HTTP jelfolyamba kerüljön bele a DVB-ből származó EIT adatcsomag is. Ezáltal a fogadó készülék képes lesz EPG-t is megjeleníteni."
 
+msgid "When enabled, GStreamer debug log files will be created. GStreamer log files contain detailed information documenting most of the GStreamer actions and functions. These logs can assist the developers to find and fix issues in GStreamer."
+msgstr "Lehetővé teszi a GStreamer hibakeresési naplójának engedélyezését. Nagyon részletes információt tartalmaz mindarról, ami a GStreamer rendszerben történik."
+
+msgid "When enabled, GStreamer pipeline graph files will be created for software decoded media files. These are '.dot' files that describe the topology of the media playback pipeline, along with the capabilities negotiated in each link."
+msgstr "Lehetővé teszi a GStreamer folyamatgrafikonok engedélyezését. Ezek .dot fájlok, amelyek leírják a folyamat topológiáját, valamint az egyes hivatkozásokban egyeztetett korlátokat."
+
+msgid "When enabled, MultiBoot information detected during system boot will be added to the debug log file."
+msgstr ""
+
 msgid "When enabled, SDT and BAT data will be included in http streams."
+msgstr ""
+
+msgid "When enabled, SEC/DiSEqC debug data will be added to the debug log file."
 msgstr ""
 
 msgid "When enabled, a new buffer is started for each event. When disabled, a continuous buffer is kept across different events. File systems such as FAT32 still require physical file parts, which are played as one buffer. Cleanup does not limit the size of an active buffer."
@@ -24319,6 +25810,12 @@ msgid "When enabled, a recording is allowed to interrupt live TV, when there are
 msgstr "Egy felvétel megszakíthatja a TV-nézést, ha nem áll rendelkezésre másik szabad tuner a felvételhez."
 
 msgid "When enabled, a warning will be displayed if a command will stop time shift. An option to stop or to continue the time shift will be displayed."
+msgstr ""
+
+msgid "When enabled, action map data will be added to the debug log file."
+msgstr ""
+
+msgid "When enabled, allow Samba logins from old devices or Windows systems that still use NTLMv1. Not recommended: NTLMv1 is insecure and can expose your receiver and network to attackers. Only enable this as a last resort if login fails with the correct password."
 msgstr ""
 
 msgid "When enabled, allow Samba network access without a password."
@@ -24354,6 +25851,12 @@ msgstr "Ha engedélyezi, HTTP streamek (adatfolyamok) megtekintéséhez azonosí
 msgid "When enabled, automatically save completed time shift buffers as recordings. This applies to newly started buffers. With event splitting disabled, saving starts when the buffer is stopped. Saved recordings are not removed by the time shift cleanup."
 msgstr ""
 
+msgid "When enabled, available keyboard key map file details will be added to the debug log file."
+msgstr ""
+
+msgid "When enabled, bouquet database information will be added to the debug log file."
+msgstr ""
+
 msgid "When enabled, bypass HDMI EDID checking."
 msgstr ""
 
@@ -24366,8 +25869,14 @@ msgstr "Egy 4:3-as kép méretarányú tartalom szét lesz nyújtva a képernyő
 msgid "When enabled, continue to the next bouquet when the last channel of the current bouquet is reached while changing channels."
 msgstr "Ha engedélyezi, akkor a csatornaváltás közben, ha a csatornacsomag utolsó csatornájához értünk, ugorjon-e a következő csatornacsomagra, vagy sem."
 
+msgid "When enabled, core dump files will be created. Core dumps are helpful for developers in case of a FATAL SIGNAL crash in the C++ code. Core dump files can be large so adjust the log space quota and select an appropriate log file location."
+msgstr ""
+
 msgid "When enabled, deleted recordings are moved to the trashcan, instead of being deleted immediately."
 msgstr "A törölt fájlok kukába kerüljenek, azonnali megsemmisítés helyett."
+
+msgid "When enabled, detailed DAB+ receiver, packet, MOT and SPI information will be added to the debug log file."
+msgstr ""
 
 msgid "When enabled, do not automatically switch to live TV when playback reaches the end of the time shift buffer. Enable this only for plugins that require continued time shift playback, such as alternative audio plugins."
 msgstr ""
@@ -24375,11 +25884,32 @@ msgstr ""
 msgid "When enabled, external subtitles will be always turned on for playback movie."
 msgstr "A külön fájlban lévő feliratok automatikusan jelenjenek meg film lejátszás esetén."
 
+msgid "When enabled, extra DVB details will be added to the debug log file."
+msgstr ""
+
+msgid "When enabled, extra DVB scan data will be added to the debug log file."
+msgstr ""
+
+msgid "When enabled, extra DVB time sync data will be added to the debug log file."
+msgstr ""
+
+msgid "When enabled, extra EPG data will be added to the debug log file."
+msgstr ""
+
+msgid "When enabled, extra information will be added to the log file to try and explain the reason why the spinner is being displayed."
+msgstr "Állítsa 'yes'-re a foglaltság (spinner) fő okainak hibakeresésére."
+
+msgid "When enabled, extra teletext details will be added to the debug log file."
+msgstr ""
+
 msgid "When enabled, graphical DVB subtitles are preferred over teletext subtitles, when both types are available."
 msgstr "Ha egy csatornán egyszerre elérhető DVB-felirat és Teletext felirat is, mindig a DVB feliratot válassza."
 
 msgid "When enabled, graphical DVB subtitles will be displayed at their original position."
 msgstr "A DVB felirat eredeti helyen történő megjelenítése."
+
+msgid "When enabled, international language and country information detected during system boot will be added to the debug log file."
+msgstr ""
 
 msgid "When enabled, it is possible to leave the movie player with exit."
 msgstr "Lehessen kilépni a lejátszóból az EXIT gomb megnyomásával."
@@ -24387,11 +25917,17 @@ msgstr "Lehessen kilépni a lejátszóból az EXIT gomb megnyomásával."
 msgid "When enabled, keep the Wi-Fi adapter in low-power scan mode during Standby to allow the receiver to be powered on by a remote network signal (Magic Packet)."
 msgstr ""
 
+msgid "When enabled, log files will be created. Log files contain detailed information documenting most of the system actions and functions. These logs can assist the developers to find and fix issues in the system."
+msgstr "Engedélyezheti a hibakeresési naplót. A naplók nagyon részletes információt tartalmaznak a rendszer mindennemű működéséről."
+
 msgid "When enabled, map root to nobody (more secure). When disabled, full root access is available."
 msgstr ""
 
 msgid "When enabled, measure power consumption to detect when the rotor stops turning (when supported by the tuner)."
 msgstr "Ezzel a funkcióval a motor forgását az áramfelvétel mérésével lehet ellenőrizni (amennyiben a tuner támogatja)."
+
+msgid "When enabled, network information will be added to the debug log file."
+msgstr ""
 
 msgid "When enabled, network trashcans are probed for cleaning."
 msgstr "Ha engedélyezve van, akkor a hálózati kuka is ürítésre kerül."
@@ -24402,13 +25938,28 @@ msgstr "Ha engedélyezve van, a számjelölők rejtve maradnak."
 msgid "When enabled, obtain the IP address, subnet mask, gateway, and DNS settings automatically via DHCP."
 msgstr ""
 
+msgid "When enabled, opkg package manager output data will be added to the debug log file."
+msgstr ""
+
+msgid "When enabled, playback and recording of the same IPTV stream (service type 1) share one connection to the provider. Use this when your provider allows only one connection at a time."
+msgstr ""
+
 msgid "When enabled, pressing '0' will zap you to the selected panic channel and delete your zap-history."
 msgstr ""
 
 msgid "When enabled, reformat subtitles to match the width of the screen."
 msgstr "Ha engedélyezi, a feliratok újra lesznek tördelve, hogy illeszkedjenek a képernyő széléhez."
 
+msgid "When enabled, remote control definition and mapping data will be added to the debug log file."
+msgstr ""
+
+msgid "When enabled, screen names and resolution data will be added to the debug log file."
+msgstr ""
+
 msgid "When enabled, seconds will be shown in time displays. The seconds display will be based on your selection but will be influenced by code and space requirements and the skin."
+msgstr ""
+
+msgid "When enabled, seek/time shift debugging data will be added to the debug log file."
 msgstr ""
 
 msgid "When enabled, services without EPG data will be hidden."
@@ -24420,10 +25971,16 @@ msgstr "Ha engedélyezi, a csatornaszámok meg fognak jelenni a csatornalistába
 msgid "When enabled, show status or error messages."
 msgstr "Ha engedélyezi, akkor állapot és hiba üzenetek jelenhetnek meg."
 
+msgid "When enabled, show the Log Manager option in the Extensions screen."
+msgstr "Engedélyezi a Log Manager megjelenítését/elrejtését a bővítmények között (kék gomb)."
+
 msgid "When enabled, specify custom DNS settings for this adapter instead of using the global DNS settings."
 msgstr ""
 
 msgid "When enabled, stops time shift from being used if a recording is in progress. This is advisable for USB sticks or other slow media."
+msgstr ""
+
+msgid "When enabled, storage device information detected during system boot and hot plug events will be added to the debug log file."
 msgstr ""
 
 msgid "When enabled, subtitles for the hearing impaired can be used."
@@ -24440,6 +25997,9 @@ msgstr "Ha engedélyezi, akkor a teletext oldalak gyorsítótárba kerülnek a g
 
 msgid "When enabled, teletext subtitles will be displayed at their original position."
 msgstr "A teletext feliratok megjelenítése az eredeti helyükön."
+
+msgid "When enabled, text encoding information will be added to the debug log file."
+msgstr ""
 
 msgid "When enabled, the PiP can be closed by pressing the EXIT button."
 msgstr "Kép-a-Képben bezárása a távirányító EXIT gomb megnyomásakor."
@@ -24498,6 +26058,15 @@ msgstr "Ha engedélyezi, ez a beállítás felülírja az 'Előnyben részesíte
 msgid "When enabled, time shift starts automatically in background after the selected time."
 msgstr ""
 
+msgid "When enabled, timer debugging data will be added to the debug log file."
+msgstr ""
+
+msgid "When enabled, try to prevent restarts for recoverable software errors so as to maintain the availability of the receiver."
+msgstr "Próbálja meg megakadályozni a szoftverhibák miatti újraindítást a vevőegység rendelkezésre állása miatt."
+
+msgid "When enabled, turn on the software descrambling of CSA-ALT services. Takes effect with the next channel switch."
+msgstr ""
+
 msgid "When enabled, unused time shift buffers are deleted when changing services. When disabled, the buffers are managed as normal. Keeping temporary buffers does not create permanent recordings. Saved recordings are not affected."
 msgstr ""
 
@@ -24506,6 +26075,9 @@ msgstr "Ha engedélyezi, testreszabhatja az OpenWebIf beállításait a tartalé
 
 msgid "When enabled, your receiver will detect activity on the VCR SCART input."
 msgstr "A készülék figyelje, hogy történik-e valami a VCR Scart bemenetén."
+
+msgid "When movie information is displayed"
+msgstr ""
 
 msgid "When nonzero, a recording will start the nominated period before the starting time indicated in the EPG."
 msgstr "Ennyivel korábban kezdje a felvételt, mint amit az EPG műsorújság kezdési időnek jelez ki."
@@ -24528,6 +26100,12 @@ msgstr "Ha beállítja, a PIG vissza fog állni, miután a film meg lesz állít
 msgid "When set to 'Yes' a specific Softcam can be assigned to each encrypted service."
 msgstr ""
 
+msgid "When starting a movie, keep its previous playback position as a chapter marker. Existing chapter markers remain available."
+msgstr ""
+
+msgid "When starting from the beginning, skip the recording lead-in using an early chapter marker. Resume positions and cut boundaries are respected."
+msgstr ""
+
 msgid "When the content has an aspect ratio of 16:9, choose whether to scale/stretch the picture."
 msgstr "Egy 16:9-es kép méretarányú tartalom nagyítva vagy széthúzva legyen."
 
@@ -24545,6 +26123,9 @@ msgstr ""
 
 msgid "When the red box is correctly visible press the GREEN button to save the settings and exit."
 msgstr ""
+
+msgid "When the sum of the log file sizes exceeds the selected quota the oldest log files will be deleted until the quota limit is restored."
+msgstr "Ha a naplók a beállított maximális hely értékét túllépik, akkor a legidősebb napló törlődik."
 
 msgid "When tuned to a service, the system normally scans the transponder for changes and saves them. Enable only if you know what you're doing."
 msgstr "Ha letiltja a csatornakeresést a háttérben, akkor a keresés során megtalált csatorna nem lesz elmentve."
@@ -24905,7 +26486,7 @@ msgid "Your Receiver has a Software problem detected. Since the last reboot it h
 msgstr "A vevőberendezés szoftverproblémát észlelt. Az utolsó újraindítás óta %d alkalommal történt.\n"
 
 msgid "Your collection exceeds the size of a single layer medium, you will need a blank dual layer DVD!"
-msgstr "A gyüjteményének mérete meghaladja egy sima rétegű DVD kapacitását, egy dupla-rétegű üres DVD lemezre lesz szüksége!"
+msgstr "A gyűjteményének mérete meghaladja egy sima rétegű DVD kapacitását, egy dupla-rétegű üres DVD lemezre lesz szüksége!"
 
 #, python-format
 msgid ""
@@ -24918,7 +26499,7 @@ msgstr ""
 msgid "Your current collection will get lost!"
 msgstr "Az aktuális kapcsolata meg fog szűnni!"
 
-msgid "Your email address is used to login to IceTV services."
+msgid "Your email address is used to log in to IceTV services."
 msgstr "Az e-mail címed van használva az IceTV szolgáltatásokba való bejelentkezéshez."
 
 msgid "Your existing IceTV password."
@@ -25178,9 +26759,6 @@ msgstr "hangsáv írása (%s)"
 msgid "by date"
 msgstr "dátum szerint"
 
-msgid "by hmmmdada"
-msgstr ""
-
 msgid "caid:"
 msgstr "caid:"
 
@@ -25229,6 +26807,7 @@ msgstr "kikapcsolva"
 msgid "eMMC"
 msgstr "eMMC"
 
+#. TRANSLATORS: %s is the slot number, the second %s the optional device name.
 #, python-format
 msgid "eMMC slot %s%s"
 msgstr ""
@@ -25332,9 +26911,6 @@ msgstr "magasság"
 msgid "help..."
 msgstr "súgó..."
 
-msgid "hops:"
-msgstr "hops:"
-
 msgid "inactive"
 msgstr ""
 
@@ -25371,9 +26947,6 @@ msgstr "előreugrás a következő címhez"
 
 msgid "jump to chapter by number"
 msgstr "ugrás fejezethez szám alapján"
-
-msgid "left"
-msgstr "bal"
 
 msgid "left column"
 msgstr ""
@@ -25466,7 +27039,7 @@ msgid "pid:"
 msgstr "pid:"
 
 msgid "please wait, loading picture..."
-msgstr "kérem vérjon, kép betöltése..."
+msgstr "kérem várjon, kép betöltése..."
 
 msgid "plugin"
 msgstr ""
@@ -25499,7 +27072,7 @@ msgid "remove before this position"
 msgstr "e pont előtt mindent eltávolítson"
 
 msgid "remove this mark"
-msgstr "e jelzö eltávolítása"
+msgstr "e jelző eltávolítása"
 
 msgid "restoring satellites.xml not possible!"
 msgstr "újra rendezése a satelites.xml fájlnak nem lehetséges!"
@@ -25509,9 +27082,6 @@ msgstr "dátum szerint csökkenő"
 
 msgid "rewind to the previous chapter"
 msgstr "visszatekerés az előző chapterhez"
-
-msgid "right"
-msgstr "jobb"
 
 msgid "right column"
 msgstr ""
@@ -25583,9 +27153,6 @@ msgstr "vágás belépő pontja"
 
 msgid "step size"
 msgstr "lépték mérték"
-
-msgid "stereo"
-msgstr "sztereó"
 
 msgid "successful"
 msgstr "sikeres"
@@ -25725,6 +27292,63 @@ msgstr "igen (állapotok megtartása)"
 
 msgid "®"
 msgstr "®"
+
+#~ msgid "Crash at skin error for debug reasons"
+#~ msgstr "A kinézet hibája is a naplóba kerüljön?"
+
+#~ msgid "Select 'No' to only write a log message to the debug log file."
+#~ msgstr "a kinézet (Skin) összeomlási hibái is a naplóba kerüljenek rögzítésre "
+
+#~ msgid "Reset playback position"
+#~ msgstr "Lejátszási pozíció nullázása"
+
+#~ msgid "Back"
+#~ msgstr "Vissza"
+
+#~ msgid "Select movie"
+#~ msgstr "Felvétel kiválasztása"
+
+#, python-format
+#~ msgid "%d minutes"
+#~ msgstr "%d perc"
+
+#, python-format
+#~ msgid "%d sec"
+#~ msgstr "%d másodperc"
+
+#~ msgid "15 minutes"
+#~ msgstr "15 perc"
+
+#~ msgid "5 minutes"
+#~ msgstr "5 perc"
+
+#~ msgid "Go down the list"
+#~ msgstr "A listán lefelé"
+
+#~ msgid "Go up the list"
+#~ msgstr "A listán felfelé"
+
+#~ msgid "Network ID"
+#~ msgstr "Hálózat ID"
+
+#, fuzzy
+#~ msgid "VMC"
+#~ msgstr "MAC"
+
+#~ msgid "hops:"
+#~ msgstr "hops:"
+
+#~ msgid "left"
+#~ msgstr "bal"
+
+#~ msgid "right"
+#~ msgstr "jobb"
+
+#~ msgid "stereo"
+#~ msgstr "sztereó"
+
+#~ msgid "Can't move to trashcan!"
+#~ msgstr "Nem helyezthető a kukába"
 
 #~ msgid "%-H:%M:%S"
 #~ msgstr "%-H:%M:%S"
@@ -27108,9 +28732,6 @@ msgstr "®"
 
 #~ msgid "Are you sure you want to restart your network interfaces?"
 #~ msgstr "Biztos hogy újra akarja indítani a hálózati interfészt?"
-
-#~ msgid "Back"
-#~ msgstr "Vissza"
 
 #~ msgid "Configure interface"
 #~ msgstr "Interfész konfigurálása"
@@ -29121,9 +30742,6 @@ msgstr "®"
 #~ msgid "128 Mb"
 #~ msgstr "128 MB"
 
-#~ msgid "15 minutes"
-#~ msgstr "15 perc"
-
 #~ msgid "1536 Mb"
 #~ msgstr "1536 MB"
 
@@ -29167,9 +30785,6 @@ msgstr "®"
 
 #~ msgid "5 hours"
 #~ msgstr "5 óra"
-
-#~ msgid "5 minutes"
-#~ msgstr "5 perc"
 
 #~ msgid "512 Mb"
 #~ msgstr "512 MB"

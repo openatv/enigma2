@@ -184,6 +184,9 @@ SWIG_ALLOW_OUTPUT_SIMPLE(eDVBFrontendParametersATSC);
 
 #ifndef SWIG
 
+// Delivery system ID used by the Vu+ DVB API, absent from mainline headers.
+inline constexpr auto VUPLUS_SYS_DVBS2X = static_cast<fe_delivery_system_t>(21);
+
 class eDVBFrontend;
 
 class eDVBFrontendStatus : public iDVBFrontendStatus

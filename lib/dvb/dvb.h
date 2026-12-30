@@ -185,6 +185,8 @@ public:
 
 private:
 	std::list<active_channel> m_active_channels, m_active_simulate_channels;
+	/* stream (IPTV) channels that can be shared, see eDVBChannel::setStreamUrl. we don't hold a reference here. */
+	std::list<eDVBChannel*> m_stream_channels;
 
 	ePtr<iDVBChannelList> m_list;
 	ePtr<iDVBSatelliteEquipmentControl> m_sec;
@@ -233,6 +235,8 @@ public:
 	bool frontendPreferenceAllowsChannelUse(const eDVBChannelID &channelid, eUsePtr<iDVBChannel> channel, bool simulate);
 	RESULT allocateChannel(const eDVBChannelID &channelid, eUsePtr<iDVBChannel> &channel, bool simulate=false);
 	RESULT allocatePVRChannel(const eDVBChannelID &channelid, eUsePtr<iDVBPVRChannel> &channel);
+	/* a running stream channel for this url, so a second user can share its connection */
+	eDVBChannel* findStreamChannel(const std::string& url);
 	static RESULT getInstance(ePtr<eDVBResourceManager> &);
 
 			/* allocates a frontend able to tune to frontend paramters 'feperm'.
@@ -324,6 +328,18 @@ public:
 
 	int getUseCount() { return m_use_count; }
 
+	/* a stream channel can be shared by several service handlers, e.g. playback and a recording of the same stream */
+	void setStreamUrl(const std::string& url);
+	void addStreamUser() { ++m_stream_users; }
+	int releaseStreamUser() { return --m_stream_users; }
+	int getStreamUsers() { return m_stream_users; }
+	const std::string& getStreamUrl() { return m_stream_url; }
+	/* some drivers deliver the PAT only once per demux, so further users get its programs (service ID, PMT PID) from here */
+	typedef std::vector<std::pair<int, int>> streamPrograms;
+	void setStreamPrograms(const streamPrograms& programs);
+	const streamPrograms& getStreamPrograms() { return m_stream_programs; }
+	RESULT connectStreamPrograms(const sigc::slot<void()>& programsKnown, ePtr<eConnection>& connection);
+
 	RESULT requestTsidOnid();
 	int reserveDemux();
 	int getDvrId();
@@ -354,6 +370,10 @@ private:
 #ifdef GTX_DVB_AV
 	bool m_ci_pvr = false;
 #endif
+	std::string m_stream_url;
+	int m_stream_users;
+	streamPrograms m_stream_programs;
+	sigc::signal<void()> m_streamProgramsKnown;
 	eSingleLock m_tstools_lock;
 	eDVBTSTools m_tstools;
 
