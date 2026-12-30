@@ -183,6 +183,8 @@ private:
 	int m_fcc_vtype;
 	int m_fcc_pcrpid;
 	void finishShowSinglePic(); // called by timer
+	ePtr<eTimer> m_repeatVideoEventsTimer;
+	void sendVideoEvents(); // called by timer
 public:
 #ifdef DREAMNEXTGEN
 	enum { aMPEG, aAC3, aDTS, aAAC, aAACHE, aLPCM, aDTSHD, aDDP,UNKNOWN = -1, MPEG2=0, MPEG4_H264, VC1 = 3, MPEG4_Part2, VC1_SM, MPEG1, H265_HEVC, AVS = 16, AVS2 = 40 };
@@ -258,6 +260,7 @@ public:
 	};
 
 	void freeDecoder() override;
+	void repeatVideoEvents() override;
 
 	RESULT prepareFCC(int fe_id, int vpid, int vtype, int pcrpid);
 	RESULT fccStart();

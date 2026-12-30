@@ -216,6 +216,10 @@ private:
 	void warmChannelTimeout();
 	void releaseWarmChannel();
 	void dropWarmChannel();
+	/* video of the warm channel, started by startWarmDecoder() */
+	ePtr<iDVBDemux> m_warm_demux;
+	ePtr<iTSMPEGDecoder> m_warm_decoder;
+	void releaseWarmDecoder();
 #ifndef SWIG
 public:
 #endif
@@ -245,6 +249,9 @@ public:
 	RESULT allocateChannel(const eDVBChannelID &channelid, eUsePtr<iDVBChannel> &channel, bool simulate=false);
 	/* tune this frontend before the tuners are configured and the main loop runs, the next allocateChannel takes the channel over */
 	bool warmTune(const std::string &device, const eDVBChannelID &channelid, const std::string &secConfig);
+	/* returns false as long as the frontend has no lock */
+	bool startWarmDecoder(int vpid, int vtype, int pcrpid);
+	bool takeWarmDecoder(iDVBDemux *demux, ePtr<iTSMPEGDecoder> &decoder);
 	RESULT allocatePVRChannel(const eDVBChannelID &channelid, eUsePtr<iDVBPVRChannel> &channel);
 	/* a running stream channel for this url, so a second user can share its connection */
 	eDVBChannel* findStreamChannel(const std::string& url);

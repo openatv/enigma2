@@ -4325,6 +4325,7 @@ void eDVBServicePlay::updateDecoder(bool sendSeekableStateChanged)
 {
 	int vpid = -1, vpidtype = -1, pcrpid = -1, tpid = -1, achannel = -1, ac3_delay=-1, pcm_delay=-1;
 	bool mustPlay = false;
+	bool warmDecoder = false;
 
 	eDVBServicePMTHandler &h = m_timeshift_active ? m_service_handler_timeshift : m_service_handler;
 
@@ -4379,7 +4380,11 @@ void eDVBServicePlay::updateDecoder(bool sendSeekableStateChanged)
 		h.getDecodeDemux(m_decode_demux);
 		if (m_decode_demux)
 		{
-			m_decode_demux->getMPEGDecoder(m_decoder, m_decoder_index);
+			ePtr<eDVBResourceManager> manager;
+			warmDecoder = m_is_primary && !m_decoder_index && !m_is_pvr && !m_is_stream && !m_timeshift_active
+				&& !eDVBResourceManager::getInstance(manager) && manager->takeWarmDecoder(m_decode_demux, m_decoder);
+			if (!warmDecoder)
+				m_decode_demux->getMPEGDecoder(m_decoder, m_decoder_index);
 			if (m_decoder)
 				m_decoder->connectVideoEvent(sigc::mem_fun(*this, &eDVBServicePlay::video_event), m_video_event_connection);
 		}
@@ -4460,6 +4465,8 @@ void eDVBServicePlay::updateDecoder(bool sendSeekableStateChanged)
 			m_decoder->play();
 		else
 			m_decoder->set();
+		if (warmDecoder)
+			m_decoder->repeatVideoEvents();
 
 		if (!m_noaudio)
 			m_decoder->setAudioChannel(achannel);

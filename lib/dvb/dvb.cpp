@@ -1533,7 +1533,14 @@ RESULT eDVBResourceManager::allocateChannel(const eDVBChannelID &channelid, eUse
 			eDebug("[eDVBResourceManager] warm channel taken over");
 			warm_channel = m_warm_channel;
 			static_cast<eDVBFrontend*>(&*fe)->resumeWarmTune();
-			releaseWarmChannel();
+			m_releaseWarmChannelTimer->stop();
+			m_warm_channel = 0;
+			if (m_warm_decoder)
+			{
+				// Not everybody who takes the channel shows it.
+				m_warm_release_deferred = false;
+				m_releaseWarmChannelTimer->start(3000, true);
+			}
 		}
 		else
 		{
@@ -1743,6 +1750,11 @@ void eDVBResourceManager::warmChannelTimeout()
 		m_releaseWarmChannelTimer->start(3000, true);
 		return;
 	}
+	if (!m_warm_channel)
+	{
+		releaseWarmDecoder();
+		return;
+	}
 	eDebug("[eDVBResourceManager] release warm channel, nobody needs it");
 	dropWarmChannel();
 }
@@ -1750,7 +1762,52 @@ void eDVBResourceManager::warmChannelTimeout()
 void eDVBResourceManager::releaseWarmChannel()
 {
 	m_releaseWarmChannelTimer->stop();
+	releaseWarmDecoder();
 	m_warm_channel = 0;
+}
+
+void eDVBResourceManager::releaseWarmDecoder()
+{
+	if (m_warm_decoder)
+		eDebug("[eDVBResourceManager] stop warm video");
+	m_warm_decoder = 0;
+	m_warm_demux = 0;
+}
+
+bool eDVBResourceManager::startWarmDecoder(int vpid, int vtype, int pcrpid)
+{
+	ePtr<iDVBFrontend> fe;
+	if (!m_warm_channel || m_warm_decoder || m_warm_channel->getFrontend(fe) || !fe)
+		return true;
+	if (!static_cast<eDVBFrontend*>(&*fe)->isWarmTuneLocked())
+		return false;
+	if (m_warm_channel->getDemux(m_warm_demux, iDVBChannel::capDecode) || !m_warm_demux || m_warm_demux->getMPEGDecoder(m_warm_decoder, 0) || !m_warm_decoder)
+	{
+		releaseWarmDecoder();
+		return true;
+	}
+	eDebug("[eDVBResourceManager] start warm video");
+	m_warm_decoder->setVideoPID(vpid, vtype);
+	m_warm_decoder->setSyncPCR(pcrpid);
+	m_warm_decoder->play();
+	return true;
+}
+
+bool eDVBResourceManager::takeWarmDecoder(iDVBDemux *demux, ePtr<iTSMPEGDecoder> &decoder)
+{
+	if (!m_warm_decoder)
+		return false;
+	const bool usable = m_warm_demux == demux;
+	if (usable)
+	{
+		eDebug("[eDVBResourceManager] warm video taken over");
+		decoder = m_warm_decoder;
+		m_warm_decoder = 0;
+	}
+	releaseWarmDecoder();
+	if (!m_warm_channel)
+		m_releaseWarmChannelTimer->stop();
+	return usable;
 }
 
 void eDVBResourceManager::dropWarmChannel()

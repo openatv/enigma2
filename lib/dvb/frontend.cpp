@@ -2889,6 +2889,12 @@ bool eDVBFrontend::startWarmTune()
 	return possible;
 }
 
+bool eDVBFrontend::isWarmTuneLocked()
+{
+	// The event stays in the queue for resumeWarmTune().
+	return m_warmTuneTimeout && (!m_warmTuneThread.joinable() || m_warmTuneDone) && readFrontendData(iFrontendInformation_ENUMS::lockState);
+}
+
 void eDVBFrontend::stopWarmTune()
 {
 	finishWarmTuneThread();

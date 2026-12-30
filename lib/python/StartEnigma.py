@@ -937,6 +937,7 @@ enigma.eProfileWrite("InitAVSwitch")
 from Components.AVSwitch import InitAVSwitch, InitiVideomodeHotplug
 InitAVSwitch()
 InitiVideomodeHotplug()
+enigma.warmStartVideo()
 
 enigma.eProfileWrite("InitHDMIRecord")
 from Components.HdmiRecord import InitHdmiRecord

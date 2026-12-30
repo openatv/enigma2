@@ -217,6 +217,7 @@ public:
 	/* Send the commands of the last tune() without the main loop. False if this is not possible. */
 	bool startWarmTune();
 	void stopWarmTune();
+	bool isWarmTuneLocked();
 	/* The main loop runs now: read the pending lock event and start the tune timeout. */
 	void resumeWarmTune();
 	RESULT prepare_sat(const eDVBFrontendParametersSatellite &, unsigned int timeout);

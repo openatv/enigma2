@@ -2324,6 +2324,34 @@ void eTSMPEGDecoder::video_event(struct videoEvent event)
 	/* emit */ m_video_event(event);
 }
 
+void eTSMPEGDecoder::repeatVideoEvents()
+{
+	if (!m_repeatVideoEventsTimer)
+	{
+		m_repeatVideoEventsTimer = eTimer::create(eApp);
+		CONNECT(m_repeatVideoEventsTimer->timeout, eTSMPEGDecoder::sendVideoEvents);
+	}
+	m_repeatVideoEventsTimer->start(0, true);
+}
+
+void eTSMPEGDecoder::sendVideoEvents()
+{
+	struct videoEvent event = {};
+	event.width = getVideoWidth();
+	event.height = getVideoHeight();
+	if (event.width <= 0 || event.height <= 0)
+		return; // no picture yet, the normal events follow
+	event.type = videoEvent::eventSizeChanged;
+	event.aspect = getVideoAspect();
+	/* emit */ m_video_event(event);
+	event.type = videoEvent::eventFrameRateChanged;
+	event.framerate = getVideoFrameRate();
+	/* emit */ m_video_event(event);
+	event.type = videoEvent::eventProgressiveChanged;
+	event.progressive = getVideoProgressive();
+	/* emit */ m_video_event(event);
+}
+
 int eTSMPEGDecoder::getVideoWidth()
 {
 #ifdef DREAMNEXTGEN

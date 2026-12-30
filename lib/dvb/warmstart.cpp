@@ -1,5 +1,7 @@
 #include <lib/dvb/warmstart.h>
+#include <lib/dvb/db.h>
 #include <lib/dvb/dvb.h>
+#include <lib/dvb/decoder.h>
 #include <lib/dvb/fbc.h>
 #include <lib/dvb/frontend.h>
 #include <lib/base/eenv.h>
@@ -30,6 +32,11 @@ struct Profile
 
 std::map<eDVBFrontend *, Profile> prepared;
 Profile lastTuned, pendingTune;
+struct
+{
+	int vpid = -1, vtype = -1, pcrpid = -1;
+	bool ready = false; // the video mode is set
+} pendingVideo;
 eDVBFrontend *poweredFrontend = nullptr;
 bool closeDeferred = false;
 std::chrono::steady_clock::time_point poweredAt;
@@ -145,6 +152,48 @@ bool canTuneEarly(eDVBFrontend &frontend, const std::string &service)
 }
 }
 
+// Only free TV services with known PIDs, and only when the picture may be shown.
+void eDVBWarmStart::prepareVideo(const std::string &service)
+{
+	ePtr<eDVBService> entry;
+	int wakeup = 0;
+	std::ifstream("/proc/stb/fp/was_timer_wakeup") >> wakeup;
+	// Some drivers report a timer wakeup after every reboot, so check that one was planned.
+	long long shutdownTime = 0, wakeupTime = -1;
+	std::sscanf(eSimpleConfig::getString("config.misc.nextWakeup").c_str(), "%lld,%lld", &shutdownTime, &wakeupTime);
+	if ((wakeup && wakeupTime > 0) || eDVBDB::getInstance()->getService(eServiceReferenceDVB(service), entry) || !entry || entry->isCrypted()
+		|| eSimpleConfig::getBool("config.ParentalControl.servicepinactive", false) || eSimpleConfig::getBool("config.ParentalControl.configured", false)
+		|| eSimpleConfig::getBool("config.plugins.fccsetup.activate", false))
+		return;
+	const int vpid = entry->getCacheEntry(eDVBService::cVPID);
+	const int pcrpid = entry->getCacheEntry(eDVBService::cPCRPID);
+	if (vpid <= 0 || vpid >= 0x1FFF || pcrpid <= 0 || pcrpid >= 0x1FFF)
+		return;
+	const int vtype = entry->getCacheEntry(eDVBService::cVTYPE);
+	pendingVideo.vpid = vpid;
+	pendingVideo.vtype = vtype == -1 ? static_cast<int>(eDVBVideo::MPEG2) : vtype;
+	pendingVideo.pcrpid = pcrpid;
+	const int ac3Delay = entry->getCacheEntry(eDVBService::cAC3DELAY);
+	const int pcmDelay = entry->getCacheEntry(eDVBService::cPCMDELAY);
+	// Some drivers interrupt the picture when a delay is written, so the takeover must not change them.
+	eTSMPEGDecoder::setHwAC3Delay((ac3Delay == -1 ? 0 : ac3Delay) + eSimpleConfig::getInt("config.av.generalAC3delay"));
+	eTSMPEGDecoder::setHwPCMDelay((pcmDelay == -1 ? 0 : pcmDelay) + eSimpleConfig::getInt("config.av.generalPCMdelay"));
+}
+
+void eDVBWarmStart::startVideo()
+{
+	pendingVideo.ready = true;
+	process();
+}
+
+void eDVBWarmStart::process()
+{
+	ePtr<eDVBResourceManager> manager;
+	if (pendingVideo.vpid > 0 && pendingVideo.ready && !eDVBResourceManager::getInstance(manager)
+		&& manager->startWarmDecoder(pendingVideo.vpid, pendingVideo.vtype, pendingVideo.pcrpid))
+		pendingVideo.vpid = -1;
+}
+
 // The other FBC tuners need the link to their root tuner, which is set by NimManager.
 bool eDVBWarmStart::isIndependent(eDVBFrontend &frontend)
 {
@@ -164,6 +213,8 @@ void eDVBWarmStart::tune()
 	eServiceReferenceDVB(pendingTune.service).getChannelID(channel);
 	const bool tuning = !eDVBResourceManager::getInstance(manager) && manager->warmTune(pendingTune.device, channel, pendingTune.secConfig);
 	eDebug("[DVBWarmStart] %s %s for '%s'", tuning ? "tuning" : "cannot tune", pendingTune.device.c_str(), pendingTune.service.c_str());
+	if (tuning)
+		prepareVideo(pendingTune.service);
 	pendingTune = Profile();
 }
 

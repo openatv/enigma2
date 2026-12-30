@@ -877,6 +877,9 @@ public:
 
 	virtual RESULT flush() { return -1; }
 
+	/** Send the known video attributes again, for a service which got a running decoder. */
+	virtual void repeatVideoEvents() { /* default no-op */ }
+
 	/** Release demux filters by closing fds (no DMX_STOP ioctl).
 	 *  Prevents deadlock/crash on mipsel PVR-sourced demuxes. */
 	virtual void freeDecoder() { /* default no-op; mipsel decoder overrides */ }
