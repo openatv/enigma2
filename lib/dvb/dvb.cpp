@@ -1695,7 +1695,7 @@ bool eDVBResourceManager::warmTune(const std::string &device, const eDVBChannelI
 		eDVBFrontend *frontend = registered->m_frontend;
 		if (frontend->getDeviceName() != device)
 			continue;
-		if (registered->m_inuse || frontend->is_FBCTuner())
+		if (registered->m_inuse || !eDVBWarmStart::isIndependent(*frontend))
 			return false;
 
 		eDVBSatelliteEquipmentControl *sec = nullptr;
@@ -1765,18 +1765,25 @@ void eDVBResourceManager::dropWarmChannel()
 RESULT eDVBResourceManager::allocateRawChannel(eUsePtr<iDVBChannel> &channel, int slot_index)
 {
 	ePtr<eDVBAllocatedFrontend> fe;
+	int err = errNoSourceFound;
 
-	releaseWarmChannel();
-	if (m_cached_channel)
-	{
-		m_cached_channel_state_changed_conn.disconnect();
-		m_cached_channel=0;
-		m_releaseCachedChannelTimer->stop();
-	}
-
-	int err = allocateFrontendByIndex(fe, slot_index);
+	// NimManager requests other tuners while it starts, keep the warm channel if possible.
+	if (m_warm_channel)
+		err = allocateFrontendByIndex(fe, slot_index);
 	if (err)
-		return err;
+	{
+		releaseWarmChannel();
+		if (m_cached_channel)
+		{
+			m_cached_channel_state_changed_conn.disconnect();
+			m_cached_channel=0;
+			m_releaseCachedChannelTimer->stop();
+		}
+
+		err = allocateFrontendByIndex(fe, slot_index);
+		if (err)
+			return err;
+	}
 
 	channel = new eDVBChannel(this, fe);
 	return 0;

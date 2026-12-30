@@ -1,5 +1,6 @@
 #include <lib/dvb/warmstart.h>
 #include <lib/dvb/dvb.h>
+#include <lib/dvb/fbc.h>
 #include <lib/dvb/frontend.h>
 #include <lib/base/eenv.h>
 #include <lib/base/eerror.h>
@@ -107,20 +108,50 @@ bool signature(std::string &result, std::map<std::string, std::string> &settings
 	return true;
 }
 
+// Drivers can have a mode file for a tuner with only one reception type.
+bool hasModes(int slot)
+{
+	std::ifstream input(eEnv::resolve("/proc/bus/nim_sockets"));
+	const std::string header = "NIM Socket " + std::to_string(slot) + ":";
+	std::string line;
+	bool found = false;
+	while (std::getline(input, line))
+	{
+		if (line.compare(0, 11, "NIM Socket ") == 0)
+		{
+			if (found)
+				return false;
+			found = line.compare(0, header.size(), header) == 0;
+		}
+		else if (found && line.compare(0, 6, "\tMode ") == 0)
+			return true;
+	}
+	return !found;
+}
+
 // Only frontends which can be tuned without the configuration from NimManager.
 bool canTuneEarly(eDVBFrontend &frontend, const std::string &service)
 {
 	const eServiceReferenceDVB ref(service);
 	return ref.type == eServiceReference::idDVB && !ref.flags && ref.path.empty()
 		&& !frontend.getDeviceName().compare(0, 26, "/dev/dvb/adapter0/frontend")
-		&& !frontend.is_FBCTuner() && !frontend.readFrontendData(iFrontendInformation_ENUMS::isUsbTuner)
+		&& eDVBWarmStart::isIndependent(frontend) && !frontend.readFrontendData(iFrontendInformation_ENUMS::isUsbTuner)
 		&& frontend.getSlotID() == frontend.getDVBID()
 		// Tuners with a shared input: DVB-S only, setInputGroups() keeps its state.
 		&& (frontend.getCurrentType() == iDVBFrontend::feSatellite || (frontend.getSharedSatInput() < 0 && frontend.getSharedCTInput() < 0))
 		// These switch the reception type by closing the frontend and waiting for the driver.
-		&& ::access(("/proc/stb/frontend/" + std::to_string(frontend.getDVBID()) + "/mode").c_str(), F_OK)
+		&& (::access(("/proc/stb/frontend/" + std::to_string(frontend.getDVBID()) + "/mode").c_str(), F_OK) || !hasModes(frontend.getSlotID()))
 		&& !eSimpleConfig::getBool("config.usage.enable_delivery_system_workaround", false);
 }
+}
+
+// The other FBC tuners need the link to their root tuner, which is set by NimManager.
+bool eDVBWarmStart::isIndependent(eDVBFrontend &frontend)
+{
+	if (!frontend.is_FBCTuner())
+		return true;
+	const eFBCTunerManager *manager = eFBCTunerManager::getInstance();
+	return manager && !manager->IsFBCLink(frontend.getSlotID());
 }
 
 // Python has not started yet. The tuner can lock while Python is busy.

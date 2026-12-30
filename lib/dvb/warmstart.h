@@ -12,6 +12,7 @@ class eDVBWarmStart
 {
 public:
 	static void tune();
+	static bool isIndependent(eDVBFrontend &frontend);
 	static bool load(std::string &device, int &voltage);
 	static void powered(eDVBFrontend &frontend);
 	static void voltageOff(eDVBFrontend &frontend);
