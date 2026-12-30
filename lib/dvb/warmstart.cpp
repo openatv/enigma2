@@ -114,7 +114,9 @@ bool canTuneEarly(eDVBFrontend &frontend, const std::string &service)
 	return ref.type == eServiceReference::idDVB && !ref.flags && ref.path.empty()
 		&& !frontend.getDeviceName().compare(0, 26, "/dev/dvb/adapter0/frontend")
 		&& !frontend.is_FBCTuner() && !frontend.readFrontendData(iFrontendInformation_ENUMS::isUsbTuner)
-		&& frontend.getSlotID() == frontend.getDVBID() && frontend.getSharedSatInput() < 0 && frontend.getSharedCTInput() < 0
+		&& frontend.getSlotID() == frontend.getDVBID()
+		// Tuners with a shared input: DVB-S only, setInputGroups() keeps its state.
+		&& (frontend.getCurrentType() == iDVBFrontend::feSatellite || (frontend.getSharedSatInput() < 0 && frontend.getSharedCTInput() < 0))
 		// These switch the reception type by closing the frontend and waiting for the driver.
 		&& ::access(("/proc/stb/frontend/" + std::to_string(frontend.getDVBID()) + "/mode").c_str(), F_OK)
 		&& !eSimpleConfig::getBool("config.usage.enable_delivery_system_workaround", false);

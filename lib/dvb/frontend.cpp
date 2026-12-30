@@ -2821,6 +2821,17 @@ void eDVBFrontend::finishWarmTuneThread()
 	m_warmTuneCondition.notify_all();
 	m_warmTuneThread.join();
 	m_warmTuneTimeout = 0;
+	if (m_warmSatDataPending)
+	{
+		// The shared input starts with the state left by the thread, unless another tuner has used it already.
+		if (m_warmSatData && (*m_warmSatData)[CUR_VOLTAGE] == -1)
+		{
+			for (int num : {CSW, UCSW, TONEBURST, ROTOR_CMD, ROTOR_POS, CUR_VOLTAGE, CUR_TONE})
+				(*m_warmSatData)[num] = inputData(num);
+		}
+		sharedSatData = std::move(m_warmSatData);
+		m_warmSatDataPending = false;
+	}
 	if (m_warmTuneDone)
 	{
 		m_data[SATCR] = m_warmSatcr;
@@ -3921,6 +3932,13 @@ void eDVBFrontend::setInputGroups(int satInput, int ctInput, const std::shared_p
 {
 	sharedSatInput = satInput;
 	sharedCTInput = ctInput;
+	if (m_warmTuneThread.joinable())
+	{
+		// The thread is using the current data, finishWarmTuneThread() switches over.
+		m_warmSatData = satData;
+		m_warmSatDataPending = true;
+		return;
+	}
 	sharedSatData = satData;
 }
 

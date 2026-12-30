@@ -165,6 +165,8 @@ private:
 	std::atomic<bool> m_warmTuneDone{false};
 	ePtr<eTimer> m_warmTuneTimer;
 	long m_warmSatcr = -1, m_warmPin = -1; // NimManager resets them in the frontend
+	std::shared_ptr<std::array<long, NUM_DATA_ENTRIES>> m_warmSatData; // set by NimManager while the thread is running
+	bool m_warmSatDataPending = false;
 	bool startWarmTuneSat();
 	void warmTuneThread(const std::vector<eSecCommand> &commands);
 	void finishWarmTuneThread();
