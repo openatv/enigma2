@@ -2,6 +2,7 @@ from os import path as os_path
 
 from Components.config import ConfigBoolean, ConfigNothing, ConfigSelection, ConfigSlider, ConfigSubsection, NoSave, config
 from Components.SystemInfo import BoxInfo
+from Tools.Directories import fileReadLine
 
 # The "VideoEnhancement" is the interface to /proc/stb/vmpeg/0.
 
@@ -97,9 +98,7 @@ class VideoEnhancement:
 				myval = int(config.value)
 				try:
 					print("--> setting block_noise_reduction to: %0.8X" % myval)
-					f = open("/proc/stb/vmpeg/0/pep_block_noise_reduction", "w")
-					f.write("%0.8X\n" % myval)
-					f.close()
+					self.writeIfChanged("/proc/stb/vmpeg/0/pep_block_noise_reduction", "%0.8X" % myval)
 				except OSError:
 					print("couldn't write pep_block_noise_reduction.")
 
@@ -116,9 +115,7 @@ class VideoEnhancement:
 				myval = int(config.value)
 				try:
 					print("--> setting mosquito_noise_reduction to: %0.8X" % myval)
-					f = open("/proc/stb/vmpeg/0/pep_mosquito_noise_reduction", "w")
-					f.write("%0.8X\n" % myval)
-					f.close()
+					self.writeIfChanged("/proc/stb/vmpeg/0/pep_mosquito_noise_reduction", "%0.8X" % myval)
 				except OSError:
 					print("couldn't write pep_mosquito_noise_reduction.")
 
@@ -135,9 +132,7 @@ class VideoEnhancement:
 				myval = int(config.value)
 				try:
 					print("--> setting digital_contour_removal to: %0.8X" % myval)
-					f = open("/proc/stb/vmpeg/0/pep_digital_contour_removal", "w")
-					f.write("%0.8X\n" % myval)
-					f.close()
+					self.writeIfChanged("/proc/stb/vmpeg/0/pep_digital_contour_removal", "%0.8X" % myval)
 				except OSError:
 					print("couldn't write pep_digital_contour_removal.")
 
@@ -354,6 +349,11 @@ class VideoEnhancement:
 			self.setConfiguredValues()
 
 		VideoEnhancement.firstRun = False
+
+	def writeIfChanged(self, filename, value):
+		if fileReadLine(filename, "-").lstrip("0") != value.lstrip("0"):  # Some drivers blank the picture on every write.
+			with open(filename, "w") as fd:
+				fd.write(f"{value}\n")
 
 	def setConfiguredValues(self):
 		try:
