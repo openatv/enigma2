@@ -605,6 +605,7 @@ eDVBFrontend::eDVBFrontend(const char *devicenodename, int fe, int &ok, bool sim
 
 	for (int i=0; i<eDVBFrontend::NUM_DATA_ENTRIES; ++i)
 		m_data[i] = -1;
+	m_data[TAKEOVER_COUNTDOWN] = 0; // no takeover is running
 
 	m_delsys.clear();
 	m_delsys_whitelist.clear();
