@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<skin>
+	<!-- Display skin: display160 / Default / OpenATV -->
+	<windowstyle id="1" type="skinned">
+		<color color="#000000" name="Background" />
+		<color color="#ffffff" name="LabelForeground" />
+		<color color="#000000" name="ListboxBackground" />
+		<color color="#ffffff" name="ListboxForeground" />
+		<color color="#000000" name="ListboxSelectedBackground" />
+		<color color="#ffffff" name="ListboxSelectedForeground" />
+		<color color="#000000" name="ListboxMarkedBackground" />
+		<color color="#ffffff" name="ListboxMarkedForeground" />
+		<color color="#000000" name="ListboxMarkedAndSelectedBackground" />
+		<color color="#ffffff" name="ListboxMarkedAndSelectedForeground" />
+		<color color="#ffffff" name="WindowTitleForeground" />
+		<color color="#000000" name="WindowTitleBackground" />
+	</windowstyle>
+	<fonts>
+		<!-- pick a funky name for the font, so we don't conflict  -->
+		<font filename="nmsbd.ttf" name="FdLcD" scale="100" />
+	</fonts>
+	<!-- InfoBar -->
+	<screen name="InfoBarSummary" position="0,0" size="160,128">
+		<widget source="session.CurrentService" render="Label" position="0,0" size="160,40" font="FdLcD;19" halign="center" valign="center" foregroundColor="#FFFF00">
+			<convert type="ServiceName">Name</convert>
+		</widget>
+		<widget source="session.Event_Now" render="Label" position="0,40" size="160,54" font="FdLcD;17" halign="center" valign="center">
+			<convert type="EventName">Name</convert>
+		</widget>
+		<widget source="session.Event_Now" render="Progress" position="2,97" size="156,8" borderWidth="1" foregroundColor="#02c6ff">
+			<convert type="EventTime">Progress</convert>
+		</widget>
+		<widget source="global.CurrentTime" render="Label" position="0,107" size="54,21" font="FdLcD;19" halign="left" valign="center" noWrap="1">
+			<convert type="ClockToText" />
+		</widget>
+		<widget source="session.FrontendInfo" render="FixedLabel" text="A" position="55,107" size="14,21" font="FdLcD;16" foregroundColor="#04B404" halign="center" valign="center">
+			<convert type="FrontendInfo">NUMBER</convert>
+			<convert type="ValueRange">0,0</convert>
+			<convert type="ConditionalShowHide" />
+		</widget>
+		<widget source="session.FrontendInfo" render="FixedLabel" text="B" position="55,107" size="14,21" font="FdLcD;16" foregroundColor="#04B404" halign="center" valign="center">
+			<convert type="FrontendInfo">NUMBER</convert>
+			<convert type="ValueRange">1,1</convert>
+			<convert type="ConditionalShowHide" />
+		</widget>
+		<widget source="session.RecordState" render="FixedLabel" text="REC" position="70,107" size="32,21" font="FdLcD;15" foregroundColor="#ff0000" halign="center" valign="center" noWrap="1" zPosition="2">
+			<convert type="ConfigEntryTest">config.usage.blinking_rec_symbol_during_recording,True,CheckSourceBoolean</convert>
+			<convert type="ConditionalShowHide">Blink</convert>
+		</widget>
+		<widget source="session.RecordState" render="FixedLabel" text="REC" position="70,107" size="32,21" font="FdLcD;15" foregroundColor="#ff0000" halign="center" valign="center" noWrap="1" zPosition="2">
+			<convert type="ConfigEntryTest">config.usage.blinking_rec_symbol_during_recording,False,CheckSourceBoolean</convert>
+			<convert type="ConditionalShowHide" />
+		</widget>
+		<widget source="session.Event_Now" render="Label" position="102,107" size="58,21" font="FdLcD;15" halign="right" valign="center" noWrap="1" foregroundColor="#02c6ff">
+			<convert type="EventTime">Remaining</convert>
+			<convert type="RemainingToText"></convert>
+		</widget>
+	</screen>
+	<include filename="/usr/share/enigma2/display/skin_display_templates.xml" />
+</skin>
