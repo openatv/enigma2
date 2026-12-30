@@ -1,3 +1,4 @@
+#include <Python.h>
 #include <lib/dvb/warmstart.h>
 #include <lib/dvb/db.h>
 #include <lib/dvb/dvb.h>
@@ -8,8 +9,10 @@
 #include <lib/base/eenv.h>
 #include <lib/base/eerror.h>
 #include <lib/base/esimpleconfig.h>
+#include <lib/driver/avcontrol.h>
 
 #include <algorithm>
+#include <atomic>
 #include <chrono>
 #include <cstdint>
 #include <cstdio>
@@ -17,6 +20,7 @@
 #include <iomanip>
 #include <map>
 #include <sstream>
+#include <thread>
 #include <sys/stat.h>
 #include <unistd.h>
 
@@ -30,6 +34,7 @@ struct Profile
 	int bootTime = 0;
 	bool tune = false;
 	int apid = -1, atype = -1, volume = 0;
+	std::string videoMode;
 };
 
 std::map<eDVBFrontend *, Profile> prepared;
@@ -38,15 +43,35 @@ struct
 {
 	int vpid = -1, vtype = -1, pcrpid = -1, apid = -1, atype = -1, achannel = -1, volume = 0;
 	bool ready = false; // the video mode is set
+	bool audioReady = false;
 } pendingVideo;
 struct
 {
 	std::string service;
 	int pid = -1, type = -1;
 } lastAudio;
+std::string startVideoMode;
+std::atomic<bool> waitForLock{false};
 eDVBFrontend *poweredFrontend = nullptr;
 bool closeDeferred = false;
 std::chrono::steady_clock::time_point poweredAt;
+
+int processPending(void *)
+{
+	eDVBWarmStart::process();
+	return 0;
+}
+
+// Some imports take a second. Let Python call process() in the main thread between two instructions.
+void requestProcess()
+{
+	for (int i = 0; i < 400 && waitForLock; ++i)
+	{
+		std::this_thread::sleep_for(std::chrono::milliseconds(50));
+		if (waitForLock && Py_IsInitialized())
+			Py_AddPendingCall(processPending, nullptr);
+	}
+}
 
 std::string cachePath()
 {
@@ -193,8 +218,10 @@ void eDVBWarmStart::prepareVideo()
 
 void eDVBWarmStart::startVideo()
 {
-	pendingVideo.ready = true;
-	if (pendingVideo.vpid > 0 && pendingVideo.apid > 0)
+	if (eAVControl *avControl = eAVControl::getInstance())
+		startVideoMode = avControl->getStartVideoMode();
+	pendingVideo.ready = pendingVideo.audioReady = true;
+	if (pendingVideo.apid > 0)
 		eDVBVolumecontrol::getInstance()->setVolume(pendingVideo.volume, pendingVideo.volume);
 	process();
 }
@@ -202,9 +229,20 @@ void eDVBWarmStart::startVideo()
 void eDVBWarmStart::process()
 {
 	ePtr<eDVBResourceManager> manager;
-	if (pendingVideo.vpid > 0 && pendingVideo.ready && !eDVBResourceManager::getInstance(manager)
-		&& manager->startWarmDecoder(pendingVideo.vpid, pendingVideo.vtype, pendingVideo.pcrpid, pendingVideo.apid, pendingVideo.atype, pendingVideo.achannel))
+	if (!pendingVideo.ready || (pendingVideo.vpid <= 0 && pendingVideo.apid <= 0) || eDVBResourceManager::getInstance(manager))
+		return;
+	const int apid = pendingVideo.audioReady ? pendingVideo.apid : -1;
+	if (pendingVideo.vpid > 0)
+	{
+		if (!manager->startWarmDecoder(pendingVideo.vpid, pendingVideo.vtype, pendingVideo.pcrpid, apid, pendingVideo.atype, pendingVideo.achannel))
+			return;
 		pendingVideo.vpid = -1;
+		waitForLock = false;
+	}
+	else if (apid > 0)
+		manager->startWarmAudio(apid, pendingVideo.atype, pendingVideo.achannel);
+	if (apid > 0)
+		pendingVideo.apid = -1;
 }
 
 // The other FBC tuners need the link to their root tuner, which is set by NimManager.
@@ -228,6 +266,14 @@ void eDVBWarmStart::tune()
 	eDebug("[DVBWarmStart] %s %s for '%s'", tuning ? "tuning" : "cannot tune", pendingTune.device.c_str(), pendingTune.service.c_str());
 	if (tuning)
 		prepareVideo();
+	eAVControl *avControl = eAVControl::getInstance();
+	if (pendingVideo.vpid > 0 && avControl)
+		pendingVideo.ready = avControl->setStartVideoMode(pendingTune.videoMode);
+	if (pendingVideo.ready)
+	{
+		waitForLock = true;
+		std::thread(requestProcess).detach();
+	}
 	pendingTune = Profile();
 }
 
@@ -245,7 +291,7 @@ bool eDVBWarmStart::load(std::string &device, int &voltage)
 	input >> magic >> std::quoted(profile.device);
 	if (magic == "E2DVBTUNE1")
 	{
-		if ((input >> profile.signature >> std::quoted(profile.service) >> std::quoted(profile.secConfig) >> profile.apid >> profile.atype >> profile.volume) && !(input >> trailing) && signature(currentSignature, settings)
+		if ((input >> profile.signature >> std::quoted(profile.service) >> std::quoted(profile.secConfig) >> profile.apid >> profile.atype >> profile.volume >> std::quoted(profile.videoMode)) && !(input >> trailing) && signature(currentSignature, settings)
 			&& profile.signature == currentSignature && normalStart(settings) && profile.service == startService(settings))
 			pendingTune = profile; // tune() needs the channel list, which is not available yet
 		else
@@ -377,6 +423,7 @@ void eDVBWarmStart::save(int exitCode)
 			output << lastAudio.pid << ' ' << lastAudio.type << ' ' << volume->getVolume() << '\n';
 		else
 			output << "-1 -1 0\n";
+		output << std::quoted(startVideoMode) << '\n';
 	}
 	output.close();
 	if (!output.fail() && !::chmod(temporary.c_str(), 0600) && !::rename(temporary.c_str(), path.c_str()))

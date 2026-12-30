@@ -71,6 +71,9 @@ public:
 #ifndef SWIG
 	void setOSDWindowVisible(const void *window, bool visible);
 	bool handleOSDKey(const std::string &device, int key, int flags);
+	/* Warm start: set the video mode of the last run before Python sets it. */
+	std::string getStartVideoMode() const;
+	bool setStartVideoMode(const std::string &config);
 #endif
 
 	bool hasProcHDMIRXMonitor() const { return m_b_has_proc_hdmi_rx_monitor; }
@@ -122,6 +125,8 @@ private:
 	std::string m_hdmi_colordepth = "auto";
 	std::string m_hdmi_colorspace = "auto";
 	mutable bool m_fractional_refresh = false;
+	mutable std::string m_multi_mode;
+	mutable bool m_start_mode_set = false;
 	void applyVideoMode(const std::string &mode, int flags, bool fractional) const;
 #if defined(DREAMNEXTGEN) || defined(HAVE_AMLOGIC_HDMI)
 	bool m_hdmi_phy_off = false;

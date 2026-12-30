@@ -19,6 +19,7 @@ Licensed under GPLv2.
 #include <cctype>
 #include <cstdlib>
 #include <regex>
+#include <sstream>
 
 #include <lib/base/cfile.h>
 #include <lib/actions/action.h>
@@ -670,6 +671,16 @@ void eAVControl::setHDMIColordepth(const std::string &colordepth, int flags)
 /// @param flags
 void eAVControl::setVideoModeMulti(const std::string &mode50, const std::string &mode60, const std::string &mode24, int flags) const
 {
+	const std::string modes = mode50 + ' ' + mode60 + ' ' + mode24;
+	const bool unchanged = m_start_mode_set && modes == m_multi_mode;
+	m_start_mode_set = false;
+	m_multi_mode = modes;
+	if (unchanged)
+	{
+		// Writing the same mode again would interrupt the picture.
+		eDebug("[%s] %s: %s is already set", __MODULE__, "setVideoModeMulti", modes.c_str());
+		return;
+	}
 #if defined(DREAMNEXTGEN) || defined(HAVE_AMLOGIC_HDMI)
 	setVideoMode(!mode50.empty() ? mode50 : (!mode60.empty() ? mode60 : mode24), flags);
 #else
@@ -690,6 +701,40 @@ void eAVControl::setVideoModeMulti(const std::string &mode50, const std::string 
 	if (flags & FLAGS_DEBUG)
 		eDebug("[%s] %s: 50:%s 60:%s 24:%s", __MODULE__, "setVideoModeMulti", driverMode50.c_str(), driverMode60.c_str(), driverMode24.c_str());
 #endif
+}
+
+std::string eAVControl::getStartVideoMode() const
+{
+	return m_multi_mode.empty() ? "" : m_multi_mode + ' ' + m_hdmi_colorspace + ' ' + m_hdmi_colordepth;
+}
+
+bool eAVControl::setStartVideoMode(const std::string &config)
+{
+	std::string mode50, mode60, mode24, colorspace, colordepth, mode;
+	std::istringstream input(config);
+	if (!(input >> mode50 >> mode60 >> mode24 >> colorspace >> colordepth))
+		return false;
+#if defined(DREAMNEXTGEN) || defined(HAVE_AMLOGIC_HDMI)
+	if (m_hdmi_phy_off)
+		return false;
+#endif
+	// The TV may have changed since the last run. Without a TV, accept every mode of the box like AVSwitch.
+	std::set<std::string> modes;
+	for (const std::string &list : {getPreferredModes(), getAvailableModes()})
+	{
+		std::istringstream names(list);
+		while (names >> mode)
+			modes.insert(mode);
+		if (modes.size() > 2)
+			break;
+	}
+	if (!modes.count(mode50))
+		return false;
+	m_hdmi_colorspace = colorspace;
+	m_hdmi_colordepth = colordepth;
+	setVideoModeMulti(mode50, mode60, mode24, FLAGS_DEBUG);
+	m_start_mode_set = true;
+	return true;
 }
 
 /// @brief startStopHDMIIn

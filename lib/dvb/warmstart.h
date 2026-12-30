@@ -12,7 +12,7 @@ class eDVBWarmStart
 {
 public:
 	static void tune();
-	static void startVideo(); // the video mode is set
+	static void startVideo(); // the video mode and the audio settings are set
 	static void process(); // called while Python is loading
 	static bool isIndependent(eDVBFrontend &frontend);
 	static bool load(std::string &device, int &voltage);

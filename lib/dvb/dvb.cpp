@@ -1797,6 +1797,16 @@ bool eDVBResourceManager::startWarmDecoder(int vpid, int vtype, int pcrpid, int 
 	return true;
 }
 
+void eDVBResourceManager::startWarmAudio(int apid, int atype, int achannel)
+{
+	if (!m_warm_decoder)
+		return;
+	eDebug("[eDVBResourceManager] start warm audio");
+	m_warm_decoder->setAudioPID(apid, atype);
+	m_warm_decoder->play();
+	m_warm_decoder->setAudioChannel(achannel);
+}
+
 bool eDVBResourceManager::takeWarmDecoder(iDVBDemux *demux, ePtr<iTSMPEGDecoder> &decoder)
 {
 	if (!m_warm_decoder)
