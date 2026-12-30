@@ -18,8 +18,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: OpenATV Enigma2\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-28 17:39+0000\n"
-"PO-Revision-Date: 2026-12-29 13:51+0000\n"
+"POT-Creation-Date: 2026-12-30 14:56+0000\n"
+"PO-Revision-Date: 2026-12-30 17:46+0000\n"
 "Last-Translator: Mat <mathew87@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Polish <https://hosted.weblate.org/projects/openatv/enigma2-7-0-po/pl/>\n"
 "Language: pl\n"
@@ -360,6 +360,13 @@ msgstr "%d min"
 #, python-format
 msgid "%d min recorded"
 msgstr "Nagrano %d min"
+
+#, python-format
+msgid "%d missing file was skipped."
+msgid_plural "%d missing files were skipped."
+msgstr[0] "Pominięto %d brakujący plik."
+msgstr[1] "Pominięto %d brakujące pliki."
+msgstr[2] "Pominięto %d brakujących plików."
 
 #, python-format
 msgid "%d movie"
@@ -1862,6 +1869,9 @@ msgstr "Przydziel numer fizycznemu konwerterowi LNB, który konfigurujesz. Będz
 
 msgid "Allow %s-bit"
 msgstr "Zezwalaj na %s bitów"
+
+msgid "Allow NTLMv1 authentication"
+msgstr "Zezwól na uwierzytelnianie NTLMv1"
 
 msgid "Allow duplicate recordings"
 msgstr "Zezwalaj na powielanie nagrań"
@@ -3554,6 +3564,10 @@ msgstr "Nie można określić limitu %s, Przerywam!"
 
 msgid "Cannot find any signal ..., aborting!"
 msgstr "Nie można znaleźć żadnego sygnału... anulowanie!"
+
+#, python-format
+msgid "Cannot open '%s' as UTF-8 text."
+msgstr "Nie można otworzyć '%s' jako tekstu UTF-8."
 
 msgid "Capacity unit range"
 msgstr "Zakres jednostek pojemności"
@@ -10670,6 +10684,9 @@ msgstr "Nieprawidłowa"
 msgid "Invalid Help Page"
 msgstr "Nieprawidłowa strona pomocy"
 
+msgid "Invalid JSON response from WebIF. Status information may be out of date."
+msgstr "Nieprawidłowa odpowiedź JSON z WebIF. Informacje o stanie mogą być nieaktualne."
+
 msgid "Invalid filename."
 msgstr "Nieprawidłowa nazwa pliku."
 
@@ -11421,6 +11438,9 @@ msgstr "Wczytaj listę odtwarzania"
 
 msgid "Load tags from the timer and recordings"
 msgstr "Ładuj znaczniki z timera i nagrań"
+
+msgid "Load the selected playlist or open the selected directory"
+msgstr "Wczytaj wybraną listę odtwarzania lub otwórz wybrany katalog"
 
 msgid "Load unlinked user bouquets"
 msgstr "Załaduj niepowiązane listy kanałów"
@@ -14185,6 +14205,9 @@ msgstr "Otwiera ostatni folder lub domyślną lokalizację filmów albo wraca do
 msgid "Open the multi service EPG view"
 msgstr "Otwórz EPG wielu kanałów"
 
+msgid "Open the selected bookmark"
+msgstr "Otwórz wybraną zakładkę"
+
 msgid "Open the single service EPG view"
 msgstr "Otwórz EPG"
 
@@ -14947,14 +14970,14 @@ msgstr "Lista odtwarzania"
 msgid "Playlist filename (.m3u or .m3u8)"
 msgstr "Nazwa pliku listy odtwarzania (.m3u lub .m3u8)"
 
-msgid "Playlist filename (.m3u, .m3u8, .pls or .e2pls)"
-msgstr "Nazwa pliku listy odtwarzania (.m3u, .m3u8, .pls lub .e2pls)"
-
 msgid "Playlist loaded"
 msgstr "Wczytano listę odtwarzania"
 
 msgid "Playlist saved"
 msgstr "Zapisano listę odtwarzania"
+
+msgid "Playlists"
+msgstr "Listy odtwarzania"
 
 msgid "Playpause"
 msgstr "Odtwarzaj/Pauza"
@@ -19005,6 +19028,9 @@ msgstr "Wybierz liczbę kanałów, które mają być wyświetlane na liście."
 
 msgid "Select the number of times to retry a task if an error occurs when running the task."
 msgstr "Wybierz liczbę ponownych prób wykonania zadania, jeśli podczas jego wykonywania wystąpi błąd."
+
+msgid "Select the playlist to load."
+msgstr "Wybierz listę odtwarzania do wczytania."
 
 msgid "Select the preferred service information to display, in addition to the service number, for the service selection pop up screen."
 msgstr "Wybierz informacje o kanale, które oprócz numeru kanału mają być wyświetlane w oknie wyboru kanału."
@@ -25823,6 +25849,9 @@ msgstr "Po włączeniu tej opcji przed wykonaniem polecenia, które spowoduje za
 msgid "When enabled, action map data will be added to the debug log file."
 msgstr "Włącz tę opcję, aby dodać dane map akcji / mapowania zdalnego sterowania do pliku dziennika debugowania."
 
+msgid "When enabled, allow Samba logins from old devices or Windows systems that still use NTLMv1. Not recommended: NTLMv1 is insecure and can expose your receiver and network to attackers. Only enable this as a last resort if login fails with the correct password."
+msgstr "Zezwala na logowanie do Samby ze starszych urządzeń lub systemów Windows używających NTLMv1. Niezalecane: NTLMv1 jest niebezpieczny i może narazić odbiornik oraz sieć na ataki. Włącz tę opcję tylko w ostateczności, jeśli logowanie z poprawnym hasłem nie działa."
+
 msgid "When enabled, allow Samba network access without a password."
 msgstr "Po włączeniu dostęp do zasobów Samba będzie możliwy bez podawania hasła."
 
@@ -27292,6 +27321,9 @@ msgstr "tak (zachować repo)"
 
 msgid "®"
 msgstr "®"
+
+#~ msgid "Playlist filename (.m3u, .m3u8, .pls or .e2pls)"
+#~ msgstr "Nazwa pliku listy odtwarzania (.m3u, .m3u8, .pls lub .e2pls)"
 
 #~ msgid "Blink the display while recording"
 #~ msgstr "Migaj wyświetlaczem podczas nagrywania"

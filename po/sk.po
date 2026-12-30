@@ -13,7 +13,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: OpenATV Enigma2\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-28 17:39+0000\n"
+"POT-Creation-Date: 2026-12-30 14:56+0000\n"
 "PO-Revision-Date: 2026-12-29 10:30+0000\n"
 "Last-Translator: Marián Hikaník <marian-sk@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Slovak <https://hosted.weblate.org/projects/openatv/enigma2-7-0-po/sk/>\n"
@@ -354,6 +354,13 @@ msgstr "%d min."
 #, python-format
 msgid "%d min recorded"
 msgstr "Počet nahratých minút: %d"
+
+#, python-format
+msgid "%d missing file was skipped."
+msgid_plural "%d missing files were skipped."
+msgstr[0] ""
+msgstr[1] ""
+msgstr[2] ""
 
 #, python-format
 msgid "%d movie"
@@ -1853,6 +1860,9 @@ msgstr "Pridelenie čísla pre fyzické LNB, ktoré konfigurujete. Budete môcť
 
 msgid "Allow %s-bit"
 msgstr "Povoliť %s-bitov"
+
+msgid "Allow NTLMv1 authentication"
+msgstr ""
 
 msgid "Allow duplicate recordings"
 msgstr "Povoliť duplicitné nahrávky"
@@ -3545,6 +3555,10 @@ msgstr "Nie je možné určiť limit %s ..., prerušuje sa!"
 
 msgid "Cannot find any signal ..., aborting!"
 msgstr "Nenašiel sa žiadny signál..., prerušuje sa!"
+
+#, python-format
+msgid "Cannot open '%s' as UTF-8 text."
+msgstr ""
 
 msgid "Capacity unit range"
 msgstr "Rozsah jednotiek kapacity"
@@ -10660,6 +10674,9 @@ msgstr "Neplatné"
 msgid "Invalid Help Page"
 msgstr "Neplatná strana pomocníka"
 
+msgid "Invalid JSON response from WebIF. Status information may be out of date."
+msgstr ""
+
 msgid "Invalid filename."
 msgstr "Neplatný názov súboru."
 
@@ -11410,6 +11427,9 @@ msgstr "Načítať playlist"
 
 msgid "Load tags from the timer and recordings"
 msgstr "Načítať tagy z časovača a nahrávok"
+
+msgid "Load the selected playlist or open the selected directory"
+msgstr ""
 
 msgid "Load unlinked user bouquets"
 msgstr "Načítať neprepojené používateľské prehľady"
@@ -14174,6 +14194,9 @@ msgstr "Otvoriť posledný priečinok, predvolené umiestnenie filmu, alebo náv
 msgid "Open the multi service EPG view"
 msgstr "Otvoriť zobrazenie EPG pre viac staníc"
 
+msgid "Open the selected bookmark"
+msgstr ""
+
 msgid "Open the single service EPG view"
 msgstr "Otvoriť zobrazenie EPG pre jednu stanicu"
 
@@ -14936,14 +14959,14 @@ msgstr "Playlist"
 msgid "Playlist filename (.m3u or .m3u8)"
 msgstr "Názov súboru s playlistom (.m3u alebo .m3u8)"
 
-msgid "Playlist filename (.m3u, .m3u8, .pls or .e2pls)"
-msgstr "Názov súboru playlistu (.m3u, .m3u8, .pls alebo .e2pls)"
-
 msgid "Playlist loaded"
 msgstr "Playlist načítaný"
 
 msgid "Playlist saved"
 msgstr "Playlist uložený"
+
+msgid "Playlists"
+msgstr ""
 
 msgid "Playpause"
 msgstr "Prehrať/pozastaviť"
@@ -18994,6 +19017,9 @@ msgstr "Vyberte počet staníc/služieb zobrazovaných v zozname."
 
 msgid "Select the number of times to retry a task if an error occurs when running the task."
 msgstr "Vyberte počet pokusov o zopakovanie úlohy v prípade, že počas jej vykonávania dôjde k chybe."
+
+msgid "Select the playlist to load."
+msgstr ""
 
 msgid "Select the preferred service information to display, in addition to the service number, for the service selection pop up screen."
 msgstr "Vyberte preferovanú informáciu o stanici/službe, ktorá sa zobrazí okrem jej čísla, na vyskakovacej obrazovke pre výber stanice/služby."
@@ -25811,6 +25837,9 @@ msgstr "Ak je povolené, zobrazí sa pri zastavení timeshiftu nejakým príkazo
 msgid "When enabled, action map data will be added to the debug log file."
 msgstr "Aktiváciou tejto možnosti pridáte údaje mapy akcií do súboru denníka ladenia."
 
+msgid "When enabled, allow Samba logins from old devices or Windows systems that still use NTLMv1. Not recommended: NTLMv1 is insecure and can expose your receiver and network to attackers. Only enable this as a last resort if login fails with the correct password."
+msgstr ""
+
 msgid "When enabled, allow Samba network access without a password."
 msgstr "Ak je povolené, povoliť sieťový prístup Samba aj bez hesla."
 
@@ -27280,6 +27309,9 @@ msgstr "áno (zachovať zdroje)"
 
 msgid "®"
 msgstr "®"
+
+#~ msgid "Playlist filename (.m3u, .m3u8, .pls or .e2pls)"
+#~ msgstr "Názov súboru playlistu (.m3u, .m3u8, .pls alebo .e2pls)"
 
 #~ msgid "Blink the display while recording"
 #~ msgstr "Blikajúci displej počas nahrávania"

@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: OpenATV Enigma2\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-28 17:39+0000\n"
+"POT-Creation-Date: 2026-12-30 14:56+0000\n"
 "PO-Revision-Date: 2026-08-16 18:26+0000\n"
 "Last-Translator: openATV <openatv@gmail.com>\n"
 "Language-Team: Frisian <https://hosted.weblate.org/projects/openatv/enigma2-7-0-po/fy/>\n"
@@ -337,6 +337,12 @@ msgstr "%d min"
 #, python-format
 msgid "%d min recorded"
 msgstr ""
+
+#, python-format
+msgid "%d missing file was skipped."
+msgid_plural "%d missing files were skipped."
+msgstr[0] ""
+msgstr[1] ""
 
 #, python-format
 msgid "%d movie"
@@ -1920,6 +1926,9 @@ msgid "Allocate a number to the physical LNB you are configuring. You will be ab
 msgstr ""
 
 msgid "Allow %s-bit"
+msgstr ""
+
+msgid "Allow NTLMv1 authentication"
 msgstr ""
 
 msgid "Allow duplicate recordings"
@@ -3698,6 +3707,10 @@ msgid "Cannot determine %s limit ..., aborting!"
 msgstr ""
 
 msgid "Cannot find any signal ..., aborting!"
+msgstr ""
+
+#, python-format
+msgid "Cannot open '%s' as UTF-8 text."
 msgstr ""
 
 msgid "Capacity unit range"
@@ -11213,6 +11226,9 @@ msgstr "Plak net tastien"
 msgid "Invalid Help Page"
 msgstr ""
 
+msgid "Invalid JSON response from WebIF. Status information may be out of date."
+msgstr ""
+
 msgid "Invalid filename."
 msgstr ""
 
@@ -12024,6 +12040,9 @@ msgid "Load playlist"
 msgstr ""
 
 msgid "Load tags from the timer and recordings"
+msgstr ""
+
+msgid "Load the selected playlist or open the selected directory"
 msgstr ""
 
 msgid "Load unlinked user bouquets"
@@ -15010,6 +15029,9 @@ msgstr ""
 msgid "Open the multi service EPG view"
 msgstr ""
 
+msgid "Open the selected bookmark"
+msgstr ""
+
 msgid "Open the single service EPG view"
 msgstr ""
 
@@ -15821,13 +15843,13 @@ msgstr ""
 msgid "Playlist filename (.m3u or .m3u8)"
 msgstr ""
 
-msgid "Playlist filename (.m3u, .m3u8, .pls or .e2pls)"
-msgstr ""
-
 msgid "Playlist loaded"
 msgstr ""
 
 msgid "Playlist saved"
+msgstr ""
+
+msgid "Playlists"
 msgstr ""
 
 msgid "Playpause"
@@ -20129,6 +20151,9 @@ msgid "Select the number of services to be shown in the list."
 msgstr ""
 
 msgid "Select the number of times to retry a task if an error occurs when running the task."
+msgstr ""
+
+msgid "Select the playlist to load."
 msgstr ""
 
 msgid "Select the preferred service information to display, in addition to the service number, for the service selection pop up screen."
@@ -27221,6 +27246,9 @@ msgid "When enabled, a warning will be displayed if a command will stop time shi
 msgstr ""
 
 msgid "When enabled, action map data will be added to the debug log file."
+msgstr ""
+
+msgid "When enabled, allow Samba logins from old devices or Windows systems that still use NTLMv1. Not recommended: NTLMv1 is insecure and can expose your receiver and network to attackers. Only enable this as a last resort if login fails with the correct password."
 msgstr ""
 
 msgid "When enabled, allow Samba network access without a password."

@@ -9,7 +9,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: OpenATV Enigma2\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-28 17:39+0000\n"
+"POT-Creation-Date: 2026-12-30 14:56+0000\n"
 "PO-Revision-Date: 2026-12-28 17:34+0000\n"
 "Last-Translator: Snoete <snoete@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Dutch <https://hosted.weblate.org/projects/openatv/enigma2-7-0-po/nl/>\n"
@@ -334,6 +334,12 @@ msgstr "%d min"
 #, python-format
 msgid "%d min recorded"
 msgstr "%d min. opgenomen"
+
+#, python-format
+msgid "%d missing file was skipped."
+msgid_plural "%d missing files were skipped."
+msgstr[0] ""
+msgstr[1] ""
 
 #, python-format
 msgid "%d movie"
@@ -1820,6 +1826,9 @@ msgstr "Geef een nummer aan de fysieke LNB die u configureert. U kunt deze LNB w
 
 msgid "Allow %s-bit"
 msgstr "%s-Bit toestaan"
+
+msgid "Allow NTLMv1 authentication"
+msgstr ""
 
 msgid "Allow duplicate recordings"
 msgstr "Dubbele opnames toestaan"
@@ -3512,6 +3521,10 @@ msgstr "Kan de %s limiet niet bepalen ..., annuleren !"
 
 msgid "Cannot find any signal ..., aborting!"
 msgstr "Kan geen signaal vinden..., gestopt!"
+
+#, python-format
+msgid "Cannot open '%s' as UTF-8 text."
+msgstr ""
 
 msgid "Capacity unit range"
 msgstr "Bereik van Capacity Unit"
@@ -10749,6 +10762,9 @@ msgstr "Ongeldig"
 msgid "Invalid Help Page"
 msgstr "Ongeldige Help pagina"
 
+msgid "Invalid JSON response from WebIF. Status information may be out of date."
+msgstr ""
+
 msgid "Invalid filename."
 msgstr "Ongeldige bestandsnaam."
 
@@ -11498,6 +11514,9 @@ msgstr ""
 
 msgid "Load tags from the timer and recordings"
 msgstr "Laad markeringen van Timers en opnames"
+
+msgid "Load the selected playlist or open the selected directory"
+msgstr ""
 
 msgid "Load unlinked user bouquets"
 msgstr "Niet gelinkte favorietenlijsten gebruiken"
@@ -14262,6 +14281,9 @@ msgstr "Open de laatste map, de standaard opslaglocatie voor films, of keer na s
 msgid "Open the multi service EPG view"
 msgstr "Open de Multi-EPG"
 
+msgid "Open the selected bookmark"
+msgstr ""
+
 msgid "Open the single service EPG view"
 msgstr "Toon de Single-EPG"
 
@@ -15020,14 +15042,14 @@ msgstr "Afspeellijst"
 msgid "Playlist filename (.m3u or .m3u8)"
 msgstr "Bestandsnaam afspeellijst ('.m3u' of '.m3u8')"
 
-msgid "Playlist filename (.m3u, .m3u8, .pls or .e2pls)"
-msgstr ""
-
 msgid "Playlist loaded"
 msgstr "Afspeellijst geladen"
 
 msgid "Playlist saved"
 msgstr "Afspeellijst opgeslagen"
+
+msgid "Playlists"
+msgstr ""
 
 msgid "Playpause"
 msgstr "Speel/pauze"
@@ -19085,6 +19107,9 @@ msgstr "Het aantal zenderregels instellen."
 
 msgid "Select the number of times to retry a task if an error occurs when running the task."
 msgstr "Het aantal herhaalde pogingen voor een taak selecteren wanneer er tijdens het uitvoeren van die taak een fout optreedt."
+
+msgid "Select the playlist to load."
+msgstr ""
 
 msgid "Select the preferred service information to display, in addition to the service number, for the service selection pop up screen."
 msgstr "Selecteer de zenderinformatie, die als naast het zendernummer op het Pop-up scherm voor de zenderkeuze moeten worden getoond."
@@ -25961,6 +25986,9 @@ msgstr "Wanneer ingeschakeld, wordt er een waarschuwing weergegeven wanneer een 
 
 msgid "When enabled, action map data will be added to the debug log file."
 msgstr "Activeer deze optie om gebruik van de afstandsbediening mee te nemen in het debug log bestand."
+
+msgid "When enabled, allow Samba logins from old devices or Windows systems that still use NTLMv1. Not recommended: NTLMv1 is insecure and can expose your receiver and network to attackers. Only enable this as a last resort if login fails with the correct password."
+msgstr ""
 
 msgid "When enabled, allow Samba network access without a password."
 msgstr "Wanneer ingeschakeld, is netwerktoegang via Samba zonder wachtwoord toegestaan."

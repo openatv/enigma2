@@ -9,7 +9,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: OpenATV Italian translation\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-28 17:39+0000\n"
+"POT-Creation-Date: 2026-12-30 14:56+0000\n"
 "PO-Revision-Date: 2026-12-29 09:08+0000\n"
 "Last-Translator: Massimo Pissarello <mapi68@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Italian <https://hosted.weblate.org/projects/openatv/enigma2-7-0-po/it/>\n"
@@ -333,6 +333,12 @@ msgstr "%d min"
 #, python-format
 msgid "%d min recorded"
 msgstr "%d min registrati"
+
+#, python-format
+msgid "%d missing file was skipped."
+msgid_plural "%d missing files were skipped."
+msgstr[0] ""
+msgstr[1] ""
 
 #, python-format
 msgid "%d movie"
@@ -1811,6 +1817,9 @@ msgstr "Assegna un numero all'LNB fisico che stai configurando. Potrai seleziona
 
 msgid "Allow %s-bit"
 msgstr "Consenti %s bit"
+
+msgid "Allow NTLMv1 authentication"
+msgstr ""
 
 msgid "Allow duplicate recordings"
 msgstr "Consenti registrazioni duplicate"
@@ -3502,6 +3511,10 @@ msgstr "Impossibile determinare il limite %s..., interruzione!"
 
 msgid "Cannot find any signal ..., aborting!"
 msgstr "Impossibile trovare alcun segnale... annullo tutto!"
+
+#, python-format
+msgid "Cannot open '%s' as UTF-8 text."
+msgstr ""
 
 msgid "Capacity unit range"
 msgstr "Intervallo unità di capacità"
@@ -10608,6 +10621,9 @@ msgstr "Non valido"
 msgid "Invalid Help Page"
 msgstr "Pagina di aiuto non valida"
 
+msgid "Invalid JSON response from WebIF. Status information may be out of date."
+msgstr ""
+
 msgid "Invalid filename."
 msgstr "Nome file non valido."
 
@@ -11357,6 +11373,9 @@ msgstr "Carica playlist"
 
 msgid "Load tags from the timer and recordings"
 msgstr "Carica tag dal timer e dalle registrazioni"
+
+msgid "Load the selected playlist or open the selected directory"
+msgstr ""
 
 msgid "Load unlinked user bouquets"
 msgstr "Carica bouquet utente scollegati"
@@ -14118,6 +14137,9 @@ msgstr "Apri l'ultima cartella, la posizione predefinita delle registrazioni, o 
 msgid "Open the multi service EPG view"
 msgstr "Apri vista EPG multiservizi"
 
+msgid "Open the selected bookmark"
+msgstr ""
+
 msgid "Open the single service EPG view"
 msgstr "Apri vista EPG a servizio singolo"
 
@@ -14876,14 +14898,14 @@ msgstr "Playlist"
 msgid "Playlist filename (.m3u or .m3u8)"
 msgstr "Nome file playlist (.m3u o .m3u8)"
 
-msgid "Playlist filename (.m3u, .m3u8, .pls or .e2pls)"
-msgstr "Nome file playlist (.m3u, .m3u8, .pls o .e2pls)"
-
 msgid "Playlist loaded"
 msgstr "Playlist caricata"
 
 msgid "Playlist saved"
 msgstr "Playlist salvata"
+
+msgid "Playlists"
+msgstr ""
 
 msgid "Playpause"
 msgstr "Pausa riproduzione"
@@ -18926,6 +18948,9 @@ msgstr "Configura numero di righe visualizzate."
 
 msgid "Select the number of times to retry a task if an error occurs when running the task."
 msgstr "Seleziona numero di volte in cui ripetere un'attività se si verifica un errore durante l'esecuzione dell'attività."
+
+msgid "Select the playlist to load."
+msgstr ""
 
 msgid "Select the preferred service information to display, in addition to the service number, for the service selection pop up screen."
 msgstr "Seleziona informazioni sul servizio preferito da visualizzare, oltre al numero del servizio, nella schermata pop-up di selezione del servizio."
@@ -25738,6 +25763,9 @@ msgstr "Se abilitato, viene mostrato un avviso quando un comando interromperà i
 msgid "When enabled, action map data will be added to the debug log file."
 msgstr "Abilita questa opzione per aggiungere dati di mappatura delle azioni/controllo remoto al file di registro di debug."
 
+msgid "When enabled, allow Samba logins from old devices or Windows systems that still use NTLMv1. Not recommended: NTLMv1 is insecure and can expose your receiver and network to attackers. Only enable this as a last resort if login fails with the correct password."
+msgstr ""
+
 msgid "When enabled, allow Samba network access without a password."
 msgstr "Se abilitato, consenti l'accesso alla rete Samba senza password."
 
@@ -27206,6 +27234,9 @@ msgstr "sì (mantieni feed)"
 
 msgid "®"
 msgstr "®"
+
+#~ msgid "Playlist filename (.m3u, .m3u8, .pls or .e2pls)"
+#~ msgstr "Nome file playlist (.m3u, .m3u8, .pls o .e2pls)"
 
 #~ msgid "Blink the display while recording"
 #~ msgstr "Fai lampeggiare il display durante la registrazione"

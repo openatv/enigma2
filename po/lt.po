@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: OpenATV Enigma2\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-28 17:39+0000\n"
+"POT-Creation-Date: 2026-12-30 14:56+0000\n"
 "PO-Revision-Date: 2026-12-21 15:15+0000\n"
 "Last-Translator: Adga56 <adga56@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Lithuanian <https://hosted.weblate.org/projects/openatv/enigma2-7-0-po/lt/>\n"
@@ -350,6 +350,13 @@ msgstr "%d min."
 #, python-format
 msgid "%d min recorded"
 msgstr "%d min įrašyta"
+
+#, python-format
+msgid "%d missing file was skipped."
+msgid_plural "%d missing files were skipped."
+msgstr[0] ""
+msgstr[1] ""
+msgstr[2] ""
 
 #, python-format
 msgid "%d movie"
@@ -1859,6 +1866,9 @@ msgstr "Skirkite numerį fiziniam LNB, kurį konfigūruojate. Galėsite šį LNB
 
 msgid "Allow %s-bit"
 msgstr "Leiskite %s bitą"
+
+msgid "Allow NTLMv1 authentication"
+msgstr ""
 
 msgid "Allow duplicate recordings"
 msgstr "Leisti dubliuotus įrašus"
@@ -3553,6 +3563,10 @@ msgstr "Negalima nustatyti %s ribos ..., nutraukiama !"
 
 msgid "Cannot find any signal ..., aborting!"
 msgstr "Jokio signalo nerasta …,  nutraukiama !"
+
+#, python-format
+msgid "Cannot open '%s' as UTF-8 text."
+msgstr ""
 
 msgid "Capacity unit range"
 msgstr "Talpos vienetų diapazonas"
@@ -10651,6 +10665,9 @@ msgstr "Neteisingas"
 msgid "Invalid Help Page"
 msgstr ""
 
+msgid "Invalid JSON response from WebIF. Status information may be out of date."
+msgstr ""
+
 msgid "Invalid filename."
 msgstr ""
 
@@ -11401,6 +11418,9 @@ msgstr ""
 
 msgid "Load tags from the timer and recordings"
 msgstr "Įkelti žymes iš laikmačio ir įrašų"
+
+msgid "Load the selected playlist or open the selected directory"
+msgstr ""
 
 msgid "Load unlinked user bouquets"
 msgstr "Įjungti daugiau vartotojo paketų"
@@ -14158,6 +14178,9 @@ msgstr ""
 msgid "Open the multi service EPG view"
 msgstr "Atidaryti kelių kanalų EPG rodinį"
 
+msgid "Open the selected bookmark"
+msgstr ""
+
 msgid "Open the single service EPG view"
 msgstr "Atidaryti vienos kanalo EPG rodinį"
 
@@ -14920,13 +14943,13 @@ msgstr "Grojaraštis"
 msgid "Playlist filename (.m3u or .m3u8)"
 msgstr ""
 
-msgid "Playlist filename (.m3u, .m3u8, .pls or .e2pls)"
-msgstr ""
-
 msgid "Playlist loaded"
 msgstr ""
 
 msgid "Playlist saved"
+msgstr ""
+
+msgid "Playlists"
 msgstr ""
 
 msgid "Playpause"
@@ -18976,6 +18999,9 @@ msgid "Select the number of services to be shown in the list."
 msgstr "Konfigūruokite rodomų eilučių skaičių."
 
 msgid "Select the number of times to retry a task if an error occurs when running the task."
+msgstr ""
+
+msgid "Select the playlist to load."
 msgstr ""
 
 msgid "Select the preferred service information to display, in addition to the service number, for the service selection pop up screen."
@@ -25759,6 +25785,9 @@ msgstr ""
 
 msgid "When enabled, action map data will be added to the debug log file."
 msgstr "Įjunkite šią parinktį, jei norite pridėti veiksmų schemą / nuotolinio valdymo susiejimo duomenis į derinimo žurnalo failą."
+
+msgid "When enabled, allow Samba logins from old devices or Windows systems that still use NTLMv1. Not recommended: NTLMv1 is insecure and can expose your receiver and network to attackers. Only enable this as a last resort if login fails with the correct password."
+msgstr ""
 
 msgid "When enabled, allow Samba network access without a password."
 msgstr ""

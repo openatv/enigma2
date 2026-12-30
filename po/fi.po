@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: OpenATV Enigma2\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-28 17:39+0000\n"
+"POT-Creation-Date: 2026-12-30 14:56+0000\n"
 "PO-Revision-Date: 2026-12-30 14:49+0000\n"
 "Last-Translator: tomppaa <tomzza@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Finnish <https://hosted.weblate.org/projects/openatv/enigma2-7-0-po/fi/>\n"
@@ -327,6 +327,12 @@ msgstr "%d minuutti"
 #, python-format
 msgid "%d min recorded"
 msgstr "%d min tallennettu"
+
+#, python-format
+msgid "%d missing file was skipped."
+msgid_plural "%d missing files were skipped."
+msgstr[0] ""
+msgstr[1] ""
 
 #, python-format
 msgid "%d movie"
@@ -1817,6 +1823,9 @@ msgstr "Määritä numero LNB:lle, jota olet määrittelemässä. Voit valita t 
 
 msgid "Allow %s-bit"
 msgstr "Salli %s-bittinen"
+
+msgid "Allow NTLMv1 authentication"
+msgstr ""
 
 msgid "Allow duplicate recordings"
 msgstr "Salli päällekkäiset tallennukset"
@@ -3509,6 +3518,10 @@ msgstr "Ei voida määrittää %s rajaa ..., keskeytys !"
 
 msgid "Cannot find any signal ..., aborting!"
 msgstr "Signaalia ei löydy... keskeytetään!"
+
+#, python-format
+msgid "Cannot open '%s' as UTF-8 text."
+msgstr ""
 
 msgid "Capacity unit range"
 msgstr "Kapasiteettiyksikköjen alue"
@@ -10620,6 +10633,9 @@ msgstr "Virheellinen"
 msgid "Invalid Help Page"
 msgstr "Virheellinen ohjesivu"
 
+msgid "Invalid JSON response from WebIF. Status information may be out of date."
+msgstr ""
+
 msgid "Invalid filename."
 msgstr "Virheellinen tiedostonimi."
 
@@ -11369,6 +11385,9 @@ msgstr "Lataa toistolista"
 
 msgid "Load tags from the timer and recordings"
 msgstr "Lataa tunnisteita ajastimesta ja tallenteista"
+
+msgid "Load the selected playlist or open the selected directory"
+msgstr ""
 
 msgid "Load unlinked user bouquets"
 msgstr "Lataa linkittämättömät suosikkilistat"
@@ -14138,6 +14157,9 @@ msgstr "Avaa viimeisin kansio, elokuvien oletus sijainti tai palaa oletus sijain
 msgid "Open the multi service EPG view"
 msgstr "Avaa EPG:n monikanava näkymä"
 
+msgid "Open the selected bookmark"
+msgstr ""
+
 msgid "Open the single service EPG view"
 msgstr "Avaa yhden kanavan EPG näkymä"
 
@@ -14896,14 +14918,14 @@ msgstr "Soittolista"
 msgid "Playlist filename (.m3u or .m3u8)"
 msgstr "Toistolistan tiedostonimi (.m3u tai .m3u8)"
 
-msgid "Playlist filename (.m3u, .m3u8, .pls or .e2pls)"
-msgstr "Toistolistan tiedostonimi (.m3u, .m3u8, .pls tai .e2pls)"
-
 msgid "Playlist loaded"
 msgstr "Toistolista ladattu"
 
 msgid "Playlist saved"
 msgstr "Toistolista tallennettu"
+
+msgid "Playlists"
+msgstr ""
 
 msgid "Playpause"
 msgstr "Tauko"
@@ -18957,6 +18979,9 @@ msgstr "Määrittää näytettävän rivimäärän."
 
 msgid "Select the number of times to retry a task if an error occurs when running the task."
 msgstr "Valitse, kuinka monta kertaa tehtävää yritetään uudelleen, jos sen suorittamisen aikana ilmenee virhe."
+
+msgid "Select the playlist to load."
+msgstr ""
 
 msgid "Select the preferred service information to display, in addition to the service number, for the service selection pop up screen."
 msgstr "Valitse suosittu kanavan tieto näytettäväksi numeron lisäksi kanavan valinta ponnahdus ikkunassa."
@@ -25771,6 +25796,9 @@ msgstr ""
 msgid "When enabled, action map data will be added to the debug log file."
 msgstr "Aktivoi tämä vaihtoehto, jos haluat lisätä toimintakarttatietoja virheenkorjauslokiin."
 
+msgid "When enabled, allow Samba logins from old devices or Windows systems that still use NTLMv1. Not recommended: NTLMv1 is insecure and can expose your receiver and network to attackers. Only enable this as a last resort if login fails with the correct password."
+msgstr ""
+
 msgid "When enabled, allow Samba network access without a password."
 msgstr "Kun on käytössä, sallii Samba yhteyden ilman salasanaa."
 
@@ -27243,6 +27271,9 @@ msgstr "kyllä (pidä syötteet)"
 
 msgid "®"
 msgstr "®"
+
+#~ msgid "Playlist filename (.m3u, .m3u8, .pls or .e2pls)"
+#~ msgstr "Toistolistan tiedostonimi (.m3u, .m3u8, .pls tai .e2pls)"
 
 #~ msgid "Blink the display while recording"
 #~ msgstr "Vilkutta näyttöä tallennuksen aikana"

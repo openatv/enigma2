@@ -19,7 +19,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: OpenATV Enigma2\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-28 17:39+0000\n"
+"POT-Creation-Date: 2026-12-30 14:56+0000\n"
 "PO-Revision-Date: 2026-12-27 06:52+0000\n"
 "Last-Translator: Apachi70 <apachi70@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Turkish <https://hosted.weblate.org/projects/openatv/enigma2-7-0-po/tr/>\n"
@@ -334,6 +334,11 @@ msgstr "%d dak"
 #, python-format
 msgid "%d min recorded"
 msgstr "%d dk. kaydedildi"
+
+#, python-format
+msgid "%d missing file was skipped."
+msgid_plural "%d missing files were skipped."
+msgstr[0] ""
 
 #, python-format
 msgid "%d movie"
@@ -1861,6 +1866,9 @@ msgstr "Yapılandırdığınız fiziksel LNB'ye bir numara atayın. Bu sayede, a
 
 msgid "Allow %s-bit"
 msgstr "%s-bite izin ver"
+
+msgid "Allow NTLMv1 authentication"
+msgstr ""
 
 msgid "Allow duplicate recordings"
 msgstr "Yinelenen kayıtlara izin ver"
@@ -3611,6 +3619,10 @@ msgstr "%s sınırı belirlenemiyor ..., iptal ediliyor!"
 
 msgid "Cannot find any signal ..., aborting!"
 msgstr "Sinyal bulunamadı..., işlem iptal ediliyor!"
+
+#, python-format
+msgid "Cannot open '%s' as UTF-8 text."
+msgstr ""
 
 msgid "Capacity unit range"
 msgstr "Kapasite birimi aralığı"
@@ -10976,6 +10988,9 @@ msgstr "Geçersiz"
 msgid "Invalid Help Page"
 msgstr "Geçersiz Yardım Sayfası"
 
+msgid "Invalid JSON response from WebIF. Status information may be out of date."
+msgstr ""
+
 msgid "Invalid filename."
 msgstr "Geçersiz dosya adı."
 
@@ -11761,6 +11776,9 @@ msgstr ""
 
 msgid "Load tags from the timer and recordings"
 msgstr "Zamanlayıcıdan ve kayıtlardan etiketleri yükle"
+
+msgid "Load the selected playlist or open the selected directory"
+msgstr ""
 
 msgid "Load unlinked user bouquets"
 msgstr "Bağlantısı olmayan kullanıcı buketlerini yükle"
@@ -14636,6 +14654,9 @@ msgstr "Son açılan klasörü veya varsayılan film konumunu açın ya da bekle
 msgid "Open the multi service EPG view"
 msgstr "Çoklu kanal EPG görünümünü aç"
 
+msgid "Open the selected bookmark"
+msgstr ""
+
 msgid "Open the single service EPG view"
 msgstr "Tekli kanal EPG görünümünü aç"
 
@@ -15413,14 +15434,14 @@ msgstr "Çalma Listesi"
 msgid "Playlist filename (.m3u or .m3u8)"
 msgstr "Çalma listesi dosya adı (.m3u veya .m3u8)"
 
-msgid "Playlist filename (.m3u, .m3u8, .pls or .e2pls)"
-msgstr ""
-
 msgid "Playlist loaded"
 msgstr "Çalma listesi yüklendi"
 
 msgid "Playlist saved"
 msgstr "Çalma listesi kaydedildi"
+
+msgid "Playlists"
+msgstr ""
 
 msgid "Playpause"
 msgstr "Oynatma durdur"
@@ -19622,6 +19643,9 @@ msgstr "Gösterilecek satır sayısını yapılandırın."
 
 msgid "Select the number of times to retry a task if an error occurs when running the task."
 msgstr "Görev çalıştırılırken bir hata oluşması durumunda görevin kaç kez yeniden deneneceğini seçin."
+
+msgid "Select the playlist to load."
+msgstr ""
 
 msgid "Select the preferred service information to display, in addition to the service number, for the service selection pop up screen."
 msgstr "Kanal seçimi açılır ekranında kanal numarasına ek olarak görüntülenmesini istediğiniz tercih edilen kanal bilgilerini seçin."
@@ -26660,6 +26684,9 @@ msgstr "Bu özellik etkinleştirildiğinde, bir komut, zaman kaydırma işlevini
 
 msgid "When enabled, action map data will be added to the debug log file."
 msgstr "Hata ayıklama günlük dosyasına eylem haritası / uzaktan kumanda eşleme verileri eklemek için bu seçeneği etkinleştirin."
+
+msgid "When enabled, allow Samba logins from old devices or Windows systems that still use NTLMv1. Not recommended: NTLMv1 is insecure and can expose your receiver and network to attackers. Only enable this as a last resort if login fails with the correct password."
+msgstr ""
 
 msgid "When enabled, allow Samba network access without a password."
 msgstr "Bu özellik etkinleştirildiğinde, Samba ağ erişimine parola olmadan izin verin."

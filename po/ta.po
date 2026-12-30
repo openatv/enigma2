@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: OpenATV Enigma2\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-28 17:39+0000\n"
+"POT-Creation-Date: 2026-12-30 14:56+0000\n"
 "PO-Revision-Date: 2026-08-17 05:21+0000\n"
 "Last-Translator: தமிழ்நேரம் <tamilneram247@gmail.com>\n"
 "Language-Team: Tamil <https://hosted.weblate.org/projects/openatv/enigma2-7-0-po/ta/>\n"
@@ -331,6 +331,12 @@ msgstr "%d மணித்துளி"
 #, python-format
 msgid "%d min recorded"
 msgstr ""
+
+#, python-format
+msgid "%d missing file was skipped."
+msgid_plural "%d missing files were skipped."
+msgstr[0] ""
+msgstr[1] ""
 
 #, python-format
 msgid "%d movie"
@@ -1801,6 +1807,9 @@ msgid "Allocate a number to the physical LNB you are configuring. You will be ab
 msgstr "நீங்கள் உள்ளமைக்கும் உடல் எல்.என்.பி.க்கு ஒரு எண்ணை ஒதுக்கவும். அதே எல்.என்.பி அமைப்பை பல முறை சேமிக்க மற்ற செயற்கைக்கோள்களுக்கு (எ.கா. மின்னோடி பொருத்தப்பட்ட உணவுகள்) இந்த எல்.என்.பி."
 
 msgid "Allow %s-bit"
+msgstr ""
+
+msgid "Allow NTLMv1 authentication"
 msgstr ""
 
 msgid "Allow duplicate recordings"
@@ -3493,6 +3502,10 @@ msgstr "%s வரம்பை தீர்மானிக்க முடிய�
 
 msgid "Cannot find any signal ..., aborting!"
 msgstr "எந்த சமிக்ஞையையும் கண்டுபிடிக்க முடியவில்லை ..., கருக்கலைப்பு!"
+
+#, python-format
+msgid "Cannot open '%s' as UTF-8 text."
+msgstr ""
 
 msgid "Capacity unit range"
 msgstr ""
@@ -10575,6 +10588,9 @@ msgstr "செல்லுபடியாகாத"
 msgid "Invalid Help Page"
 msgstr "தவறான உதவிப் பக்கம்"
 
+msgid "Invalid JSON response from WebIF. Status information may be out of date."
+msgstr ""
+
 msgid "Invalid filename."
 msgstr ""
 
@@ -11324,6 +11340,9 @@ msgstr ""
 
 msgid "Load tags from the timer and recordings"
 msgstr "நேரங்குறிகருவி மற்றும் பதிவுகளிலிருந்து குறிச்சொற்களை ஏற்றவும்"
+
+msgid "Load the selected playlist or open the selected directory"
+msgstr ""
 
 msgid "Load unlinked user bouquets"
 msgstr "இணைக்கப்படாத பயனர் பூங்கொத்துகளை ஏற்றவும்"
@@ -14078,6 +14097,9 @@ msgstr ""
 msgid "Open the multi service EPG view"
 msgstr "பல பணி ஈபிசி பார்வையைத் திறக்கவும்"
 
+msgid "Open the selected bookmark"
+msgstr ""
+
 msgid "Open the single service EPG view"
 msgstr "ஒற்றை பணி EPG பார்வையைத் திறக்கவும்"
 
@@ -14836,13 +14858,13 @@ msgstr "பிளேலிச்ட்"
 msgid "Playlist filename (.m3u or .m3u8)"
 msgstr ""
 
-msgid "Playlist filename (.m3u, .m3u8, .pls or .e2pls)"
-msgstr ""
-
 msgid "Playlist loaded"
 msgstr ""
 
 msgid "Playlist saved"
+msgstr ""
+
+msgid "Playlists"
 msgstr ""
 
 msgid "Playpause"
@@ -18885,6 +18907,9 @@ msgstr "காட்டப்பட்ட வரிசைகளின் எண�
 
 msgid "Select the number of times to retry a task if an error occurs when running the task."
 msgstr "பணியை இயக்கும்போது பிழை ஏற்பட்டால், ஒரு பணியை மீண்டும் முயற்சிக்க எத்தனை முறை என்பதைத் தேர்ந்தெடுக்கவும்."
+
+msgid "Select the playlist to load."
+msgstr ""
 
 msgid "Select the preferred service information to display, in addition to the service number, for the service selection pop up screen."
 msgstr "பணி எண்ணுக்கு கூடுதலாக, பணி தேர்வு பாப் அப் திரைக்கு காண்பிக்க விருப்பமான பணி தகவல்களைத் தேர்ந்தெடுக்கவும்."
@@ -25686,6 +25711,9 @@ msgstr ""
 
 msgid "When enabled, action map data will be added to the debug log file."
 msgstr "பிழைத்திருத்த பதிவு கோப்பில் செயல் வரைபடம் / ரிமோட் கண்ட்ரோல் மேப்பிங் தரவைச் சேர்க்க இந்த விருப்பத்தை இயக்கவும்."
+
+msgid "When enabled, allow Samba logins from old devices or Windows systems that still use NTLMv1. Not recommended: NTLMv1 is insecure and can expose your receiver and network to attackers. Only enable this as a last resort if login fails with the correct password."
+msgstr ""
 
 msgid "When enabled, allow Samba network access without a password."
 msgstr ""

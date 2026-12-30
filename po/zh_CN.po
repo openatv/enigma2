@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: OpenATV Enigma2\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-28 17:39+0000\n"
+"POT-Creation-Date: 2026-12-30 14:56+0000\n"
 "PO-Revision-Date: 2026-12-30 14:49+0000\n"
 "Last-Translator: Mark Stone <mstone@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Chinese (Simplified Han script) <https://hosted.weblate.org/projects/openatv/enigma2-7-0-po/zh_Hans/>\n"
@@ -333,6 +333,12 @@ msgstr "%d 分钟"
 #, python-format
 msgid "%d min recorded"
 msgstr "已录制 %d 分钟"
+
+#, python-format
+msgid "%d missing file was skipped."
+msgid_plural "%d missing files were skipped."
+msgstr[0] ""
+msgstr[1] ""
 
 #, python-format
 msgid "%d movie"
@@ -1811,6 +1817,9 @@ msgstr "为正在配置的物理高频头分配一个数字。 您可对其他�
 
 msgid "Allow %s-bit"
 msgstr "允许 %s 位"
+
+msgid "Allow NTLMv1 authentication"
+msgstr ""
 
 msgid "Allow duplicate recordings"
 msgstr "允许重复录制"
@@ -3502,6 +3511,10 @@ msgstr "无法确定 %s 限制...，正在中止！"
 
 msgid "Cannot find any signal ..., aborting!"
 msgstr "无法找到任何信号...，正在中止！"
+
+#, python-format
+msgid "Cannot open '%s' as UTF-8 text."
+msgstr ""
 
 msgid "Capacity unit range"
 msgstr "容量单位范围"
@@ -10608,6 +10621,9 @@ msgstr "无效"
 msgid "Invalid Help Page"
 msgstr "无效的帮助页面"
 
+msgid "Invalid JSON response from WebIF. Status information may be out of date."
+msgstr ""
+
 msgid "Invalid filename."
 msgstr "文件名无效。"
 
@@ -11357,6 +11373,9 @@ msgstr "加载播放列表"
 
 msgid "Load tags from the timer and recordings"
 msgstr "从定时器和录像中加载标签"
+
+msgid "Load the selected playlist or open the selected directory"
+msgstr ""
 
 msgid "Load unlinked user bouquets"
 msgstr "载入断开链接的用户频道分组"
@@ -14118,6 +14137,9 @@ msgstr "打开上次的文件夹、默认影片位置，或在待机后返回默
 msgid "Open the multi service EPG view"
 msgstr "打开多频道 EPG 视图"
 
+msgid "Open the selected bookmark"
+msgstr ""
+
 msgid "Open the single service EPG view"
 msgstr "打开单频道 EPG 视图"
 
@@ -14876,14 +14898,14 @@ msgstr "播放列表"
 msgid "Playlist filename (.m3u or .m3u8)"
 msgstr "播放列表文件名（.m3u 或 .m3u8）"
 
-msgid "Playlist filename (.m3u, .m3u8, .pls or .e2pls)"
-msgstr "播放列表文件名（.m3u、.m3u8、.pls 或 .e2pls）"
-
 msgid "Playlist loaded"
 msgstr "已加载播放列表"
 
 msgid "Playlist saved"
 msgstr "已保存播放列表"
+
+msgid "Playlists"
+msgstr ""
 
 msgid "Playpause"
 msgstr "播放暂停"
@@ -18926,6 +18948,9 @@ msgstr "配置显示的行数。"
 
 msgid "Select the number of times to retry a task if an error occurs when running the task."
 msgstr "选择任务运行出错时的重试次数。"
+
+msgid "Select the playlist to load."
+msgstr ""
 
 msgid "Select the preferred service information to display, in addition to the service number, for the service selection pop up screen."
 msgstr "选择频道选择弹窗中，除频道号外还需显示的信息内容。"
@@ -25738,6 +25763,9 @@ msgstr "启用后，若某项命令要停止时移，则显示警告。停止或
 msgid "When enabled, action map data will be added to the debug log file."
 msgstr "启用此选项可将操作映射/远程控制映射数据添加到调试日志文件。"
 
+msgid "When enabled, allow Samba logins from old devices or Windows systems that still use NTLMv1. Not recommended: NTLMv1 is insecure and can expose your receiver and network to attackers. Only enable this as a last resort if login fails with the correct password."
+msgstr ""
+
 msgid "When enabled, allow Samba network access without a password."
 msgstr "启用后，允许无需密码通过 Samba 访问网络。"
 
@@ -27206,6 +27234,9 @@ msgstr "是（保留订阅源）"
 
 msgid "®"
 msgstr "®"
+
+#~ msgid "Playlist filename (.m3u, .m3u8, .pls or .e2pls)"
+#~ msgstr "播放列表文件名（.m3u、.m3u8、.pls 或 .e2pls）"
 
 #~ msgid "Blink the display while recording"
 #~ msgstr "录制时闪烁显示屏"

@@ -11,7 +11,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: OpenATV Enigma2\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-28 17:39+0000\n"
+"POT-Creation-Date: 2026-12-30 14:56+0000\n"
 "PO-Revision-Date: 2026-12-03 12:51+0000\n"
 "Last-Translator: igorrrrr <igorrrrr@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Ukrainian <https://hosted.weblate.org/projects/openatv/enigma2-7-0-po/uk/>\n"
@@ -353,6 +353,13 @@ msgstr "%d хв"
 #, python-format
 msgid "%d min recorded"
 msgstr "Записано %d хв"
+
+#, python-format
+msgid "%d missing file was skipped."
+msgid_plural "%d missing files were skipped."
+msgstr[0] ""
+msgstr[1] ""
+msgstr[2] ""
 
 #, python-format
 msgid "%d movie"
@@ -1852,6 +1859,9 @@ msgstr "Призначіть номер фізичному LNB, який Ви н
 
 msgid "Allow %s-bit"
 msgstr "Дозволити %s-бітний"
+
+msgid "Allow NTLMv1 authentication"
+msgstr ""
 
 msgid "Allow duplicate recordings"
 msgstr "Дозволити дублювання записів"
@@ -3544,6 +3554,10 @@ msgstr "Не вдається визначити ліміт %s ..., скасов
 
 msgid "Cannot find any signal ..., aborting!"
 msgstr "Неможливо знайти будь-який сигнал ..., скасовується!"
+
+#, python-format
+msgid "Cannot open '%s' as UTF-8 text."
+msgstr ""
 
 msgid "Capacity unit range"
 msgstr "Діапазон одиниць вимірювання ємності"
@@ -10659,6 +10673,9 @@ msgstr "Некоректний"
 msgid "Invalid Help Page"
 msgstr "Недійсна сторінка довідки"
 
+msgid "Invalid JSON response from WebIF. Status information may be out of date."
+msgstr ""
+
 msgid "Invalid filename."
 msgstr "Неприпустиме ім'я файлу."
 
@@ -11409,6 +11426,9 @@ msgstr ""
 
 msgid "Load tags from the timer and recordings"
 msgstr "Завантажте теги з таймера і записів"
+
+msgid "Load the selected playlist or open the selected directory"
+msgstr ""
 
 msgid "Load unlinked user bouquets"
 msgstr "Завантаження невибраних фаворитів користувача"
@@ -14173,6 +14193,9 @@ msgstr "Відкривайте останню папку — стандартн�
 msgid "Open the multi service EPG view"
 msgstr "Відкрити багатоканальний перегляд ЕПГ"
 
+msgid "Open the selected bookmark"
+msgstr ""
+
 msgid "Open the single service EPG view"
 msgstr "Відкрити перегляд одиничного ЕПГ"
 
@@ -14935,14 +14958,14 @@ msgstr "Список відтворення"
 msgid "Playlist filename (.m3u or .m3u8)"
 msgstr "Ім’я файлу списку відтворення (.m3u або .m3u8)"
 
-msgid "Playlist filename (.m3u, .m3u8, .pls or .e2pls)"
-msgstr ""
-
 msgid "Playlist loaded"
 msgstr "Плейлист завантажено"
 
 msgid "Playlist saved"
 msgstr "Плейлист збережено"
+
+msgid "Playlists"
+msgstr ""
 
 msgid "Playpause"
 msgstr "Пауза"
@@ -18994,6 +19017,9 @@ msgstr "Встановлення кількості відображуваних
 
 msgid "Select the number of times to retry a task if an error occurs when running the task."
 msgstr "Виберіть кількість разів, коли потрібно повторити завдання, якщо під час його виконання виникла помилка."
+
+msgid "Select the playlist to load."
+msgstr ""
 
 msgid "Select the preferred service information to display, in addition to the service number, for the service selection pop up screen."
 msgstr "Виберіть потрібну інформацію про канал, яка відображатиметься, окрім номера каналу, на спливаючому екрані вибору каналу."
@@ -25810,6 +25836,9 @@ msgstr "Якщо цю функцію ввімкнено, у разі викон�
 
 msgid "When enabled, action map data will be added to the debug log file."
 msgstr "Увімкніть цю опцію, щоб додати дані відображення карти дій/віддаленого керування до файлу журналу налагодження."
+
+msgid "When enabled, allow Samba logins from old devices or Windows systems that still use NTLMv1. Not recommended: NTLMv1 is insecure and can expose your receiver and network to attackers. Only enable this as a last resort if login fails with the correct password."
+msgstr ""
 
 msgid "When enabled, allow Samba network access without a password."
 msgstr "Якщо ввімкнено, дозволити доступ до мережі Samba без пароля."

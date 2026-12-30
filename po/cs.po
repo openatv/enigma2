@@ -11,7 +11,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: OpenATV Enigma2\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-28 17:39+0000\n"
+"POT-Creation-Date: 2026-12-30 14:56+0000\n"
 "PO-Revision-Date: 2026-12-03 12:51+0000\n"
 "Last-Translator: Petr Turek <turekdesign99@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Czech <https://hosted.weblate.org/projects/openatv/enigma2-7-0-po/cs/>\n"
@@ -352,6 +352,13 @@ msgstr "%d min"
 #, python-format
 msgid "%d min recorded"
 msgstr "Zaznamenáno %d minut"
+
+#, python-format
+msgid "%d missing file was skipped."
+msgid_plural "%d missing files were skipped."
+msgstr[0] ""
+msgstr[1] ""
+msgstr[2] ""
 
 #, python-format
 msgid "%d movie"
@@ -1851,6 +1858,9 @@ msgstr "Přidělte číslo fyzickému LNB, který konfigurujete. Tento LNB budet
 
 msgid "Allow %s-bit"
 msgstr "Povolit %s-bit"
+
+msgid "Allow NTLMv1 authentication"
+msgstr ""
 
 msgid "Allow duplicate recordings"
 msgstr "Povolit duplicitní nahrávky"
@@ -3543,6 +3553,10 @@ msgstr "Nelze určit %s limit ..., ruší se!"
 
 msgid "Cannot find any signal ..., aborting!"
 msgstr "Nelze najít žádný signál ..., končím!"
+
+#, python-format
+msgid "Cannot open '%s' as UTF-8 text."
+msgstr ""
 
 msgid "Capacity unit range"
 msgstr "Rozsah kapacity zařízení"
@@ -10658,6 +10672,9 @@ msgstr "Neplatný"
 msgid "Invalid Help Page"
 msgstr "Neplatná stránka s nápovědou"
 
+msgid "Invalid JSON response from WebIF. Status information may be out of date."
+msgstr ""
+
 msgid "Invalid filename."
 msgstr "Neplatný název souboru."
 
@@ -11408,6 +11425,9 @@ msgstr ""
 
 msgid "Load tags from the timer and recordings"
 msgstr "Načtení značek z časovače a nahrávek"
+
+msgid "Load the selected playlist or open the selected directory"
+msgstr ""
 
 msgid "Load unlinked user bouquets"
 msgstr "Načíst nepropojené uživatelské přehledy"
@@ -14172,6 +14192,9 @@ msgstr "Otevření poslední složky, výchozího umístění filmu nebo návrat
 msgid "Open the multi service EPG view"
 msgstr "Otevřít zobrazení EPG pro více služeb"
 
+msgid "Open the selected bookmark"
+msgstr ""
+
 msgid "Open the single service EPG view"
 msgstr "Otevřít zobrazení EPG pro jednu službu"
 
@@ -14934,14 +14957,14 @@ msgstr "Seznam skladeb"
 msgid "Playlist filename (.m3u or .m3u8)"
 msgstr "Název souboru seznamu skladeb (.m3u nebo .m3u8)"
 
-msgid "Playlist filename (.m3u, .m3u8, .pls or .e2pls)"
-msgstr ""
-
 msgid "Playlist loaded"
 msgstr "Seznam načten"
 
 msgid "Playlist saved"
 msgstr "Seznam uložen"
+
+msgid "Playlists"
+msgstr ""
 
 msgid "Playpause"
 msgstr "Pauza"
@@ -18993,6 +19016,9 @@ msgstr "Nastavuje počet zobrazených řádků."
 
 msgid "Select the number of times to retry a task if an error occurs when running the task."
 msgstr "Vyberte, kolikrát se má úloha opakovat, pokud při jejím spuštění dojde k chybě."
+
+msgid "Select the playlist to load."
+msgstr ""
 
 msgid "Select the preferred service information to display, in addition to the service number, for the service selection pop up screen."
 msgstr "Vyberte preferované informace o službě, které se mají zobrazit, kromě čísla služby, na vyskakovací obrazovce s výběrem služby."
@@ -25809,6 +25835,9 @@ msgstr "Pokud je tato funkce povolena, zobrazí se varování, pokud příkaz za
 
 msgid "When enabled, action map data will be added to the debug log file."
 msgstr "Tuto možnost povolte, chcete-li do souboru protokolu ladění přidat data mapování akcí / vzdáleného ovládání."
+
+msgid "When enabled, allow Samba logins from old devices or Windows systems that still use NTLMv1. Not recommended: NTLMv1 is insecure and can expose your receiver and network to attackers. Only enable this as a last resort if login fails with the correct password."
+msgstr ""
 
 msgid "When enabled, allow Samba network access without a password."
 msgstr "Pokud je povoleno, povolí přístup k síti Samba bez hesla."

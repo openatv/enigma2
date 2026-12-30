@@ -9,7 +9,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: OpenATV Enigma2\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-28 17:39+0000\n"
+"POT-Creation-Date: 2026-12-30 14:56+0000\n"
 "PO-Revision-Date: 2026-08-17 05:14+0000\n"
 "Last-Translator: igorrrrr <igorzhugan66@gmail.com>\n"
 "Language-Team: Russian <https://hosted.weblate.org/projects/openatv/enigma2-7-0-po/ru/>\n"
@@ -351,6 +351,13 @@ msgstr "%d мин"
 #, python-format
 msgid "%d min recorded"
 msgstr ""
+
+#, python-format
+msgid "%d missing file was skipped."
+msgid_plural "%d missing files were skipped."
+msgstr[0] ""
+msgstr[1] ""
+msgstr[2] ""
 
 #, python-format
 msgid "%d movie"
@@ -1842,6 +1849,9 @@ msgid "Allocate a number to the physical LNB you are configuring. You will be ab
 msgstr "Присвойте номер физическому LNB, который настраиваете. Вы сможете повторно выбрать этот конвертер для других спутников (например, при использовании моторизованных антенн), чтобы не настраивать один и тот же LNB несколько раз."
 
 msgid "Allow %s-bit"
+msgstr ""
+
+msgid "Allow NTLMv1 authentication"
 msgstr ""
 
 msgid "Allow duplicate recordings"
@@ -3535,6 +3545,10 @@ msgstr "Невозможно определить предел %s ..., отме�
 
 msgid "Cannot find any signal ..., aborting!"
 msgstr "Сигнал не найден, прерываем!"
+
+#, python-format
+msgid "Cannot open '%s' as UTF-8 text."
+msgstr ""
 
 msgid "Capacity unit range"
 msgstr ""
@@ -10626,6 +10640,9 @@ msgstr "Недопустимый"
 msgid "Invalid Help Page"
 msgstr ""
 
+msgid "Invalid JSON response from WebIF. Status information may be out of date."
+msgstr ""
+
 msgid "Invalid filename."
 msgstr ""
 
@@ -11376,6 +11393,9 @@ msgstr ""
 
 msgid "Load tags from the timer and recordings"
 msgstr "Загрузить теги с таймера и записи"
+
+msgid "Load the selected playlist or open the selected directory"
+msgstr ""
 
 msgid "Load unlinked user bouquets"
 msgstr "Загружать невыбранные букеты пользователя"
@@ -14133,6 +14153,9 @@ msgstr ""
 msgid "Open the multi service EPG view"
 msgstr "Открыть мультисервисный просмотр EPG"
 
+msgid "Open the selected bookmark"
+msgstr ""
+
 msgid "Open the single service EPG view"
 msgstr "Открыть просмотр EPG для одного канала"
 
@@ -14895,13 +14918,13 @@ msgstr "Список воспроизведения"
 msgid "Playlist filename (.m3u or .m3u8)"
 msgstr ""
 
-msgid "Playlist filename (.m3u, .m3u8, .pls or .e2pls)"
-msgstr ""
-
 msgid "Playlist loaded"
 msgstr ""
 
 msgid "Playlist saved"
+msgstr ""
+
+msgid "Playlists"
 msgstr ""
 
 msgid "Playpause"
@@ -18951,6 +18974,9 @@ msgid "Select the number of services to be shown in the list."
 msgstr "Настройка количества отображаемых строк."
 
 msgid "Select the number of times to retry a task if an error occurs when running the task."
+msgstr ""
+
+msgid "Select the playlist to load."
 msgstr ""
 
 msgid "Select the preferred service information to display, in addition to the service number, for the service selection pop up screen."
@@ -25758,6 +25784,9 @@ msgstr ""
 
 msgid "When enabled, action map data will be added to the debug log file."
 msgstr "Включите этот параметр, чтобы добавить данные сопоставления карты действий / удалённого управления в файл лога отладки."
+
+msgid "When enabled, allow Samba logins from old devices or Windows systems that still use NTLMv1. Not recommended: NTLMv1 is insecure and can expose your receiver and network to attackers. Only enable this as a last resort if login fails with the correct password."
+msgstr ""
 
 msgid "When enabled, allow Samba network access without a password."
 msgstr ""
