@@ -557,6 +557,18 @@ eServiceFactoryMP3::eServiceFactoryMP3() {
 		extensions.push_back("wmv");
 		extensions.push_back("wma");
 		extensions.push_back("webm");
+		extensions.push_back("mpeg");
+		extensions.push_back("mpe");
+		extensions.push_back("pva");
+		extensions.push_back("rm");
+		extensions.push_back("rmvb");
+		extensions.push_back("m2a");
+		extensions.push_back("mka");
+		extensions.push_back("oga");
+		extensions.push_back("ac3");
+		extensions.push_back("amr");
+		extensions.push_back("ape");
+		extensions.push_back("wv");
 		extensions.push_back("m3u8");
 		extensions.push_back("stream");
 		sc->addServiceFactory(eServiceFactoryMP3::id, this, extensions);
@@ -1279,7 +1291,7 @@ eServiceMP3::eServiceMP3(eServiceReference ref)
 
 	m_sourceinfo.is_video = FALSE;
 	m_sourceinfo.audiotype = atUnknown;
-	if ((strcasecmp(ext, ".mpeg") && strcasecmp(ext, ".mpg") && strcasecmp(ext, ".vob") && strcasecmp(ext, ".bin") &&
+	if ((strcasecmp(ext, ".mpeg") && strcasecmp(ext, ".mpe") && strcasecmp(ext, ".mpg") && strcasecmp(ext, ".vob") && strcasecmp(ext, ".bin") &&
 		 strcasecmp(ext, ".dat")) == 0) {
 		m_sourceinfo.containertype = ctMPEGPS;
 		m_sourceinfo.is_video = TRUE;
@@ -1304,6 +1316,9 @@ eServiceMP3::eServiceMP3(eServiceReference ref)
 		m_sourceinfo.is_video = TRUE;
 	} else if (strcasecmp(ext, ".webm") == 0) {
 		m_sourceinfo.containertype = ctMKV;
+		m_sourceinfo.is_video = TRUE;
+	} else if (strcasecmp(ext, ".rm") == 0 || strcasecmp(ext, ".rmvb") == 0 || strcasecmp(ext, ".pva") == 0 ||
+			   strcasecmp(ext, ".flv") == 0) {
 		m_sourceinfo.is_video = TRUE;
 	} else if (strcasecmp(ext, ".m4a") == 0) {
 		m_sourceinfo.containertype = ctMP4;
