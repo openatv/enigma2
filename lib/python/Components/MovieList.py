@@ -13,6 +13,7 @@ from skin import fonts, getSkinFactor, parameters, parseFont
 from Components.config import config
 from Components.FileList import AUDIO_EXTENSIONS, DVD_EXTENSIONS, IMAGE_EXTENSIONS, KNOWN_EXTENSIONS, MOVIE_EXTENSIONS, PLAYLIST_EXTENSIONS
 from Components.GUIComponent import GUIComponent
+from Components.International import international
 from Components.MovieListSettings import movieListSettings
 from Components.MovieListStyle import movieListStyles
 from Components.MultiContent import MultiContentEntryPixmapAlphaBlend, MultiContentEntryPixmapAlphaTest, MultiContentEntryProgress, MultiContentEntryText
@@ -689,6 +690,9 @@ class MovieList(GUIComponent):
 			self.moviePreviews[path] = pixmap
 			self.invalidateMoviePaths((path,))
 
+	def updateFirstFileEntry(self):
+		self.firstFileEntry = next((index for index, row in enumerate(self.list) if not row[0].flags & eServiceReference.mustDescent), len(self.list))
+
 	def moveToFirstMovie(self):
 		if self.firstFileEntry < len(self.list):
 			self.instance.moveSelectionTo(self.firstFileEntry)
@@ -948,7 +952,7 @@ class MovieList(GUIComponent):
 							self.parentDirectory = index
 							break
 		self.root = root
-		self.firstFileEntry = next((index for index, row in enumerate(self.list) if not row[0].flags & eServiceReference.mustDescent), len(self.list))
+		self.updateFirstFileEntry()
 		self.updateRecordingLengths()
 		# Finally, store a list of all tags which were found. these can be presented to the user to filter the list.
 		# ML: Only use the tags that occur more than once in the list OR that were really in the tag set of some file.
@@ -991,15 +995,15 @@ class MovieList(GUIComponent):
 		ref = x[0]  # x = ref, info, begin, ...
 		name = x[1] and x[1].getName(ref)
 		if ref.flags & eServiceReference.mustDescent:
-			return 0, name and name.lower() or "", -x[2]
-		return 1, name and name.lower() or "", -x[2]
+			return 0, international.alphabeticSortKey(name), -x[2]
+		return 1, international.alphabeticSortKey(name), -x[2]
 
 	def buildAlphaDateSortKey(self, x):  # As for buildAlphaNumericSortKey, but without negating dates.
 		ref = x[0]  # x = ref, info, begin, ...
 		name = x[1] and x[1].getName(ref)
 		if ref.flags & eServiceReference.mustDescent:
-			return 0, name and name.lower() or "", x[2]
-		return 1, name and name.lower() or "", x[2]
+			return 0, international.alphabeticSortKey(name), x[2]
+		return 1, international.alphabeticSortKey(name), x[2]
 
 	def buildAlphaNumericFlatSortKey(self, x):
 		ref = x[0]
@@ -1010,7 +1014,7 @@ class MovieList(GUIComponent):
 				p = split(p[0])
 			name = p[1]
 		# print(f"[MovieList] Sorting for '{name}'.")
-		return 1, name and name.lower() or "", -x[2]
+		return 1, international.alphabeticSortKey(name), -x[2]
 
 	def buildBeginTimeSortKey(self, x):
 		ref = x[0]  # x = ref, info, begin, ...

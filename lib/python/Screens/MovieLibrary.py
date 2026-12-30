@@ -7,6 +7,7 @@ from enigma import eServiceReference, eTimer
 
 from Components.ActionMap import HelpableActionMap
 from Components.config import config
+from Components.International import international
 from Components.MovieLibrary import MovieLibraryClient, MovieVirtualFolders, movieLibrary
 from Components.MovieList import MovieList, MovieListServiceInfo
 from Components.MovieListSettings import movieListSettings
@@ -89,9 +90,14 @@ class MovieFolderView:
 		parents = [x for x in remaining if x[1] is None]
 		remaining = [x for x in remaining if x[1] is not None]
 		sortType = self.screen.list.sort_type
-		reverse = sortType in (MovieList.SORT_RECORDED, MovieList.SORT_ALPHANUMERIC_REVERSE, MovieList.SORT_ALPHANUMERIC_FLAT_REVERSE)
+		reverse = sortType in (MovieList.SORT_RECORDED, MovieList.SORT_ALPHANUMERIC_REVERSE, MovieList.SORT_ALPHANUMERIC_FLAT_REVERSE, MovieList.SORT_ALPHAREV_DATE_NEWEST_FIRST)
 		dateSort = sortType in (MovieList.SORT_RECORDED, MovieList.SORT_RECORDED_REVERSE)
-		key = (lambda row: row[2]) if dateSort else (lambda row: row[1].getName(row[0]).casefold())
+
+		def nameKey(row):  # Real folders stay apart from the other names as before: their name is a path, and the collation of a locale ignores the "/".
+			realFolder = row[0].flags & eServiceReference.mustDescent and row[0].getPath().startswith("/")
+			return not realFolder, international.alphabeticSortKey(row[1].getName(row[0]))
+
+		key = (lambda row: row[2]) if dateSort else nameKey
 		if config.movielist.groupFoldersFirst.value:
 			self.rootRows = parents + sorted(virtualRows, key=key, reverse=reverse) + remaining
 		else:
@@ -118,6 +124,7 @@ class MovieFolderView:
 			self.cached = self.rootCached
 			rows = self.rootRows
 		movieList.list = rows
+		movieList.updateFirstFileEntry()
 		movieList.markedPaths.intersection_update(x[0].getPath() for x in rows)
 		if self.cached:
 			movieList.movieMetadata = {x[0].getPath(): x[1].item for x in rows if x[1] is not None}
@@ -442,7 +449,7 @@ class MovieLibraryView:
 			if len(items) == 1 and not result.get("hasMore") and isfile(items[0].get("path") or ""):  # A group with one file plays directly.
 				self.parameters = self.history.pop()[0]
 				self.updatePageActions()
-				self.playServices([self.createService(items[0])])
+				self.screen.playServices([self.createService(items[0])])
 				return
 		current = self.list.getCurrent()
 		currentPath = self.restorePath or (current.getPath() if current is not None else "")
@@ -472,6 +479,7 @@ class MovieLibraryView:
 		self.list.markedPaths.intersection_update(self.libraryItems)
 		self.screen["MovieSelectionStatus"].text = ngettext("%d movie selected", "%d movies selected", len(self.list.markedPaths)) % len(self.list.markedPaths) if self.list.markedPaths else ""
 		self.list.list = rows
+		self.list.updateFirstFileEntry()
 		self.list.movieMetadata = dict(self.libraryItems)
 		self.list.moviePosters.clear()
 		self.list.moviePreviews.clear()
@@ -555,7 +563,7 @@ class MovieLibraryView:
 		elif not isfile(service.getPath()):
 			self.session.open(MessageBox, _("This movie is currently unavailable. Check its storage device or network mount."), type=MessageBox.TYPE_INFO)
 		else:
-			self.playServices([service])
+			self.screen.playServices([service])
 
 	def seasonsLoaded(self, item, result):
 		self.setBusy(False)
@@ -646,11 +654,6 @@ class MovieLibraryView:
 			self.parameters.update(page=1)
 			self.parameters[field] = value.strip()
 			self.load()
-
-	def playServices(self, services, index=0):
-		if 0 <= index < len(services):
-			MovieLibraryView.returnState = (dict(self.parameters), list(self.history), services[index].getPath())
-		self.screen.playServices(services, index)
 
 	def getCurrentSelection(self):
 		return self.list.l.getCurrentSelection()

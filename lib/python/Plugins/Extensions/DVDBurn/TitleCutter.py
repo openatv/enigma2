@@ -1,7 +1,7 @@
 from enigma import iPlayableService, iServiceInformation
 
 from Components.ServiceEventTracker import ServiceEventTracker
-from Plugins.Extensions.CutListEditor.plugin import CutListEditor
+from Plugins.Extensions.CutListEditor.ui import CutListEditor
 from Tools.Directories import fileExists
 
 

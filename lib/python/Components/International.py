@@ -1,7 +1,7 @@
 # -*- coding: UTF-8 -*-
 
 from gettext import NullTranslations, bindtextdomain, install, textdomain, translation
-from locale import Error as LocaleError, LC_ALL, LC_COLLATE, LC_CTYPE, LC_MESSAGES, LC_MONETARY, LC_NUMERIC, LC_TIME, setlocale
+from locale import Error as LocaleError, LC_ALL, LC_COLLATE, LC_CTYPE, LC_MESSAGES, LC_MONETARY, LC_NUMERIC, LC_TIME, setlocale, strxfrm
 from os import environ, listdir
 from os.path import isdir
 import gettext as gettextModule
@@ -878,6 +878,14 @@ class International:
 	def getGStreamerSubtitleEncoding(self, item=None):
 		language = self.getLanguage(item)
 		return self.LANGUAGE_DATA[language][self.LANG_ENCODING] if language in self.LANGUAGE_DATA else "ISO-8859-15"
+
+	def alphabeticSortKey(self, name):  # Sort key for names in the alphabet of the active locale (LC_COLLATE), ignoring case.
+		sortKey = name.lower() if name else ""
+		try:
+			sortKey = strxfrm(sortKey)
+		except (OSError, ValueError):  # The name contains characters that can't be transformed.
+			pass
+		return sortKey
 
 
 international = International()

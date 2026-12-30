@@ -33,7 +33,7 @@ class Pixmap(Renderer):
 	def changed(self, what):
 		self.updateAnimationPolicy()
 		if what[0] != self.CHANGED_CLEAR:
-			if what[0] in (self.CHANGED_SPECIFIC, self.CHANGED_DEFAULT) and self.instance and self.source and hasattr(self.source, "text") and self.pixmaps:
+			if what[0] in (self.CHANGED_SPECIFIC, self.CHANGED_DEFAULT) and self.instance and self.source and self.pixmaps and hasattr(self.source, "text"):
 				text = self.source.text
 				index = int(text) if text and text.isnumeric() else 0
 				if 0 <= index < len(self.pixmaps):

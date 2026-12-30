@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: OpenATV Enigma2\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-21 11:43+0000\n"
+"POT-Creation-Date: 2026-12-30 14:56+0000\n"
 "PO-Revision-Date: 2026-08-16 16:13+0000\n"
 "Last-Translator: T. Rylle <dk-translation@pm.me>\n"
 "Language-Team: Danish <https://hosted.weblate.org/projects/openatv/enigma2-7-0-po/da/>\n"
@@ -329,6 +329,12 @@ msgid "%d min recorded"
 msgstr ""
 
 #, python-format
+msgid "%d missing file was skipped."
+msgid_plural "%d missing files were skipped."
+msgstr[0] ""
+msgstr[1] ""
+
+#, python-format
 msgid "%d movie"
 msgid_plural "%d movies"
 msgstr[0] ""
@@ -504,7 +510,7 @@ msgstr "%s %02d.%02d."
 
 #, python-format
 msgid "%s %s advanced remote control (native)"
-msgstr "%s %s avenceret fjernbetjening (oprindelig)"
+msgstr "%s %s avanceret fjernbetjening (oprindelig)"
 
 #, python-format
 msgid "%s %s front panel"
@@ -1421,6 +1427,9 @@ msgstr "Tilføj kanal til Buket"
 msgid "Add Service To Favorites"
 msgstr "Tilføj kanal til favoritter"
 
+msgid "Add Sub-Bouquet"
+msgstr ""
+
 msgid "Add Timer"
 msgstr "Tilføj Timer"
 
@@ -1801,6 +1810,9 @@ msgstr "Alloker et nummer til den fysiske LNB du konfigurerer. Du kan vælge den
 msgid "Allow %s-bit"
 msgstr ""
 
+msgid "Allow NTLMv1 authentication"
+msgstr ""
+
 msgid "Allow duplicate recordings"
 msgstr ""
 
@@ -1834,27 +1846,11 @@ msgstr ""
 msgid "Allows you to adjust how long the resolution information is displayed on screen."
 msgstr "Tillader dig at justere mængeden af tid opsøsningsinformationen vises på skærmen."
 
-msgid "When enabled, GStreamer debug log files will be created. GStreamer log files contain detailed information documenting most of the GStreamer actions and functions. These logs can assist the developers to find and fix issues in GStreamer."
-msgstr ""
-
-msgid "When enabled, GStreamer pipeline graph files will be created for software decoded media files. These are '.dot' files that describe the topology of the media playback pipeline, along with the capabilities negotiated in each link."
-msgstr ""
-
-msgid "When enabled, log files will be created. Log files contain detailed information documenting most of the system actions and functions. These logs can assist the developers to find and fix issues in the system."
-msgstr "Tillader dig at aktivere fejlsøgningslogge. De indeholder en meget detaljeret information af alt hvad systemet gør."
-
 msgid "Allows you to enable/disable displaying icons on the front panel."
 msgstr "Tillader dig at aktivere/deaktivere visning af ikoner på frontpladen."
 
 msgid "Allows you to hide the extensions of known file types."
 msgstr "Tillader dig at skjule filendelsen for kendte filtyper."
-
-#, fuzzy
-msgid "Select the maximum size of any single log file. Larger files are trimmed regularly by removing the oldest entries."
-msgstr "Tillader dig at sætte den maksimale størrelse på fejlsøgningsloggen (MB). Når den størrelse nås, oprettes der en ny fil."
-
-msgid "When enabled, show the Log Manager option in the Extensions screen."
-msgstr "Tillader dig at vise/skjule Log-håndtering i udvidelsesmenuen (blå knap)"
 
 msgid "Allows you to show/hide OScam/CCcam in the Extension Menu screen (BLUE button)."
 msgstr ""
@@ -1944,9 +1940,6 @@ msgid "American football"
 msgstr "Amerikansk fodbold"
 
 msgid "Amharic"
-msgstr ""
-
-msgid "Amlogic"
 msgstr ""
 
 msgid "Amlogic remote"
@@ -2072,7 +2065,7 @@ msgid "Are you ready to run the script?"
 msgstr "Er du klar til at køre skriptet ?"
 
 msgid "Are you sure to cancel all changes?"
-msgstr "Vil du virkelig fotryde alle ændringer ?"
+msgstr "Vil du virkelig fortryde alle ændringer ?"
 
 msgid "Are you sure to delete all cuts and marks?"
 msgstr "Vil du virkelig slette alle klip og mærker ?"
@@ -2090,6 +2083,9 @@ msgstr "Vil du virkelig fjerne alle kabelkanaler ?"
 
 msgid "Are you sure to remove all terrestrial services?"
 msgstr "Vil du virkelig fjerne alle DVB-T kanaler ?"
+
+msgid "Are you sure to remove this bouquet and all its sub-bouquets?"
+msgstr ""
 
 msgid "Are you sure to remove this entry?"
 msgstr "Vil du virkelig slette dette element ?"
@@ -2783,13 +2779,10 @@ msgstr ""
 msgid "Blank screen"
 msgstr ""
 
-msgid "Blink the display while recording"
-msgstr ""
-
-msgid "Blink the entire front panel display during recordings. This does not affect the REC symbol or the clock separator."
-msgstr ""
-
 msgid "Blink the power LED while recording"
+msgstr ""
+
+msgid "Blinking Display"
 msgstr ""
 
 msgid "Blinking REC"
@@ -2973,9 +2966,6 @@ msgstr ""
 msgid "Broadcasting/Press"
 msgstr "Broadcasting/Press"
 
-msgid "Broadcom"
-msgstr ""
-
 msgid "Broadcom default"
 msgstr ""
 
@@ -3027,7 +3017,7 @@ msgid "Bulgaria"
 msgstr "Bulgarien"
 
 msgid "Bulgarian"
-msgstr "Bulgarisk"
+msgstr "Bulgarsk"
 
 msgid "Burkina Faso"
 msgstr "Burkina Faso"
@@ -3426,11 +3416,11 @@ msgstr "Afbryd alle ændringer og afslut alle menuer"
 msgid "Cancel any changed tags and exit"
 msgstr ""
 
-msgid "Cancel any changes to the active locale/language and exit all menus"
-msgstr "Afbryd alle ændringer af aktiv område/sprog og afslut alle menuer"
-
 msgid "Cancel any changes to the active locale/language and exit"
 msgstr "Afbryd alle ændringer af det aktive område/sprog og afslut"
+
+msgid "Cancel any changes to the active locale/language and exit all menus"
+msgstr "Afbryd alle ændringer af aktiv område/sprog og afslut alle menuer"
 
 msgid "Cancel any text changes and exit"
 msgstr "Afbryd enhver tekstændring og afslut"
@@ -3517,6 +3507,10 @@ msgstr ""
 
 msgid "Cannot find any signal ..., aborting!"
 msgstr "Kan ikke finde noget signal ..., afbryder !"
+
+#, python-format
+msgid "Cannot open '%s' as UTF-8 text."
+msgstr ""
 
 msgid "Capacity unit range"
 msgstr ""
@@ -3680,7 +3674,7 @@ msgid "Channel 1"
 msgstr "Kanal 1"
 
 msgid "Channel 1 with prime time"
-msgstr "Kanal 1 med Primtime"
+msgstr "Kanal 1 med Primetime"
 
 msgid "Channel And EPG Import"
 msgstr ""
@@ -3904,10 +3898,6 @@ msgstr ""
 msgid "Choice List Selection Actions"
 msgstr ""
 
-#, python-format
-msgid "Choose where to put \"%s\""
-msgstr "Vælg placering af \"%s\""
-
 msgid "Choose Tuner"
 msgstr "Vælg Tuner"
 
@@ -3980,6 +3970,10 @@ msgstr "Vælg hvad du vil have '0' knappen til at gøre når PiP er aktiv."
 msgid "Choose where to mount your devices to:"
 msgstr "Vælg hvor dine enheder mountes til:"
 
+#, python-format
+msgid "Choose where to put \"%s\""
+msgstr "Vælg placering af \"%s\""
+
 msgid "Choose which level of menu/setting's to display. 'Expert'-level shows all items."
 msgstr "Vælg på hvilket niveau menu/indstillinger skal vises. Niveauet 'Ekspert' viser alle elementer."
 
@@ -3996,7 +3990,7 @@ msgid "Chuvash"
 msgstr ""
 
 msgid "Circular LNB"
-msgstr "Cirkuær LBN"
+msgstr "Cirkulær LNB"
 
 msgid "Circular left"
 msgstr "Rundel Venstre"
@@ -4082,7 +4076,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 msgid "Click the button on your remote you want to change."
-msgstr "Klik på den kanp på din fjernbetjening du ønsker at ændre"
+msgstr "Klik på den knap på din fjernbetjening du ønsker at ændre"
 
 msgid "Client"
 msgstr ""
@@ -4533,10 +4527,10 @@ msgid "Configure the font size of the subtitles."
 msgstr "Konfigurer skriftstørrelsen for undertekster."
 
 msgid "Configure the font size relative to default size, so 1 increases by 1 point size, and -1 decreases by 1 point size."
-msgstr "Konfigurere skriftstørelse relativ til standardstørrelse, så 1 øger med 1 punkts størrelse og -1 mindsker med 1 punkts størrelse."
+msgstr "Konfigurere skriftstørrelse relativ til standardstørrelse, så 1 øger med 1 punkts størrelse og -1 mindsker med 1 punkts størrelse."
 
 msgid "Configure the font size relative to skin size, so 1 increases by 1 point size, and -1 decreases by 1 point size."
-msgstr "Konfigurere skriftstørelse relativ til Temastørrelse, så 1 øger med 1 punkts størrelse og -1 mindsker med 1 punkts størrelse."
+msgstr "Konfigurere skriftstørrelse relativ til Temastørrelse, så 1 øger med 1 punkts størrelse og -1 mindsker med 1 punkts størrelse."
 
 msgid "Configure the fourth audio language."
 msgstr "Konfigurere det fjerde lydsprog."
@@ -4578,10 +4572,10 @@ msgid "Configure the longitude of your location."
 msgstr "Konfigurer længdegraden af din placering."
 
 msgid "Configure the minimum amount of disk space to be available for recordings. When the amount of space drops below this value, deleted items will be removed from the trashcan."
-msgstr "Konfigurer den mindste mængde diskplads der skal være tilgængelig for optagelser. Når mængden af plads falder under denne værdi, vil slettede elementer blive fjernet fra skarldespanden."
+msgstr "Konfigurer den mindste mængde diskplads der skal være tilgængelig for optagelser. Når mængden af plads falder under denne værdi, vil slettede elementer blive fjernet fra skraldespanden."
 
 msgid "Configure the minimum width before showing the 'i' icon, '0' is equal to not showing the icon at all."
-msgstr "Konfigurer minimumsberdden før 'i' ikonet vises, hvor '0' svare til at ikonet ovehovedet ikke vises."
+msgstr "Konfigurer minimumsberdden før 'i' ikonet vises, hvor '0' svare til at ikonet overhovedet ikke vises."
 
 msgid "Configure the number of days after which items are automatically removed from the trashcan."
 msgstr "Konfigurer antallet af dage efter hvilke elementer automatisk bliver fjernet fra skraldespanden."
@@ -4707,7 +4701,7 @@ msgid "Configure which tuner will be preferred for recordings, when more than on
 msgstr "Konfigurer hvilken Tuner der bliver foretrukket til optagelser, når der er mere end en Tuner tilgængelig. 'Deaktiveret' vil vælge en Tuner på grundlag af foretrukket Tuner på tilpasningsskærmen. 'Auto' ignorerer foretrukket Tuner fra tilpasningsskærmen, og vælger en baseret på E2's standardregler."
 
 msgid "Configure which tuner will be preferred, when more than one tuner is available. If set to 'auto' the system will give priority to the tuner having the lowest number of channels/satellites."
-msgstr "Konfigurer hvilken Tuner der bliver foretrukket til optagelser, når der er mere end en Tuner tilgængelig. Hvis sat til 'Auto' vil systemet give den Tuner der har laveste antal kanaler/satelliter prioritet."
+msgstr "Konfigurer hvilken Tuner der bliver foretrukket til optagelser, når der er mere end en Tuner tilgængelig. Hvis sat til 'Auto' vil systemet give den Tuner der har laveste antal kanaler/satellitter prioritet."
 
 msgid "Configure your NTP server."
 msgstr "Konfigurer din NTP server."
@@ -4769,7 +4763,7 @@ msgid "Connected clients"
 msgstr "Forbundne klienter"
 
 msgid "Connected satellites"
-msgstr "Forbundne satelliter"
+msgstr "Forbundne satellitter"
 
 msgid "Connected through another tuner"
 msgstr ""
@@ -4987,9 +4981,6 @@ msgstr ""
 msgid "Copying files"
 msgstr "Kopiere filer"
 
-msgid "When enabled, core dump files will be created. Core dumps are helpful for developers in case of a FATAL SIGNAL crash in the C++ code. Core dump files can be large so adjust the log space quota and select an appropriate log file location."
-msgstr ""
-
 msgid "Cornish"
 msgstr ""
 
@@ -5071,9 +5062,6 @@ msgstr ""
 
 msgid "Crash Logs"
 msgstr "Nedbrudslogs"
-
-msgid "Crash at skin error for debug reasons"
-msgstr "Bryd ned ved Tema-fejl af hensyn til fejlsøgning ?"
 
 msgid "Create"
 msgstr "Opret"
@@ -5336,7 +5324,7 @@ msgid "Current image (/)"
 msgstr ""
 
 msgid "Current installed"
-msgstr "Aktuel installleret"
+msgstr "Aktuel installeret"
 
 #, python-format
 msgid "Current location is '%s'."
@@ -5413,7 +5401,7 @@ msgid "Customize System Settings"
 msgstr ""
 
 msgid "Customize enigma2 personal settings"
-msgstr "Tilpas personlige Emigma2 indstillinger"
+msgstr "Tilpas personlige Enigma2 indstillinger"
 
 msgid "Cut"
 msgstr "Klip"
@@ -5574,7 +5562,7 @@ msgid "DVB payload PID"
 msgstr ""
 
 msgid "DVB subtitle black transparency"
-msgstr "DVB undertekst sort gennmemsigtighed"
+msgstr "DVB undertekst sort gennemsigtighed"
 
 msgid "DVB subtitles color"
 msgstr ""
@@ -5754,14 +5742,14 @@ msgstr "Dyb Standby"
 msgid "Default"
 msgstr "Standard"
 
-msgid "Default (keymap.xml)"
-msgstr "Standard  (keymap.xml)"
-
 msgid "Default 'After event' *"
 msgstr "Standard 'Efter begivenhed' *"
 
 msgid "Default 'Timer type' *"
 msgstr "Standard 'Timertype' *"
+
+msgid "Default (keymap.xml)"
+msgstr "Standard  (keymap.xml)"
 
 msgid "Default Astra (13e-19e)"
 msgstr "Astra (13e-19e) standard"
@@ -5937,10 +5925,10 @@ msgid "Delay for external subtitles"
 msgstr "Forsinkelse for eksterne undertekster"
 
 msgid "Delay in milliseconds after finish scrolling text on display."
-msgstr "Forsinkelse i millisekonder efter afsluttet tekstrunling på skærm."
+msgstr "Forsinkelse i millisekunder efter afsluttet tekstrunling på skærm."
 
 msgid "Delay in milliseconds before start of scrolling text on display."
-msgstr "Forsinkelse i millisekonder før start af tekstrunling på skærm."
+msgstr "Forsinkelse i millisekunder før start af tekstrunling på skærm."
 
 msgid "Delay time"
 msgstr "Forsinkelsestid"
@@ -6210,9 +6198,6 @@ msgstr "URL af fallback remote receiver"
 msgid "Destination of fallback remote receiver."
 msgstr "URL af fallback remote receiver"
 
-msgid "Select the level of detail to be added to the GStreamer log files."
-msgstr ""
-
 msgid "Details"
 msgstr ""
 
@@ -6323,7 +6308,7 @@ msgid "Dim delay"
 msgstr "Dæmp forsinkelse"
 
 msgid "Dim the LCD to the level from 'Brightness (Dimmed)' after specified time."
-msgstr "Dæmp LCD til niveauet fra 'Lyssstyrke (Dæmpet)' efter en angivet tid."
+msgstr "Dæmp LCD til niveauet fra 'Lysstyrke (Dæmpet)' efter en angivet tid."
 
 msgid "Direct menu item selection"
 msgstr ""
@@ -6366,6 +6351,12 @@ msgstr ""
 
 msgid "Disable Animations"
 msgstr "Deaktiver animationer"
+
+msgid "Disable Broadcast EIT for This Provider"
+msgstr ""
+
+msgid "Disable Broadcast EIT for This Service"
+msgstr ""
 
 msgid "Disable Chkroot"
 msgstr ""
@@ -6416,7 +6407,7 @@ msgid "Disable saved Wi-Fi network"
 msgstr ""
 
 msgid "Disable the HDD Process on VFD."
-msgstr "Deaktiver harddsik processen på VFD"
+msgstr "Deaktiver harddisk processen på VFD"
 
 msgid "Disable the MultiBoot option"
 msgstr ""
@@ -7224,6 +7215,12 @@ msgstr "Aktiver BT Lyd"
 msgid "Enable Bouquet Edit"
 msgstr "Aktiver Buketredigering"
 
+msgid "Enable Broadcast EIT for This Provider"
+msgstr ""
+
+msgid "Enable Broadcast EIT for This Service"
+msgstr ""
+
 msgid "Enable Chkroot MultiBoot"
 msgstr ""
 
@@ -7397,7 +7394,7 @@ msgid "Enable network"
 msgstr ""
 
 msgid "Enable network traffic check"
-msgstr "Akticer netværkstrafik kontrol"
+msgstr "Aktiver netværkstrafik kontrol"
 
 msgid "Enable new GStreamer playback"
 msgstr ""
@@ -7424,66 +7421,6 @@ msgid "Enable teletext caching"
 msgstr "Aktiver Tekst-TV mellemlagring"
 
 msgid "Enable the advanced HDMI-CEC setting options."
-msgstr ""
-
-msgid "When enabled, MultiBoot information detected during system boot will be added to the debug log file."
-msgstr ""
-
-msgid "When enabled, action map data will be added to the debug log file."
-msgstr ""
-
-msgid "When enabled, bouquet database information will be added to the debug log file."
-msgstr ""
-
-msgid "When enabled, detailed DAB+ receiver, packet, MOT and SPI information will be added to the debug log file."
-msgstr ""
-
-msgid "When enabled, extra DVB details will be added to the debug log file."
-msgstr ""
-
-msgid "When enabled, extra DVB scan data will be added to the debug log file."
-msgstr ""
-
-msgid "When enabled, extra DVB time sync data will be added to the debug log file."
-msgstr ""
-
-msgid "When enabled, extra EPG data will be added to the debug log file."
-msgstr ""
-
-msgid "When enabled, extra teletext details will be added to the debug log file."
-msgstr ""
-
-msgid "When enabled, international language and country information detected during system boot will be added to the debug log file."
-msgstr ""
-
-msgid "When enabled, available keyboard key map file details will be added to the debug log file."
-msgstr "Aktiver denne mulighed for at tilføje tastatur tastekort data til fejlsøgningslog filen."
-
-msgid "When enabled, network information will be added to the debug log file."
-msgstr ""
-
-msgid "When enabled, opkg package manager output data will be added to the debug log file."
-msgstr ""
-
-msgid "When enabled, remote control definition and mapping data will be added to the debug log file."
-msgstr "Aktiver denne mulighed for at tilføje fjernbetjening data til fejlsøgningslog filen."
-
-msgid "When enabled, screen names and resolution data will be added to the debug log file."
-msgstr "Aktiver denne mulighed for at tilføje navne og opløsning data til fejlsøgningslog filen."
-
-msgid "When enabled, seek/time shift debugging data will be added to the debug log file."
-msgstr ""
-
-msgid "When enabled, storage device information detected during system boot and hot plug events will be added to the debug log file."
-msgstr ""
-
-msgid "When enabled, text encoding information will be added to the debug log file."
-msgstr ""
-
-msgid "When enabled, timer debugging data will be added to the debug log file."
-msgstr ""
-
-msgid "When enabled, SEC/DiSEqC debug data will be added to the debug log file."
 msgstr ""
 
 msgid "Enable this option to show all the available Information screens in the Information menu item list."
@@ -8390,7 +8327,7 @@ msgid "External subtitle dialog colorization"
 msgstr "Ekstern undertekst farvelægningsdialogboks"
 
 msgid "External subtitle switch fonts"
-msgstr "Ekstern undertekst udskift skriftype"
+msgstr "Ekstern undertekst udskift skrifttype"
 
 msgid "Externally powered"
 msgstr ""
@@ -8970,6 +8907,9 @@ msgstr "Flad efter placering på fjernbetjening"
 msgid "Flush Cache and Rescan"
 msgstr ""
 
+msgid "Folder locked"
+msgstr ""
+
 msgid "Folder movie counts and sizes updated."
 msgstr ""
 
@@ -8977,6 +8917,9 @@ msgid "Folder movie information"
 msgstr ""
 
 msgid "Folder sorting"
+msgstr ""
+
+msgid "Folder unlocked"
 msgstr ""
 
 msgid "Folders"
@@ -9020,7 +8963,7 @@ msgid "Food/Wine"
 msgstr "Mad/Vin"
 
 msgid "Football"
-msgstr "Fodboldt"
+msgstr "Fodbold"
 
 #, fuzzy
 msgid "Football/Soccer"
@@ -9724,9 +9667,6 @@ msgstr ""
 msgid "Hexadecimal"
 msgstr ""
 
-msgid "HiSilicon"
-msgstr ""
-
 msgid "HiSilicon specific information"
 msgstr ""
 
@@ -9976,7 +9916,7 @@ msgid "INFO"
 msgstr "INFO"
 
 msgid "INFO (Long press)"
-msgstr "INFO kanp (lang)"
+msgstr "INFO knap (lang)"
 
 msgid "INFO button mode"
 msgstr "INFO knap tilstand"
@@ -10120,12 +10060,6 @@ msgstr "Inaktiv tid: "
 msgid "Ido"
 msgstr ""
 
-msgid "Select the number of crashes for which a recovery will be attempted before a GUI restart is forced. If 'Never' is selected a GUI restart will be forced after 100 crashes."
-msgstr "Hvis 'Aldrig', gennemtvinges genstart uanset dette efter 100 nedbrud."
-
-msgid "Select the number of Python crashes that will show the crash screen and write a crash log. Later crashes are hidden until the restart limit has been reached. If 'Never' is selected the first crash will still be logged."
-msgstr "Hvis 'Aldrig', skrives en nedbrudslog uanset dette ved første nedbrud."
-
 msgid "If EPG available"
 msgstr ""
 
@@ -10152,9 +10086,6 @@ msgstr "Hvis aktiveret, bruger Timeren et tidsrum til at opdage en opvågning fr
 
 msgid "If enabled, the new GStreamer playback engine will be used."
 msgstr ""
-
-msgid "When the sum of the log file sizes exceeds the selected quota the oldest log files will be deleted until the quota limit is restored."
-msgstr "Hvis logge bruger den maksimale tilladte plads, vil den ældste blive slettet."
 
 msgid "If the Deep Standby workaround is enabled wait until the system time is synchronized. Depending on the requirement the device wake up will continuing after a maximum of 2 minutes."
 msgstr ""
@@ -10270,7 +10201,7 @@ msgid "In expert mode, configure which tuners will be preferred for recordings, 
 msgstr "I eksperttilstand, konfigurere hvilke Tunere der foretrækkes til optagelser, når der er mere end en Tuner tilgængelig."
 
 msgid "In most cases this should be set to 'No'. Only set to 'Yes' if you have a very specific need."
-msgstr "Dette bør i de fleste tilfælfe sættes til Nej. Aktiver kun hvis du har specielle behov."
+msgstr "Dette bør i de fleste tilfælde sættes til Nej. Aktiver kun hvis du har specielle behov."
 
 msgid ""
 "In order to allow you to access all the features of the IceTV smart recording service, we need to gather some basic information.\n"
@@ -10490,7 +10421,7 @@ msgid "Initial rewind speed"
 msgstr "Indledende tilbagespolingshastighed"
 
 msgid "Initial scroll delay"
-msgstr "Indlendende rulleforsinkelse"
+msgstr "Indledende rulleforsinkelse"
 
 msgid "Initialize"
 msgstr "Initialiser"
@@ -10676,6 +10607,9 @@ msgid "Invalid"
 msgstr "Ugyldig"
 
 msgid "Invalid Help Page"
+msgstr ""
+
+msgid "Invalid JSON response from WebIF. Status information may be out of date."
 msgstr ""
 
 msgid "Invalid filename."
@@ -11106,7 +11040,7 @@ msgstr "Sproget %s (%s) installeret og valgt."
 
 #, python-format
 msgid "Language %s (%s) selected."
-msgstr "Sporget %s (%s) valgt."
+msgstr "Sproget %s (%s) valgt."
 
 msgid "Language already selected."
 msgstr "Sproget allerede valgt."
@@ -11165,7 +11099,7 @@ msgid "Last used column"
 msgstr ""
 
 msgid "Last used share: "
-msgstr "Sidst brugte delnig: "
+msgstr "Sidst brugte deling: "
 
 msgid "Last used/set volume"
 msgstr ""
@@ -11326,9 +11260,6 @@ msgstr ""
 msgid "Limit character set for recording filenames"
 msgstr "Begræns tegnsæt i filnavne for optagelser"
 
-msgid "Log file size limit"
-msgstr "Begræns fejlsøgningslog størrelse"
-
 msgid "Limit east"
 msgstr "Øst begrænsning"
 
@@ -11337,7 +11268,7 @@ msgid "Limit instant recording until %s"
 msgstr ""
 
 msgid "Limit the characters that can be used in recording filenames to (7 bit) ASCII. This ensures compatibility with operating systems or file systems with limited character sets."
-msgstr "Begræns tegnsættet der kan bruges i filnavne for optagelser til (7 bit) ascii. Dette sikre kompabilitet med operativsystemer eller filsystemer med begrænsede tegsæt."
+msgstr "Begræns tegnsættet der kan bruges i filnavne for optagelser til (7 bit) ascii. Dette sikre kompabilitet med operativsystemer eller filsystemer med begrænsede tegnsæt."
 
 msgid "Limit the search to the satellite group normally used by this installation."
 msgstr ""
@@ -11434,13 +11365,16 @@ msgstr "Indlæs"
 msgid "Load EPG Cache"
 msgstr ""
 
-msgid "Load M3U playlist"
-msgstr ""
-
 msgid "Load play list"
 msgstr "Hent afspilningsliste"
 
+msgid "Load playlist"
+msgstr ""
+
 msgid "Load tags from the timer and recordings"
+msgstr ""
+
+msgid "Load the selected playlist or open the selected directory"
 msgstr ""
 
 msgid "Load unlinked user bouquets"
@@ -11534,6 +11468,13 @@ msgstr ""
 msgid "Location: %s"
 msgstr ""
 
+msgid "Lock or unlock this folder"
+msgstr ""
+
+#, python-format
+msgid "Lock the folder '%s' and its subfolders? Movies in it can no longer be deleted, moved, renamed or edited."
+msgstr ""
+
 msgid "Lock:"
 msgstr "Lås:"
 
@@ -11550,16 +11491,28 @@ msgstr ""
 msgid "Log Manager"
 msgstr "Log-håndtering"
 
-msgid "Log Retention And Access"
-msgstr ""
-
 #, python-format
 msgid "Log file '%s' deleted."
 msgstr ""
 
+msgid "Log file location"
+msgstr "Logge placering"
+
+msgid "Log file quota"
+msgstr "Maksimal plads brugt"
+
+msgid "Log file retention"
+msgstr "Maksimal antal dage:"
+
+msgid "Log file size limit"
+msgstr "Begræns fejlsøgningslog størrelse"
+
 #, python-format
 msgid "Log file: '%s'  (%s)"
 msgstr ""
+
+msgid "Log files older than the retention period will be deleted."
+msgstr "Logge ældre end det fastsatte antal dage slettes."
 
 msgid "Log python stack trace on spinner"
 msgstr "Log python stack sporing ved snurretop ?"
@@ -11584,12 +11537,6 @@ msgstr ""
 
 msgid "Logs Settings"
 msgstr "Logge indstillinger"
-
-msgid "Log file location"
-msgstr "Logge placering"
-
-msgid "Log files older than the retention period will be deleted."
-msgstr "Logge ældre end det fastsatte antal dage slettes."
 
 msgid "Long <</>>"
 msgstr "Lang << / >>"
@@ -11939,14 +11886,8 @@ msgstr ""
 msgid "Maximum minutes to jump %d!"
 msgstr "Maksimum minutter der hoppes %d !"
 
-msgid "Log file retention"
-msgstr "Maksimal antal dage:"
-
 msgid "Maximum number of days in EPG"
 msgstr "Maksimal antal dage i EPG"
-
-msgid "Log file quota"
-msgstr "Maksimal plads brugt"
 
 msgid "Mayotte"
 msgstr "Mayotte"
@@ -11955,7 +11896,7 @@ msgid "Measured current"
 msgstr ""
 
 msgid "Media Center"
-msgstr "Mediecnter"
+msgstr "Mediecenter"
 
 msgid "Media Files And Navigation"
 msgstr ""
@@ -12343,6 +12284,9 @@ msgstr "Flyt PiP"
 msgid "Move PiP to main picture"
 msgstr "Flyt PiP til hovedbillede"
 
+msgid "Move To Bouquet"
+msgstr ""
+
 msgid "Move Up"
 msgstr ""
 
@@ -12384,7 +12328,7 @@ msgid "Move down one line"
 msgstr "Flyt en linje ned"
 
 msgid "Move down one line. Move to the top of the next screen if this is the last line of the screen. Move to the first line of the list if this is the last line on the list."
-msgstr "Flyt en linje ned.  Flyt til toppen af næste skærm, hvis dette er den sidste linje på skærmen.  Flut til den første linje af listen, hvis dette er den sidste linje i listen."
+msgstr "Flyt en linje ned.  Flyt til toppen af næste skærm, hvis dette er den sidste linje på skærmen.  Flyt til den første linje af listen, hvis dette er den sidste linje i listen."
 
 #, fuzzy
 msgid "Move down one screen"
@@ -12724,6 +12668,9 @@ msgid "Moving files"
 msgstr "Flytter filer"
 
 msgid "Moving rotor and tuning DAB+ satellite feed..."
+msgstr ""
+
+msgid "Moving the bouquet failed!"
 msgstr ""
 
 msgid "Moving to position"
@@ -13093,7 +13040,7 @@ msgid "Network metric"
 msgstr ""
 
 msgid "Network mounts"
-msgstr "Netværks-monunts"
+msgstr "Netværks-mounts"
 
 msgid "Network name (SSID)"
 msgstr "Netværksnavn (SSID)"
@@ -13138,7 +13085,7 @@ msgid "New PIN"
 msgstr "Ny PIN"
 
 msgid "New Setting DXAndy "
-msgstr "Ny indstillling DXAndy "
+msgstr "Ny indstilling DXAndy "
 
 msgid "New Storage Device"
 msgstr ""
@@ -13290,15 +13237,6 @@ msgstr ""
 msgid "No Name"
 msgstr ""
 
-msgid ""
-"No settings loaded!\n"
-"\n"
-"Please install a settings list first."
-msgstr ""
-"Ingen indstillinger hentet !!\n"
-"\n"
-"Installerførst en indstillingsliste"
-
 msgid "No TS recorder available"
 msgstr "Ingen TS optager tilgængelig"
 
@@ -13423,6 +13361,9 @@ msgstr ""
 msgid "No pictures available"
 msgstr ""
 
+msgid "No playable entries found in this playlist."
+msgstr ""
+
 msgid "No positioner capable frontend found."
 msgstr "Ingen brugbar motor frontend fundet."
 
@@ -13443,6 +13384,15 @@ msgstr "Ingen kanal"
 
 msgid "No services/providers selected"
 msgstr "Ingen kanaler/udbydere valgt"
+
+msgid ""
+"No settings loaded!\n"
+"\n"
+"Please install a settings list first."
+msgstr ""
+"Ingen indstillinger hentet !!\n"
+"\n"
+"Installerførst en indstillingsliste"
 
 msgid "No shares found."
 msgstr ""
@@ -13745,6 +13695,9 @@ msgstr ""
 msgid "Number of Slots"
 msgstr ""
 
+msgid "Number of crashes to show and log"
+msgstr "Vis nedbrudsinfo på skærmen og skriv nedbrudslog for X gange"
+
 msgid "Number of digits in service number"
 msgstr "Antal cifre"
 
@@ -13967,9 +13920,6 @@ msgid "Only in Standby"
 msgstr "Kun i Standby"
 
 msgid "Only include recordings made during this period."
-msgstr ""
-
-msgid "Select the GStreamer categories to be logged."
 msgstr ""
 
 msgid "Only move the dish quickly after this hour."
@@ -14233,6 +14183,9 @@ msgid "Open the last folder, the default movie location, or return to the defaul
 msgstr ""
 
 msgid "Open the multi service EPG view"
+msgstr ""
+
+msgid "Open the selected bookmark"
 msgstr ""
 
 msgid "Open the single service EPG view"
@@ -14884,6 +14837,9 @@ msgstr ""
 msgid "Play all audio files in the directory"
 msgstr ""
 
+msgid "Play all in random order"
+msgstr ""
+
 msgid "Play audio in background"
 msgstr "Afspil lyd i baggrunden"
 
@@ -15001,6 +14957,9 @@ msgstr ""
 msgid "Playlist saved"
 msgstr ""
 
+msgid "Playlists"
+msgstr ""
+
 #, fuzzy
 msgid "Playpause"
 msgstr "Playpause"
@@ -15031,6 +14990,9 @@ msgstr "Indtast venligst navn på den ny mappe"
 
 msgid "Please enter a name for the new marker"
 msgstr "Indtast venligst navn for ny mærke"
+
+msgid "Please enter a name for the new sub-bouquet"
+msgstr ""
 
 msgid "Please enter a new filename, the extension may not be changed:"
 msgstr ""
@@ -15169,7 +15131,7 @@ msgid "Please wait while locales/languages are purged..."
 msgstr ""
 
 msgid "Please wait while scanning is in progress..."
-msgstr "Vent venligst mens søgeningen er i gang..."
+msgstr "Vent venligst mens søgningen er i gang..."
 
 msgid "Please wait while the Internet connection is checked..."
 msgstr ""
@@ -15568,7 +15530,7 @@ msgid "Press OK to scan"
 msgstr "Tryk OK for at søge"
 
 msgid "Press OK to select a group of satellites to configure in one block."
-msgstr "Tryk OK for at vælge en gruppe af satelliter der konfigureres som en blok."
+msgstr "Tryk OK for at vælge en gruppe af satellitter der konfigureres som en blok."
 
 msgid "Press OK to select a provider."
 msgstr "Tryk OK for at vælge en udbyder."
@@ -15663,7 +15625,7 @@ msgid "Prime Time"
 msgstr ""
 
 msgid "Prime time"
-msgstr "Pimetime"
+msgstr "Primetime"
 
 msgid "Priority"
 msgstr "Prioritet"
@@ -15920,7 +15882,7 @@ msgid "Quad PiP channel "
 msgstr "Firdobbelt PiP kanal "
 
 msgid "Quad PiP is not available."
-msgstr "Firdobbelt PiP er ikke tilgændelig."
+msgstr "Firdobbelt PiP er ikke tilgængelig."
 
 msgid "Quechua"
 msgstr ""
@@ -16179,7 +16141,7 @@ msgid "Really start RetroGaming and stop the user interface now?"
 msgstr ""
 
 msgid "Really upgrade the front panel and reboot now?"
-msgstr "Opgrader virkelig foront panelet og genstart nu ?"
+msgstr "Opgrader virkelig front panelet og genstart nu ?"
 
 msgid "Really upgrade the front panel processor and reboot now?"
 msgstr "Opdater frontprocessor og genstart nu ?"
@@ -16326,7 +16288,7 @@ msgid "Recording running"
 msgstr "Optagelse køre"
 
 msgid "Recording started"
-msgstr "Optagelse sstartede"
+msgstr "Optagelse startede"
 
 msgid "Recording started, stopping time shift now."
 msgstr "Optagelse startet! Stopper Timeshift nu..."
@@ -16433,7 +16395,7 @@ msgid "Refresh rate"
 msgstr "Opdateringshastighed"
 
 msgid "Refresh rate for 'Lowest Mode'"
-msgstr "Opdateringsshastighed for 'Laveste tilstand'"
+msgstr "Opdateringshastighed for 'Laveste tilstand'"
 
 msgid "Refresh screen"
 msgstr "Opfrisk skærm"
@@ -16727,6 +16689,12 @@ msgstr "Fjerner tjeneste"
 
 msgid "Removing partition table"
 msgstr "Fjern partitionstabel"
+
+msgid "Removing the bouquet failed!"
+msgstr ""
+
+msgid "Removing the bouquet files failed!"
+msgstr ""
 
 msgid "Rename"
 msgstr "Omdøb"
@@ -17619,6 +17587,9 @@ msgstr ""
 msgid "Saving EPG Cache..."
 msgstr "Gemmer EPG mellemlager..."
 
+msgid "Saving the bouquet failed!"
+msgstr ""
+
 msgid "Saving time shift files"
 msgstr "Gemmer Timeshift filer"
 
@@ -17818,7 +17789,7 @@ msgid "Search"
 msgstr "Søg"
 
 msgid "Search Sats"
-msgstr "Søg Satelitter"
+msgstr "Søg Satellitter"
 
 msgid "Search Sats, check signal and lock"
 msgstr "Søg satellitter, kontroller signal og lås"
@@ -17941,9 +17912,6 @@ msgstr ""
 msgid "Select 'Enabled' if this tuner has a signal cable connected, otherwise select 'Nothing connected'."
 msgstr "Vælg 'Aktiveret' hvis der er et signalkabel forbundet til denne Tuner, ellers vælges 'Ikke forbundet'."
 
-msgid "Select 'No' to only write a log message to the debug log file."
-msgstr "Hvis sat til 'Nej', skrives der kun en fejlsøgningsbesked til fejlsøgningsloggen "
-
 msgid "Select 'Polarization' if using a 'Universal' LNB, otherwise consult your LNB specifications."
 msgstr "Vælg 'polarisering' hvis der bruges en 'universal' LNB, hvis ikke konsulter da dit LNB datablad."
 
@@ -17987,7 +17955,7 @@ msgid "Select 'Yes' to allow the VPS to adjust recording timers based on broadca
 msgstr ""
 
 msgid "Select 'Yes' to always show the bouquet screen first when opening the channel list. Select 'No' to open the channel list using the current bouquet."
-msgstr "Med denne mulighed sat til 'Ja' vil kanallisten altid vise dig Buket-billdedet først. Hvis sat til 'Nej' bliver den aktuelle Buket åbnet."
+msgstr "Med denne mulighed sat til 'Ja' vil kanallisten altid vise dig Buket-billedet først. Hvis sat til 'Nej' bliver den aktuelle Buket åbnet."
 
 msgid "Select 'Yes' to check if network connections are coming from nominated IP Addresses at the activation time of the timer. If so, the timer will be deactivated."
 msgstr ""
@@ -18260,7 +18228,7 @@ msgid "Select Playback Location"
 msgstr ""
 
 msgid "Select Quad Channels"
-msgstr "Vælg Firdobbel kanaler"
+msgstr "Vælg Firdobbelt kanaler"
 
 msgid "Select Satellites"
 msgstr "Vælg satellitter"
@@ -18658,6 +18626,9 @@ msgstr ""
 msgid "Select the DNS server(s) that will be used to lookup hostnames to resolve IP addresses."
 msgstr ""
 
+msgid "Select the GStreamer categories to be logged."
+msgstr ""
+
 msgid "Select the HDMI colorimetry to be used while HDR content is shown. This option is only used if 'HDMI colorimetry' is set to 'Auto'."
 msgstr ""
 
@@ -18690,22 +18661,22 @@ msgid "Select the Softcam protocol."
 msgstr ""
 
 msgid "Select the Unicable channel to be assigned to this tuner. This is a unique value. Be certain that no other device connected to this same Unicable system is allocated to the same Unicable channel."
-msgstr "Vælg Unicable kanalen der skal tildelse til denne Tuner. Detter er en unik værdi. Vær sikker på at ingen anden enhed forbundet til det samme Unicable system er tildelt den samme Unicable kanal."
+msgstr "Vælg Unicable kanalen der skal tildelse til denne Tuner. Dette er en unik værdi. Vær sikker på at ingen anden enhed forbundet til det samme Unicable system er tildelt den samme Unicable kanal."
 
 msgid "Select the User Band channel to be assigned to this tuner. This is an index into the table of frequencies the SCR LNB uses to pass the requested transponder to the tuner."
-msgstr "Vælg bruger kanalbåndet der skal tildeles til denne Tuner. Detter er et indeks i tabellen af frekvenser som SCR LBN bruger til at videregive den efterspurgte transponder til Tuneren."
+msgstr "Vælg bruger kanalbåndet der skal tildeles til denne Tuner. Dette er et indeks i tabellen af frekvenser som SCR LBN bruger til at videregive den efterspurgte transponder til Tuneren."
 
 msgid "Select the User Band channel to be assigned to this tuner. This is an index into the table of frequencies the SCR switch uses to pass the requested transponder to the tuner."
-msgstr "Vælg bruger kanalbåndet der skal tildeles til denne Tuner. Detter er et indeks i tabellen af frekvenser som SCR switchen bruger til at videregive den efterspurgte transponder til Tuneren."
+msgstr "Vælg bruger kanalbåndet der skal tildeles til denne Tuner. Dette er et indeks i tabellen af frekvenser som SCR switchen bruger til at videregive den efterspurgte transponder til Tuneren."
 
 msgid "Select the User Band frequency to be assigned to this tuner. This is the frequency the SCR LNB uses to pass the requested transponder to the tuner."
-msgstr "Vælg bruger frekvensbånd der skal tildeles til denne Tuner. Detter er frekvensen som SCR LBN bruger til at videregive den efterspurgte transponder til Tuneren."
+msgstr "Vælg bruger frekvensbånd der skal tildeles til denne Tuner. Dette er frekvensen som SCR LBN bruger til at videregive den efterspurgte transponder til Tuneren."
 
 msgid "Select the User Band frequency to be assigned to this tuner. This is the frequency the SCR switch or SCR LNB uses to pass the requested transponder to the tuner."
-msgstr "Vælg bruger frekvensbånd der skal tildeles til denne Tuner. Detter er frekvensen som SCR switchen eller SCR LBN bruger til at videregive den efterspurgte transponder til Tuneren."
+msgstr "Vælg bruger frekvensbånd der skal tildeles til denne Tuner. Dette er frekvensen som SCR switchen eller SCR LBN bruger til at videregive den efterspurgte transponder til Tuneren."
 
 msgid "Select the User Band frequency to be assigned to this tuner. This is the frequency the SCR switch uses to pass the requested transponder to the tuner."
-msgstr "Vælg bruger frekvensbånd der skal tildeles til denne Tuner. Detter er frekvensen som SCR switchen bruger til at videregive den efterspurgte transponder til Tuneren."
+msgstr "Vælg bruger frekvensbånd der skal tildeles til denne Tuner. Dette er frekvensen som SCR switchen bruger til at videregive den efterspurgte transponder til Tuneren."
 
 msgid "Select the Yes / True response"
 msgstr ""
@@ -18947,6 +18918,9 @@ msgstr ""
 msgid "Select the layout of the installed plugins in the Plugin Browser screen. NOTE: The change is not immediate but will be seen when Plugin Browser is restarted!"
 msgstr ""
 
+msgid "Select the level of detail to be added to the GStreamer log files."
+msgstr ""
+
 msgid "Select the list of LCN rules to be applied to the scan."
 msgstr ""
 
@@ -18968,6 +18942,10 @@ msgstr ""
 
 msgid "Select the manufacturer of your SCR device. If the manufacturer is not listed, set 'SCR' to 'User defined' and enter the device parameters manually according to its specifications."
 msgstr "Vælg producenten af din SRC enhed. Sæt 'SRC' til 'brugerdefineret' og indtast enhedsparametre manuelt i henhold til dens datablad, hvis producenten ikke er listet."
+
+#, fuzzy
+msgid "Select the maximum size of any single log file. Larger files are trimmed regularly by removing the oldest entries."
+msgstr "Tillader dig at sætte den maksimale størrelse på fejlsøgningsloggen (MB). Når den størrelse nås, oprettes der en ny fil."
 
 msgid "Select the method of restoring screen resolution and framebuffer when leaving teletext."
 msgstr "Vælg metoden til at genskabe skærmopløsning og framebuffer når Tekst-TV forlades."
@@ -19018,6 +18996,12 @@ msgstr ""
 msgid "Select the next item in the list"
 msgstr ""
 
+msgid "Select the number of Python crashes that will show the crash screen and write a crash log. Later crashes are hidden until the restart limit has been reached. If 'Never' is selected the first crash will still be logged."
+msgstr "Hvis 'Aldrig', skrives en nedbrudslog uanset dette ved første nedbrud."
+
+msgid "Select the number of crashes for which a recovery will be attempted before a GUI restart is forced. If 'Never' is selected a GUI restart will be forced after 100 crashes."
+msgstr "Hvis 'Aldrig', gennemtvinges genstart uanset dette efter 100 nedbrud."
+
 msgid "Select the number of events to be kept in the time shift buffer. Events in excess of this limit will be removed during cleanup. A buffer may contain several physical file parts, which count as one. Buffers still in use remain protected, so the limit may be temporarily exceeded."
 msgstr ""
 
@@ -19025,6 +19009,9 @@ msgid "Select the number of services to be shown in the list."
 msgstr "Konfigurer det antal rækker der skal vises."
 
 msgid "Select the number of times to retry a task if an error occurs when running the task."
+msgstr ""
+
+msgid "Select the playlist to load."
 msgstr ""
 
 msgid "Select the preferred service information to display, in addition to the service number, for the service selection pop up screen."
@@ -19186,7 +19173,7 @@ msgid "Select the tuner to which the signal cable of the SCR device is connected
 msgstr "Vælg den Tuner som signalkablet fra SCR enheden er forbundet til."
 
 msgid "Select the tuner upon which this loop through depends."
-msgstr "Vælg den Tiner som denne gennemsløjfning afhænger af."
+msgstr "Vælg den Tuner som denne gennemsløjfning afhænger af."
 
 msgid "Select the type of LNB/device being used (normally 'Universal'). If your LNB type is not available select 'User defined'."
 msgstr "Vælg den type af LNB/enhed der bruges (normalt 'Universal'). Vælg 'brugerdefineret' hvis din LBN type ikke findes."
@@ -19297,7 +19284,7 @@ msgid "Select whether multichannel audio tracks should be output as PCM."
 msgstr "Vælg om flerkanals lydspor skal sendes ud som PCM."
 
 msgid "Select whether or not to show an icon when a motorized dish is moving."
-msgstr "Vælg om der sakl vises et ikon når en motoriseret skål bevæger sig."
+msgstr "Vælg om der skal vises et ikon når en motoriseret skål bevæger sig."
 
 msgid "Select whether to prefill the 'Server' field below with this host's discovered DNS/mDNS name instead of its IP address."
 msgstr ""
@@ -19585,7 +19572,7 @@ msgid ""
 "Check tuner configuration!"
 msgstr ""
 "Kanal ikke fundet!\n"
-"Kontroler Tuner konfigurationen!"
+"Kontroller Tuner konfigurationen!"
 
 msgid "Service width"
 msgstr "Kanal bredde"
@@ -19712,7 +19699,7 @@ msgid "Set the aspect ratio of the service picons."
 msgstr "Sæt størrelsesforhold for kanal Pikoner."
 
 msgid "Set the bitrate of the video encoder. Larger values improve the quality and also increases the file size."
-msgstr "Bithastigheden af videoindkoder. Høje værdier forbedre kvalitet og øger filstørelse."
+msgstr "Bithastigheden af videoindkoder. Høje værdier forbedre kvalitet og øger filstørrelse."
 
 msgid "Set the default location for your instant recordings. Press 'OK' to add new locations, press 'LEFT'/'RIGHT' to select from previously defined locations."
 msgstr "Sæt standardplaceringen for dine straksoptagelsesfiler. Tryk 'OK' for at tilføje nye placeringer, vælg venstre/højre for at vælge en eksisterende placering."
@@ -19792,6 +19779,9 @@ msgid ""
 "Press YELLOW to set the time zone via geolocation."
 msgstr ""
 
+msgid "Set the time prefix for each line in the log file. The 'Boot time' is the number of seconds since your %s %s was last booted."
+msgstr "Dette sætter præfiks for hver linje i fejlsøgningsloggen. 'Boot time' er antal sekunder siden din %s %s sidst blev startet op."
+
 msgid "Set the time to hide the InfoBar."
 msgstr "Sæt tiden indtil infobjælken skjules."
 
@@ -19848,10 +19838,10 @@ msgstr ""
 msgid "Set to 'Yes' to enable sending the same TV commands for Deep Standby as for regular Standby."
 msgstr ""
 
-msgid "When enabled, extra information will be added to the log file to try and explain the reason why the spinner is being displayed."
-msgstr "Sæt til Ja for fejlsøgning af rodårsagen af en snurretop."
-
 msgid "Set up network"
+msgstr ""
+
+msgid "Set up the Plugin Browser. Here you can select which plugins are shown in the Plugin Browser."
 msgstr ""
 
 msgid "Set up tuner [TUNER]"
@@ -19922,9 +19912,6 @@ msgid "Setup Network Services (Samba, Ftp, NFS, ...)"
 msgstr "Sæt Netværkstjenester (Samba, FTP, NFS osv.) op"
 
 msgid "Setup Plugin Browser"
-msgstr ""
-
-msgid "Set up the Plugin Browser. Here you can select which plugins are shown in the Plugin Browser."
 msgstr ""
 
 msgid "Setup Plugins"
@@ -20178,7 +20165,7 @@ msgid "Show Graphical EPG"
 msgstr "Vis grafisk EPG"
 
 msgid "Show HDD progress"
-msgstr "Vis harddsik fremgang"
+msgstr "Vis harddisk fremgang"
 
 msgid "Show HDMI Output Resolution."
 msgstr "Vis HDMI udgangsopløsning"
@@ -20406,9 +20393,6 @@ msgstr "Vis kolonner"
 
 msgid "Show commit log information"
 msgstr ""
-
-msgid "Number of crashes to show and log"
-msgstr "Vis nedbrudsinfo på skærmen og skriv nedbrudslog for X gange"
 
 msgid "Show crypto icons"
 msgstr "Vis krypteringsikoner"
@@ -20859,9 +20843,6 @@ msgstr ""
 msgid "Showiframe"
 msgstr ""
 
-msgid "Shows the Plugin Browser. Here you can set up installed plugins."
-msgstr "Vis Plugin browser. Her kan du sætte installerede Plugins op"
-
 msgid "Shows a QR code to open the online manual on your phone or PC"
 msgstr ""
 
@@ -20876,6 +20857,9 @@ msgstr "Vis tilgængelige SoftCAMs. Her kan du downloade og installere dem"
 
 msgid "Shows live TV or informations on LCD."
 msgstr "Vis Live TV eller informationer på LCD."
+
+msgid "Shows the Plugin Browser. Here you can set up installed plugins."
+msgstr "Vis Plugin browser. Her kan du sætte installerede Plugins op"
 
 msgid "Shows the icons when new/unseen, else will not show an icon."
 msgstr "Vis ikoner når ny/uset, ellers vises ikonet ikke."
@@ -20904,9 +20888,6 @@ msgstr "Side om Side"
 
 msgid "Sierra Leone"
 msgstr "Sierra Leone"
-
-msgid "Sigma Designs"
-msgstr ""
 
 msgid "Signal Finder"
 msgstr "Signalsøger"
@@ -21144,7 +21125,7 @@ msgid "Slide picture in loop"
 msgstr "Glid billede i løkke"
 
 msgid "Slide right to left"
-msgstr "Glid højre til venster"
+msgstr "Glid højre til venstre"
 
 msgid "Slide show delay"
 msgstr ""
@@ -21291,7 +21272,7 @@ msgid "Social/Spiritual sciences"
 msgstr "Social/Åndsvidenskab"
 
 msgid "Society & Culture"
-msgstr "Samfung & Kultur"
+msgstr "Samfund & Kultur"
 
 msgid "Socket"
 msgstr "Sokkel"
@@ -21402,9 +21383,6 @@ msgstr "Desværre, MiniDLNA konfiguration mangler"
 msgid "Sorry feeds are down for maintenance, please try again later."
 msgstr "Desværre, Feeds er nede for Vedligeholdelse, prøv venligst igen senere."
 
-msgid "Sorry, it is only possible to record 2 channels at once!"
-msgstr "Det er desværre kune muligt at optage 2 kanaler samtidig"
-
 msgid "Sorry no backups found!"
 msgstr "Desværre, ingen sikkerhedskopier fundet!"
 
@@ -21414,6 +21392,9 @@ msgstr "Desværre, uShare konfiguration mangler"
 #, python-format
 msgid "Sorry, %s has not been installed!"
 msgstr "Desværre, %s er ikke installeret!"
+
+msgid "Sorry, it is only possible to record 2 channels at once!"
+msgstr "Det er desværre kun muligt at optage 2 kanaler samtidig"
 
 msgid "Sorry, no backups found!"
 msgstr "Desværre, ingen sikkerhedskopier fundet!"
@@ -21531,7 +21512,7 @@ msgid "Space Hyphen Space ' - '"
 msgstr ""
 
 msgid "Space to reserve for recordings (GB)"
-msgstr "Plads der skal reseveres til optagelser (i GB)"
+msgstr "Plads der skal reserveres til optagelser (i GB)"
 
 #, python-format
 msgid "Space total %s, used %s, free %s (%0.f%%)."
@@ -21797,7 +21778,7 @@ msgid "Status message timeout"
 msgstr ""
 
 msgid "Status of the display during operation"
-msgstr "Status af skærmern under drift-tilstand"
+msgstr "Status af skærmen under drift-tilstand"
 
 msgid "Status of the display in Deep Standby"
 msgstr "Status af display i Dyb Standby"
@@ -22049,7 +22030,7 @@ msgid "Subservice Actions"
 msgstr ""
 
 msgid "Subservice mode (GREEN button)"
-msgstr "Underkanalstilstand (grøn kanp)"
+msgstr "Underkanalstilstand (grøn knap)"
 
 msgid "Subservices"
 msgstr "Underkanaler"
@@ -22569,7 +22550,7 @@ msgid "Teletext TTFShiftY (vertical letter position)"
 msgstr "Tekst-TV TTFSkiftY (lodter bogstavsposition)"
 
 msgid "Teletext TTFWidthFactor16 (TrueType letter width)"
-msgstr "Tekst-TV TTFBreddeFaktor16 (TryeType bogstavsbredde)"
+msgstr "Tekst-TV TTFBreddeFaktor16 (TrueType bogstavsbredde)"
 
 msgid "Teletext UseTTF (0=fixed font, 1=TrueType)"
 msgstr "Tekst-TV BrugTTF (0=fast skrifttype, 1=TrueType)"
@@ -22578,7 +22559,7 @@ msgid "Teletext base visibility"
 msgstr "Tekst-TV grundsynlighed"
 
 msgid "Teletext font and resolution"
-msgstr "Tekst-TV skrifftype og opløsning"
+msgstr "Tekst-TV skrifttype og opløsning"
 
 msgid "Teletext subtitle color"
 msgstr "Tekst-TV undertekst farve"
@@ -22604,7 +22585,7 @@ msgid "Temporary directory"
 msgstr ""
 
 msgid "Tennis"
-msgstr "Tenis"
+msgstr "Tennis"
 
 msgid "Tennis/Squash"
 msgstr "Tennis/Squash"
@@ -23204,6 +23185,9 @@ msgstr ""
 msgid "There are no items currently available for this screen."
 msgstr "Der er lige nu ingen punkter tilgængelig til denne skærm."
 
+msgid "There are no movies to play in this list."
+msgstr ""
+
 msgid "There are no repositories defined so commit logs are unavailable!"
 msgstr ""
 
@@ -23252,7 +23236,7 @@ msgid "This %s %s cannot decode %s streams!"
 msgstr "%s %s kan ikke afkode %s Streams!"
 
 msgid "This DVD RW medium is already formatted - reformatting will erase all content on the disc."
-msgstr "Denne DVD RW er allerede formatteret - reformattering vil slette alt indhold på disken."
+msgstr "Denne DVD RW er allerede formateret - reformattering vil slette alt indhold på disken."
 
 msgid "This allows you to change the font size relative to skin size, so 1 increases by 1 point size, and -1 decreases by 1 point size."
 msgstr "Dette tillader dig at ændre skriftstørrelse relativ til Tema-størrelsen, så 1 øger med 1 punkstørrelse, og -1 reducere med 1 punktstørrelse."
@@ -23281,6 +23265,9 @@ msgstr ""
 #, python-format
 msgid "This field allows you to search an additional symbol rate up to %s."
 msgstr "Dette felt tillader dig at søge efter yderligere symbolhastighedr op til %s."
+
+msgid "This folder is locked by a parent folder."
+msgstr ""
 
 msgid "This function is not available as processing of large files may take too long to run on this hardware."
 msgstr ""
@@ -23461,14 +23448,14 @@ msgstr "Denne mulighed konfigurere den generelle lydforsinkelse af stereo lydspo
 msgid "This option set the level of suppression of mosquito noise (Mosquito Noise is random aliasing as a result of strong compression). Obviously this goes at the cost of picture details."
 msgstr "Denne mulighed sætter niveauet for undertrykkelse af mosquito støj (musquito støj er tilfældig harmonisk forvrængning som resultat af kraftig kompression). Dette sker naturligvis på bekostning af billeddetaljer."
 
-msgid "This option sets the picture contrast."
-msgstr "Denne mulighed sætter billedets kontrast."
-
 msgid "This option sets the picture brightness."
 msgstr "Denne mulighed sætter billedets lysstyrk."
 
 msgid "This option sets the picture color space."
 msgstr "Denne mulighed sætter billedets farverum."
+
+msgid "This option sets the picture contrast."
+msgstr "Denne mulighed sætter billedets kontrast."
 
 msgid "This option sets the picture flesh tones."
 msgstr "Denne mulighed sætter billedets flesh-nuance."
@@ -23503,14 +23490,11 @@ msgstr ""
 msgid "This service is protected by a parental control PIN!"
 msgstr "denne kanal er beskyttet af forældrekontrol PIN"
 
-msgid "Set the time prefix for each line in the log file. The 'Boot time' is the number of seconds since your %s %s was last booted."
-msgstr "Dette sætter præfiks for hver linje i fejlsøgningsloggen. 'Boot time' er antal sekunder siden din %s %s sidst blev startet op."
-
 msgid "This setting allows the tuner configuration to be a duplication of another configured tuner."
 msgstr "Denne indstilling tillader at Tuner-konfigurationen at blive en kopi af hvordan en anden Tuner allerede er konfigureret."
 
 msgid "This setting can help improve signal quality or prevent issues with longer HDMI cables."
-msgstr "Med denne indstilling kand du sandsynligvis forbedre signalkvalitet og eliminere problemer som kan forekomme med længere HDMI kabler."
+msgstr "Med denne indstilling kan du sandsynligvis forbedre signalkvalitet og eliminere problemer som kan forekomme med længere HDMI kabler."
 
 msgid "This setting depends on your cable provider and location. If you don't know the correct setting refer to the menu in the official cable receiver, or get it from your cable provider, or seek help via Internet forum."
 msgstr "Denne indstilling afhænger af din kabeludbyder og placering. Referer til menuen i den officielle kabelmodtager, hvis du ikke har de rigtige indstillinger eller få dem fra din kabeludbyder, eller søg hjælp via forum på Internette."
@@ -23526,7 +23510,7 @@ msgstr ""
 "Er du sikker ?"
 
 msgid "This will go fast forward/backward with time frames of x secs."
-msgstr "Dette vil gå hurtig frem/tibage med tidsrammer på X sekunder."
+msgstr "Dette vil gå hurtig frem/tilbage med tidsrammer på X sekunder."
 
 #, python-format
 msgid "This window will automatically close in %d seconds."
@@ -23928,13 +23912,13 @@ msgstr "Total kort:"
 
 #, python-format
 msgid "Total clients streaming: %d ( %s )"
-msgstr "Total straming kilenter: %d ( %s )"
+msgstr "Total streaming klienter: %d ( %s )"
 
 msgid "Total flash"
 msgstr ""
 
 msgid "Total handled client ecm's"
-msgstr "Total hånterede klient ECMs"
+msgstr "Total håndterede klient ECMs"
 
 msgid "Total handled client emm's"
 msgstr "Total håndteret klient-emm'er"
@@ -24067,9 +24051,6 @@ msgstr "Prøver at finde brugte transpondere i kabelnetværk... vent venligst...
 msgid "Try to find used transponders in terrestrial network.. please wait..."
 msgstr "Prøver at finde brugte transpondere i DVB-T netværk... vent venligst..."
 
-msgid "When enabled, try to prevent restarts for recoverable software errors so as to maintain the availability of the receiver."
-msgstr "Prøv at undgå genstart ved software-fejl og bevar tilgængeligheden af modtageren."
-
 msgid "Try to send repeated commands if not all commands were executed (e.g. TV wake up, but not switched to correct input)."
 msgstr ""
 
@@ -24192,7 +24173,7 @@ msgid "Turbo"
 msgstr "Turbo"
 
 msgid "Turbo: One reboot after flash; Fast: One reboot after flash, one reboot after restore; Slow: One reboot after flash, one reboot after restore in GUI."
-msgstr "Turbo: En genstart efer flash; Hurtig: En genstart efter flash, en genstart efter gendannelse; Langsom: En genstart efter flash, en genstart efter gendannelse i GUI"
+msgstr "Turbo: En genstart efter flash; Hurtig: En genstart efter flash, en genstart efter gendannelse; Langsom: En genstart efter flash, en genstart efter gendannelse i GUI"
 
 msgid "Turkey"
 msgstr "Tyrkiet"
@@ -24580,6 +24561,10 @@ msgstr "Med mindre denne er sat til 'deaktiveret', får du en forhåndsvisning a
 msgid "Unlimited"
 msgstr ""
 
+#, python-format
+msgid "Unlock the folder '%s'?"
+msgstr ""
+
 msgid "Unmark As Dedicated 3D Service"
 msgstr "Fjern kanalmærke som dedikeret 3D kanal"
 
@@ -24720,7 +24705,7 @@ msgid ""
 "Please wait until your %s %s reboots\n"
 "This may take a few minutes"
 msgstr ""
-"Upgradering i gang\n"
+"Opgradering i gang\n"
 "Vent venligst indtil din %s %s genstarter\n"
 "Dette kan tage nogle få minutter"
 
@@ -24935,7 +24920,10 @@ msgid "Use normal end-of-movie action"
 msgstr ""
 
 msgid "Use official channel numbering"
-msgstr "Brug officel kanalnumerering"
+msgstr "Brug officiel kanalnumerering"
+
+msgid "Use one connection for IPTV playback and recording"
+msgstr ""
 
 msgid "Use only DNSSEC servers"
 msgstr ""
@@ -25004,7 +24992,7 @@ msgid "Use the LEFT/RIGHT buttons on your remote to move the OSD up/down."
 msgstr "Brug Venstre/Højre knapperne på din fjernbetjening til at flytte brugergrænsefladen op/ned."
 
 msgid "Use the Softcam Panel to control your Cam. This let you start/stop/select a cam"
-msgstr "Brug Softkcam Panelet til at styre din CAM. Dette lader dig starte/stoppe/vælge et CAM"
+msgstr "Brug Softcam Panelet til at styre din CAM. Dette lader dig starte/stoppe/vælge et CAM"
 
 msgid "Use the UP and DOWN buttons to select your locale/language then press the OK button to continue."
 msgstr "Brug OP og NED knapper til at vælge dit område/sprog og tryk på OK knappen for at fortsætte."
@@ -25129,7 +25117,7 @@ msgid "Using old profile: "
 msgstr "Bruger gammel profil: "
 
 msgid "Usually when the subtitle language is the same as the audio language, the subtitles will not be used. Enable this option to allow these subtitles to be used."
-msgstr "Normalt vil undertekster ikke blive brugt, når undertekstsproger er det samme som lydsproget.Aktiver denne mulighed for at tillade at disse undertekster bruges."
+msgstr "Normalt vil undertekster ikke blive brugt, når undertekstsproger er det samme som lydsproget. Aktiver denne mulighed for at tillade at disse undertekster bruges."
 
 msgid "Utility Packages"
 msgstr ""
@@ -25765,7 +25753,19 @@ msgstr "Når dette aktiveres, vil AIT data blive inkluderet i http streams. Dett
 msgid "When enabled, EIT data will be included in http streams. This allows a client receiver to show EPG."
 msgstr "Når dette aktiveres, vil EIT data blive inkluderet i http streams. Dette tillader en klient modtager at vise EPG."
 
+msgid "When enabled, GStreamer debug log files will be created. GStreamer log files contain detailed information documenting most of the GStreamer actions and functions. These logs can assist the developers to find and fix issues in GStreamer."
+msgstr ""
+
+msgid "When enabled, GStreamer pipeline graph files will be created for software decoded media files. These are '.dot' files that describe the topology of the media playback pipeline, along with the capabilities negotiated in each link."
+msgstr ""
+
+msgid "When enabled, MultiBoot information detected during system boot will be added to the debug log file."
+msgstr ""
+
 msgid "When enabled, SDT and BAT data will be included in http streams."
+msgstr ""
+
+msgid "When enabled, SEC/DiSEqC debug data will be added to the debug log file."
 msgstr ""
 
 msgid "When enabled, a new buffer is started for each event. When disabled, a continuous buffer is kept across different events. File systems such as FAT32 still require physical file parts, which are played as one buffer. Cleanup does not limit the size of an active buffer."
@@ -25790,6 +25790,12 @@ msgid "When enabled, a recording is allowed to interrupt live TV, when there are
 msgstr "Når dette aktiveres, har en optagelse tilladelse til at afbryde Live TV, når der ikke er nogen frie Tunere."
 
 msgid "When enabled, a warning will be displayed if a command will stop time shift. An option to stop or to continue the time shift will be displayed."
+msgstr ""
+
+msgid "When enabled, action map data will be added to the debug log file."
+msgstr ""
+
+msgid "When enabled, allow Samba logins from old devices or Windows systems that still use NTLMv1. Not recommended: NTLMv1 is insecure and can expose your receiver and network to attackers. Only enable this as a last resort if login fails with the correct password."
 msgstr ""
 
 msgid "When enabled, allow Samba network access without a password."
@@ -25825,6 +25831,12 @@ msgstr "Når dette aktiveres, kræves der godkendelse for at se http-Streams."
 msgid "When enabled, automatically save completed time shift buffers as recordings. This applies to newly started buffers. With event splitting disabled, saving starts when the buffer is stopped. Saved recordings are not removed by the time shift cleanup."
 msgstr ""
 
+msgid "When enabled, available keyboard key map file details will be added to the debug log file."
+msgstr "Aktiver denne mulighed for at tilføje tastatur tastekort data til fejlsøgningslog filen."
+
+msgid "When enabled, bouquet database information will be added to the debug log file."
+msgstr ""
+
 msgid "When enabled, bypass HDMI EDID checking."
 msgstr ""
 
@@ -25837,8 +25849,14 @@ msgstr "Når aktiverer, vil indhold med et billedformat på 4:3 blive strukket f
 msgid "When enabled, continue to the next bouquet when the last channel of the current bouquet is reached while changing channels."
 msgstr "Når dette aktiveres, fortsættes til næste Buket når den sidste kanal i den aktuelle Buket bliver nået mens der skiftes kanaler."
 
+msgid "When enabled, core dump files will be created. Core dumps are helpful for developers in case of a FATAL SIGNAL crash in the C++ code. Core dump files can be large so adjust the log space quota and select an appropriate log file location."
+msgstr ""
+
 msgid "When enabled, deleted recordings are moved to the trashcan, instead of being deleted immediately."
 msgstr "Når aktiveret, flyttes slettede optagelser til skraldespand i stedet for straks at blive slettet."
+
+msgid "When enabled, detailed DAB+ receiver, packet, MOT and SPI information will be added to the debug log file."
+msgstr ""
 
 msgid "When enabled, do not automatically switch to live TV when playback reaches the end of the time shift buffer. Enable this only for plugins that require continued time shift playback, such as alternative audio plugins."
 msgstr ""
@@ -25846,11 +25864,32 @@ msgstr ""
 msgid "When enabled, external subtitles will be always turned on for playback movie."
 msgstr "Når dette aktiveres, vil eksterne undertekster altid blive tændt ved filmafspilning."
 
+msgid "When enabled, extra DVB details will be added to the debug log file."
+msgstr ""
+
+msgid "When enabled, extra DVB scan data will be added to the debug log file."
+msgstr ""
+
+msgid "When enabled, extra DVB time sync data will be added to the debug log file."
+msgstr ""
+
+msgid "When enabled, extra EPG data will be added to the debug log file."
+msgstr ""
+
+msgid "When enabled, extra information will be added to the log file to try and explain the reason why the spinner is being displayed."
+msgstr "Sæt til Ja for fejlsøgning af rodårsagen af en snurretop."
+
+msgid "When enabled, extra teletext details will be added to the debug log file."
+msgstr ""
+
 msgid "When enabled, graphical DVB subtitles are preferred over teletext subtitles, when both types are available."
 msgstr "Når dette aktiveres, foretrækkes grafiske undertekster frem for Tekst-TV undertekster, når begge typer er tilgængelige."
 
 msgid "When enabled, graphical DVB subtitles will be displayed at their original position."
 msgstr "Når dette aktiveres, vil grafiske undertekster blive vist på deres originale position."
+
+msgid "When enabled, international language and country information detected during system boot will be added to the debug log file."
+msgstr ""
 
 msgid "When enabled, it is possible to leave the movie player with exit."
 msgstr "Når dette aktiveres, er det muligt at forlade Filmafspilleren med EXIT."
@@ -25858,11 +25897,17 @@ msgstr "Når dette aktiveres, er det muligt at forlade Filmafspilleren med EXIT.
 msgid "When enabled, keep the Wi-Fi adapter in low-power scan mode during Standby to allow the receiver to be powered on by a remote network signal (Magic Packet)."
 msgstr ""
 
+msgid "When enabled, log files will be created. Log files contain detailed information documenting most of the system actions and functions. These logs can assist the developers to find and fix issues in the system."
+msgstr "Tillader dig at aktivere fejlsøgningslogge. De indeholder en meget detaljeret information af alt hvad systemet gør."
+
 msgid "When enabled, map root to nobody (more secure). When disabled, full root access is available."
 msgstr ""
 
 msgid "When enabled, measure power consumption to detect when the rotor stops turning (when supported by the tuner)."
 msgstr "Når dette aktiveres, måles strømforbruget for at opdage når rotoren stopper med at dreje (når det understøttes af Tuneren)."
+
+msgid "When enabled, network information will be added to the debug log file."
+msgstr ""
 
 msgid "When enabled, network trashcans are probed for cleaning."
 msgstr "Når dette er aktiveret, undersøges netværksskraldespande ved oprydning."
@@ -25873,23 +25918,41 @@ msgstr "Når dette aktiveres, bliver nummermærker skjult."
 msgid "When enabled, obtain the IP address, subnet mask, gateway, and DNS settings automatically via DHCP."
 msgstr ""
 
+msgid "When enabled, opkg package manager output data will be added to the debug log file."
+msgstr ""
+
+msgid "When enabled, playback and recording of the same IPTV stream (service type 1) share one connection to the provider. Use this when your provider allows only one connection at a time."
+msgstr ""
+
 msgid "When enabled, pressing '0' will zap you to the selected panic channel and delete your zap-history."
 msgstr ""
 
 msgid "When enabled, reformat subtitles to match the width of the screen."
 msgstr "Når dette aktiveres, omformateres undertekster så de passer til bredden på skærmen."
 
+msgid "When enabled, remote control definition and mapping data will be added to the debug log file."
+msgstr "Aktiver denne mulighed for at tilføje fjernbetjening data til fejlsøgningslog filen."
+
+msgid "When enabled, screen names and resolution data will be added to the debug log file."
+msgstr "Aktiver denne mulighed for at tilføje navne og opløsning data til fejlsøgningslog filen."
+
 msgid "When enabled, seconds will be shown in time displays. The seconds display will be based on your selection but will be influenced by code and space requirements and the skin."
+msgstr ""
+
+msgid "When enabled, seek/time shift debugging data will be added to the debug log file."
 msgstr ""
 
 msgid "When enabled, services without EPG data will be hidden."
 msgstr "Hvis sat til 'Ja' vil kanaler uden EPG ikke blive vist."
 
 msgid "When enabled, show channel numbers in the channel selection screen."
-msgstr "Når dette aktiveres, vises kanalnummre på kanalvalgsskærmen."
+msgstr "Når dette aktiveres, vises kanalnumre på kanalvalgsskærmen."
 
 msgid "When enabled, show status or error messages."
 msgstr "Når dette aktiveres, vises status eller fejlbeskeder."
+
+msgid "When enabled, show the Log Manager option in the Extensions screen."
+msgstr "Tillader dig at vise/skjule Log-håndtering i udvidelsesmenuen (blå knap)"
 
 msgid "When enabled, specify custom DNS settings for this adapter instead of using the global DNS settings."
 msgstr ""
@@ -25897,11 +25960,14 @@ msgstr ""
 msgid "When enabled, stops time shift from being used if a recording is in progress. This is advisable for USB sticks or other slow media."
 msgstr ""
 
+msgid "When enabled, storage device information detected during system boot and hot plug events will be added to the debug log file."
+msgstr ""
+
 msgid "When enabled, subtitles for the hearing impaired can be used."
 msgstr "Når dette aktiveres, kan undertekster for hørehemmede bruges."
 
 msgid "When enabled, subtitles for the hearing impaired will be preferred over normal subtitles, when both types are available."
-msgstr "Når dette aktiveres, vil undertekster for hørehemmede blive foretrukket frem for normale undertekseter, når begge typer er tilgængelige."
+msgstr "Når dette aktiveres, vil undertekster for hørehemmede blive foretrukket frem for normale undertekster, når begge typer er tilgængelige."
 
 msgid "When enabled, switch the HDMI HDR type (HDR10, HLG or SDR) to match the HDR information of the current video."
 msgstr ""
@@ -25912,11 +25978,14 @@ msgstr "Når dette aktiveres, mellemlagres Tekst-TV sider, og tillader hurtigere
 msgid "When enabled, teletext subtitles will be displayed at their original position."
 msgstr "Når dette aktiveres, vil Tekst-TV undertekster blive vist på deres originale position."
 
+msgid "When enabled, text encoding information will be added to the debug log file."
+msgstr ""
+
 msgid "When enabled, the PiP can be closed by pressing the EXIT button."
 msgstr "Når dette aktiveres kan PiP lukkes med EXIT knappen."
 
 msgid "When enabled, the VCR SCART option will be shown on the main menu."
-msgstr "Når dette aktiveres, vil VCR scart muliheden blive vist i hovedmenuen."
+msgstr "Når dette aktiveres, vil VCR scart muligheden blive vist i hovedmenuen."
 
 msgid "When enabled, the connected AV receiver or soundbar will automatically be switched off."
 msgstr ""
@@ -25968,6 +26037,12 @@ msgstr "Når aktiveret, vil denne indstilling have mere vægt end 'Foretrukken t
 
 msgid "When enabled, time shift starts automatically in background after the selected time."
 msgstr ""
+
+msgid "When enabled, timer debugging data will be added to the debug log file."
+msgstr ""
+
+msgid "When enabled, try to prevent restarts for recoverable software errors so as to maintain the availability of the receiver."
+msgstr "Prøv at undgå genstart ved software-fejl og bevar tilgængeligheden af modtageren."
 
 msgid "When enabled, turn on the software descrambling of CSA-ALT services. Takes effect with the next channel switch."
 msgstr ""
@@ -26029,11 +26104,14 @@ msgstr ""
 msgid "When the red box is correctly visible press the GREEN button to save the settings and exit."
 msgstr ""
 
+msgid "When the sum of the log file sizes exceeds the selected quota the oldest log files will be deleted until the quota limit is restored."
+msgstr "Hvis logge bruger den maksimale tilladte plads, vil den ældste blive slettet."
+
 msgid "When tuned to a service, the system normally scans the transponder for changes and saves them. Enable only if you know what you're doing."
 msgstr "Når en kanal er valgt, vil systemet normalt søge efter ændringer på transponderen og gemme dem. Sæt kun til 'Ja' hvis du er helt sikker på hvad du gør."
 
 msgid "Where do you want to save temporary time shift recordings?"
-msgstr "Hvor skal midleridige Timeshift optagelser gemmes ?"
+msgstr "Hvor skal midlertidige Timeshift optagelser gemmes ?"
 
 msgid "Which time shift buffer event do you want to save?"
 msgstr "Hvilken begivenhed ønsker du at gemme permanent ?"
@@ -26300,7 +26378,7 @@ msgid "You have chosen to restore your settings. The %s %s will restart after th
 msgstr ""
 
 msgid "You have chosen to save the current time shift buffer"
-msgstr "Du har vlagt at gemme nuværende Timeshift"
+msgstr "Du har valgt at gemme nuværende Timeshift"
 
 msgid ""
 "You have chosen to save the current time shift event, but the event has not yet finished\n"
@@ -26571,7 +26649,7 @@ msgid "Zoom Off"
 msgstr "Sluk zoom"
 
 msgid "Zoom from left"
-msgstr "Zoom fra vanstre"
+msgstr "Zoom fra venstre"
 
 msgid "Zoom from right"
 msgstr "Zoom fra højre"
@@ -26895,7 +26973,7 @@ msgid "no module found"
 msgstr "ingen modul fundet"
 
 msgid "no or unknown card inserted"
-msgstr "intet eller ukende kort indsat"
+msgstr "intet eller ukendt kort indsat"
 
 msgid "no storage devices found"
 msgstr "ingen lagerenhed fundet"
@@ -27192,6 +27270,12 @@ msgstr "ja (behold feeds)"
 
 msgid "®"
 msgstr "®"
+
+#~ msgid "Crash at skin error for debug reasons"
+#~ msgstr "Bryd ned ved Tema-fejl af hensyn til fejlsøgning ?"
+
+#~ msgid "Select 'No' to only write a log message to the debug log file."
+#~ msgstr "Hvis sat til 'Nej', skrives der kun en fejlsøgningsbesked til fejlsøgningsloggen "
 
 #~ msgid "Reset playback position"
 #~ msgstr "Nulstil afspilningsfremgang"

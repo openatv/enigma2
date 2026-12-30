@@ -42,4 +42,8 @@ if AML_DVB_AV
 SUBDIRS += QuadPip
 endif
 
+if ABCOMTWO
+SUBDIRS += QuadPip
+endif
+
 install_PYTHON = __init__.py

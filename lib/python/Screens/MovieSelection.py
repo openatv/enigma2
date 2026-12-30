@@ -42,7 +42,8 @@ from Screens.VirtualKeyBoard import VirtualKeyBoard
 from Tools.BoundFunction import boundFunction
 from Tools.CopyFiles import copyFiles, deleteFiles, moveFiles
 from Tools.Directories import SCOPE_HDD, isPluginInstalled, resolveFilename
-from Tools.MovieMaintenance import movieMaintenanceState
+from Tools.MovieFileOperations import movieFileHelper
+from Tools.MovieMaintenance import MovieStructure, movieMaintenanceState
 from Tools.MoviePlaylist import moviePlayQueue
 from Tools.NumericalTextInput import NumericalTextInput
 from Tools.Trashcan import TRASHCAN, TrashInfo, cleanAll, getTrashcan
@@ -549,7 +550,7 @@ class MovieSelection(Screen, SelectionEventInfo, InfoBarBase, ProtectedScreen):
 		}
 
 	def getinitUserDefinedActionsDescription(self, key):
-		return _(userDefinedActions.get(eval(f"config.movielist.{key}.value"), _("Not Defined")))
+		return userDefinedActions.get(getattr(config.movielist, key).value, _("Not Defined"))
 
 	def _callButton(self, name):
 		if name.startswith("@"):
@@ -1029,25 +1030,14 @@ class MovieSelection(Screen, SelectionEventInfo, InfoBarBase, ProtectedScreen):
 
 	def preview(self):
 		self.autoPreviewTimer.stop()
-		if config.movielist.previewMode.value == "off":
-			return
 		current = self.getCurrent()
 		if current is not None:
 			path = current.getPath()
 			if current.flags & eServiceReference.mustDescent:
-				metadata = self.list.movieMetadata.get(path, {})
-				if metadata.get("mediaStructure"):
-					playPath = metadata["playPath"]
-					if metadata["mediaStructure"] == "DVD":
-						Screens.InfoBar.InfoBar.instance.checkTimeshiftRunning(boundFunction(self.playStructureDVD, join(playPath, "")))
-					else:
-						serviceType = eServiceReference.idServiceM2TS if metadata["mediaStructure"] == "Blu-ray" else eServiceReference.idDVB if splitext(playPath)[1].lower() == ".ts" else eServiceReference.idServiceMP3
-						service = eServiceReference(serviceType, 0, f"bluray://{playPath}" if metadata["mediaStructure"] == "Blu-ray" else playPath)
-						service.setName(split(normpath(path))[1])
-						self.playServices([service])
-					return
-				self.gotFilename(path)
-			else:
+				if not self.playStructure(path):
+					self.gotFilename(path)
+			elif config.movielist.previewMode.value != "off" or config.movielist.play_audio_internal.value and splitext(path)[1].lower() in AUDIO_EXTENSIONS:
+				# Audio files played in the background are no previews.
 				Screens.InfoBar.InfoBar.instance.checkTimeshiftRunning(self.previewCheckTimeshiftCallback)
 
 	def startPreview(self):
@@ -1150,7 +1140,8 @@ class MovieSelection(Screen, SelectionEventInfo, InfoBarBase, ProtectedScreen):
 				if path.endswith("VIDEO_TS/") or exists(join(path, "VIDEO_TS.IFO")):  # Force a DVD extention.
 					Screens.InfoBar.InfoBar.instance.checkTimeshiftRunning(boundFunction(self.itemSelectedCheckTimeshiftCallback, ".iso", path))
 					return
-				self.gotFilename(path)
+				if not self.playStructure(path):
+					self.gotFilename(path)
 			else:
 				ext = splitext(path)[1].lower()
 				if config.movielist.play_audio_internal.value and (ext in AUDIO_EXTENSIONS):
@@ -1180,9 +1171,36 @@ class MovieSelection(Screen, SelectionEventInfo, InfoBarBase, ProtectedScreen):
 
 	def itemSelectedCheckTimeshiftCallback(self, ext, path, answer):
 		if answer:
-			if ext in DVD_EXTENSIONS and self.playAsDVD(path):
-				return
+			if ext in DVD_EXTENSIONS:
+				if MovieStructure.isBlurayImage(path):
+					self.playServicesConfirmed([self.getCurrent()], 0, True)
+					return
+				if self.playAsDVD(path):
+					return
 			self.movieSelected()
+
+	def createBlurayService(self, path, name):
+		service = eServiceReference(eServiceReference.idServiceM2TS, 0, f"bluray://{path}")
+		service.setName(name)
+		return service
+
+	def playStructure(self, path):
+		# Plays a folder that was recognized as DVD, Blu-ray or movie folder.
+		metadata = self.list.movieMetadata.get(path, {})
+		structure = metadata.get("mediaStructure")
+		if structure:
+			playPath = metadata["playPath"]
+			if structure == "DVD":
+				Screens.InfoBar.InfoBar.instance.checkTimeshiftRunning(boundFunction(self.playStructureDVD, join(playPath, "")))
+			else:
+				name = split(normpath(path))[1]
+				if structure == "Blu-ray":
+					service = self.createBlurayService(playPath, name)
+				else:
+					service = eServiceReference(eServiceReference.idDVB if splitext(playPath)[1].lower() == ".ts" else eServiceReference.idServiceMP3, 0, playPath)
+					service.setName(name)
+				self.playServices([service])
+		return bool(structure)
 
 	def playStructureDVD(self, path, answer):
 		if answer:
@@ -1290,16 +1308,27 @@ class MovieSelection(Screen, SelectionEventInfo, InfoBarBase, ProtectedScreen):
 
 	def playServicesConfirmed(self, services, index, answer):
 		if answer:
+			index, skipped = moviePlayQueue.findPlayable(services, range(index, len(services)))
+			if index is None:
+				self.session.open(MessageBox, _("No playable entries found in this playlist."), type=MessageBox.TYPE_INFO)
+				return
+			moviePlayQueue.showSkipped(skipped)
 			self.autoPreviewTimer.stop()
 			if self.list.playInBackground:
 				self.list.playInBackground = None
 				self.session.nav.stopService()
 			service = services[index]
 			path = service.getPath()
-			if splitext(path)[1].lower() in DVD_EXTENSIONS and self.playAsDVD(path):
-				return
+			if splitext(path)[1].lower() in DVD_EXTENSIONS and not path.startswith("bluray://"):
+				if MovieStructure.isBlurayImage(path):
+					service = self.createBlurayService(path, service.getName() or splitext(split(path)[1])[0])
+					services = [service]
+				elif self.playAsDVD(path):
+					return
 			playlist[:] = services
 			self.saveconfig()
+			if self.libraryActive:  # STOP returns to the same library page.
+				MovieLibraryView.returnState = (dict(self.libraryView.parameters), list(self.libraryView.history), service.getPath())
 			self.close(service)
 
 	def saveLocalSettings(self):
@@ -1749,12 +1778,19 @@ class MovieSelection(Screen, SelectionEventInfo, InfoBarBase, ProtectedScreen):
 		if msg:
 			self.session.open(MessageBox, msg, type=MessageBox.TYPE_ERROR, timeout=5, windowTitle=self.getTitle())
 
+	def isLocked(self, item):
+		path = normpath(item[0].getPath())
+		locked = movieFileHelper.isFolderLocked(path if isFolder(item) else split(path)[0])
+		if locked:
+			self.session.open(MessageBox, _("This directory is locked for movie file changes."), type=MessageBox.TYPE_INFO, windowTitle=self.getTitle())
+		return locked
+
 	def do_rename(self):
 		if self.movieActions.selectedItems():
 			self.movieActions.renameMenu()
 			return
 		item = self.getCurrentSelection()
-		if not canMove(item):
+		if not canMove(item) or self.isLocked(item):
 			return
 		self.extension = ""
 		if isFolder(item):
@@ -1791,7 +1827,14 @@ class MovieSelection(Screen, SelectionEventInfo, InfoBarBase, ProtectedScreen):
 			return
 		name = name.strip()
 		item = self.getCurrentSelection()
+		if isFolder(item):
+			self.movieActions.checkFolderLock(normpath(item[0].getPath()), boundFunction(self.renameItem, item, name))
+		else:
+			self.renameItem(item, name)
+
+	def renameItem(self, item, name):
 		if item and item[0]:
+			msg = None
 			try:
 				path = item[0].getPath().rstrip("/")
 				meta = f"{path}.meta"
@@ -1813,7 +1856,6 @@ class MovieSelection(Screen, SelectionEventInfo, InfoBarBase, ProtectedScreen):
 					return
 				pathname, filename = split(path)
 				newpath = join(pathname, name)
-				msg = None
 				print(f"[MovieSelection] Rename '{path}' to '{newpath}'.")
 				rename(path, newpath)
 				movieMaintenanceState.invalidate((path, newpath))
@@ -1849,7 +1891,7 @@ class MovieSelection(Screen, SelectionEventInfo, InfoBarBase, ProtectedScreen):
 			self.movieActions.transfer("move")
 			return
 		item = self.getCurrentSelection()
-		if canMove(item):
+		if canMove(item) and not self.isLocked(item):
 			current = item[0]
 			info = item[1]
 			if info is None:  # Special case.
@@ -1891,8 +1933,14 @@ class MovieSelection(Screen, SelectionEventInfo, InfoBarBase, ProtectedScreen):
 		if not choice:
 			return
 		dest = normpath(choice)
+		item = self.getCurrentSelection()
+		if isFolder(item):
+			self.movieActions.checkFolderLock(normpath(item[0].getPath()), boundFunction(self.moveItem, item, dest))
+		else:
+			self.moveItem(item, dest)
+
+	def moveItem(self, item, dest):
 		try:
-			item = self.getCurrentSelection()
 			current = item[0]
 			if item[1] is None:
 				name = None
@@ -1952,12 +2000,14 @@ class MovieSelection(Screen, SelectionEventInfo, InfoBarBase, ProtectedScreen):
 				self.delete(True)
 
 	def do_delete(self):
-		if not canDelete(self.getCurrentSelection()):
+		item = self.getCurrentSelection()
+		if not canDelete(item):
 			return
 		if self.movieActions.selectedItems():
 			self.movieActions.delete()
 			return
-		self.delete()
+		if isTrashFolder(item[0]) or not self.isLocked(item):
+			self.delete()
 
 	def do_mark(self):
 		self.movieActions.toggleMark()
@@ -2002,13 +2052,7 @@ class MovieSelection(Screen, SelectionEventInfo, InfoBarBase, ProtectedScreen):
 				return
 			else:
 				if args:
-					try:
-						deleteFiles(currentPath, name)
-						self["list"].removeService(current)
-						self.showActionFeedback(f"{_("Deleted")} {name}")
-					except Exception as err:
-						print(f"[MovieSelection] Error: Weird error moving to trashcan!  ({str(err)})")
-						self.session.open(MessageBox, f"{_("Cannot delete file")}\n{str(err)}\n", MessageBox.TYPE_ERROR, windowTitle=self.getTitle())
+					self.movieActions.checkFolderLock(currentPath, boundFunction(self.deleteFolder, current, currentPath, name))
 					return
 				if TRASHCAN in currentPath:
 					preamble = ""
@@ -2047,6 +2091,15 @@ class MovieSelection(Screen, SelectionEventInfo, InfoBarBase, ProtectedScreen):
 				msg = ""
 				areYouSure = (_("Do you really want to permanently remove '%s' from the trashcan?") if TRASHCAN in currentPath else _("Do you really want to delete '%s'?")) % name
 			self.session.openWithCallback(self.deleteConfirmed, MessageBox, f"{msg}{areYouSure}", windowTitle=self.getTitle())
+
+	def deleteFolder(self, service, path, name):
+		try:
+			deleteFiles(path, name)
+			self["list"].removeService(service)
+			self.showActionFeedback(f"{_("Deleted")} {name}")
+		except Exception as err:
+			print(f"[MovieSelection] Error: Unable to delete '{path}'!  ({str(err)})")
+			self.session.open(MessageBox, f"{_("Cannot delete file")}\n{str(err)}\n", MessageBox.TYPE_ERROR, windowTitle=self.getTitle())
 
 	def deleteConfirmed(self, confirmed):
 		if not confirmed:

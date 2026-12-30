@@ -1,5 +1,5 @@
 from collections import OrderedDict
-from os.path import isabs, isfile, splitext
+from os.path import dirname, isabs, isfile, join, splitext
 from re import search
 from time import monotonic
 from twisted.internet import reactor
@@ -9,7 +9,7 @@ from twisted.python.threadpool import ThreadPool
 from enigma import eTimer
 
 from Components.config import ConfigSelection, config
-from Tools.MovieFileOperations import movieChangeJournal, readMovieProgress
+from Tools.MovieFileOperations import MovieCutList, movieChangeJournal
 from Tools.MovieInfoParser import MovieMetaInfo, getExtendedMovieDescription
 
 
@@ -36,6 +36,7 @@ class MovieLibraryRegistry:
 	VERSION = 1
 	CACHE_SIZE = 256
 	BATCH_SIZE = 64
+	FOLDER_POSTERS = ("folder.jpg", "folder.png", "cover.jpg", "cover.png")
 
 	def __init__(self):
 		self.providers = {}
@@ -178,12 +179,18 @@ class MovieLibraryRegistry:
 
 	def localDetails(self, paths):
 		items = {}
+		folderPosters = {}
 		for path in paths:
 			title, description = getExtendedMovieDescription(path)
 			if description:
 				items[path] = {"path": path, "localDescription": description}
 			base = splitext(path)[0]
 			poster = next((name for name in (f"{base}.jpg", f"{base}.png", f"{path}.jpg") if isfile(name)), "")
+			if not poster:
+				folder = dirname(path)
+				if folder not in folderPosters:
+					folderPosters[folder] = next((x for x in (join(folder, name) for name in self.FOLDER_POSTERS) if isfile(x)), "")
+				poster = folderPosters[folder]
 			if poster:
 				items.setdefault(path, {}).update(path=path, poster=poster)
 			try:
@@ -217,7 +224,7 @@ class MovieLibraryRegistry:
 						items.setdefault(path, {}).setdefault(field, value)
 				for path in parameters["paths"]:
 					item = items.setdefault(path, {})
-					item["progress"] = readMovieProgress(path, item.get("duration", 0), parameters.get("resume", {}).get(path))
+					item["progress"] = MovieCutList.readProgress(path, item.get("duration", 0), parameters.get("resume", {}).get(path))
 			elif operation in ("browse", "members"):
 				if parameters.get("databaseOnly"):
 					if operation == "browse" and not result.get("physical"):
@@ -236,7 +243,7 @@ class MovieLibraryRegistry:
 						for field, value in values.get("recording", {}).items():
 							item.setdefault(field, value)
 					if operation == "members" or result.get("physical"):
-						item["progress"] = readMovieProgress(item["path"], item.get("duration", 0))
+						item["progress"] = MovieCutList.readProgress(item["path"], item.get("duration", 0))
 					else:
 						# Group representatives do not describe every episode or file version.
 						for field in ("progress", "season", "episode"):
@@ -249,7 +256,7 @@ class MovieLibraryRegistry:
 				item.update(item.pop("recording", {}))
 			if operation == "details" and not parameters.get("databaseOnly"):
 				for path in parameters["paths"]:
-					items.setdefault(path, {})["progress"] = readMovieProgress(path, resume=parameters.get("resume", {}).get(path))
+					items.setdefault(path, {})["progress"] = MovieCutList.readProgress(path, resume=parameters.get("resume", {}).get(path))
 			return {"error": "unavailable", "items": items}
 
 

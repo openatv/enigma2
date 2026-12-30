@@ -8,12 +8,13 @@
 # Marcel <inigo0@centrum.sk>, 2024.
 # Warder <ciksa@seznam.cz>, 2025.
 # Marián Hikaník <marian-sk@users.noreply.hosted.weblate.org>, 2026.
+# Atec <atec@users.noreply.hosted.weblate.org>, 2026.
 msgid ""
 msgstr ""
 "Project-Id-Version: OpenATV Enigma2\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-21 11:43+0000\n"
-"PO-Revision-Date: 2026-12-23 03:53+0000\n"
+"POT-Creation-Date: 2026-12-30 14:56+0000\n"
+"PO-Revision-Date: 2026-12-29 10:30+0000\n"
 "Last-Translator: Marián Hikaník <marian-sk@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Slovak <https://hosted.weblate.org/projects/openatv/enigma2-7-0-po/sk/>\n"
 "Language: sk\n"
@@ -353,6 +354,13 @@ msgstr "%d min."
 #, python-format
 msgid "%d min recorded"
 msgstr "Počet nahratých minút: %d"
+
+#, python-format
+msgid "%d missing file was skipped."
+msgid_plural "%d missing files were skipped."
+msgstr[0] ""
+msgstr[1] ""
+msgstr[2] ""
 
 #, python-format
 msgid "%d movie"
@@ -1470,6 +1478,9 @@ msgstr "Pridať stanicu do prehľadu"
 msgid "Add Service To Favorites"
 msgstr "Pridať stanicu k obľúbeným"
 
+msgid "Add Sub-Bouquet"
+msgstr "Pridať podradený prehľad"
+
 msgid "Add Timer"
 msgstr "Pridať časovač"
 
@@ -1845,10 +1856,13 @@ msgid "Allocate"
 msgstr "Prideliť"
 
 msgid "Allocate a number to the physical LNB you are configuring. You will be able to select this LNB again for other satellites (e.g. motorized dishes) to save setting up the same LNB multiple times."
-msgstr "Pidelenie čísla pre fyzické LNB, ktoré konfigurujete. Budete môcť vybrať rovnaké LNB pre iné družice (napr. paraboly s motorom) a nebude potrebné nastavovať rovnaké LNB viackrát."
+msgstr "Pridelenie čísla pre fyzické LNB, ktoré konfigurujete. Budete môcť vybrať rovnaké LNB pre iné družice (napr. paraboly s motorom) a nebude potrebné nastavovať rovnaké LNB viackrát."
 
 msgid "Allow %s-bit"
-msgstr "Povoliť %s-bit."
+msgstr "Povoliť %s-bitov"
+
+msgid "Allow NTLMv1 authentication"
+msgstr ""
 
 msgid "Allow duplicate recordings"
 msgstr "Povoliť duplicitné nahrávky"
@@ -1883,30 +1897,14 @@ msgstr "Umožňuje použiť ovládač od TV na ovládanie prijímača."
 msgid "Allows you to adjust how long the resolution information is displayed on screen."
 msgstr "Umožňuje upraviť čas zobrazenia rozlíšenia na obrazovke."
 
-msgid "When enabled, GStreamer debug log files will be created. GStreamer log files contain detailed information documenting most of the GStreamer actions and functions. These logs can assist the developers to find and fix issues in GStreamer."
-msgstr "Umožňuje zapnúť denník pre ladenie GStreamer. Obsahuje veľmi podrobné informácie o všetkom, čo robí systém GStreamer."
-
-msgid "When enabled, GStreamer pipeline graph files will be created for software decoded media files. These are '.dot' files that describe the topology of the media playback pipeline, along with the capabilities negotiated in each link."
-msgstr "Umožňuje aktiváciu vykresľovania zreťazených grafov súčasti GStreamer. Ide o súbory .dot, ktoré popisujú štruktúru zreťazenia, spolu s limitmi dohodnutými v každej linke."
-
-msgid "When enabled, log files will be created. Log files contain detailed information documenting most of the system actions and functions. These logs can assist the developers to find and fix issues in the system."
-msgstr "Umožňuje povoliť denník o chybách. Obsahuje podrobné informácie o všetkých udalostiach v systéme."
-
 msgid "Allows you to enable/disable displaying icons on the front panel."
 msgstr "Umožňuje povoliť/zakázať zobrazovanie ikon na prednom paneli."
 
 msgid "Allows you to hide the extensions of known file types."
 msgstr "Umožňuje skryť prípony známych typov súborov."
 
-#, fuzzy
-msgid "Select the maximum size of any single log file. Larger files are trimmed regularly by removing the oldest entries."
-msgstr "Umožňuje nastaviť maximálnu veľkosť denníka pre ladenie (MB). Po jej dosiahnutí sa vytvorí nový súbor."
-
-msgid "When enabled, show the Log Manager option in the Extensions screen."
-msgstr "Umožňuje zobraziť/skryť správcu záznamov v rozšíreniach (modré tlačidlo)."
-
 msgid "Allows you to show/hide OScam/CCcam in the Extension Menu screen (BLUE button)."
-msgstr "Zobrazenie/skrytie informáciií o OSCam/CCcam v menu rozšírení (MODRÉ tlačidlo)."
+msgstr "Zobrazenie/skrytie informácií o OSCam/CCcam v menu rozšírení (MODRÉ tlačidlo)."
 
 msgid "Alpha"
 msgstr "písmeno"
@@ -1921,7 +1919,7 @@ msgid "Alphanumeric"
 msgstr "Alfanumericky"
 
 msgid "Also import at reboot/restart"
-msgstr "Importovať aj pri opätovnom bootovaní/reštarte"
+msgstr "Importovať aj pri opätovnom spustení/reštarte"
 
 msgid "Also import from the extension menu"
 msgstr "Importovať aj z ponuky rozšírenia"
@@ -1994,9 +1992,6 @@ msgstr "Americký futbal"
 
 msgid "Amharic"
 msgstr "amharčina"
-
-msgid "Amlogic"
-msgstr "Amlogic"
 
 msgid "Amlogic remote"
 msgstr "Diaľkové ovládanie Amlogic"
@@ -2140,6 +2135,9 @@ msgstr "Naozaj chcete odstrániť všetky káblové stanice?"
 
 msgid "Are you sure to remove all terrestrial services?"
 msgstr "Naozaj chcete odstrániť všetky terestriálne stanice?"
+
+msgid "Are you sure to remove this bouquet and all its sub-bouquets?"
+msgstr "Naozaj chcete vymazať tento prehľad a všetky jeho podradené prehľady?"
 
 msgid "Are you sure to remove this entry?"
 msgstr "Naozaj chcete odstrániť túto položku?"
@@ -2830,14 +2828,11 @@ msgstr "Čierna listina"
 msgid "Blank screen"
 msgstr "Prázdna obrazovka"
 
-msgid "Blink the display while recording"
-msgstr "Blikajúci displej počas nahrávania"
-
-msgid "Blink the entire front panel display during recordings. This does not affect the REC symbol or the clock separator."
-msgstr "Blikajúci celý displej na prednom paneli počas nahrávania. Netýka sa symbolu REC alebo oddeľovača hodín."
-
 msgid "Blink the power LED while recording"
 msgstr "Blikanie LED diódy napájania počas nahrávania"
+
+msgid "Blinking Display"
+msgstr "Blikajúci displej"
 
 msgid "Blinking REC"
 msgstr "Blikajúce REC"
@@ -2910,14 +2905,14 @@ msgid "Boot ID"
 msgstr "Boot ID"
 
 msgid "Boot information"
-msgstr "Bootovacie informácie"
+msgstr "Informácie o spúšťaní/zavádzaní"
 
 msgid "Boot loader update required!"
-msgstr "Je potrebná aktualizácia zavádzača (bootloadera)!"
+msgstr "Je potrebná aktualizácia zavádzača!"
 
 #, python-format
 msgid "Boot slot information for %s %s"
-msgstr "Informácie o bootovacích slotoch pre %s %s"
+msgstr "Informácie o spúšťacích slotoch pre %s %s"
 
 msgid "Boot time"
 msgstr "Čas spúšťania"
@@ -3018,9 +3013,6 @@ msgstr "Broadcast systémy"
 
 msgid "Broadcasting/Press"
 msgstr "vysielanie/tlač"
-
-msgid "Broadcom"
-msgstr "Broadcom"
 
 msgid "Broadcom default"
 msgstr "Broadcom - predvolený"
@@ -3472,11 +3464,11 @@ msgstr "Zrušiť všetky zmeny v nastaveniach a zatvoriť menu"
 msgid "Cancel any changed tags and exit"
 msgstr "Zrušiť všetky zmenené tagy a ukončiť"
 
-msgid "Cancel any changes to the active locale/language and exit all menus"
-msgstr "Zrušiť všetky zmeny v nastavení jazyka a zatvoriť všetky menu"
-
 msgid "Cancel any changes to the active locale/language and exit"
 msgstr "Zrušiť všetky zmeny nastavení aktuálneho jazyka a ukončiť"
+
+msgid "Cancel any changes to the active locale/language and exit all menus"
+msgstr "Zrušiť všetky zmeny v nastavení jazyka a zatvoriť všetky menu"
 
 msgid "Cancel any text changes and exit"
 msgstr "Zrušiť všetky zmeny textu a ukončiť"
@@ -3563,6 +3555,10 @@ msgstr "Nie je možné určiť limit %s ..., prerušuje sa!"
 
 msgid "Cannot find any signal ..., aborting!"
 msgstr "Nenašiel sa žiadny signál..., prerušuje sa!"
+
+#, python-format
+msgid "Cannot open '%s' as UTF-8 text."
+msgstr ""
 
 msgid "Capacity unit range"
 msgstr "Rozsah jednotiek kapacity"
@@ -3949,10 +3945,6 @@ msgstr "Akcie zoraďovania zoznamu pre výber"
 msgid "Choice List Selection Actions"
 msgstr "Akcie výberu v zozname pre výber"
 
-#, python-format
-msgid "Choose where to put \"%s\""
-msgstr "Výber, kam sa má umiestniť \"%s\""
-
 msgid "Choose Tuner"
 msgstr "Vyberte tuner"
 
@@ -3984,7 +3976,7 @@ msgid "Choose the fallback font."
 msgstr "Vyberte záložný font."
 
 msgid "Choose the location for crash and debug log files."
-msgstr "Vyberte umiestnenie denníkov pádov a ladenia."
+msgstr "Vyberte umiestnenie denníkov zlyhaní a ladenia."
 
 msgid "Choose the location where the EPG data will be stored when the %s %s is shut down. The location must be available at boot time."
 msgstr "Vyberte miesto uloženia údajov EPG pri vypnutí %s %s. Umiestnenie musí byť k dispozícii pri spúšťaní prijímača."
@@ -4024,6 +4016,10 @@ msgstr "Vyberte akciu tlačidla '0' pri aktívnom PiP."
 
 msgid "Choose where to mount your devices to:"
 msgstr "Vyberte prípojný bod zariadení:"
+
+#, python-format
+msgid "Choose where to put \"%s\""
+msgstr "Výber, kam sa má umiestniť \"%s\""
 
 msgid "Choose which level of menu/setting's to display. 'Expert'-level shows all items."
 msgstr "Vyberte, ktoré úrovne menu/nastavení sa zobrazia. Úroveň 'Expert' zobrazí všetky položky."
@@ -5039,9 +5035,6 @@ msgstr "Kopírovať tieto priečinky/súbory (počet: %d)?"
 msgid "Copying files"
 msgstr "Kopírovanie súborov"
 
-msgid "When enabled, core dump files will be created. Core dumps are helpful for developers in case of a FATAL SIGNAL crash in the C++ code. Core dump files can be large so adjust the log space quota and select an appropriate log file location."
-msgstr "Výpisy jadra sú užitočné pre vývojárov v prípade zlyhania FATAL SIGNAL v kóde C++. Typická veľkosť výpisu jadra je 110 MB, takže upravte maximálne využitý priestor a vyberte správne umiestnenie."
-
 msgid "Cornish"
 msgstr "kornčina"
 
@@ -5129,9 +5122,6 @@ msgstr "Správanie po páde"
 
 msgid "Crash Logs"
 msgstr "Denníky o páde"
-
-msgid "Crash at skin error for debug reasons"
-msgstr "Pád pri chybe vzhľadu z dôvodu ladenia"
 
 msgid "Create"
 msgstr "Vytvoriť"
@@ -5778,7 +5768,7 @@ msgid "Deactivate network adapter"
 msgstr "Deaktivovať sieťový adaptér"
 
 msgid "Deactivate the flash expander in the selected device"
-msgstr "Deaktivovať falsh expandér na vybranej jednotke"
+msgstr "Deaktivovať flash expandér na vybranej jednotke"
 
 msgid "Deactivated"
 msgstr "Deaktivované"
@@ -5794,19 +5784,19 @@ msgid "Debug Information"
 msgstr "Informácie o ladení"
 
 msgid "Debug Log Files"
-msgstr "Obsah denníka ladenia"
+msgstr "Súbory denníka ladenia"
 
 msgid "Debug Log Information"
 msgstr "Informácie z denníka ladenia"
 
 msgid "Debug Log Information Actions"
-msgstr "Akcie pre informácie denníka o ladení"
+msgstr "Akcie pre informácie denníka ladenia"
 
 msgid "Debug Logs"
-msgstr "Denníky o ladení"
+msgstr "Denníky ladenia"
 
 msgid "Debug log time format"
-msgstr "Formát času v denníku pre ladenie"
+msgstr "Formát času v denníku ladenia"
 
 msgid "Decoder start delay"
 msgstr "Oneskorenie spustenia dekodéra"
@@ -5820,14 +5810,14 @@ msgstr "Vypnúť"
 msgid "Default"
 msgstr "Predvolené"
 
-msgid "Default (keymap.xml)"
-msgstr "Predvolené (keymap.xml)"
-
 msgid "Default 'After event' *"
 msgstr "Predvolene 'Po udalosti' *"
 
 msgid "Default 'Timer type' *"
 msgstr "Predvolené 'Typ časovača' *"
+
+msgid "Default (keymap.xml)"
+msgstr "Predvolené (keymap.xml)"
 
 msgid "Default Astra (13e-19e)"
 msgstr "Predvolené Astra (13E - 19E)"
@@ -6278,9 +6268,6 @@ msgstr "Cieľ záložného vzdialeného prijímača pre DVB-T"
 msgid "Destination of fallback remote receiver."
 msgstr "Cieľ záložného vzdialeného prijímača."
 
-msgid "Select the level of detail to be added to the GStreamer log files."
-msgstr "Podrobnosti denníka GStreamera."
-
 msgid "Details"
 msgstr "Podrobnosti"
 
@@ -6435,6 +6422,12 @@ msgstr "Vypnúť adaptér"
 msgid "Disable Animations"
 msgstr "Vypnúť animácie"
 
+msgid "Disable Broadcast EIT for This Provider"
+msgstr "Vypnúť vysielanie EIT pre toto poskytovateľa"
+
+msgid "Disable Broadcast EIT for This Service"
+msgstr "Vypnúť vysielanie EIT pre túto stanicu/službu"
+
 msgid "Disable Chkroot"
 msgstr "Vypnúť Chkroot"
 
@@ -6567,7 +6560,7 @@ msgid "Display more information about this file"
 msgstr "Zobraziť viac informácií o tomto súbore"
 
 msgid "Display oscam information."
-msgstr "Zobraziť informáciie o Oscam."
+msgstr "Zobraziť informácie o Oscam."
 
 msgid "Display seconds"
 msgstr "Zobraziť sekundy"
@@ -7302,6 +7295,12 @@ msgstr "Zapnúť BT audio"
 msgid "Enable Bouquet Edit"
 msgstr "Zapnúť úpravu prehľadu"
 
+msgid "Enable Broadcast EIT for This Provider"
+msgstr "Zapnúť vysielanie EIT pre tohto poskytovateľa"
+
+msgid "Enable Broadcast EIT for This Service"
+msgstr "Zapnúť vysielanie EIT pre túto stanicu/službu"
+
 msgid "Enable Chkroot MultiBoot"
 msgstr "Zapnúť Chkroot MultiBoot"
 
@@ -7324,7 +7323,7 @@ msgid "Enable FreeSat EPG"
 msgstr "Povoliť freesat EPG"
 
 msgid "Enable GStreamer debug log"
-msgstr "Zapnúť denník pre ladenie GStreamera"
+msgstr "Zapnúť denník ladenia súčasti GStreamer"
 
 msgid "Enable GStreamer pipeline graphs"
 msgstr "Zapnúť zreťazené grafy pre GStreamer"
@@ -7442,7 +7441,7 @@ msgid "Enable cut file support for non *.ts files, e.g. mp4."
 msgstr "Povoliť podporu strihania súborov, ktoré nie sú typu *.ts (napr. mp4)."
 
 msgid "Enable debug log"
-msgstr "Povoliť denník pre ladenie"
+msgstr "Zapnúť denník ladenia"
 
 msgid "Enable digital downmix"
 msgstr "Povoliť digitálny downmix"
@@ -7503,66 +7502,6 @@ msgstr "Povoliť vyrovnávaciu pamäť teletextu"
 
 msgid "Enable the advanced HDMI-CEC setting options."
 msgstr "Povoliť pokročilé možnosti nastavenia HDMI-CEC."
-
-msgid "When enabled, MultiBoot information detected during system boot will be added to the debug log file."
-msgstr "Aktiváciou tejto možnosti pridáte informácie o systéme MultiBoot zistené počas spúšťania systému do súboru denníka ladenia."
-
-msgid "When enabled, action map data will be added to the debug log file."
-msgstr "Aktiváciou tejto možnosti pridáte do súboru denníka ladenia údaje mapy akcií / mapovania vzdialeného ovládania."
-
-msgid "When enabled, bouquet database information will be added to the debug log file."
-msgstr "Aktiváciou tejto možnosti pridáte do súboru denníka ladenia informácie databázy prehľadov."
-
-msgid "When enabled, detailed DAB+ receiver, packet, MOT and SPI information will be added to the debug log file."
-msgstr "Aktiváciou tejto možnosti pridáte podrobný DAB+ prijímač, paket, informáciu o MOT a SPI do súboru so záznamom pre ladenie."
-
-msgid "When enabled, extra DVB details will be added to the debug log file."
-msgstr "Aktiváciou tejto možnosti sa do súboru protokolu pridajú ďalšie podrobnosti o DVB."
-
-msgid "When enabled, extra DVB scan data will be added to the debug log file."
-msgstr "Aktiváciou tejto možnosti pridáte ďalšie údaje o vyhľadávaní DVB do súboru denníka ladenia."
-
-msgid "When enabled, extra DVB time sync data will be added to the debug log file."
-msgstr "Aktiváciou tejto možnosti sa do súboru protokolu pridajú ďalšie údaje o synchronizácii času DVB."
-
-msgid "When enabled, extra EPG data will be added to the debug log file."
-msgstr "Aktiváciou tejto možnosti prídáte ďalšie údaje EPG do súboru denníka ladenia."
-
-msgid "When enabled, extra teletext details will be added to the debug log file."
-msgstr "Aktiváciou tejto možnosti pridáte dodatočné teletextové podrobnosti do súboru so záznamom pre ladenie."
-
-msgid "When enabled, international language and country information detected during system boot will be added to the debug log file."
-msgstr "Aktiváciou tejto možnosti pridáte načítané informácie o jazyku a krajine zistené počas spúšťania systému do súboru denníka ladenia."
-
-msgid "When enabled, available keyboard key map file details will be added to the debug log file."
-msgstr "Aktiváciou tejto možnosti pridáte údaje mapy klávesov klávesnice do súboru denníka ladenia."
-
-msgid "When enabled, network information will be added to the debug log file."
-msgstr "Aktiváciou tejto možnosti sa pridá informácia o sieti do súboru so záznamom pre ladenie."
-
-msgid "When enabled, opkg package manager output data will be added to the debug log file."
-msgstr "Aktiváciou tejto možnosti pridáte výstupné údaje opkg do súboru denníka ladenia."
-
-msgid "When enabled, remote control definition and mapping data will be added to the debug log file."
-msgstr "Aktiváciou tejto možnosti pridáte do súboru denníka ladenia údaje o vzdialenom ovládaní."
-
-msgid "When enabled, screen names and resolution data will be added to the debug log file."
-msgstr "Aktiváciou tejto možnosti pridáte do súboru denníka ladenia názvy obrazoviek a údaje o rozlíšení."
-
-msgid "When enabled, seek/time shift debugging data will be added to the debug log file."
-msgstr "Aktiváciou tejto možnosti pridáte údaje vyhľadávania/timeshiftu pre ladenie do súboru denníka ladenia."
-
-msgid "When enabled, storage device information detected during system boot and hot plug events will be added to the debug log file."
-msgstr "Aktiváciou tejto možnosti pridáte informáciu o úložnom zariadení, zistené počas načítavania systému a udalosti typu hot plug do súboru denníka ladenia."
-
-msgid "When enabled, text encoding information will be added to the debug log file."
-msgstr "Aktiváciou tejto možnosti pridáte do denníka ladenia aj informáciu o kódovaní textu."
-
-msgid "When enabled, timer debugging data will be added to the debug log file."
-msgstr "Aktiváciou tejto možnosti pridáte do súboru denníka ladenia údaje ladenia časovača."
-
-msgid "When enabled, SEC/DiSEqC debug data will be added to the debug log file."
-msgstr "Aktiváciou tejto možnosti pridáte podrobné údaje pre ladenie SEC/DiSEqC do súboru so záznamom pre ladenie."
 
 msgid "Enable this option to show all the available Information screens in the Information menu item list."
 msgstr "Aktiváciou tejto možnosti sa zobrazia všetky dostupné informačné obrazovky v zozname položiek menu s informáciami."
@@ -7924,7 +7863,7 @@ msgstr "Chyba %d: súbor so systémovou informáciou '%s' nie je možné prečí
 #. TRANSLATORS: The first placeholder is the system error number and the last one the system error text.
 #, python-format
 msgid "Error %d: Unable to change password!  (%s)"
-msgstr "Chyba %d: nie je možné zmeniť heslo)  (%s)"
+msgstr "Chyba %d: nie je možné zmeniť heslo!  (%s)"
 
 #. TRANSLATORS: The first placeholder is the system error number and the last one the system error text.
 #, python-format
@@ -9019,7 +8958,7 @@ msgstr "Flashovanie softvéru prijímača počas prevádzky (on the fly)."
 
 #, python-format
 msgid "FlashExpander on boot is '%s'.  FlashExpander status is '%s'."
-msgstr "Flash expandér pri bootovaní je '%s'. Stav flash expandéra je '%s'."
+msgstr "Flash expandér pri spúšťaní je '%s'. Stav flash expandéra je '%s'."
 
 msgid "Flashing"
 msgstr "Flashovanie"
@@ -9046,6 +8985,9 @@ msgstr "Podľa pozície na diaľkovom ovládaní"
 msgid "Flush Cache and Rescan"
 msgstr "Vyprázdniť vyrovnávaciu pamäť a prehľadať znovu"
 
+msgid "Folder locked"
+msgstr "Uzamknutý priečinok"
+
 msgid "Folder movie counts and sizes updated."
 msgstr "Počet a veľkosti priečinkov s filmami boli aktualizované."
 
@@ -9054,6 +8996,9 @@ msgstr "Informácia o priečinku s filmami"
 
 msgid "Folder sorting"
 msgstr "Zoraďovanie priečinkov"
+
+msgid "Folder unlocked"
+msgstr "Odomknutý priečinok"
 
 msgid "Folders"
 msgstr "Priečinky"
@@ -9303,10 +9248,10 @@ msgid "GREEN (Long press)"
 msgstr "ZELENÉ tlačidlo (dlhé stlačenie)"
 
 msgid "GStreamer debug log category"
-msgstr "Kategória denníka pre ladenie GStreamer"
+msgstr "Kategória denníka ladenia súčasti GStreamer"
 
 msgid "GStreamer debug log level"
-msgstr "Úroveň denníka pre ladenie GStreamer"
+msgstr "Úroveň denníka ladenia súčasti GStreamer"
 
 msgid "GUI Skin"
 msgstr "Vzhľad GUI"
@@ -9798,9 +9743,6 @@ msgstr "hererčina"
 msgid "Hexadecimal"
 msgstr "Hexadecimálne"
 
-msgid "HiSilicon"
-msgstr "HiSilicon"
-
 msgid "HiSilicon specific information"
 msgstr "Špecifické informácie pre HiSilicon"
 
@@ -9961,7 +9903,7 @@ msgid "Hong Kong"
 msgstr "Hong Kong"
 
 msgid "Hops:"
-msgstr "Hopy:"
+msgstr "Preskočenia:"
 
 msgid "Horizontal"
 msgstr "Horizontálne"
@@ -10190,12 +10132,6 @@ msgstr "Čas nečinnosti: "
 msgid "Ido"
 msgstr "ido"
 
-msgid "Select the number of crashes for which a recovery will be attempted before a GUI restart is forced. If 'Never' is selected a GUI restart will be forced after 100 crashes."
-msgstr "Aj pri nastavení na 'nikdy' sa po 100 zlyhaniach vynúti reštart používateľského rozhrania."
-
-msgid "Select the number of Python crashes that will show the crash screen and write a crash log. Later crashes are hidden until the restart limit has been reached. If 'Never' is selected the first crash will still be logged."
-msgstr "Aj pri nastavení na 'nikdy' sa pri prvom páde zapíše denník o páde."
-
 msgid "If EPG available"
 msgstr "Ak je EPG dostupný"
 
@@ -10222,9 +10158,6 @@ msgstr "Ak je povolené, používa sa časové okno na detekciu prebudení zo st
 
 msgid "If enabled, the new GStreamer playback engine will be used."
 msgstr "Ak je táto možnosť povolená, na prehrávanie sa bude používať nový engine GStreamer."
-
-msgid "When the sum of the log file sizes exceeds the selected quota the oldest log files will be deleted until the quota limit is restored."
-msgstr "Ak súbory denníkov dosiahnu maximum prideleného miesta, najstaršie súbory sa odstránia."
 
 msgid "If the Deep Standby workaround is enabled wait until the system time is synchronized. Depending on the requirement the device wake up will continuing after a maximum of 2 minutes."
 msgstr "Ak je aktivované náhradné riešenie pre vypnutie, čaká sa, kým sa nesynchronizuje systémový čas. V závislosti od požiadavky zariadenia sa v prebúdzaní pokračuje maximálne 2 minúty."
@@ -10740,6 +10673,9 @@ msgstr "Neplatné"
 
 msgid "Invalid Help Page"
 msgstr "Neplatná strana pomocníka"
+
+msgid "Invalid JSON response from WebIF. Status information may be out of date."
+msgstr ""
 
 msgid "Invalid filename."
 msgstr "Neplatný názov súboru."
@@ -11379,9 +11315,6 @@ msgstr "Obmedziť vyhľadávanie v DAB+ USB na frekvenčné bloky definované pr
 msgid "Limit character set for recording filenames"
 msgstr "Obmedzená znaková sada pre názvy súborov s nahrávkami"
 
-msgid "Log file size limit"
-msgstr "Obmedzenie veľkosti denníka ladenia"
-
 msgid "Limit east"
 msgstr "Limit – východ"
 
@@ -11390,7 +11323,7 @@ msgid "Limit instant recording until %s"
 msgstr "Obmedziť okamžité nahrávanie do %s"
 
 msgid "Limit the characters that can be used in recording filenames to (7 bit) ASCII. This ensures compatibility with operating systems or file systems with limited character sets."
-msgstr "Obmedzí znaky používané v názvoch súborov s nahrávkou na (7-bitové) ASCII. To zaistí kompatibilitu s operačnými systémami alebo súborovými systémmami s obmedzenými znakovými sadami."
+msgstr "Obmedzí znaky používané v názvoch súborov s nahrávkou na (7-bitové) ASCII. To zaistí kompatibilitu s operačnými systémami alebo súborovými systémami s obmedzenými znakovými sadami."
 
 msgid "Limit the search to the satellite group normally used by this installation."
 msgstr "Obmedziť vyhľadávanie na skupinu družíc, ktoré táto inštalácia bežne používa."
@@ -11486,14 +11419,17 @@ msgstr "Načítať"
 msgid "Load EPG Cache"
 msgstr "Načítať vyrovnávaciu pamäť EPG"
 
-msgid "Load M3U playlist"
-msgstr "Načítať playlist M3U"
-
 msgid "Load play list"
+msgstr "Načítať playlist"
+
+msgid "Load playlist"
 msgstr "Načítať playlist"
 
 msgid "Load tags from the timer and recordings"
 msgstr "Načítať tagy z časovača a nahrávok"
+
+msgid "Load the selected playlist or open the selected directory"
+msgstr ""
 
 msgid "Load unlinked user bouquets"
 msgstr "Načítať neprepojené používateľské prehľady"
@@ -11583,6 +11519,13 @@ msgstr "Informácie o lokalite"
 msgid "Location: %s"
 msgstr "Umiestnenie: %s"
 
+msgid "Lock or unlock this folder"
+msgstr "Uzamknúť alebo odomknúť tento priečinok"
+
+#, python-format
+msgid "Lock the folder '%s' and its subfolders? Movies in it can no longer be deleted, moved, renamed or edited."
+msgstr "Uzamknúť priečinok '%s' a jeho podpriečinky? Obsiahnuté filmy sa potom nedajú vymazať, presunúť, premenovať či upraviť."
+
 msgid "Lock:"
 msgstr "Zámok:"
 
@@ -11599,16 +11542,28 @@ msgstr "Denník %d/%d"
 msgid "Log Manager"
 msgstr "Správca denníkov"
 
-msgid "Log Retention And Access"
-msgstr "Uchovávanie denníka a prístup k nemu"
-
 #, python-format
 msgid "Log file '%s' deleted."
 msgstr "Súbor s denníkom '%s' bol vymazaný."
 
+msgid "Log file location"
+msgstr "Umiestnenie súboru denníka"
+
+msgid "Log file quota"
+msgstr "Kvóta pre súbor denníka"
+
+msgid "Log file retention"
+msgstr "Uchovávanie súboru s denníkom"
+
+msgid "Log file size limit"
+msgstr "Limit veľkosti súboru denníka"
+
 #, python-format
 msgid "Log file: '%s'  (%s)"
 msgstr "Súbor s denníkom: '%s'  (%s)"
+
+msgid "Log files older than the retention period will be deleted."
+msgstr "Denníky staršie ako nastavený počet dní uchovávania budú vymazané."
 
 msgid "Log python stack trace on spinner"
 msgstr "Ukladať do denníka trasovanie zásobníka pythonu na spinneri"
@@ -11633,12 +11588,6 @@ msgstr "Logo"
 
 msgid "Logs Settings"
 msgstr "Nastavenia denníkov"
-
-msgid "Log file location"
-msgstr "Umiestnenie denníkov"
-
-msgid "Log files older than the retention period will be deleted."
-msgstr "Denníky staršie ako nastavený počet dní budú vymazané."
 
 msgid "Long <</>>"
 msgstr "<< / >> dlho"
@@ -11976,14 +11925,8 @@ msgstr "Maximálna frekvencia CPU"
 msgid "Maximum minutes to jump %d!"
 msgstr "Maximálny počet minút na preskočenie: %d!"
 
-msgid "Log file retention"
-msgstr "Maximálny počet dní"
-
 msgid "Maximum number of days in EPG"
 msgstr "Maximálny počet dní v EPG"
-
-msgid "Log file quota"
-msgstr "Maximálna použitá veľkosť"
 
 msgid "Mayotte"
 msgstr "Mayotte"
@@ -12377,6 +12320,9 @@ msgstr "Presunúť PiP"
 msgid "Move PiP to main picture"
 msgstr "Presunúť PiP do hlavného obrazu"
 
+msgid "Move To Bouquet"
+msgstr "Presunúť k prehľadu"
+
 msgid "Move Up"
 msgstr "Posun nahor"
 
@@ -12750,6 +12696,9 @@ msgstr "Presúvanie súborov"
 msgid "Moving rotor and tuning DAB+ satellite feed..."
 msgstr "Presúvanie rotora a ladenie sat. zdroja pre DAB+..."
 
+msgid "Moving the bouquet failed!"
+msgstr "Presúvanie prehľadu bolo neúspešné!"
+
 msgid "Moving to position"
 msgstr "Otáčanie na pozíciu"
 
@@ -12919,7 +12868,7 @@ msgid "Namibia"
 msgstr "Namíbia"
 
 msgid "Narration"
-msgstr "Rozprávanie/hlasový komentár"
+msgstr "Hlasový komentár/rozprávanie"
 
 msgid "National Music"
 msgstr "Národná hudba"
@@ -13016,7 +12965,7 @@ msgid "Network Mount Settings"
 msgstr "Nastavenia pripojenia do siete"
 
 msgid "Network Mounts Overview"
-msgstr "Prehľad pripojení do siete"
+msgstr "Prehľad sieťových pripojení"
 
 msgid "Network Neighbourhood"
 msgstr "Domáca skupina"
@@ -13317,15 +13266,6 @@ msgstr "Nie je k dispozícii pripojenie na internet!"
 msgid "No Name"
 msgstr "Bez názvu"
 
-msgid ""
-"No settings loaded!\n"
-"\n"
-"Please install a settings list first."
-msgstr ""
-"Nie sú načítané žiadne nastavenia!\n"
-"\n"
-"Najskôr nainštalujte zoznam so settingom, prosím."
-
 msgid "No TS recorder available"
 msgstr "Nie je dostupný žiadny TS rekordér"
 
@@ -13450,6 +13390,9 @@ msgstr "Nenašli sa žiadne balíčky."
 msgid "No pictures available"
 msgstr "Nie sú dostupné žiadne obrázky"
 
+msgid "No playable entries found in this playlist."
+msgstr "V playliste sa nenašli žiadne prehrávateľné položky."
+
 msgid "No positioner capable frontend found."
 msgstr "Nenašiel sa žiadny pozicionér."
 
@@ -13470,6 +13413,15 @@ msgstr "Žiadna stanica"
 
 msgid "No services/providers selected"
 msgstr "Nie sú vybrané žiadne stanice, služby alebo poskytovatelia"
+
+msgid ""
+"No settings loaded!\n"
+"\n"
+"Please install a settings list first."
+msgstr ""
+"Nie sú načítané žiadne nastavenia!\n"
+"\n"
+"Najskôr nainštalujte zoznam so settingom, prosím."
 
 msgid "No shares found."
 msgstr "Nenašli sa žiadne zdieľania."
@@ -13626,13 +13578,13 @@ msgid "Normal No ScaleUp"
 msgstr "Normálne, žiadna zmena mierky nahor"
 
 msgid "Normal: No boot modes required."
-msgstr "Normálne: nevyžadujú sa režimy bootovania."
+msgstr "Normálne: nevyžadujú sa režimy spúšťania."
 
 msgid "North"
 msgstr "Sever"
 
 msgid "North Macedonia, Republic of"
-msgstr "Severné Macedónsko, repubiika"
+msgstr "Severné Macedónsko, republika"
 
 msgid "North Ndebele"
 msgstr "severná ndebelčina"
@@ -13768,6 +13720,9 @@ msgstr "Počet IP adries"
 
 msgid "Number of Slots"
 msgstr "Počet slotov"
+
+msgid "Number of crashes to show and log"
+msgstr "Počet pádov na zobrazenie a zaznamenanie do denníka"
 
 msgid "Number of digits in service number"
 msgstr "Počet číslic v čísle kanála"
@@ -13992,9 +13947,6 @@ msgstr "Len v pohotovostnom režime"
 
 msgid "Only include recordings made during this period."
 msgstr "Zahrnúť len nahrávky vytvorené počas tohto obdobia."
-
-msgid "Select the GStreamer categories to be logged."
-msgstr "Do denníka zaznamenávať len informácie o ladení kategórie GStreamer. * znamená všetky kategórie."
 
 msgid "Only move the dish quickly after this hour."
 msgstr "Len rýchle otáčanie paraboly po tejto hodine."
@@ -14242,6 +14194,9 @@ msgstr "Otvoriť posledný priečinok, predvolené umiestnenie filmu, alebo náv
 msgid "Open the multi service EPG view"
 msgstr "Otvoriť zobrazenie EPG pre viac staníc"
 
+msgid "Open the selected bookmark"
+msgstr ""
+
 msgid "Open the single service EPG view"
 msgstr "Otvoriť zobrazenie EPG pre jednu stanicu"
 
@@ -14388,7 +14343,7 @@ msgid "Overscan Test"
 msgstr "Test na overscan"
 
 msgid "Overwrite Bootlogo Files?"
-msgstr "Prepísať súbory s bootovacím logom?"
+msgstr "Prepísať súbory so spúšťacím logom?"
 
 msgid "Overwrite Driver Files?"
 msgstr "Prepísať súbory ovládačov?"
@@ -14406,7 +14361,7 @@ msgid "Overwrite Spinner Files?"
 msgstr "Prepísať súbory spinnera?"
 
 msgid "Overwrite bootlogo files during software upgrade?"
-msgstr "Prepísať bootovacie logo pri aktualizácii softvéru?"
+msgstr "Prepísať spúšťacie logo pri aktualizácii softvéru?"
 
 msgid "Overwrite configuration files during software upgrade?"
 msgstr "Prepísať konfiguračné súbory pri aktualizácii softvéru?"
@@ -14889,6 +14844,9 @@ msgstr "Prehrať službu/stanicu bez prenosu streamu"
 msgid "Play all audio files in the directory"
 msgstr "Prehrať všetky zvukové súbory v priečinku"
 
+msgid "Play all in random order"
+msgstr "Prehrať v náhodnom poradí"
+
 msgid "Play audio in background"
 msgstr "Prehrávať zvuk na pozadí"
 
@@ -15007,6 +14965,9 @@ msgstr "Playlist načítaný"
 msgid "Playlist saved"
 msgstr "Playlist uložený"
 
+msgid "Playlists"
+msgstr ""
+
 msgid "Playpause"
 msgstr "Prehrať/pozastaviť"
 
@@ -15036,6 +14997,9 @@ msgstr "Prosím, zadajte názov nového priečinka:"
 
 msgid "Please enter a name for the new marker"
 msgstr "Prosím, zadajte názov novej značky"
+
+msgid "Please enter a name for the new sub-bouquet"
+msgstr "Prosím zadajte názov nového podradeného prehľadu"
 
 msgid "Please enter a new filename, the extension may not be changed:"
 msgstr "Prosím, zadajte nový názov súboru, príponu nie je možné zmeniť:"
@@ -15887,7 +15851,7 @@ msgid "Purge all but / Add / Delete the currently highlighted locale/language"
 msgstr "Vyčistiť všetko, ale pridať/vymazať aktuálne zvýraznené miestne nastavenie alebo jazyk"
 
 msgid "Purge all but the current and permanent locales/languages. Add the current locale/language if it is not installed. Delete the current locale/language if it is installed."
-msgstr "Vyčistiť všetko okrem aktuálnyvh a trvalých miestnych nastavení/jazykov. Pridať aktuálne miestne nastavenie/jazyk, ak nie sú nainštalované. Vymazať aktuálne miestne nastavenie/jazyk, ak sú nainštalované."
+msgstr "Vyčistiť všetko okrem aktuálnych a trvalých miestnych nastavení/jazykov. Pridať aktuálne miestne nastavenie/jazyk, ak nie sú nainštalované. Vymazať aktuálne miestne nastavenie/jazyk, ak sú nainštalované."
 
 msgid "Purging all unused locales/languages..."
 msgstr "Čistenie všetkých nepoužívaných miestnych nastavení alebo jazykov…"
@@ -16737,6 +16701,12 @@ msgstr "Odstraňovanie stanice"
 msgid "Removing partition table"
 msgstr "Odstraňuje sa tabuľka partícií"
 
+msgid "Removing the bouquet failed!"
+msgstr "Odstraňovanie prehľadu bolo neúspešné!"
+
+msgid "Removing the bouquet files failed!"
+msgstr "Odstraňovanie súborov prehľadu bolo neúspešné!"
+
 msgid "Rename"
 msgstr "Premenovať"
 
@@ -17128,7 +17098,7 @@ msgid "Retrieving '%s' log, please wait..."
 msgstr "Získava sa denník '%s'. Čakajte, prosím…"
 
 msgid "Retrieving boot slot information..."
-msgstr "Získavajú sa informácie o bootovacom slote…"
+msgstr "Získavajú sa informácie o spúšťacom slote…"
 
 msgid "Retrieving geolocation information..."
 msgstr "Získavanie informácií o geografickej polohe..."
@@ -17624,6 +17594,9 @@ msgstr "Uložené riadky v správach skriptov"
 msgid "Saving EPG Cache..."
 msgstr "Uložiť EPG cache…"
 
+msgid "Saving the bouquet failed!"
+msgstr "Ukladanie prehľadu bolo neúspešné!"
+
 msgid "Saving time shift files"
 msgstr "Ukladajú sa súbory timeshiftu"
 
@@ -17947,9 +17920,6 @@ msgstr "Na spustenie pomocníka pre CI+ helper, zvoľte možnosť 'Zapnúť'."
 msgid "Select 'Enabled' if this tuner has a signal cable connected, otherwise select 'Nothing connected'."
 msgstr "Ak je k tomuto tuneru pripojený signálový kábel, vyberte možnosť 'povolené', inak vyberte možnosť 'nič nie je pripojené'."
 
-msgid "Select 'No' to only write a log message to the debug log file."
-msgstr "Ak sa má do súboru denníka ladenia zapísať iba správa, vyberte možnosť 'Nie'."
-
 msgid "Select 'Polarization' if using a 'Universal' LNB, otherwise consult your LNB specifications."
 msgstr "Ak sa používa 'univerzálny' LNB, vyberte možnosť 'polarizácia', v opačnom prípade si pozrite špecifikácie vášho LNB."
 
@@ -18083,7 +18053,7 @@ msgid "Select 'Yes' to remove all plugin configuration data. Selecting this opti
 msgstr "Ak chcete odstrániť všetky konfiguračné údaje pluginu, vyberte možnosť 'Áno'. Odstránia sa všetky konfiguračné údaje pluginu uložené v konfiguračnom priečinku systému Enigma2. Tým sa všetky dotknuté zásuvné moduly vrátia k svojim predvoleným nastaveniam. Niektoré z nich preto nemusia fungovať, kým ich znova nenakonfigurujete."
 
 msgid "Select 'Yes' to remove all settings, tuning data, timers, resume pointers etc. Selecting this option will restore the configuration to the initial settings before any configuration settings were applied. This is the most reliable form of Factory Reset."
-msgstr "Ak chcete odstrániť všetky nastavenia, údaje o naladení, časovače, značky pre pokračovanie atď., vyberte možnosť 'Áno'. Obnovia sa počiatočné nastavenia konfigurácie do stavu pred použitím akýchkoľvek nastavení. Toto je najspoľahlivejšií spôsob resetu do továrenského nastavenia."
+msgstr "Ak chcete odstrániť všetky nastavenia, údaje o naladení, časovače, značky pre pokračovanie atď., vyberte možnosť 'Áno'. Obnovia sa počiatočné nastavenia konfigurácie do stavu pred použitím akýchkoľvek nastavení. Toto je najspoľahlivejší spôsob resetu do továrenského nastavenia."
 
 msgid "Select 'Yes' to remove all timer configuration data. Selecting this option will clear all timers, autotimers and schedules."
 msgstr "Ak chcete odstrániť všetky údaje o konfigurácii časovačov, vyberte možnosť 'Áno'. Tým sa vymažú všetky časovače, automatické časovače a časovače napájania."
@@ -18092,7 +18062,7 @@ msgid "Select 'Yes' to remove all tuning data. Selecting this option will remove
 msgstr "Ak chcete odstrániť všetky údaje o naladení, vyberte možnosť 'Áno'. Tým sa odstránia všetky údaje o naladení a prehľadoch a časovače nebudú funkčné, kým sa prijímač znovu nenaladí."
 
 msgid "Select 'Yes' to remove all user customizations of skin data. Selecting this option will remove all user based skin customizations. All affected skins will return to their standard settings. This will also clear any customized boot logos and backdrops."
-msgstr "Ak chcete odstrániť všetky údaje prispôsobenia vzhľadu používateľom, vyberte možnosť 'Áno'. Tým sa odstránia všetky používateľské úpravy vzhľadu. Obnovia sa štandardné nastavenia všetkých dostupných vzhľadov. Vymažú sa tiež všetky prispôsovené štartovacie logá a pozadia."
+msgstr "Ak chcete odstrániť všetky údaje prispôsobenia vzhľadu používateľom, vyberte možnosť 'Áno'. Tým sa odstránia všetky používateľské úpravy vzhľadu. Obnovia sa štandardné nastavenia všetkých dostupných vzhľadov. Vymažú sa tiež všetky prispôsobené štartovacie logá a pozadia."
 
 msgid "Select 'Yes' to remove all user interface data. Selecting this option will remove all key map, menu and setup override data and restore the default definitions."
 msgstr "Ak chcete odstrániť všetky údaje používateľského rozhrania, vyberte možnosť 'Áno'. Tým sa odstránia všetky mapovania tlačidiel, menu a zmeny nastavení a obnovia sa predvolené definície."
@@ -18442,7 +18412,7 @@ msgid "Select audio track"
 msgstr "Výber zvukovej stopy"
 
 msgid "Select cardserver"
-msgstr "Vybrerte kartový server"
+msgstr "Vyberte kartový server"
 
 msgid "Select channel audio"
 msgstr "Vyberte zvukový kanál"
@@ -18521,7 +18491,7 @@ msgid "Select how the number buttons will act during seek actions."
 msgstr "Vyberte, ako sa budú počas vyhľadávania správať číselné tlačidlá."
 
 msgid "Select how the satellite dish is set up. i.e. fixed dish, single LNB, DiSEqC switch, positioner, etc."
-msgstr "Vyberte spôsob inštalácie satelitnej paraboly. Napríklad pevná parabola, jeden LNB, DiSEqC prepínač, pozícionér, a podobne."
+msgstr "Vyberte spôsob inštalácie satelitnej paraboly. Napríklad pevná parabola, jeden LNB, DiSEqC prepínač, pozicionér, a podobne."
 
 msgid "Select how the schedule is handled with respect to Standby."
 msgstr "Vyberte, ako sa má spracovávať plán vzhľadom na pohotovostný režim."
@@ -18664,6 +18634,9 @@ msgstr "Vyberte indikátor AM/PM pre čas v 12-hodinovom formáte. Pri 24-hodino
 
 msgid "Select the DNS server(s) that will be used to lookup hostnames to resolve IP addresses."
 msgstr "Vyberte DNS server(y) na vyhľadanie názvov hostiteľa pre rozlišovanie IP adries."
+
+msgid "Select the GStreamer categories to be logged."
+msgstr "Vyberte zaznamenávané kategórie GStreamer."
 
 msgid "Select the HDMI colorimetry to be used while HDR content is shown. This option is only used if 'HDMI colorimetry' is set to 'Auto'."
 msgstr "Vyberte HDMI kolorimetriu počas zobrazovania obsahu v HDR. Táto voľba sa používa len vtedy, keď je 'HDMI kolorimetria' nastavená na 'Auto'."
@@ -18954,6 +18927,9 @@ msgstr "Vyberte rozloženie informácií v zozname staníc, z možností daných
 msgid "Select the layout of the installed plugins in the Plugin Browser screen. NOTE: The change is not immediate but will be seen when Plugin Browser is restarted!"
 msgstr "Vyberte rozloženie nainštalovaných pluginov, ktoré sa použije na obrazovke Prehliadača pluginov. POZNÁMKA: Táto zmena nie je okamžitá, prejaví sa až po reštartovaní prehliadača pluginov!"
 
+msgid "Select the level of detail to be added to the GStreamer log files."
+msgstr "Vyberte úroveň podrobností pridávaných do súborov denníka ladenia súčasti GStreamer."
+
 msgid "Select the list of LCN rules to be applied to the scan."
 msgstr "Vyberte zoznam pravidiel LCN, ktoré sa použijú pri vyhľadávaní."
 
@@ -18975,8 +18951,11 @@ msgstr "Vyberte najnižšiu povolenú frekvenciu pre jadrá CPU. Tá sa použije
 msgid "Select the manufacturer of your SCR device. If the manufacturer is not listed, set 'SCR' to 'User defined' and enter the device parameters manually according to its specifications."
 msgstr "Vyberte výrobcu vášho zariadenia SCR. Ak nie je výrobca uvedený v zozname, nastavte 'SCR' na voľbu 'definované používateľom' a zadajte parametre zariadenia manuálne podľa jeho špecifikácií."
 
+msgid "Select the maximum size of any single log file. Larger files are trimmed regularly by removing the oldest entries."
+msgstr "Vyberte maximálnu veľkosť jedného denníka pre ladenie. Väčšie súbory sa pravidelne redukujú odstránením najstarších záznamov."
+
 msgid "Select the method of restoring screen resolution and framebuffer when leaving teletext."
-msgstr "Vyberte metódu obnovenia rozlíšenia obrazovky a vyrovávacej pamäte pri vypnutí teletextu."
+msgstr "Vyberte metódu obnovenia rozlíšenia obrazovky a vyrovnávacej pamäte pri vypnutí teletextu."
 
 msgid "Select the mode of access, Read/Write or Read-Only, applied to all automatically exported Samba shares."
 msgstr "Vyberte režim prístupu, čítanie/zápis alebo len čítanie, ktorý sa použije pre všetky automaticky exportované zdieľania Samba."
@@ -19024,6 +19003,12 @@ msgstr "Vybrať ďalšiu položku v zozname alebo presunúť kurzor doprava"
 msgid "Select the next item in the list"
 msgstr "Vyberte ďalšiu položku v zozname"
 
+msgid "Select the number of Python crashes that will show the crash screen and write a crash log. Later crashes are hidden until the restart limit has been reached. If 'Never' is selected the first crash will still be logged."
+msgstr "Vyberte počet zlyhaní jazyka Python, pri ktorom sa zobrazí obrazovka pre pád a prebehne zápis do denníka pádov. Neskoršie pády sa skryjú až do dosiahnutia limitu pre reštart. Pri nastavení 'nikdy' sa do denníka zaznamená aj prvý pád."
+
+msgid "Select the number of crashes for which a recovery will be attempted before a GUI restart is forced. If 'Never' is selected a GUI restart will be forced after 100 crashes."
+msgstr "Vyberte počet zlyhaní/pádov, pri ktorom sa vyžiada obnova, pred vynútením reštartu GUI. Ak je vybraná voľba 'nikdy' reštart bude vynútený po 100 zlyhaniach."
+
 msgid "Select the number of events to be kept in the time shift buffer. Events in excess of this limit will be removed during cleanup. A buffer may contain several physical file parts, which count as one. Buffers still in use remain protected, so the limit may be temporarily exceeded."
 msgstr "Vyberte počet udalostí, ktorý sa uchová vo vyrov. pamäte pre timeshift. Udalosti prekračujúce tento limit sa odstránia počas čistenia. Pamäť môže obsahovať viaceré časti súboru, ktoré sa započítavajú ako jeden. Používané vyrov. pamäte zostanú chránené, takže limit sa môže dočasne prekročiť."
 
@@ -19032,6 +19017,9 @@ msgstr "Vyberte počet staníc/služieb zobrazovaných v zozname."
 
 msgid "Select the number of times to retry a task if an error occurs when running the task."
 msgstr "Vyberte počet pokusov o zopakovanie úlohy v prípade, že počas jej vykonávania dôjde k chybe."
+
+msgid "Select the playlist to load."
+msgstr ""
 
 msgid "Select the preferred service information to display, in addition to the service number, for the service selection pop up screen."
 msgstr "Vyberte preferovanú informáciu o stanici/službe, ktorá sa zobrazí okrem jej čísla, na vyskakovacej obrazovke pre výber stanice/služby."
@@ -19235,7 +19223,7 @@ msgid "Select what do do after the timer zap has completed."
 msgstr "Vyberte, čo sa má vykonať po skončení prepnutia časovačom."
 
 msgid "Select what should be done when the %s %s was boot-up, normal playing or goto Standby."
-msgstr "Vyberte, či sa má %s %s po nabootovaní normálne zapnúť, alebo prejsť do pohotovostného režimu."
+msgstr "Vyberte, či sa má %s %s po zavedení a spustení systému normálne zapnúť, alebo prejsť do pohotovostného režimu."
 
 msgid "Select what should be done when the %s %s was shut down incorrectly, or after power was lost."
 msgstr "Vyberte, čo sa má vykonať po nekorektnom vypnutí %s %s alebo po výpadku napájania."
@@ -19797,6 +19785,9 @@ msgstr ""
 "\n"
 "Ak chcete nastaviť časovú zónu pomocou geolokalizácie, stlačte ŽLTÉ tlačidlo."
 
+msgid "Set the time prefix for each line in the log file. The 'Boot time' is the number of seconds since your %s %s was last booted."
+msgstr "Nastavenie prefixu pre každý riadok denníka ladenia. 'Boot time' je počet sekúnd od posledného spustenia vášho %s %s."
+
 msgid "Set the time to hide the InfoBar."
 msgstr "Nastavte trvanie zobrazenia infolišty."
 
@@ -19853,11 +19844,11 @@ msgstr "Ak chcete v pohotovostnom režime dekódovať nahrávky čakajúce vo fr
 msgid "Set to 'Yes' to enable sending the same TV commands for Deep Standby as for regular Standby."
 msgstr "Ak je aktivovaná možnosť 'Áno', zapne sa odosielanie rovnakých príkazov do TV pre vypnutie, ako aj pre normálny pohotovostný režim."
 
-msgid "When enabled, extra information will be added to the log file to try and explain the reason why the spinner is being displayed."
-msgstr "Pre ladenie hlavnej príčiny zobrazenia prvku spinner, nastavte túto voľbu na Áno."
-
 msgid "Set up network"
 msgstr "Nastaviť sieť"
+
+msgid "Set up the Plugin Browser. Here you can select which plugins are shown in the Plugin Browser."
+msgstr "Nastavenie prehliadača pluginov. Tu si môžete vybrať, ktoré pluginy sa zobrazia v prehliadači pluginov."
 
 msgid "Set up tuner [TUNER]"
 msgstr "Nastaviť tuner [TUNER]"
@@ -19931,9 +19922,6 @@ msgstr "Nastavenie sieťových služieb (Samba, FTP, NFS…)"
 
 msgid "Setup Plugin Browser"
 msgstr "Nastavenie prehliadača pluginov"
-
-msgid "Set up the Plugin Browser. Here you can select which plugins are shown in the Plugin Browser."
-msgstr "Nastavenie prehliadača pluginov. Tu si môžete vybrať, ktoré pluginy sa zobrazia v prehliadači pluginov."
 
 msgid "Setup Plugins"
 msgstr "Nastavenie pluginov"
@@ -20225,7 +20213,7 @@ msgid "Show Log"
 msgstr "Zobraziť denník"
 
 msgid "Show Log Manager in Extensions"
-msgstr "Zobraziť Správcu denníkov v zozname rozšírení"
+msgstr "Zobraziť správcu denníkov v rozšíreniach"
 
 msgid "Show M2k packages"
 msgstr "Zobraziť balíčky M2k"
@@ -20414,9 +20402,6 @@ msgstr "Zobraziť stĺpce"
 msgid "Show commit log information"
 msgstr "Zobraziť informácie denníka o odovzdaní"
 
-msgid "Number of crashes to show and log"
-msgstr "Zobraziť informácie o páde a x-krát zapísať denník o páde"
-
 msgid "Show crypto icons"
 msgstr "Zobraziť ikony kódovania"
 
@@ -20584,7 +20569,7 @@ msgid "Show next commit log"
 msgstr "Zobraziť ďalší denník o odovzdaní"
 
 msgid "Show next debug log file"
-msgstr "Zobraziť ďalší súbor s denníkom ladenia"
+msgstr "Zobraziť ďalší súbor denníka ladenia"
 
 msgid "Show next event"
 msgstr "Zobraziť ďalšiu udalosť"
@@ -20653,7 +20638,7 @@ msgid "Show previous commit log"
 msgstr "Zobraziť predchádzajúci denník o odovzdaní"
 
 msgid "Show previous debug log file"
-msgstr "Zobraziť predchádzajúci súbor s denníkmi ladenia"
+msgstr "Zobraziť predchádzajúci súbor denníka ladenia"
 
 msgid "Show previous event"
 msgstr "Zobraziť predchádzajúcu udalosť"
@@ -20704,13 +20689,13 @@ msgid "Show selection menu for commit logs"
 msgstr "Zobraziť menu výberu denníkov o odovzdaní"
 
 msgid "Show selection menu for debug log files"
-msgstr "Zobraziť menu výberu súborov s denníkom ladenia"
+msgstr "Zobraziť menu pre výber súborov denníka ladenia"
 
 msgid "Show service list"
 msgstr "Zobraziť zoznam staníc"
 
 msgid "Show service name and event description among each other instead of side by side. After a change, an adjustment of the number of lines is required."
-msgstr "Zobrazenie názov stanice a popiu udalosti pod sebou namiesto vedľa seba. Po zmene je potrebné upraviť počet riadkov."
+msgstr "Zobrazenie názov stanice a popisu udalosti pod sebou namiesto vedľa seba. Po zmene je potrebné upraviť počet riadkov."
 
 msgid "Show service type icons"
 msgstr "Zobraziť ikony typu stanice"
@@ -20862,14 +20847,11 @@ msgstr "Showbiznis"
 msgid "Showiframe"
 msgstr "Zobraziť iframe"
 
-msgid "Shows the Plugin Browser. Here you can set up installed plugins."
-msgstr "Zobrazenie prehliadača pluginov. Tu môžete nastaviť nainštalované pluginy."
-
 msgid "Shows a QR code to open the online manual on your phone or PC"
 msgstr "Zobrazí sa QR kód na otvorenie online manuálu na vašom telefóne alebo PC"
 
 msgid "Shows a short message on screen when a descrambling key (CW) arrives too late or does not open the channel. The details are always written to the debug log."
-msgstr "Zobrazí krátku správu pri oneskorenom doručení dekódovacieho kľúča (CW), alebo ak sa kanál neotvorí. Podrobnosti sa zapíšu do záznamu pre ladenie."
+msgstr "Zobrazí krátku správu pri oneskorenom doručení dekódovacieho kľúča (CW), alebo ak sa kanál neotvorí. Podrobnosti sa zapíšu do denníka ladenia."
 
 msgid "Shows available plugins. Here you can download and install them"
 msgstr "Zobrazenie dostupných pluginov. Tu ich môžete stiahnuť a nainštalovať"
@@ -20879,6 +20861,9 @@ msgstr "Zobrazí dostupné soft. emulátory CAM. Tu si ich môžete stiahnuť a 
 
 msgid "Shows live TV or informations on LCD."
 msgstr "Zobrazenie živého TV vysielania alebo informácií na LCD."
+
+msgid "Shows the Plugin Browser. Here you can set up installed plugins."
+msgstr "Zobrazenie prehliadača pluginov. Tu môžete nastaviť nainštalované pluginy."
 
 msgid "Shows the icons when new/unseen, else will not show an icon."
 msgstr "Zobrazuje ikony pri nových/nevidených, inak sa ikona nezobrazí."
@@ -20907,9 +20892,6 @@ msgstr "Vedľa seba"
 
 msgid "Sierra Leone"
 msgstr "Sierra Leone"
-
-msgid "Sigma Designs"
-msgstr "Dizajny Sigma"
 
 msgid "Signal Finder"
 msgstr "Vyhľadávač signálu"
@@ -21406,9 +21388,6 @@ msgstr "Prepáčte, chýba konfigurácia MiniDLNA"
 msgid "Sorry feeds are down for maintenance, please try again later."
 msgstr "Žiaľ, zdroje nie sú dostupné, kvôli údržbe. Skúste to neskôr, prosím."
 
-msgid "Sorry, it is only possible to record 2 channels at once!"
-msgstr "Prepáčte, súčasne je možné nahrávať iba 2 kanály!"
-
 msgid "Sorry no backups found!"
 msgstr "Žiaľ, nenašli sa žiadne zálohy!"
 
@@ -21418,6 +21397,9 @@ msgstr "Prepáčte, chýba konfigurácia uShare"
 #, python-format
 msgid "Sorry, %s has not been installed!"
 msgstr "Prepáčte, %s nebol nainštalovaný!"
+
+msgid "Sorry, it is only possible to record 2 channels at once!"
+msgstr "Prepáčte, súčasne je možné nahrávať iba 2 kanály!"
 
 msgid "Sorry, no backups found!"
 msgstr "Žiaľ, nenašli sa žiadne zálohy!"
@@ -21739,7 +21721,7 @@ msgid "Start/stop slide show"
 msgstr "Spustenie/zastavenie prezentácie"
 
 msgid "Start/stop/select cam"
-msgstr "Spustenie/zastavenie/výber softacmu"
+msgstr "Spustenie/zastavenie/výber softcamu"
 
 msgid "Start/stop/select your cam, You need to install first a softcam"
 msgstr "Spustenie/zastavenie/výber softcamov. Softcam je najprv potrebné nainštalovať"
@@ -23219,6 +23201,9 @@ msgstr "Na spracovanie '%s' nie sú dostupné žiadne akcie!"
 msgid "There are no items currently available for this screen."
 msgstr "Pre túto obrazovku nie sú momentálne k dispozícii žiadne položky."
 
+msgid "There are no movies to play in this list."
+msgstr "V tomto zozname nie sú žiadne filmy na prehratie."
+
 msgid "There are no repositories defined so commit logs are unavailable!"
 msgstr "Nie sú definované žiadne repozitáre, takže nie sú dostupné ani záznamy o odovzdaní!"
 
@@ -23295,6 +23280,9 @@ msgstr "Tento priečinok je uzamknutý pred zmenami súborov s filmami."
 #, python-format
 msgid "This field allows you to search an additional symbol rate up to %s."
 msgstr "Toto pole umožňuje vyhľadať ďalšie symbolové rýchlosti až do %s."
+
+msgid "This folder is locked by a parent folder."
+msgstr "Priečinok je uzamknutý rodičovským priečinkom."
 
 msgid "This function is not available as processing of large files may take too long to run on this hardware."
 msgstr "Táto funkcia nie je dostupná, pretože spracovanie veľkých súborov môže na tomto hardvéri trvať príliš dlho."
@@ -23475,14 +23463,14 @@ msgstr "Táto voľba vyberie všeobecné oneskorenie stereofónnych zvukových s
 msgid "This option set the level of suppression of mosquito noise (Mosquito Noise is random aliasing as a result of strong compression). Obviously this goes at the cost of picture details."
 msgstr "Nastavenie úrovne potlačenia šumu 'Mosquito Noise' (ide o náhodne generovaný aliasing vznikajúci v dôsledku veľkej kompresie). Toto nastavenie obvykle negatívne ovplyvní detaily v obraze."
 
-msgid "This option sets the picture contrast."
-msgstr "Nastavenie kontrastu obrazu."
-
 msgid "This option sets the picture brightness."
 msgstr "Nastavenie jasu obrazu."
 
 msgid "This option sets the picture color space."
 msgstr "Nastavenie farebného priestoru obrazu."
+
+msgid "This option sets the picture contrast."
+msgstr "Nastavenie kontrastu obrazu."
 
 msgid "This option sets the picture flesh tones."
 msgstr "Nastavenie zobrazenia pleťových odtieňov."
@@ -23516,9 +23504,6 @@ msgstr "Táto služba nie je lokálnym súborom s filmom."
 
 msgid "This service is protected by a parental control PIN!"
 msgstr "Táto stanica/služba je chránená PIN rodičovskej kontroly!"
-
-msgid "Set the time prefix for each line in the log file. The 'Boot time' is the number of seconds since your %s %s was last booted."
-msgstr "Nastavenie prefixu pre každý riadok denníka ladenia. 'Boot time' je počet sekúnd od posledného spustenia vášho %s %s."
 
 msgid "This setting allows the tuner configuration to be a duplication of another configured tuner."
 msgstr "Konfigurácia tunera duplikáciou nastavení iného nakonfigurovaného tunera."
@@ -24081,9 +24066,6 @@ msgstr "Pokus o vyhľadanie použitých transpondérov v káblovej sieti. Čakaj
 msgid "Try to find used transponders in terrestrial network.. please wait..."
 msgstr "Pokus o vyhľadanie použitých transpondérov v terestriálnej sieti. Čakajte, prosím…"
 
-msgid "When enabled, try to prevent restarts for recoverable software errors so as to maintain the availability of the receiver."
-msgstr "Pokúsiť sa zabrániť reštartom z dôvodu softvérových chýb a udržiavať dostupnosť prijímača."
-
 msgid "Try to send repeated commands if not all commands were executed (e.g. TV wake up, but not switched to correct input)."
 msgstr "Ak sa nevykonajú všetky príkazy, pokúsiť sa odoslať opakované príkazy (napr.: TV sa prebudí, ale neprepne sa na správny vstup)."
 
@@ -24592,6 +24574,10 @@ msgstr "Ak nie je nastavené na 'vypnuté', zobrazí sa v zozname EPG náhľad k
 msgid "Unlimited"
 msgstr "Neobmedzené"
 
+#, python-format
+msgid "Unlock the folder '%s'?"
+msgstr "Odomknúť priečinok '%s'?"
+
 msgid "Unmark As Dedicated 3D Service"
 msgstr "Odobrať označenie 3D stanice"
 
@@ -24740,13 +24726,13 @@ msgid "Upgrade with GUI"
 msgstr "Upgrade s GUI"
 
 msgid "Uphops +"
-msgstr "Uphops +"
+msgstr "Preskočenia nahor +"
 
 msgid "Uphops -"
-msgstr "Uphops -"
+msgstr "Preskočenia nahor -"
 
 msgid "Uphops: "
-msgstr "Uphops: "
+msgstr "Preskočenia nahor: "
 
 msgid "Upper RGB output clipping limit. 'Full range' = no upper clipping, 'Limited range' clips RGB outputs to 940 (broadcast safe)."
 msgstr "Horná hranica pre obmedzenie výstupu RGB. 'Úplný rozsah' = žiadne obmedzenie hornej hranice, 'Obmedzený rozsah' obmedzí výstupy RGB na 940 (bezpečné pre vysielanie)."
@@ -24948,6 +24934,9 @@ msgstr "Použiť normálnu akciu pre koniec filmu"
 
 msgid "Use official channel numbering"
 msgstr "Použiť oficiálne číslovanie kanálov"
+
+msgid "Use one connection for IPTV playback and recording"
+msgstr "Použiť jedno pripojenie na prehrávanie IPTV a nahrávanie"
 
 msgid "Use only DNSSEC servers"
 msgstr "Používať len servery DNSSEC"
@@ -25476,7 +25465,7 @@ msgid "Virtual Keyboard"
 msgstr "Virtuálna klávesnica"
 
 msgid "Virtual Keyboard Actions"
-msgstr "Akcie virtuálnej klaávesnice"
+msgstr "Akcie virtuálnej klávesnice"
 
 msgid "Virtual Keyboard Text:"
 msgstr "Text virtuálnej klávesnice:"
@@ -25806,8 +25795,20 @@ msgstr "Ak je povolené, pridajú sa AIT dáta do streamu. To umožní klientsk�
 msgid "When enabled, EIT data will be included in http streams. This allows a client receiver to show EPG."
 msgstr "Ak je povolené, pridajú sa EIT dáta do streamu. To umožní klientskému prijímaču zobrazovať EPG."
 
+msgid "When enabled, GStreamer debug log files will be created. GStreamer log files contain detailed information documenting most of the GStreamer actions and functions. These logs can assist the developers to find and fix issues in GStreamer."
+msgstr "Ak je povolené, vytvárajú sa súbory denníka ladenia súčasti Gstreamer. Súbory denníka Gstreamer obsahujú podrobné informácie dokumentujúce väčšinu akcií a funkcií súčasti Gstreamer. Tieto denníky môžu pomôcť vývojárom pri hľadaní a oprave problémov so súčasťou GStreamer."
+
+msgid "When enabled, GStreamer pipeline graph files will be created for software decoded media files. These are '.dot' files that describe the topology of the media playback pipeline, along with the capabilities negotiated in each link."
+msgstr "Ak je povolené, vytvárajú sa pre softvérovo dekódované mediálne súbory aj zreťazené grafy súčasti GStreamer. Ide o súbory '.dot', ktoré popisujú štruktúru zreťazenia, spolu s limitmi dohodnutými v každej linke."
+
+msgid "When enabled, MultiBoot information detected during system boot will be added to the debug log file."
+msgstr "Aktiváciou tejto možnosti pridáte informácie o MultiBoot zistené počas spúšťania systému do súboru denníka ladenia."
+
 msgid "When enabled, SDT and BAT data will be included in http streams."
 msgstr "Ak je povolené, budú dáta SDT, BAT zahrnuté do http streamov."
+
+msgid "When enabled, SEC/DiSEqC debug data will be added to the debug log file."
+msgstr "Aktiváciou tejto možnosti pridáte údaje pre ladenie SEC/DiSEqC do súboru denníka ladenia."
 
 msgid "When enabled, a new buffer is started for each event. When disabled, a continuous buffer is kept across different events. File systems such as FAT32 still require physical file parts, which are played as one buffer. Cleanup does not limit the size of an active buffer."
 msgstr "Ak je povolené, pre každú udalosť sa spustí nová vyrov. pamäť. Ak je vypnuté, pre rôzne udalosti sa bude používať pokračovacia vyrov. pamäť. Súborové systémy typu FAT32 vyžadujú fyzické časti súboru, ktoré sa prehrajú ako jeden. Vyčistením sa neobmedzí veľkosť aktívnej vyrov. pamäte."
@@ -25832,6 +25833,12 @@ msgstr "Ak je povolené, nahrávanie môže prerušiť živé vysielanie, ak nie
 
 msgid "When enabled, a warning will be displayed if a command will stop time shift. An option to stop or to continue the time shift will be displayed."
 msgstr "Ak je povolené, zobrazí sa pri zastavení timeshiftu nejakým príkazom výstraha. Zobrazí sa voľba pre zastavenie alebo pokračovanie timeshiftu."
+
+msgid "When enabled, action map data will be added to the debug log file."
+msgstr "Aktiváciou tejto možnosti pridáte údaje mapy akcií do súboru denníka ladenia."
+
+msgid "When enabled, allow Samba logins from old devices or Windows systems that still use NTLMv1. Not recommended: NTLMv1 is insecure and can expose your receiver and network to attackers. Only enable this as a last resort if login fails with the correct password."
+msgstr ""
 
 msgid "When enabled, allow Samba network access without a password."
 msgstr "Ak je povolené, povoliť sieťový prístup Samba aj bez hesla."
@@ -25866,6 +25873,12 @@ msgstr "Ak je povolené, na sledovanie http streamov sa vyžaduje prihlásenie."
 msgid "When enabled, automatically save completed time shift buffers as recordings. This applies to newly started buffers. With event splitting disabled, saving starts when the buffer is stopped. Saved recordings are not removed by the time shift cleanup."
 msgstr "Ak je povolené, uložia sa kompletné časti vyrov. pamäte pre timeshift ako nahrávky. Používa sa pri nových spustených vyrov. pamätiach. S vypnutým delením udalostí sa ukladanie spustí pri zastavení vyrov. pamäte. Uložené nahrávky sa neodstránia pri čistení timeshiftu."
 
+msgid "When enabled, available keyboard key map file details will be added to the debug log file."
+msgstr "Aktiváciou tejto možnosti pridáte údaje mapy klávesov klávesnice do súboru denníka ladenia."
+
+msgid "When enabled, bouquet database information will be added to the debug log file."
+msgstr "Aktiváciou tejto možnosti pridáte informácie databázy prehľadov do súboru denníka ladenia."
+
 msgid "When enabled, bypass HDMI EDID checking."
 msgstr "Ak je povolené, kontrola HDMI EDID sa vynechá."
 
@@ -25878,8 +25891,14 @@ msgstr "Ak je povolené, tak obsah s pomerom strán 4:3 sa roztiahne na celú ob
 msgid "When enabled, continue to the next bouquet when the last channel of the current bouquet is reached while changing channels."
 msgstr "Ak je povolené, po dosiahnutí posledného kanála v aktuálnom prehľade sa bude pokračovať v prepínaní v nasledujúcom prehľade."
 
+msgid "When enabled, core dump files will be created. Core dumps are helpful for developers in case of a FATAL SIGNAL crash in the C++ code. Core dump files can be large so adjust the log space quota and select an appropriate log file location."
+msgstr "Ak je povolené, vytvárajú sa súbory s výpisom jadra. Výpisy jadra sú užitočné pre vývojárov v prípade zlyhania FATAL SIGNAL v kóde C++. Súbory s výpisom jadra môžu byť veľké, takže upravte kvótu miesta pre denník a vyberte vhodné umiestnenie súboru denníka."
+
 msgid "When enabled, deleted recordings are moved to the trashcan, instead of being deleted immediately."
 msgstr "Ak je povolené, vymazané nahrávky sa namiesto ich okamžitého odstránenia presunú do koša."
+
+msgid "When enabled, detailed DAB+ receiver, packet, MOT and SPI information will be added to the debug log file."
+msgstr "Aktiváciou tejto možnosti pridáte podrobný DAB+ prijímač, paket, informáciu o MOT a SPI do súboru denníka ladenia."
 
 msgid "When enabled, do not automatically switch to live TV when playback reaches the end of the time shift buffer. Enable this only for plugins that require continued time shift playback, such as alternative audio plugins."
 msgstr "Ak je povolené, po dosiahnutí konca vyrov. pamäte pre timeshift sa nevykoná automatické prepnutie na živé TV vysielanie. Používajte iba pre pluginy, ktoré vyžadujú neprerušované prehrávanie timeshiftu, ako aj alternatívne pluginy pre zvuk."
@@ -25887,11 +25906,32 @@ msgstr "Ak je povolené, po dosiahnutí konca vyrov. pamäte pre timeshift sa ne
 msgid "When enabled, external subtitles will be always turned on for playback movie."
 msgstr "Ak je povolené, počas prehrávania filmu budú vždy zapnuté externé titulky."
 
+msgid "When enabled, extra DVB details will be added to the debug log file."
+msgstr "Aktiváciou tejto možnosti pridáte ďalšie podrobnosti o DVB do súboru denníka ladenia."
+
+msgid "When enabled, extra DVB scan data will be added to the debug log file."
+msgstr "Aktiváciou tejto možnosti pridáte ďalšie údaje o vyhľadávaní DVB do súboru denníka ladenia."
+
+msgid "When enabled, extra DVB time sync data will be added to the debug log file."
+msgstr "Aktiváciou tejto možnosti pridáte ďalšie údaje o DVB synchronizácii času do súboru denníka ladenia."
+
+msgid "When enabled, extra EPG data will be added to the debug log file."
+msgstr "Aktiváciou tejto možnosti pridáte ďalšie údaje EPG do súboru denníka ladenia."
+
+msgid "When enabled, extra information will be added to the log file to try and explain the reason why the spinner is being displayed."
+msgstr "Aktiváciou tejto možnosti sa pridajú osobitné informácie do súboru denníka, ktoré slúžia na preverenie a vysvetlenie dôvodu zobrazenia prvku spinner."
+
+msgid "When enabled, extra teletext details will be added to the debug log file."
+msgstr "Aktiváciou tejto možnosti pridáte dodatočné teletextové podrobnosti do súboru denníka ladenia."
+
 msgid "When enabled, graphical DVB subtitles are preferred over teletext subtitles, when both types are available."
 msgstr "Ak je povolené, uprednostnia sa grafické DVB titulky pred teletextovými, ak sú k dispozícii obidva typy."
 
 msgid "When enabled, graphical DVB subtitles will be displayed at their original position."
 msgstr "Ak je povolené, grafické DVB titulky sa zobrazia na ich pôvodnej pozícii."
+
+msgid "When enabled, international language and country information detected during system boot will be added to the debug log file."
+msgstr "Aktiváciou tejto možnosti pridáte informácie o jazyku a krajine, zistené počas spúšťania systému, do súboru denníka ladenia."
 
 msgid "When enabled, it is possible to leave the movie player with exit."
 msgstr "Ak je povolené, prehrávač médií sa dá ukončiť tlačidlom EXIT."
@@ -25899,11 +25939,17 @@ msgstr "Ak je povolené, prehrávač médií sa dá ukončiť tlačidlom EXIT."
 msgid "When enabled, keep the Wi-Fi adapter in low-power scan mode during Standby to allow the receiver to be powered on by a remote network signal (Magic Packet)."
 msgstr "Ak je povolené, ponechať Wi-Fi adaptér počas pohotovostného režimu v režime s nízkou spotrebou. Umožní zapnutie prijímača pri prijatí vzdialeného sieťového signálu (Magic Packet)."
 
+msgid "When enabled, log files will be created. Log files contain detailed information documenting most of the system actions and functions. These logs can assist the developers to find and fix issues in the system."
+msgstr "Ak je povolené, vytvárajú sa súbory denníka. Tie obsahujú podrobné informácie dokumentujúce väčšinu akcií a funkcií systému. Tieto denníky môžu pomôcť vývojárom pri hľadaní a oprave chýb v systéme."
+
 msgid "When enabled, map root to nobody (more secure). When disabled, full root access is available."
 msgstr "Ak je povolené, mapovať správcu (root) na používateľa nobody (bezpečnejšie). Ak je zakázané, je možný úplný prístup správcu."
 
 msgid "When enabled, measure power consumption to detect when the rotor stops turning (when supported by the tuner)."
 msgstr "Ak je povolené, prijímač sa bude meraním spotreby energie snažiť rozpoznať, kedy sa zastaví otáčanie motora (ak je podporované tunerom)."
+
+msgid "When enabled, network information will be added to the debug log file."
+msgstr "Aktiváciou tejto možnosti pridáte informáciu o sieti do súboru denníka ladenia."
 
 msgid "When enabled, network trashcans are probed for cleaning."
 msgstr "Ak je povolené, vyprázdnia sa tiež sieťové kôše."
@@ -25914,14 +25960,29 @@ msgstr "Ak je povolené, číselné indikátory budú skryté."
 msgid "When enabled, obtain the IP address, subnet mask, gateway, and DNS settings automatically via DHCP."
 msgstr "Ak je povolené, získať IP adresu, masku podsiete, bránu a nastavenia DNS automaticky cez DHCP."
 
+msgid "When enabled, opkg package manager output data will be added to the debug log file."
+msgstr "Aktiváciou tejto možnosti pridáte výstupné údaje správcu balíkov opkg do súboru denníka ladenia."
+
+msgid "When enabled, playback and recording of the same IPTV stream (service type 1) share one connection to the provider. Use this when your provider allows only one connection at a time."
+msgstr "Ak je povolené, prehrávanie a nahrávanie rovnakého IPTV streamu (typ služby 1) zdieľa to isté pripojenie k poskytovateľovi. Použite v prípade, že poskytovateľ umožňuje súčasne iba jedno pripojenie."
+
 msgid "When enabled, pressing '0' will zap you to the selected panic channel and delete your zap-history."
 msgstr "Ak je povolené, stlačením tlačidla '0' sa prepne na kanál vybraný pre prípad paniky a vymaže sa história prepínania."
 
 msgid "When enabled, reformat subtitles to match the width of the screen."
 msgstr "Ak je povolené, titulky sa preformátujú tak, aby zodpovedali šírke obrazovky."
 
+msgid "When enabled, remote control definition and mapping data will be added to the debug log file."
+msgstr "Aktiváciou tejto možnosti pridáte údaje o vzdialenom ovládaní a mapovaní do súboru denníka ladenia."
+
+msgid "When enabled, screen names and resolution data will be added to the debug log file."
+msgstr "Aktiváciou tejto možnosti pridáte názvy obrazoviek a údaje o rozlíšení do súboru denníka ladenia."
+
 msgid "When enabled, seconds will be shown in time displays. The seconds display will be based on your selection but will be influenced by code and space requirements and the skin."
 msgstr "Ak je povolené, v zobrazeniach času sa zobrazia aj sekundy. Zobrazenie sekúnd bude založené na vašich nastaveniach, ale ovplyvňujú ho aj kód, požiadavky na priestor a súbor vzhľadu."
+
+msgid "When enabled, seek/time shift debugging data will be added to the debug log file."
+msgstr "Aktiváciou tejto možnosti pridáte údaje pre ladenie vyhľadávania/timeshiftu do súboru denníka ladenia."
 
 msgid "When enabled, services without EPG data will be hidden."
 msgstr "Ak je povolené, kanály bez EPG údajov budú skryté."
@@ -25932,11 +25993,17 @@ msgstr "Ak je povolené, na obrazovke pre výber kanála sa zobrazia čísla kan
 msgid "When enabled, show status or error messages."
 msgstr "Ak je povolené, budú sa zobrazovať stavové alebo chybové správy."
 
+msgid "When enabled, show the Log Manager option in the Extensions screen."
+msgstr "Ak je povolené, zobrazí sa na obrazovke rozšírení aj správca denníkov."
+
 msgid "When enabled, specify custom DNS settings for this adapter instead of using the global DNS settings."
 msgstr "Ak je povolené, určiť používateľské nastavenia DNS pre tento adaptér, namiesto globálnych nastavení DNS."
 
 msgid "When enabled, stops time shift from being used if a recording is in progress. This is advisable for USB sticks or other slow media."
 msgstr "Ak je povolené, timeshift sa nebude používať v prípade, že prebieha nahrávka. Táto voľba sa odporúča pre USB kľúče alebo iné pomalšie médiá."
+
+msgid "When enabled, storage device information detected during system boot and hot plug events will be added to the debug log file."
+msgstr "Aktiváciou tejto možnosti pridáte informácie o úložnom zariadení, zistené počas načítavania systému a udalosti typu hot plug, do súboru denníka ladenia."
 
 msgid "When enabled, subtitles for the hearing impaired can be used."
 msgstr "Ak je povolené, použijú sa titulky pre sluchovo postihnutých."
@@ -25948,10 +26015,13 @@ msgid "When enabled, switch the HDMI HDR type (HDR10, HLG or SDR) to match the H
 msgstr "Na prepnutie typu HDMI HDR (HDR10, HLG alebo SDR) tak, aby zodpovedalo informácii HDR pre aktuálne video, vyberte možnosť 'Áno'."
 
 msgid "When enabled, teletext pages will be cached, allowing faster access."
-msgstr "Ak je povolené, budú sa teletextové stránky ukladať do vyrovnávacej pamäte, čo umožňí rýchlejší prístup."
+msgstr "Ak je povolené, budú sa teletextové stránky ukladať do vyrovnávacej pamäte, čo umožní rýchlejší prístup."
 
 msgid "When enabled, teletext subtitles will be displayed at their original position."
 msgstr "Ak je povolené, teletextové titulky sa budú zobrazovať na pôvodnej pozícii."
+
+msgid "When enabled, text encoding information will be added to the debug log file."
+msgstr "Aktiváciou tejto možnosti pridáte informáciu o kódovaní textu súboru do denníka ladenia."
 
 msgid "When enabled, the PiP can be closed by pressing the EXIT button."
 msgstr "Ak je povolené, PiP sa bude dať ukončiť tlačidlom EXIT."
@@ -26009,6 +26079,12 @@ msgstr "Ak povolené, toto nastavenie má väčšiu váhu ako 'Preferovaný tune
 
 msgid "When enabled, time shift starts automatically in background after the selected time."
 msgstr "Ak je povolené, timeshift sa automaticky spustí na pozadí po vybranom čase."
+
+msgid "When enabled, timer debugging data will be added to the debug log file."
+msgstr "Aktiváciou tejto možnosti údaje ladenia časovača do súboru denníka ladenia."
+
+msgid "When enabled, try to prevent restarts for recoverable software errors so as to maintain the availability of the receiver."
+msgstr "Ak je povolené, pokúsi sa zabrániť reštartom kvôli obnoviteľným soft. chybám, takže zostane zachovaná dostupnosť prijímača."
 
 msgid "When enabled, turn on the software descrambling of CSA-ALT services. Takes effect with the next channel switch."
 msgstr "Ak je povolené, zapne sa SW dešifrovanie služieb CSA-ALT. Prejaví sa to pri ďalšom prepnutí kanála."
@@ -26069,6 +26145,9 @@ msgstr "Keď sa prijímač prebudí z pohotovostného režimu. oznámiť ho ako 
 
 msgid "When the red box is correctly visible press the GREEN button to save the settings and exit."
 msgstr "Keď bude viditeľný červený rámik, uložte nastavenia ZELENÝM tlačidlom a ukončite proces."
+
+msgid "When the sum of the log file sizes exceeds the selected quota the oldest log files will be deleted until the quota limit is restored."
+msgstr "Ak súčet veľkostí súboru s denníkom prekročí vybranú kvótu, najstaršie súbory denníka sa vymazávajú dovtedy, kým sa neobnoví limit kvóty."
 
 msgid "When tuned to a service, the system normally scans the transponder for changes and saves them. Enable only if you know what you're doing."
 msgstr "Po naladení na stanicu/službu systém zvyčajne vyhľadá na transpondéri všetky zmeny a uloží ich. Zapínajte len vtedy, keď viete, čo to spôsobí."
@@ -26452,7 +26531,7 @@ msgid ""
 "Press OK to start upgrade."
 msgstr ""
 "Firmware frontprocesora sa musí aktualizovať.\n"
-"Aktulizácia sa spustí stlačením tlačidla OK."
+"Aktualizácia sa spustí stlačením tlačidla OK."
 
 #, python-format
 msgid ""
@@ -27230,6 +27309,39 @@ msgstr "áno (zachovať zdroje)"
 
 msgid "®"
 msgstr "®"
+
+#~ msgid "Playlist filename (.m3u, .m3u8, .pls or .e2pls)"
+#~ msgstr "Názov súboru playlistu (.m3u, .m3u8, .pls alebo .e2pls)"
+
+#~ msgid "Blink the display while recording"
+#~ msgstr "Blikajúci displej počas nahrávania"
+
+#~ msgid "Blink the entire front panel display during recordings. This does not affect the REC symbol or the clock separator."
+#~ msgstr "Blikajúci celý displej na prednom paneli počas nahrávania. Netýka sa symbolu REC alebo oddeľovača hodín."
+
+#~ msgid "Load M3U playlist"
+#~ msgstr "Načítať playlist M3U"
+
+#~ msgid "Amlogic"
+#~ msgstr "Amlogic"
+
+#~ msgid "Broadcom"
+#~ msgstr "Broadcom"
+
+#~ msgid "Crash at skin error for debug reasons"
+#~ msgstr "Pád pri chybe vzhľadu z dôvodu ladenia"
+
+#~ msgid "HiSilicon"
+#~ msgstr "HiSilicon"
+
+#~ msgid "Log Retention And Access"
+#~ msgstr "Uchovávanie denníka a prístup k nemu"
+
+#~ msgid "Select 'No' to only write a log message to the debug log file."
+#~ msgstr "Ak sa má do súboru denníka ladenia zapísať iba správa, vyberte možnosť 'Nie'."
+
+#~ msgid "Sigma Designs"
+#~ msgstr "Dizajny Sigma"
 
 #, python-format
 #~ msgid "Page %(page)d · %(count)d entries"

@@ -2,11 +2,12 @@ from collections import OrderedDict
 from os import listdir, lstat, scandir, stat, unlink
 from os.path import basename, dirname, isabs, isfile, islink, join, lexists, normpath, realpath, splitext
 from stat import S_ISREG
+from struct import unpack_from
 from time import monotonic, time
 
 from Components.FileList import KNOWN_EXTENSIONS, MOVIE_EXTENSIONS
 from Components.Task import Job, PythonTask
-from Tools.MovieFileOperations import readMovieProgress
+from Tools.MovieFileOperations import MovieCutList, movieFileHelper
 from Tools.Trashcan import TRASHCAN
 
 
@@ -107,6 +108,28 @@ class MovieStructure:
 					return {"mediaStructure": _("Movie"), "playPath": candidate}
 		return {}
 
+	@staticmethod
+	def isBlurayImage(path):
+		# Blu-ray images use UDF 2.50 or later, DVD images use UDF 1.02.
+		result = False
+		try:
+			with open(path, "rb") as stream:
+				stream.seek(256 * 2048)
+				anchor = stream.read(2048)
+				if len(anchor) == 2048 and unpack_from("<H", anchor)[0] == 2:
+					length, sector = unpack_from("<II", anchor, 16)
+					stream.seek(sector * 2048)
+					for index in range(min(length // 2048, 32)):
+						descriptor = stream.read(2048)
+						if len(descriptor) < 2048 or unpack_from("<H", descriptor)[0] == 8:  # Terminating descriptor.
+							break
+						if unpack_from("<H", descriptor)[0] == 6:  # Logical volume descriptor.
+							result = descriptor[217:240].startswith(b"*OSTA UDF Compliant") and unpack_from("<H", descriptor, 240)[0] >= 0x0250
+							break
+		except OSError:
+			pass
+		return result
+
 
 class MovieCatalogueJob(Job):
 	def __init__(self, roots, hidden, followLinks, resumes):
@@ -129,7 +152,7 @@ class MovieCatalogueScan(PythonTask):
 
 	def work(self):
 		for root in sorted(self.job.roots, key=lambda path: (len(path), path)):
-			if isabs(root) and normpath(root) != "/":
+			if isabs(root) and normpath(root) != "/" and not movieFileHelper.isFolderLocked(root):
 				try:
 					self.walk(normpath(root), 0, bool(MovieStructure.detect(normpath(root))))
 				except FileNotFoundError:
@@ -145,7 +168,7 @@ class MovieCatalogueScan(PythonTask):
 			return 0, 0
 		status = stat(folder)
 		identity = (status.st_dev, status.st_ino)
-		if identity in self.visited or lexists(join(folder, "dir.lock")) or lexists(join(folder, ".noscan")):
+		if identity in self.visited or lexists(join(folder, movieFileHelper.LOCK_FILE)) or lexists(join(folder, ".noscan")):
 			return 0, 0
 		self.visited.add(identity)
 		count = size = 0
@@ -175,7 +198,7 @@ class MovieCatalogueScan(PythonTask):
 								item.update(title=lines[1][:512] or entry.name, description=lines[2][:4096], recordedAt=int(lines[3]), serviceReference=lines[0])
 						except (OSError, ValueError):
 							pass
-						item["progress"] = readMovieProgress(entry.path, resume=self.job.resumes.get(entry.path))
+						item["progress"] = MovieCutList.readProgress(entry.path, resume=self.job.resumes.get(entry.path))
 						self.job.items[entry.path] = item
 						if len(self.job.items) > 20000:
 							raise ValueError(_("Too many movies. Scan a smaller movie folder."))
@@ -233,6 +256,8 @@ class MovieMaintenanceScan(PythonTask):
 		root = self.job.root
 		if not isabs(root) or root == "/" or islink(root) or TRASHCAN in root.split("/"):
 			raise ValueError(_("Select a movie folder outside the trashcan."))
+		if movieFileHelper.isFolderLocked(root):
+			raise ValueError(_("This directory is locked for movie file changes."))
 		self.rootDevice = stat(root).st_dev
 		self.walk(root, 0)
 		self.pos = self.end
@@ -242,7 +267,7 @@ class MovieMaintenanceScan(PythonTask):
 			raise InterruptedError(_("Operation cancelled."))
 		if depth > 64 or self.visited > self.LIMIT:
 			raise ValueError(_("Too many entries. Scan a smaller movie folder."))
-		if lexists(join(folder, "dir.lock")):
+		if lexists(join(folder, movieFileHelper.LOCK_FILE)):
 			return 0, 0
 		with scandir(folder) as iterator:
 			entries = []
@@ -289,7 +314,7 @@ class MovieMaintenanceScan(PythonTask):
 		lastUsed = max(status.st_mtime, cutSignature[3] / 1000000000 if cutSignature else 0, resume[0] if resume else 0)
 		if lastUsed >= self.cutoff:
 			return
-		progress = readMovieProgress(path, resume=resume)
+		progress = MovieCutList.readProgress(path, resume=resume)
 		if progress is not None and progress >= self.watchedPercent:
 			self.job.candidates.append({"path": path, "expected": {path: self.signature(path), cuts: cutSignature}})
 
@@ -323,7 +348,7 @@ class MovieOrphanTask(PythonTask):
 			if self.aborted or self.guardError:
 				raise ValueError(self.guardError or _("Operation cancelled."))
 			parent = dirname(path)
-			if realpath(parent) != self.candidate["parent"] or lexists(join(parent, "dir.lock")) or not S_ISREG(lstat(path).st_mode):
+			if realpath(parent) != self.candidate["parent"] or movieFileHelper.isFolderLocked(parent) or not S_ISREG(lstat(path).st_mode):
 				raise ValueError(_("The movie folder or companion file changed."))
 			if MovieMaintenanceScan.signature(path) != self.candidate["signature"] or not MovieMaintenanceScan.orphanBase(path, set(listdir(parent))):
 				raise ValueError(_("The companion file changed or belongs to a movie again."))

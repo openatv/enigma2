@@ -9,8 +9,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: OpenATV Enigma2\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-21 11:43+0000\n"
-"PO-Revision-Date: 2026-12-24 16:01+0000\n"
+"POT-Creation-Date: 2026-12-30 14:56+0000\n"
+"PO-Revision-Date: 2026-12-28 17:34+0000\n"
 "Last-Translator: Snoete <snoete@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Dutch <https://hosted.weblate.org/projects/openatv/enigma2-7-0-po/nl/>\n"
 "Language: nl\n"
@@ -334,6 +334,12 @@ msgstr "%d min"
 #, python-format
 msgid "%d min recorded"
 msgstr "%d min. opgenomen"
+
+#, python-format
+msgid "%d missing file was skipped."
+msgid_plural "%d missing files were skipped."
+msgstr[0] ""
+msgstr[1] ""
 
 #, python-format
 msgid "%d movie"
@@ -999,7 +1005,7 @@ msgid "<no capabilities found>"
 msgstr "<geen mogelijkheden gevonden>"
 
 msgid "<no log found>"
-msgstr "<geen log gevonden"
+msgstr "<geen log gevonden>"
 
 msgid "A"
 msgstr "A"
@@ -1087,7 +1093,7 @@ msgid "A movie filename cannot be represented in M3U format."
 msgstr "Een opname bestandsnaam kan niet in het M3U-formaat worden weergegeven."
 
 msgid "A movie maintenance scan is already running. Its progress is shown in Tasks."
-msgstr "Er wordt al een onderhoudsscan voor opnamen uitgevoerd. De voortgang wordt weergegeven onder Taken."
+msgstr "Er wordt al een Filmonderhoud scan uitgevoerd. De voortgang wordt weergegeven onder Taken."
 
 msgid "A new storage device has been connected:"
 msgstr "Er is een nieuw opslagapparaat gevonden:"
@@ -1347,7 +1353,7 @@ msgid "Activate time shift End"
 msgstr "Beëindig Timeshift"
 
 msgid "Activate time shift end and pause"
-msgstr "Beëindig Timestift en pauzeren"
+msgstr "Beëindig Timeshift en pauzeren"
 
 msgid "Active"
 msgstr "Actief"
@@ -1437,6 +1443,9 @@ msgstr "Zender toevoegen aan een favorietenlijst"
 
 msgid "Add Service To Favorites"
 msgstr "Zender toevoegen aan favorieten"
+
+msgid "Add Sub-Bouquet"
+msgstr "Sub-favorietenlijst toevoegen"
 
 msgid "Add Timer"
 msgstr "Timer toevoegen"
@@ -1818,6 +1827,9 @@ msgstr "Geef een nummer aan de fysieke LNB die u configureert. U kunt deze LNB w
 msgid "Allow %s-bit"
 msgstr "%s-Bit toestaan"
 
+msgid "Allow NTLMv1 authentication"
+msgstr ""
+
 msgid "Allow duplicate recordings"
 msgstr "Dubbele opnames toestaan"
 
@@ -1851,26 +1863,11 @@ msgstr "Gebruik de afstandsbediening van de TV voor de het bedienen van de ontva
 msgid "Allows you to adjust how long the resolution information is displayed on screen."
 msgstr "Stelt de tijdsduur in dat resolutie-informatie op het tv-scherm getoond wordt."
 
-msgid "When enabled, GStreamer debug log files will be created. GStreamer log files contain detailed information documenting most of the GStreamer actions and functions. These logs can assist the developers to find and fix issues in GStreamer."
-msgstr "Hiermee activeert u het GStreamer debug log. Deze bevat gedetailleerde informatie over elke functie van de GStreamer software."
-
-msgid "When enabled, GStreamer pipeline graph files will be created for software decoded media files. These are '.dot' files that describe the topology of the media playback pipeline, along with the capabilities negotiated in each link."
-msgstr "Hiermee kunt u GStreamer pijplijn grafieken maken. Dit zijn .dot bestanden die de topologie van de pijplijn bevatten, inclusief de hoofdletters in elke link."
-
-msgid "When enabled, log files will be created. Log files contain detailed information documenting most of the system actions and functions. These logs can assist the developers to find and fix issues in the system."
-msgstr "Geeft de mogelijkheid debug-logs te activeren. Deze bevatten zeer gedetailleerde informatie over alles wat het systeem doet."
-
 msgid "Allows you to enable/disable displaying icons on the front panel."
 msgstr "Geeft u de mogelijkheid om icons weer te geven op het display."
 
 msgid "Allows you to hide the extensions of known file types."
 msgstr "Geeft de mogelijkheid extensies van bekende bestandsformaten niet te tonen."
-
-msgid "Select the maximum size of any single log file. Larger files are trimmed regularly by removing the oldest entries."
-msgstr "Hier geeft u aan hoeveel ruimte de debug logs mogen gebruiken. Als die ruimte bereikt wordt, worden de oudste logs het eerste verwijderd."
-
-msgid "When enabled, show the Log Manager option in the Extensions screen."
-msgstr "De Logmanager in het Extensies-menu (BLAUW-lang) tonen of verbergen."
 
 msgid "Allows you to show/hide OScam/CCcam in the Extension Menu screen (BLUE button)."
 msgstr "OSCam/CCcam Info in het Extensies-menu (BLAUW-lang) weergeven."
@@ -1961,9 +1958,6 @@ msgstr "American football"
 
 msgid "Amharic"
 msgstr "Amhaars"
-
-msgid "Amlogic"
-msgstr "Amlogic"
 
 msgid "Amlogic remote"
 msgstr "Amlogic afstandsbediening"
@@ -2106,6 +2100,9 @@ msgstr "Wilt u definitief alle kabel (DVB-C) zenders verwijderen?"
 
 msgid "Are you sure to remove all terrestrial services?"
 msgstr "Wilt u definitief alle DVB-T zenders verwijderen?"
+
+msgid "Are you sure to remove this bouquet and all its sub-bouquets?"
+msgstr "Deze favorietenlijst met alle sub-favorietenlijsten verwijderen?"
 
 msgid "Are you sure to remove this entry?"
 msgstr "Weet u zeker dat u dit item wilt verwijderen?"
@@ -2399,7 +2396,7 @@ msgid "Auto multi-selection"
 msgstr "Auto multi-selectie"
 
 msgid "Auto show volume level"
-msgstr "Automatisch het Volumenivau tonen"
+msgstr "Automatisch het Volumeniveau tonen"
 
 msgid "Auto shut down"
 msgstr "Automatisch afsluiten"
@@ -2532,7 +2529,7 @@ msgid "BER:"
 msgstr "BER:"
 
 msgid "BLUDISC RECORDABLE"
-msgstr "OPNEEMBARE BLUDISK"
+msgstr "OPNEEMBARE BLUDISC"
 
 msgid "BLUE"
 msgstr "BLAUWE-knop"
@@ -2797,14 +2794,11 @@ msgstr "Zwarte lijst"
 msgid "Blank screen"
 msgstr "Zwart beeldscherm"
 
-msgid "Blink the display while recording"
-msgstr "Display tijdens de opname laten knipperen"
-
-msgid "Blink the entire front panel display during recordings. This does not affect the REC symbol or the clock separator."
-msgstr "Het volledige display aan de voorzijde tijdens opnamen laten knipperen. Uitgezonderd het opnamesymbool en het scheidingsteken van de klok."
-
 msgid "Blink the power LED while recording"
 msgstr "Power-LED knippert tijdens opname"
+
+msgid "Blinking Display"
+msgstr ""
 
 msgid "Blinking REC"
 msgstr "Knipperen REC"
@@ -2985,9 +2979,6 @@ msgstr "Uitzend systemen"
 
 msgid "Broadcasting/Press"
 msgstr "Omroep/Pers"
-
-msgid "Broadcom"
-msgstr "Broadcom"
 
 msgid "Broadcom default"
 msgstr "Broadcom default"
@@ -3439,11 +3430,11 @@ msgstr "Annuleer alle gewijzigde instellingen en Exit alle menu's"
 msgid "Cancel any changed tags and exit"
 msgstr "Bewaar geen gewijzigde markeringen en Exit"
 
-msgid "Cancel any changes to the active locale/language and exit all menus"
-msgstr "Annuleer alle wijzigingen aan de ingestelde taal en Exit alle menu's"
-
 msgid "Cancel any changes to the active locale/language and exit"
 msgstr "Annuleer alle wijzigingen aan de ingestelde taal en Exit"
+
+msgid "Cancel any changes to the active locale/language and exit all menus"
+msgstr "Annuleer alle wijzigingen aan de ingestelde taal en Exit alle menu's"
 
 msgid "Cancel any text changes and exit"
 msgstr "Annuleer alle tekstwijzigingen en sluit"
@@ -3530,6 +3521,10 @@ msgstr "Kan de %s limiet niet bepalen ..., annuleren !"
 
 msgid "Cannot find any signal ..., aborting!"
 msgstr "Kan geen signaal vinden..., gestopt!"
+
+#, python-format
+msgid "Cannot open '%s' as UTF-8 text."
+msgstr ""
 
 msgid "Capacity unit range"
 msgstr "Bereik van Capacity Unit"
@@ -3662,7 +3657,7 @@ msgid "Change slots"
 msgstr "Slots wijzigen"
 
 msgid "Change sorting for all folders"
-msgstr "Sortering voor alle mapen wijzigen"
+msgstr "Sortering voor alle mappen wijzigen"
 
 msgid "Change step size"
 msgstr "Wijzig stapgrootte"
@@ -3916,10 +3911,6 @@ msgstr "Keuzelijst sorteer Acties"
 msgid "Choice List Selection Actions"
 msgstr "Keuzelijst selectie Acties"
 
-#, python-format
-msgid "Choose where to put \"%s\""
-msgstr "Selecteer waar \"%s\" te plaatsen"
-
 msgid "Choose Tuner"
 msgstr "Selecteer tuner"
 
@@ -3996,6 +3987,10 @@ msgstr "Stel hier in wat de 0-knop moet doen wanneer PiP actief is."
 
 msgid "Choose where to mount your devices to:"
 msgstr "Selecteer de locatie waaraan u uw apparaten wilt koppelen (mounten):"
+
+#, python-format
+msgid "Choose where to put \"%s\""
+msgstr "Selecteer waar \"%s\" te plaatsen"
 
 msgid "Choose which level of menu/setting's to display. 'Expert'-level shows all items."
 msgstr "Selecteer welk weergave niveau u voor de menu's en instellingen wilt gebruiken. Het 'expert' niveau laat alles zien."
@@ -5065,7 +5060,7 @@ msgid "Cooking"
 msgstr "Koken"
 
 msgid "Copy"
-msgstr "Kopieër"
+msgstr "Kopieer"
 
 msgid "Copy To Bouquet"
 msgstr "Kopieer naar favorieten lijst"
@@ -5101,9 +5096,6 @@ msgstr "Deze %d mappen/bestanden kopiëren?"
 
 msgid "Copying files"
 msgstr "Kopieert bestanden"
-
-msgid "When enabled, core dump files will be created. Core dumps are helpful for developers in case of a FATAL SIGNAL crash in the C++ code. Core dump files can be large so adjust the log space quota and select an appropriate log file location."
-msgstr "Core dumps zijn nuttig voor ontwikkelaars in geval van een FATAL SIGNAL crash in de C++ code. De typische grootte van een core dump is 110 MB, dus pas de maximaal gebruikte ruimte aan en kies de juiste locatie."
 
 msgid "Cornish"
 msgstr "Cornisch"
@@ -5192,9 +5184,6 @@ msgstr "Afhandelen van een Crash"
 
 msgid "Crash Logs"
 msgstr "Crash logs"
-
-msgid "Crash at skin error for debug reasons"
-msgstr "Crash bij skinfout voor debug informatie"
 
 msgid "Create"
 msgstr "Creëren"
@@ -5318,7 +5307,7 @@ msgid "Creating .ap and .sc files"
 msgstr "Creëer .ap en .sc bestanden"
 
 msgid "Creating file system"
-msgstr "Creëert bestandssyeteem"
+msgstr "Creëert bestandssysteem"
 
 #, python-format
 msgid ""
@@ -5408,7 +5397,7 @@ msgstr "Actuele CPU frequentie cores 0 en 1: %s MHz"
 
 #, python-format
 msgid "Current CPU Frequency other cores: %s MHz"
-msgstr "Aktuele CPU frequentie van andere cores: %s MHz"
+msgstr "Actuele CPU frequentie van andere cores: %s MHz"
 
 #, python-format
 msgid "Current CPU frequency: %s MHz"
@@ -5567,7 +5556,7 @@ msgid "Cutlist editor..."
 msgstr "Cutlist editor..."
 
 msgid "Cuts and the resume position are kept."
-msgstr ""
+msgstr "Cuts en hervatpositie blijven behouden."
 
 msgid "Cyan"
 msgstr "Cyaan"
@@ -5672,7 +5661,7 @@ msgstr ""
 "Nu updaten?"
 
 msgid "DTS Digital Surround (DTS Core)"
-msgstr ""
+msgstr "DTS Digital Surround (DTS Core)"
 
 msgid "DTS HD downmix"
 msgstr "DTS HD downmix"
@@ -5762,10 +5751,10 @@ msgid "Darts"
 msgstr "Darts"
 
 msgid "Database sort order"
-msgstr ""
+msgstr "Sorteervolgorde van database"
 
 msgid "Database view"
-msgstr ""
+msgstr "Databaseweergave"
 
 msgid "Date"
 msgstr "Datum"
@@ -5802,7 +5791,7 @@ msgstr "Tijd/datum invoer"
 
 #, python-format
 msgid "Date: %s   Author & Commit: %s"
-msgstr ""
+msgstr "Datum: %s   Auteur & Commit: %s"
 
 #, python-format
 msgid "Date: %s   Author: %s"
@@ -5810,7 +5799,7 @@ msgstr "Datum: %s   Auteur: %s"
 
 #, python-format
 msgid "Date: %s   Author: %s   Commit by: %s"
-msgstr ""
+msgstr "Datum: %s   Auteur: %s   Commit door: %s"
 
 msgid "Day Date Month Year"
 msgstr "Dag Datum Maand Jaar"
@@ -5882,14 +5871,14 @@ msgstr "Afsluiten"
 msgid "Default"
 msgstr "Standaard"
 
-msgid "Default (keymap.xml)"
-msgstr "Standaard (keymap.xml)"
-
 msgid "Default 'After event' *"
 msgstr "Standaard 'na de opname' *"
 
 msgid "Default 'Timer type' *"
 msgstr "Standaard 'timer soort' *"
+
+msgid "Default (keymap.xml)"
+msgstr "Standaard (keymap.xml)"
 
 msgid "Default Astra (13e-19e)"
 msgstr "Standaard Astra (19,2° Oost)"
@@ -5916,14 +5905,14 @@ msgid "Default left column directory"
 msgstr "Standaard map in de linker kolom"
 
 msgid "Default movie location"
-msgstr ""
+msgstr "Standaard filmlocatie"
 
 #, python-format
 msgid "Default movie location (%s)"
 msgstr "Standaard opnamelocatie (%s)"
 
 msgid "Default movie location after standby"
-msgstr ""
+msgstr "Standaard filmlocatie na stand-by"
 
 msgid "Default movie selection location"
 msgstr "Standaard opnamelocatie"
@@ -5935,7 +5924,7 @@ msgid "Default right column directory"
 msgstr "Standaard map in de rechter kolom"
 
 msgid "Default skin layout"
-msgstr ""
+msgstr "Standaard skin layout"
 
 msgid "Default sort order for directories in the left column."
 msgstr "Standaard sorteervolgorde voor mappen in de linker kolom."
@@ -6087,7 +6076,7 @@ msgid "Delay: %s"
 msgstr "Vertraging: %s"
 
 msgid "Delays playback so that late descrambling keys (CWs) do not cause dropouts. 'Automatic' increases the delay when needed; a fixed value sets the starting point. Applies from the next channel change."
-msgstr ""
+msgstr "Vertraagt het afspelen zodat laat binnenkomende decoderingsssleutels (CW's) geen haperingen veroorzaken. 'Automatisch' verlengt de vertraging wanneer nodig; een vaste waarde bepaalt het uitgangspunt. Geldt vanaf de volgende zenderwissel."
 
 msgid "Delete"
 msgstr "Verwijderen"
@@ -6159,7 +6148,7 @@ msgid "Delete character under cursor or select PM times"
 msgstr "Verwijder het teken onder de cursor of selecteer de PM tijdindeling"
 
 msgid "Delete collection (keep movie files)"
-msgstr ""
+msgstr "Verzameling verwijderen (filmbestanden behouden)"
 
 msgid "Delete current line"
 msgstr "Verwijder huidige regel"
@@ -6195,10 +6184,10 @@ msgid "Delete only highlighted file"
 msgstr "Alleen gemarkeerde bestanden verwijderen"
 
 msgid "Delete only movies not being recorded"
-msgstr ""
+msgstr "Alleen films verwijderen die niet op dit moment worden opgenomen"
 
 msgid "Delete permanently"
-msgstr ""
+msgstr "Permanent verwijderen"
 
 msgid "Delete play list entry"
 msgstr "Verwijder een item uit de afspeellijst"
@@ -6334,7 +6323,7 @@ msgid "Deselected packages usually occur because those packages are incompatible
 msgstr "Gedeselecteerde pakketten komen voor doordat die niet compatibel zijn met al geïnstalleerde pakketten. Hoewel dit normaal gesproken geen kwaad kan, is het mogelijk dat uw %s %s daarna problemen ondervindt."
 
 msgid "Design"
-msgstr ""
+msgstr "Vormgeving"
 
 msgid "Destination of fallback remote receiver for ATSC"
 msgstr "De Fallback tuner voor ATSC-ontvangst"
@@ -6347,9 +6336,6 @@ msgstr "De Fallback tuner voor DVB-T ontvangst"
 
 msgid "Destination of fallback remote receiver."
 msgstr "De Fallback tuner selecteren."
-
-msgid "Select the level of detail to be added to the GStreamer log files."
-msgstr "Detailniveau van het GStreamer log."
 
 msgid "Details"
 msgstr "Details"
@@ -6391,7 +6377,7 @@ msgid "Device number"
 msgstr "Apparaatnummer"
 
 msgid "Device tree"
-msgstr ""
+msgstr "Device tree"
 
 #, python-format
 msgid "Device: %s"
@@ -6505,6 +6491,12 @@ msgstr "Adapter uitschakelen"
 msgid "Disable Animations"
 msgstr "Animaties uitschakelen"
 
+msgid "Disable Broadcast EIT for This Provider"
+msgstr ""
+
+msgid "Disable Broadcast EIT for This Service"
+msgstr ""
+
 msgid "Disable Chkroot"
 msgstr "Chkroot uitschakelen"
 
@@ -6548,7 +6540,7 @@ msgid "Disable operator profiles"
 msgstr "Operator-profielen deactiveren"
 
 msgid "Disable previews, start them manually, or start after resting on a movie. Automatic previews access movie storage and do not interrupt timeshift or an already playing movie."
-msgstr ""
+msgstr "Previews uitschakelen, handmatig starten of pas starten nadat de cursor op een film blijft staan. Automatische previews benaderen de filmmap en onderbreken noch timeshift, noch een al spelende film."
 
 msgid "Disable saved Wi-Fi network"
 msgstr "Opgeslagen wifi netwerk uitschakelen"
@@ -6557,7 +6549,7 @@ msgid "Disable the HDD Process on VFD."
 msgstr "Weergave van het HDD symbool op het display instellen."
 
 msgid "Disable the MultiBoot option"
-msgstr "De MultBoot-optie uitschakelen"
+msgstr "De MultiBoot-optie uitschakelen"
 
 msgid "Disable timer"
 msgstr "Timer uitschakelen"
@@ -6661,7 +6653,7 @@ msgid "Display type"
 msgstr "Display type"
 
 msgid "Displayed movie title"
-msgstr ""
+msgstr "Weergegeven filmtitel"
 
 msgid "Distance"
 msgstr "Afstand"
@@ -7049,7 +7041,7 @@ msgid "Duplicate the current line"
 msgstr "De huidige regel dupliceren"
 
 msgid "Duration"
-msgstr ""
+msgstr "Duur"
 
 msgid "During this time, the transmitter and recording destination are checked. If the destination (e.g., NAS) isn't ready in time, this time can be increased."
 msgstr "Gedurende deze tijd, worden de bron en de opname bestemming gecontroleerd. Als de opname bestemming (bijv. NAS) niet op tijd klaar is voor de opnemen, kan deze tijd worden verhoogd."
@@ -7246,19 +7238,19 @@ msgid "Edit current line"
 msgstr "Wijzig huidige regel"
 
 msgid "Edit movie"
-msgstr ""
+msgstr "Film bewerken"
 
 msgid "Edit play queue"
-msgstr ""
+msgstr "Afspeellijst bewerken"
 
 #, python-format
 msgid "Edit play queue (%d movie)"
 msgid_plural "Edit play queue (%d movies)"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "Afspeellijst bewerken (%d film)"
+msgstr[1] "Afspeellijst bewerken (%d films)"
 
 msgid "Edit recording information"
-msgstr ""
+msgstr "Opname-informatie bewerken"
 
 msgid "Edit settings"
 msgstr "Instellingen wijzigen"
@@ -7306,7 +7298,7 @@ msgid "Edit the username."
 msgstr "De gebruikersnaam wijzigen."
 
 msgid "Edit title and description"
-msgstr ""
+msgstr "Titel en omschrijving bewerken"
 
 msgid "Education"
 msgstr "Educatie"
@@ -7327,7 +7319,7 @@ msgid "Egypt"
 msgstr "Egypte"
 
 msgid "El Salvador"
-msgstr "El Savador"
+msgstr "El Salvador"
 
 msgid "Elapsed"
 msgstr "Verstreken"
@@ -7371,6 +7363,12 @@ msgstr "BT audio inschakelen"
 
 msgid "Enable Bouquet Edit"
 msgstr "Favorietenlijst bewerken activeren"
+
+msgid "Enable Broadcast EIT for This Provider"
+msgstr ""
+
+msgid "Enable Broadcast EIT for This Service"
+msgstr ""
 
 msgid "Enable Chkroot MultiBoot"
 msgstr "Chkroot MultiBoot inschakelen"
@@ -7454,10 +7452,10 @@ msgid "Enable adapter"
 msgstr "Adapter inschakelen"
 
 msgid "Enable an installed movie database in Movie Selection settings to open the library."
-msgstr ""
+msgstr "Schakel in de instellingen voor de filmselectie een geïnstalleerde filmdatabase in om de bibliotheek te openen."
 
 msgid "Enable an installed movie library provider for metadata, artwork and the Advance Movie List. Local folders remain available if the provider is unavailable."
-msgstr ""
+msgstr "Schakel een geïnstalleerde provider van de filmbibliotheek in voor metadata, covers en de Advance Movie List. Lokale mappen blijven beschikbaar als de provider niet beschikbaar is."
 
 msgid "Enable and set the duration of the second InfoBar (press 'OK' twice) that may include additional information."
 msgstr "Activeer en stel de tijd in waarna de tweede informatiebalk verdwijnt (druk OK 2x). Geeft meer info over de huidige zender. Deze functie is niet in alle skins beschikbaar."
@@ -7473,7 +7471,7 @@ msgid "Enable auto fast scan for '%s'"
 msgstr "Activeer snelle auto scan voor %s"
 
 msgid "Enable auto record"
-msgstr "Aktiveer automatische opname"
+msgstr "Activeer automatische opname"
 
 msgid "Enable automatic shares"
 msgstr "Auto-Share activeren"
@@ -7482,7 +7480,7 @@ msgid "Enable autorefresh templates."
 msgstr "AutoRefresh sjablonen activeren."
 
 msgid "Enable blinking of the power LED during recordings."
-msgstr ""
+msgstr "Knipperen van de Power LED tijdens opnames inschakelen."
 
 msgid "Enable blinking rec symbol on the LCD Display in Standby."
 msgstr "Toon tijdens stand-by een knipperend REC-symbool op het display (dit is niet alle ontvangers mogelijk) ."
@@ -7518,7 +7516,7 @@ msgid "Enable digital downmix"
 msgstr "Dolby Digital Downmix activeren"
 
 msgid "Enable dmxcsa"
-msgstr ""
+msgstr "dmxcsa activeren"
 
 msgid "Enable extended cut file support"
 msgstr "Uitgebreide cut-file ondersteuning activeren"
@@ -7573,66 +7571,6 @@ msgstr "Teletekst caching inschakelen"
 
 msgid "Enable the advanced HDMI-CEC setting options."
 msgstr "Activeer de geavanceerde instellingen voor HDMI-CEC."
-
-msgid "When enabled, MultiBoot information detected during system boot will be added to the debug log file."
-msgstr "Schakel deze optie in om MultiBoot-informatie die tijdens het opstarten van het systeem wordt gedetecteerd, toe te voegen aan het debug-logbestand."
-
-msgid "When enabled, action map data will be added to the debug log file."
-msgstr "Activeer deze optie om gebruik van de afstandsbediening mee te nemen in het debug log bestand."
-
-msgid "When enabled, bouquet database information will be added to the debug log file."
-msgstr "Deze optie inschakelen om de Favorieten database informatie aan het debug log-bestand toe te voegen."
-
-msgid "When enabled, detailed DAB+ receiver, packet, MOT and SPI information will be added to the debug log file."
-msgstr "Deze optie activeren om gedetailleerde DAB+ ontvanger, pakketten, MOT en SPI informatie aan het debug log-bestand toe te voegen."
-
-msgid "When enabled, extra DVB details will be added to the debug log file."
-msgstr "Activeren, om extra DVB-details aan het debug-log bestand toe te voegen."
-
-msgid "When enabled, extra DVB scan data will be added to the debug log file."
-msgstr "Activeer deze optie om extra DVB scan gegevens toe te voegen aan het debug log-bestand."
-
-msgid "When enabled, extra DVB time sync data will be added to the debug log file."
-msgstr "Activeren, om extra DVB-timesync-data aan het debug-log bestand toe te voegen."
-
-msgid "When enabled, extra EPG data will be added to the debug log file."
-msgstr "Activeer deze optie om extra EPG gegevens toe te voegen aan het debug log-bestand."
-
-msgid "When enabled, extra teletext details will be added to the debug log file."
-msgstr "Deze optie activeren om extra Teletekst details aan het Debug-logbestand toe te voegen."
-
-msgid "When enabled, international language and country information detected during system boot will be added to the debug log file."
-msgstr "Schakel deze optie in om informatie over de internationale taal- en landinformatie die tijdens het opstarten van het systeem wordt herkend, toe te voegen aan het Debug-log bestand."
-
-msgid "When enabled, available keyboard key map file details will be added to the debug log file."
-msgstr "Activeer deze optie om gebruik van het toetsenbord mee te nemen in het debug log bestand."
-
-msgid "When enabled, network information will be added to the debug log file."
-msgstr "De optie activeren om netwerk informatie aan het debug log-bestand toe te voegen."
-
-msgid "When enabled, opkg package manager output data will be added to the debug log file."
-msgstr "Activeer deze optie om 'opkg' gegevens toe te voegen aan het debug log-bestand."
-
-msgid "When enabled, remote control definition and mapping data will be added to the debug log file."
-msgstr "Activeer deze optie om gegevens van de afstandsbediening mee te nemen in het debug log bestand."
-
-msgid "When enabled, screen names and resolution data will be added to the debug log file."
-msgstr "Activeer deze optie om schermnamen en resolutiegegevens mee te nemen in het debug log bestand."
-
-msgid "When enabled, seek/time shift debugging data will be added to the debug log file."
-msgstr "Deze optie activeren om Zoek/Timeshift gegevens toe te voegen aan het debug log-bestand."
-
-msgid "When enabled, storage device information detected during system boot and hot plug events will be added to the debug log file."
-msgstr "Activeren, om tijdens het booten of via Hot-Plug gevonden informatie van opslagmedia in het Debug-Log bestand toe te voegen."
-
-msgid "When enabled, text encoding information will be added to the debug log file."
-msgstr "Deze optie activeren om tekstcodering informatie aan het debug log-bestand toe te voegen."
-
-msgid "When enabled, timer debugging data will be added to the debug log file."
-msgstr "Activeer deze optie om Timer debug gegevens mee te nemen in het debug log bestand."
-
-msgid "When enabled, SEC/DiSEqC debug data will be added to the debug log file."
-msgstr "Deze optie activeren om uitgebreide SEC/DiSEqC debug data aan het debug log-bestand toe te voegen."
 
 msgid "Enable this option to show all the available Information screens in the Information menu item list."
 msgstr "Activeren, om alle beschikbare informatie-schermen in het informatie-menu te tonen."
@@ -7772,7 +7710,7 @@ msgid "Enter DNS (Dynamic Name Server) %d's IP address."
 msgstr "%de DNS (Dynamic Name Server) IP-adres invoeren."
 
 msgid "Enter IP address"
-msgstr "Voer een IPadres in"
+msgstr "Voer een IP-adres in"
 
 msgid "Enter PIN"
 msgstr "Voer pincode in"
@@ -7790,7 +7728,7 @@ msgid "Enter a directory or process a file (play/view/edit/install/extract/run)"
 msgstr "Een bestand afspelen/wijzigen/ installeren/uitpakken/uitvoeren of een map openen"
 
 msgid "Enter a movie title."
-msgstr ""
+msgstr "Een filmtitel invoeren."
 
 msgid "Enter a name for this timer."
 msgstr ""
@@ -8400,7 +8338,7 @@ msgid "Ewe"
 msgstr "Ewe"
 
 msgid "Exceeds Blu-ray disc medium!"
-msgstr "Overschrijdt Bludisk medium!"
+msgstr "Overschrijdt Bludisc medium!"
 
 msgid "Exceeds dual layer medium!"
 msgstr "Overschrijdt een dual layer schijf!"
@@ -8427,7 +8365,7 @@ msgid "Exit Movie Selection"
 msgstr "Opnamelijst afsluiten"
 
 msgid "Exit Movie Selection / Clear movie selection"
-msgstr ""
+msgstr "Filmselectie verlaten / filmselectie wissen"
 
 msgid "Exit Quad Channel Selection"
 msgstr "Verlaat Quad zender selectie"
@@ -8713,7 +8651,7 @@ msgstr "Ventilator %d"
 
 #, python-format
 msgid "Fan: %s"
-msgstr ""
+msgstr "Ventilator: %s"
 
 msgid "Fantasy"
 msgstr "Fantasy"
@@ -8915,13 +8853,13 @@ msgid "File compression"
 msgstr "Bestandscompressie"
 
 msgid "File information"
-msgstr ""
+msgstr "Bestandsinformatie"
 
 msgid "File name"
-msgstr ""
+msgstr "Bestandsnaam"
 
 msgid "File operations require a regular movie file."
-msgstr ""
+msgstr "Voor bestandsbewerkingen is een gewoon filmbestand vereist."
 
 msgid "File sorting mode"
 msgstr "Bestanden sorteermodus"
@@ -8942,10 +8880,10 @@ msgid "Files And Directories"
 msgstr "Bestanden en mappen"
 
 msgid "Files and folders"
-msgstr ""
+msgstr "Bestanden en mappen"
 
 msgid "Files or database"
-msgstr ""
+msgstr "Bestanden of database"
 
 msgid "Files/folders to exclude from backup"
 msgstr "Uitgesloten back-up bestanden"
@@ -8960,7 +8898,7 @@ msgid "Film/Cinema"
 msgstr "film/bioscoop"
 
 msgid "Filter"
-msgstr ""
+msgstr "Filter"
 
 msgid "Filter extensions"
 msgstr "Extensies filteren"
@@ -8990,10 +8928,10 @@ msgid "Find connected events"
 msgstr "Zoekt verbonden events"
 
 msgid "Find old watched movies"
-msgstr ""
+msgstr "Al bekeken films zoeken"
 
 msgid "Find orphaned movie companion files"
-msgstr ""
+msgstr "Vervallen bijbehorende filmbestanden zoeken"
 
 #, python-format
 msgid "Find out more at %s"
@@ -9027,7 +8965,7 @@ msgid "Finnish"
 msgstr "Fins"
 
 msgid "First chapter marker"
-msgstr ""
+msgstr "Eerste hoofdstukmarkering"
 
 msgid "First playable time shift file!"
 msgstr "Eerst speelbare Timeshift bestand!"
@@ -9128,26 +9066,32 @@ msgstr "Eindpositie op de afstandsbediening"
 msgid "Flush Cache and Rescan"
 msgstr "Cache leeg maken en opnieuw scannen"
 
-msgid "Folder movie counts and sizes updated."
+msgid "Folder locked"
 msgstr ""
+
+msgid "Folder movie counts and sizes updated."
+msgstr "Aantal en grootte van de films in de mappen zijn bijgewerkt."
 
 msgid "Folder movie information"
-msgstr ""
+msgstr "Filminformatie voor mappen"
 
 msgid "Folder sorting"
+msgstr "Mapsortering"
+
+msgid "Folder unlocked"
 msgstr ""
 
 msgid "Folders"
-msgstr ""
+msgstr "Mappen"
 
 msgid "Folders and bookmarks"
 msgstr "Mappen en bladwijzers"
 
 msgid "Folders and collections"
-msgstr ""
+msgstr "Mappen en collecties"
 
 msgid "Folders first"
-msgstr ""
+msgstr "Mappen eerst"
 
 msgid "Folk Music"
 msgstr "Volksmuziek"
@@ -9159,13 +9103,13 @@ msgid "Folk/Traditional music"
 msgstr "volks/traditionele muziek"
 
 msgid "Follow changes to the EPG start and end times, keeping the recording margins. Missing EPG data or timer conflicts leave the times unchanged."
-msgstr ""
+msgstr "Volg wijzigingen in begin- en eindtijden van de EPG met behoud van de opnamemarges. Bij ontbrekende EPG-gegevens of timerconflicten blijven de tijden ongewijzigd."
 
 msgid "Follow linked folders in snapshots"
-msgstr ""
+msgstr "Gekoppelde mappen volgen in snapshots"
 
 msgid "Follow symbolic links during the read-only movie snapshot task. Loops and duplicate directory targets are skipped. Cleanup tasks never follow symbolic links."
-msgstr ""
+msgstr "Bij het maken van read-only film-snapshots de symbolische links volgen. Lussen en dubbele doelmappen worden overgeslagen. Opruimtaken volgen nooit symbolische links."
 
 msgid "Font size"
 msgstr "Letter grootte"
@@ -9219,7 +9163,7 @@ msgid "Force progressive for streams and files"
 msgstr "Progressief voor streams en bestanden afdwingen"
 
 msgid "Forced"
-msgstr ""
+msgstr "Geforceerd"
 
 msgid "Foreign Language"
 msgstr "Vreemde taal"
@@ -9319,7 +9263,7 @@ msgid "From :"
 msgstr "Van:"
 
 msgid "From the context menu"
-msgstr ""
+msgstr "Via het contextmenu"
 
 msgid "Front"
 msgstr "Front"
@@ -9650,13 +9594,13 @@ msgid "Group"
 msgstr "Groep"
 
 msgid "Group recordings into virtual folders"
-msgstr ""
+msgstr "Opnamen groeperen in virtuele mappen"
 
 msgid "Grow drop"
 msgstr "Groei boven>beneden"
 
 msgid "Grow from left"
-msgstr "Groei links>recht"
+msgstr "Groei links>rechts"
 
 msgid "Guadeloupe"
 msgstr "Guadeloupe"
@@ -9713,7 +9657,7 @@ msgid "HDMI Recording Settings"
 msgstr "HDMI Opname"
 
 msgid "HDMI audio output"
-msgstr ""
+msgstr "HDMI audio output"
 
 msgid "HDMI color depth"
 msgstr "HDMI kleurdiepte"
@@ -9731,7 +9675,7 @@ msgid "HDMI-CEC Setup Actions"
 msgstr "HDMI-CEC instellingen"
 
 msgid "HDMI-CEC address"
-msgstr "HDMI-CEC addres"
+msgstr "HDMI-CEC adres"
 
 msgid "HDMI-IN Actions"
 msgstr "HDMI-IN Acties"
@@ -9821,7 +9765,7 @@ msgid "Heard Island and McDonald Islands"
 msgstr "Heard- en MacDonald Eilanden"
 
 msgid "Hearing impaired"
-msgstr ""
+msgstr "Slechthorenden"
 
 msgid "Hebrew"
 msgstr "Hebreeuws"
@@ -9883,9 +9827,6 @@ msgstr "Herero"
 msgid "Hexadecimal"
 msgstr "Hexadecimaal"
 
-msgid "HiSilicon"
-msgstr "HiSilicon"
-
 msgid "HiSilicon specific information"
 msgstr "HiSilicon specifieke informatie"
 
@@ -9893,7 +9834,7 @@ msgid "HiSilicon specific information not found."
 msgstr "HiSilicon specifieke informatie niet gevonden."
 
 msgid "Hidden folders"
-msgstr ""
+msgstr "Verborgen mappen"
 
 msgid "Hidden network"
 msgstr "Verborgen netwerk"
@@ -9950,7 +9891,7 @@ msgid "Hide the OSD after a period without key presses. Screens and background j
 msgstr "OSD verbergen wanneer er langere tijd geen knop wordt ingedrukt. Beeldschermen en achtergrondprocessen blijven actief. Nadat de eerste keer een knop wordt gedrukt wordt het OSD weer getoond; net geopende dialoogmeldingen maken het ook weer zichtbaar. '0' ingedrukt houden om te pauzeren tot de volgende GUI herstart, of '0'opnieuw ingedrukt houden om verder te gaan."
 
 msgid "Hide this folder"
-msgstr ""
+msgstr "Deze map verbergen"
 
 msgid "Hide zap errors"
 msgstr "Verberg zap fouten"
@@ -10193,7 +10134,7 @@ msgid "IPv6 only"
 msgstr "Alleen IPv6"
 
 msgid "ISO file is too large for this file system!"
-msgstr "ISO betand is te groot voor dit bestandsysteem!"
+msgstr "ISO bestand is te groot voor dit bestandssysteem!"
 
 msgid "ISO path"
 msgstr "ISO pad"
@@ -10205,7 +10146,7 @@ msgid "ISP"
 msgstr "ISP"
 
 msgid "Ice hockey"
-msgstr "Ijshockey"
+msgstr "IJshockey"
 
 msgid "IceTV"
 msgstr "IceTV"
@@ -10238,7 +10179,7 @@ msgid "IceTV enabled"
 msgstr "IceTV ingeschakeld"
 
 msgid "IceTV setup wizard"
-msgstr "IceTV setup wizzard"
+msgstr "IceTV setup wizard"
 
 msgid "IceTV update completed OK"
 msgstr "IceTV update is gelukt"
@@ -10261,7 +10202,7 @@ msgid "IceTV version %s\n"
 msgstr "IceTV versie %s\n"
 
 msgid "Iceland"
-msgstr "Ijsland"
+msgstr "IJsland"
 
 msgid "Icelandic"
 msgstr "Ijslands"
@@ -10274,12 +10215,6 @@ msgstr "Inactieve tijd: "
 
 msgid "Ido"
 msgstr "Ido"
-
-msgid "Select the number of crashes for which a recovery will be attempted before a GUI restart is forced. If 'Never' is selected a GUI restart will be forced after 100 crashes."
-msgstr "Bij 'nooit' zal een geforceerde herstart toch plaatsvinden na 100 crashes."
-
-msgid "Select the number of Python crashes that will show the crash screen and write a crash log. Later crashes are hidden until the restart limit has been reached. If 'Never' is selected the first crash will still be logged."
-msgstr "Bij 'nooit' zal toch een crash log worden opgeslagen bij de eerste crash."
 
 msgid "If EPG available"
 msgstr "Wanneer een EPG beschikbaar is"
@@ -10307,9 +10242,6 @@ msgstr "Bij 'Ja' wordt een tijdsvenster gebruikt om het uit deep stand-by ontwak
 
 msgid "If enabled, the new GStreamer playback engine will be used."
 msgstr "Indien ingeschakeld, wordt de nieuwe GStreamer playback engine gebruikt."
-
-msgid "When the sum of the log file sizes exceeds the selected quota the oldest log files will be deleted until the quota limit is restored."
-msgstr "Maximale ruimte die de logs in beslag mogen nemen. Als dat overschreden wordt, worden de oudste het eerste verwijderd."
 
 msgid "If the Deep Standby workaround is enabled wait until the system time is synchronized. Depending on the requirement the device wake up will continuing after a maximum of 2 minutes."
 msgstr "Wanneer de deep standby workaround is geactiveerd, a.u.b. wachten tot de systeemtijd is gesynchroniseerd. Afhankelijk van het gebruik zal de ontvanger binnen maximaal 2 minuten opstarten."
@@ -10373,7 +10305,7 @@ msgid "Ignore services on satellites that are not configured in the tuner settin
 msgstr "Zenders negeren op satellieten die niet in de tunerinstellingen geconfigureerd zijn."
 
 msgid "Ignore the resume position when the configured watched percentage has been reached."
-msgstr ""
+msgstr "De hervat positie negeren wanneer het ingestelde kijkpercentage is bereikt."
 
 msgid "Ignore unexpectedly wake up and stay in Standby"
 msgstr "Negeer onvoorzien ontwaken en blijf in stand-by"
@@ -10453,7 +10385,7 @@ msgid "In progress"
 msgstr "Bezig"
 
 msgid "In progress from (%)"
-msgstr ""
+msgstr "Bezig vanaf (%)"
 
 msgid "In use by DAB+"
 msgstr "In gebruik door DAB+"
@@ -10570,7 +10502,7 @@ msgid "India"
 msgstr "India"
 
 msgid "Indonesia"
-msgstr "Indonesie"
+msgstr "Indonesië"
 
 msgid "Indonesian"
 msgstr "Indonesisch"
@@ -10624,7 +10556,7 @@ msgid "Information"
 msgstr "Informatie"
 
 msgid "Information list"
-msgstr ""
+msgstr "Informatielijst"
 
 msgid "Informational/Educational/School programs"
 msgstr "Informatie/ Educatief/School TV"
@@ -10799,10 +10731,10 @@ msgid "Internal flash"
 msgstr "Intern geheugen"
 
 msgid "Internal flash allows up to 8,000 files and 10 MiB per picon package. Select a disk or SD card in Plugin Browser settings for larger packages."
-msgstr ""
+msgstr "Het interne flashgeheugen biedt ruimte voor maximaal 8.000 bestanden en 10 MB per piconpakket. Kies in de instellingen van de pluginbrowser een opslagmedium of SD-kaart voor grotere pakketten."
 
 msgid "Internal flash only allows small picon packages."
-msgstr ""
+msgstr "Intern flashgeheugen staat alleen kleine picon-pakketten toe."
 
 #, python-format
 msgid "Internal flash:  %s %s "
@@ -10830,14 +10762,17 @@ msgstr "Ongeldig"
 msgid "Invalid Help Page"
 msgstr "Ongeldige Help pagina"
 
-msgid "Invalid filename."
+msgid "Invalid JSON response from WebIF. Status information may be out of date."
 msgstr ""
+
+msgid "Invalid filename."
+msgstr "Ongeldige bestandsnaam."
 
 msgid "Invalid location!"
 msgstr "Ongeldige locatie!"
 
 msgid "Invalid original movie location."
-msgstr ""
+msgstr "Ongeldige opslaglocatie voor films."
 
 msgid "Invalid swap file size."
 msgstr "Ongeldige swapbestandsgrootte."
@@ -11020,16 +10955,16 @@ msgid "Kazakhstan"
 msgstr "Kazachstan"
 
 msgid "Keep previous playback position as chapter marker"
-msgstr ""
+msgstr "Vorige afspeelpositie als hoofdstukmarkering behouden"
 
 msgid "Keep service"
 msgstr "Huidige zender"
 
 msgid "Keep the newest recordings up to this limit before applying the selected display order."
-msgstr ""
+msgstr "Nieuwste opnamen tot deze limiet behouden voordat de gekozen weergavevolgorde wordt toegepast."
 
 msgid "Keep the play queue across GUI restarts. The queue is stored in the receiver configuration without accessing movie storage."
-msgstr ""
+msgstr "De afspeellijst blijft behouden na een herstart van de gebruikersinterface. De lijst wordt opgeslagen in de configuratie van de ontvanger zonder de filmopslag te benaderen."
 
 msgid "Keep warning"
 msgid_plural "Keep warnings"
@@ -11271,19 +11206,19 @@ msgid "Large"
 msgstr "Groot"
 
 msgid "Large tiles"
-msgstr ""
+msgstr "Grote tegels"
 
 msgid "Last 24 hours"
-msgstr ""
+msgstr "Laatste 24 uur"
 
 msgid "Last 30 days"
-msgstr ""
+msgstr "Laatste 30 dagen"
 
 msgid "Last 7 days"
-msgstr ""
+msgstr "Laatste 7 dagen"
 
 msgid "Last 90 days"
-msgstr ""
+msgstr "Laatste 90 dagen"
 
 msgid "Last config"
 msgstr "Laatste configuratie"
@@ -11292,10 +11227,10 @@ msgid "Last flash"
 msgstr "Laatste flash"
 
 msgid "Last folder"
-msgstr ""
+msgstr "Laatste map"
 
 msgid "Last playback position"
-msgstr ""
+msgstr "Laatste afspeelpositie"
 
 msgid "Last speed"
 msgstr "Laatste snelheid"
@@ -11317,22 +11252,22 @@ msgid "Later"
 msgstr "Later"
 
 msgid "Latest recordings"
-msgstr ""
+msgstr "Nieuwste opnamen"
 
 msgid "Latest recordings collection"
-msgstr ""
+msgstr "Collectie van nieuwste opnamen"
 
 msgid "Latest recordings folders"
-msgstr ""
+msgstr "Mappen met de nieuwste opnamen"
 
 msgid "Latest recordings maximum"
-msgstr ""
+msgstr "Maximum nieuwste opnamen"
 
 msgid "Latest recordings period"
-msgstr ""
+msgstr "Periode nieuwste opnamen"
 
 msgid "Latest recordings sorting"
-msgstr ""
+msgstr "Sortering nieuwste opnamen"
 
 msgid "Latin"
 msgstr "Latijn"
@@ -11350,10 +11285,10 @@ msgid "Layout And Fonts"
 msgstr "Layout en lettertypes"
 
 msgid "Learn the USB tuner's frequency offset from a stable DAB+ signal and apply it the next time the tuner starts. Disable this to use a manual offset."
-msgstr ""
+msgstr "Frequentie offset van de USB-tuner bepalen op basis van een stabiel DAB+-signaal en toepassen bij de volgende start van de tuner. Schakel deze optie uit voor een handmatige offset."
 
 msgid "Learned frequency correction"
-msgstr ""
+msgstr "Bepaalde frequentiecorrectie"
 
 msgid "Leave"
 msgstr "Verbreken"
@@ -11429,7 +11364,7 @@ msgid "Letterbox"
 msgstr "Letterbox"
 
 msgid "Liberia"
-msgstr "Liberië"
+msgstr "Liberia"
 
 msgid "Library Packages"
 msgstr "Library pakketten"
@@ -11466,9 +11401,6 @@ msgstr "De DAB+ USB scan beperken tot de frequentie blocks voor deze regio, die 
 
 msgid "Limit character set for recording filenames"
 msgstr "Beperk de tekenset voor de namen van de opnames"
-
-msgid "Log file size limit"
-msgstr "Begrens debug logs op"
 
 msgid "Limit east"
 msgstr "Limiet oost"
@@ -11542,10 +11474,10 @@ msgid "List of storage devices"
 msgstr "Overzicht van opslagmedia"
 
 msgid "List or grid style for this list"
-msgstr ""
+msgstr "Lijst- of rasterstijl voor deze lijst"
 
 msgid "List style"
-msgstr ""
+msgstr "Lijststijl"
 
 msgid "Lists reloaded!"
 msgstr "Lijsten opnieuw ingeladen!"
@@ -11574,14 +11506,17 @@ msgstr "Bestand openen"
 msgid "Load EPG Cache"
 msgstr "EPG-Cache laden"
 
-msgid "Load M3U playlist"
-msgstr ""
-
 msgid "Load play list"
 msgstr "Afspeellijst laden"
 
+msgid "Load playlist"
+msgstr ""
+
 msgid "Load tags from the timer and recordings"
 msgstr "Laad markeringen van Timers en opnames"
+
+msgid "Load the selected playlist or open the selected directory"
+msgstr ""
 
 msgid "Load unlinked user bouquets"
 msgstr "Niet gelinkte favorietenlijsten gebruiken"
@@ -11594,7 +11529,7 @@ msgid "Loading information, please wait..."
 msgstr "Informatie laden, een moment geduld..."
 
 msgid "Loading movie library..."
-msgstr ""
+msgstr "Filmbibliotheek wordt geladen..."
 
 msgid "Loading skin..."
 msgstr "Skin wordt geladen..."
@@ -11671,6 +11606,13 @@ msgstr "Locatie informatie"
 msgid "Location: %s"
 msgstr "Locatie: %s"
 
+msgid "Lock or unlock this folder"
+msgstr ""
+
+#, python-format
+msgid "Lock the folder '%s' and its subfolders? Movies in it can no longer be deleted, moved, renamed or edited."
+msgstr ""
+
 msgid "Lock:"
 msgstr "Lock:"
 
@@ -11687,16 +11629,28 @@ msgstr "Log %d/%d"
 msgid "Log Manager"
 msgstr "Log beheer"
 
-msgid "Log Retention And Access"
-msgstr "Opslag logbestanden en Toegang"
-
 #, python-format
 msgid "Log file '%s' deleted."
 msgstr "Log-bestand '%s' verwijderd."
 
+msgid "Log file location"
+msgstr "Log locatie"
+
+msgid "Log file quota"
+msgstr "Maximale grootte"
+
+msgid "Log file retention"
+msgstr "Maximum aantal dagen:"
+
+msgid "Log file size limit"
+msgstr "Begrens debug logs op"
+
 #, python-format
 msgid "Log file: '%s'  (%s)"
 msgstr "Log-bestand: '%s'  (%s)"
+
+msgid "Log files older than the retention period will be deleted."
+msgstr "Logs ouder dan het ingestelde aantal dagen worden verwijderd."
 
 msgid "Log python stack trace on spinner"
 msgstr "Log python stack trace bij spinner"
@@ -11721,12 +11675,6 @@ msgstr "Logo"
 
 msgid "Logs Settings"
 msgstr "Log instellingen"
-
-msgid "Log file location"
-msgstr "Log locatie"
-
-msgid "Log files older than the retention period will be deleted."
-msgstr "Logs ouder dan het ingestelde aantal dagen worden verwijderd."
 
 msgid "Long <</>>"
 msgstr "Lang << / >>"
@@ -11781,10 +11729,10 @@ msgid "Luxembourg"
 msgstr "Luxemburg"
 
 msgid "Luxembourgish"
-msgstr "Luxumburgs"
+msgstr "Luxemburgs"
 
 msgid "Luxembourgish / Letzeburgesch"
-msgstr "Luxumburgs"
+msgstr "Luxemburgs"
 
 msgid "M2k Packages"
 msgstr "M2K"
@@ -11856,11 +11804,11 @@ msgstr "Uw multi-boot device handhaven."
 #, python-format
 msgid "Maintenance scan finished: %d candidate. Review it from Movie maintenance in the context menu."
 msgid_plural "Maintenance scan finished: %d candidates. Review them from Movie maintenance in the context menu."
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "Onderhoudsscan voltooid: %d kandidaat. Bekijk deze via Filmonderhoud in het contextmenu."
+msgstr[1] "Onderhoudsscan voltooid: %d kandidaten. Bekijk deze via Filmonderhoud in het contextmenu."
 
 msgid "Maintenance scan finished: no candidates found."
-msgstr ""
+msgstr "Onderhoudsscan gereed: geen kandidaten gevonden."
 
 msgid "Make"
 msgstr "Maak"
@@ -11893,7 +11841,7 @@ msgid "Malaysia"
 msgstr "Maleisië"
 
 msgid "Maldives"
-msgstr "Maladiven"
+msgstr "Malediven"
 
 msgid "Mali"
 msgstr "Mali"
@@ -11994,25 +11942,25 @@ msgid "Margin before zap"
 msgstr "Marge voor zappen"
 
 msgid "Mark / unmark movie"
-msgstr ""
+msgstr "Opname markeren / demarkeren"
 
 msgid "Mark As Dedicated 3D Service"
 msgstr "Als 3D zender markeren"
 
 msgid "Mark as unwatched and reset position"
-msgstr ""
+msgstr "Als onbekeken markeren en positie resetten"
 
 msgid "Mark as watched"
-msgstr ""
+msgstr "Als bekeken markeren"
 
 msgid "Mark movie"
-msgstr ""
+msgstr "Film markeren"
 
 msgid "Mark new recordings"
-msgstr ""
+msgstr "Nieuwe opnamen markeren"
 
 msgid "Mark unwatched recordings from the last 24 hours or since the previous visit. Returning from playback keeps the same visit."
-msgstr ""
+msgstr "Onbekeken opnamen van de laatste 24 uur of sinds het vorige bezoek markeren. Na het afspelen blijft de markering ongewijzigd."
 
 msgid "Marker Actions"
 msgstr "Marker Acties"
@@ -12057,20 +12005,14 @@ msgid "Maxdown: "
 msgstr "Maxdown: "
 
 msgid "Maximum CPU frequency"
-msgstr ""
+msgstr "Maximale CPU-Frequentie"
 
 #, python-format
 msgid "Maximum minutes to jump %d!"
 msgstr "Maximum minuten tot sprong %d!"
 
-msgid "Log file retention"
-msgstr "Maximum aantal dagen:"
-
 msgid "Maximum number of days in EPG"
 msgstr "Maximum aantal dagen in EPG"
-
-msgid "Log file quota"
-msgstr "Maximale grootte"
 
 msgid "Mayotte"
 msgstr "Mayotte"
@@ -12094,7 +12036,7 @@ msgid "Media Stream"
 msgstr "Media Stream"
 
 msgid "Media information is currently unavailable."
-msgstr ""
+msgstr "Media-informatie is op dit moment niet beschikbaar."
 
 msgid "Media playback Remaining/Elapsed as"
 msgstr "Toon Mediaspeler resterend/verstreken tijd als"
@@ -12233,26 +12175,26 @@ msgid "MiniTV with OSD"
 msgstr "MiniTV met OSD"
 
 msgid "Minimum CPU frequency"
-msgstr ""
+msgstr "Minimale CPU-Frequentie"
 
 #, python-format
 msgid "Minimum age %d years"
 msgstr "Minimum leeftijd %d jaar"
 
 msgid "Minimum age for watched movie maintenance (days)"
-msgstr ""
+msgstr "Minimumleeftijd in dagen voor onderhoud van bekeken films"
 
 msgid "Minimum difference between idle and moving current."
 msgstr "Minimaal verschil tussen inactief en bewegende stroom."
 
 msgid "Minimum playback percentage for the in-progress status. A movie without a playback position remains unwatched."
-msgstr ""
+msgstr "Minimaal kijkpercentage voor de status 'bezig'. Een opname zonder afspeelpositie geldt als nog niet bekeken."
 
 msgid "Minimum playback percentage for the watched status, watched-movie restart and manual maintenance."
-msgstr ""
+msgstr "Minimaal kijkpercentage voor de status 'bekeken', het opnieuw starten van een al bekeken film en handmatig onderhoud."
 
 msgid "Minimum recordings per virtual folder"
-msgstr ""
+msgstr "Minimum aantal opnamen per virtuele map"
 
 msgid "Minimum send interval"
 msgstr "Minimum verzend interval"
@@ -12428,18 +12370,18 @@ msgstr "Verplaats"
 #, python-format
 msgid "Move %d selected movie and its companion files to the trashcan?"
 msgid_plural "Move %d selected movies and their companion files to the trashcan?"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "%d geselecteerde film en bijbehorende bestanden naar de prullenbak verplaatsen?"
+msgstr[1] "%d geselecteerde films en bijbehorende bestanden naar de prullenbak verplaatsen?"
 
 #, python-format
 msgid "Move %d selected watched movie and its companion files to the trashcan?"
 msgid_plural "Move %d selected watched movies and their companion files to the trashcan?"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "%d geselecteerde, al bekeken film en bijbehorende bestanden naar de prullenbak verplaatsen?"
+msgstr[1] "%d geselecteerde, al bekeken films en bijbehorende bestanden naar de prullenbak verplaatsen?"
 
 #, python-format
 msgid "Move '%s' and its companion files to the trashcan?"
-msgstr ""
+msgstr "'%s' en bijbehorende bestanden naar de prullenbak verplaatsen?"
 
 msgid "Move Down"
 msgstr "Omlaag"
@@ -12462,6 +12404,9 @@ msgstr "Verplaats PIP"
 msgid "Move PiP to main picture"
 msgstr "PiP verder kijken in normaal beeldformaat"
 
+msgid "Move To Bouquet"
+msgstr "Naar favorietenlijst wisselen"
+
 msgid "Move Up"
 msgstr "Omhoog"
 
@@ -12475,7 +12420,7 @@ msgid "Move directory/file to target directory"
 msgstr "Kopieer map/bestand naar doelmap"
 
 msgid "Move down"
-msgstr ""
+msgstr "Naar beneden"
 
 msgid "Move down a line"
 msgstr "Een regel naar beneden"
@@ -12535,7 +12480,7 @@ msgid "Move job queued."
 msgstr "Verplaatsen staat in de wachtrij."
 
 msgid "Move left / Move up a screen"
-msgstr ""
+msgstr "Naar links / één pagina omhoog"
 
 msgid "Move left a item"
 msgstr "Verplaats item naar links"
@@ -12544,7 +12489,7 @@ msgid "Move only highlighted file"
 msgstr "Alleen het gemarkeerde bestand verplaatsen"
 
 msgid "Move right / Move down a screen"
-msgstr ""
+msgstr "Naar rechts / één pagina naar beneden"
 
 msgid "Move right a item"
 msgstr "Verplaats item naar rechts"
@@ -12671,10 +12616,10 @@ msgid "Move to the previous item in list"
 msgstr "Ga naar het vorige item in de lijst"
 
 msgid "Move to trashcan"
-msgstr ""
+msgstr "Naar prullenbak verplaatsen"
 
 msgid "Move up"
-msgstr ""
+msgstr "Naar boven"
 
 msgid "Move up a line"
 msgstr "Een regel omhoog"
@@ -12749,67 +12694,67 @@ msgid "Movie Selection Actions"
 msgstr "Opnamelijst Acties"
 
 msgid "Movie Selection Context Menu Actions"
-msgstr ""
+msgstr "Filmselectie-contextmenu Acties"
 
 msgid "Movie Selection Context Menu Navigation Actions"
-msgstr ""
+msgstr "Filmselectie-contextmenu navigatie Acties"
 
 msgid "Movie Selection Settings"
 msgstr "Opnamelijst instellingen"
 
 msgid "Movie artwork"
-msgstr ""
+msgstr "Filmcover"
 
 msgid "Movie count"
-msgstr ""
+msgstr "Aantal films"
 
 msgid "Movie count and size"
-msgstr ""
+msgstr "Aantal en grootte van de films"
 
 msgid "Movie count, size and new movies"
-msgstr ""
+msgstr "Aantal films, grootte en nieuwe films"
 
 msgid "Movie database"
-msgstr ""
+msgstr "Filmdatabank"
 
 msgid "Movie database unavailable"
-msgstr ""
+msgstr "Filmdatabank niet beschikbaar"
 
 msgid "Movie database unavailable. Select files and folders from View in the menu."
-msgstr ""
+msgstr "Filmdatabank niet beschikbaar. Kies in het menu onder 'Weergave' voor bestanden en mappen."
 
 msgid "Movie date format"
-msgstr ""
+msgstr "Datumnotatie voor films"
 
 msgid "Movie file operations"
-msgstr ""
+msgstr "Bestandsbewerkingen voor films"
 
 msgid "Movie front display"
-msgstr ""
+msgstr "Frontdisplay voor films"
 
 msgid "Movie information"
-msgstr ""
+msgstr "Filminformatie"
 
 msgid "Movie library"
-msgstr ""
+msgstr "Filmbibliotheek"
 
 msgid "Movie maintenance"
-msgstr ""
+msgstr "Filmonderhoud"
 
 msgid "Movie playback may not use an invalid/inappropriate directory."
 msgstr "Er is mogelijk een niet geschikte map voor opnames geselecteerd."
 
 msgid "Movie player style"
-msgstr ""
+msgstr "Movieplayer stijl"
 
 msgid "Movie playlists support local files and mounted storage only."
-msgstr ""
+msgstr "Afspeellijsten voor films ondersteunen alleen lokale bestanden en mounted opslagmedia."
 
 msgid "Movie preview"
-msgstr ""
+msgstr "Film preview"
 
 msgid "Movie size"
-msgstr ""
+msgstr "Film grootte"
 
 msgid "Movie/Drama"
 msgstr "Film/drama"
@@ -12821,7 +12766,7 @@ msgid "Movies"
 msgstr "Films"
 
 msgid "Movies and series"
-msgstr ""
+msgstr "Films en series"
 
 msgid "Moving"
 msgstr "Draaien"
@@ -12834,6 +12779,9 @@ msgstr "Verplaatst bestanden"
 
 msgid "Moving rotor and tuning DAB+ satellite feed..."
 msgstr "Rotor wordt gedraaid en DAB+ satellietfeed ingesteld..."
+
+msgid "Moving the bouquet failed!"
+msgstr "Verplaatsen van de favorietenlijst mislukt!"
 
 msgid "Moving to position"
 msgstr "Draaien naar positie"
@@ -12890,7 +12838,7 @@ msgid "Multiple service support"
 msgstr "Geschikt voor meervoudig decoderen"
 
 msgid "Multiple transponders"
-msgstr ""
+msgstr "Meerdere transponders"
 
 msgid "Multisat"
 msgstr "Multisat. handmatig"
@@ -13270,13 +13218,13 @@ msgid "New media"
 msgstr "nieuwe media"
 
 msgid "New movie filename (without extension)"
-msgstr ""
+msgstr "Bestandsnaam van nieuwe film (zonder extensie)"
 
 msgid "New movies"
-msgstr ""
+msgstr "Nieuwe films"
 
 msgid "New movies: update folder statistics"
-msgstr ""
+msgstr "Nieuwe films: mapstatistieken bijwerken"
 
 msgid "New password"
 msgstr "Nieuw wachtwoord"
@@ -13300,7 +13248,7 @@ msgid "NewDirectory"
 msgstr "Nieuwe Map"
 
 msgid "Newest recordings first"
-msgstr ""
+msgstr "Nieuwste opnamen eerst"
 
 msgid "News"
 msgstr "Nieuws"
@@ -13340,10 +13288,10 @@ msgid "Next higher resolution"
 msgstr "volgende hogere Resolutie"
 
 msgid "Next movie"
-msgstr ""
+msgstr "Volgende film"
 
 msgid "Next page"
-msgstr ""
+msgstr "Volgende pagina"
 
 msgid "Next quad PiP channel"
 msgstr "Volgende Quad PiP zender"
@@ -13402,15 +13350,6 @@ msgstr "Geen internetverbinding beschikbaar!"
 msgid "No Name"
 msgstr "Onbekend"
 
-msgid ""
-"No settings loaded!\n"
-"\n"
-"Please install a settings list first."
-msgstr ""
-"!! Geen zenderlijst geladen !!\n"
-"\n"
-"Installeer eerst een zenderlijst."
-
 msgid "No TS recorder available"
 msgstr "Geen TS recorder beschikbaar"
 
@@ -13461,7 +13400,7 @@ msgid "No demux available"
 msgstr "Geen demux beschikbaar"
 
 msgid "No description available."
-msgstr ""
+msgstr "Geen omschrijving beschikbaar."
 
 msgid "No displayable files on this medium found!"
 msgstr "Geen weer te geven bestanden op dit medium gevonden!"
@@ -13491,7 +13430,7 @@ msgid "No hard disks detected."
 msgstr "Geen harde schijven gevonden."
 
 msgid "No hidden folders"
-msgstr ""
+msgstr "Geen verborgen mappen"
 
 msgid "No hosts found yet - still scanning..."
 msgstr "Tot nu toe geen hosts gevonden - Scan loopt nog..."
@@ -13503,19 +13442,19 @@ msgid "No log files found so debug logs are unavailable!"
 msgstr "Geen log-bestanden gevonden, daarom zijn er geen debug-logs beschikbaar!"
 
 msgid "No maintenance candidates found."
-msgstr ""
+msgstr "Geen onderhoudskandidaten gevonden."
 
 msgid "No matching place names found"
 msgstr "Geen overeenkomende locaties gevonden"
 
 msgid "No movie description is available to create an EIT file."
-msgstr ""
+msgstr "Geen filmbeschrijving beschikbaar om een EIT-bestand van te maken."
 
 msgid "No movies found."
-msgstr ""
+msgstr "Geen films gevonden."
 
 msgid "No movies found. Scan them in the movie database plugin."
-msgstr ""
+msgstr "Geen films gevonden! Zoek ernaar in de plugin 'Movie database'."
 
 msgid "No network adapters enabled/available!"
 msgstr "Er is geen netwerkadapter ingeschakeld of geïnstalleerd!"
@@ -13535,6 +13474,9 @@ msgstr "Geen pakketten gevonden."
 msgid "No pictures available"
 msgstr "Geen foto's beschikbaar"
 
+msgid "No playable entries found in this playlist."
+msgstr ""
+
 msgid "No positioner capable frontend found."
 msgstr "Geen geschikte positioner gevonden."
 
@@ -13548,13 +13490,22 @@ msgid "No satellite, terrestrial or cable tuner is configured. Please check your
 msgstr "Geen satelliet, DVB-T of kabeltuner is geconfigureerd. Controleer uw tuner-instellingen."
 
 msgid "No saved playback position is available."
-msgstr ""
+msgstr "Geen opgeslagen afspeelpositie beschikbaar."
 
 msgid "No service"
 msgstr "Geen uitzending"
 
 msgid "No services/providers selected"
 msgstr "Geen zender / provider gekozen"
+
+msgid ""
+"No settings loaded!\n"
+"\n"
+"Please install a settings list first."
+msgstr ""
+"!! Geen zenderlijst geladen !!\n"
+"\n"
+"Installeer eerst een zenderlijst."
 
 msgid "No shares found."
 msgstr "Geen shares gevonden."
@@ -13569,7 +13520,7 @@ msgid "No storage or hard disks detected."
 msgstr "Geen opslag of harde schijven gevonden."
 
 msgid "No suitable MultiBoot slots are available for flashing."
-msgstr ""
+msgstr "Geen geschikte multiboot-slots beschikbaar om te flashen."
 
 msgid "No suitable backup locations found!"
 msgstr "Geen geschikte back-up locatie gevonden!"
@@ -13629,7 +13580,7 @@ msgid "No tuners are currently streaming."
 msgstr "Er worden op dit moment geen tuners gestreamd."
 
 msgid "No unambiguous series filenames are available. A series name, season and episode are required."
-msgstr ""
+msgstr "Geen unieke bestandsnamen voor series beschikbaar. Serietitel, seizoen en aflevering zijn noodzakelijk."
 
 msgid "No unused swap file name is available."
 msgstr "Er is geen ongebruikte naam beschikbaar voor een swapbestand."
@@ -13784,7 +13735,7 @@ msgid "Not enough free space for this swap file."
 msgstr "Er is onvoldoende vrije ruimte beschikbaar voor dit swapbestand."
 
 msgid "Not enough free space to install the channel list. Please free up space and try again."
-msgstr ""
+msgstr "Onvoldoende vrije opslagruimte om de zenderlijst te installeren! Maak ruimte vrij en probeer het opnieuw."
 
 msgid "Not found"
 msgstr "Niet gevonden"
@@ -13808,7 +13759,7 @@ msgid "Not tested:"
 msgstr "Niet getest:"
 
 msgid "Not yet measured"
-msgstr ""
+msgstr "Nog niet gemeten"
 
 msgid "Nothing"
 msgstr "Niets"
@@ -13856,6 +13807,9 @@ msgstr "Aantal IP-adressen"
 
 msgid "Number of Slots"
 msgstr "Aantal Slots"
+
+msgid "Number of crashes to show and log"
+msgstr "Toon crash info op het scherm en schrijf de crashlog x keer"
 
 msgid "Number of digits in service number"
 msgstr "Aantal cijfers in het zendernummer"
@@ -14001,7 +13955,7 @@ msgid "Ojibwa"
 msgstr "Ojibwe"
 
 msgid "Oldest recordings first"
-msgstr ""
+msgstr "Oudste opnamen eerst"
 
 msgid "Oldies"
 msgstr "Oldies"
@@ -14070,7 +14024,7 @@ msgid "Only HD"
 msgstr "Alleen HD"
 
 msgid "Only create a group when at least this many matching recordings are present."
-msgstr ""
+msgstr "Maak pas een groep aan wanneer er ten minste dit aantal overeenkomende opnamen is."
 
 msgid "Only free scan"
 msgstr "Alleen ongecodeerde zenders scannen"
@@ -14079,10 +14033,7 @@ msgid "Only in Standby"
 msgstr "alleen in stand-by"
 
 msgid "Only include recordings made during this period."
-msgstr ""
-
-msgid "Select the GStreamer categories to be logged."
-msgstr "Alleen log debug informatie van een GStreamer categorie. * dit betekent alle categorieën."
+msgstr "Alleen opnamen meenemen die in deze periode zijn gemaakt."
 
 msgid "Only move the dish quickly after this hour."
 msgstr "Verplaats de schotel alléén met hoge snelheid na dit tijdstip."
@@ -14124,7 +14075,7 @@ msgid "Open AutoTimer Overview"
 msgstr "Open AutoTimerlijst"
 
 msgid "Open BDMV and BRD folder structures with the native Blu-ray service."
-msgstr ""
+msgstr "Open BDMV- en BRD-mapstructuren met de ingebouwde Blu-ray-service."
 
 msgid "Open Bouquet selection"
 msgstr "Open favorietenlijst"
@@ -14136,10 +14087,10 @@ msgid "Open Capability"
 msgstr "Open Functionaliteit"
 
 msgid "Open DVD images individually with the DVD player."
-msgstr ""
+msgstr "Open DVD-images afzonderlijk met de DVD-speler."
 
 msgid "Open DVD images individually with the DVD player. Play queues support video and audio files."
-msgstr ""
+msgstr "Open DVD-images afzonderlijk met de DVD-speler. De afspeellijsten ondersteunen video- en audiobestanden."
 
 msgid "Open EPG"
 msgstr "EPG openen"
@@ -14238,16 +14189,16 @@ msgid "Open Usage and GUI Settings"
 msgstr "OSD instellingen openen"
 
 msgid "Open VIDEO_TS and DVD folder structures directly with the DVD player."
-msgstr ""
+msgstr "Open VIDEO_TS- en DVD-mapstructuren rechtstreeks met de DVD-speler."
 
 msgid "Open VideoMode"
 msgstr "Toon de format instellingen"
 
 msgid "Open a movie directly when its filename matches its containing folder. File operations still treat the containing folder as a folder."
-msgstr ""
+msgstr "Een film wordt rechtstreeks geopend als de bestandsnaam overeenkomt met de naam van de bovenliggende map. Bij bestandsbewerkingen wordt de bovenliggende map als map behandeld."
 
 msgid "Open collection"
-msgstr ""
+msgstr "Collectie openen"
 
 msgid "Open context menu"
 msgstr "Open het context menu"
@@ -14265,10 +14216,10 @@ msgid "Open file sort menu"
 msgstr "Open het sorteermenu"
 
 msgid "Open selected movie or series"
-msgstr ""
+msgstr "Geselecteerde film of serie openen"
 
 msgid "Open selected movie or series / Mark or unmark movie"
-msgstr ""
+msgstr "Geselecteerde film of serie openen / Film markeren of demarkeren"
 
 msgid "Open service list and select next service"
 msgstr "Open zenderlijst en volgende zender"
@@ -14295,7 +14246,7 @@ msgid "Open the Mount Context Menu"
 msgstr "Het Mount contextmenu openen"
 
 msgid "Open the Movie Selection Settings screen"
-msgstr ""
+msgstr "Filmselectie instellingen openen"
 
 msgid "Open the Network Adapter Settings for the selected item"
 msgstr "Open de Netwerkadapter-instellingen voor het geselecteerde item"
@@ -14325,10 +14276,13 @@ msgid "Open the context menu"
 msgstr "Open het contextmenu"
 
 msgid "Open the last folder, the default movie location, or return to the default location after standby. Returning from playback keeps the selected movie."
-msgstr ""
+msgstr "Open de laatste map, de standaard opslaglocatie voor films, of keer na stand-by terug naar de standaard opslaglocatie. Bij terugkeer uit het afspelen blijft de geselecteerde film behouden."
 
 msgid "Open the multi service EPG view"
 msgstr "Open de Multi-EPG"
+
+msgid "Open the selected bookmark"
+msgstr ""
 
 msgid "Open the single service EPG view"
 msgstr "Toon de Single-EPG"
@@ -14355,7 +14309,7 @@ msgid "OpenWebif picon path"
 msgstr "Picons voor OpenWebif"
 
 msgid "Opening movie folder"
-msgstr ""
+msgstr "Filmmap wordt geopend"
 
 msgid "Opening network adapter configuration..."
 msgstr "Netwerkadapter-configuratie wordt geopend..."
@@ -14373,7 +14327,7 @@ msgid "Operating LED status while running"
 msgstr "Operationele LED-status wanneer ingeschakeld"
 
 msgid "Operation cancelled."
-msgstr ""
+msgstr "Bewerking geannuleerd."
 
 msgid "Opkg Actions"
 msgstr "Opkg Acties"
@@ -14421,7 +14375,7 @@ msgid "Original language"
 msgstr "Originele taal"
 
 msgid "Original title"
-msgstr ""
+msgstr "Originele titel"
 
 msgid "Oriya"
 msgstr "Odia"
@@ -14430,7 +14384,7 @@ msgid "Oromo"
 msgstr "Afaan Oromo"
 
 msgid "Orphaned companion files removed."
-msgstr ""
+msgstr "Vervallen bijbehorende bestanden verwijderd."
 
 msgid "Oscam Information"
 msgstr "OSCam Informatie"
@@ -14608,8 +14562,8 @@ msgstr "Packages en bijbehorende locales"
 #, python-format
 msgid "Page %(page)d · %(count)d entry"
 msgid_plural "Page %(page)d · %(count)d entries"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "Pagina %(page)d · %(count)d item"
+msgstr[1] "Pagina %(page)d · %(count)d items"
 
 msgid "Page down"
 msgstr "Pagina naar beneden"
@@ -14780,18 +14734,18 @@ msgstr "Punt en spatie '. '"
 #, python-format
 msgid "Permanently delete %d selected movie and its companion files?"
 msgid_plural "Permanently delete %d selected movies and their companion files?"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "%d geselecteerde film en bijbehorende bestanden definitief verwijderen?"
+msgstr[1] "%d geselecteerde films en bijbehorende bestanden definitief verwijderen?"
 
 #, python-format
 msgid "Permanently delete %d selected orphaned companion file?"
 msgid_plural "Permanently delete %d selected orphaned companion files?"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "%d geselecteerd vervallen bijbehorend bestand definitief verwijderen?"
+msgstr[1] "%d geselecteerde vervallen bijbehorende bestanden definitief verwijderen?"
 
 #, python-format
 msgid "Permanently delete '%s' and its companion files?"
-msgstr ""
+msgstr "'%s' en de bijbehorende bestanden definitief verwijderen?"
 
 msgid "Permanently delete all recordings in the trashcan?"
 msgstr "Alle bestanden in de prullenbak nu permanent verwijderen?"
@@ -14939,7 +14893,7 @@ msgid "Pixel Test"
 msgstr "Pixel test"
 
 msgid "Pixel format"
-msgstr ""
+msgstr "Pixelformaat"
 
 msgid "Pixels\n"
 msgstr "Pixels\n"
@@ -14974,6 +14928,9 @@ msgstr "Zender zonder Stream Relay afspelen"
 msgid "Play all audio files in the directory"
 msgstr "Alle audiobestanden in de map afspelen"
 
+msgid "Play all in random order"
+msgstr ""
+
 msgid "Play audio in background"
 msgstr "Geluid op de achtergrond afspelen"
 
@@ -14990,7 +14947,7 @@ msgid "Play entry"
 msgstr "Afspelen"
 
 msgid "Play from here"
-msgstr ""
+msgstr "Vanaf hier afspelen"
 
 msgid "Play from next mark or play list entry"
 msgstr "Afspelen vanaf het volgende markeerpunt of de volgende opname"
@@ -15020,22 +14977,22 @@ msgid "Play previous"
 msgstr "Vorige afspelen"
 
 msgid "Play queue"
-msgstr ""
+msgstr "Afspeellijst"
 
 msgid "Play queue / playlists"
-msgstr ""
+msgstr "Afspeellijst"
 
 msgid "Play queue cleared"
-msgstr ""
+msgstr "Afspeellijst gewist"
 
 #, python-format
 msgid "Play queue: %d movie (maximum 1024)"
 msgid_plural "Play queue: %d movies (maximum 1024)"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "Afspeellijst: %d Film (maximaal 1024)"
+msgstr[1] "Afspeellijst: %d Films (maximaal 1024)"
 
 msgid "Play selected movies"
-msgstr ""
+msgstr "Geselecteerde films afspelen"
 
 msgid "Play selected service in a PiP window"
 msgstr "De geselecteerde zender afspelen in een PiP-scherm"
@@ -15068,27 +15025,30 @@ msgid "Playback Time:"
 msgstr "Afspeeltijd:"
 
 msgid "Playback changed. Select the movie again before deleting it."
-msgstr ""
+msgstr "Het afspelen is gewijzigd. Selecteer de film opnieuw voordat deze wordt verwijderd."
 
 msgid "Playback status and markers"
-msgstr ""
+msgstr "Afspeelstatus en markeringen"
 
 msgid "Playback, Recording & Time Shift"
 msgstr "Opname & Timeshift"
 
 msgid "Playing"
-msgstr ""
+msgstr "Wordt afgespeeld"
 
 msgid "Playlist"
 msgstr "Afspeellijst"
 
 msgid "Playlist filename (.m3u or .m3u8)"
-msgstr ""
+msgstr "Bestandsnaam afspeellijst ('.m3u' of '.m3u8')"
 
 msgid "Playlist loaded"
-msgstr ""
+msgstr "Afspeellijst geladen"
 
 msgid "Playlist saved"
+msgstr "Afspeellijst opgeslagen"
+
+msgid "Playlists"
 msgstr ""
 
 msgid "Playpause"
@@ -15120,6 +15080,9 @@ msgstr "Voer de naam van de nieuwe map in"
 
 msgid "Please enter a name for the new marker"
 msgstr "Voer de naam voor uw nieuwe markeerpunt in"
+
+msgid "Please enter a name for the new sub-bouquet"
+msgstr "A.u.b. de naam van de nieuwe sub-favorietenlijst opgeven"
 
 msgid "Please enter a new filename, the extension may not be changed:"
 msgstr "Voer een nieuwe bestandsnaam in, de extensie mag niet gewijzigd worden:"
@@ -15184,7 +15147,7 @@ msgid "Please select a resolution..."
 msgstr "Selecteer een resolutie..."
 
 msgid "Please select a target directory."
-msgstr ""
+msgstr "Een doelmap selecteren."
 
 msgid "Please select an aspect ratio..."
 msgstr "Selecteer een beeldverhouding..."
@@ -15467,10 +15430,10 @@ msgid "Possible causes could be:"
 msgstr "Mogelijke oorzaken:"
 
 msgid "Poster grid"
-msgstr ""
+msgstr "Posterraster"
 
 msgid "Poster list"
-msgstr ""
+msgstr "Posterlijst"
 
 msgid "Power"
 msgstr "Power"
@@ -15494,10 +15457,10 @@ msgid "Power On Display"
 msgstr "Display inschakelen"
 
 msgid "Power threshold in mA"
-msgstr "Limieteer stroomverbruik in mA"
+msgstr "Limiteer stroomverbruik in mA"
 
 msgid "Pre-school children's programs"
-msgstr "peuterprogrammas"
+msgstr "peuterprogramma's"
 
 msgid "Predefined"
 msgstr "Vooringesteld"
@@ -15569,19 +15532,19 @@ msgid "Preparation time for recording"
 msgstr "Voorbereidingstijd voor opnames (seconden)"
 
 msgid "Preparing latest recordings. Progress is shown in Tasks."
-msgstr ""
+msgstr "De nieuwste opnamen worden voorbereid. De voortgang wordt weergegeven onder 'Taken'."
 
 msgid "Preparing picon storage. Existing picons will be preserved. Please wait..."
-msgstr ""
+msgstr "Picon-opslag wordt voorbereid. De bestaande picons blijven behouden. Een ogenblik geduld…"
 
 msgid "Preparing picon storage. Please wait..."
-msgstr ""
+msgstr "Picon-opslag wordt voorbereid. Een ogenblik geduld…"
 
 msgid "Preparing recording, please wait..."
 msgstr "Opname wordt voorbereid..."
 
 msgid "Preparing series filenames..."
-msgstr ""
+msgstr "Bestandsnamen van series worden voorbereid…"
 
 msgid "Preparing... Please wait"
 msgstr "Voorbereiden... Een ogenblik geduld"
@@ -15715,13 +15678,13 @@ msgid "Preview menu"
 msgstr "Voorbeeld menu"
 
 msgid "Preview offset (seconds)"
-msgstr ""
+msgstr "Preview offset (seconden)"
 
 msgid "Preview series filenames"
-msgstr ""
+msgstr "Preview van de serie-bestandsnamen"
 
 msgid "Preview starting point"
-msgstr ""
+msgstr "Startpunt preview"
 
 msgid "Previous"
 msgstr "Vorige"
@@ -15736,7 +15699,7 @@ msgid "Previous channel page"
 msgstr "Vorige zender pagina"
 
 msgid "Previous page"
-msgstr ""
+msgstr "Vorige pagina"
 
 msgid "Previous/Next page"
 msgstr "Vorige/volgende pagina"
@@ -15802,8 +15765,8 @@ msgstr "Verwerken"
 #, python-format
 msgid "Processing %d movie in the background"
 msgid_plural "Processing %d movies in the background"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "%d film wordt op de achtergrond verwerkt"
+msgstr[1] "%d films worden op de achtergrond verwerkt"
 
 msgid "Processor information"
 msgstr "Processor informatie"
@@ -16170,7 +16133,7 @@ msgid "Random Password"
 msgstr "Random wachtwoord"
 
 msgid "Rating"
-msgstr ""
+msgstr "Beoordeling"
 
 #, python-format
 msgid "Rating defined by broadcaster - %d"
@@ -16182,7 +16145,7 @@ msgstr "Beoordeling niet gedefinieerd"
 #. TRANSLATORS: %s is the rating from the movie database, for example 7.5.
 #, python-format
 msgid "Rating: %s"
-msgstr ""
+msgstr "Beoordeling: %s"
 
 msgid "Re-enter new PIN"
 msgstr "Voer de pincode opnieuw in"
@@ -16197,7 +16160,7 @@ msgid "Read block size"
 msgstr "Read block grootte"
 
 msgid "Read movie folders"
-msgstr ""
+msgstr "Filmmappen inlezen"
 
 msgid "Read-Only"
 msgstr "Alleen lezen"
@@ -16209,10 +16172,10 @@ msgid "Reader"
 msgstr "Lezer"
 
 msgid "Reading media information timed out."
-msgstr ""
+msgstr "Time-out bij het lezen van de media-informatie."
 
 msgid "Reading media information..."
-msgstr ""
+msgstr "Media-informatie wordt gelezen..."
 
 msgid "Ready"
 msgstr "Gereed"
@@ -16326,13 +16289,13 @@ msgid "Reception sources to scan"
 msgstr "Ontvangstmogelijkheden om te scannen"
 
 msgid "Recognize Blu-ray folders"
-msgstr ""
+msgstr "Blu-ray-mappen herkennen"
 
 msgid "Recognize DVD folders"
-msgstr ""
+msgstr "DVD-mappen herkennen"
 
 msgid "Recognize movie folders"
-msgstr ""
+msgstr "Film-mappen herkennen"
 
 msgid "Record"
 msgstr "Opname"
@@ -16368,7 +16331,7 @@ msgid "Recordable media toolbox"
 msgstr "Opneembare media gereedschap"
 
 msgid "Recorded"
-msgstr ""
+msgstr "Opgenomen"
 
 msgid "Recording"
 msgstr "Opname"
@@ -16402,6 +16365,8 @@ msgid ""
 "Recording failed because the channel's programme information could not be received.\n"
 "%s"
 msgstr ""
+"Opname mislukt, omdat de programma-informatie van de zender niet kon worden ontvangen.\n"
+"%s"
 
 msgid "Recording finished"
 msgstr "Opname gereed"
@@ -16425,13 +16390,13 @@ msgid "Recording stopped"
 msgstr "Opname is gestopt"
 
 msgid "Recording title"
-msgstr ""
+msgstr "Opnametitel"
 
 msgid "Recording title and separator"
-msgstr ""
+msgstr "Opnametitel en scheidingsteken"
 
 msgid "Recording title separator"
-msgstr ""
+msgstr "Scheidingsteken en opnametitel"
 
 msgid "Recording tuning failed"
 msgstr "Opname instelling fout"
@@ -16517,7 +16482,7 @@ msgid "Refresh list of RTL-SDR USB tuners"
 msgstr "Lijst van RTL-SDR USB-Tuners actualiseren"
 
 msgid "Refresh movie folder"
-msgstr ""
+msgstr "Filmmap actualiseren"
 
 msgid "Refresh rate"
 msgstr "Vernieuwingsfrequentie (Hz)"
@@ -16550,16 +16515,16 @@ msgid "Relative"
 msgstr "Relatief"
 
 msgid "Relative date"
-msgstr ""
+msgstr "Relatieve datum"
 
 msgid "Release Notes"
 msgstr "Release Notes"
 
 msgid "Release date"
-msgstr ""
+msgstr "Releasedatum"
 
 msgid "Release year"
-msgstr ""
+msgstr "Releasejaar"
 
 msgid "Relevant PIDs Routing"
 msgstr "Relevante PIDS routering"
@@ -16595,7 +16560,7 @@ msgid "Reload the skin without restarting the GUI when switching skins."
 msgstr "De skin opnieuw laden zonder de GUI opnieuw te starten bij het wisselen van skins."
 
 msgid "Reload view"
-msgstr ""
+msgstr "Weergave herladen"
 
 msgid "Reloading EPG Cache..."
 msgstr "Bezig de EPG cache te herladen..."
@@ -16628,7 +16593,7 @@ msgid "Remember last service in PiP"
 msgstr "Onthoudt de laatste gekozen zender in PiP"
 
 msgid "Remember play queue"
-msgstr ""
+msgstr "Afspeellijst onthouden"
 
 msgid "Remember service PIN"
 msgstr "Onthoudt de zender pincode"
@@ -16755,7 +16720,7 @@ msgid "Remove all user interface data"
 msgstr "Verwijder alle gebruikers interface data"
 
 msgid "Remove chapter markers"
-msgstr ""
+msgstr "Hoofdstukmarkeringen verwijderen"
 
 msgid "Remove completed timers after"
 msgstr "Verwijder voltooide timers na (aantal) dagen"
@@ -16767,19 +16732,19 @@ msgid "Remove currently selected title"
 msgstr "De momenteel geselecteerde titel verwijderen"
 
 msgid "Remove from queue"
-msgstr ""
+msgstr "Uit de wachtrij verwijderen"
 
 msgid "Remove highlighted directory from bookmarks"
 msgstr "Verwijder geselecteerde map uit bladwijzers"
 
 msgid "Remove orphaned movie companion files"
-msgstr ""
+msgstr "Vervallen bijbehorende bestanden verwijderen"
 
 msgid "Remove previously stored services from scanned DAB+ multiplexes. Disable this option to retain services when a multiplex is temporarily unavailable."
 msgstr "Verwijder eerder opgeslagen zenders van gescande DAB+ multiplexen. Schakel deze optie uit om zenders te behouden wanneer een multiplex tijdelijk niet beschikbaar is."
 
 msgid "Remove selected movies from collection"
-msgstr ""
+msgstr "Geselecteerde films uit de collectie verwijderen"
 
 msgid "Remove service from AutoCam"
 msgstr "Zender uit AutoCam verwijderen"
@@ -16817,14 +16782,20 @@ msgstr "Verwijderd zender"
 msgid "Removing partition table"
 msgstr "Verwijderd de partitietabel"
 
+msgid "Removing the bouquet failed!"
+msgstr "Verwijderen van de favorietenlijst mislukt!"
+
+msgid "Removing the bouquet files failed!"
+msgstr "Verwijderen van de favorieten mislukt!"
+
 msgid "Rename"
 msgstr "Hernoemen"
 
 #, python-format
 msgid "Rename %d movie with its companion files?"
 msgid_plural "Rename %d movies with their companion files?"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "%d film met de bijbehorende bestanden hernoemen?"
+msgstr[1] "%d films met de bijbehorende bestanden hernoemen?"
 
 msgid "Rename Directory"
 msgstr "Map hernoemen"
@@ -16836,7 +16807,7 @@ msgid "Rename all related files"
 msgstr "Hernoem alle bijbehorende bestanden"
 
 msgid "Rename collection"
-msgstr ""
+msgstr "Collectie hernoemen"
 
 msgid "Rename directory/file"
 msgstr "Hernoem map/bestand"
@@ -16845,10 +16816,10 @@ msgid "Rename failed!"
 msgstr "Hernoemen mislukt!"
 
 msgid "Rename folder"
-msgstr ""
+msgstr "Map hernoemen"
 
 msgid "Rename movie file and companion files"
-msgstr ""
+msgstr "Filmbestand en bijbehorende bestanden hernoemen"
 
 msgid "Rename name and description for new events"
 msgstr "Hernoem de naam en de omschrijving voor nieuwe programma's"
@@ -16931,7 +16902,7 @@ msgstr "De statische Radioachtergrond vervangen door afbeeldingen die door het a
 
 #, python-format
 msgid "Repository: %s"
-msgstr ""
+msgstr "Repository: %s"
 
 msgid "Require a PIN code before resetting the receiver configuration."
 msgstr "Naar een PIN code vragen vóór het herstellen van de ontvanger-configuratie."
@@ -17143,7 +17114,7 @@ msgid "Restore backups"
 msgstr "Back-ups terugzetten"
 
 msgid "Restore previous playback position"
-msgstr ""
+msgstr "Vorige afspeelpositie herstellen"
 
 msgid "Restore settings from a backup"
 msgstr "Instellingen herstellen vanuit een back-up"
@@ -17155,7 +17126,7 @@ msgid "Restore the highlighted slot"
 msgstr "Herstel het actuele slot"
 
 msgid "Restore to original location"
-msgstr ""
+msgstr "Op de originele locatie herstellen"
 
 msgid "Restore your %s %s settings."
 msgstr "Herstel uw %s %s instellingen."
@@ -17237,7 +17208,7 @@ msgid "Return to previous service"
 msgstr "Terug naar de laatste zender"
 
 msgid "Reuse recently read folders for this duration. The cache is limited to 32 folders and 10000 entries. Refresh from the context menu to see external changes immediately."
-msgstr ""
+msgstr "Laatst gelezen mappen worden gedurende deze periode opnieuw gebruikt. De cache is beperkt tot 32 mappen en 10.000 items. Via het contextmenu kan worden vernieuwd om externe wijzigingen direct zichtbaar te maken."
 
 msgid "Reverse bouquet buttons"
 msgstr "De P+/CH+ en P-/CH- toetsen omwisselen"
@@ -17249,7 +17220,7 @@ msgid "Review"
 msgstr "Review"
 
 msgid "Review last maintenance scan"
-msgstr ""
+msgstr "Laatste onderhoudsscan controleren"
 
 msgid "Rewind"
 msgstr "Terug spoelen"
@@ -17396,7 +17367,7 @@ msgid "Running only"
 msgstr "Alleen lopende"
 
 msgid "Runtime"
-msgstr ""
+msgstr "Speelduur"
 
 msgid "Russian"
 msgstr "Russisch"
@@ -17521,7 +17492,7 @@ msgid "Samoan"
 msgstr "Samoa"
 
 msgid "Sample rate"
-msgstr ""
+msgstr "Sample rate"
 
 msgid "San Marino"
 msgstr "San Marino"
@@ -17614,7 +17585,7 @@ msgid "Save and stop"
 msgstr "Opslaan en stop"
 
 msgid "Save available movie information beside video files, including MKV. Existing EIT files are kept. Automatic creation applies to selected files in the folder view; database browsing does not write to sleeping storage."
-msgstr ""
+msgstr "Beschikbare filminformatie samen met de videobestanden, inclusief MKV-bestanden, opslaan. Bestaande EIT-bestanden blijven behouden. Het automatisch aanmaken geldt voor geselecteerde bestanden in de mapweergave; bij het bladeren door de database worden er geen gegevens naar opslag in slaapstand geschreven."
 
 msgid "Save directory on EXIT"
 msgstr "Bewaar laatste map bij het beëindigen"
@@ -17636,7 +17607,7 @@ msgid "Save play list on EXIT"
 msgstr "Bewaar afspeellijst bij het beëindigen"
 
 msgid "Save queue as M3U playlist"
-msgstr ""
+msgstr "Wachtrij opslaan als M3U-afspeellijst"
 
 msgid "Save right directory on exit"
 msgstr "Rechtermap opslaan bij afsluiten"
@@ -17645,7 +17616,7 @@ msgid "Save settings and EPG data."
 msgstr "Instellingen opslaan inclusief EPG-data."
 
 msgid "Save sorting for this folder"
-msgstr ""
+msgstr "Sorteervolgorde voor deze map opslaan"
 
 msgid "Save the commands and output to the log file?"
 msgstr "Opdrachten en uitvoer opslaan in een bestand?"
@@ -17660,7 +17631,7 @@ msgid "Save the log of the console messages to a file"
 msgstr "Console log-meldingen opslaan"
 
 msgid "Save the previous playback position and movie duration in the standard .cuts file."
-msgstr ""
+msgstr "Sla de vorige afspeelpositie en opnameduur op in het standaard .cuts-bestand."
 
 msgid "Save the right column directory location on exit."
 msgstr "De map-locatie in de rechter kolom opslaan bij het afsluiten."
@@ -17703,6 +17674,9 @@ msgstr "Opgeslagen regels in scriptberichten"
 msgid "Saving EPG Cache..."
 msgstr "Bezig EPG Cache op te slaan..."
 
+msgid "Saving the bouquet failed!"
+msgstr "Opslaan van de favorietenlijst mislukt!"
+
 msgid "Saving time shift files"
 msgstr "Bewaart Timeshift bestanden"
 
@@ -17738,7 +17712,7 @@ msgid "Scan additional SR"
 msgstr "Zoek tevens op SR"
 
 msgid "Scan cancelled or folder limit reached."
-msgstr ""
+msgstr "Scan geannuleerd of maplimiet bereikt."
 
 msgid "Scan files..."
 msgstr "Zoek bestanden..."
@@ -17755,7 +17729,7 @@ msgid "Scan for terrestrial LCNs and create LCN bouquets"
 msgstr "DVB-T LCN's scannen en daarmee LCN-Favorietenlijsten maken"
 
 msgid "Scan movie folders"
-msgstr ""
+msgstr "Filmmappen scannen"
 
 msgid "Scan region"
 msgstr "Scanregio"
@@ -17799,7 +17773,7 @@ msgid "Scanning for shares..."
 msgstr "Naar shares scannen..."
 
 msgid "Scanning movie folders in the background"
-msgstr ""
+msgstr "Filmmappen scannen op de achtergrond"
 
 msgid "Scanning swap devices..."
 msgstr "Swap apparaten scannen..."
@@ -17867,7 +17841,7 @@ msgid "Scope"
 msgstr "Scope"
 
 msgid "Screen layout for this list"
-msgstr ""
+msgstr "Schermindeling voor deze lijst"
 
 msgid "Screen saver mode"
 msgstr "Screen saver modus"
@@ -17876,7 +17850,7 @@ msgid "Screen saver movement"
 msgstr "Screensaver beweging"
 
 msgid "Screen style"
-msgstr ""
+msgstr "Weergavestijl"
 
 msgid "Script Manager"
 msgstr "Script Manager"
@@ -17885,10 +17859,10 @@ msgid "ScriptRunner"
 msgstr "ScriptRunner"
 
 msgid "Scroll down"
-msgstr ""
+msgstr "Omlaag scrollen"
 
 msgid "Scroll up"
-msgstr ""
+msgstr "Omhoog scrollen"
 
 msgid "Scrolling Speed"
 msgstr "Scroll snelheid"
@@ -17921,7 +17895,7 @@ msgid "Search in the current view"
 msgstr "Zoeken in de huidige weergave"
 
 msgid "Search movie library"
-msgstr ""
+msgstr "Filmbibliotheek doorzoeken"
 
 msgid "Search packages by name or description"
 msgstr "Pakketten op naam of omschrijving zoeken"
@@ -17944,17 +17918,17 @@ msgstr "West zoeken ..."
 #. TRANSLATORS: %(season)s is the season number and %(episode)s the episode number.
 #, python-format
 msgid "Season %(season)s · Episode %(episode)s"
-msgstr ""
+msgstr "Seizoen %(season)s · Aflevering %(episode)s"
 
 #, python-format
 msgid "Season %d"
-msgstr ""
+msgstr "Seizoen %d"
 
 msgid "Season and episode"
-msgstr ""
+msgstr "Seizoen en aflevering"
 
 msgid "Season unknown"
-msgstr ""
+msgstr "Seizoen onbekend"
 
 msgid "Second cable of motorized LNB"
 msgstr "Tweede kabel van een draaibare LNB"
@@ -18024,9 +17998,6 @@ msgstr "Kies 'Activeren' om de CI+ Helper te starten."
 
 msgid "Select 'Enabled' if this tuner has a signal cable connected, otherwise select 'Nothing connected'."
 msgstr "Selecteer 'ingeschakeld' als een antennekabel is aangesloten, anders kiest u 'niets verbonden'."
-
-msgid "Select 'No' to only write a log message to the debug log file."
-msgstr "Bij 'nee' zal er bij een fout in de skin alleen een melding worden gemaakt in het Debug-log."
 
 msgid "Select 'Polarization' if using a 'Universal' LNB, otherwise consult your LNB specifications."
 msgstr "Selecteer 'polarisatie als u een universele LNB gebruikt. Consulteer de specs van uw LNB."
@@ -18148,7 +18119,7 @@ msgid "Select 'Yes' to only send the DiSEqC command when changing from one satel
 msgstr "Selecteer 'ja' om het DiSEqC-commando alleen te versturen bij veranderen van satelliet; kies 'nee' als het DiSEqC-commando bij elke zap verstuurd moet worden."
 
 msgid "Select 'Yes' to remove all main settings configuration data. Selecting this option will set all Enigma2 settings back to their default values. This will also cause Enigma2 to run the Welcome Wizard on restart."
-msgstr "Kies 'Ja' om alle belangrijke configuratie instellingen de verwijderen. Met deze optie wordt Enigma2 terug gezet naar default. Hierdoor zal na de herstart de ontvanger starten met de Welkom Wizzard."
+msgstr "Kies 'Ja' om alle belangrijke configuratie instellingen de verwijderen. Met deze optie wordt Enigma2 terug gezet naar default. Hierdoor zal na de herstart de ontvanger starten met de Welkom Wizard."
 
 msgid "Select 'Yes' to remove all media player resume data. Selecting this option will remove the data used to allow playback of media files to resume from the position where playback was last stopped. Playback position of recordings is not affected."
 msgstr "Kies 'Ja' om alle Mediaspeler hervat punten te verwijderen. Hierdoor worden alle gegevens verwijderd die het mogelijk maken om daar verder te kijken waar het afspelen van het media bestand de vorige keer is gestopt. Dit heeft geen effect op de hervat punten van opnames."
@@ -18389,7 +18360,7 @@ msgid "Select a bouquet"
 msgstr "Selecteer een favorietenlijst"
 
 msgid "Select a connected disk or SD card for the picons."
-msgstr ""
+msgstr "Een aangesloten opslagmedium (SSD, HDD, USB-stick of SD-kaart) voor de picons selecteren."
 
 msgid "Select a debug log file to view:"
 msgstr "Selecteer een debug log-bestand:"
@@ -18419,10 +18390,10 @@ msgid "Select a duration to be added to the streaming buffer after a streaming e
 msgstr "Selecteer de extra tijd die moet worden toegevoegd aan de streaming buffer na een streaming fout. Deze extra buffer kan helpen voorkomen dat er verdere problemen tijdens het streamen ontstaan door te weinig bufferruimte."
 
 msgid "Select a folder to show again. This does not change database scan paths."
-msgstr ""
+msgstr "Selecteer een map die opnieuw moet worden weergegeven. De scanpaden van de database worden hierdoor niet gewijzigd."
 
 msgid "Select a list or grid style. Text styles also work without a movie database. Poster styles require an installed metadata provider. Select legacy mode to use the existing list settings."
-msgstr ""
+msgstr "Een lijst- of rasterweergave selecteren. Tekststijlen werken ook zonder filmdatabase. Posterstijlen vereisen een geïnstalleerde metadata-aanbieder. De legacy-modus selecteren om de bestaande lijstinstellingen te gebruiken."
 
 #, python-format
 msgid "Select a location into which to extract '%s':"
@@ -18438,10 +18409,10 @@ msgid "Select a movie"
 msgstr "Selecteer een opname"
 
 msgid "Select a movie folder outside the trashcan."
-msgstr ""
+msgstr "Een filmmap buiten de prullenbak selecteren."
 
 msgid "Select a movie information bar supplied by the skin."
-msgstr ""
+msgstr "Een door de skin geleverde filminformatiebalk selecteren."
 
 msgid "Select a network adapter"
 msgstr "Selecteer een netwerkadapter"
@@ -18505,16 +18476,16 @@ msgid "Select all lines"
 msgstr "Alles selecteren"
 
 msgid "Select all movies in this list"
-msgstr ""
+msgstr "Alle films in deze lijst selecteren"
 
 msgid "Select all movies on this page"
-msgstr ""
+msgstr "Alle films op deze pagina selecteren"
 
 msgid "Select all related files"
 msgstr "Alle bijbehorende bestanden selecteren"
 
 msgid "Select an absolute playlist path."
-msgstr ""
+msgstr "Een absoluut afspeellijst-pad selecteren."
 
 msgid "Select an action for the current device"
 msgstr "Selecteer een actie voor het huidige apparaat"
@@ -18552,8 +18523,8 @@ msgstr "Selecteer de standaardmap voor File Commander:"
 #, python-format
 msgid "Select destination for %d movie"
 msgid_plural "Select destination for %d movies"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "Opslaglocatie voor %d film selecteren"
+msgstr[1] "Opslaglocatie voor %d films selecteren"
 
 msgid "Select destination for:"
 msgstr "Selecteer bestemming voor:"
@@ -18682,22 +18653,22 @@ msgid "Select last browsed service"
 msgstr "De laatst gekozen zender selecteren"
 
 msgid "Select maintenance candidates"
-msgstr ""
+msgstr "Onderhoudskandidaten selecteren"
 
 msgid "Select movie / Mark or unmark movie"
-msgstr ""
+msgstr "Film selecteren / markeren of demarkeren"
 
 msgid "Select movie information or artwork for the receiver display. Small displays fall back to a text layout."
-msgstr ""
+msgstr "Filminformatie of beeldmateriaal voor het display van de ontvanger selecteren. Bij kleine displays wordt in plaats daarvan een op tekst gebaseerde indeling gebruikt."
 
 msgid "Select movies inside or outside the trashcan separately."
-msgstr ""
+msgstr "Films binnen of buiten de prullenbak afzonderlijk selecteren."
 
 msgid "Select one movie to edit its information."
-msgstr ""
+msgstr "Eén film selecteren om de gegevens ervan te bewerken."
 
 msgid "Select one movie to rename its file."
-msgstr ""
+msgstr "Eén film selecteren om die te hernoemen."
 
 msgid "Select only highlighted file"
 msgstr "Alleen het gemarkeerd bestand selecteren"
@@ -18747,6 +18718,9 @@ msgstr "Selecteer de AM/PM weergave voor een 12 uursklok."
 
 msgid "Select the DNS server(s) that will be used to lookup hostnames to resolve IP addresses."
 msgstr "De gegevensbron van de default DNS instellingen selecteren."
+
+msgid "Select the GStreamer categories to be logged."
+msgstr "Alleen log debug informatie van een GStreamer categorie. * dit betekent alle categorieën."
 
 msgid "Select the HDMI colorimetry to be used while HDR content is shown. This option is only used if 'HDMI colorimetry' is set to 'Auto'."
 msgstr "Selecteer de HDMI-kleurmetrie die moet worden gebruikt voor het afspelen van HDR-content. Deze optie wordt alleen gebruikt wanneer 'HDMI-kleurruimte' is ingesteld op 'Automatisch'."
@@ -18984,7 +18958,7 @@ msgid "Select the end time before which this timer can be activated. After this 
 msgstr "Selecteer de eindtijd voordat deze timer kan worden geactiveerd. Wanneer dit tijdstip is verstreken, zal de timer niet langer worden geactiveerd, zelfs niet wanneer aan andere voorwaarden is voldaan."
 
 msgid "Select the existing movie player behavior for the EXIT button."
-msgstr ""
+msgstr "Het gedrag van de bestaande movie player selecteren voor de EXIT toets."
 
 msgid "Select the fast scan provider and press BLUE to start the scan."
 msgstr "Selecteer de FastScan provider en druk BLAUW om de scan te starten."
@@ -19019,7 +18993,7 @@ msgid "Select the initial position of the timeline marker. The marker is the ver
 msgstr "Selecteer de positie van de tijdlijn in de Grafische EPG. Dit is de verticale lijn die de actuele tijd markeert. Bij een hoger getal zal de tijdlijn naar rechts schuiven en meer historie tonen en minder komende programma's."
 
 msgid "Select the initial view when a movie database is enabled. The View action switches between local folders and the movie library."
-msgstr ""
+msgstr "De beginweergave selecteren wanneer een filmdatabase is ingeschakeld. De Weergave schakelt tussen lokale mappen en de filmbibliotheek."
 
 msgid "Select the input connector you want to use."
 msgstr "Selecteer de gewenste aansluiting."
@@ -19043,6 +19017,9 @@ msgstr ""
 "LET OP: De wijziging is pas zichtbaar nadat\n"
 "de Plugin Browser opnieuw is gestart!"
 
+msgid "Select the level of detail to be added to the GStreamer log files."
+msgstr "Detailniveau van het GStreamer log."
+
 msgid "Select the list of LCN rules to be applied to the scan."
 msgstr "Kies de lijst met LCN-regels die op de scan toegepast moeten worden."
 
@@ -19056,13 +19033,16 @@ msgid "Select the location where the picon files will be installed."
 msgstr "De locatie voor de Picons opgeven."
 
 msgid "Select the lowest frequency these CPU cores may run at."
-msgstr ""
+msgstr "De laagste frequentie selecteren waarop deze CPU-kernen mogen draaien."
 
 msgid "Select the lowest frequency these CPU cores may run at. This frequency is also used in standby."
 msgstr "Selecteer de laagste frequentie waarop deze CPU-kernen mogen werken. Deze frequentie wordt ook gebruikt tijdens Stand-by."
 
 msgid "Select the manufacturer of your SCR device. If the manufacturer is not listed, set 'SCR' to 'User defined' and enter the device parameters manually according to its specifications."
 msgstr "Selecteer de fabrikant van uw SCR-apparaat. Wanneer deze niet in de lijst voorkomt, stelt u 'SCR' in op 'door gebruiker gedefinieerd' en geeft u vervolgens de parameters handmatig in volgens de specs van het apparaat."
+
+msgid "Select the maximum size of any single log file. Larger files are trimmed regularly by removing the oldest entries."
+msgstr "Hier geeft u aan hoeveel ruimte de debug logs mogen gebruiken. Als die ruimte bereikt wordt, worden de oudste logs het eerste verwijderd."
 
 msgid "Select the method of restoring screen resolution and framebuffer when leaving teletext."
 msgstr "Selecteer de methode voor het herstellen van de schermresolutie en framebuffer bij het verlaten van Teletekst."
@@ -19086,13 +19066,13 @@ msgid "Select the mountpoint for the device."
 msgstr "Selecteer een mountpunt voor het apparaat."
 
 msgid "Select the movie folder to scan, including subfolders"
-msgstr ""
+msgstr "De filmmap selecteren om te scannen, inclusief submappen"
 
 msgid "Select the movie path"
 msgstr "Selecteer het opnamepad"
 
 msgid "Select the movie selection screen layout supplied by the skin."
-msgstr ""
+msgstr "De door de skin geleverde schermindeling voor de filmselectie selecteren."
 
 msgid "Select the network data rate below which the timer should activate as specified. Traffic above this rate with deactivate the timer."
 msgstr "Selecteer het netwerkverkeer waaronder de Timer moet worden geactiveerd als opgegeven. Bij netwerkverkeer boven deze waarde zal de Timer worden gedeactiveerd."
@@ -19113,6 +19093,12 @@ msgstr "Selecteer het volgende item in de lijst of ga met de cursor naar rechts"
 msgid "Select the next item in the list"
 msgstr "Selecteer het volgende item in de lijst"
 
+msgid "Select the number of Python crashes that will show the crash screen and write a crash log. Later crashes are hidden until the restart limit has been reached. If 'Never' is selected the first crash will still be logged."
+msgstr "Bij 'nooit' zal toch een crash log worden opgeslagen bij de eerste crash."
+
+msgid "Select the number of crashes for which a recovery will be attempted before a GUI restart is forced. If 'Never' is selected a GUI restart will be forced after 100 crashes."
+msgstr "Bij 'nooit' zal een geforceerde herstart toch plaatsvinden na 100 crashes."
+
 msgid "Select the number of events to be kept in the time shift buffer. Events in excess of this limit will be removed during cleanup. A buffer may contain several physical file parts, which count as one. Buffers still in use remain protected, so the limit may be temporarily exceeded."
 msgstr "Selecteer het aantal programma's dat in de timeshift-buffer moet worden opgeslagen. Overtollige programma's worden tijdens het opruimen verwijderd. Een buffer kan uit meerdere bestand-segmenten bestaan, die gezamenlijk als één buffer worden geteld. Buffers die op dat moment in gebruik zijn, blijven ongewijzigd; de limiet kan daarom tijdelijk worden overschreden."
 
@@ -19121,6 +19107,9 @@ msgstr "Het aantal zenderregels instellen."
 
 msgid "Select the number of times to retry a task if an error occurs when running the task."
 msgstr "Het aantal herhaalde pogingen voor een taak selecteren wanneer er tijdens het uitvoeren van die taak een fout optreedt."
+
+msgid "Select the playlist to load."
+msgstr ""
 
 msgid "Select the preferred service information to display, in addition to the service number, for the service selection pop up screen."
 msgstr "Selecteer de zenderinformatie, die als naast het zendernummer op het Pop-up scherm voor de zenderkeuze moeten worden getoond."
@@ -19312,7 +19301,7 @@ msgid "Select video output port with UP/DOWN buttons"
 msgstr "Selecteer de video-uitgang met de OMHOOG/OMLAAG knoppen"
 
 msgid "Select view and sorting for this movie list"
-msgstr ""
+msgstr "Weergave en sortering voor deze filmlijst selecteren"
 
 msgid "Select what action to take when reaching the end of a media file during playback."
 msgstr "U kunt instellen wat er moet gebeuren bij het einde van het afspelen."
@@ -19520,13 +19509,13 @@ msgid "Serial number"
 msgstr "Serienummer"
 
 msgid "Series"
-msgstr ""
+msgstr "Series"
 
 msgid "Series episode sort order"
-msgstr ""
+msgstr "Sorteervolgorde van serieafleveringen"
 
 msgid "Series information and episode numbers"
-msgstr ""
+msgstr "Serie-informatie en afleveringsnummers"
 
 msgid "Serious Classical"
 msgstr "Serieus klassiek"
@@ -19713,7 +19702,7 @@ msgid "Set As Startup Service"
 msgstr "Als startzender instellen"
 
 msgid "Set Base Time"
-msgstr "Standaardtijd instllen"
+msgstr "Standaardtijd instellen"
 
 msgid "Set CI Boot delay."
 msgstr "De CI Boot vertraging instellen."
@@ -19821,7 +19810,7 @@ msgid "Set the default recording location for your timers. Press 'OK' to add new
 msgstr "Stel hier de standaard locatie in voor timers'. Druk op 'OK' om nieuwe locaties toe te voegen; met LINKS/RECHTS kiest u uit bestaande, reeds vastgelegde locaties."
 
 msgid "Set the default sorting method."
-msgstr "Stel de standaad sorteer methode in."
+msgstr "Stel de standaard sorteer methode in."
 
 msgid "Set the delay time between repeated loops, this is used by software renderer in some skins."
 msgstr "Stel de wachttijd in voor het herhalen van een scroll-tekst, deze functie is afhankelijk van de software renderer in de gebruikte skin."
@@ -19889,6 +19878,9 @@ msgstr ""
 "\n"
 "Druk op GEEL om de tijdzone via geolocatie in te stellen."
 
+msgid "Set the time prefix for each line in the log file. The 'Boot time' is the number of seconds since your %s %s was last booted."
+msgstr "Hiermee stel je de prefix in voor elke regel in het debug log. De 'opstarttijd' is het aantal seconden sinds jou %s %s voor het laatst is opgestart."
+
 msgid "Set the time to hide the InfoBar."
 msgstr "Stel de tijd in waarna de informatiebalk verdwijnt."
 
@@ -19948,11 +19940,11 @@ msgstr "Activeren om gecodeerde opnames te decoderen in Stand-by."
 msgid "Set to 'Yes' to enable sending the same TV commands for Deep Standby as for regular Standby."
 msgstr "Wanneer u kiest voor 'Ja' worden dezelfde commando's naar de TV gestuurd voor deep standby als voor de normale standby functies."
 
-msgid "When enabled, extra information will be added to the log file to try and explain the reason why the spinner is being displayed."
-msgstr "Zet op Ja, voor debuggen en achterliggende oorzaak van spinner te vinden."
-
 msgid "Set up network"
 msgstr "Netwerkinstellingen"
+
+msgid "Set up the Plugin Browser. Here you can select which plugins are shown in the Plugin Browser."
+msgstr "Hier kunt u instellen welke plugins in de Plugin Browser zichtbaar moeten zijn."
 
 msgid "Set up tuner [TUNER]"
 msgstr "Stel tuner in [TUNER]"
@@ -20026,9 +20018,6 @@ msgstr "Netwerkadapter instellen (Samba, FTP, NFS, ...)"
 
 msgid "Setup Plugin Browser"
 msgstr "Plugin Browser instellen"
-
-msgid "Set up the Plugin Browser. Here you can select which plugins are shown in the Plugin Browser."
-msgstr "Hier kunt u instellen welke plugins in de Plugin Browser zichtbaar moeten zijn."
 
 msgid "Setup Plugins"
 msgstr "Plugins configureren"
@@ -20251,7 +20240,7 @@ msgid "Show CI messages"
 msgstr "Toon CI berichten"
 
 msgid "Show CW notifications"
-msgstr ""
+msgstr "CW-meldingen weergeven"
 
 msgid "Show Capabilities"
 msgstr "Mogelijkheden tonen"
@@ -20425,7 +20414,7 @@ msgid "Show System Plugin packages"
 msgstr "Systeem plugins"
 
 msgid "Show TS, MKV and other formats in the file information field. Classic layouts append this information to the title."
-msgstr ""
+msgstr "TS, MKV en andere indelingen in het veld voor bestandsinformatie weergeven. Bij klassieke indelingen wordt deze informatie aan de titel toegevoegd."
 
 msgid "Show Timer List"
 msgstr "Toon timers"
@@ -20449,7 +20438,7 @@ msgid "Show Web Link packages"
 msgstr "Weblinks"
 
 msgid "Show a dynamic collection across movie folders. With a movie database it uses indexed files; otherwise a read-only background task creates a snapshot."
-msgstr ""
+msgstr "Een dynamische verzameling uit verschillende filmmappen weergeven. Als er een filmdatabase aanwezig is, worden geïndexeerde bestanden gebruikt; anders maakt een alleen-lezen achtergrondtaak een snapshot."
 
 msgid "Show a spinning logo when the system is busy."
 msgstr ""
@@ -20496,7 +20485,7 @@ msgid "Show build information"
 msgstr "Toon de build-informatie"
 
 msgid "Show cached movie counts and sizes. Update the cache explicitly from Movie maintenance in the context menu. Browsing does not scan subfolders."
-msgstr ""
+msgstr "Het aantal en de grootte van de in de cache opgeslagen films weergeven. De cache kan expliciet worden bijgewerkt via de functie 'Filmonderhoud' in het contextmenu. Bij het doorzoeken worden submappen niet meegenomen."
 
 #, python-format
 msgid "Show cards with uphop %s"
@@ -20520,9 +20509,6 @@ msgstr "Toon / wijzig de kolommen"
 msgid "Show commit log information"
 msgstr "Toon commit-log informatie"
 
-msgid "Number of crashes to show and log"
-msgstr "Toon crash info op het scherm en schrijf de crashlog x keer"
-
 msgid "Show crypto icons"
 msgstr "Toon icon bij een gecodeerde zender"
 
@@ -20533,10 +20519,10 @@ msgid "Show current directory"
 msgstr "Toon de huidige map"
 
 msgid "Show current recording length"
-msgstr ""
+msgstr "Huidige opnameduur weergeven"
 
 msgid "Show cut copy number"
-msgstr ""
+msgstr "Aantal cuts weergeven"
 
 msgid "Show debug log information"
 msgstr "Toon debug-log informatie"
@@ -20602,7 +20588,7 @@ msgid "Show first picture"
 msgstr "Eerste afbeelding weergeven"
 
 msgid "Show folders"
-msgstr ""
+msgstr "Mappen tonen"
 
 msgid "Show free space in timer view"
 msgstr "Vrije ruimte weergeven in het Timeroverzicht"
@@ -20642,7 +20628,7 @@ msgid "Show last picture"
 msgstr "Laatste afbeelding weergeven"
 
 msgid "Show links to files and folders. Broken links are omitted when the directory is refreshed."
-msgstr ""
+msgstr "Koppelingen naar bestanden en mappen weergeven. Defecte koppelingen worden bij het actualiseren van de map weggelaten."
 
 msgid "Show list of bouquets"
 msgstr "Favorietenlijsten tonen"
@@ -20669,10 +20655,10 @@ msgid "Show message when recording starts"
 msgstr "Toon bericht wanneer opname begint"
 
 msgid "Show movie format"
-msgstr ""
+msgstr "Bestandsindeling van film weergeven"
 
 msgid "Show movie information"
-msgstr ""
+msgstr "Filminformatie tonen"
 
 msgid "Show movie lengths in movie list"
 msgstr "Toon opnamelengte in opnamelijst"
@@ -20735,7 +20721,7 @@ msgid "Show persistent InfoBar while paused"
 msgstr "Informatiebalk continu zichtbaar tijdens een Pauze"
 
 msgid "Show physical folders. Parent navigation, the trashcan, bookmarks, virtual collections and recognized movie structures remain accessible."
-msgstr "Fysieke mappen weergeven. De bovenliggende navigatie, de prullenbak, bladwijzers, virtuele verzamelingen en herkende filmstructuren blijven toegankelijk."
+msgstr "Fysieke mappen weergeven. De bovenliggende navigatie, de prullenbak, bladwijzers, virtuele collecties en herkende filmstructuren blijven toegankelijk."
 
 msgid "Show picon background color"
 msgstr "Toon achtergrond-kleur voor picons"
@@ -20863,7 +20849,7 @@ msgid "Show subtitle selection"
 msgstr "Toon de selectie van de ondertitels"
 
 msgid "Show symbolic links"
-msgstr ""
+msgstr "Symbolische links tonen"
 
 msgid "Show system information"
 msgstr "Toon systeem informatie"
@@ -20896,13 +20882,13 @@ msgid "Show the about screen"
 msgstr "Het informatiescherm weergeven"
 
 msgid "Show the cut copy suffix, such as _001, even when the recording title comes from metadata. This is not the number of chapter markers."
-msgstr ""
+msgstr "Het achtervoegsel van de cut copy, bijv. '_001', weergeven, ook wanneer de titel van de opname uit de metadata komt. Dit is niet het nummer van de hoofdstukmarkeringen."
 
 msgid "Show the last opkg command's output"
 msgstr "Toon de uitvoer van het laatste opkg-commando"
 
 msgid "Show the measured length of active recordings in the file information field, updated once a minute in the file view. Database views use cached metadata."
-msgstr ""
+msgstr "In het veld voor bestandsinformatie wordt de gemeten duur van actieve opnames weergegeven; in de bestandsweergave wordt dit eenmaal per minuut bijgewerkt. Databaseweergaven gebruiken in de cache opgeslagen metadata."
 
 msgid "Show the task list"
 msgstr "De takenlijst weergeven"
@@ -20941,7 +20927,7 @@ msgid "Show vertical Program Guide"
 msgstr "Toon verticale Elektronische programmagids"
 
 msgid "Show virtual folders first, or sort them among movies by the current title or recording date order."
-msgstr ""
+msgstr "Virtuele mappen eerst weergeven of ze, op basis van de huidige sortering, op titel of opnamedatum in de filmlijst plaatsen."
 
 msgid "Show warning before restart"
 msgstr "Toon een waarschuwing voor de ontvanger herstart"
@@ -20970,14 +20956,11 @@ msgstr "Showbiz"
 msgid "Showiframe"
 msgstr "Showiframe"
 
-msgid "Shows the Plugin Browser. Here you can set up installed plugins."
-msgstr "Toont de Plugin Browser. Daar kunt u de geïnstalleerde plugins configureren."
-
 msgid "Shows a QR code to open the online manual on your phone or PC"
 msgstr "Toont een QR-code om de online handleiding op een telefoon of pc te openen"
 
 msgid "Shows a short message on screen when a descrambling key (CW) arrives too late or does not open the channel. The details are always written to the debug log."
-msgstr ""
+msgstr "Een korte melding op het scherm weergeven wanneer een decoderingssleutel (CW) te laat binnenkomt of de zender niet opent. De details worden altijd naar de debug log geschreven."
 
 msgid "Shows available plugins. Here you can download and install them"
 msgstr ""
@@ -20989,6 +20972,9 @@ msgstr "Toon de beschikbare Softcams die hier gedownload en geïnstalleerd kunne
 
 msgid "Shows live TV or informations on LCD."
 msgstr "Toon Live TV of informatie op het display."
+
+msgid "Shows the Plugin Browser. Here you can set up installed plugins."
+msgstr "Toont de Plugin Browser. Daar kunt u de geïnstalleerde plugins configureren."
 
 msgid "Shows the icons when new/unseen, else will not show an icon."
 msgstr "Toon iconen voor niet bekeken opnames."
@@ -21017,9 +21003,6 @@ msgstr "Naast elkaar"
 
 msgid "Sierra Leone"
 msgstr "Sierra Leone"
-
-msgid "Sigma Designs"
-msgstr "Sigma Designs"
 
 msgid "Signal Finder"
 msgstr "Signaalzoeker"
@@ -21055,7 +21038,7 @@ msgid "Simplified Chinese"
 msgstr "Vereenvoudigd Chinees"
 
 msgid "Since the previous visit"
-msgstr ""
+msgstr "Sinds het vorige bezoek"
 
 msgid "Sindhi"
 msgstr "Sindhi"
@@ -21175,7 +21158,7 @@ msgid "Skip sensibility for '%s' button"
 msgstr "Sprong gevoeligheid van de knop '%s'"
 
 msgid "Skip this many seconds after the chosen preview starting point."
-msgstr ""
+msgstr "Na het gekozen startpunt van de preview dit aantal seconden vooruitspringen."
 
 msgid "Skip time for '%s' button"
 msgstr "Tijdsprong voor de knop '%s'"
@@ -21392,7 +21375,7 @@ msgid "Social Affairs"
 msgstr "Sociale zaken"
 
 msgid "Social/Political issues/Economics"
-msgstr "sociaal/politieke issues/ecomomie (algemeen)"
+msgstr "sociaal/politieke issues/economie (algemeen)"
 
 msgid "Social/Political/Economics"
 msgstr "Sociaal/Politiek/Economie"
@@ -21512,9 +21495,6 @@ msgstr "MiniDLNA Configuratie ontbreekt"
 msgid "Sorry feeds are down for maintenance, please try again later."
 msgstr "De feeds zijn niet actief vanwege onderhoud. Probeer het later opnieuw."
 
-msgid "Sorry, it is only possible to record 2 channels at once!"
-msgstr "Sorry, er kunnen maximaal maar 2 zenders tegelijk worden opgenomen!"
-
 msgid "Sorry no backups found!"
 msgstr "Sorry geen back-up gevonden!"
 
@@ -21524,6 +21504,9 @@ msgstr "Sorry uShare configuratie ontbreekt"
 #, python-format
 msgid "Sorry, %s has not been installed!"
 msgstr "Sorry, %s is niet geïnstalleerd!"
+
+msgid "Sorry, it is only possible to record 2 channels at once!"
+msgstr "Sorry, er kunnen maximaal maar 2 zenders tegelijk worden opgenomen!"
 
 msgid "Sorry, no backups found!"
 msgstr "Sorry, er is geen back-up gevonden!"
@@ -21569,7 +21552,7 @@ msgid "Sort by default"
 msgstr "Sorteer standaard naar"
 
 msgid "Sort folders with movies"
-msgstr ""
+msgstr "Mappen met films sorteren"
 
 msgid "Sort list by"
 msgstr "Sorteer de EPG-lijst op"
@@ -21584,10 +21567,10 @@ msgid "Sort playlists"
 msgstr "Sorteren van afspeellijsten"
 
 msgid "Sort the whole catalogue before pagination. Long PVR/File temporarily selects another order."
-msgstr ""
+msgstr "De volledige catalogus vóór het pagineren sorteren. 'Long PVR/File' kiest tijdelijk een andere volgorde."
 
 msgid "Sort this movie list"
-msgstr ""
+msgstr "Deze filmlijst sorteren"
 
 #, python-format
 msgid "Sort: Directories by %s %s; Files by %s %s."
@@ -21612,7 +21595,7 @@ msgid "Source Packages"
 msgstr "Broncode"
 
 msgid "Source and destination are identical."
-msgstr ""
+msgstr "Bron en doel zijn identiek."
 
 msgid "Source request"
 msgstr "Bronverzoek"
@@ -21761,10 +21744,10 @@ msgid "Start an instant recording"
 msgstr "Een directe opname starten"
 
 msgid "Start at the first early chapter marker"
-msgstr ""
+msgstr "Bij de eerste hoofdstukmarkering beginnen"
 
 msgid "Start at the resume position, the beginning or the first early chapter marker. Preview does not save playback positions or change watch status."
-msgstr ""
+msgstr "Beginnen op de hervatpositie, aan het begin of bij de eerste hoofdstukmarkering. De preview slaat de afspeelpositie niet op en wijzigt de afspeelstatus niet."
 
 msgid "Start date"
 msgstr "Startdatum"
@@ -21800,7 +21783,7 @@ msgid "Start or Stop service"
 msgstr "Service starten of stoppen"
 
 msgid "Start or end multi selection"
-msgstr ""
+msgstr "Multi selectie starten of beëindigen"
 
 msgid "Start or stop the selected swap"
 msgstr "De geselecteerde swap starten of stoppen"
@@ -21836,10 +21819,10 @@ msgid "Start time shift"
 msgstr "Start de Timeshift"
 
 msgid "Start view"
-msgstr ""
+msgstr "Beginweergave"
 
 msgid "Start watched movies from the beginning"
-msgstr ""
+msgstr "Reeds bekeken films vanaf het begin afspelen"
 
 msgid "Start/stop slide show"
 msgstr "Start/stop diavoorstelling"
@@ -21919,10 +21902,10 @@ msgid "Stay in time shift at buffer end (for plugins)"
 msgstr "In time-shift blijven aan het einde van de buffer (voor plugins)"
 
 msgid "Stay on the marked movie, move to the next movie, or continue in the last navigation direction."
-msgstr ""
+msgstr "Bij de gemarkeerde film blijven, naar de volgende film gaan of doorgaan in de laatst gekozen navigatierichting."
 
 msgid "Stay on the movie"
-msgstr ""
+msgstr "Bij de film blijven"
 
 msgid "Step"
 msgstr "Stap"
@@ -21967,7 +21950,7 @@ msgid "Stop entry"
 msgstr "Stop de invoer"
 
 msgid "Stop playback or preview before changing this movie."
-msgstr ""
+msgstr "Het afspelen of de preview beëindigen voordat deze film wordt gewijzigd."
 
 msgid "Stop playing this movie?"
 msgstr "Stop afspelen van deze opname?"
@@ -22144,7 +22127,7 @@ msgid "Style:"
 msgstr "Stijl:"
 
 msgid "Subchannel ID"
-msgstr ""
+msgstr "Subchannel ID"
 
 msgid "Subnet mask"
 msgstr "Subnet mask"
@@ -22351,16 +22334,16 @@ msgid "Switch config"
 msgstr "Wissel configuratie"
 
 msgid "Switch movie and file information"
-msgstr ""
+msgstr "Film- en bestandsinformatie omwisselen"
 
 msgid "Switch off HDMI sound when listening through an optical receiver."
-msgstr ""
+msgstr "Het HDMI-geluid uitschakelen wanneer het geluid via de optische uitgang wordt weergegeven."
 
 msgid "Switch off the TV to correct input"
 msgstr "Schakel de TV uit en naar de juiste ingang"
 
 msgid "Switch the fan on at"
-msgstr ""
+msgstr "Ventilator inschakelen vanaf"
 
 msgid "Switch to 720p video"
 msgstr "Naar 720p omschakelen"
@@ -22411,7 +22394,7 @@ msgid "Switch to the other column"
 msgstr "Naar de andere kolom wisselen"
 
 msgid "Switch to the recording channel"
-msgstr ""
+msgstr "Naar de opnamezender schakelen"
 
 msgid "Switch to the right column"
 msgstr "Ga naar de rechter kolom"
@@ -22420,7 +22403,7 @@ msgid "Switching to live TV - time shift is still active!"
 msgstr "Schakel over naar live-TV - Timeshift is nog actief!"
 
 msgid "Switzerland"
-msgstr "Zwitzerland"
+msgstr "Zwitserland"
 
 msgid "Symbol rate"
 msgstr "Symbolrate"
@@ -22471,10 +22454,10 @@ msgid "System Setup"
 msgstr "Systeem instellingen"
 
 msgid "System date and time"
-msgstr ""
+msgstr "Systeemdatum en tijd"
 
 msgid "System date format"
-msgstr ""
+msgstr "Datumnotatie van het systeem"
 
 msgid "System information"
 msgstr "Systeem informatie"
@@ -22552,13 +22535,13 @@ msgid "Tagalog"
 msgstr "Tagalog"
 
 msgid "Tagline"
-msgstr ""
+msgstr "Slogan"
 
 msgid "Tags"
 msgstr "Markeringen"
 
 msgid "Tags can only be edited for recordings with a .meta file."
-msgstr ""
+msgstr "Tags kunnen alleen worden bewerkt voor opnamen met een .meta-bestand."
 
 msgid "Tahitian"
 msgstr "Tahitiaans"
@@ -22773,7 +22756,7 @@ msgid "The %s %s has a limited memory capacity. A swap file is required to incre
 msgstr "Uw %s %s heeft een beperkte geheugencapaciteit. Een swap-file (wisselbestand) is nodig om de beschikbare hoeveelheid geheugen te vergroten, anders werkt de %s %s mogelijk niet goed. Selecteer het apparaat waar de swap-file moet worden opgeslagen."
 
 msgid "The %s %s reads the stored EPG data every selected number of hours."
-msgstr "Uw %s %s leest de opgelsagen EPG-data elke (uur)."
+msgstr "Uw %s %s leest de opgeslagen EPG-data elke (uur)."
 
 msgid "The %s %s stores the EPG data every selected number of hours."
 msgstr "Uw %s %s slaat de EPG-data elke (uur) op."
@@ -22952,16 +22935,16 @@ msgid "The command to wake from Standby will be sent multiple times."
 msgstr "Het commando voor opstarten uit standby zal meerdere keren verstuurd worden."
 
 msgid "The companion file changed or belongs to a movie again."
-msgstr ""
+msgstr "Het bijbehorende bestand is gewijzigd of hoort weer bij een opname."
 
 msgid "The complete movie is at the destination, but some source files could not be removed."
-msgstr ""
+msgstr "De volledige opname staat op de doellocatie, maar enkele bronbestanden konden niet worden verwijderd."
 
 msgid "The continuation recording could not be identified safely. Both recordings have been kept and will not be merged."
 msgstr "De vervolgopname kon niet met zekerheid worden geïdentificeerd. Beide opnames zijn bewaard gebleven en zullen niet worden samengevoegd."
 
 msgid "The control word received does not open this channel"
-msgstr ""
+msgstr "Het ontvangen control word opent deze zender niet"
 
 msgid "The current time shift buffer is no longer available."
 msgstr "De huidige time-shift-buffer is niet meer beschikbaar."
@@ -22971,7 +22954,7 @@ msgid "The custom mount point for '%s' is empty!"
 msgstr "Het aangepaste mount point voor '%s' is leeg!"
 
 msgid "The cut list is damaged; it was left unchanged."
-msgstr ""
+msgstr "De cut list is beschadigd; en is daarom niet gewijzigd."
 
 msgid ""
 "The default backup selection cannot be changed.\n"
@@ -22985,10 +22968,10 @@ msgstr "De standaard instelling is voor de ontwaaktijd - 5 minuten en timer star
 
 #, python-format
 msgid "The destination '%s' already exists. Choose an empty destination or move the picons manually."
-msgstr ""
+msgstr "Het doel '%s' bestaat al. Kies een leeg doel of verplaats de picons handmatig."
 
 msgid "The destination changed during the operation."
-msgstr ""
+msgstr "Het doel is tijdens de bewerking gewijzigd."
 
 msgid "The detailed information is intended for developers only."
 msgstr "Deze gedetailleerde informatie is alleen voor developers bedoeld."
@@ -23011,7 +22994,7 @@ msgstr ""
 
 #, python-format
 msgid "The fan switches on when the SoC or the RAM reaches this temperature and off again %d °C below it."
-msgstr ""
+msgstr "De ventilator schakelt in wanneer SoC of RAM deze temperatuur bereikt, en %d °C lager weer uit."
 
 #, python-format
 msgid "The file '%s' has been changed. Do you want to discard the changes?"
@@ -23053,7 +23036,7 @@ msgid "The loopthrough setting is wrong."
 msgstr "De loopthrough instelling is verkeerd."
 
 msgid "The manual maintenance scan offers watched movies only when neither the movie nor its playback position has changed within this many days. Review and select candidates in the context menu before moving them to the trashcan."
-msgstr ""
+msgstr "De handmatige onderhoudsscan toont alleen al bekeken films als zowel de film als de afspeelpositie binnen dit aantal dagen niet is gewijzigd. Controleer en selecteer de kandidaten in het contextmenu voordat ze naar de prullenbak worden verplaatst."
 
 msgid "The manufacturer STARTUP device cannot be mounted for inspection."
 msgstr "Het STARTUP apparaat van de fabrikant kan niet gemount worden voor controle."
@@ -23077,62 +23060,62 @@ msgid "The mount point '%s' is used by more than one share."
 msgstr "Het mount point '%s' wordt door meer dan één share gebruikt."
 
 msgid "The movie duration is unknown."
-msgstr ""
+msgstr "De filmduur is onbekend."
 
 msgid "The movie file is still being written. Try again later."
-msgstr ""
+msgstr "Het filmbestand wordt nog geschreven. Probeer het later opnieuw."
 
 msgid "The movie folder or companion file changed."
-msgstr ""
+msgstr "De filmmap of het bijbehorende bestand is gewijzigd."
 
 msgid "The movie is currently being recorded."
-msgstr ""
+msgstr "De film wordt op dit moment opgenomen."
 
 msgid "The movie or its playback position changed since the maintenance scan. Scan again."
-msgstr ""
+msgstr "De film of de afspeelpositie is sinds de onderhoudsscan gewijzigd. Voer de scan opnieuw uit."
 
 #. TRANSLATORS: %s is a comma separated list of file paths.
 #, python-format
 msgid "The operation failed. Some files remain at the destination: %s"
-msgstr ""
+msgstr "De bewerking is mislukt. Op de doellocatie blijven enkele bestanden achter: %s"
 
 msgid "The original location is unknown. Use Move to select a destination."
-msgstr ""
+msgstr "De oorspronkelijke locatie is onbekend. Gebruik 'Verplaatsen' om een doel te kiezen."
 
 msgid "The panic channel was not found. Please select it again in Channel Selection Settings."
 msgstr "De paniekzender is niet gevonden. Selecteer deze opnieuw in de instellingen voor de zenderlijst instellingen."
 
 msgid "The picon destination has too few free file entries (inodes). Select a smaller picon package or another storage device."
-msgstr ""
+msgstr "Het picon-doel heeft te weinig vrije bestandsitems (inodes). Kies een kleiner piconpakket of een ander opslagmedium."
 
 msgid "The picon destination is read-only or does not have enough free space."
-msgstr ""
+msgstr "Het picon-doel is alleen-lezen of heeft niet genoeg vrije opslagruimte."
 
 msgid "The picon destination must be outside the existing picon directory."
-msgstr ""
+msgstr "Het picon-doel moet buiten de bestaande piconmap liggen."
 
 msgid "The picon package could not be installed. Check the install location, free space and available file entries (inodes) on the image and the destination."
-msgstr ""
+msgstr "Het piconpakket kan niet worden geïnstalleerd! Controleer de installatielocatie, de vrije opslagruimte en het aantal beschikbare bestandsitems (inodes) op de image en de doellocatie."
 
 #, python-format
 msgid "The picon path '%s' is not a directory."
-msgstr ""
+msgstr "Het piconpad '%s' is geen map."
 
 msgid "The picon storage device is read-only or full."
-msgstr ""
+msgstr "Het picon-opslagapparaat is alleen-lezen of vol."
 
 msgid "The play queue is empty"
-msgstr ""
+msgstr "Afspeellijst is leeg"
 
 #, python-format
 msgid "The playlist '%s' already exists. Do you want to replace it?"
-msgstr ""
+msgstr "De afspeellijst '%s' bestaat al. Deze vervangen?"
 
 msgid "The playlist contains too many movies."
-msgstr ""
+msgstr "De afspeellijst bevat te veel films."
 
 msgid "The playlist is too large."
-msgstr ""
+msgstr "De afspeellijst is te groot."
 
 msgid "The positioner tuner is currently unavailable. Stop recordings or other services using this tuner and try again."
 msgstr ""
@@ -23140,7 +23123,7 @@ msgstr ""
 "Stop eventuele opnames of andere diensten die van deze tuner gebruikmaken en probeer het daarna opnieuw."
 
 msgid "The preview shows the first 20 filenames."
-msgstr ""
+msgstr "De preview toont de eerste 20 bestandsnamen."
 
 msgid "The previous mount point is already in use."
 msgstr "De vorige mount wordt al gebruikt."
@@ -23150,16 +23133,16 @@ msgid "The process will take approximately %d minutes to complete."
 msgstr "Dit zal ongeveer %d minuten duren."
 
 msgid "The recording changed while the operation was running."
-msgstr ""
+msgstr "De opname is tijdens de lopende bewerking gewijzigd."
 
 msgid "The recording end time has already passed."
 msgstr "De eindtijd van de opname is al verstreken."
 
 msgid "The recording is still running. Switch to its live channel?"
-msgstr ""
+msgstr "De opname loopt nog. Overschakelen naar de live zender?"
 
 msgid "The recording metadata is too large; it was left unchanged."
-msgstr ""
+msgstr "De metagegevens van de opname zijn te groot; ze zijn ongewijzigd gelaten."
 
 msgid "The requested recording conflicts with other timers. What do you want to do?"
 msgstr "De opgevraagde opname conflicteert met andere timers. Wat wil je doen?"
@@ -23184,7 +23167,7 @@ msgid "The running Enigma2 version cannot safely save an active time shift buffe
 msgstr "Deze Enigma2-versie kan de actieve time shift buffer niet veilig opslaan."
 
 msgid "The running image slot could not be identified. Nothing was flashed."
-msgstr ""
+msgstr "Het slot voor de actieve image kan niet worden geïdentificeerd! Er is niets geflasht."
 
 msgid "The running system's file system cannot be checked."
 msgstr "Het bestandssysteem van het draaiende systeem kan niet worden gecontroleerd."
@@ -23193,7 +23176,7 @@ msgid "The saved PIN was cleared."
 msgstr "De opgeslagen pincode is verwijderd."
 
 msgid "The selected MultiBoot slot is unavailable. Nothing was flashed."
-msgstr ""
+msgstr "Het geselecteerde MultiBoot-slot is niet beschikbaar! Er is niets geflasht."
 
 msgid ""
 "The selected channel doesn't support VPS for manually programmed timers!\n"
@@ -23210,13 +23193,13 @@ msgstr "Het geselecteerde apparaat is te klein. Er is minimaal 3 GB vereist."
 
 #. TRANSLATORS: %(count)d is the number of movies being recorded and %(total)d the number of selected movies.
 msgid "The selected movie is being recorded."
-msgstr ""
+msgstr "De geselecteerde film wordt opgenomen."
 
 msgid "The selected storage device is no longer available."
 msgstr "Het geselecteerde opslagapparaat is niet langer beschikbaar."
 
 msgid "The selection has changed. Please open the menu again."
-msgstr ""
+msgstr "De selectie is gewijzigd. Open het menu opnieuw."
 
 msgid "The service list is reloaded."
 msgstr "De zenderlijst is opnieuw geladen."
@@ -23276,19 +23259,19 @@ msgid "The timer file '%s' is corrupt and could not be loaded."
 msgstr "Het Timer bestand '%s' is beschadigd en kan niet worden geladen."
 
 msgid "The trash index is damaged."
-msgstr ""
+msgstr "De prullenbak is beschadigd."
 
 msgid "The trash index is too large."
-msgstr ""
+msgstr "De prullenbak-index is te groot."
 
 msgid "The trash index must not be a symbolic link."
-msgstr ""
+msgstr "De prullenbak-index mag geen symbolische link zijn."
 
 msgid "The trashcan and the movie must be on the same mounted filesystem. No files were copied."
-msgstr ""
+msgstr "De prullenbak en de film moeten op hetzelfde mounted bestandssysteem staan. Er zijn geen bestanden gekopieerd."
 
 msgid "The trashcan must be a directory on the movie's filesystem."
-msgstr ""
+msgstr "De prullenbak moet een map op het bestandssysteem van de film zijn."
 
 msgid ""
 "The unicable connection setting is wrong.\n"
@@ -23326,6 +23309,9 @@ msgstr "Er zijn geen acties beschikbaar om '%s' te verwerken!"
 
 msgid "There are no items currently available for this screen."
 msgstr "Er zijn op dit moment geen items beschikbaar voor dit scherm."
+
+msgid "There are no movies to play in this list."
+msgstr ""
 
 msgid "There are no repositories defined so commit logs are unavailable!"
 msgstr "Er zijn geen repositories ingesteld, daarom zijn er geen commit-logs beschikbaar!"
@@ -23404,11 +23390,14 @@ msgid "This device has multiple mount points. Unmount them before checking the f
 msgstr "Dit apparaat heeft meerdere mount points. Unmount deze los voordat u het bestandssysteem controleert."
 
 msgid "This directory is locked for movie file changes."
-msgstr ""
+msgstr "Deze map is vergrendeld voor wijzigingen aan filmbestanden."
 
 #, python-format
 msgid "This field allows you to search an additional symbol rate up to %s."
 msgstr "Middels dit veld kunt u zoeken naar een additionele symbol rate tot %s."
+
+msgid "This folder is locked by a parent folder."
+msgstr ""
 
 msgid "This function is not available as processing of large files may take too long to run on this hardware."
 msgstr "Deze functie is niet beschikbaar omdat de verwerking van grote bestanden te lang zou duren op deze hardware."
@@ -23443,7 +23432,7 @@ msgid "This menu offers options related managing the software on the %s %s."
 msgstr "Software voor uw %s %s beheren."
 
 msgid "This movie is currently unavailable. Check its storage device or network mount."
-msgstr ""
+msgstr "Deze film is momenteel niet beschikbaar. Controleer het opslagmedium en/of de netwerkkoppeling."
 
 msgid "This offset will only be used if the channel does not have its own volume offset."
 msgstr "Deze offset wordt alleen gebruikt wanneer de zender geen eigen volume offset heeft."
@@ -23476,7 +23465,7 @@ msgstr ""
 "(Default: 0)"
 
 msgid "This option allows you to change the virtual loudspeaker position."
-msgstr "Met deze optie kunt u de virtuele luidspeaker positie wijzigen."
+msgstr "Met deze optie kunt u de virtuele luidspreker positie wijzigen."
 
 msgid "This option allows you to choose from the two channel lists that are available."
 msgstr "Hier kunt u kiezen tussen de standaard zenderlijst of een eenvoudige zenderlijst. Wanneer dit mogelijk is in de skin."
@@ -23602,11 +23591,6 @@ msgstr "Deze instelling bepaalt de algemene audiovertraging van stereo geluidstr
 msgid "This option set the level of suppression of mosquito noise (Mosquito Noise is random aliasing as a result of strong compression). Obviously this goes at the cost of picture details."
 msgstr "Met deze optie bepaalt u de mate van mosquito-ruis onderdrukking. Mosquito-ruis is een vervorming van het beeld als gevolg van een te sterke compressie. Een correctie gaat vaak ten koste van de beeldkwaliteit. (Default: 0)"
 
-msgid "This option sets the picture contrast."
-msgstr ""
-"Hier stelt u het beeldcontrast in.\n"
-"(Default: 128)"
-
 msgid "This option sets the picture brightness."
 msgstr ""
 "Hier stelt u de beeldhelderheid in.\n"
@@ -23616,6 +23600,11 @@ msgid "This option sets the picture color space."
 msgstr ""
 "Hier stelt u de kleurruimte in.\n"
 "(Default: EDID (Auto))"
+
+msgid "This option sets the picture contrast."
+msgstr ""
+"Hier stelt u het beeldcontrast in.\n"
+"(Default: 128)"
 
 msgid "This option sets the picture flesh tones."
 msgstr ""
@@ -23648,25 +23637,22 @@ msgstr ""
 "(Default: 0)"
 
 msgid "This playlist contains unsupported files. Play queues support video and audio files; open DVD images individually."
-msgstr ""
+msgstr "Deze afspeellijst bevat niet-ondersteunde bestanden. Afspeellijsten ondersteunen video- en audiobestanden. Open dvd-images afzonderlijk."
 
 msgid "This provider supplies movie information but no browsable library."
-msgstr ""
+msgstr "Deze aanbieder biedt filminformatie, maar geen doorzoekbare mediatheek."
 
 msgid "This recording has already ended."
 msgstr "Deze opname is al beëindigd."
 
 msgid "This service is not a local movie file."
-msgstr ""
+msgstr "Dit is geen lokaal filmbestand."
 
 msgid "This service is protected by a parental control PIN!"
 msgstr "Deze zender is beveiligd met een PIN-code (kinderslot)!"
 
-msgid "Set the time prefix for each line in the log file. The 'Boot time' is the number of seconds since your %s %s was last booted."
-msgstr "Hiermee stel je de prefix in voor elke regel in het debug log. De 'opstarttijd' is het aantal seconden sinds jou %s %s voor het laatst is opgestart."
-
 msgid "This setting allows the tuner configuration to be a duplication of another configured tuner."
-msgstr "Deze instelling maakt het mogelijk de tuner instelling van een andere tuner te kopieren."
+msgstr "Deze instelling maakt het mogelijk de tuner instelling van een andere tuner te kopiëren."
 
 msgid "This setting can help improve signal quality or prevent issues with longer HDMI cables."
 msgstr "Met deze instelling kunt u mogelijk de signaal kwaliteit of problemen verhelpen die ontstaan bij langere HDMI kabels."
@@ -23716,7 +23702,7 @@ msgid "Tigrinya"
 msgstr "Tigrinya"
 
 msgid "Tiles"
-msgstr ""
+msgstr "Tegels"
 
 msgid "Time"
 msgstr "Tijd & Datum"
@@ -23920,10 +23906,10 @@ msgid "Title"
 msgstr "Titel"
 
 msgid "Title (A–Z)"
-msgstr ""
+msgstr "Titels (A–Z)"
 
 msgid "Title (Z–A)"
-msgstr ""
+msgstr "Titels (Z–A)"
 
 msgid "Title properties"
 msgstr "Titel instellingen"
@@ -23957,7 +23943,7 @@ msgid "Toggle HDMI-In PiP"
 msgstr "Wissel HDMI In PiP"
 
 msgid "Toggle HDMI-In full screen"
-msgstr "Schakel HDMI-in vol-sherm modus in/uit"
+msgstr "Schakel HDMI-in vol-scherm modus in/uit"
 
 msgid "Toggle LCD LiveTV"
 msgstr "Wissel tussen display en live TV"
@@ -24026,7 +24012,7 @@ msgid "Toggle selections"
 msgstr "Selectiemogelijkheid kiezen"
 
 msgid "Toggle series grouping for this folder"
-msgstr ""
+msgstr "Seriegroepering voor deze map in-/uitschakelen"
 
 msgid "Toggle service name display"
 msgstr "Weergave van de zendernaam in- of uitschakelen"
@@ -24059,16 +24045,16 @@ msgid "Tonga"
 msgstr "Tonga"
 
 msgid "Too many candidates. Scan a smaller movie folder."
-msgstr ""
+msgstr "Te veel kandidaten. Doorzoek een kleinere filmmap."
 
 msgid "Too many entries. Scan a smaller movie folder."
-msgstr ""
+msgstr "Te veel items. Doorzoek een kleinere filmmap."
 
 msgid "Too many movies. Scan a smaller movie folder."
-msgstr ""
+msgstr "Te veel films. Doorzoek een kleinere filmmap."
 
 msgid "Too many pending movie database changes. Reconnect the database first."
-msgstr ""
+msgstr "Te veel openstaande wijzigingen in de filmdatabase. Herstel eerst de verbinding met de database."
 
 msgid "Top"
 msgstr "Boven"
@@ -24114,7 +24100,7 @@ msgid "Track"
 msgstr "Spoor"
 
 msgid "Track language"
-msgstr ""
+msgstr "Taal van het audiospoor"
 
 msgid "Traditional"
 msgstr "Traditioneel"
@@ -24132,7 +24118,7 @@ msgid "Transcoding"
 msgstr "Transcoding"
 
 msgid "Transfer characteristics"
-msgstr ""
+msgstr "Overdrachtskarakteristieken"
 
 msgid "Translate Subs On This Service"
 msgstr "Ondertiteling bij deze zender vertalen"
@@ -24225,9 +24211,6 @@ msgstr "Probeert gebruikte transponders op het kabelnetwerk te vinden. Een ogenb
 
 msgid "Try to find used transponders in terrestrial network.. please wait..."
 msgstr "Probeer gebruikte transponders te vinden in het DVB-T netwerk... Een ogenblik geduld..."
-
-msgid "When enabled, try to prevent restarts for recoverable software errors so as to maintain the availability of the receiver."
-msgstr "Probeer herstarten te voorkomen voor software fouten, en behoud de beschikbaarheid van de ontvanger."
 
 msgid "Try to send repeated commands if not all commands were executed (e.g. TV wake up, but not switched to correct input)."
 msgstr "Probeer herhaalde commando's te sturen wanneer niet alle commando's worden uitgevoerd. (Bijvoorbeeld de TV wordt ingeschakeld maar niet naar de juiste poort)."
@@ -24521,10 +24504,10 @@ msgstr "Oekraïens"
 
 #, python-format
 msgid "Unable to access '%s'."
-msgstr ""
+msgstr "Geen toegang tot '%s'."
 
 msgid "Unable to access the script directory."
-msgstr ""
+msgstr "Geen toegang tot de scriptmap."
 
 #, python-format
 msgid ""
@@ -24536,7 +24519,7 @@ msgstr ""
 
 #, python-format
 msgid "Unable to change the picon storage location: %s"
-msgstr ""
+msgstr "De picon-opslaglocatie kan niet worden gewijzigd: %s"
 
 #, python-format
 msgid "Unable to check HDD replacement: %s"
@@ -24560,7 +24543,7 @@ msgid "Unable to load package information!"
 msgstr "Kan pakketinformatie niet laden!"
 
 msgid "Unable to move the movie without overwriting existing files."
-msgstr ""
+msgstr "De film kan niet worden verplaatst zonder bestaande bestanden te overschrijven."
 
 #, python-format
 msgid "Unable to open tuner (%d)"
@@ -24568,7 +24551,7 @@ msgstr "Kan tuner (%d) niet openen"
 
 #, python-format
 msgid "Unable to prepare picon storage: %s"
-msgstr ""
+msgstr "De picon-opslag kan niet worden voorbereid: %s"
 
 msgid "Unable to prepare the bouquet update. The scan will continue without updating bouquets."
 msgstr "De Favorietenlijst update kan niet worden voorbereid. De scan wordt voortgezet zonder de Favorietenlijsten bij te werken."
@@ -24622,7 +24605,7 @@ msgid "Unable to validate the Unicable position for LNB %d: %s!"
 msgstr "Kan de Unicable positie voor LNB %d: %s niet controleren!"
 
 msgid "Unassigned / pending recordings"
-msgstr ""
+msgstr "Niet-toegewezen / openstaande opnamen"
 
 msgid "Unattended upgrade without GUI"
 msgstr "Update zonder toezicht en GUI"
@@ -24632,7 +24615,7 @@ msgstr "Niet beschikbaar"
 
 #, python-format
 msgid "Unavailable: %s"
-msgstr ""
+msgstr "Niet beschikbaar: %s"
 
 msgid "Undefined"
 msgstr "Onbekend"
@@ -24735,13 +24718,17 @@ msgid "Unless set to 'disabled' you get a preview of channels inside the EPG lis
 msgstr "Wanneer geactiveerd dan ziet u de zender als voorbeeld achter de EPG. Als u op 'OK' drukt wordt de gekozen zender getoond; na een tweede keer op 'OK', gaat u naar die zender. Drukt u op 'EXIT', dan gaat u terug naar de zender waar u vandaan kwam."
 
 msgid "Unlimited"
+msgstr "Onbeperkt"
+
+#, python-format
+msgid "Unlock the folder '%s'?"
 msgstr ""
 
 msgid "Unmark As Dedicated 3D Service"
 msgstr "Déselecteer deze zender als 3D zender"
 
 msgid "Unmark movie"
-msgstr ""
+msgstr "Filmmarkering verwijderen"
 
 msgid "Unmount"
 msgstr "Unmount"
@@ -24775,7 +24762,7 @@ msgid "Unused %s"
 msgstr "Ongebruikt %s"
 
 msgid "Unwatched"
-msgstr ""
+msgstr "Niet bekeken"
 
 msgid "Unzipping Image"
 msgstr "Image wordt uitgepakt"
@@ -24787,7 +24774,7 @@ msgid "Up / Active"
 msgstr "Up / Actief"
 
 msgid "Up to 256 folders can be hidden."
-msgstr ""
+msgstr "Er kunnen maximaal 256 mappen worden verborgen."
 
 msgid "Up to 50 Mbps"
 msgstr "Tot 50 Mbps"
@@ -24817,13 +24804,13 @@ msgid "Update finished!"
 msgstr "Update voltooid!"
 
 msgid "Update folder statistics"
-msgstr ""
+msgstr "Mapstatistieken bijwerken"
 
 msgid "Update latest recordings"
-msgstr ""
+msgstr "Nieuwste opnamen bijwerken"
 
 msgid "Update movie folder snapshot"
-msgstr ""
+msgstr "Snapshot van filmmap bijwerken"
 
 msgid "Update outdated bouquet entries"
 msgstr "Verouderde Favorietenlijst vermeldingen bijwerken"
@@ -24857,10 +24844,10 @@ msgid "Updating"
 msgstr "Bezig met update"
 
 msgid "Updating library index..."
-msgstr ""
+msgstr "Bibliotheekindex wordt bijgewerkt…"
 
 msgid "Updating movie folder snapshot in Tasks"
-msgstr ""
+msgstr "Snapshot van filmmap bijwerken onder 'Taken'"
 
 msgid "Updating package list."
 msgstr "Pakkettenoverzicht actualiseren."
@@ -25017,7 +25004,7 @@ msgid "Use a DNS cache to locally store recent DNS lookups to improve performanc
 msgstr "Gebruik een DNS-cache om recente DNS lookups lokaal op te slaan; dit verbetert de prestaties en vermindert zowel de latentie als het uitgaande dataverkeer."
 
 msgid "Use an absolute filename ending in .m3u or .m3u8."
-msgstr ""
+msgstr "Gebruik een absolute bestandsnaam die eindigt op '.m3u' of '.m3u8'."
 
 msgid "Use an alternative smaller screen."
 msgstr "Gebruik een ander scherm."
@@ -25047,7 +25034,7 @@ msgid "Use circular LNB"
 msgstr "Gebruik de circulaire LNB"
 
 msgid "Use configured defaults"
-msgstr ""
+msgstr "Geconfigureerde standaardwaarden gebruiken"
 
 msgid "Use defaults"
 msgstr "Default waarden"
@@ -25089,10 +25076,13 @@ msgid "Use legacy navigation"
 msgstr "Oude navigatie gebruiken"
 
 msgid "Use normal end-of-movie action"
-msgstr ""
+msgstr "De gebruikelijke actie aan het einde van de film gebruiken"
 
 msgid "Use official channel numbering"
 msgstr "Gebruik officiële zendernummers"
+
+msgid "Use one connection for IPTV playback and recording"
+msgstr ""
 
 msgid "Use only DNSSEC servers"
 msgstr "Alleen DNSSEC servers gebruiken"
@@ -25116,10 +25106,10 @@ msgid "Use power measurement"
 msgstr "Meet stroom verbruik"
 
 msgid "Use relative dates or the configured system date format, with or without the time."
-msgstr ""
+msgstr "Gebruik relatieve datums of de geconfigureerde systeemdatumnotatie, optioneel met of zonder tijd."
 
 msgid "Use selected sorting"
-msgstr ""
+msgstr "Geselecteerde sortering gebruiken"
 
 msgid "Use skin default"
 msgstr "Gebruik de standaard skin"
@@ -25181,22 +25171,22 @@ msgid "Use the current selection and exit"
 msgstr "De huidige selectie gebruiken en afsluiten"
 
 msgid "Use the database title when available, the original recording title, or the filename. Title cleanup applies after this choice. Grouped series keep their series title."
-msgstr ""
+msgstr "Gebruik de databasetitel (indien beschikbaar), de oorspronkelijke titel van de opname of de bestandsnaam. Na deze keuze worden de titels opgeschoond. Gegroepeerde series behouden hun serietitel."
 
 msgid "Use the existing default playback location. Press OK to select a folder."
-msgstr ""
+msgstr "Gebruik de bestaande standaard afspeellocatie. Druk op OK om een map te kiezen."
 
 msgid "Use the extended List"
 msgstr "Gebruik de uitgebreide lijst"
 
 msgid "Use the normal end action, ask, or switch to the recording channel when playback catches up with a local recording that is still running."
-msgstr ""
+msgstr "Gebruik de normale stopactie, vraag om bevestiging of schakel over naar de opnamezender wanneer het afspelen een nog lopende lokale opname inhaalt."
 
 msgid "Use the selected sort order, keep folders first, or sort folders together with movie files."
-msgstr ""
+msgstr "Gebruik de geselecteerde sorteervolgorde. Zet mappen bovenaan of sorteer ze samen met de filmbestanden."
 
 msgid "Use the title before this separator as the virtual folder name. An empty separator groups identical titles."
-msgstr ""
+msgstr "Gebruik de titel vóór dit scheidingsteken als naam van de virtuele map. Een leeg scheidingsteken groepeert identieke titels."
 
 msgid "Use the wizard to set up basic features"
 msgstr "Start de wizard voor de basisinstellingen"
@@ -25362,7 +25352,7 @@ msgstr ""
 "Oostenrijk:\n"
 "ORF and Servus TV\n"
 "\n"
-"Zwitzerland:\n"
+"Zwitserland:\n"
 "SF\n"
 "\n"
 "Tsjechië:\n"
@@ -25577,7 +25567,7 @@ msgid "View as list"
 msgstr "Als lijst weergeven"
 
 msgid "View for this movie list only"
-msgstr ""
+msgstr "Alleen voor deze filmselectie tonen"
 
 msgid "View mode"
 msgstr "Weergave EPG"
@@ -25629,13 +25619,13 @@ msgid "Virtual Keyboard Text:"
 msgstr "Virtueel toetsenbord tekst:"
 
 msgid "Virtual collections"
-msgstr ""
+msgstr "Virtuele collecties"
 
 msgid "Virtual folder — movie files stay in their original locations."
-msgstr ""
+msgstr "Virtuele map – filmbestanden blijven op hun oorspronkelijke opslaglocaties."
 
 msgid "Virtual folders before movies"
-msgstr ""
+msgstr "Virtuele mappen vóór films"
 
 msgid "Visual impaired commentary"
 msgstr "Commentaar voor slechtzienden"
@@ -25686,7 +25676,7 @@ msgid "Volume/Mute display timer"
 msgstr "Tijdsduur voor Volume en Mute symbool"
 
 msgid "Votes"
-msgstr ""
+msgstr "Stemmen"
 
 msgid "Vu+ MultiBoot"
 msgstr "Vu+ MultiBoot"
@@ -25716,10 +25706,10 @@ msgid "WSS on 4:3"
 msgstr "WSS bij 4:3"
 
 msgid "Wait for timesync at startup"
-msgstr "Wacht op tijdsynchronisatie bij opstareten"
+msgstr "Wacht op tijdsynchronisatie bij opstarten"
 
 msgid "Wait this long after moving the selection before starting a preview."
-msgstr ""
+msgstr "Zo lang wachten na het verplaatsen van de selectie voordat een preview wordt gestart."
 
 msgid "Waiting"
 msgstr "Wachten"
@@ -25731,7 +25721,7 @@ msgid "Waiting for partition"
 msgstr "Wacht op een verdeelpunt"
 
 msgid "Waiting for recording to stop..."
-msgstr ""
+msgstr "Wachten op het einde van de opname…"
 
 msgid "Wake from Shutdown allowed"
 msgstr "Opstarten vanuit Deep Stand-by toestaan"
@@ -25808,10 +25798,10 @@ msgid "Watch movies..."
 msgstr "Films bekijken..."
 
 msgid "Watched"
-msgstr ""
+msgstr "Bekeken"
 
 msgid "Watched from (%)"
-msgstr ""
+msgstr "Bekeken vanaf (%)"
 
 msgid "Water sport"
 msgstr "watersport"
@@ -25945,7 +25935,7 @@ msgid "When 'Enabled', the timer view will show the free space on the target dev
 msgstr "Wanneer 'Ingeschakeld' wordt in het Timeroverzicht de vrije ruimte op de harde schijf weergegeven. Hierdoor wordt het apparaat uit de slaapstand gehaald."
 
 msgid "When disabled, skip recordings already indexed by E2MDB with the same title and descriptions. If the database is unavailable or the match is uncertain, record normally."
-msgstr ""
+msgstr "Indien uitgeschakeld worden opnamen overgeslagen die al in de E2MDB zijn geïndexeerd onder dezelfde titel en met dezelfde beschrijvingen. Als de database niet beschikbaar is of de overeenkomst onduidelijk is, wordt de opname zoals gewoonlijk uitgevoerd."
 
 msgid "When enabled, AIT data will be included in http streams. This allows a client receiver to use HbbTV."
 msgstr "Indien geactiveerd, zal de AIT data worden toegevoegd aan de http-streams. Hiermee kan een cliënt-ontvanger HbbTV gebruiken."
@@ -25953,8 +25943,20 @@ msgstr "Indien geactiveerd, zal de AIT data worden toegevoegd aan de http-stream
 msgid "When enabled, EIT data will be included in http streams. This allows a client receiver to show EPG."
 msgstr "Indien geactiveerd, zal de EIT data toegevoegd worden aan de http-streams. Hiermee kan ook een cliënt-ontvanger de EPG tonen."
 
+msgid "When enabled, GStreamer debug log files will be created. GStreamer log files contain detailed information documenting most of the GStreamer actions and functions. These logs can assist the developers to find and fix issues in GStreamer."
+msgstr "Hiermee activeert u het GStreamer debug log. Deze bevat gedetailleerde informatie over elke functie van de GStreamer software."
+
+msgid "When enabled, GStreamer pipeline graph files will be created for software decoded media files. These are '.dot' files that describe the topology of the media playback pipeline, along with the capabilities negotiated in each link."
+msgstr "Hiermee kunt u GStreamer pijplijn grafieken maken. Dit zijn .dot bestanden die de topologie van de pijplijn bevatten, inclusief de hoofdletters in elke link."
+
+msgid "When enabled, MultiBoot information detected during system boot will be added to the debug log file."
+msgstr "Schakel deze optie in om MultiBoot-informatie die tijdens het opstarten van het systeem wordt gedetecteerd, toe te voegen aan het debug-logbestand."
+
 msgid "When enabled, SDT and BAT data will be included in http streams."
 msgstr "Bij \"Ja\" worden gegevens uit de SDT (Service Description Table) en BAT (Bouquet Association Table) opgenomen in HTTP-streams."
+
+msgid "When enabled, SEC/DiSEqC debug data will be added to the debug log file."
+msgstr "Deze optie activeren om uitgebreide SEC/DiSEqC debug data aan het debug log-bestand toe te voegen."
 
 msgid "When enabled, a new buffer is started for each event. When disabled, a continuous buffer is kept across different events. File systems such as FAT32 still require physical file parts, which are played as one buffer. Cleanup does not limit the size of an active buffer."
 msgstr "Wanneer dit is ingeschakeld, wordt voor elke uitzending een nieuwe buffer gestart. Wanneer dit is uitgeschakeld, wordt er één doorlopende buffer gebruikt voor meerdere uitzendingen. Bestandssystemen zoals FAT32 vereisen nog steeds fysieke bestandsdelen, die als één buffer worden afgespeeld. Het opruimen beperkt de grootte van een actieve buffer niet."
@@ -25981,6 +25983,12 @@ msgstr "Indien geactiveerd, dan kan een opname live TV onderbreken indien er gee
 
 msgid "When enabled, a warning will be displayed if a command will stop time shift. An option to stop or to continue the time shift will be displayed."
 msgstr "Wanneer ingeschakeld, wordt er een waarschuwing weergegeven wanneer een opdracht de Timeshift zou stoppen. Er verschijnt een melding om de Timeshift te stoppen of juist voort te zetten."
+
+msgid "When enabled, action map data will be added to the debug log file."
+msgstr "Activeer deze optie om gebruik van de afstandsbediening mee te nemen in het debug log bestand."
+
+msgid "When enabled, allow Samba logins from old devices or Windows systems that still use NTLMv1. Not recommended: NTLMv1 is insecure and can expose your receiver and network to attackers. Only enable this as a last resort if login fails with the correct password."
+msgstr ""
 
 msgid "When enabled, allow Samba network access without a password."
 msgstr "Wanneer ingeschakeld, is netwerktoegang via Samba zonder wachtwoord toegestaan."
@@ -26015,6 +26023,12 @@ msgstr "Bij 'Ja', moet een wachtwoord worden opgegeven om http-streams te kunnen
 msgid "When enabled, automatically save completed time shift buffers as recordings. This applies to newly started buffers. With event splitting disabled, saving starts when the buffer is stopped. Saved recordings are not removed by the time shift cleanup."
 msgstr "Wanneer ingeschakeld, worden voltooide Timeshift buffers automatisch opgeslagen als opnames. Dit geldt ook voor nieuw gestarte buffers. Als het splitsen van uitzendingen is uitgeschakeld, begint het opslaan zodra de buffer wordt gestopt. Opgeslagen opnames worden niet verwijderd tijdens het opruimen van de Timeshift."
 
+msgid "When enabled, available keyboard key map file details will be added to the debug log file."
+msgstr "Activeer deze optie om gebruik van het toetsenbord mee te nemen in het debug log bestand."
+
+msgid "When enabled, bouquet database information will be added to the debug log file."
+msgstr "Deze optie inschakelen om de Favorieten database informatie aan het debug log-bestand toe te voegen."
+
 msgid "When enabled, bypass HDMI EDID checking."
 msgstr "Wanneer ingeschakeld, wordt de HDMI EDID controle overgeslagen."
 
@@ -26027,14 +26041,38 @@ msgstr "Indien geactiveerd, dan zal een 4:3 beeldverhouding omgezet worden tot e
 msgid "When enabled, continue to the next bouquet when the last channel of the current bouquet is reached while changing channels."
 msgstr "Bij 'Ja' kunt u doorzappen naar de volgende favorietenlijst, wanneer de laatste zender in de huidige favorietenlijst bereikt is."
 
+msgid "When enabled, core dump files will be created. Core dumps are helpful for developers in case of a FATAL SIGNAL crash in the C++ code. Core dump files can be large so adjust the log space quota and select an appropriate log file location."
+msgstr "Core dumps zijn nuttig voor ontwikkelaars in geval van een FATAL SIGNAL crash in de C++ code. De typische grootte van een core dump is 110 MB, dus pas de maximaal gebruikte ruimte aan en kies de juiste locatie."
+
 msgid "When enabled, deleted recordings are moved to the trashcan, instead of being deleted immediately."
 msgstr "Kies 'Ja' wanneer u verwijderde opnames naar de prullenbak wilt verplaatsen, anders worden deze direct verwijderd."
+
+msgid "When enabled, detailed DAB+ receiver, packet, MOT and SPI information will be added to the debug log file."
+msgstr "Deze optie activeren om gedetailleerde DAB+ ontvanger, pakketten, MOT en SPI informatie aan het debug log-bestand toe te voegen."
 
 msgid "When enabled, do not automatically switch to live TV when playback reaches the end of the time shift buffer. Enable this only for plugins that require continued time shift playback, such as alternative audio plugins."
 msgstr "Wanneer ingeschakeld, wordt er niet automatisch overgeschakeld naar live-tv wanneer het afspelen het einde van de Timeshift buffer bereikt. Schakel dit alleen in voor plugins die vereisen dat het afspelen vanuit de Timeshift buffer wordt voortgezet, zoals alternatieve audio plugins."
 
 msgid "When enabled, external subtitles will be always turned on for playback movie."
 msgstr "Kies ja wanneer u externe ondertitels wilt weergegeven tijdens het afspelen van een film. Het ondertitelbestand moet dan uiteraard wel aanwezig zijn."
+
+msgid "When enabled, extra DVB details will be added to the debug log file."
+msgstr "Activeren, om extra DVB-details aan het debug-log bestand toe te voegen."
+
+msgid "When enabled, extra DVB scan data will be added to the debug log file."
+msgstr "Activeer deze optie om extra DVB scan gegevens toe te voegen aan het debug log-bestand."
+
+msgid "When enabled, extra DVB time sync data will be added to the debug log file."
+msgstr "Activeren, om extra DVB-timesync-data aan het debug-log bestand toe te voegen."
+
+msgid "When enabled, extra EPG data will be added to the debug log file."
+msgstr "Activeer deze optie om extra EPG gegevens toe te voegen aan het debug log-bestand."
+
+msgid "When enabled, extra information will be added to the log file to try and explain the reason why the spinner is being displayed."
+msgstr "Zet op Ja, voor debuggen en achterliggende oorzaak van spinner te vinden."
+
+msgid "When enabled, extra teletext details will be added to the debug log file."
+msgstr "Deze optie activeren om extra Teletekst details aan het Debug-logbestand toe te voegen."
 
 msgid "When enabled, graphical DVB subtitles are preferred over teletext subtitles, when both types are available."
 msgstr "Geef voorkeur aan grafische DVB-ondertitels t.o.v. Teletekst-ondertitels, wanneer beide beschikbaar zijn."
@@ -26045,17 +26083,26 @@ msgstr ""
 "\n"
 "U kunt kiezen tussen: Origineel, Vast of Relatief. De standaardwaarde is Origineel."
 
+msgid "When enabled, international language and country information detected during system boot will be added to the debug log file."
+msgstr "Schakel deze optie in om informatie over de internationale taal- en landinformatie die tijdens het opstarten van het systeem wordt herkend, toe te voegen aan het Debug-log bestand."
+
 msgid "When enabled, it is possible to leave the movie player with exit."
 msgstr "Wanneer geactiveerd, kan de Mediaspeler met de EXIT-knop worden afgesloten."
 
 msgid "When enabled, keep the Wi-Fi adapter in low-power scan mode during Standby to allow the receiver to be powered on by a remote network signal (Magic Packet)."
 msgstr "Wanneer ingeschakeld, blijft de wifi adapter tijdens de stand-by modus in een energiezuinige scanmodus, zodat het apparaat kan worden ingeschakeld door een extern netwerksignaal (Magic Packet)."
 
+msgid "When enabled, log files will be created. Log files contain detailed information documenting most of the system actions and functions. These logs can assist the developers to find and fix issues in the system."
+msgstr "Geeft de mogelijkheid debug-logs te activeren. Deze bevatten zeer gedetailleerde informatie over alles wat het systeem doet."
+
 msgid "When enabled, map root to nobody (more secure). When disabled, full root access is available."
 msgstr "Wanneer ingeschakeld, wordt root toegewezen aan 'nobody' (is veiliger). Indien uitgeschakeld, is de volledige root toegang beschikbaar."
 
 msgid "When enabled, measure power consumption to detect when the rotor stops turning (when supported by the tuner)."
 msgstr "Indien geactiveerd, dan wordt het door de rotor opgenomen vermogen gedetecteerd indien deze stopt met draaien (wanneer uw tuner dit ondersteund)."
+
+msgid "When enabled, network information will be added to the debug log file."
+msgstr "De optie activeren om netwerk informatie aan het debug log-bestand toe te voegen."
 
 msgid "When enabled, network trashcans are probed for cleaning."
 msgstr "Wanneer geactiveerd, worden netwerk prullenbakken ook geleegd."
@@ -26066,14 +26113,29 @@ msgstr "Wanneer geactiveerd, zijn de numerieke markeringen niet zichtbaar."
 msgid "When enabled, obtain the IP address, subnet mask, gateway, and DNS settings automatically via DHCP."
 msgstr "Wanneer ingeschakeld, worden het IP-adres, het subnet mask, de gateway en de DNS-instellingen automatisch via DHCP ingesteld."
 
+msgid "When enabled, opkg package manager output data will be added to the debug log file."
+msgstr "Activeer deze optie om 'opkg' gegevens toe te voegen aan het debug log-bestand."
+
+msgid "When enabled, playback and recording of the same IPTV stream (service type 1) share one connection to the provider. Use this when your provider allows only one connection at a time."
+msgstr ""
+
 msgid "When enabled, pressing '0' will zap you to the selected panic channel and delete your zap-history."
 msgstr "Wanneer dit is ingeschakeld, brengt een druk op 0 je direct naar de ingestelde paniekzender en wordt je Zap geschiedenis gewist."
 
 msgid "When enabled, reformat subtitles to match the width of the screen."
 msgstr "Breedte van de ondertitels automatisch aanpassen aan de breedte van het beeldscherm."
 
+msgid "When enabled, remote control definition and mapping data will be added to the debug log file."
+msgstr "Activeer deze optie om gegevens van de afstandsbediening mee te nemen in het debug log bestand."
+
+msgid "When enabled, screen names and resolution data will be added to the debug log file."
+msgstr "Activeer deze optie om schermnamen en resolutiegegevens mee te nemen in het debug log bestand."
+
 msgid "When enabled, seconds will be shown in time displays. The seconds display will be based on your selection but will be influenced by code and space requirements and the skin."
 msgstr "Wanneer ingeschakeld, worden seconden getoond in de tijdweergave. De weergave van seconden wordt mede bepaald door de vereisten voor code en ruimte en de gekozen skin."
+
+msgid "When enabled, seek/time shift debugging data will be added to the debug log file."
+msgstr "Deze optie activeren om Zoek/Timeshift gegevens toe te voegen aan het debug log-bestand."
 
 msgid "When enabled, services without EPG data will be hidden."
 msgstr "Bij 'ja' worden zenders zonder EPG niet getoond."
@@ -26084,11 +26146,17 @@ msgstr "Bij 'Ja' wordt een zendernummer bij elke zender in de lijst weergegeven.
 msgid "When enabled, show status or error messages."
 msgstr "Bij 'Ja' worden status- of foutmeldingen getoond."
 
+msgid "When enabled, show the Log Manager option in the Extensions screen."
+msgstr "De Logmanager in het Extensies-menu (BLAUW-lang) tonen of verbergen."
+
 msgid "When enabled, specify custom DNS settings for this adapter instead of using the global DNS settings."
 msgstr "Wanneer ingeschakeld, geef dan aangepaste DNS-instellingen op voor deze adapter in plaats van de algemene DNS-instellingen."
 
 msgid "When enabled, stops time shift from being used if a recording is in progress. This is advisable for USB sticks or other slow media."
 msgstr "Wanneer ingeschakeld, wordt Timeshift geblokkeerd wanneer er een opname bezig is. Dit wordt geadviseerd bij gebruik van USB-sticks of andere trage opslagmedia."
+
+msgid "When enabled, storage device information detected during system boot and hot plug events will be added to the debug log file."
+msgstr "Activeren, om tijdens het booten of via Hot-Plug gevonden informatie van opslagmedia in het Debug-Log bestand toe te voegen."
 
 msgid "When enabled, subtitles for the hearing impaired can be used."
 msgstr "Indien geactiveerd, dan kunnen de ondertitels t.b.v. slechthorenden gebruikt worden."
@@ -26104,6 +26172,9 @@ msgstr "Indien geactiveerd, dan wordt de Teletekst informatie 'gecached' waardoo
 
 msgid "When enabled, teletext subtitles will be displayed at their original position."
 msgstr "Kies hier ja om de Teletekst-ondertitels alleen op de originele positie weer te geven."
+
+msgid "When enabled, text encoding information will be added to the debug log file."
+msgstr "Deze optie activeren om tekstcodering informatie aan het debug log-bestand toe te voegen."
 
 msgid "When enabled, the PiP can be closed by pressing the EXIT button."
 msgstr "Indien geactiveerd, kan PiP (ook) beëindigd worden door op de EXIT-knop te drukken."
@@ -26154,7 +26225,7 @@ msgid "When enabled, this host's shares are listed anonymously (guest), ignoring
 msgstr "Wanneer ingeschakeld, worden de shares van deze host anoniem (als gast) weergegeven, waarbij de onderstaande gebruikersnaam/wachtwoord worden genegeerd."
 
 msgid "When enabled, this setting has more weight than 'Preferred tuner for recordings'."
-msgstr "Indien geactiveerd, dan wordt de voorkeur gegeven aan deze optie boven de optie 'Voorkeurstuner voor opname's'."
+msgstr "Indien geactiveerd, dan wordt de voorkeur gegeven aan deze optie boven de optie 'Voorkeurstuner voor opnames'."
 
 msgid "When enabled, this setting has more weight than 'Preferred tuner'."
 msgstr "Indien geactiveerd, dan wordt er voorkeur gegeven aan deze optie boven de optie 'Voorkeurstuner'."
@@ -26162,8 +26233,14 @@ msgstr "Indien geactiveerd, dan wordt er voorkeur gegeven aan deze optie boven d
 msgid "When enabled, time shift starts automatically in background after the selected time."
 msgstr "Wanneer ingeschakeld, start Timeshift na de gekozen tijd automatisch op de achtergrond."
 
+msgid "When enabled, timer debugging data will be added to the debug log file."
+msgstr "Activeer deze optie om Timer debug gegevens mee te nemen in het debug log bestand."
+
+msgid "When enabled, try to prevent restarts for recoverable software errors so as to maintain the availability of the receiver."
+msgstr "Probeer herstarten te voorkomen voor software fouten, en behoud de beschikbaarheid van de ontvanger."
+
 msgid "When enabled, turn on the software descrambling of CSA-ALT services. Takes effect with the next channel switch."
-msgstr ""
+msgstr "Indien ingeschakeld wordt softwarematige decodering van CSA-ALT-zenders geactiveerd. De wijziging wordt van kracht bij de volgende zenderwissel."
 
 msgid "When enabled, unused time shift buffers are deleted when changing services. When disabled, the buffers are managed as normal. Keeping temporary buffers does not create permanent recordings. Saved recordings are not affected."
 msgstr "Wanneer ingeschakeld, worden ongebruikte Timeshift buffers verwijderd bij het wisselen van zender. Wanneer deze functie is uitgeschakeld, worden de buffers op de normale manier beheerd. Door het bewaren van tijdelijke buffers worden geen permanente opnames gecreëerd. Opgeslagen opnames blijven bewaard."
@@ -26175,7 +26252,7 @@ msgid "When enabled, your receiver will detect activity on the VCR SCART input."
 msgstr "Indien geactiveerd, herkent de ontvanger een signaal op de VCR SCART ingang."
 
 msgid "When movie information is displayed"
-msgstr ""
+msgstr "Wanneer filminformatie wordt getoond"
 
 msgid "When nonzero, a recording will start the nominated period before the starting time indicated in the EPG."
 msgstr "Met deze optie stelt u het aantal minuten in dat de opname eerder moet starten t.o.v. het in de EPG aangegeven tijdstip."
@@ -26199,10 +26276,10 @@ msgid "When set to 'Yes' a specific Softcam can be assigned to each encrypted se
 msgstr "Wanneer 'Ja' dan kan elke gecodeerde zender aan een bepaalde Softcam worden gekoppeld."
 
 msgid "When starting a movie, keep its previous playback position as a chapter marker. Existing chapter markers remain available."
-msgstr ""
+msgstr "Bij het starten van een film blijft de vorige afspeelpositie behouden als hoofdstukmarkering. Bestaande hoofdstukmarkeringen blijven beschikbaar."
 
 msgid "When starting from the beginning, skip the recording lead-in using an early chapter marker. Resume positions and cut boundaries are respected."
-msgstr ""
+msgstr "Bij het starten vanaf het begin de voorloop van de opname overslaan met behulp van een vroege hoofdstukmarkering. Hierbij wordt rekening gehouden met hervatposities en knipgrenzen."
 
 msgid "When the content has an aspect ratio of 16:9, choose whether to scale/stretch the picture."
 msgstr ""
@@ -26229,6 +26306,9 @@ msgstr "Wanneer de receiver uit de stand-bymodus ontwaakt, meldt deze zich als d
 
 msgid "When the red box is correctly visible press the GREEN button to save the settings and exit."
 msgstr "Wanneer de randen van de rode rechthoek de randen van het TV-beeld raken, met de GROENE knop bevestigen en Exit."
+
+msgid "When the sum of the log file sizes exceeds the selected quota the oldest log files will be deleted until the quota limit is restored."
+msgstr "Maximale ruimte die de logs in beslag mogen nemen. Als dat overschreden wordt, worden de oudste het eerste verwijderd."
 
 msgid "When tuned to a service, the system normally scans the transponder for changes and saves them. Enable only if you know what you're doing."
 msgstr ""
@@ -26633,7 +26713,7 @@ msgid ""
 "Your front panel will be upgraded\n"
 "This may take a few minutes"
 msgstr ""
-"Uw frontpaneel zal worden geüpdate\n"
+"Uw frontpaneel zal worden geüpdatet\n"
 "Dit kan enkele minuten duren"
 
 msgid "Your password must have at least 5 characters."
@@ -26885,7 +26965,7 @@ msgid "config menu"
 msgstr "configuratiemenu"
 
 msgid "copy"
-msgstr "Kopiëer"
+msgstr "Kopieer"
 
 msgid "date"
 msgstr "Datum"
@@ -26944,7 +27024,7 @@ msgid "equal to"
 msgstr "gelijk aan"
 
 msgid "execute cuts (requires MovieCut plugin)"
-msgstr "Geknipte stukken overslaan (gebruik hiervoor de MovieCut plugin)"
+msgstr "Cuts uitvoeren (vereist MovieCut-plug-in)"
 
 msgid "exit DVD player or return to file browser"
 msgstr "DVD-speler afsluiten of terug naar bestandslijst"
@@ -27178,7 +27258,7 @@ msgid "remove this mark"
 msgstr "Verwijder deze markering"
 
 msgid "restoring satellites.xml not possible!"
-msgstr "herstellen satellites.xml niet mogelijkl!"
+msgstr "herstellen satellites.xml niet mogelijk!"
 
 msgid "reverse by date"
 msgstr "omgekeerd chronologisch"
@@ -27392,6 +27472,36 @@ msgstr "ja (bewaar feeds)"
 
 msgid "®"
 msgstr "®"
+
+#~ msgid "Blink the display while recording"
+#~ msgstr "Display tijdens de opname laten knipperen"
+
+#~ msgid "Blink the entire front panel display during recordings. This does not affect the REC symbol or the clock separator."
+#~ msgstr "Het volledige display aan de voorzijde tijdens opnamen laten knipperen. Uitgezonderd het opnamesymbool en het scheidingsteken van de klok."
+
+#~ msgid "Load M3U playlist"
+#~ msgstr "M3U-Playlist laden"
+
+#~ msgid "Amlogic"
+#~ msgstr "Amlogic"
+
+#~ msgid "Broadcom"
+#~ msgstr "Broadcom"
+
+#~ msgid "Crash at skin error for debug reasons"
+#~ msgstr "Crash bij skinfout voor debug informatie"
+
+#~ msgid "HiSilicon"
+#~ msgstr "HiSilicon"
+
+#~ msgid "Log Retention And Access"
+#~ msgstr "Opslag logbestanden en Toegang"
+
+#~ msgid "Select 'No' to only write a log message to the debug log file."
+#~ msgstr "Bij 'nee' zal er bij een fout in de skin alleen een melding worden gemaakt in het Debug-log."
+
+#~ msgid "Sigma Designs"
+#~ msgstr "Sigma Designs"
 
 #, python-format
 #~ msgid "%d movies"

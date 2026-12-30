@@ -22,6 +22,7 @@ from Screens.Processing import Processing
 from Screens.Screen import Screen
 from Screens.Setup import Setup
 from Tools.Directories import SCOPE_SKINS, fileReadLines, fileReadXML, fileWriteLines, resolveFilename
+from Tools.ServiceAction import ServiceAction
 
 MODULE_NAME = __name__.split(".")[-1]
 BASE_GROUP = "packagegroup-base"
@@ -713,9 +714,11 @@ class NetworkSambaSetup(Setup):
 	def __init__(self, session):
 		self.workgroup = NoSave(ConfigText(default="WORKGROUP", fixed_size=False))
 		self.guest = NoSave(ConfigYesNo(default=True))
+		self.ntlmv1 = NoSave(ConfigYesNo(default=False))
 		self.globalLine = 0
 		self.workgroupLine = 0
 		self.guestLine = 0
+		self.ntlmv1Line = 0
 		self.smbConf = fileReadLines(self.SMBCONF, default=[], source=MODULE_NAME)
 		inGlobal = False
 		for index, line in enumerate(self.smbConf):
@@ -739,23 +742,38 @@ class NetworkSambaSetup(Setup):
 						if not comment:
 							self.guest.value = value.lower() in ("yes", "true", "1")
 							self.guest.savedValue = value
+					case "ntlm auth":
+						if not comment:
+							self.ntlmv1Line = index
+							self.ntlmv1.value = value.lower() in ("yes", "true", "1", "ntlmv1-permitted")
+							self.ntlmv1.savedValue = str(self.ntlmv1.value)
 		Setup.__init__(self, session=session, setup="NetworkSamba")
 
 	def keySave(self):
-		if self.workgroupLine:
-			if self.workgroup.isChanged():
-				self.smbConf[self.workgroupLine] = f"\tworkgroup = {self.workgroup.value}"
-		elif self.globalLine and self.workgroup.value != self.workgroup.default:
-			self.smbConf.insert(self.globalLine, f"\tworkgroup = {self.workgroup.value}")
-			self.globalLine += 1
-		value = "yes" if self.guest.value else "no"
-		if self.guestLine:
-			if self.guest.isChanged():
-				self.smbConf[self.guestLine] = f"\tguest ok = {value}"
-		elif self.globalLine and self.guest.value != self.guest.default:
-			self.smbConf.insert(self.globalLine, f"\tguest ok = {value}")
-		if fileWriteLines(self.SMBCONF, self.smbConf, source=MODULE_NAME):
-			print("Error")
+		def restartCallback(exitCode):
+			if exitCode:
+				print(f"[NetworkServices] NetworkSambaSetup: Error {exitCode}: Unable to restart Samba!")
+
+		oldConf = self.smbConf[:]
+		newLines = []
+		for index, item, key, value in (
+			(self.workgroupLine, self.workgroup, "workgroup", self.workgroup.value),
+			(self.guestLine, self.guest, "guest ok", "yes" if self.guest.value else "no"),
+			(self.ntlmv1Line, self.ntlmv1, "ntlm auth", "yes" if self.ntlmv1.value else "no")
+		):
+			line = f"\t{key} = {value}"
+			if index:
+				if item.isChanged():
+					self.smbConf[index] = line
+			elif item.value != item.default:
+				newLines.append(line)
+		if self.globalLine:  # Insert last so the line numbers used above stay valid.
+			self.smbConf[self.globalLine:self.globalLine] = newLines
+		if self.smbConf != oldConf:
+			if not fileWriteLines(self.SMBCONF, self.smbConf, source=MODULE_NAME):
+				print(f"[NetworkServices] NetworkSambaSetup: Error: Unable to save '{self.SMBCONF}'!")
+			elif ProcessList().named("smbd"):  # Don't start Samba if it is stopped.
+				ServiceAction("samba").restart(restartCallback)
 		Setup.keySave(self)
 
 

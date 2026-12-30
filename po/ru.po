@@ -9,7 +9,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: OpenATV Enigma2\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-21 11:43+0000\n"
+"POT-Creation-Date: 2026-12-30 14:56+0000\n"
 "PO-Revision-Date: 2026-08-17 05:14+0000\n"
 "Last-Translator: igorrrrr <igorzhugan66@gmail.com>\n"
 "Language-Team: Russian <https://hosted.weblate.org/projects/openatv/enigma2-7-0-po/ru/>\n"
@@ -351,6 +351,13 @@ msgstr "%d мин"
 #, python-format
 msgid "%d min recorded"
 msgstr ""
+
+#, python-format
+msgid "%d missing file was skipped."
+msgid_plural "%d missing files were skipped."
+msgstr[0] ""
+msgstr[1] ""
+msgstr[2] ""
 
 #, python-format
 msgid "%d movie"
@@ -1461,6 +1468,9 @@ msgstr "Добавить канал в букет"
 msgid "Add Service To Favorites"
 msgstr "Добавить канал к фаворитам"
 
+msgid "Add Sub-Bouquet"
+msgstr ""
+
 msgid "Add Timer"
 msgstr "Добавить таймер"
 
@@ -1841,6 +1851,9 @@ msgstr "Присвойте номер физическому LNB, который
 msgid "Allow %s-bit"
 msgstr ""
 
+msgid "Allow NTLMv1 authentication"
+msgstr ""
+
 msgid "Allow duplicate recordings"
 msgstr ""
 
@@ -1874,27 +1887,11 @@ msgstr "Позволяет использовать пульт телевизо�
 msgid "Allows you to adjust how long the resolution information is displayed on screen."
 msgstr "Позволяет настроить время, в течение которого информация о разрешении отображается на экране."
 
-msgid "When enabled, GStreamer debug log files will be created. GStreamer log files contain detailed information documenting most of the GStreamer actions and functions. These logs can assist the developers to find and fix issues in GStreamer."
-msgstr "Позволяет включить лог отладки GStreamer. В них содержится очень подробная информация обо всем, что делает система GStreamer."
-
-msgid "When enabled, GStreamer pipeline graph files will be created for software decoded media files. These are '.dot' files that describe the topology of the media playback pipeline, along with the capabilities negotiated in each link."
-msgstr "Позволяет включить графы конвейера GStreamer. Это файлы .dot, которые описывают топологию вашего конвейера, а также ограничения, согласованные в каждой ссылке."
-
-msgid "When enabled, log files will be created. Log files contain detailed information documenting most of the system actions and functions. These logs can assist the developers to find and fix issues in the system."
-msgstr "Разрешить лог отладки. Лог отладки содержит подробную информацию обо всём, что система делает."
-
 msgid "Allows you to enable/disable displaying icons on the front panel."
 msgstr "Позволяет включать/отключать отображение значков на передней панели."
 
 msgid "Allows you to hide the extensions of known file types."
 msgstr "Позволит скрыть расширения для известных типов файлов."
-
-#, fuzzy
-msgid "Select the maximum size of any single log file. Larger files are trimmed regularly by removing the oldest entries."
-msgstr "Укажите максимальный размер (МБ) для лога отладки. При достижении этого размера будет создан новый файл."
-
-msgid "When enabled, show the Log Manager option in the Extensions screen."
-msgstr "Позволяет показать/скрыть менеджер логов в меню расширений (СИНЯЯ кнопка)."
 
 msgid "Allows you to show/hide OScam/CCcam in the Extension Menu screen (BLUE button)."
 msgstr "Позволяет отображать/скрывать OScam/CCcam на экране меню расширений (СИНЯЯ кнопка)."
@@ -1985,9 +1982,6 @@ msgstr "Американский футбол"
 
 msgid "Amharic"
 msgstr "Амхарский"
-
-msgid "Amlogic"
-msgstr "Amlogic"
 
 msgid "Amlogic remote"
 msgstr "Amlogic пульт"
@@ -2098,7 +2092,7 @@ msgid "Arabic (Iraq)"
 msgstr "Арабский (Ирак)"
 
 msgid "Arabic (Moroccan)"
-msgstr "Арабский (Морокко)"
+msgstr "Арабский (Марокко)"
 
 msgid "Arabic (Syro-Lebanese)"
 msgstr "Арабский (Сирия-Ливан)"
@@ -2131,6 +2125,9 @@ msgstr "Действительно удалить все кабельные ка
 
 msgid "Are you sure to remove all terrestrial services?"
 msgstr "Действительно удалить все наземные каналы?"
+
+msgid "Are you sure to remove this bouquet and all its sub-bouquets?"
+msgstr ""
 
 msgid "Are you sure to remove this entry?"
 msgstr "Действительно удалить?"
@@ -2821,13 +2818,10 @@ msgstr "Чёрный список"
 msgid "Blank screen"
 msgstr ""
 
-msgid "Blink the display while recording"
-msgstr ""
-
-msgid "Blink the entire front panel display during recordings. This does not affect the REC symbol or the clock separator."
-msgstr ""
-
 msgid "Blink the power LED while recording"
+msgstr ""
+
+msgid "Blinking Display"
 msgstr ""
 
 msgid "Blinking REC"
@@ -3009,9 +3003,6 @@ msgstr "Системы вещания"
 
 msgid "Broadcasting/Press"
 msgstr "Телерадиовещание/Пресса"
-
-msgid "Broadcom"
-msgstr "Broadcom"
 
 msgid "Broadcom default"
 msgstr ""
@@ -3463,11 +3454,11 @@ msgstr "Отменить все изменения настройки и вый�
 msgid "Cancel any changed tags and exit"
 msgstr "Отменить все изменения тегов и выйти"
 
-msgid "Cancel any changes to the active locale/language and exit all menus"
-msgstr "Отменить любые изменения активной локали/языка и выйти из всех меню"
-
 msgid "Cancel any changes to the active locale/language and exit"
 msgstr "Отменить все изменения активной локали/языка и выйти"
+
+msgid "Cancel any changes to the active locale/language and exit all menus"
+msgstr "Отменить любые изменения активной локали/языка и выйти из всех меню"
 
 msgid "Cancel any text changes and exit"
 msgstr "Отменить все изменения текста и выйти"
@@ -3554,6 +3545,10 @@ msgstr "Невозможно определить предел %s ..., отме�
 
 msgid "Cannot find any signal ..., aborting!"
 msgstr "Сигнал не найден, прерываем!"
+
+#, python-format
+msgid "Cannot open '%s' as UTF-8 text."
+msgstr ""
 
 msgid "Capacity unit range"
 msgstr ""
@@ -3940,10 +3935,6 @@ msgstr "Действия по порядку выбора списка"
 msgid "Choice List Selection Actions"
 msgstr "Действия выбора списка выбора"
 
-#, python-format
-msgid "Choose where to put \"%s\""
-msgstr "Выбор места для размещения \"%s\""
-
 msgid "Choose Tuner"
 msgstr "Выберите тюнер"
 
@@ -4015,6 +4006,10 @@ msgstr "Укажите действие для кнопки '0', когда PiP 
 
 msgid "Choose where to mount your devices to:"
 msgstr "Выберите точку подключения для устройства"
+
+#, python-format
+msgid "Choose where to put \"%s\""
+msgstr "Выбор места для размещения \"%s\""
 
 msgid "Choose which level of menu/setting's to display. 'Expert'-level shows all items."
 msgstr "Выберите уровень отображения для настроек меню. 'Эксперт' - отображаются все элементы."
@@ -5023,9 +5018,6 @@ msgstr "Скопировать эти каталоги/файлы %d?"
 msgid "Copying files"
 msgstr "Копирование файлов"
 
-msgid "When enabled, core dump files will be created. Core dumps are helpful for developers in case of a FATAL SIGNAL crash in the C++ code. Core dump files can be large so adjust the log space quota and select an appropriate log file location."
-msgstr "Дампы ядра полезны разработчикам в случае FATAL SIGNAL сбоя в коде C++. Типичный размер дампа ядра составляет 110 МБ, поэтому отрегулируйте максимальное используемое пространство и выберите правильное расположение."
-
 msgid "Cornish"
 msgstr "Корнуоллский"
 
@@ -5106,9 +5098,6 @@ msgstr ""
 
 msgid "Crash Logs"
 msgstr "Файлы аварии"
-
-msgid "Crash at skin error for debug reasons"
-msgstr "Сбой при ошибке скина по причинам отладки"
 
 msgid "Create"
 msgstr "Создание"
@@ -5792,14 +5781,14 @@ msgstr "Выключить"
 msgid "Default"
 msgstr "По умолчанию"
 
-msgid "Default (keymap.xml)"
-msgstr "По умолчанию (keymap.xml)"
-
 msgid "Default 'After event' *"
 msgstr "Значение по умолчанию для 'После события' *"
 
 msgid "Default 'Timer type' *"
 msgstr "Значение по умолчанию для 'Тип таймера' *"
+
+msgid "Default (keymap.xml)"
+msgstr "По умолчанию (keymap.xml)"
 
 msgid "Default Astra (13e-19e)"
 msgstr "по умолчанию Astra (13Е-19Е)"
@@ -6248,9 +6237,6 @@ msgstr "Назначение запасного удаленного ресив�
 msgid "Destination of fallback remote receiver."
 msgstr "Назначение запасного удаленного ресивера"
 
-msgid "Select the level of detail to be added to the GStreamer log files."
-msgstr "Деталь лога GStreamer"
-
 msgid "Details"
 msgstr "Подробности"
 
@@ -6404,6 +6390,12 @@ msgstr ""
 
 msgid "Disable Animations"
 msgstr "Отключить анимацию"
+
+msgid "Disable Broadcast EIT for This Provider"
+msgstr ""
+
+msgid "Disable Broadcast EIT for This Service"
+msgstr ""
 
 msgid "Disable Chkroot"
 msgstr "Отключить Chkroot"
@@ -7269,6 +7261,12 @@ msgstr "Включить BT Аудио"
 msgid "Enable Bouquet Edit"
 msgstr "Редактировать букет"
 
+msgid "Enable Broadcast EIT for This Provider"
+msgstr ""
+
+msgid "Enable Broadcast EIT for This Service"
+msgstr ""
+
 msgid "Enable Chkroot MultiBoot"
 msgstr "Включить Chkroot MultiBoot"
 
@@ -7470,66 +7468,6 @@ msgstr "Включить кэширование телетекста"
 
 msgid "Enable the advanced HDMI-CEC setting options."
 msgstr "Включить расширенные параметры настройки HDMI-CEC."
-
-msgid "When enabled, MultiBoot information detected during system boot will be added to the debug log file."
-msgstr "Включите этот параметр, чтобы добавить информацию о Multiboot, обнаруженную во время загрузки системы, в файл лога отладки."
-
-msgid "When enabled, action map data will be added to the debug log file."
-msgstr "Включите этот параметр, чтобы добавить данные сопоставления карты действий / удалённого управления в файл лога отладки."
-
-msgid "When enabled, bouquet database information will be added to the debug log file."
-msgstr ""
-
-msgid "When enabled, detailed DAB+ receiver, packet, MOT and SPI information will be added to the debug log file."
-msgstr ""
-
-msgid "When enabled, extra DVB details will be added to the debug log file."
-msgstr "Включите эту опцию, чтобы добавить дополнительные сведения о DVB в файл журнала отладки."
-
-msgid "When enabled, extra DVB scan data will be added to the debug log file."
-msgstr "Включите этот параметр, чтобы добавить дополнительные данные сканирования DVB в файл лога отладки."
-
-msgid "When enabled, extra DVB time sync data will be added to the debug log file."
-msgstr "Включите эту опцию, чтобы добавить дополнительные данные синхронизации времени DVB в файл журнала отладки."
-
-msgid "When enabled, extra EPG data will be added to the debug log file."
-msgstr "Включите этот параметр, чтобы добавить дополнительные данные EPG в файл лога отладки."
-
-msgid "When enabled, extra teletext details will be added to the debug log file."
-msgstr "Включите чтобы добавить больше подробностей о телетексте в журнал отладки."
-
-msgid "When enabled, international language and country information detected during system boot will be added to the debug log file."
-msgstr "Включите этот параметр, чтобы добавить в файл журнала отладки информацию о загрузке на международном языке и стране, обнаруженную во время загрузки системы."
-
-msgid "When enabled, available keyboard key map file details will be added to the debug log file."
-msgstr "Включите этот параметр, чтобы добавить данные раскладки клавиатуры в файл лога отладки."
-
-msgid "When enabled, network information will be added to the debug log file."
-msgstr ""
-
-msgid "When enabled, opkg package manager output data will be added to the debug log file."
-msgstr "Включите этот параметр, чтобы добавить выходные данные opkg в файл лога отладки."
-
-msgid "When enabled, remote control definition and mapping data will be added to the debug log file."
-msgstr "Включите этот параметр, чтобы добавить данные удалённого управления в файл лога отладки."
-
-msgid "When enabled, screen names and resolution data will be added to the debug log file."
-msgstr "Включите эту опцию, чтобы добавить имена экранов и данные о разрешении в файл лога отладки."
-
-msgid "When enabled, seek/time shift debugging data will be added to the debug log file."
-msgstr ""
-
-msgid "When enabled, storage device information detected during system boot and hot plug events will be added to the debug log file."
-msgstr "Включите эту опцию, чтобы добавить в файл журнала отладки информацию об устройствах хранения, обнаруженных во время загрузки системы и событий горячего подключения."
-
-msgid "When enabled, text encoding information will be added to the debug log file."
-msgstr ""
-
-msgid "When enabled, timer debugging data will be added to the debug log file."
-msgstr "Включите этот параметр, чтобы добавить данные отладки таймера в файл лога отладки."
-
-msgid "When enabled, SEC/DiSEqC debug data will be added to the debug log file."
-msgstr ""
 
 msgid "Enable this option to show all the available Information screens in the Information menu item list."
 msgstr "Включите эту опцию, чтобы отобразить все доступные информационные экраны в списке пунктов меню 'Информация'."
@@ -8095,7 +8033,7 @@ msgstr ""
 
 #, python-format
 msgid "Error: Program '%s' not installed and the package containing this program is unknown!"
-msgstr "Ошибка: Программа '%s' не установлена, и содержащий эту программуи пакет неизвестен!"
+msgstr "Ошибка: Программа '%s' не установлена, и содержащий эту программу пакет неизвестен!"
 
 #, python-format
 msgid "Error: Removing directory '%s' failed! (Maybe the directory is not empty.)"
@@ -8673,7 +8611,7 @@ msgid "Feed URL"
 msgstr "URL фида"
 
 msgid "Feed disabled!"
-msgstr "Отключёный фид!"
+msgstr "Отключённый фид!"
 
 msgid "Feed server DNS error!"
 msgstr "Ошибка DNS для сервера фида!"
@@ -8682,7 +8620,7 @@ msgid "Feed server access error!"
 msgstr "Ошибка доступа к серверу фидов!"
 
 msgid "Feed stable."
-msgstr "Cтабильный фид"
+msgstr "Стабильный фид"
 
 msgid "Feed unstable!"
 msgstr "Сырой фид!"
@@ -9013,6 +8951,9 @@ msgstr "По положению на пульте"
 msgid "Flush Cache and Rescan"
 msgstr ""
 
+msgid "Folder locked"
+msgstr ""
+
 msgid "Folder movie counts and sizes updated."
 msgstr ""
 
@@ -9020,6 +8961,9 @@ msgid "Folder movie information"
 msgstr ""
 
 msgid "Folder sorting"
+msgstr ""
+
+msgid "Folder unlocked"
 msgstr ""
 
 msgid "Folders"
@@ -9765,9 +9709,6 @@ msgstr "Гереро"
 msgid "Hexadecimal"
 msgstr "Шестнадцатеричный"
 
-msgid "HiSilicon"
-msgstr "HiSilicon"
-
 msgid "HiSilicon specific information"
 msgstr "Специальная информация HiSilicon"
 
@@ -10157,12 +10098,6 @@ msgstr "Время простоя "
 msgid "Ido"
 msgstr "Ido"
 
-msgid "Select the number of crashes for which a recovery will be attempted before a GUI restart is forced. If 'Never' is selected a GUI restart will be forced after 100 crashes."
-msgstr "Если 'никогда', произойдет принудительный перезапуск, несмотря на это после 100 сбоев."
-
-msgid "Select the number of Python crashes that will show the crash screen and write a crash log. Later crashes are hidden until the restart limit has been reached. If 'Never' is selected the first crash will still be logged."
-msgstr "Если 'никогда', несмотря на это, будет записываться лог сбоев при первом сбое."
-
 msgid "If EPG available"
 msgstr "Если доступен EPG"
 
@@ -10189,9 +10124,6 @@ msgstr "Если включено, использование временног
 
 msgid "If enabled, the new GStreamer playback engine will be used."
 msgstr "Если этот параметр включён, будет использоваться новый механизм воспроизведения GStreamer."
-
-msgid "When the sum of the log file sizes exceeds the selected quota the oldest log files will be deleted until the quota limit is restored."
-msgstr "Если логи занимают слишком много памяти, будут удаляться самые старые файлы."
 
 msgid "If the Deep Standby workaround is enabled wait until the system time is synchronized. Depending on the requirement the device wake up will continuing after a maximum of 2 minutes."
 msgstr "Если используется обход проблем с режимом глубокого ожидания, дожидаться синхронизации системного времени. В связи с возникающей задержкой устройство продолжит выход из спящего режима максимум через 2 минуты."
@@ -10668,7 +10600,7 @@ msgid "Internal SSD"
 msgstr "Внутренний SSD"
 
 msgid "Internal USB"
-msgstr "Внутренний разьем USB"
+msgstr "Внутренний разъём USB"
 
 msgid "Internal disk only"
 msgstr "Только внутренний жёсткий диск"
@@ -10706,6 +10638,9 @@ msgid "Invalid"
 msgstr "Недопустимый"
 
 msgid "Invalid Help Page"
+msgstr ""
+
+msgid "Invalid JSON response from WebIF. Status information may be out of date."
 msgstr ""
 
 msgid "Invalid filename."
@@ -11277,7 +11212,7 @@ msgid "Left, front USB"
 msgstr "Левый, передний разъём USB"
 
 msgid "Left, wrapped"
-msgstr "Cлева, свёрнуто"
+msgstr "Слева, свёрнуто"
 
 msgid "Legacy (SMB1)"
 msgstr ""
@@ -11345,9 +11280,6 @@ msgstr ""
 
 msgid "Limit character set for recording filenames"
 msgstr "Ограничить набор символов в именах записей"
-
-msgid "Log file size limit"
-msgstr "Ограничить размер лога отладки"
 
 msgid "Limit east"
 msgstr "Ограничение на восток"
@@ -11453,14 +11385,17 @@ msgstr "Загрузить"
 msgid "Load EPG Cache"
 msgstr "Загрузить кэш EPG"
 
-msgid "Load M3U playlist"
-msgstr ""
-
 msgid "Load play list"
 msgstr "Загрузить плейлист"
 
+msgid "Load playlist"
+msgstr ""
+
 msgid "Load tags from the timer and recordings"
 msgstr "Загрузить теги с таймера и записи"
+
+msgid "Load the selected playlist or open the selected directory"
+msgstr ""
 
 msgid "Load unlinked user bouquets"
 msgstr "Загружать невыбранные букеты пользователя"
@@ -11550,6 +11485,13 @@ msgstr "Местонахождение"
 msgid "Location: %s"
 msgstr "Местоположение: %s"
 
+msgid "Lock or unlock this folder"
+msgstr ""
+
+#, python-format
+msgid "Lock the folder '%s' and its subfolders? Movies in it can no longer be deleted, moved, renamed or edited."
+msgstr ""
+
 msgid "Lock:"
 msgstr "Захват"
 
@@ -11566,16 +11508,28 @@ msgstr "Лог %d/%d"
 msgid "Log Manager"
 msgstr "Управление логами"
 
-msgid "Log Retention And Access"
-msgstr ""
-
 #, python-format
 msgid "Log file '%s' deleted."
 msgstr "Файл лога '%s' удалён."
 
+msgid "Log file location"
+msgstr "Расположение логов"
+
+msgid "Log file quota"
+msgstr "Максимальное использование пространства диска"
+
+msgid "Log file retention"
+msgstr "Максимальное количество дней"
+
+msgid "Log file size limit"
+msgstr "Ограничить размер лога отладки"
+
 #, python-format
 msgid "Log file: '%s'  (%s)"
 msgstr "Файл лога: '%s'   (%s)"
+
+msgid "Log files older than the retention period will be deleted."
+msgstr "Логи старше заданного количества дней будут удалены."
 
 msgid "Log python stack trace on spinner"
 msgstr "Запись трассировки стека python на спиннере"
@@ -11600,12 +11554,6 @@ msgstr ""
 
 msgid "Logs Settings"
 msgstr "Настройки логов"
-
-msgid "Log file location"
-msgstr "Расположение логов"
-
-msgid "Log files older than the retention period will be deleted."
-msgstr "Логи старше заданного количества дней будут удалены."
 
 msgid "Long <</>>"
 msgstr "Долгое нажатие ◀◀ / ▶▶"
@@ -11943,14 +11891,8 @@ msgstr ""
 msgid "Maximum minutes to jump %d!"
 msgstr "Максимум минут для перехода %d!"
 
-msgid "Log file retention"
-msgstr "Максимальное количество дней"
-
 msgid "Maximum number of days in EPG"
 msgstr "Максимальное количество дней в ТВ-гиде"
-
-msgid "Log file quota"
-msgstr "Максимальное использование пространства диска"
 
 msgid "Mayotte"
 msgstr "Майотта"
@@ -12344,6 +12286,9 @@ msgstr "Переместить PiP"
 msgid "Move PiP to main picture"
 msgstr "Переместить PiP на основной экран"
 
+msgid "Move To Bouquet"
+msgstr ""
+
 msgid "Move Up"
 msgstr ""
 
@@ -12715,6 +12660,9 @@ msgid "Moving files"
 msgstr "Перемещение файлов"
 
 msgid "Moving rotor and tuning DAB+ satellite feed..."
+msgstr ""
+
+msgid "Moving the bouquet failed!"
 msgstr ""
 
 msgid "Moving to position"
@@ -13277,15 +13225,6 @@ msgstr ""
 msgid "No Name"
 msgstr "Без имени"
 
-msgid ""
-"No settings loaded!\n"
-"\n"
-"Please install a settings list first."
-msgstr ""
-"Настройки не загружены !!\n"
-"\n"
-"Пожалуйста, сначала установите список настроек"
-
 msgid "No TS recorder available"
 msgstr "Отсутствует регистратор TS"
 
@@ -13410,6 +13349,9 @@ msgstr ""
 msgid "No pictures available"
 msgstr "Нет доступных изображений"
 
+msgid "No playable entries found in this playlist."
+msgstr ""
+
 msgid "No positioner capable frontend found."
 msgstr "Нет интерфейса с поддержкой позиционера."
 
@@ -13430,6 +13372,15 @@ msgstr "Каналов нет"
 
 msgid "No services/providers selected"
 msgstr "Не выбраны каналы/операторы"
+
+msgid ""
+"No settings loaded!\n"
+"\n"
+"Please install a settings list first."
+msgstr ""
+"Настройки не загружены !!\n"
+"\n"
+"Пожалуйста, сначала установите список настроек"
 
 msgid "No shares found."
 msgstr ""
@@ -13729,6 +13680,9 @@ msgstr "Количество IP-адресов"
 msgid "Number of Slots"
 msgstr ""
 
+msgid "Number of crashes to show and log"
+msgstr "Показывать инфо о сбоях на экране и писать лог сбоев x раз"
+
 msgid "Number of digits in service number"
 msgstr "Количество цифр в номере канала"
 
@@ -13953,14 +13907,11 @@ msgstr "Только в режиме ожидания"
 msgid "Only include recordings made during this period."
 msgstr ""
 
-msgid "Select the GStreamer categories to be logged."
-msgstr "Записывать в лог только отладочную информацию категории GStreamer. * означает все категории."
-
 msgid "Only move the dish quickly after this hour."
 msgstr "Только после этого времени быстро перемещайте тарелку."
 
 msgid "Only move the dish quickly before this hour."
-msgstr "Только до этого времеи быстро перемещайте тарелку."
+msgstr "Только до этого времени быстро перемещайте тарелку."
 
 msgid "Only on startup"
 msgstr "Только при включении"
@@ -14201,6 +14152,9 @@ msgstr ""
 
 msgid "Open the multi service EPG view"
 msgstr "Открыть мультисервисный просмотр EPG"
+
+msgid "Open the selected bookmark"
+msgstr ""
 
 msgid "Open the single service EPG view"
 msgstr "Открыть просмотр EPG для одного канала"
@@ -14849,6 +14803,9 @@ msgstr "Воспроизводить канал без ретрансляции 
 msgid "Play all audio files in the directory"
 msgstr "Воспроизведение всех аудиофайлов в каталоге"
 
+msgid "Play all in random order"
+msgstr ""
+
 msgid "Play audio in background"
 msgstr "Воспроизвести аудио в фоновом режиме"
 
@@ -14967,6 +14924,9 @@ msgstr ""
 msgid "Playlist saved"
 msgstr ""
 
+msgid "Playlists"
+msgstr ""
+
 msgid "Playpause"
 msgstr "Пауза воспроизведения"
 
@@ -14996,6 +14956,9 @@ msgstr "Введите имя нового каталога"
 
 msgid "Please enter a name for the new marker"
 msgstr "Задайте имя нового маркера"
+
+msgid "Please enter a name for the new sub-bouquet"
+msgstr ""
 
 msgid "Please enter a new filename, the extension may not be changed:"
 msgstr "Введите новое имя файла. Расширение изменить нельзя:"
@@ -16695,6 +16658,12 @@ msgstr "Удаление канала"
 msgid "Removing partition table"
 msgstr "Очистить таблицу разделов"
 
+msgid "Removing the bouquet failed!"
+msgstr ""
+
+msgid "Removing the bouquet files failed!"
+msgstr ""
+
 msgid "Rename"
 msgstr "Переименовать"
 
@@ -17582,6 +17551,9 @@ msgstr "Число сохраняемых строк в сообщениях с�
 msgid "Saving EPG Cache..."
 msgstr "Сохранение кэша EPG ..."
 
+msgid "Saving the bouquet failed!"
+msgstr ""
+
 msgid "Saving time shift files"
 msgstr "Сохранение файлов таймшифта"
 
@@ -17589,7 +17561,7 @@ msgid "Scaler sharpness"
 msgstr "Резкость при масштабировании"
 
 msgid "Scaler vertical anti-aliasing"
-msgstr "Cглаживание ступенчатости при масштабировании"
+msgstr "Сглаживание ступенчатости при масштабировании"
 
 msgid "Scaling mode"
 msgstr "Режим масштабирования"
@@ -17904,9 +17876,6 @@ msgstr "Выберите 'Включить', чтобы запустить по�
 
 msgid "Select 'Enabled' if this tuner has a signal cable connected, otherwise select 'Nothing connected'."
 msgstr "Выберите 'включен', если к этому тюнеру подключен сигнальный кабель, в противном случае выберите 'ничего не подключено'."
-
-msgid "Select 'No' to only write a log message to the debug log file."
-msgstr "Если выключено, то в лог попадёт только сообщение об ошибке."
 
 msgid "Select 'Polarization' if using a 'Universal' LNB, otherwise consult your LNB specifications."
 msgstr "Выберите 'Поляризация', если используете 'Универсальный' LNB, в противном случае обратитесь к спецификациям LNB."
@@ -18623,6 +18592,9 @@ msgstr ""
 msgid "Select the DNS server(s) that will be used to lookup hostnames to resolve IP addresses."
 msgstr "Выберите источник настроек DNS по умолчанию."
 
+msgid "Select the GStreamer categories to be logged."
+msgstr "Записывать в лог только отладочную информацию категории GStreamer. * означает все категории."
+
 msgid "Select the HDMI colorimetry to be used while HDR content is shown. This option is only used if 'HDMI colorimetry' is set to 'Auto'."
 msgstr ""
 
@@ -18652,7 +18624,7 @@ msgid "Select the Softcam for '%s'"
 msgstr "Выберите Softcam для '%s'"
 
 msgid "Select the Softcam protocol."
-msgstr "Выберать протокол softcam."
+msgstr "Выбрать протокол softcam."
 
 msgid "Select the Unicable channel to be assigned to this tuner. This is a unique value. Be certain that no other device connected to this same Unicable system is allocated to the same Unicable channel."
 msgstr "Выберите канал Unicable, который будет назначен этому тюнеру. Это уникальное значение. Убедитесь, что никакое другое устройство, подключенное к этой же системе Unicable, не назначено тому же каналу Unicable."
@@ -18912,6 +18884,9 @@ msgstr "Выберите макет информации в списке кан�
 msgid "Select the layout of the installed plugins in the Plugin Browser screen. NOTE: The change is not immediate but will be seen when Plugin Browser is restarted!"
 msgstr "Выберите расположение установленных плагинов на экране браузера плагинов. ПРИМЕЧАНИЕ: изменение не вступает в силу немедленно, но будет видно при перезапуске обозревателя плагинов!"
 
+msgid "Select the level of detail to be added to the GStreamer log files."
+msgstr "Деталь лога GStreamer"
+
 msgid "Select the list of LCN rules to be applied to the scan."
 msgstr "Выберите список правил LCN, которые будут применены к сканированию."
 
@@ -18932,6 +18907,10 @@ msgstr ""
 
 msgid "Select the manufacturer of your SCR device. If the manufacturer is not listed, set 'SCR' to 'User defined' and enter the device parameters manually according to its specifications."
 msgstr "Выберите производителя вашего SCR-устройства. Если производителя нет в списке, выберите для 'SCR' значение 'Задается пользователем' и введите параметры устройства вручную в соответствии с его спецификацией."
+
+#, fuzzy
+msgid "Select the maximum size of any single log file. Larger files are trimmed regularly by removing the oldest entries."
+msgstr "Укажите максимальный размер (МБ) для лога отладки. При достижении этого размера будет создан новый файл."
 
 msgid "Select the method of restoring screen resolution and framebuffer when leaving teletext."
 msgstr "Выберите способ восстановления разрешения экрана и видеобуфера (framebuffer) после выхода из телетекста."
@@ -18982,6 +18961,12 @@ msgstr "Выберите следующий элемент в списке ил�
 msgid "Select the next item in the list"
 msgstr "Выбрать следующий элемент в списке"
 
+msgid "Select the number of Python crashes that will show the crash screen and write a crash log. Later crashes are hidden until the restart limit has been reached. If 'Never' is selected the first crash will still be logged."
+msgstr "Если 'никогда', несмотря на это, будет записываться лог сбоев при первом сбое."
+
+msgid "Select the number of crashes for which a recovery will be attempted before a GUI restart is forced. If 'Never' is selected a GUI restart will be forced after 100 crashes."
+msgstr "Если 'никогда', произойдет принудительный перезапуск, несмотря на это после 100 сбоев."
+
 msgid "Select the number of events to be kept in the time shift buffer. Events in excess of this limit will be removed during cleanup. A buffer may contain several physical file parts, which count as one. Buffers still in use remain protected, so the limit may be temporarily exceeded."
 msgstr ""
 
@@ -18989,6 +18974,9 @@ msgid "Select the number of services to be shown in the list."
 msgstr "Настройка количества отображаемых строк."
 
 msgid "Select the number of times to retry a task if an error occurs when running the task."
+msgstr ""
+
+msgid "Select the playlist to load."
 msgstr ""
 
 msgid "Select the preferred service information to display, in addition to the service number, for the service selection pop up screen."
@@ -19229,7 +19217,7 @@ msgid "Select whether AC3 Plus audio tracks should be transcoded to AC3."
 msgstr "Транскодировать звуковые дорожки AC3-Plus в AC3."
 
 msgid "Select whether AC3 audio tracks should be downmixed to stereo."
-msgstr "Cледует ли преобразовывать звуковые дорожки AC3 в формат стерео."
+msgstr "Следует ли преобразовывать звуковые дорожки AC3 в формат стерео."
 
 msgid "Select whether AC4 (Dolby Atmos) audio tracks should be passed through to the AVR, downmixed to stereo, or auto-routed based on HDMI sink capability."
 msgstr ""
@@ -19755,6 +19743,9 @@ msgstr ""
 "\n"
 "Нажмите ЖЁЛТУЮ кнопку, чтобы установить часовой пояс с помощью геолокации."
 
+msgid "Set the time prefix for each line in the log file. The 'Boot time' is the number of seconds since your %s %s was last booted."
+msgstr "Это устанавливает префикс для каждой строки в логе отладки. 'Время загрузки' - это количество секунд с момента последней загрузки %s %s."
+
 msgid "Set the time to hide the InfoBar."
 msgstr "Время показа инфопанели."
 
@@ -19811,11 +19802,11 @@ msgstr "Установите значение 'Включено', чтобы р�
 msgid "Set to 'Yes' to enable sending the same TV commands for Deep Standby as for regular Standby."
 msgstr "Если установлено 'Да', для событий глубокого ожидания на телевизор будут отправляться те же команды, что и во время обычных событий ожидания."
 
-msgid "When enabled, extra information will be added to the log file to try and explain the reason why the spinner is being displayed."
-msgstr "Установите значение 'да' для устранения основной причины спиннера."
-
 msgid "Set up network"
 msgstr ""
+
+msgid "Set up the Plugin Browser. Here you can select which plugins are shown in the Plugin Browser."
+msgstr "Настройте браузер плагинов. Здесь можно выбрать, какие плагины будут отображаться в браузере плагинов"
 
 msgid "Set up tuner [TUNER]"
 msgstr "Настройте тюнер [TUNER]"
@@ -19886,9 +19877,6 @@ msgstr "Настройки сетевых служб (Samba, FTP, NFS)"
 
 msgid "Setup Plugin Browser"
 msgstr "Настройка браузера плагинов"
-
-msgid "Set up the Plugin Browser. Here you can select which plugins are shown in the Plugin Browser."
-msgstr "Настройте браузер плагинов. Здесь можно выбрать, какие плагины будут отображаться в браузере плагинов"
 
 msgid "Setup Plugins"
 msgstr "Настройка плагинов"
@@ -20369,9 +20357,6 @@ msgstr "Выровнять название передачи"
 msgid "Show commit log information"
 msgstr "Показать содержание журнала изменений кода"
 
-msgid "Number of crashes to show and log"
-msgstr "Показывать инфо о сбоях на экране и писать лог сбоев x раз"
-
 msgid "Show crypto icons"
 msgstr "Показать значок кодирования"
 
@@ -20817,9 +20802,6 @@ msgstr ""
 msgid "Showiframe"
 msgstr "Показать iframe"
 
-msgid "Shows the Plugin Browser. Here you can set up installed plugins."
-msgstr "Показать браузер плагинов. Здесь можно настроить установленные плагины"
-
 msgid "Shows a QR code to open the online manual on your phone or PC"
 msgstr ""
 
@@ -20834,6 +20816,9 @@ msgstr "Показать доступные эмуляторы. Здесь их 
 
 msgid "Shows live TV or informations on LCD."
 msgstr "Показывается текущий канал или информация на дисплее."
+
+msgid "Shows the Plugin Browser. Here you can set up installed plugins."
+msgstr "Показать браузер плагинов. Здесь можно настроить установленные плагины"
 
 msgid "Shows the icons when new/unseen, else will not show an icon."
 msgstr "Показывать значки в состоянии нового/невидимого, а иначе они не появятся."
@@ -20862,9 +20847,6 @@ msgstr "Горизонтально"
 
 msgid "Sierra Leone"
 msgstr "Сьерра-Леоне"
-
-msgid "Sigma Designs"
-msgstr "Sigma Designs"
 
 msgid "Signal Finder"
 msgstr "Поиск сигнала"
@@ -21361,9 +21343,6 @@ msgstr "Нет настроек MiniDLNA"
 msgid "Sorry feeds are down for maintenance, please try again later."
 msgstr "Фид не доступен в связи с проведением профилактики, пожалуйста, попробуйте позже."
 
-msgid "Sorry, it is only possible to record 2 channels at once!"
-msgstr "Извините, записать сразу можно только 2 канала!"
-
 msgid "Sorry no backups found!"
 msgstr "Не найдены резервные копии!"
 
@@ -21373,6 +21352,9 @@ msgstr "Нет настроек uShare"
 #, python-format
 msgid "Sorry, %s has not been installed!"
 msgstr "Извините, %s не установлен!"
+
+msgid "Sorry, it is only possible to record 2 channels at once!"
+msgstr "Извините, записать сразу можно только 2 канала!"
 
 msgid "Sorry, no backups found!"
 msgstr "Извините, не найдено ни одной копии!"
@@ -21561,7 +21543,7 @@ msgid "Sri Lanka"
 msgstr "Шри-Ланка"
 
 msgid "Standard"
-msgstr "Cтандарт"
+msgstr "Стандарт"
 
 msgid "Standard (Always)"
 msgstr "по умолчанию (Всегда)"
@@ -21856,7 +21838,7 @@ msgid "Stop time shift"
 msgstr "Остановить таймшифт"
 
 msgid "Stop time shift and save time shift buffer as a movie"
-msgstr "Остановить таймшифт и сохоанить буфер таймшифта как запись"
+msgstr "Остановить таймшифт и сохранить буфер таймшифта как запись"
 
 msgid "Stop time shift and save time shift buffer as a movie and start recording of current event"
 msgstr "Остановить таймшифт и сохранить буфер таймшифта как запись и начать запись текущей передачи"
@@ -23169,6 +23151,9 @@ msgstr "Нет доступных действий для обработки '%s
 msgid "There are no items currently available for this screen."
 msgstr "В настоящее время для этого экрана нет доступных элементов."
 
+msgid "There are no movies to play in this list."
+msgstr ""
+
 msgid "There are no repositories defined so commit logs are unavailable!"
 msgstr "Не заданы репозитории, поэтому журналы изменений кода недоступны!"
 
@@ -23245,6 +23230,9 @@ msgstr ""
 #, python-format
 msgid "This field allows you to search an additional symbol rate up to %s."
 msgstr "Это поле позволяет искать дополнительную скорость передачи символов до %s."
+
+msgid "This folder is locked by a parent folder."
+msgstr ""
 
 msgid "This function is not available as processing of large files may take too long to run on this hardware."
 msgstr "Эта функция недоступна, так как обработка больших файлов может занять слишком много времени на этом оборудовании."
@@ -23425,14 +23413,14 @@ msgstr "Этот параметр настраивает общую задерж
 msgid "This option set the level of suppression of mosquito noise (Mosquito Noise is random aliasing as a result of strong compression). Obviously this goes at the cost of picture details."
 msgstr "Эта опция устанавливает уровень подавления москитного шума (Москитный шум - это случайные искажения в результате сильного сжатия). Конечно, это происходит за счет детальности изображения."
 
-msgid "This option sets the picture contrast."
-msgstr "Этот параметр устанавливает контрастность изображения."
-
 msgid "This option sets the picture brightness."
 msgstr "Этот параметр определяет яркость изображения."
 
 msgid "This option sets the picture color space."
 msgstr "Эта опция задает цветовое пространство изображения."
+
+msgid "This option sets the picture contrast."
+msgstr "Этот параметр устанавливает контрастность изображения."
 
 msgid "This option sets the picture flesh tones."
 msgstr "Этот параметр подстраивает телесные тона в изображении."
@@ -23444,7 +23432,7 @@ msgid "This option sets the picture saturation."
 msgstr "Этот параметр определяет насыщенность цвета."
 
 msgid "This option sets the scaler sharpness, used when stretching picture from 4:3 to 16:9."
-msgstr "Эта опция управляетрезкостью при растягивании картинки 4:3 до 16:9."
+msgstr "Эта опция управляет резкостью при растягивании картинки 4:3 до 16:9."
 
 msgid "This option sets the suppression of false digital contours, that are the result of a limited number of discrete values."
 msgstr "Эта опция включает подавление ложных цифровых контуров, которые являются результатом ограниченного количества дискретных значений."
@@ -23467,9 +23455,6 @@ msgstr ""
 msgid "This service is protected by a parental control PIN!"
 msgstr "Этот канал защищён пин-кодом!"
 
-msgid "Set the time prefix for each line in the log file. The 'Boot time' is the number of seconds since your %s %s was last booted."
-msgstr "Это устанавливает префикс для каждой строки в логе отладки. 'Время загрузки' - это количество секунд с момента последней загрузки %s %s."
-
 msgid "This setting allows the tuner configuration to be a duplication of another configured tuner."
 msgstr "Этот параметр позволяет конфигурации тюнера быть копией того, как уже настроен другой тюнер."
 
@@ -23486,7 +23471,7 @@ msgid ""
 "This will (re-)calculate all positions of your rotor and may remove previously memorised positions and fine-tuning!\n"
 "Are you sure?"
 msgstr ""
-"Произойдет (пере-)расчёт всех позиций позиционера и все сохраннёные позиции и настройки могут быть утеряны!\n"
+"Произойдет (пере-)расчёт всех позиций позиционера и все сохранённые позиции и настройки могут быть утеряны!\n"
 "Уверены, что хотите продолжить?"
 
 msgid "This will go fast forward/backward with time frames of x secs."
@@ -24031,9 +24016,6 @@ msgstr "Пытаемся найти транспондеры, используе
 msgid "Try to find used transponders in terrestrial network.. please wait..."
 msgstr "Пытаемся найти транспондеры, используемые в наземной сети. Пожалуйста подождите..."
 
-msgid "When enabled, try to prevent restarts for recoverable software errors so as to maintain the availability of the receiver."
-msgstr "Постарайтесь предотвратить перезагрузку из-за программных ошибок и обеспечить доступность ресивера."
-
 msgid "Try to send repeated commands if not all commands were executed (e.g. TV wake up, but not switched to correct input)."
 msgstr "Попробуйте отправить повторяющиеся команды, если не все команды выполняются (например, телевизор выходит из спящего режима, но не переключён на правильный вход)."
 
@@ -24454,7 +24436,7 @@ msgid "Unexpected error while importing from the remote receiver!"
 msgstr ""
 
 msgid "Unexpected error while retrieving fallback tuner's timer information"
-msgstr "Непредвиденная ошибка при получении информации таймеров зпасного ресивера"
+msgstr "Непредвиденная ошибка при получении информации таймеров запасного ресивера"
 
 msgid "UnhandledKey"
 msgstr "Неиспользуемая кнопка"
@@ -24538,6 +24520,10 @@ msgid "Unless set to 'disabled' you get a preview of channels inside the EPG lis
 msgstr "Если выберете 'Да', то в ТВ-гиде будет включен предпросмотр каналов."
 
 msgid "Unlimited"
+msgstr ""
+
+#, python-format
+msgid "Unlock the folder '%s'?"
 msgstr ""
 
 msgid "Unmark As Dedicated 3D Service"
@@ -24896,6 +24882,9 @@ msgstr ""
 
 msgid "Use official channel numbering"
 msgstr "Использовать обычную нумерацию каналов"
+
+msgid "Use one connection for IPTV playback and recording"
+msgstr ""
 
 msgid "Use only DNSSEC servers"
 msgstr ""
@@ -25754,8 +25743,20 @@ msgstr "Если включено, то данные AIT (Информацион
 msgid "When enabled, EIT data will be included in http streams. This allows a client receiver to show EPG."
 msgstr "Если эта функция включена, данные EIT будут включены в http-потоки. Это позволяет клиентскому ресиверу показывать EPG."
 
+msgid "When enabled, GStreamer debug log files will be created. GStreamer log files contain detailed information documenting most of the GStreamer actions and functions. These logs can assist the developers to find and fix issues in GStreamer."
+msgstr "Позволяет включить лог отладки GStreamer. В них содержится очень подробная информация обо всем, что делает система GStreamer."
+
+msgid "When enabled, GStreamer pipeline graph files will be created for software decoded media files. These are '.dot' files that describe the topology of the media playback pipeline, along with the capabilities negotiated in each link."
+msgstr "Позволяет включить графы конвейера GStreamer. Это файлы .dot, которые описывают топологию вашего конвейера, а также ограничения, согласованные в каждой ссылке."
+
+msgid "When enabled, MultiBoot information detected during system boot will be added to the debug log file."
+msgstr "Включите этот параметр, чтобы добавить информацию о Multiboot, обнаруженную во время загрузки системы, в файл лога отладки."
+
 msgid "When enabled, SDT and BAT data will be included in http streams."
 msgstr "При включении данные SDT, BAT будут включены в потоки http."
+
+msgid "When enabled, SEC/DiSEqC debug data will be added to the debug log file."
+msgstr ""
 
 msgid "When enabled, a new buffer is started for each event. When disabled, a continuous buffer is kept across different events. File systems such as FAT32 still require physical file parts, which are played as one buffer. Cleanup does not limit the size of an active buffer."
 msgstr ""
@@ -25779,6 +25780,12 @@ msgid "When enabled, a recording is allowed to interrupt live TV, when there are
 msgstr "Если включено, при начале записи просматриваемая передача будет прервана, если нет свободного тюнера."
 
 msgid "When enabled, a warning will be displayed if a command will stop time shift. An option to stop or to continue the time shift will be displayed."
+msgstr ""
+
+msgid "When enabled, action map data will be added to the debug log file."
+msgstr "Включите этот параметр, чтобы добавить данные сопоставления карты действий / удалённого управления в файл лога отладки."
+
+msgid "When enabled, allow Samba logins from old devices or Windows systems that still use NTLMv1. Not recommended: NTLMv1 is insecure and can expose your receiver and network to attackers. Only enable this as a last resort if login fails with the correct password."
 msgstr ""
 
 msgid "When enabled, allow Samba network access without a password."
@@ -25814,6 +25821,12 @@ msgstr "Если включено, требуется аутентификаци
 msgid "When enabled, automatically save completed time shift buffers as recordings. This applies to newly started buffers. With event splitting disabled, saving starts when the buffer is stopped. Saved recordings are not removed by the time shift cleanup."
 msgstr ""
 
+msgid "When enabled, available keyboard key map file details will be added to the debug log file."
+msgstr "Включите этот параметр, чтобы добавить данные раскладки клавиатуры в файл лога отладки."
+
+msgid "When enabled, bouquet database information will be added to the debug log file."
+msgstr ""
+
 msgid "When enabled, bypass HDMI EDID checking."
 msgstr ""
 
@@ -25826,8 +25839,14 @@ msgstr "Если эта функция включена, содержимое с
 msgid "When enabled, continue to the next bouquet when the last channel of the current bouquet is reached while changing channels."
 msgstr "Если включено, то когда при переключении каналов будет достигнут последний канал текущего букета, произойдет переход к следующему букету."
 
+msgid "When enabled, core dump files will be created. Core dumps are helpful for developers in case of a FATAL SIGNAL crash in the C++ code. Core dump files can be large so adjust the log space quota and select an appropriate log file location."
+msgstr "Дампы ядра полезны разработчикам в случае FATAL SIGNAL сбоя в коде C++. Типичный размер дампа ядра составляет 110 МБ, поэтому отрегулируйте максимальное используемое пространство и выберите правильное расположение."
+
 msgid "When enabled, deleted recordings are moved to the trashcan, instead of being deleted immediately."
 msgstr "Если этот параметр включен, удалённые записи перемещаются в корзину, а не удаляются немедленно."
+
+msgid "When enabled, detailed DAB+ receiver, packet, MOT and SPI information will be added to the debug log file."
+msgstr ""
 
 msgid "When enabled, do not automatically switch to live TV when playback reaches the end of the time shift buffer. Enable this only for plugins that require continued time shift playback, such as alternative audio plugins."
 msgstr ""
@@ -25835,11 +25854,32 @@ msgstr ""
 msgid "When enabled, external subtitles will be always turned on for playback movie."
 msgstr "Если включено, то при проигрывании фильмов внешние субтитры будут подключаться всегда."
 
+msgid "When enabled, extra DVB details will be added to the debug log file."
+msgstr "Включите эту опцию, чтобы добавить дополнительные сведения о DVB в файл журнала отладки."
+
+msgid "When enabled, extra DVB scan data will be added to the debug log file."
+msgstr "Включите этот параметр, чтобы добавить дополнительные данные сканирования DVB в файл лога отладки."
+
+msgid "When enabled, extra DVB time sync data will be added to the debug log file."
+msgstr "Включите эту опцию, чтобы добавить дополнительные данные синхронизации времени DVB в файл журнала отладки."
+
+msgid "When enabled, extra EPG data will be added to the debug log file."
+msgstr "Включите этот параметр, чтобы добавить дополнительные данные EPG в файл лога отладки."
+
+msgid "When enabled, extra information will be added to the log file to try and explain the reason why the spinner is being displayed."
+msgstr "Установите значение 'да' для устранения основной причины спиннера."
+
+msgid "When enabled, extra teletext details will be added to the debug log file."
+msgstr "Включите чтобы добавить больше подробностей о телетексте в журнал отладки."
+
 msgid "When enabled, graphical DVB subtitles are preferred over teletext subtitles, when both types are available."
 msgstr "Если включено, то графические субтитры DVB будут предпочтительнее телетекста, если доступны оба типа субтитров."
 
 msgid "When enabled, graphical DVB subtitles will be displayed at their original position."
 msgstr "Если включено, графические DVB субтитры будут показаны в их исходном положении."
+
+msgid "When enabled, international language and country information detected during system boot will be added to the debug log file."
+msgstr "Включите этот параметр, чтобы добавить в файл журнала отладки информацию о загрузке на международном языке и стране, обнаруженную во время загрузки системы."
 
 msgid "When enabled, it is possible to leave the movie player with exit."
 msgstr "Укажите действие кнопки 'EXIT' при работающем видеопроигрывателе."
@@ -25847,11 +25887,17 @@ msgstr "Укажите действие кнопки 'EXIT' при работа�
 msgid "When enabled, keep the Wi-Fi adapter in low-power scan mode during Standby to allow the receiver to be powered on by a remote network signal (Magic Packet)."
 msgstr ""
 
+msgid "When enabled, log files will be created. Log files contain detailed information documenting most of the system actions and functions. These logs can assist the developers to find and fix issues in the system."
+msgstr "Разрешить лог отладки. Лог отладки содержит подробную информацию обо всём, что система делает."
+
 msgid "When enabled, map root to nobody (more secure). When disabled, full root access is available."
 msgstr ""
 
 msgid "When enabled, measure power consumption to detect when the rotor stops turning (when supported by the tuner)."
 msgstr "Если включено, используется измерение мощности для обнаружения, когда ротор перестал поворачиваться (если есть поддержка в ресивере)."
+
+msgid "When enabled, network information will be added to the debug log file."
+msgstr ""
 
 msgid "When enabled, network trashcans are probed for cleaning."
 msgstr "Если включено, сетевая корзина будет очищаться."
@@ -25862,13 +25908,28 @@ msgstr "Когда включено, числовые маркеры будут 
 msgid "When enabled, obtain the IP address, subnet mask, gateway, and DNS settings automatically via DHCP."
 msgstr ""
 
+msgid "When enabled, opkg package manager output data will be added to the debug log file."
+msgstr "Включите этот параметр, чтобы добавить выходные данные opkg в файл лога отладки."
+
+msgid "When enabled, playback and recording of the same IPTV stream (service type 1) share one connection to the provider. Use this when your provider allows only one connection at a time."
+msgstr ""
+
 msgid "When enabled, pressing '0' will zap you to the selected panic channel and delete your zap-history."
 msgstr ""
 
 msgid "When enabled, reformat subtitles to match the width of the screen."
 msgstr "Если включено, субтитры будут форматироваться в соответствии с текущей шириной экрана."
 
+msgid "When enabled, remote control definition and mapping data will be added to the debug log file."
+msgstr "Включите этот параметр, чтобы добавить данные удалённого управления в файл лога отладки."
+
+msgid "When enabled, screen names and resolution data will be added to the debug log file."
+msgstr "Включите эту опцию, чтобы добавить имена экранов и данные о разрешении в файл лога отладки."
+
 msgid "When enabled, seconds will be shown in time displays. The seconds display will be based on your selection but will be influenced by code and space requirements and the skin."
+msgstr ""
+
+msgid "When enabled, seek/time shift debugging data will be added to the debug log file."
 msgstr ""
 
 msgid "When enabled, services without EPG data will be hidden."
@@ -25880,11 +25941,17 @@ msgstr "Если включено, показывается номер кана�
 msgid "When enabled, show status or error messages."
 msgstr "Если включено, будут показываться сообщения о статусе таймшифта."
 
+msgid "When enabled, show the Log Manager option in the Extensions screen."
+msgstr "Позволяет показать/скрыть менеджер логов в меню расширений (СИНЯЯ кнопка)."
+
 msgid "When enabled, specify custom DNS settings for this adapter instead of using the global DNS settings."
 msgstr ""
 
 msgid "When enabled, stops time shift from being used if a recording is in progress. This is advisable for USB sticks or other slow media."
 msgstr ""
+
+msgid "When enabled, storage device information detected during system boot and hot plug events will be added to the debug log file."
+msgstr "Включите эту опцию, чтобы добавить в файл журнала отладки информацию об устройствах хранения, обнаруженных во время загрузки системы и событий горячего подключения."
 
 msgid "When enabled, subtitles for the hearing impaired can be used."
 msgstr "Включение субтитров для людей с нарушениями слуха."
@@ -25900,6 +25967,9 @@ msgstr "Когда функция включена, страницы телет�
 
 msgid "When enabled, teletext subtitles will be displayed at their original position."
 msgstr "Если включено, то субтитры в телетексте будут отображаться в их исходном положении."
+
+msgid "When enabled, text encoding information will be added to the debug log file."
+msgstr ""
 
 msgid "When enabled, the PiP can be closed by pressing the EXIT button."
 msgstr "Если эта функция включена, PiP можно закрыть с помощью кнопки EXIT."
@@ -25957,6 +26027,12 @@ msgstr "Если включено, то этот параметр значит �
 
 msgid "When enabled, time shift starts automatically in background after the selected time."
 msgstr ""
+
+msgid "When enabled, timer debugging data will be added to the debug log file."
+msgstr "Включите этот параметр, чтобы добавить данные отладки таймера в файл лога отладки."
+
+msgid "When enabled, try to prevent restarts for recoverable software errors so as to maintain the availability of the receiver."
+msgstr "Постарайтесь предотвратить перезагрузку из-за программных ошибок и обеспечить доступность ресивера."
 
 msgid "When enabled, turn on the software descrambling of CSA-ALT services. Takes effect with the next channel switch."
 msgstr ""
@@ -26017,6 +26093,9 @@ msgstr ""
 
 msgid "When the red box is correctly visible press the GREEN button to save the settings and exit."
 msgstr "Когда красная рамка будет надлежащим образом видна, нажмите ЗЕЛЁНУЮ кнопку, чтобы сохранить настройки и выйти."
+
+msgid "When the sum of the log file sizes exceeds the selected quota the oldest log files will be deleted until the quota limit is restored."
+msgstr "Если логи занимают слишком много памяти, будут удаляться самые старые файлы."
 
 msgid "When tuned to a service, the system normally scans the transponder for changes and saves them. Enable only if you know what you're doing."
 msgstr "Обычно во время приема канала система в фоновом режиме сканирует текущий транспондер на предмет изменений и сохраняет их. Выберите 'Да' только если абсолютно уверены в том, что делаете."
@@ -27178,6 +27257,24 @@ msgstr "Да (оставить фиды)"
 
 msgid "®"
 msgstr "®"
+
+#~ msgid "Amlogic"
+#~ msgstr "Amlogic"
+
+#~ msgid "Broadcom"
+#~ msgstr "Broadcom"
+
+#~ msgid "Crash at skin error for debug reasons"
+#~ msgstr "Сбой при ошибке скина по причинам отладки"
+
+#~ msgid "HiSilicon"
+#~ msgstr "HiSilicon"
+
+#~ msgid "Select 'No' to only write a log message to the debug log file."
+#~ msgstr "Если выключено, то в лог попадёт только сообщение об ошибке."
+
+#~ msgid "Sigma Designs"
+#~ msgstr "Sigma Designs"
 
 #~ msgid "Reset playback position"
 #~ msgstr "Сброс позиции воспроизведения"

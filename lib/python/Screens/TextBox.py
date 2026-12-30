@@ -11,9 +11,9 @@ class TextBox(Screen):
 			skinName = skin_name
 		if widget is None and label:
 			widget = label
-		self.skinName = [skinName]
+		self.skinName = [skinName] if skinName else []
 		widget = widget if widget else "text"
-		if "TextBox" not in self.skinName and widget == "text":
+		if "TextBox" not in self.skinName and (widget == "text" or not self.skinName):
 			self.skinName.append("TextBox")
 		if title is None:
 			title = _("Text Box")

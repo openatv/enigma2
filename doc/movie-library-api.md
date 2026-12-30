@@ -92,7 +92,8 @@ if the movie disk is to remain asleep. Cache keys separate this mode from ordina
 filesystem detail requests.
 
 Outside database-only mode, the core reads standard recording metadata and local
-poster fallbacks. Local posters are `<stem>.jpg`, `<stem>.png` or `<filename>.jpg`.
+poster fallbacks. Local posters are `<stem>.jpg`, `<stem>.png` or `<filename>.jpg`,
+followed by `folder.jpg`, `folder.png`, `cover.jpg` or `cover.png` in the same directory.
 Title and description edits update the existing lines of `<filename>.meta`.
 Other fields are preserved; newly created files use the standard five-line
 recording metadata layout. AML adds no fields, flags or per-movie JSON files.
@@ -151,7 +152,7 @@ known sidecars, local artwork, language-qualified subtitles and AML sidecars.
 Unknown unrelated files are left alone. Existing destinations are never replaced.
 Symlinks, ambiguous shared companion files, active recording/playback and recently
 written movies are rejected for mutation. A `dir.lock` blocks changes in that
-directory. Bytes are copied in one-MiB chunks with progress and cancellation.
+directory and all its subdirectories, except for the trashcan. Bytes are copied in one-MiB chunks with progress and cancellation.
 Source removal only starts after all destination files are complete.
 
 The job records an intent before mutation in `/etc/enigma2/moviechanges.json`.
@@ -200,10 +201,11 @@ Existing `PluginDescriptor.WHERE_MOVIELIST` actions keep their single-service
 calling convention in both views.
 
 The play queue deduplicates physical paths, supports ordering/removal and contains
-at most 1024 movies. M3U/M3U8 loading accepts local absolute paths and paths relative
+at most 1024 movies. M3U/M3U8, PLS and E2PLS loading accepts local absolute paths and paths relative
 to the playlist file, including mounted shares. Saving is UTF-8 and refuses to
-overwrite an existing playlist. Network stream URLs and legacy EMC `.e2pls`
-formats are outside this movie-file contract. Playback uses the released core
+overwrite an existing playlist. MediaPlayer
+`.pls` and `.e2pls` files can be loaded but not saved. Network stream URLs are
+outside this movie-file contract. Playback uses the released core
 playlist and its existing EOF/loop preferences, with the normal timeshift check.
 Queues accept video/audio files. DVD images open individually through the existing
 DVD player handler, including when selected in the catalogue; they are not mixed
