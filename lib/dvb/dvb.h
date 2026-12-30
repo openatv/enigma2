@@ -250,7 +250,7 @@ public:
 	/* tune this frontend before the tuners are configured and the main loop runs, the next allocateChannel takes the channel over */
 	bool warmTune(const std::string &device, const eDVBChannelID &channelid, const std::string &secConfig);
 	/* returns false as long as the frontend has no lock */
-	bool startWarmDecoder(int vpid, int vtype, int pcrpid);
+	bool startWarmDecoder(int vpid, int vtype, int pcrpid, int apid, int atype, int achannel);
 	bool takeWarmDecoder(iDVBDemux *demux, ePtr<iTSMPEGDecoder> &decoder);
 	RESULT allocatePVRChannel(const eDVBChannelID &channelid, eUsePtr<iDVBPVRChannel> &channel);
 	/* a running stream channel for this url, so a second user can share its connection */

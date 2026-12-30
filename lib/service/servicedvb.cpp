@@ -3297,6 +3297,8 @@ int eDVBServicePlay::selectAudioStream(int i)
 		eDebug("[eDVBServicePlay] set audio pid %04x failed", apid);
 		return -4;
 	}
+	if (m_is_primary && !m_decoder_index && !m_is_pvr && !m_is_stream && !m_timeshift_active)
+		eDVBWarmStart::audioSelected(m_reference.toString(), apid, apidtype);
 
 	if (position != -1)
 	{

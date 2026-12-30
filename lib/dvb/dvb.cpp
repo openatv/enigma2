@@ -1774,7 +1774,7 @@ void eDVBResourceManager::releaseWarmDecoder()
 	m_warm_demux = 0;
 }
 
-bool eDVBResourceManager::startWarmDecoder(int vpid, int vtype, int pcrpid)
+bool eDVBResourceManager::startWarmDecoder(int vpid, int vtype, int pcrpid, int apid, int atype, int achannel)
 {
 	ePtr<iDVBFrontend> fe;
 	if (!m_warm_channel || m_warm_decoder || m_warm_channel->getFrontend(fe) || !fe)
@@ -1789,7 +1789,11 @@ bool eDVBResourceManager::startWarmDecoder(int vpid, int vtype, int pcrpid)
 	eDebug("[eDVBResourceManager] start warm video");
 	m_warm_decoder->setVideoPID(vpid, vtype);
 	m_warm_decoder->setSyncPCR(pcrpid);
+	if (apid > 0)
+		m_warm_decoder->setAudioPID(apid, atype);
 	m_warm_decoder->play();
+	if (apid > 0)
+		m_warm_decoder->setAudioChannel(achannel);
 	return true;
 }
 

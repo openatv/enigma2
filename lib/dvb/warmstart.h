@@ -22,9 +22,10 @@ public:
 	static int remaining(eDVBFrontend &frontend, int bootTime);
 	static void prepare(eDVBFrontend &frontend, eDVBFrontend &secFrontend, bool eligible, int voltage, int bootTime, const std::string &secConfig);
 	static void tuned(eDVBFrontend &frontend, const std::string &service);
+	static void audioSelected(const std::string &service, int pid, int type);
 	static void save(int exitCode);
 private:
-	static void prepareVideo(const std::string &service);
+	static void prepareVideo();
 };
 
 #endif
