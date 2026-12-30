@@ -163,6 +163,7 @@ private:
 	std::condition_variable m_warmTuneCondition;
 	bool m_warmTuneCancel = false; // protected by m_warmTuneMutex
 	std::atomic<bool> m_warmTuneDone{false};
+	bool m_warmTuneLocked = false; // lock event already read by isWarmTuneLocked()
 	ePtr<eTimer> m_warmTuneTimer;
 	long m_warmSatcr = -1, m_warmPin = -1; // NimManager resets them in the frontend
 	std::shared_ptr<std::array<long, NUM_DATA_ENTRIES>> m_warmSatData; // set by NimManager while the thread is running

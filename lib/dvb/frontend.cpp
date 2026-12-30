@@ -2850,6 +2850,7 @@ void eDVBFrontend::finishWarmTuneThread()
 bool eDVBFrontend::startWarmTune()
 {
 	m_warmTuneTimeout = 0;
+	m_warmTuneLocked = false;
 	int type = -1;
 	if (!oparm.getSystem(type) && type == feSatellite)
 		return startWarmTuneSat();
@@ -2891,12 +2892,18 @@ bool eDVBFrontend::startWarmTune()
 
 bool eDVBFrontend::isWarmTuneLocked()
 {
-	// The event stays in the queue for resumeWarmTune().
-	return m_warmTuneTimeout && (!m_warmTuneThread.joinable() || m_warmTuneDone) && readFrontendData(iFrontendInformation_ENUMS::lockState);
+	if (!m_warmTuneTimeout || (m_warmTuneThread.joinable() && !m_warmTuneDone))
+		return false;
+	// Read the event before the decoder starts, the DreamOne driver flushes the demux on it.
+	dvb_frontend_event event = {};
+	while (!::ioctl(m_fd, FE_GET_EVENT, &event))
+		m_warmTuneLocked = event.status & FE_HAS_LOCK;
+	return m_warmTuneLocked;
 }
 
 void eDVBFrontend::stopWarmTune()
 {
+	m_warmTuneLocked = false;
 	finishWarmTuneThread();
 	m_tuneTimer->stop();
 	m_timeout->stop();
@@ -2923,7 +2930,13 @@ void eDVBFrontend::resumeWarmTune()
 	// Also needed with a lock, timeout() ends the tuning phase.
 	m_timeout->start(m_warmTuneTimeout, true);
 	m_warmTuneTimeout = 0;
-	if (m_sn)
+	if (m_warmTuneLocked)
+	{
+		m_warmTuneLocked = false;
+		m_state = stateLock;
+		m_stateChanged(this);
+	}
+	else if (m_sn)
 		feEvent(0);
 }
 
