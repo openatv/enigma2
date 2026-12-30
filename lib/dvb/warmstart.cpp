@@ -10,6 +10,7 @@
 #include <lib/base/eerror.h>
 #include <lib/base/esimpleconfig.h>
 #include <lib/driver/avcontrol.h>
+#include <lib/gdi/gmaindc.h>
 
 #include <algorithm>
 #include <atomic>
@@ -36,6 +37,7 @@ struct Profile
 	bool tune = false;
 	int apid = -1, atype = -1, volume = 0;
 	std::string videoMode;
+	int osdWidth = 0, osdHeight = 0;
 	std::string capmt; // empty for free TV
 };
 
@@ -279,6 +281,10 @@ void eDVBWarmStart::tune()
 	eDebug("[DVBWarmStart] %s %s for '%s'", tuning ? "tuning" : "cannot tune", pendingTune.device.c_str(), pendingTune.service.c_str());
 	if (tuning)
 		prepareVideo();
+	ePtr<gMainDC> osd;
+	// Some drivers keep the OSD blurred if its size changes after the video mode was set.
+	if (tuning && pendingTune.osdWidth > 0 && pendingTune.osdHeight > 0 && !gMainDC::getInstance(osd))
+		osd->setResolution(pendingTune.osdWidth, pendingTune.osdHeight);
 	eAVControl *avControl = eAVControl::getInstance();
 	if (tuning && avControl)
 		pendingVideo.ready = avControl->setStartVideoMode(pendingTune.videoMode);
@@ -304,7 +310,7 @@ bool eDVBWarmStart::load(std::string &device, int &voltage)
 	input >> magic >> std::quoted(profile.device);
 	if (magic == "E2DVBTUNE1")
 	{
-		if ((input >> profile.signature >> std::quoted(profile.service) >> std::quoted(profile.secConfig) >> profile.apid >> profile.atype >> profile.volume >> std::quoted(profile.videoMode) >> std::quoted(profile.capmt)) && !(input >> trailing) && signature(currentSignature, settings)
+		if ((input >> profile.signature >> std::quoted(profile.service) >> std::quoted(profile.secConfig) >> profile.apid >> profile.atype >> profile.volume >> std::quoted(profile.videoMode) >> profile.osdWidth >> profile.osdHeight >> std::quoted(profile.capmt)) && !(input >> trailing) && signature(currentSignature, settings)
 			&& profile.signature == currentSignature && normalStart(settings) && profile.service == startService(settings))
 			pendingTune = profile; // tune() needs the channel list, which is not available yet
 		else
@@ -450,7 +456,9 @@ void eDVBWarmStart::save(int exitCode)
 		else
 			output << "-1 -1 0\n";
 		const eAVControl *avControl = eAVControl::getInstance();
-		output << std::quoted(avControl ? avControl->getStartVideoMode() : "") << '\n' << std::quoted(lastCapmt.service == lastTuned.service && !ciServices.count(lastTuned.service) ? lastCapmt.data : "") << '\n';
+		ePtr<gMainDC> osd;
+		const eSize osdSize = gMainDC::getInstance(osd) ? eSize(0, 0) : osd->size();
+		output << std::quoted(avControl ? avControl->getStartVideoMode() : "") << ' ' << osdSize.width() << ' ' << osdSize.height() << '\n' << std::quoted(lastCapmt.service == lastTuned.service && !ciServices.count(lastTuned.service) ? lastCapmt.data : "") << '\n';
 	}
 	output.close();
 	if (!output.fail() && !::chmod(temporary.c_str(), 0600) && !::rename(temporary.c_str(), path.c_str()))
