@@ -127,6 +127,9 @@ public:
 	int writeCAPMTObject(eSocket *socket, int list_management = -1, int cmd_id = -1);
 	int buildCAPMT(eTable<ProgramMapSection> *ptr);
 	int buildCAPMT(ePtr<eDVBService> &dvbservice);
+	bool hasServiceType(int type) const { return m_service_type_mask & (1 << type); }
+	std::string saveCAPMT() const;
+	bool restoreCAPMT(const std::string &saved);
 	void connectionLost();
 };
 
@@ -167,7 +170,13 @@ DECLARE_REF(eDVBCAHandler);
 	void newConnection(int socket);
 	void processPMTForService(eDVBCAService *service, eTable<ProgramMapSection> *ptr);
 	void distributeCAPMT();
+	bool isClientConnected(eDVBCAService *service);
 	void serviceGone();
+
+	eDVBCAService *m_warm_service = nullptr; // waits for the first service
+	eServiceReferenceDVB m_warm_reference;
+	int m_warm_adapter = 0;
+	int m_warm_demux = 0;
 #endif
 	static eDVBCAHandler *instance;
 public:
@@ -181,6 +190,10 @@ public:
 	void handlePMT(const eServiceReferenceDVB &service, ePtr<eTable<ProgramMapSection> > &ptr);
 	void handlePMT(const eServiceReferenceDVB &service, ePtr<eDVBService> &dvbservice);
 	void connectionLost(ePMTClient *client);
+
+	/* Warm start: send the CAPMT of the last run. Returns false if the client is not ready yet. */
+	bool startWarmService(const eServiceReferenceDVB &service, int adapter, int demux, const std::string &capmt);
+	void releaseWarmService();
 
 	static eDVBCAHandler *getInstance() { return instance; }
 #endif

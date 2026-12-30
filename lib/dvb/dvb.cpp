@@ -1769,7 +1769,11 @@ void eDVBResourceManager::releaseWarmChannel()
 void eDVBResourceManager::releaseWarmDecoder()
 {
 	if (m_warm_decoder)
+	{
 		eDebug("[eDVBResourceManager] stop warm video");
+		if (eDVBCAHandler *handler = eDVBCAHandler::getInstance())
+			handler->releaseWarmService();
+	}
 	m_warm_decoder = 0;
 	m_warm_demux = 0;
 }
@@ -1805,6 +1809,15 @@ void eDVBResourceManager::startWarmAudio(int apid, int atype, int achannel)
 	m_warm_decoder->setAudioPID(apid, atype);
 	m_warm_decoder->play();
 	m_warm_decoder->setAudioChannel(achannel);
+}
+
+bool eDVBResourceManager::startWarmDescrambling(const std::string &service, const std::string &capmt)
+{
+	eDVBCAHandler *handler = eDVBCAHandler::getInstance();
+	uint8_t demux, adapter;
+	if (!m_warm_decoder || !m_warm_demux || !handler || m_warm_demux->getCADemuxID(demux) || m_warm_demux->getCAAdapterID(adapter))
+		return true;
+	return handler->startWarmService(eServiceReferenceDVB(service), adapter, demux, capmt);
 }
 
 bool eDVBResourceManager::takeWarmDecoder(iDVBDemux *demux, ePtr<iTSMPEGDecoder> &decoder)

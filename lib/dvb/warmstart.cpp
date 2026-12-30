@@ -19,6 +19,7 @@
 #include <fstream>
 #include <iomanip>
 #include <map>
+#include <set>
 #include <sstream>
 #include <thread>
 #include <sys/stat.h>
@@ -35,6 +36,7 @@ struct Profile
 	bool tune = false;
 	int apid = -1, atype = -1, volume = 0;
 	std::string videoMode;
+	std::string capmt; // empty for free TV
 };
 
 std::map<eDVBFrontend *, Profile> prepared;
@@ -44,12 +46,19 @@ struct
 	int vpid = -1, vtype = -1, pcrpid = -1, apid = -1, atype = -1, achannel = -1, volume = 0;
 	bool ready = false; // the video mode is set
 	bool audioReady = false;
+	std::string service, capmt;
 } pendingVideo;
 struct
 {
 	std::string service;
 	int pid = -1, type = -1;
 } lastAudio;
+struct
+{
+	std::string service, data;
+} lastCapmt;
+
+std::set<std::string> ciServices;
 std::string startVideoMode;
 std::atomic<bool> waitForLock{false};
 eDVBFrontend *poweredFrontend = nullptr;
@@ -193,7 +202,7 @@ void eDVBWarmStart::prepareVideo()
 	// Some drivers report a timer wakeup after every reboot, so check that one was planned.
 	long long shutdownTime = 0, wakeupTime = -1;
 	std::sscanf(eSimpleConfig::getString("config.misc.nextWakeup").c_str(), "%lld,%lld", &shutdownTime, &wakeupTime);
-	if ((wakeup && wakeupTime > 0) || eDVBDB::getInstance()->getService(eServiceReferenceDVB(pendingTune.service), entry) || !entry || entry->isCrypted()
+	if ((wakeup && wakeupTime > 0) || eDVBDB::getInstance()->getService(eServiceReferenceDVB(pendingTune.service), entry) || !entry || (entry->isCrypted() && pendingTune.capmt.empty())
 		|| eSimpleConfig::getBool("config.ParentalControl.servicepinactive", false) || eSimpleConfig::getBool("config.ParentalControl.configured", false)
 		|| eSimpleConfig::getBool("config.plugins.fccsetup.activate", false))
 		return;
@@ -202,6 +211,11 @@ void eDVBWarmStart::prepareVideo()
 	if (vpid <= 0 || vpid >= 0x1FFF || pcrpid <= 0 || pcrpid >= 0x1FFF)
 		return;
 	const int vtype = entry->getCacheEntry(eDVBService::cVTYPE);
+	if (entry->isCrypted())
+	{
+		pendingVideo.service = pendingTune.service;
+		pendingVideo.capmt = pendingTune.capmt;
+	}
 	pendingVideo.vpid = vpid;
 	pendingVideo.vtype = vtype == -1 ? static_cast<int>(eDVBVideo::MPEG2) : vtype;
 	pendingVideo.pcrpid = pcrpid;
@@ -229,7 +243,7 @@ void eDVBWarmStart::startVideo()
 void eDVBWarmStart::process()
 {
 	ePtr<eDVBResourceManager> manager;
-	if (!pendingVideo.ready || (pendingVideo.vpid <= 0 && pendingVideo.apid <= 0) || eDVBResourceManager::getInstance(manager))
+	if (!pendingVideo.ready || (pendingVideo.vpid <= 0 && pendingVideo.apid <= 0 && pendingVideo.capmt.empty()) || eDVBResourceManager::getInstance(manager))
 		return;
 	const int apid = pendingVideo.audioReady ? pendingVideo.apid : -1;
 	if (pendingVideo.vpid > 0)
@@ -243,6 +257,8 @@ void eDVBWarmStart::process()
 		manager->startWarmAudio(apid, pendingVideo.atype, pendingVideo.achannel);
 	if (apid > 0)
 		pendingVideo.apid = -1;
+	if (!pendingVideo.capmt.empty() && manager->startWarmDescrambling(pendingVideo.service, pendingVideo.capmt))
+		pendingVideo.capmt.clear();
 }
 
 // The other FBC tuners need the link to their root tuner, which is set by NimManager.
@@ -291,7 +307,7 @@ bool eDVBWarmStart::load(std::string &device, int &voltage)
 	input >> magic >> std::quoted(profile.device);
 	if (magic == "E2DVBTUNE1")
 	{
-		if ((input >> profile.signature >> std::quoted(profile.service) >> std::quoted(profile.secConfig) >> profile.apid >> profile.atype >> profile.volume >> std::quoted(profile.videoMode)) && !(input >> trailing) && signature(currentSignature, settings)
+		if ((input >> profile.signature >> std::quoted(profile.service) >> std::quoted(profile.secConfig) >> profile.apid >> profile.atype >> profile.volume >> std::quoted(profile.videoMode) >> std::quoted(profile.capmt)) && !(input >> trailing) && signature(currentSignature, settings)
 			&& profile.signature == currentSignature && normalStart(settings) && profile.service == startService(settings))
 			pendingTune = profile; // tune() needs the channel list, which is not available yet
 		else
@@ -370,6 +386,7 @@ void eDVBWarmStart::tuned(eDVBFrontend &frontend, const std::string &service)
 	Profile profile;
 	std::map<std::string, std::string> settings;
 	lastTuned = Profile();
+	ciServices.erase(service);
 	if (type == iDVBFrontend::feSatellite)
 	{
 		auto entry = prepared.find(&frontend);
@@ -387,6 +404,18 @@ void eDVBWarmStart::tuned(eDVBFrontend &frontend, const std::string &service)
 		return;
 	profile.service = service;
 	lastTuned = profile;
+}
+
+// A CI module gets the stream only after the normal service start.
+void eDVBWarmStart::ciAssigned(const std::string &service)
+{
+	ciServices.insert(service);
+}
+
+void eDVBWarmStart::capmtSent(const std::string &service, const std::string &capmt)
+{
+	lastCapmt.service = service;
+	lastCapmt.data = capmt;
 }
 
 void eDVBWarmStart::audioSelected(const std::string &service, int pid, int type)
@@ -423,7 +452,7 @@ void eDVBWarmStart::save(int exitCode)
 			output << lastAudio.pid << ' ' << lastAudio.type << ' ' << volume->getVolume() << '\n';
 		else
 			output << "-1 -1 0\n";
-		output << std::quoted(startVideoMode) << '\n';
+		output << std::quoted(startVideoMode) << '\n' << std::quoted(lastCapmt.service == lastTuned.service && !ciServices.count(lastTuned.service) ? lastCapmt.data : "") << '\n';
 	}
 	output.close();
 	if (!output.fail() && !::chmod(temporary.c_str(), 0600) && !::rename(temporary.c_str(), path.c_str()))

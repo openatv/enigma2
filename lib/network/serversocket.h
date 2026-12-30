@@ -21,6 +21,7 @@ public:
 	eServerSocket(std::string path, eMainloop *ml);
 	virtual ~eServerSocket();
 	bool ok();
+	void acceptPending(); // without the main loop
 	std::string RemoteHost() { return strRemoteHost;}
 	int Port() { return m_port; }
 };

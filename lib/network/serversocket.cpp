@@ -1,3 +1,4 @@
+#include <poll.h>
 #include <errno.h>
 #include <lib/network/serversocket.h>
 #include <arpa/inet.h>
@@ -129,6 +130,13 @@ eServerSocket::eServerSocket(int port, eMainloop *ml): eSocket(ml, AF_INET6), m_
 	okflag=1;
 	if (rsn)
 		rsn->setRequested(eSocketNotifier::Read);
+}
+
+void eServerSocket::acceptPending()
+{
+	pollfd fd = {getDescriptor(), POLLIN, 0};
+	while (okflag && ::poll(&fd, 1, 0) > 0 && (fd.revents & POLLIN))
+		notifier(eSocketNotifier::Read);
 }
 
 eServerSocket::eServerSocket(std::string path, eMainloop *ml) : eSocket(ml, AF_LOCAL)

@@ -20,6 +20,7 @@
 #include <lib/base/modelinformation.h>
 #include <lib/dvb/db.h>
 #include <lib/dvb/pmt.h>
+#include <lib/dvb/warmstart.h>
 #include <lib/dvb_ci/dvbci.h>
 #include <lib/dvb_ci/dvbci_session.h>
 #include <lib/dvb_ci/dvbci_camgr.h>
@@ -1019,6 +1020,9 @@ void eDVBCIInterfaces::gotPMT(eDVBServicePMTHandler *pmthandler)
 	PMTHandlerList::iterator it = std::find(m_pmt_handlers.begin(), m_pmt_handlers.end(), pmthandler);
 	if (it != m_pmt_handlers.end() && it->cislot)
 	{
+		eServiceReferenceDVB ref;
+		pmthandler->getServiceReference(ref);
+		eDVBWarmStart::ciAssigned(ref.toString());
 		eDVBCISlot *tmp = it->cislot;
 		while (tmp)
 		{

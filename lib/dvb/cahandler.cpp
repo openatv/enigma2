@@ -7,6 +7,9 @@
 #include <dvbsi++/descriptor_tag.h>
 #include <lib/dvb/db.h>
 #include <lib/dvb/cahandler.h>
+#include <lib/dvb/warmstart.h>
+#include <iomanip>
+#include <sstream>
 #include <lib/base/eerror.h>
 #include <lib/base/init.h>
 #include <lib/base/init_num.h>
@@ -261,6 +264,20 @@ int eDVBCAHandler::getNumberOfCAServices()
 
 int eDVBCAHandler::registerService(const eServiceReferenceDVB &ref, int adapter, int demux_nums[2], int servicetype, eDVBCAService *&caservice)
 {
+	if (m_warm_service)
+	{
+		if (ref == m_warm_reference)
+		{
+			// The first service takes over the running descrambling and brings its own demuxes.
+			for (int i = 0; i < m_warm_service->getNumberOfDemuxes(); ++i)
+				m_warm_service->setUsedDemux(i, 0xFF);
+			m_warm_service = nullptr;
+			eDebug("[eDVBCAHandler] warm service taken over");
+		}
+		else
+			releaseWarmService();
+	}
+
 	CAServiceMap::iterator it = services.find(ref);
 	if (it != services.end())
 	{
@@ -404,6 +421,58 @@ int eDVBCAHandler::unregisterService(const eServiceReferenceDVB &ref, int adapte
 	return 0;
 }
 
+bool eDVBCAHandler::isClientConnected(eDVBCAService *service)
+{
+	if (service->state() == eSocket::Connection)
+		return true;
+	for (ePtrList<ePMTClient>::iterator it = clients.begin(); it != clients.end(); ++it)
+	{
+		if (it->state() == eSocket::Connection)
+			return true;
+	}
+	return false;
+}
+
+bool eDVBCAHandler::startWarmService(const eServiceReferenceDVB &ref, int adapter, int demux, const std::string &capmt)
+{
+	// A client that connects to our socket is accepted here, a new one gets the CAPMT in newConnection().
+	acceptPending();
+	if (!m_warm_service)
+	{
+		if (!services.empty())
+			return true;
+		int demuxes[2] = {demux, demux};
+		eDVBCAService *service = nullptr;
+		if (registerService(ref, adapter, demuxes, 0, service))
+			return true;
+		m_warm_service = service;
+		m_warm_reference = ref;
+		m_warm_adapter = adapter;
+		m_warm_demux = demux;
+		if (!service->restoreCAPMT(capmt))
+		{
+			releaseWarmService();
+			return true;
+		}
+		distributeCAPMT();
+	}
+	m_warm_service->sendCAPMT();
+	if (!isClientConnected(m_warm_service))
+		return false;
+	eDebug("[eDVBCAHandler] sent the saved CAPMT for %s", ref.toString().c_str());
+	eDVBWarmStart::capmtSent(m_warm_service->toString(), m_warm_service->saveCAPMT());
+	return true;
+}
+
+void eDVBCAHandler::releaseWarmService()
+{
+	if (!m_warm_service)
+		return;
+	m_warm_service = nullptr;
+	int demuxes[2] = {m_warm_demux, m_warm_demux};
+	unregisterService(m_warm_reference, m_warm_adapter, demuxes, 0, nullptr);
+}
+
 void eDVBCAHandler::serviceGone()
 {
 	if (!services.size())
@@ -468,6 +537,9 @@ void eDVBCAHandler::processPMTForService(eDVBCAService *service, eTable<ProgramM
 
 	/* send the data to the listening client */
 	service->sendCAPMT();
+
+	if (service->hasServiceType(0) && isClientConnected(service))
+		eDVBWarmStart::capmtSent(service->toString(), service->saveCAPMT());
 
 	if (isUpdate)
 	{
@@ -594,6 +666,79 @@ void eDVBCAService::addServiceType(int type)
 void eDVBCAService::removeServiceType(int type)
 {
 	m_service_type_mask ^= (1 << type);
+}
+
+std::string eDVBCAService::saveCAPMT() const
+{
+	if (m_version < 0 || !m_prev_build_hash)
+		return "";
+	int length = m_capmt[3];
+	int size = 4 + length;
+	if (length & 0x80)
+	{
+		size = 0;
+		for (int i = 0; i < (length & ~0x80); ++i)
+			size = (size << 8) | m_capmt[4 + i];
+		size += 4 + (length & ~0x80);
+	}
+	if (size > static_cast<int>(sizeof(m_capmt)))
+		return "";
+	std::ostringstream output;
+	output << ((m_prev_build_hash >> 16) & 0xFFFF) << ' ' << m_version << ' ' << m_crc32 << ' ' << std::hex << std::setfill('0');
+	for (int i = 0; i < size; ++i)
+		output << std::setw(2) << static_cast<int>(m_capmt[i]);
+	return output.str();
+}
+
+bool eDVBCAService::restoreCAPMT(const std::string &saved)
+{
+	std::istringstream input(saved);
+	unsigned int pmtpid = 0, version = 0, crc = 0;
+	std::string data;
+	if (!(input >> pmtpid >> version >> crc >> data) || data.size() % 2 || data.size() < 26 || data.size() / 2 > sizeof(m_capmt) || data.find_first_not_of("0123456789abcdef") != std::string::npos)
+		return false;
+	const int size = data.size() / 2;
+	for (int i = 0; i < size; ++i)
+		m_capmt[i] = std::stoi(data.substr(2 * i, 2), nullptr, 16);
+
+	const int demux = m_used_demux[0];
+	const int info = ((m_capmt[3] & 0x80) ? 4 + (m_capmt[3] & ~0x80) : 4) + 6;
+	if (info + 1 >= size)
+		return false;
+	const int end = info + (((m_capmt[info - 2] & 0x0F) << 8) | m_capmt[info - 1]);
+	if (end > size)
+		return false;
+	bool adapterFound = false, demuxFound = false;
+	for (int i = info + 1; i + 2 < end; i += 2 + m_capmt[i + 1])
+	{
+		if (i + 2 + m_capmt[i + 1] > end)
+			return false;
+		switch (m_capmt[i])
+		{
+		case 0x82:
+			m_capmt[i + 2] = (1 << demux) & 0xFF;
+			m_capmt[i + 3] = demux;
+			demuxFound = true;
+			break;
+		case 0x83:
+			m_capmt[i + 2] = m_adapter;
+			adapterFound = true;
+			break;
+		case 0x86:
+			m_capmt[i + 2] = demux;
+			break;
+		default:
+			break;
+		}
+	}
+	if (!demuxFound || (m_adapter > 0 && !adapterFound))
+		return false;
+	// The same values as in buildCAPMT(), an unchanged PMT is not sent again.
+	m_prev_build_hash = (static_cast<uint64_t>(m_adapter) << 40) | (static_cast<uint64_t>(demux) << 32) | (static_cast<uint64_t>(pmtpid & 0xFFFF) << 16)
+		| (((1u << demux) & 0xFF) << 8) | (version & 0xFF);
+	m_version = version;
+	m_crc32 = crc;
+	return true;
 }
 
 void eDVBCAService::connectionLost()
