@@ -145,13 +145,23 @@ static bool pipelineSettledInPlaying(GstElement* pipeline)
 }
 
 /* Runs on a GStreamer pool thread, see eServiceMP3::applySubtitleStreamSwitch().
-   user_data is the text-selector sink pad; it holds one ref, released via the
+   user_data is the sink pad of the selector; it holds one ref, released via the
    GDestroyNotify passed to gst_element_call_async(). */
 static void forceSelectorCommit(GstElement*, gpointer user_data)
 {
 	GstPad* pad = GST_PAD(user_data);
 	gst_pad_send_event(pad, gst_event_new_custom(GST_EVENT_CUSTOM_DOWNSTREAM_OOB,
 												  gst_structure_new_empty("eServiceMP3-force-selector-commit")));
+}
+
+static bool isSourceSeekable(GstElement* pipeline)
+{
+	GstQuery* query = gst_query_new_seeking(GST_FORMAT_TIME);
+	gboolean seekable = FALSE;
+	if (gst_element_query(pipeline, query))
+		gst_query_parse_seeking(query, NULL, &seekable, NULL, NULL);
+	gst_query_unref(query);
+	return seekable;
 }
 
 static GstElement* createDashPlaybackPipeline(const std::string& uri, const std::string& useragent)
@@ -3176,6 +3186,10 @@ RESULT eServiceMP3::selectTrack(unsigned int i) {
 	m_audio_switch_deferred = -1;
 	m_currentAudioStream = getCurrentTrack();
 	if (m_currentAudioStream == (int)i) {
+		/* the selector changed after the last try, the sink still has the audio
+		   of the previous stream */
+		if (m_audio_switch_retrying && isSourceSeekable(m_gst_playbin))
+			clearBuffers();
 		setCacheEntry(true, i);
 		return 0;
 	}
@@ -3338,12 +3352,7 @@ int eServiceMP3::selectAudioStream(int i, bool skipAudioFix, bool remember) {
 			eDebug("[eServiceMP3] switched to audio stream %d", current_audio);
 			/* the flushing seek drops the queued audio of the previous stream; a
 			   source that cannot seek restarts at a wrong position after it */
-			GstQuery* query = gst_query_new_seeking(GST_FORMAT_TIME);
-			gboolean seekable = FALSE;
-			if (gst_element_query(m_gst_playbin, query))
-				gst_query_parse_seeking(query, NULL, &seekable, NULL, NULL);
-			gst_query_unref(query);
-			if (seekable)
+			if (isSourceSeekable(m_gst_playbin))
 				clearBuffers();
 			else
 				eDebug("[eServiceMP3] the source cannot seek, the queued audio plays out");
@@ -3355,6 +3364,17 @@ int eServiceMP3::selectAudioStream(int i, bool skipAudioFix, bool remember) {
 	if (!skipAudioFix) {
 		/* playbin may refuse the switch while the flush of the previous one is still running */
 		eDebug("[eServiceMP3] current-audio stays %d, retrying the switch to audio stream %d", current_audio, i);
+		/* The input-selector of GStreamer >= 1.28 changes with the next buffer only. A sink
+		   that has taken audio for many seconds lets none pass, see applySubtitleStreamSwitch(). */
+		GstPad* audioPad = NULL;
+		g_signal_emit_by_name(m_gst_playbin, "get-audio-pad", i, &audioPad);
+		GstElement* selector = audioPad ? gst_pad_get_parent_element(audioPad) : NULL;
+		if (selector) {
+			gst_element_call_async(selector, forceSelectorCommit, gst_object_ref(audioPad), (GDestroyNotify)gst_object_unref);
+			gst_object_unref(selector);
+		}
+		if (audioPad)
+			gst_object_unref(audioPad);
 		m_audio_switch_deferred = i;
 		if (!m_audio_switch_retrying)
 			m_audio_switch_retries = 0;
