@@ -267,9 +267,9 @@ void eDVBWarmStart::tune()
 	if (tuning)
 		prepareVideo();
 	eAVControl *avControl = eAVControl::getInstance();
-	if (pendingVideo.vpid > 0 && avControl)
+	if (tuning && avControl)
 		pendingVideo.ready = avControl->setStartVideoMode(pendingTune.videoMode);
-	if (pendingVideo.ready)
+	if (pendingVideo.ready && pendingVideo.vpid > 0)
 	{
 		waitForLock = true;
 		std::thread(requestProcess).detach();
