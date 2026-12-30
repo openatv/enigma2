@@ -9,7 +9,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: OpenATV Enigma2\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-25 18:39+0000\n"
+"POT-Creation-Date: 2026-12-28 17:39+0000\n"
 "PO-Revision-Date: 2026-08-21 14:51+0000\n"
 "Last-Translator: jbleyel <jbleyel@gmx.net>\n"
 "Language-Team: Catalan <https://hosted.weblate.org/projects/openatv/enigma2-7-0-po/ca/>\n"
@@ -2909,13 +2909,10 @@ msgstr ""
 msgid "Blank screen"
 msgstr ""
 
-msgid "Blink the display while recording"
-msgstr ""
-
-msgid "Blink the entire front panel display during recordings. This does not affect the REC symbol or the clock separator."
-msgstr ""
-
 msgid "Blink the power LED while recording"
+msgstr ""
+
+msgid "Blinking Display"
 msgstr ""
 
 msgid "Blinking REC"
@@ -6611,6 +6608,12 @@ msgstr ""
 msgid "Disable Animations"
 msgstr "Desactivar animacions"
 
+msgid "Disable Broadcast EIT for This Provider"
+msgstr ""
+
+msgid "Disable Broadcast EIT for This Service"
+msgstr ""
+
 msgid "Disable Chkroot"
 msgstr ""
 
@@ -7525,6 +7528,12 @@ msgstr "Activat"
 #
 msgid "Enable Bouquet Edit"
 msgstr "activar l'edició de la llista"
+
+msgid "Enable Broadcast EIT for This Provider"
+msgstr ""
+
+msgid "Enable Broadcast EIT for This Service"
+msgstr ""
 
 msgid "Enable Chkroot MultiBoot"
 msgstr ""
@@ -9262,6 +9271,9 @@ msgstr "Llista plana per posició al comandament"
 msgid "Flush Cache and Rescan"
 msgstr ""
 
+msgid "Folder locked"
+msgstr ""
+
 msgid "Folder movie counts and sizes updated."
 msgstr ""
 
@@ -9269,6 +9281,9 @@ msgid "Folder movie information"
 msgstr ""
 
 msgid "Folder sorting"
+msgstr ""
+
+msgid "Folder unlocked"
 msgstr ""
 
 msgid "Folders"
@@ -11819,12 +11834,12 @@ msgstr "Càrrega"
 msgid "Load EPG Cache"
 msgstr "Carregar memòria cau d'EPG"
 
-msgid "Load M3U playlist"
-msgstr ""
-
 #
 msgid "Load play list"
 msgstr "Carregar llista"
+
+msgid "Load playlist"
+msgstr ""
 
 msgid "Load tags from the timer and recordings"
 msgstr "Carregar etiquetes des dels temporitzadors i gravacions"
@@ -11922,6 +11937,13 @@ msgstr "Informació d'ubicació"
 #, python-format
 msgid "Location: %s"
 msgstr "Ubicació: %s"
+
+msgid "Lock or unlock this folder"
+msgstr ""
+
+#, python-format
+msgid "Lock the folder '%s' and its subfolders? Movies in it can no longer be deleted, moved, renamed or edited."
+msgstr ""
 
 msgid "Lock:"
 msgstr "Bloqueig:"
@@ -13880,6 +13902,9 @@ msgstr ""
 msgid "No pictures available"
 msgstr "No hi ha fotos disponibles"
 
+msgid "No playable entries found in this playlist."
+msgstr ""
+
 #
 msgid "No positioner capable frontend found."
 msgstr "No s'ha trobat cap motor."
@@ -15410,6 +15435,9 @@ msgstr ""
 msgid "Play all audio files in the directory"
 msgstr "Reproduir tots els arxius d'àudio del directori"
 
+msgid "Play all in random order"
+msgstr ""
+
 msgid "Play audio in background"
 msgstr "Reproduir àudio en segon pla"
 
@@ -15521,6 +15549,9 @@ msgid "Playlist"
 msgstr "Llista de reproducció"
 
 msgid "Playlist filename (.m3u or .m3u8)"
+msgstr ""
+
+msgid "Playlist filename (.m3u, .m3u8, .pls or .e2pls)"
 msgstr ""
 
 msgid "Playlist loaded"
@@ -24073,6 +24104,9 @@ msgstr "No hi ha accions disponibles per processar '%s'!"
 msgid "There are no items currently available for this screen."
 msgstr "Actualment no hi ha elements disponibles per a aquesta pantalla."
 
+msgid "There are no movies to play in this list."
+msgstr ""
+
 msgid "There are no repositories defined so commit logs are unavailable!"
 msgstr "No hi ha repositoris definits, així que els logs de commit no estan disponibles!"
 
@@ -24151,6 +24185,9 @@ msgstr ""
 #, python-format
 msgid "This field allows you to search an additional symbol rate up to %s."
 msgstr "Aquest camp et permet buscar una velocitat de símbol addicional fins a %s."
+
+msgid "This folder is locked by a parent folder."
+msgstr ""
 
 msgid "This function is not available as processing of large files may take too long to run on this hardware."
 msgstr "Aquesta funció no està disponible perquè el processament d'arxius grans pot trigar massa a executar-se en aquest hardware."
@@ -25510,6 +25547,10 @@ msgstr ""
 msgid "Unlimited"
 msgstr ""
 
+#, python-format
+msgid "Unlock the folder '%s'?"
+msgstr ""
+
 msgid "Unmark As Dedicated 3D Service"
 msgstr "Desmarqueu el servei com a servei 3D dedicat"
 
@@ -25872,6 +25913,9 @@ msgstr ""
 
 msgid "Use official channel numbering"
 msgstr "Utilitzeu la numeració oficial de canals"
+
+msgid "Use one connection for IPTV playback and recording"
+msgstr ""
 
 msgid "Use only DNSSEC servers"
 msgstr ""
@@ -26898,6 +26942,9 @@ msgstr ""
 
 msgid "When enabled, opkg package manager output data will be added to the debug log file."
 msgstr "Activar aquesta opció per afegir dades del resultat d'enviar opkg a l'arxiu del log de depuració."
+
+msgid "When enabled, playback and recording of the same IPTV stream (service type 1) share one connection to the provider. Use this when your provider allows only one connection at a time."
+msgstr ""
 
 msgid "When enabled, pressing '0' will zap you to the selected panic channel and delete your zap-history."
 msgstr ""

@@ -11,7 +11,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: OpenATV Enigma2\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-25 18:39+0000\n"
+"POT-Creation-Date: 2026-12-28 17:39+0000\n"
 "PO-Revision-Date: 2026-12-03 12:51+0000\n"
 "Last-Translator: Petr Turek <turekdesign99@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Czech <https://hosted.weblate.org/projects/openatv/enigma2-7-0-po/cs/>\n"
@@ -2816,13 +2816,10 @@ msgstr "Blacklist"
 msgid "Blank screen"
 msgstr "Prázdná obrazovka"
 
-msgid "Blink the display while recording"
-msgstr ""
-
-msgid "Blink the entire front panel display during recordings. This does not affect the REC symbol or the clock separator."
-msgstr ""
-
 msgid "Blink the power LED while recording"
+msgstr ""
+
+msgid "Blinking Display"
 msgstr ""
 
 msgid "Blinking REC"
@@ -6409,6 +6406,12 @@ msgstr "Zakázat adaptér"
 msgid "Disable Animations"
 msgstr "Animace vypnuté"
 
+msgid "Disable Broadcast EIT for This Provider"
+msgstr ""
+
+msgid "Disable Broadcast EIT for This Service"
+msgstr ""
+
 msgid "Disable Chkroot"
 msgstr "Zakázat Chkroot"
 
@@ -7275,6 +7278,12 @@ msgstr "Povolit BT Audio"
 
 msgid "Enable Bouquet Edit"
 msgstr "Povolit úpravu přehledu"
+
+msgid "Enable Broadcast EIT for This Provider"
+msgstr ""
+
+msgid "Enable Broadcast EIT for This Service"
+msgstr ""
 
 msgid "Enable Chkroot MultiBoot"
 msgstr "Povolit Chkroot MultiBoot"
@@ -8960,6 +8969,9 @@ msgstr "Pozice podle polohy na dálkovém ovladači"
 msgid "Flush Cache and Rescan"
 msgstr "Vyprázdnit mezipaměť a znovu prohledat"
 
+msgid "Folder locked"
+msgstr ""
+
 msgid "Folder movie counts and sizes updated."
 msgstr "Aktualizovány počty a velikosti filmů ve složkách."
 
@@ -8968,6 +8980,9 @@ msgstr "Informace o filmu ve složce"
 
 msgid "Folder sorting"
 msgstr "Řazení složek"
+
+msgid "Folder unlocked"
+msgstr ""
 
 msgid "Folders"
 msgstr "Složky"
@@ -11385,11 +11400,11 @@ msgstr "Načíst"
 msgid "Load EPG Cache"
 msgstr "Načíst vyrovnávací paměť EPG"
 
-msgid "Load M3U playlist"
-msgstr "Načíst playlist M3U"
-
 msgid "Load play list"
 msgstr "Načíst seznam přehrávání"
+
+msgid "Load playlist"
+msgstr ""
 
 msgid "Load tags from the timer and recordings"
 msgstr "Načtení značek z časovače a nahrávek"
@@ -11481,6 +11496,13 @@ msgstr "Informace o poloze"
 #, python-format
 msgid "Location: %s"
 msgstr "Umístění: %s"
+
+msgid "Lock or unlock this folder"
+msgstr ""
+
+#, python-format
+msgid "Lock the folder '%s' and its subfolders? Movies in it can no longer be deleted, moved, renamed or edited."
+msgstr ""
 
 msgid "Lock:"
 msgstr "Zámek:"
@@ -13346,6 +13368,9 @@ msgstr "Nebyly nalezeny žádné balíčky."
 msgid "No pictures available"
 msgstr "Nejsou k dispozici žádné obrazy"
 
+msgid "No playable entries found in this playlist."
+msgstr ""
+
 msgid "No positioner capable frontend found."
 msgstr "Nebyl nalezen žádný vhodný pozicionér."
 
@@ -14794,6 +14819,9 @@ msgstr "Přehrát službu bez Stream Relay"
 msgid "Play all audio files in the directory"
 msgstr "Přehrát všechny zvukové soubory v adresáři"
 
+msgid "Play all in random order"
+msgstr ""
+
 msgid "Play audio in background"
 msgstr "Přehrávat zvuk na pozadí"
 
@@ -14905,6 +14933,9 @@ msgstr "Seznam skladeb"
 
 msgid "Playlist filename (.m3u or .m3u8)"
 msgstr "Název souboru seznamu skladeb (.m3u nebo .m3u8)"
+
+msgid "Playlist filename (.m3u, .m3u8, .pls or .e2pls)"
+msgstr ""
 
 msgid "Playlist loaded"
 msgstr "Seznam načten"
@@ -23143,6 +23174,9 @@ msgstr "Pro zpracování '%s' nejsou k dispozici žádné akce!"
 msgid "There are no items currently available for this screen."
 msgstr "Pro tuto obrazovku nejsou v současné době k dispozici žádné položky."
 
+msgid "There are no movies to play in this list."
+msgstr ""
+
 msgid "There are no repositories defined so commit logs are unavailable!"
 msgstr "Nejsou definována žádná úložiště, takže protokoly revizí nejsou k dispozici!"
 
@@ -23219,6 +23253,9 @@ msgstr "Koš musí být adresář v souborovém systému filmu."
 #, python-format
 msgid "This field allows you to search an additional symbol rate up to %s."
 msgstr "Toto pole vám umožňuje vyhledat další symbolovou rychlost až %s."
+
+msgid "This folder is locked by a parent folder."
+msgstr ""
 
 msgid "This function is not available as processing of large files may take too long to run on this hardware."
 msgstr "Tato funkce není dostupná, protože zpracování velkých souborů může na tomto hardwaru trvat příliš dlouho."
@@ -24510,6 +24547,10 @@ msgstr "Pokud není nastaveno na 'deaktivováno', získáte náhled kanálů v s
 msgid "Unlimited"
 msgstr "Neomezený"
 
+#, python-format
+msgid "Unlock the folder '%s'?"
+msgstr ""
+
 msgid "Unmark As Dedicated 3D Service"
 msgstr "Odebrat značku 3D programu"
 
@@ -24866,6 +24907,9 @@ msgstr "Použít normální akci na konci filmu"
 
 msgid "Use official channel numbering"
 msgstr "Použít oficiální číslování kanálů"
+
+msgid "Use one connection for IPTV playback and recording"
+msgstr ""
 
 msgid "Use only DNSSEC servers"
 msgstr "Používat pouze DNSSEC servery"
@@ -25888,6 +25932,9 @@ msgstr "Pokud je tato možnost povolena, získá se IP adresa, maska podsítě, 
 
 msgid "When enabled, opkg package manager output data will be added to the debug log file."
 msgstr "Povolením této možnosti přidáte výstupní data opkg do souboru protokolu ladění."
+
+msgid "When enabled, playback and recording of the same IPTV stream (service type 1) share one connection to the provider. Use this when your provider allows only one connection at a time."
+msgstr ""
 
 msgid "When enabled, pressing '0' will zap you to the selected panic channel and delete your zap-history."
 msgstr "Je-li tato možnost povolena, stisknutím tlačítka „0“ se přesunete na vybraný kanál paniky a smažete historii přepnutí."
@@ -27232,6 +27279,9 @@ msgstr "ano (uchovat zdroje)"
 
 msgid "®"
 msgstr "®"
+
+#~ msgid "Load M3U playlist"
+#~ msgstr "Načíst playlist M3U"
 
 #~ msgid "Amlogic"
 #~ msgstr "Amlogic"

@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: OpenATV Enigma2\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-25 18:39+0000\n"
+"POT-Creation-Date: 2026-12-28 17:39+0000\n"
 "PO-Revision-Date: 2026-08-17 05:10+0000\n"
 "Last-Translator: Andy Blackburn <andyblac@icloud.com>\n"
 "Language-Team: Latvian <https://hosted.weblate.org/projects/openatv/enigma2-7-0-po/lv/>\n"
@@ -2956,13 +2956,10 @@ msgstr ""
 msgid "Blank screen"
 msgstr ""
 
-msgid "Blink the display while recording"
-msgstr ""
-
-msgid "Blink the entire front panel display during recordings. This does not affect the REC symbol or the clock separator."
-msgstr ""
-
 msgid "Blink the power LED while recording"
+msgstr ""
+
+msgid "Blinking Display"
 msgstr ""
 
 msgid "Blinking REC"
@@ -6722,6 +6719,12 @@ msgstr ""
 msgid "Disable Animations"
 msgstr ""
 
+msgid "Disable Broadcast EIT for This Provider"
+msgstr ""
+
+msgid "Disable Broadcast EIT for This Service"
+msgstr ""
+
 msgid "Disable Chkroot"
 msgstr ""
 
@@ -7638,6 +7641,12 @@ msgstr "Aktivizēts"
 #
 msgid "Enable Bouquet Edit"
 msgstr "aktivizēt buķešu rediģēšanu"
+
+msgid "Enable Broadcast EIT for This Provider"
+msgstr ""
+
+msgid "Enable Broadcast EIT for This Service"
+msgstr ""
 
 msgid "Enable Chkroot MultiBoot"
 msgstr ""
@@ -9400,6 +9409,9 @@ msgstr "Iet uz pozīciju"
 msgid "Flush Cache and Rescan"
 msgstr ""
 
+msgid "Folder locked"
+msgstr ""
+
 msgid "Folder movie counts and sizes updated."
 msgstr ""
 
@@ -9407,6 +9419,9 @@ msgid "Folder movie information"
 msgstr ""
 
 msgid "Folder sorting"
+msgstr ""
+
+msgid "Folder unlocked"
 msgstr ""
 
 msgid "Folders"
@@ -12028,13 +12043,13 @@ msgstr "Ielādēt"
 msgid "Load EPG Cache"
 msgstr ""
 
-msgid "Load M3U playlist"
-msgstr ""
-
 #
 #, fuzzy
 msgid "Load play list"
 msgstr "ielādēt repertuāru"
+
+msgid "Load playlist"
+msgstr ""
 
 msgid "Load tags from the timer and recordings"
 msgstr ""
@@ -12134,6 +12149,13 @@ msgstr ""
 
 #, python-format
 msgid "Location: %s"
+msgstr ""
+
+msgid "Lock or unlock this folder"
+msgstr ""
+
+#, python-format
+msgid "Lock the folder '%s' and its subfolders? Movies in it can no longer be deleted, moved, renamed or edited."
 msgstr ""
 
 msgid "Lock:"
@@ -14152,6 +14174,9 @@ msgstr ""
 msgid "No pictures available"
 msgstr ""
 
+msgid "No playable entries found in this playlist."
+msgstr ""
+
 #
 msgid "No positioner capable frontend found."
 msgstr "Nav atrasts pozicionieris."
@@ -15712,6 +15737,9 @@ msgstr ""
 msgid "Play all audio files in the directory"
 msgstr ""
 
+msgid "Play all in random order"
+msgstr ""
+
 msgid "Play audio in background"
 msgstr ""
 
@@ -15831,6 +15859,9 @@ msgid "Playlist"
 msgstr ""
 
 msgid "Playlist filename (.m3u or .m3u8)"
+msgstr ""
+
+msgid "Playlist filename (.m3u, .m3u8, .pls or .e2pls)"
 msgstr ""
 
 msgid "Playlist loaded"
@@ -24496,6 +24527,9 @@ msgstr ""
 msgid "There are no items currently available for this screen."
 msgstr ""
 
+msgid "There are no movies to play in this list."
+msgstr ""
+
 msgid "There are no repositories defined so commit logs are unavailable!"
 msgstr ""
 
@@ -24575,6 +24609,9 @@ msgstr ""
 
 #, python-format
 msgid "This field allows you to search an additional symbol rate up to %s."
+msgstr ""
+
+msgid "This folder is locked by a parent folder."
 msgstr ""
 
 msgid "This function is not available as processing of large files may take too long to run on this hardware."
@@ -25961,6 +25998,10 @@ msgstr ""
 msgid "Unlimited"
 msgstr ""
 
+#, python-format
+msgid "Unlock the folder '%s'?"
+msgstr ""
+
 msgid "Unmark As Dedicated 3D Service"
 msgstr ""
 
@@ -26318,6 +26359,9 @@ msgid "Use normal end-of-movie action"
 msgstr ""
 
 msgid "Use official channel numbering"
+msgstr ""
+
+msgid "Use one connection for IPTV playback and recording"
 msgstr ""
 
 msgid "Use only DNSSEC servers"
@@ -27355,6 +27399,9 @@ msgid "When enabled, obtain the IP address, subnet mask, gateway, and DNS settin
 msgstr ""
 
 msgid "When enabled, opkg package manager output data will be added to the debug log file."
+msgstr ""
+
+msgid "When enabled, playback and recording of the same IPTV stream (service type 1) share one connection to the provider. Use this when your provider allows only one connection at a time."
 msgstr ""
 
 msgid "When enabled, pressing '0' will zap you to the selected panic channel and delete your zap-history."

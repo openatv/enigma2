@@ -13,8 +13,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: OpenATV Enigma2\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-25 18:39+0000\n"
-"PO-Revision-Date: 2026-12-28 16:07+0000\n"
+"POT-Creation-Date: 2026-12-28 17:39+0000\n"
+"PO-Revision-Date: 2026-12-29 10:30+0000\n"
 "Last-Translator: Marián Hikaník <marian-sk@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Slovak <https://hosted.weblate.org/projects/openatv/enigma2-7-0-po/sk/>\n"
 "Language: sk\n"
@@ -1852,7 +1852,7 @@ msgid "Allocate a number to the physical LNB you are configuring. You will be ab
 msgstr "Pridelenie čísla pre fyzické LNB, ktoré konfigurujete. Budete môcť vybrať rovnaké LNB pre iné družice (napr. paraboly s motorom) a nebude potrebné nastavovať rovnaké LNB viackrát."
 
 msgid "Allow %s-bit"
-msgstr "Povoliť %s-bit."
+msgstr "Povoliť %s-bitov"
 
 msgid "Allow duplicate recordings"
 msgstr "Povoliť duplicitné nahrávky"
@@ -2818,14 +2818,11 @@ msgstr "Čierna listina"
 msgid "Blank screen"
 msgstr "Prázdna obrazovka"
 
-msgid "Blink the display while recording"
-msgstr "Blikajúci displej počas nahrávania"
-
-msgid "Blink the entire front panel display during recordings. This does not affect the REC symbol or the clock separator."
-msgstr "Blikajúci celý displej na prednom paneli počas nahrávania. Netýka sa symbolu REC alebo oddeľovača hodín."
-
 msgid "Blink the power LED while recording"
 msgstr "Blikanie LED diódy napájania počas nahrávania"
+
+msgid "Blinking Display"
+msgstr "Blikajúci displej"
 
 msgid "Blinking REC"
 msgstr "Blikajúce REC"
@@ -6411,6 +6408,12 @@ msgstr "Vypnúť adaptér"
 msgid "Disable Animations"
 msgstr "Vypnúť animácie"
 
+msgid "Disable Broadcast EIT for This Provider"
+msgstr "Vypnúť vysielanie EIT pre toto poskytovateľa"
+
+msgid "Disable Broadcast EIT for This Service"
+msgstr "Vypnúť vysielanie EIT pre túto stanicu/službu"
+
 msgid "Disable Chkroot"
 msgstr "Vypnúť Chkroot"
 
@@ -7277,6 +7280,12 @@ msgstr "Zapnúť BT audio"
 
 msgid "Enable Bouquet Edit"
 msgstr "Zapnúť úpravu prehľadu"
+
+msgid "Enable Broadcast EIT for This Provider"
+msgstr "Zapnúť vysielanie EIT pre tohto poskytovateľa"
+
+msgid "Enable Broadcast EIT for This Service"
+msgstr "Zapnúť vysielanie EIT pre túto stanicu/službu"
 
 msgid "Enable Chkroot MultiBoot"
 msgstr "Zapnúť Chkroot MultiBoot"
@@ -8962,6 +8971,9 @@ msgstr "Podľa pozície na diaľkovom ovládaní"
 msgid "Flush Cache and Rescan"
 msgstr "Vyprázdniť vyrovnávaciu pamäť a prehľadať znovu"
 
+msgid "Folder locked"
+msgstr "Uzamknutý priečinok"
+
 msgid "Folder movie counts and sizes updated."
 msgstr "Počet a veľkosti priečinkov s filmami boli aktualizované."
 
@@ -8970,6 +8982,9 @@ msgstr "Informácia o priečinku s filmami"
 
 msgid "Folder sorting"
 msgstr "Zoraďovanie priečinkov"
+
+msgid "Folder unlocked"
+msgstr "Odomknutý priečinok"
 
 msgid "Folders"
 msgstr "Priečinky"
@@ -9874,7 +9889,7 @@ msgid "Hong Kong"
 msgstr "Hong Kong"
 
 msgid "Hops:"
-msgstr "Hopy:"
+msgstr "Preskočenia:"
 
 msgid "Horizontal"
 msgstr "Horizontálne"
@@ -11387,10 +11402,10 @@ msgstr "Načítať"
 msgid "Load EPG Cache"
 msgstr "Načítať vyrovnávaciu pamäť EPG"
 
-msgid "Load M3U playlist"
-msgstr "Načítať playlist M3U"
-
 msgid "Load play list"
+msgstr "Načítať playlist"
+
+msgid "Load playlist"
 msgstr "Načítať playlist"
 
 msgid "Load tags from the timer and recordings"
@@ -11483,6 +11498,13 @@ msgstr "Informácie o lokalite"
 #, python-format
 msgid "Location: %s"
 msgstr "Umiestnenie: %s"
+
+msgid "Lock or unlock this folder"
+msgstr "Uzamknúť alebo odomknúť tento priečinok"
+
+#, python-format
+msgid "Lock the folder '%s' and its subfolders? Movies in it can no longer be deleted, moved, renamed or edited."
+msgstr "Uzamknúť priečinok '%s' a jeho podpriečinky? Obsiahnuté filmy sa potom nedajú vymazať, presunúť, premenovať či upraviť."
 
 msgid "Lock:"
 msgstr "Zámok:"
@@ -13348,6 +13370,9 @@ msgstr "Nenašli sa žiadne balíčky."
 msgid "No pictures available"
 msgstr "Nie sú dostupné žiadne obrázky"
 
+msgid "No playable entries found in this playlist."
+msgstr "V playliste sa nenašli žiadne prehrávateľné položky."
+
 msgid "No positioner capable frontend found."
 msgstr "Nenašiel sa žiadny pozicionér."
 
@@ -14796,6 +14821,9 @@ msgstr "Prehrať službu/stanicu bez prenosu streamu"
 msgid "Play all audio files in the directory"
 msgstr "Prehrať všetky zvukové súbory v priečinku"
 
+msgid "Play all in random order"
+msgstr "Prehrať v náhodnom poradí"
+
 msgid "Play audio in background"
 msgstr "Prehrávať zvuk na pozadí"
 
@@ -14907,6 +14935,9 @@ msgstr "Playlist"
 
 msgid "Playlist filename (.m3u or .m3u8)"
 msgstr "Názov súboru s playlistom (.m3u alebo .m3u8)"
+
+msgid "Playlist filename (.m3u, .m3u8, .pls or .e2pls)"
+msgstr "Názov súboru playlistu (.m3u, .m3u8, .pls alebo .e2pls)"
 
 msgid "Playlist loaded"
 msgstr "Playlist načítaný"
@@ -23144,6 +23175,9 @@ msgstr "Na spracovanie '%s' nie sú dostupné žiadne akcie!"
 msgid "There are no items currently available for this screen."
 msgstr "Pre túto obrazovku nie sú momentálne k dispozícii žiadne položky."
 
+msgid "There are no movies to play in this list."
+msgstr "V tomto zozname nie sú žiadne filmy na prehratie."
+
 msgid "There are no repositories defined so commit logs are unavailable!"
 msgstr "Nie sú definované žiadne repozitáre, takže nie sú dostupné ani záznamy o odovzdaní!"
 
@@ -23220,6 +23254,9 @@ msgstr "Tento priečinok je uzamknutý pred zmenami súborov s filmami."
 #, python-format
 msgid "This field allows you to search an additional symbol rate up to %s."
 msgstr "Toto pole umožňuje vyhľadať ďalšie symbolové rýchlosti až do %s."
+
+msgid "This folder is locked by a parent folder."
+msgstr "Priečinok je uzamknutý rodičovským priečinkom."
 
 msgid "This function is not available as processing of large files may take too long to run on this hardware."
 msgstr "Táto funkcia nie je dostupná, pretože spracovanie veľkých súborov môže na tomto hardvéri trvať príliš dlho."
@@ -24511,6 +24548,10 @@ msgstr "Ak nie je nastavené na 'vypnuté', zobrazí sa v zozname EPG náhľad k
 msgid "Unlimited"
 msgstr "Neobmedzené"
 
+#, python-format
+msgid "Unlock the folder '%s'?"
+msgstr "Odomknúť priečinok '%s'?"
+
 msgid "Unmark As Dedicated 3D Service"
 msgstr "Odobrať označenie 3D stanice"
 
@@ -24659,13 +24700,13 @@ msgid "Upgrade with GUI"
 msgstr "Upgrade s GUI"
 
 msgid "Uphops +"
-msgstr "Uphops +"
+msgstr "Preskočenia nahor +"
 
 msgid "Uphops -"
-msgstr "Uphops -"
+msgstr "Preskočenia nahor -"
 
 msgid "Uphops: "
-msgstr "Uphops: "
+msgstr "Preskočenia nahor: "
 
 msgid "Upper RGB output clipping limit. 'Full range' = no upper clipping, 'Limited range' clips RGB outputs to 940 (broadcast safe)."
 msgstr "Horná hranica pre obmedzenie výstupu RGB. 'Úplný rozsah' = žiadne obmedzenie hornej hranice, 'Obmedzený rozsah' obmedzí výstupy RGB na 940 (bezpečné pre vysielanie)."
@@ -24867,6 +24908,9 @@ msgstr "Použiť normálnu akciu pre koniec filmu"
 
 msgid "Use official channel numbering"
 msgstr "Použiť oficiálne číslovanie kanálov"
+
+msgid "Use one connection for IPTV playback and recording"
+msgstr "Použiť jedno pripojenie na prehrávanie IPTV a nahrávanie"
 
 msgid "Use only DNSSEC servers"
 msgstr "Používať len servery DNSSEC"
@@ -25889,6 +25933,9 @@ msgstr "Ak je povolené, získať IP adresu, masku podsiete, bránu a nastavenia
 
 msgid "When enabled, opkg package manager output data will be added to the debug log file."
 msgstr "Aktiváciou tejto možnosti pridáte výstupné údaje správcu balíkov opkg do súboru denníka ladenia."
+
+msgid "When enabled, playback and recording of the same IPTV stream (service type 1) share one connection to the provider. Use this when your provider allows only one connection at a time."
+msgstr "Ak je povolené, prehrávanie a nahrávanie rovnakého IPTV streamu (typ služby 1) zdieľa to isté pripojenie k poskytovateľovi. Použite v prípade, že poskytovateľ umožňuje súčasne iba jedno pripojenie."
 
 msgid "When enabled, pressing '0' will zap you to the selected panic channel and delete your zap-history."
 msgstr "Ak je povolené, stlačením tlačidla '0' sa prepne na kanál vybraný pre prípad paniky a vymaže sa história prepínania."
@@ -27233,6 +27280,15 @@ msgstr "áno (zachovať zdroje)"
 
 msgid "®"
 msgstr "®"
+
+#~ msgid "Blink the display while recording"
+#~ msgstr "Blikajúci displej počas nahrávania"
+
+#~ msgid "Blink the entire front panel display during recordings. This does not affect the REC symbol or the clock separator."
+#~ msgstr "Blikajúci celý displej na prednom paneli počas nahrávania. Netýka sa symbolu REC alebo oddeľovača hodín."
+
+#~ msgid "Load M3U playlist"
+#~ msgstr "Načítať playlist M3U"
 
 #~ msgid "Amlogic"
 #~ msgstr "Amlogic"

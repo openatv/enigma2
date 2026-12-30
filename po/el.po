@@ -9,7 +9,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: OpenATV Enigma2 Official Greek Translation\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-25 18:39+0000\n"
+"POT-Creation-Date: 2026-12-28 17:39+0000\n"
 "PO-Revision-Date: 2026-12-28 16:07+0000\n"
 "Last-Translator: MCelliotG <mcelliotg@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Greek <https://hosted.weblate.org/projects/openatv/enigma2-7-0-po/el/>\n"
@@ -2775,14 +2775,11 @@ msgstr "Μαύρη λίστα"
 msgid "Blank screen"
 msgstr "Κενή οθόνη"
 
-msgid "Blink the display while recording"
-msgstr "Να ανασβοσβήνει η οθόνη κατά την εγγραφή"
-
-msgid "Blink the entire front panel display during recordings. This does not affect the REC symbol or the clock separator."
-msgstr "Να αναβοσβήνει όλη η εμπρόσθια οθόνη κατά τις εγγραφές. Αυτό δεν επηρεάζει το σύμβολο REC ή τον διαχωριστή ρολογιού."
-
 msgid "Blink the power LED while recording"
 msgstr "Να αναβοσβήνει το LED ισχύος κατά την εγγραφή"
+
+msgid "Blinking Display"
+msgstr ""
 
 msgid "Blinking REC"
 msgstr "Αναβοσβηνόμενο Σύμβολο REC"
@@ -6364,6 +6361,12 @@ msgstr "Απενεργοποίηση του προσαρμογέα"
 msgid "Disable Animations"
 msgstr "Απενεργοποίηση κινούμενων γραφικών"
 
+msgid "Disable Broadcast EIT for This Provider"
+msgstr ""
+
+msgid "Disable Broadcast EIT for This Service"
+msgstr ""
+
 msgid "Disable Chkroot"
 msgstr "Απενεργοποίηση του Chkroot"
 
@@ -7228,6 +7231,12 @@ msgstr "Ενεργοποίηση ήχου BT"
 
 msgid "Enable Bouquet Edit"
 msgstr "Ενεργοποίηση επεξεργασίας μπουκέτων"
+
+msgid "Enable Broadcast EIT for This Provider"
+msgstr ""
+
+msgid "Enable Broadcast EIT for This Service"
+msgstr ""
 
 msgid "Enable Chkroot MultiBoot"
 msgstr "Ενεργοποίηση πολλαπλής εκκίνησης Chkroot"
@@ -8910,6 +8919,9 @@ msgstr "Επιπεδοποίηση μέσω θέσης στο τηλεχειρι
 msgid "Flush Cache and Rescan"
 msgstr "Εκκαθάριση προφόρτωσης και επανανίχνευση"
 
+msgid "Folder locked"
+msgstr ""
+
 msgid "Folder movie counts and sizes updated."
 msgstr "Οι μετρήσεις αριθμού φακέλων ταινιών και τα μεγέθη ενημερώθηκαν."
 
@@ -8918,6 +8930,9 @@ msgstr "Πληροφορίες φακέλου ταινιών"
 
 msgid "Folder sorting"
 msgstr "Ταξινόμηση φακέλων"
+
+msgid "Folder unlocked"
+msgstr ""
 
 msgid "Folders"
 msgstr "Φάκελοι"
@@ -11334,11 +11349,11 @@ msgstr "Φόρτωση"
 msgid "Load EPG Cache"
 msgstr "Φόρτωση αποθηκευμένου EPG"
 
-msgid "Load M3U playlist"
-msgstr "Φόρτωση λίστας M3U"
-
 msgid "Load play list"
 msgstr "Φόρτωση λίστας αναπαραγωγής"
+
+msgid "Load playlist"
+msgstr ""
 
 msgid "Load tags from the timer and recordings"
 msgstr "Φόρτωση ετικετών από τους χρονοδιακόπτες και τις εγγραφές"
@@ -11430,6 +11445,13 @@ msgstr "Πληροφορίες τοποθεσίας"
 #, python-format
 msgid "Location: %s"
 msgstr "Τοποθεσία: %s"
+
+msgid "Lock or unlock this folder"
+msgstr ""
+
+#, python-format
+msgid "Lock the folder '%s' and its subfolders? Movies in it can no longer be deleted, moved, renamed or edited."
+msgstr ""
 
 msgid "Lock:"
 msgstr "Κλείδ:"
@@ -13292,6 +13314,9 @@ msgstr "Δεν βρέθηκαν πακέτα."
 msgid "No pictures available"
 msgstr "Μη διαθέσιμες εικόνες"
 
+msgid "No playable entries found in this playlist."
+msgstr ""
+
 msgid "No positioner capable frontend found."
 msgstr "Δεν βρέθηκε tuner που να υποστηρίζει μοτέρ."
 
@@ -14737,6 +14762,9 @@ msgstr "Αναπαραγωγή υπηρεσίας χωρίς αναμετάδο�
 msgid "Play all audio files in the directory"
 msgstr "Αναπαραγωγή όλων των αρχείων ήχου στον φάκελο"
 
+msgid "Play all in random order"
+msgstr ""
+
 msgid "Play audio in background"
 msgstr "Αναπαραγωγή ήχου στο παρασκήνιο"
 
@@ -14847,6 +14875,9 @@ msgstr "Λίστα αναπαραγωγής"
 
 msgid "Playlist filename (.m3u or .m3u8)"
 msgstr "Όνομα αρχείου λίστας αναπαραγωγής (.m3u ή .m3u8)"
+
+msgid "Playlist filename (.m3u, .m3u8, .pls or .e2pls)"
+msgstr ""
 
 msgid "Playlist loaded"
 msgstr "Η λίστα αναπαραγωγής φορτώθηκε"
@@ -23072,6 +23103,9 @@ msgstr "Δεν υπάρχουν διαθέσιμες ενέργειες για �
 msgid "There are no items currently available for this screen."
 msgstr "Μη διαθέσιμα στοιχεία για αυτή την οθόνη προς το παρόν."
 
+msgid "There are no movies to play in this list."
+msgstr ""
+
 msgid "There are no repositories defined so commit logs are unavailable!"
 msgstr "Δεν έχουν οριστεί αποθετήρια, συνεπώς οι καταγραφές υποβολής δεν είναι διαθέσιμες!"
 
@@ -23147,6 +23181,9 @@ msgstr "Αυτός ο φάκελος είναι κλειδωμένος για α
 #, python-format
 msgid "This field allows you to search an additional symbol rate up to %s."
 msgstr "Αυτό το πεδίο επιτρέπει την αναζήτηση ενός πρόσθετου ρυθμού συμβόλων έως %s."
+
+msgid "This folder is locked by a parent folder."
+msgstr ""
 
 msgid "This function is not available as processing of large files may take too long to run on this hardware."
 msgstr "Αυτή η λειτουργία δεν είναι διαθέσιμη, καθώς η επεξεργασία μεγάλων αρχείων ενδέχεται να διαρκέσει πολύ χρόνο για να εκτελεστεί σε αυτό το υλικό."
@@ -24438,6 +24475,10 @@ msgstr "Εκτός και αν ρυθμιστεί στο 'ανενεργό', θ�
 msgid "Unlimited"
 msgstr "Χωρίς όριο"
 
+#, python-format
+msgid "Unlock the folder '%s'?"
+msgstr ""
+
 msgid "Unmark As Dedicated 3D Service"
 msgstr "Αποσημείωση της υπηρεσίας ως σταθερή υπηρεσία 3D"
 
@@ -24794,6 +24835,9 @@ msgstr "Χρήση κανονικής ενέργειας τέλους ταινί
 
 msgid "Use official channel numbering"
 msgstr "Χρήση της επίσημης αρίθμησης των καναλιών"
+
+msgid "Use one connection for IPTV playback and recording"
+msgstr ""
 
 msgid "Use only DNSSEC servers"
 msgstr "Χρήση μόνο των διακομιστών DNSSEC"
@@ -25816,6 +25860,9 @@ msgstr "Όταν είναι ενεργό, θα γίνεται λήψη της δ
 
 msgid "When enabled, opkg package manager output data will be added to the debug log file."
 msgstr "Ενεργοποιήστε αυτή την επιλογή για την προσθήκη δεδομένων εξόδου opkg στο αρχείο καταγραφής αποσφαλμάτωσης."
+
+msgid "When enabled, playback and recording of the same IPTV stream (service type 1) share one connection to the provider. Use this when your provider allows only one connection at a time."
+msgstr ""
 
 msgid "When enabled, pressing '0' will zap you to the selected panic channel and delete your zap-history."
 msgstr "Όταν είναι ενεργό, πιέζοντας το '0' θα γίνεται μετάβαση στο επιλεγμένο κανάλι πανικού και διαγραφή του ιστορικού του ζάπινγκ."
@@ -27159,6 +27206,15 @@ msgstr "ναι (διατήρηση των feeds)"
 
 msgid "®"
 msgstr "®"
+
+#~ msgid "Blink the display while recording"
+#~ msgstr "Να ανασβοσβήνει η οθόνη κατά την εγγραφή"
+
+#~ msgid "Blink the entire front panel display during recordings. This does not affect the REC symbol or the clock separator."
+#~ msgstr "Να αναβοσβήνει όλη η εμπρόσθια οθόνη κατά τις εγγραφές. Αυτό δεν επηρεάζει το σύμβολο REC ή τον διαχωριστή ρολογιού."
+
+#~ msgid "Load M3U playlist"
+#~ msgstr "Φόρτωση λίστας M3U"
 
 #~ msgid "Amlogic"
 #~ msgstr "Amlogic"

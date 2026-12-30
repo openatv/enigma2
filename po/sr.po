@@ -9,8 +9,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: OpenATV Enigma2\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-25 18:39+0000\n"
-"PO-Revision-Date: 2026-12-26 10:27+0000\n"
+"POT-Creation-Date: 2026-12-28 17:39+0000\n"
+"PO-Revision-Date: 2026-12-29 09:08+0000\n"
 "Last-Translator: Milan Koljanin <milan58@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Serbian <https://hosted.weblate.org/projects/openatv/enigma2-7-0-po/sr/>\n"
 "Language: sr\n"
@@ -2814,14 +2814,11 @@ msgstr "Crna lista"
 msgid "Blank screen"
 msgstr "Prazan ekran"
 
-msgid "Blink the display while recording"
-msgstr "Trepni ekranom dok snimaš"
-
-msgid "Blink the entire front panel display during recordings. This does not affect the REC symbol or the clock separator."
-msgstr "Trepni ceo prednji panel tokom snimanja. Ovo ne utiče na simbol REC ili razdvajanje sata."
-
 msgid "Blink the power LED while recording"
 msgstr "Treperi LED lampica za napajanje dok snima"
+
+msgid "Blinking Display"
+msgstr "Treptajući ekran"
 
 msgid "Blinking REC"
 msgstr "Trepčući REC"
@@ -6407,6 +6404,12 @@ msgstr "Onemogući Adapter"
 msgid "Disable Animations"
 msgstr "Onemogućena Animacija"
 
+msgid "Disable Broadcast EIT for This Provider"
+msgstr "Isključi emitovanje EIT za ovog provajdera"
+
+msgid "Disable Broadcast EIT for This Service"
+msgstr "Isključi emitovanje EIT za ovu uslugu"
+
 msgid "Disable Chkroot"
 msgstr "Onemogućen Chkroot"
 
@@ -7273,6 +7276,12 @@ msgstr "Omogući BT Audio"
 
 msgid "Enable Bouquet Edit"
 msgstr "Omogući uređivanje buketa"
+
+msgid "Enable Broadcast EIT for This Provider"
+msgstr "Omogući emitovanje EIT za ovog provajdera"
+
+msgid "Enable Broadcast EIT for This Service"
+msgstr "Omogući emitovanje EIT za ovu uslugu"
 
 msgid "Enable Chkroot MultiBoot"
 msgstr "Omogući Chkroot MultiBoot"
@@ -8958,6 +8967,9 @@ msgstr "Po lokaciji na daljinu"
 msgid "Flush Cache and Rescan"
 msgstr "Očisti Keš i ponovo Skeniraj"
 
+msgid "Folder locked"
+msgstr "Fascikla zaključana"
+
 msgid "Folder movie counts and sizes updated."
 msgstr "Broj filmova u fascikli i veličine su ažurirani."
 
@@ -8966,6 +8978,9 @@ msgstr "Informacije o filmskoj fascikli"
 
 msgid "Folder sorting"
 msgstr "Sortiranje fascikli"
+
+msgid "Folder unlocked"
+msgstr "Fascikla otključana"
 
 msgid "Folders"
 msgstr "Fascikla"
@@ -11383,11 +11398,11 @@ msgstr "Učitavanje"
 msgid "Load EPG Cache"
 msgstr "Učitavanje EPG keša"
 
-msgid "Load M3U playlist"
-msgstr "Otvori M3U plejlistu"
-
 msgid "Load play list"
 msgstr "Učitavanje liste reprodukcije"
+
+msgid "Load playlist"
+msgstr "Učitaj listu za reprodukciju"
 
 msgid "Load tags from the timer and recordings"
 msgstr "Učitavanje oznake iz tajmera i snimaka"
@@ -11479,6 +11494,13 @@ msgstr "Info o lokaciji"
 #, python-format
 msgid "Location: %s"
 msgstr "Lokacija: %s"
+
+msgid "Lock or unlock this folder"
+msgstr "Zaključaj ili otključaj ovu fasciklu"
+
+#, python-format
+msgid "Lock the folder '%s' and its subfolders? Movies in it can no longer be deleted, moved, renamed or edited."
+msgstr "Zaključati fasciklu '%s' i njegove podfascikle? Filmovi u njemu više ne mogu biti obrisani, pomaknuti, preimenovani ili uređivani."
 
 msgid "Lock:"
 msgstr "Zaključaj:"
@@ -13344,6 +13366,9 @@ msgstr "Nema pronađenih paketa."
 msgid "No pictures available"
 msgstr "Slike nisu dostupne"
 
+msgid "No playable entries found in this playlist."
+msgstr "Nema dostupnih unosa za reprodukciju u ovoj listi."
+
 msgid "No positioner capable frontend found."
 msgstr "Interfejs koji podržava pozicioner nije pronađen."
 
@@ -14792,6 +14817,9 @@ msgstr "Reprodukuj kanal bez Strim Plejera"
 msgid "Play all audio files in the directory"
 msgstr "Reprodukuj sav audio fajl u direktorijumu"
 
+msgid "Play all in random order"
+msgstr "Reprodukuj sve nasumičnim redosledom"
+
 msgid "Play audio in background"
 msgstr "Reprodukuj audio u pozadini"
 
@@ -14903,6 +14931,9 @@ msgstr "Plejlista"
 
 msgid "Playlist filename (.m3u or .m3u8)"
 msgstr "Naziv fajla plejliste (.m3u ili .m3u8)"
+
+msgid "Playlist filename (.m3u, .m3u8, .pls or .e2pls)"
+msgstr "Naziv datoteke liste za reprodukciju (.m3u, .m3u8, .pls ili .e2pls)"
 
 msgid "Playlist loaded"
 msgstr "Lista za reprodukciju učitana"
@@ -23140,6 +23171,9 @@ msgstr "Nema dostupnih radnji za obradu '%s'!"
 msgid "There are no items currently available for this screen."
 msgstr "Trenutno nema dostupnih stavki za ovaj ekran."
 
+msgid "There are no movies to play in this list."
+msgstr "U ovoj listi nema filmova za reprodukciju."
+
 msgid "There are no repositories defined so commit logs are unavailable!"
 msgstr "Nema definisanih depoa tako da evidencije log nisu dostupne!"
 
@@ -23216,6 +23250,9 @@ msgstr "Ovaj direktorijum je zaključan za promene filmova."
 #, python-format
 msgid "This field allows you to search an additional symbol rate up to %s."
 msgstr "Ovo polje vam omogućava da pretražite dodatni simbol rate do %s."
+
+msgid "This folder is locked by a parent folder."
+msgstr "Ova fascikla je zaključana od strane nadređene fascikle."
 
 msgid "This function is not available as processing of large files may take too long to run on this hardware."
 msgstr "Ova opcija nije dostupna jer obrada velikih fajlova može potrajati predugo da bi se pokrenula na ovom hardveru."
@@ -24507,6 +24544,10 @@ msgstr "Ukoliko nije podešeno na 'onemogućeno' dobijete pregled kanala unutar 
 msgid "Unlimited"
 msgstr "Neograničeno"
 
+#, python-format
+msgid "Unlock the folder '%s'?"
+msgstr "Otključati fasciklu '%s'?"
+
 msgid "Unmark As Dedicated 3D Service"
 msgstr "Ukloni oznaku kao posvećenu 3D Servisu"
 
@@ -24863,6 +24904,9 @@ msgstr "Koristi običnu akciju na kraju filma"
 
 msgid "Use official channel numbering"
 msgstr "Korišćenje zvaničnog numerisanja kanala"
+
+msgid "Use one connection for IPTV playback and recording"
+msgstr "Koristi jednu vezu za reprodukciju i snimanje IPTV-a"
 
 msgid "Use only DNSSEC servers"
 msgstr "Koristi samo DNSSEC servere"
@@ -25885,6 +25929,9 @@ msgstr "Kada je uključeno, automatski dobija IP adresu, masku mreže, pristupni
 
 msgid "When enabled, opkg package manager output data will be added to the debug log file."
 msgstr "Omogući opciju dodavanja opkg izlaznih podataka u fajl evidencije otklanjanja greške."
+
+msgid "When enabled, playback and recording of the same IPTV stream (service type 1) share one connection to the provider. Use this when your provider allows only one connection at a time."
+msgstr "Kada je omogućeno, reprodukcija i snimanje istog IPTV toka (tip usluge 1) dele jednu vezu sa provajderom. Koristi ovo kada tvoj provajder dozvoljava samo jednu vezu u isto vreme."
 
 msgid "When enabled, pressing '0' will zap you to the selected panic channel and delete your zap-history."
 msgstr "Kada je omogućeno, pritiskom na '0' bićeš prebačen na izabrani panic kanal i obrisana tvoja istorija zapa."
@@ -27229,6 +27276,15 @@ msgstr "da (zadrži fidove)"
 
 msgid "®"
 msgstr "®"
+
+#~ msgid "Blink the display while recording"
+#~ msgstr "Trepni ekranom dok snimaš"
+
+#~ msgid "Blink the entire front panel display during recordings. This does not affect the REC symbol or the clock separator."
+#~ msgstr "Trepni ceo prednji panel tokom snimanja. Ovo ne utiče na simbol REC ili razdvajanje sata."
+
+#~ msgid "Load M3U playlist"
+#~ msgstr "Otvori M3U plejlistu"
 
 #~ msgid "Amlogic"
 #~ msgstr "Amlogic"

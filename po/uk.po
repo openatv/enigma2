@@ -11,7 +11,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: OpenATV Enigma2\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-25 18:39+0000\n"
+"POT-Creation-Date: 2026-12-28 17:39+0000\n"
 "PO-Revision-Date: 2026-12-03 12:51+0000\n"
 "Last-Translator: igorrrrr <igorrrrr@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Ukrainian <https://hosted.weblate.org/projects/openatv/enigma2-7-0-po/uk/>\n"
@@ -2817,13 +2817,10 @@ msgstr "Чорний список"
 msgid "Blank screen"
 msgstr "Blank screen"
 
-msgid "Blink the display while recording"
-msgstr ""
-
-msgid "Blink the entire front panel display during recordings. This does not affect the REC symbol or the clock separator."
-msgstr ""
-
 msgid "Blink the power LED while recording"
+msgstr ""
+
+msgid "Blinking Display"
 msgstr ""
 
 msgid "Blinking REC"
@@ -6410,6 +6407,12 @@ msgstr "Вимкнути адаптер"
 msgid "Disable Animations"
 msgstr "Вимкнути Анімацію"
 
+msgid "Disable Broadcast EIT for This Provider"
+msgstr ""
+
+msgid "Disable Broadcast EIT for This Service"
+msgstr ""
+
 msgid "Disable Chkroot"
 msgstr "Вимкнути Chkroot"
 
@@ -7276,6 +7279,12 @@ msgstr "Активувати BT Аудіо"
 
 msgid "Enable Bouquet Edit"
 msgstr "Ввімкнути редагування фавориту"
+
+msgid "Enable Broadcast EIT for This Provider"
+msgstr ""
+
+msgid "Enable Broadcast EIT for This Service"
+msgstr ""
 
 msgid "Enable Chkroot MultiBoot"
 msgstr "Увімкнути Chkroot MultiBoot"
@@ -8961,6 +8970,9 @@ msgstr "Плоске положення на пульті"
 msgid "Flush Cache and Rescan"
 msgstr "Очистити кеш і повторно сканувати"
 
+msgid "Folder locked"
+msgstr ""
+
 msgid "Folder movie counts and sizes updated."
 msgstr "Оновлено кількість і розміри фільмів у папках."
 
@@ -8969,6 +8981,9 @@ msgstr "Інформація про фільм у папці"
 
 msgid "Folder sorting"
 msgstr "Сортування папок"
+
+msgid "Folder unlocked"
+msgstr ""
 
 msgid "Folders"
 msgstr "Папки"
@@ -11386,11 +11401,11 @@ msgstr "Завантажити"
 msgid "Load EPG Cache"
 msgstr "Завантажити кеш ЕПГ"
 
-msgid "Load M3U playlist"
-msgstr "Завантажити плейлист M3U"
-
 msgid "Load play list"
 msgstr "Завантаження списку відтворення"
+
+msgid "Load playlist"
+msgstr ""
 
 msgid "Load tags from the timer and recordings"
 msgstr "Завантажте теги з таймера і записів"
@@ -11482,6 +11497,13 @@ msgstr "Інформація місцезнаходження"
 #, python-format
 msgid "Location: %s"
 msgstr "Місцезнаходження: %s"
+
+msgid "Lock or unlock this folder"
+msgstr ""
+
+#, python-format
+msgid "Lock the folder '%s' and its subfolders? Movies in it can no longer be deleted, moved, renamed or edited."
+msgstr ""
 
 msgid "Lock:"
 msgstr "З’єднання:"
@@ -13347,6 +13369,9 @@ msgstr "Пакетів не знайдено."
 msgid "No pictures available"
 msgstr "Немає зображень"
 
+msgid "No playable entries found in this playlist."
+msgstr ""
+
 msgid "No positioner capable frontend found."
 msgstr "Не знайдено позиціонера."
 
@@ -14795,6 +14820,9 @@ msgstr "Відкрити канал без допомоги Stream Relay"
 msgid "Play all audio files in the directory"
 msgstr "Відтворити всі аудіофайли в каталозі"
 
+msgid "Play all in random order"
+msgstr ""
+
 msgid "Play audio in background"
 msgstr "Відтворювати аудіо у фоновому режимі"
 
@@ -14906,6 +14934,9 @@ msgstr "Список відтворення"
 
 msgid "Playlist filename (.m3u or .m3u8)"
 msgstr "Ім’я файлу списку відтворення (.m3u або .m3u8)"
+
+msgid "Playlist filename (.m3u, .m3u8, .pls or .e2pls)"
+msgstr ""
 
 msgid "Playlist loaded"
 msgstr "Плейлист завантажено"
@@ -23144,6 +23175,9 @@ msgstr "Немає доступних дій для обробки '%s'!"
 msgid "There are no items currently available for this screen."
 msgstr "Наразі на цьому екрані немає елементів."
 
+msgid "There are no movies to play in this list."
+msgstr ""
+
 msgid "There are no repositories defined so commit logs are unavailable!"
 msgstr "Немає визначених репозиторіїв, тому журнали комітів недоступні!"
 
@@ -23220,6 +23254,9 @@ msgstr ""
 #, python-format
 msgid "This field allows you to search an additional symbol rate up to %s."
 msgstr "Це поле дозволяє шукати додаткову швидкість передачі символів до %s."
+
+msgid "This folder is locked by a parent folder."
+msgstr ""
 
 msgid "This function is not available as processing of large files may take too long to run on this hardware."
 msgstr "Ця функція недоступна, оскільки обробка великих файлів може зайняти надто багато часу для роботи на цьому обладнанні."
@@ -24511,6 +24548,10 @@ msgstr "Якщо не встановлено значення 'вимкнено'
 msgid "Unlimited"
 msgstr ""
 
+#, python-format
+msgid "Unlock the folder '%s'?"
+msgstr ""
+
 msgid "Unmark As Dedicated 3D Service"
 msgstr "Зняти мітку з каналу позначеного, як 3D канал"
 
@@ -24867,6 +24908,9 @@ msgstr ""
 
 msgid "Use official channel numbering"
 msgstr "Використовувати звичайну нумерацію каналів"
+
+msgid "Use one connection for IPTV playback and recording"
+msgstr ""
 
 msgid "Use only DNSSEC servers"
 msgstr "Використовуйте лише сервери DNSSEC"
@@ -25889,6 +25933,9 @@ msgstr "Якщо ввімкнено, IP-адреса, маска підмере�
 
 msgid "When enabled, opkg package manager output data will be added to the debug log file."
 msgstr "Увімкніть цей параметр, щоб додати вихідні дані opkg до файлу журналу налагодження."
+
+msgid "When enabled, playback and recording of the same IPTV stream (service type 1) share one connection to the provider. Use this when your provider allows only one connection at a time."
+msgstr ""
 
 msgid "When enabled, pressing '0' will zap you to the selected panic channel and delete your zap-history."
 msgstr "Якщо цю функцію ввімкнено, натискання клавіші '0' миттєво перенесе вас на вибраний 'екстрений' канал і видалить історію ваших переходів."
@@ -27233,6 +27280,9 @@ msgstr "так (зберігати фіди)"
 
 msgid "®"
 msgstr "®"
+
+#~ msgid "Load M3U playlist"
+#~ msgstr "Завантажити плейлист M3U"
 
 #~ msgid "Amlogic"
 #~ msgstr "Amlogic"

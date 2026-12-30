@@ -9,7 +9,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: OpenATV Enigma2\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-25 18:39+0000\n"
+"POT-Creation-Date: 2026-12-28 17:39+0000\n"
 "PO-Revision-Date: 2026-10-31 21:19+0000\n"
 "Last-Translator: Snoete <snoete@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Swedish <https://hosted.weblate.org/projects/openatv/enigma2-7-0-po/sv/>\n"
@@ -2907,13 +2907,10 @@ msgstr "Svartlista"
 msgid "Blank screen"
 msgstr "Tom skärm"
 
-msgid "Blink the display while recording"
-msgstr ""
-
-msgid "Blink the entire front panel display during recordings. This does not affect the REC symbol or the clock separator."
-msgstr ""
-
 msgid "Blink the power LED while recording"
+msgstr ""
+
+msgid "Blinking Display"
 msgstr ""
 
 msgid "Blinking REC"
@@ -6624,6 +6621,12 @@ msgstr "Inaktivera adapter"
 msgid "Disable Animations"
 msgstr "Avaktivera animationer"
 
+msgid "Disable Broadcast EIT for This Provider"
+msgstr ""
+
+msgid "Disable Broadcast EIT for This Service"
+msgstr ""
+
 msgid "Disable Chkroot"
 msgstr "Inaktivera Chkroot"
 
@@ -7545,6 +7548,12 @@ msgstr "Aktivera BT Audio"
 #
 msgid "Enable Bouquet Edit"
 msgstr "Aktivera Bouquet Edit"
+
+msgid "Enable Broadcast EIT for This Provider"
+msgstr ""
+
+msgid "Enable Broadcast EIT for This Service"
+msgstr ""
 
 msgid "Enable Chkroot MultiBoot"
 msgstr "Aktivera Chkroot MultiBoot"
@@ -9283,6 +9292,9 @@ msgstr "Platt efter position på fjärrkontrollen"
 msgid "Flush Cache and Rescan"
 msgstr "Töm cache och sök igen"
 
+msgid "Folder locked"
+msgstr ""
+
 msgid "Folder movie counts and sizes updated."
 msgstr ""
 
@@ -9290,6 +9302,9 @@ msgid "Folder movie information"
 msgstr ""
 
 msgid "Folder sorting"
+msgstr ""
+
+msgid "Folder unlocked"
 msgstr ""
 
 msgid "Folders"
@@ -11834,12 +11849,12 @@ msgstr "Ladda"
 msgid "Load EPG Cache"
 msgstr "Ladda EPG-cache"
 
-msgid "Load M3U playlist"
-msgstr ""
-
 #
 msgid "Load play list"
 msgstr "Ladda spellista"
+
+msgid "Load playlist"
+msgstr ""
 
 msgid "Load tags from the timer and recordings"
 msgstr "Ladda taggar från timern och inspelningar"
@@ -11935,6 +11950,13 @@ msgstr "Information om platsen"
 #, python-format
 msgid "Location: %s"
 msgstr "Plats: %s"
+
+msgid "Lock or unlock this folder"
+msgstr ""
+
+#, python-format
+msgid "Lock the folder '%s' and its subfolders? Movies in it can no longer be deleted, moved, renamed or edited."
+msgstr ""
 
 msgid "Lock:"
 msgstr "Lås:"
@@ -13888,6 +13910,9 @@ msgstr ""
 msgid "No pictures available"
 msgstr "Inga bilder tillgängliga"
 
+msgid "No playable entries found in this playlist."
+msgstr ""
+
 #
 msgid "No positioner capable frontend found."
 msgstr "Ingen frontend som kan hantera positioner hittades."
@@ -15395,6 +15420,9 @@ msgstr "Spela upp tjänst utan Stream Relay"
 msgid "Play all audio files in the directory"
 msgstr "Spela upp alla ljudfiler i katalogen"
 
+msgid "Play all in random order"
+msgstr ""
+
 msgid "Play audio in background"
 msgstr "Spela upp ljud i bakgrunden"
 
@@ -15508,6 +15536,9 @@ msgid "Playlist"
 msgstr "Spellist"
 
 msgid "Playlist filename (.m3u or .m3u8)"
+msgstr ""
+
+msgid "Playlist filename (.m3u, .m3u8, .pls or .e2pls)"
 msgstr ""
 
 msgid "Playlist loaded"
@@ -24090,6 +24121,9 @@ msgstr "Det finns inga åtgärder tillgängliga för att bearbeta '%s'!"
 msgid "There are no items currently available for this screen."
 msgstr "Det finns för närvarande inga artiklar tillgängliga för denna skärm."
 
+msgid "There are no movies to play in this list."
+msgstr ""
+
 msgid "There are no repositories defined so commit logs are unavailable!"
 msgstr "Det finns inga definierade repositories så commit logs är inte tillgängliga!"
 
@@ -24170,6 +24204,9 @@ msgstr ""
 #, python-format
 msgid "This field allows you to search an additional symbol rate up to %s."
 msgstr "I det här fältet kan du söka efter ytterligare en symbolfrekvens upp till %s."
+
+msgid "This folder is locked by a parent folder."
+msgstr ""
 
 msgid "This function is not available as processing of large files may take too long to run on this hardware."
 msgstr "Denna funktion är inte tillgänglig eftersom bearbetning av stora filer kan ta för lång tid att köra på denna maskinvara."
@@ -25521,6 +25558,10 @@ msgstr "Om den inte är inställd på \"disabled\" får du en förhandsgransknin
 msgid "Unlimited"
 msgstr ""
 
+#, python-format
+msgid "Unlock the folder '%s'?"
+msgstr ""
+
 msgid "Unmark As Dedicated 3D Service"
 msgstr "Avmarkera som dedikerad 3D-tjänst"
 
@@ -25886,6 +25927,9 @@ msgstr ""
 
 msgid "Use official channel numbering"
 msgstr "Använd officiell kanalnumrering"
+
+msgid "Use one connection for IPTV playback and recording"
+msgstr ""
 
 msgid "Use only DNSSEC servers"
 msgstr "Använd endast DNSSEC-servrar"
@@ -26943,6 +26987,9 @@ msgstr "När detta är aktiverat hämtas IP-adress, subnätmask, gateway och DNS
 
 msgid "When enabled, opkg package manager output data will be added to the debug log file."
 msgstr "Aktivera detta alternativ om du vill lägga till utdata från opkg i felsökningsloggfilen."
+
+msgid "When enabled, playback and recording of the same IPTV stream (service type 1) share one connection to the provider. Use this when your provider allows only one connection at a time."
+msgstr ""
 
 msgid "When enabled, pressing '0' will zap you to the selected panic channel and delete your zap-history."
 msgstr ""

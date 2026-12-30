@@ -22,8 +22,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: OpenATV Enigma2\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-25 18:39+0000\n"
-"PO-Revision-Date: 2026-12-27 06:52+0000\n"
+"POT-Creation-Date: 2026-12-28 17:39+0000\n"
+"PO-Revision-Date: 2026-12-29 10:30+0000\n"
 "Last-Translator: Makumbo <makumbo@users.noreply.hosted.weblate.org>\n"
 "Language-Team: German <https://hosted.weblate.org/projects/openatv/enigma2-7-0-po/de/>\n"
 "Language: de\n"
@@ -2934,14 +2934,11 @@ msgstr "Sperrliste"
 msgid "Blank screen"
 msgstr "Schwarzer Bildschirm"
 
-msgid "Blink the display while recording"
-msgstr "Display während der Aufnahme blinken lassen"
-
-msgid "Blink the entire front panel display during recordings. This does not affect the REC symbol or the clock separator."
-msgstr "Das gesamte Display auf der Vorderseite während Aufnahmen blinken lassen. Das Aufnahmesymbol und der Uhr-Separator sind davon ausgenommen."
-
 msgid "Blink the power LED while recording"
 msgstr "Power-LED blinkt bei Aufnahmen"
+
+msgid "Blinking Display"
+msgstr "Blinkendes Display"
 
 msgid "Blinking REC"
 msgstr "Blinkendes REC"
@@ -4598,7 +4595,7 @@ msgid "Configure if and how long the latest service in the PiP will be remembere
 msgstr "Einstellen, ob und wie lange der letzte Sender bei Bild-im-Bild gespeichert werden soll."
 
 msgid "Configure if and how service type icons will be shown."
-msgstr "Die Anzeige der Servicetypsymbole einstellen."
+msgstr "Die Anzeige der Sendertyp-Symbole einstellen."
 
 msgid "Configure if and how the record indicator will be shown in the channel selection list."
 msgstr "Die Anzeige des Aufnahmeindikators in der Senderliste einstellen."
@@ -6649,6 +6646,12 @@ msgstr "Adapter Deaktivieren"
 msgid "Disable Animations"
 msgstr "Animation deaktivieren"
 
+msgid "Disable Broadcast EIT for This Provider"
+msgstr "Broadcast-EIT für diesen Anbieter deaktivieren"
+
+msgid "Disable Broadcast EIT for This Service"
+msgstr "Broadcast-EIT für diesen Sender deaktivieren"
+
 msgid "Disable Chkroot"
 msgstr "Chkroot deaktivieren"
 
@@ -7566,6 +7569,12 @@ msgstr "Bluetooth-Audio aktivieren"
 msgid "Enable Bouquet Edit"
 msgstr "Bouquetbearbeitung aktivieren"
 
+msgid "Enable Broadcast EIT for This Provider"
+msgstr "Broadcast-EIT für diesen Anbieter aktivieren"
+
+msgid "Enable Broadcast EIT for This Service"
+msgstr "Broadcast-EIT für diesen Sender aktivieren"
+
 msgid "Enable Chkroot MultiBoot"
 msgstr "Chkroot MultiBoot aktivieren"
 
@@ -7796,7 +7805,7 @@ msgid "Enable to add some extra spacing to the Information screens. This can imp
 msgstr "Aktivieren, um den Informationsbildschirmen zusätzliche Abstände hinzuzufügen. Dies kann die Lesbarkeit verbessern."
 
 msgid "Enable to always unscramble received HTTP streams. Uses more resources due to demuxers. Streams with 0x100 in the service type are always unscrambled, regardless of this setting."
-msgstr "Bei 'Ja' werden empfangene HTTP-Streams immer entschlüsselt. Dies verbraucht durch die Demuxer mehr Ressourcen. Streams mit Servicetyp 0x100 sind immer unverschlüsselt, unabhängig von dieser Einstellung."
+msgstr "Bei 'Ja' werden empfangene HTTP-Streams immer entschlüsselt. Dies verbraucht durch die Demuxer mehr Ressourcen. Streams mit Sendertyp 0x100 sind immer unverschlüsselt, unabhängig von dieser Einstellung."
 
 msgid "Enable to display all True/False, Yes/No, On/Off and Enable/Disable setup options as a graphical switch."
 msgstr "Bei 'Ja' werden alle Optionen für 'Wahr/Falsch', 'Ja/Nein', 'Ein/Aus' und 'Einschalten/Ausschalten' als grafischer Schalter dargestellt."
@@ -9309,6 +9318,9 @@ msgstr "Nach Position auf der Fernbedienung"
 msgid "Flush Cache and Rescan"
 msgstr "Cache leeren und neu scannen"
 
+msgid "Folder locked"
+msgstr "Verzeichnis gesperrt"
+
 msgid "Folder movie counts and sizes updated."
 msgstr "Anzahl und Größe der Filme in den Verzeichnissen wurden aktualisiert."
 
@@ -9317,6 +9329,9 @@ msgstr "Filminformationen für Verzeichnisse"
 
 msgid "Folder sorting"
 msgstr "Verzeichnissortierung"
+
+msgid "Folder unlocked"
+msgstr "Verzeichnis entsperrt"
 
 msgid "Folders"
 msgstr "Verzeichnisse"
@@ -11833,11 +11848,11 @@ msgstr "Laden"
 msgid "Load EPG Cache"
 msgstr "EPG-Cache laden"
 
-msgid "Load M3U playlist"
-msgstr "M3U-Playlist laden"
-
 # Mediaplayer Filelist Menue
 msgid "Load play list"
+msgstr "Playlist laden"
+
+msgid "Load playlist"
 msgstr "Playlist laden"
 
 msgid "Load tags from the timer and recordings"
@@ -11935,6 +11950,13 @@ msgstr "Standortinformationen"
 #, python-format
 msgid "Location: %s"
 msgstr "Speicherort: %s"
+
+msgid "Lock or unlock this folder"
+msgstr "Verzeichnis sperren oder entsperren"
+
+#, python-format
+msgid "Lock the folder '%s' and its subfolders? Movies in it can no longer be deleted, moved, renamed or edited."
+msgstr "Den Ordner '%s' und seine Unterordner sperren? Die darin enthaltenen Filme können dann nicht mehr gelöscht, verschoben, umbenannt oder bearbeitet werden."
 
 #
 msgid "Lock:"
@@ -13903,6 +13925,9 @@ msgstr "Keine Pakete gefunden."
 msgid "No pictures available"
 msgstr "Keine Bilder verfügbar"
 
+msgid "No playable entries found in this playlist."
+msgstr "In dieser Playlist wurden keine abspielbaren Einträge gefunden."
+
 #
 msgid "No positioner capable frontend found."
 msgstr "Keinen rotortauglichen Tuner gefunden!"
@@ -15434,6 +15459,9 @@ msgstr "Sender ohne Stream Relay abspielen"
 msgid "Play all audio files in the directory"
 msgstr "Alle Audiodateien des Verzeichnisses abspielen"
 
+msgid "Play all in random order"
+msgstr "Alle in zufälliger Reihenfolge abspielen"
+
 msgid "Play audio in background"
 msgstr "Audio im Hintergrund abspielen"
 
@@ -15552,6 +15580,9 @@ msgstr "Playlist"
 
 msgid "Playlist filename (.m3u or .m3u8)"
 msgstr "Playlist-Dateiname ('.m3u' oder '.m3u8')"
+
+msgid "Playlist filename (.m3u, .m3u8, .pls or .e2pls)"
+msgstr "Playlist-Dateiname ('.m3u', '.m3u8', '.pls' oder '.e2pls')"
 
 msgid "Playlist loaded"
 msgstr "Playlist geladen"
@@ -21581,7 +21612,7 @@ msgstr ""
 "Nach einer Änderung ist eine Anpassung der Zeilenanzahl erforderlich."
 
 msgid "Show service type icons"
-msgstr "Servicetyp-Symbole anzeigen"
+msgstr "Sendertyp-Symbole anzeigen"
 
 msgid "Show servicelist or movies"
 msgstr "Senderliste oder Filme anzeigen"
@@ -24162,6 +24193,9 @@ msgstr "Keine Aktivitäten verfügbar, um '%s' auszuführen!"
 msgid "There are no items currently available for this screen."
 msgstr "Für diesen Bildschirm sind zurzeit keine Elemente verfügbar!"
 
+msgid "There are no movies to play in this list."
+msgstr "In dieser Liste sind keine Filme zum Abspielen vorhanden."
+
 msgid "There are no repositories defined so commit logs are unavailable!"
 msgstr "Es sind keine Repositorys definiert, daher sind keine Commit-Logs verfügbar!"
 
@@ -24244,6 +24278,9 @@ msgstr "Dieses Verzeichnis ist für Änderungen an Filmdateien gesperrt."
 #, python-format
 msgid "This field allows you to search an additional symbol rate up to %s."
 msgstr "In diesem Feld kann nach einer zusätzlichen Symbolrate bis zu %s gesucht werden."
+
+msgid "This folder is locked by a parent folder."
+msgstr "Dieses Verzeichnis ist durch ein übergeordnetes Verzeichnis gesperrt."
 
 msgid "This function is not available as processing of large files may take too long to run on this hardware."
 msgstr "Die Funktion zur Bearbeitung großer Dateien ist auf dieser Hardware nicht möglich! Es würde viel zu lange dauern."
@@ -25617,6 +25654,10 @@ msgstr "Bei 'Ja' wird mit OK im Hintergrund auf den markierten Sender umgeschalt
 msgid "Unlimited"
 msgstr "Unbegrenzt"
 
+#, python-format
+msgid "Unlock the folder '%s'?"
+msgstr "Verzeichnis '%s' entsperren?"
+
 #
 msgid "Unmark As Dedicated 3D Service"
 msgstr "3D-Markierung entfernen"
@@ -25989,6 +26030,9 @@ msgstr "Die übliche Aktion am Filmende verwenden"
 
 msgid "Use official channel numbering"
 msgstr "Offizielle Sendernummerierung verwenden"
+
+msgid "Use one connection for IPTV playback and recording"
+msgstr "Einen Anschluss für die IPTV-Wiedergabe und -Aufzeichnung verwenden"
 
 msgid "Use only DNSSEC servers"
 msgstr "Nur DNSSEC-Server verwenden"
@@ -27058,6 +27102,9 @@ msgstr "Wenn aktiviert, werden IP-Adresse, Subnetzmaske, Gateway und DNS-Einstel
 
 msgid "When enabled, opkg package manager output data will be added to the debug log file."
 msgstr "Aktivieren, um dem Debug-Log Ausgabedaten der Paketverwaltung 'opkg' hinzuzufügen."
+
+msgid "When enabled, playback and recording of the same IPTV stream (service type 1) share one connection to the provider. Use this when your provider allows only one connection at a time."
+msgstr "Wenn aktiviert, nutzen Wiedergabe und Aufnahme desselben IPTV-Streams (Sendertyp 1) eine gemeinsame Verbindung zum Anbieter. Diese Einstellung verwenden, falls der Anbieter jeweils nur eine Verbindung zulässt."
 
 msgid "When enabled, pressing '0' will zap you to the selected panic channel and delete your zap-history."
 msgstr "Wenn aktiviert, schaltet die Taste '0' auf den ausgewählten Paniksender um und löscht den Senderverlauf."
@@ -28513,6 +28560,15 @@ msgstr "Ja (Feeds beibehalten)"
 
 msgid "®"
 msgstr "®"
+
+#~ msgid "Blink the display while recording"
+#~ msgstr "Display während der Aufnahme blinken lassen"
+
+#~ msgid "Blink the entire front panel display during recordings. This does not affect the REC symbol or the clock separator."
+#~ msgstr "Das gesamte Display auf der Vorderseite während Aufnahmen blinken lassen. Das Aufnahmesymbol und der Uhr-Separator sind davon ausgenommen."
+
+#~ msgid "Load M3U playlist"
+#~ msgstr "M3U-Playlist laden"
 
 #~ msgid "Amlogic"
 #~ msgstr "Amlogic"

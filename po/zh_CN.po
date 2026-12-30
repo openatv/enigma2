@@ -8,8 +8,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: OpenATV Enigma2\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-25 18:39+0000\n"
-"PO-Revision-Date: 2026-12-28 16:07+0000\n"
+"POT-Creation-Date: 2026-12-28 17:39+0000\n"
+"PO-Revision-Date: 2026-12-30 14:49+0000\n"
 "Last-Translator: Mark Stone <mstone@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Chinese (Simplified Han script) <https://hosted.weblate.org/projects/openatv/enigma2-7-0-po/zh_Hans/>\n"
 "Language: zh_CN\n"
@@ -2775,14 +2775,11 @@ msgstr "黑名单"
 msgid "Blank screen"
 msgstr "空白屏幕"
 
-msgid "Blink the display while recording"
-msgstr "录制时闪烁显示屏"
-
-msgid "Blink the entire front panel display during recordings. This does not affect the REC symbol or the clock separator."
-msgstr "在录制期间让整个前面板显示屏闪烁。这不会影响 REC 符号或时钟分隔符。"
-
 msgid "Blink the power LED while recording"
 msgstr "录制时闪烁电源指示灯"
+
+msgid "Blinking Display"
+msgstr "闪烁显示屏"
 
 msgid "Blinking REC"
 msgstr "REC 闪烁"
@@ -6364,6 +6361,12 @@ msgstr "禁用适配器"
 msgid "Disable Animations"
 msgstr "禁用动画"
 
+msgid "Disable Broadcast EIT for This Provider"
+msgstr "对此供应商禁用广播 EIT"
+
+msgid "Disable Broadcast EIT for This Service"
+msgstr "对此频道禁用广播 EIT"
+
 msgid "Disable Chkroot"
 msgstr "禁用 Chkroot"
 
@@ -7228,6 +7231,12 @@ msgstr "启用蓝牙音频"
 
 msgid "Enable Bouquet Edit"
 msgstr "启用频道分组编辑"
+
+msgid "Enable Broadcast EIT for This Provider"
+msgstr "对此供应商启用广播 EIT"
+
+msgid "Enable Broadcast EIT for This Service"
+msgstr "对此频道启用广播 EIT"
 
 msgid "Enable Chkroot MultiBoot"
 msgstr "启用 Chkroot 多系统启动"
@@ -8910,6 +8919,9 @@ msgstr "按遥控器上的位置排列"
 msgid "Flush Cache and Rescan"
 msgstr "刷新缓存并重新扫描"
 
+msgid "Folder locked"
+msgstr "文件夹已锁定"
+
 msgid "Folder movie counts and sizes updated."
 msgstr "文件夹的影片数量和大小已更新。"
 
@@ -8918,6 +8930,9 @@ msgstr "文件夹影片信息"
 
 msgid "Folder sorting"
 msgstr "文件夹排序"
+
+msgid "Folder unlocked"
+msgstr "文件夹已解锁"
 
 msgid "Folders"
 msgstr "文件夹"
@@ -11334,11 +11349,11 @@ msgstr "加载"
 msgid "Load EPG Cache"
 msgstr "加载 EPG 缓存"
 
-msgid "Load M3U playlist"
-msgstr "加载 M3U 播放列表"
-
 msgid "Load play list"
 msgstr "载入播放列表"
+
+msgid "Load playlist"
+msgstr "加载播放列表"
 
 msgid "Load tags from the timer and recordings"
 msgstr "从定时器和录像中加载标签"
@@ -11430,6 +11445,13 @@ msgstr "位置信息"
 #, python-format
 msgid "Location: %s"
 msgstr "位置： %s"
+
+msgid "Lock or unlock this folder"
+msgstr "锁定或解锁此文件夹"
+
+#, python-format
+msgid "Lock the folder '%s' and its subfolders? Movies in it can no longer be deleted, moved, renamed or edited."
+msgstr "要锁定文件夹“%s”及其子文件夹吗？锁定后里面的影片将无法删除、移动、重命名或编辑。"
 
 msgid "Lock:"
 msgstr "锁定："
@@ -13292,6 +13314,9 @@ msgstr "未找到软件包。"
 msgid "No pictures available"
 msgstr "没有可用的图片"
 
+msgid "No playable entries found in this playlist."
+msgstr "此播放列表中未找到可播放的条目。"
+
 msgid "No positioner capable frontend found."
 msgstr "找不到定位器前端。"
 
@@ -14737,6 +14762,9 @@ msgstr "无流中继播放频道"
 msgid "Play all audio files in the directory"
 msgstr "播放目录下所有音频文件"
 
+msgid "Play all in random order"
+msgstr "按随机顺序全部播放"
+
 msgid "Play audio in background"
 msgstr "在后台播放音频"
 
@@ -14847,6 +14875,9 @@ msgstr "播放列表"
 
 msgid "Playlist filename (.m3u or .m3u8)"
 msgstr "播放列表文件名（.m3u 或 .m3u8）"
+
+msgid "Playlist filename (.m3u, .m3u8, .pls or .e2pls)"
+msgstr "播放列表文件名（.m3u、.m3u8、.pls 或 .e2pls）"
 
 msgid "Playlist loaded"
 msgstr "已加载播放列表"
@@ -23072,6 +23103,9 @@ msgstr "没有可用于处理“%s”的操作！"
 msgid "There are no items currently available for this screen."
 msgstr "当前没有可用于此屏幕的项目。"
 
+msgid "There are no movies to play in this list."
+msgstr "此列表中没有可播放的影片。"
+
 msgid "There are no repositories defined so commit logs are unavailable!"
 msgstr "没有定义存储库，因此提交日志不可用！"
 
@@ -23147,6 +23181,9 @@ msgstr "此目录已锁定，无法更改影片文件。"
 #, python-format
 msgid "This field allows you to search an additional symbol rate up to %s."
 msgstr "此字段允许您搜索高达 %s 的附加符号率。"
+
+msgid "This folder is locked by a parent folder."
+msgstr "此文件夹被上级文件夹锁定。"
 
 msgid "This function is not available as processing of large files may take too long to run on this hardware."
 msgstr "此功能不可用，因为处理大文件可能需要很长时间才能在此硬件上运行。"
@@ -24438,6 +24475,10 @@ msgstr "如果设为“是”，可在 EPG 列表中预览频道。"
 msgid "Unlimited"
 msgstr "无限制"
 
+#, python-format
+msgid "Unlock the folder '%s'?"
+msgstr "要解锁文件夹“%s”吗？"
+
 msgid "Unmark As Dedicated 3D Service"
 msgstr "取消标记为专用 3D 频道"
 
@@ -24794,6 +24835,9 @@ msgstr "使用常规的影片结束动作"
 
 msgid "Use official channel numbering"
 msgstr "使用官方频道编号"
+
+msgid "Use one connection for IPTV playback and recording"
+msgstr "IPTV 播放和录制使用同一连接"
 
 msgid "Use only DNSSEC servers"
 msgstr "仅使用 DNSSEC 服务器"
@@ -25816,6 +25860,9 @@ msgstr "启用后，通过 DHCP 自动获取 IP 地址、子网掩码、网关�
 
 msgid "When enabled, opkg package manager output data will be added to the debug log file."
 msgstr "启用此选项可将 opkg 输出数据添加到调试日志文件。"
+
+msgid "When enabled, playback and recording of the same IPTV stream (service type 1) share one connection to the provider. Use this when your provider allows only one connection at a time."
+msgstr "启用后，同一 IPTV 流（频道类型 1）的播放和录制将共用与供应商的一条连接。当您的供应商一次只允许一条连接时，可使用此项。"
 
 msgid "When enabled, pressing '0' will zap you to the selected panic channel and delete your zap-history."
 msgstr "启用后，按 0 键切换至选定应急频道，并删除您的换台历史记录。"
@@ -27159,6 +27206,15 @@ msgstr "是（保留订阅源）"
 
 msgid "®"
 msgstr "®"
+
+#~ msgid "Blink the display while recording"
+#~ msgstr "录制时闪烁显示屏"
+
+#~ msgid "Blink the entire front panel display during recordings. This does not affect the REC symbol or the clock separator."
+#~ msgstr "在录制期间让整个前面板显示屏闪烁。这不会影响 REC 符号或时钟分隔符。"
+
+#~ msgid "Load M3U playlist"
+#~ msgstr "加载 M3U 播放列表"
 
 #~ msgid "Amlogic"
 #~ msgstr "晶晨"

@@ -19,7 +19,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: OpenATV Enigma2\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-25 18:39+0000\n"
+"POT-Creation-Date: 2026-12-28 17:39+0000\n"
 "PO-Revision-Date: 2026-12-27 06:52+0000\n"
 "Last-Translator: Apachi70 <apachi70@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Turkish <https://hosted.weblate.org/projects/openatv/enigma2-7-0-po/tr/>\n"
@@ -2867,14 +2867,11 @@ msgstr "Kara liste"
 msgid "Blank screen"
 msgstr "Boş ekran"
 
-msgid "Blink the display while recording"
-msgstr "Kayıt sırasında ekranı yanıp söndür"
-
-msgid "Blink the entire front panel display during recordings. This does not affect the REC symbol or the clock separator."
-msgstr "Kayıt sırasında ön panel ekranının tamamını yanıp söner hale getirin. Bu durum, REC simgesini veya saat ayırıcısını etkilemez."
-
 msgid "Blink the power LED while recording"
 msgstr "Kayıt sırasında güç LED'ini yanıp söndür"
+
+msgid "Blinking Display"
+msgstr ""
 
 msgid "Blinking REC"
 msgstr "Yanıp sönen REC"
@@ -6566,6 +6563,12 @@ msgstr "Bağdaştırıcıyı Devre Dışı Bırak"
 msgid "Disable Animations"
 msgstr "Animasyonları devre dışı bırak"
 
+msgid "Disable Broadcast EIT for This Provider"
+msgstr ""
+
+msgid "Disable Broadcast EIT for This Service"
+msgstr ""
+
 msgid "Disable Chkroot"
 msgstr "Chkroot'u devre dışı bırak"
 
@@ -7471,6 +7474,12 @@ msgstr "BT Sesini Etkinleştir"
 #
 msgid "Enable Bouquet Edit"
 msgstr "Buket Düzenlemeyi Etkinleştir"
+
+msgid "Enable Broadcast EIT for This Provider"
+msgstr ""
+
+msgid "Enable Broadcast EIT for This Service"
+msgstr ""
 
 msgid "Enable Chkroot MultiBoot"
 msgstr "Chkroot Çoklu Önyüklemeyi Etkinleştir"
@@ -9204,6 +9213,9 @@ msgstr "Uzaktan kumandadaki pozisyona göre düzenle"
 msgid "Flush Cache and Rescan"
 msgstr "Önbelleği Temizle ve Yeniden Tara"
 
+msgid "Folder locked"
+msgstr ""
+
 msgid "Folder movie counts and sizes updated."
 msgstr "Klasördeki film sayıları ve boyutları güncellendi."
 
@@ -9212,6 +9224,9 @@ msgstr "Film klasörü bilgileri"
 
 msgid "Folder sorting"
 msgstr "Klasör sıralama"
+
+msgid "Folder unlocked"
+msgstr ""
 
 msgid "Folders"
 msgstr "Klasörler"
@@ -11737,12 +11752,12 @@ msgstr "Yükle"
 msgid "Load EPG Cache"
 msgstr "EPG Önbelleğini Yükle"
 
-msgid "Load M3U playlist"
-msgstr "M3U oynatma listesini yükle"
-
 #
 msgid "Load play list"
 msgstr "Oynatma listesi yükle"
+
+msgid "Load playlist"
+msgstr ""
 
 msgid "Load tags from the timer and recordings"
 msgstr "Zamanlayıcıdan ve kayıtlardan etiketleri yükle"
@@ -11835,6 +11850,13 @@ msgstr "Konum bilgisi"
 #, python-format
 msgid "Location: %s"
 msgstr "Konum: %s"
+
+msgid "Lock or unlock this folder"
+msgstr ""
+
+#, python-format
+msgid "Lock the folder '%s' and its subfolders? Movies in it can no longer be deleted, moved, renamed or edited."
+msgstr ""
 
 msgid "Lock:"
 msgstr "Kilit:"
@@ -13778,6 +13800,9 @@ msgstr "Hiçbir paket bulunamadı."
 msgid "No pictures available"
 msgstr "Resimler mevcut değil"
 
+msgid "No playable entries found in this playlist."
+msgstr ""
+
 #
 msgid "No positioner capable frontend found."
 msgstr "Konumlandırma özelliğine sahip bir ön uç bulunamadı."
@@ -15270,6 +15295,9 @@ msgstr "Kanalı Stream Relay Olmadan Oynat"
 msgid "Play all audio files in the directory"
 msgstr "Klasördeki tüm ses dosyalarını oynat"
 
+msgid "Play all in random order"
+msgstr ""
+
 msgid "Play audio in background"
 msgstr "Sesi arka planda çal"
 
@@ -15384,6 +15412,9 @@ msgstr "Çalma Listesi"
 
 msgid "Playlist filename (.m3u or .m3u8)"
 msgstr "Çalma listesi dosya adı (.m3u veya .m3u8)"
+
+msgid "Playlist filename (.m3u, .m3u8, .pls or .e2pls)"
+msgstr ""
 
 msgid "Playlist loaded"
 msgstr "Çalma listesi yüklendi"
@@ -23896,6 +23927,9 @@ msgstr "'%s' işlemini gerçekleştirmek için kullanılabilir eylem yok!"
 msgid "There are no items currently available for this screen."
 msgstr "Şu anda bu ekran için hiçbir öğe mevcut değil."
 
+msgid "There are no movies to play in this list."
+msgstr ""
+
 msgid "There are no repositories defined so commit logs are unavailable!"
 msgstr "Tanımlanmış hiçbir depo bulunmadığından, taahhüt günlükleri mevcut değil!"
 
@@ -23974,6 +24008,9 @@ msgstr "Bu dizin, film dosyası değişikliklerine karşı kilitlenmiştir."
 #, python-format
 msgid "This field allows you to search an additional symbol rate up to %s."
 msgstr "Bu alan %s değerine kadar ek bir sembol oranı aramanıza izin verir."
+
+msgid "This folder is locked by a parent folder."
+msgstr ""
 
 msgid "This function is not available as processing of large files may take too long to run on this hardware."
 msgstr "Büyük dosyaların işlenmesi bu donanımda çok uzun sürebileceğinden bu işlev kullanılamaz."
@@ -25321,6 +25358,10 @@ msgstr "'Devre dışı' olarak ayarlanmadığı sürece, EPG listesindeki kanall
 msgid "Unlimited"
 msgstr "Sınırsız"
 
+#, python-format
+msgid "Unlock the folder '%s'?"
+msgstr ""
+
 msgid "Unmark As Dedicated 3D Service"
 msgstr "3D Kanalı Olarak İşaretlemeyi Kaldır"
 
@@ -25684,6 +25725,9 @@ msgstr "Film sonundaki olağan eylemi kullanın"
 
 msgid "Use official channel numbering"
 msgstr "Yetkili kanal numaralandırmasını kullanın"
+
+msgid "Use one connection for IPTV playback and recording"
+msgstr ""
 
 msgid "Use only DNSSEC servers"
 msgstr "Yalnızca DNSSEC sunucularını kullanın"
@@ -26739,6 +26783,9 @@ msgstr "Bu özellik etkinleştirildiğinde, IP adresi, alt ağ maskesi, ağ geç
 
 msgid "When enabled, opkg package manager output data will be added to the debug log file."
 msgstr "Hata ayıklama günlük dosyasına opkg çıktı verileri eklemek için bu seçeneği etkinleştirin."
+
+msgid "When enabled, playback and recording of the same IPTV stream (service type 1) share one connection to the provider. Use this when your provider allows only one connection at a time."
+msgstr ""
 
 msgid "When enabled, pressing '0' will zap you to the selected panic channel and delete your zap-history."
 msgstr "Etkinleştirildiğinde, '0'a basmak sizi seçilen panik kanalına yönlendirecek ve kanal değiştirme geçmişinizi silecektir."
@@ -28178,6 +28225,15 @@ msgstr "evet (kaynakları tut)"
 
 msgid "®"
 msgstr "®"
+
+#~ msgid "Blink the display while recording"
+#~ msgstr "Kayıt sırasında ekranı yanıp söndür"
+
+#~ msgid "Blink the entire front panel display during recordings. This does not affect the REC symbol or the clock separator."
+#~ msgstr "Kayıt sırasında ön panel ekranının tamamını yanıp söner hale getirin. Bu durum, REC simgesini veya saat ayırıcısını etkilemez."
+
+#~ msgid "Load M3U playlist"
+#~ msgstr "M3U oynatma listesini yükle"
 
 #~ msgid "Amlogic"
 #~ msgstr "Amlogic"
