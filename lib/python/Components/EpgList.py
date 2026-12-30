@@ -1866,6 +1866,7 @@ class EPGListVertical(EPGListBase):
 		"TimeBackgroundColor": "backColorTime",
 		"PrimeTimeForegroundColor": "foreColorPrimeTime",
 		"PrimeTimeBackgroundColor": "backColorPrimeTime",
+		"EntryBorderColor": "borderColor",
 	})
 	skinFonts = {
 		"EventFontVertical": ("eventFontNameVertical", "eventFontSizeVertical"),
