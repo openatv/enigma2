@@ -1801,14 +1801,21 @@ bool eDVBResourceManager::startWarmDecoder(int vpid, int vtype, int pcrpid, int 
 	return true;
 }
 
-void eDVBResourceManager::startWarmAudio(int apid, int atype, int achannel)
+bool eDVBResourceManager::startWarmAudio(int apid, int atype, int achannel)
 {
 	if (!m_warm_decoder)
-		return;
+		return true;
+	// Some drivers stall when the audio is added before the picture is running.
+	const pts_t last = m_warm_pts;
+	if (m_warm_decoder->getPTS(1, m_warm_pts))
+		m_warm_pts = 0;
+	if (!last || !m_warm_pts || last == m_warm_pts)
+		return false;
 	eDebug("[eDVBResourceManager] start warm audio");
 	m_warm_decoder->setAudioPID(apid, atype);
 	m_warm_decoder->play();
 	m_warm_decoder->setAudioChannel(achannel);
+	return true;
 }
 
 bool eDVBResourceManager::startWarmDescrambling(const std::string &service, const std::string &capmt)

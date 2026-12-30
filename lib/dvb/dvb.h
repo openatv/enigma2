@@ -219,6 +219,7 @@ private:
 	/* video of the warm channel, started by startWarmDecoder() */
 	ePtr<iDVBDemux> m_warm_demux;
 	ePtr<iTSMPEGDecoder> m_warm_decoder;
+	pts_t m_warm_pts = 0;
 	void releaseWarmDecoder();
 #ifndef SWIG
 public:
@@ -251,7 +252,7 @@ public:
 	bool warmTune(const std::string &device, const eDVBChannelID &channelid, const std::string &secConfig);
 	/* returns false as long as the frontend has no lock */
 	bool startWarmDecoder(int vpid, int vtype, int pcrpid, int apid, int atype, int achannel);
-	void startWarmAudio(int apid, int atype, int achannel);
+	bool startWarmAudio(int apid, int atype, int achannel);
 	bool startWarmDescrambling(const std::string &service, const std::string &capmt);
 	bool takeWarmDecoder(iDVBDemux *demux, ePtr<iTSMPEGDecoder> &decoder);
 	RESULT allocatePVRChannel(const eDVBChannelID &channelid, eUsePtr<iDVBPVRChannel> &channel);

@@ -59,8 +59,7 @@ struct
 } lastCapmt;
 
 std::set<std::string> ciServices;
-std::string startVideoMode;
-std::atomic<bool> waitForLock{false};
+std::atomic<bool> processing{false};
 eDVBFrontend *poweredFrontend = nullptr;
 bool closeDeferred = false;
 std::chrono::steady_clock::time_point poweredAt;
@@ -74,10 +73,10 @@ int processPending(void *)
 // Some imports take a second. Let Python call process() in the main thread between two instructions.
 void requestProcess()
 {
-	for (int i = 0; i < 400 && waitForLock; ++i)
+	for (int i = 0; i < 400 && processing; ++i)
 	{
 		std::this_thread::sleep_for(std::chrono::milliseconds(50));
-		if (waitForLock && Py_IsInitialized())
+		if (processing && Py_IsInitialized())
 			Py_AddPendingCall(processPending, nullptr);
 	}
 }
@@ -232,8 +231,6 @@ void eDVBWarmStart::prepareVideo()
 
 void eDVBWarmStart::startVideo()
 {
-	if (eAVControl *avControl = eAVControl::getInstance())
-		startVideoMode = avControl->getStartVideoMode();
 	pendingVideo.ready = pendingVideo.audioReady = true;
 	if (pendingVideo.apid > 0)
 		eDVBVolumecontrol::getInstance()->setVolume(pendingVideo.volume, pendingVideo.volume);
@@ -245,20 +242,20 @@ void eDVBWarmStart::process()
 	ePtr<eDVBResourceManager> manager;
 	if (!pendingVideo.ready || (pendingVideo.vpid <= 0 && pendingVideo.apid <= 0 && pendingVideo.capmt.empty()) || eDVBResourceManager::getInstance(manager))
 		return;
-	const int apid = pendingVideo.audioReady ? pendingVideo.apid : -1;
+	int apid = pendingVideo.audioReady ? pendingVideo.apid : -1;
 	if (pendingVideo.vpid > 0)
 	{
 		if (!manager->startWarmDecoder(pendingVideo.vpid, pendingVideo.vtype, pendingVideo.pcrpid, apid, pendingVideo.atype, pendingVideo.achannel))
 			return;
 		pendingVideo.vpid = -1;
-		waitForLock = false;
 	}
-	else if (apid > 0)
-		manager->startWarmAudio(apid, pendingVideo.atype, pendingVideo.achannel);
+	else if (apid > 0 && !manager->startWarmAudio(apid, pendingVideo.atype, pendingVideo.achannel))
+		apid = -1;
 	if (apid > 0)
 		pendingVideo.apid = -1;
 	if (!pendingVideo.capmt.empty() && manager->startWarmDescrambling(pendingVideo.service, pendingVideo.capmt))
 		pendingVideo.capmt.clear();
+	processing = pendingVideo.apid > 0 || !pendingVideo.capmt.empty();
 }
 
 // The other FBC tuners need the link to their root tuner, which is set by NimManager.
@@ -287,7 +284,7 @@ void eDVBWarmStart::tune()
 		pendingVideo.ready = avControl->setStartVideoMode(pendingTune.videoMode);
 	if (pendingVideo.ready && pendingVideo.vpid > 0)
 	{
-		waitForLock = true;
+		processing = true;
 		std::thread(requestProcess).detach();
 	}
 	pendingTune = Profile();
@@ -452,7 +449,8 @@ void eDVBWarmStart::save(int exitCode)
 			output << lastAudio.pid << ' ' << lastAudio.type << ' ' << volume->getVolume() << '\n';
 		else
 			output << "-1 -1 0\n";
-		output << std::quoted(startVideoMode) << '\n' << std::quoted(lastCapmt.service == lastTuned.service && !ciServices.count(lastTuned.service) ? lastCapmt.data : "") << '\n';
+		const eAVControl *avControl = eAVControl::getInstance();
+		output << std::quoted(avControl ? avControl->getStartVideoMode() : "") << '\n' << std::quoted(lastCapmt.service == lastTuned.service && !ciServices.count(lastTuned.service) ? lastCapmt.data : "") << '\n';
 	}
 	output.close();
 	if (!output.fail() && !::chmod(temporary.c_str(), 0600) && !::rename(temporary.c_str(), path.c_str()))
