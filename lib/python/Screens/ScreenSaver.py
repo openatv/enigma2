@@ -30,7 +30,7 @@ class ScreenSaver(Screen):
 	def layoutFinished(self):
 		self.screenW = self.instance.size().width()
 		self.screenH = self.instance.size().height()
-		logoPaths = [x[1] for x in self["picture"].skinAttributes if x[0] == "pixmap"]
+		logoPaths = [x[1] for x in self["picture"].skinAttributes or [] if x[0] == "pixmap"]
 		self.logoPath = logoPaths[0] if logoPaths and isfile(logoPaths[0]) else None
 		self.picturePath = self.logoPath
 		self.logoW = self["picture"].instance.size().width()
