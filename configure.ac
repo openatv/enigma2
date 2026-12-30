@@ -473,6 +473,16 @@ if test x"$withcolorlcd128" != xno ; then
 fi
 AM_CONDITIONAL(HAVE_COLORLCD128, test x"$withcolorlcd" != xno)
 
+AC_ARG_WITH(colorlcd160,
+	AS_HELP_STRING([--with-colorlcd160], [use 160x128 16bpp color display, yes or no]),
+	[[withcolorlcd160=$withval]],
+	[[withcolorlcd160=no]]
+)
+if test x"$withcolorlcd160" != xno ; then
+	AC_DEFINE(HAVE_COLORLCD160, 1,[Define when using a 160x128 color display device])
+fi
+AM_CONDITIONAL(HAVE_COLORLCD160, test x"$withcolorlcd160" != xno)
+
 AC_ARG_WITH(colorlcd220,
 	AS_HELP_STRING([--with-colorlcd220], [use 220x176 16bpp color display, yes or no]),
 	[[withcolorlcd220=$withval]],
@@ -1020,6 +1030,7 @@ data/displaytext/Makefile
 data/display96/Makefile
 data/display128/Makefile
 data/display128dm/Makefile
+data/display160/Makefile
 data/display220/Makefile
 data/display240/Makefile
 data/display390/Makefile

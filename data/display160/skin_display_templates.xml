@@ -1,0 +1,354 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<skin>
+	<!-- standby -->
+	<screen name="StandbySummary" position="0,0" size="160,128">
+		<widget source="global.CurrentTime" render="Label" position="0,8" size="160,22" font="FdLcD;18" halign="center" valign="center" noWrap="1">
+			<convert type="ClockToText">Format:%d.%m.%Y</convert>
+		</widget>
+		<widget source="global.CurrentTime" render="Label" position="0,34" size="160,62" font="FdLcD;52" halign="center" valign="center" noWrap="1">
+			<convert type="ClockToText">Format:%H:%M</convert>
+		</widget>
+		<widget source="session.RecordState" render="FixedLabel" text="REC" position="0,102" size="160,22" font="FdLcD;18" foregroundColor="#ff0000" halign="center" valign="center" noWrap="1" zPosition="2">
+			<convert type="ConfigEntryTest">config.usage.blinking_rec_symbol_during_recording,True,CheckSourceBoolean</convert>
+			<convert type="ConditionalShowHide">Blink</convert>
+		</widget>
+		<widget source="session.RecordState" render="FixedLabel" text="REC" position="0,102" size="160,22" font="FdLcD;18" foregroundColor="#ff0000" halign="center" valign="center" noWrap="1" zPosition="2">
+			<convert type="ConfigEntryTest">config.usage.blinking_rec_symbol_during_recording,False,CheckSourceBoolean</convert>
+			<convert type="ConditionalShowHide" />
+		</widget>
+	</screen>
+	<!-- movieplayer-->
+	<screen name="InfoBarMoviePlayerSummary" position="0,0" size="160,128">
+		<widget source="session.CurrentService" render="Label" position="0,0" size="160,84" font="FdLcD;18" halign="center" valign="center" foregroundColor="#FFFF00">
+			<convert type="ServiceName">Name</convert>
+		</widget>
+		<widget source="session.CurrentService" render="Progress" position="2,88" size="156,9" borderWidth="1" foregroundColor="#02c6ff">
+			<convert type="ServicePosition">Position</convert>
+		</widget>
+		<widget source="global.CurrentTime" render="Label" position="0,102" size="70,26" font="FdLcD;24" halign="left" valign="center" noWrap="1">
+			<convert type="ClockToText" />
+		</widget>
+		<widget source="session.CurrentService" render="Label" position="72,102" size="88,26" font="FdLcD;18" halign="right" valign="center" noWrap="1" foregroundColor="#02c6ff">
+			<convert type="ServicePosition">Remaining,Negate</convert>
+		</widget>
+	</screen>
+	<screen name="MovieContextMenuSummary" position="0,0" size="160,128">
+		<widget source="parent.Title" render="Label" position="0,0" foregroundColor="#FFFF00" size="160,55" font="FdLcD;17" halign="center" valign="center" />
+		<widget source="selected" render="Label" position="0,58" size="160,48" font="FdLcD;15" halign="center" valign="top" foregroundColor="#02c6ff" />
+	</screen>
+	<screen name="MovieSelectionSummary" position="0,0" size="160,128">
+		<widget source="name" render="Label" position="0,0" foregroundColor="#FFFF00" size="160,92" font="FdLcD;17" halign="center" valign="center" />
+		<widget source="parent.Service" render="Label" position="0,92" size="76,36" font="FdLcD;17" halign="center" transparent="1" foregroundColor="#02c6ff">
+			<convert type="ServiceTime">Duration</convert>
+			<convert type="ClockToText">AsLength</convert>
+		</widget>
+		<widget source="parent.Service" render="Label" position="80,92" size="76,36" font="FdLcD;17" halign="right" transparent="1" foregroundColor="#02c6ff">
+			<convert type="MovieInfo">FileSize</convert>
+		</widget>
+	</screen>
+	<!-- EMC-->
+	<screen name="EMCSelectionSummary" position="0,0" size="160,128">
+		<widget source="parent.Service" render="Label" position="0,0" size="160,87" foregroundColor="#FFFF00" font="FdLcD;17" halign="center" valign="center">
+			<convert type="ServiceName">NameOnly</convert>
+		</widget>
+		<widget source="parent.Service" render="Label" position="0,89" size="76,33" font="FdLcD;17" halign="center" transparent="1">
+			<convert type="ServiceTime">Duration</convert>
+			<convert type="ClockToText">AsLength</convert>
+		</widget>
+		<widget source="parent.Service" render="Label" position="80,89" size="76,33" font="FdLcD;17" halign="right" transparent="1">
+			<convert type="MovieInfo">FileSize</convert>
+		</widget>
+	</screen>
+	<screen name="EMCMoviePlayerSummary" position="0,0" size="160,128">
+		<widget source="session.CurrentService" render="Label" position="0,0" size="160,84" font="FdLcD;18" halign="center" valign="center" foregroundColor="#FFFF00">
+			<convert type="ServiceName">Name</convert>
+		</widget>
+		<widget source="session.CurrentService" render="Progress" position="2,88" size="156,9" borderWidth="1" foregroundColor="#02c6ff">
+			<convert type="ServicePosition">Position</convert>
+		</widget>
+		<widget source="global.CurrentTime" render="Label" position="0,102" size="70,26" font="FdLcD;24" halign="left" valign="center" noWrap="1">
+			<convert type="ClockToText" />
+		</widget>
+		<widget source="session.CurrentService" render="Label" position="72,102" size="88,26" font="FdLcD;18" halign="right" valign="center" noWrap="1" foregroundColor="#02c6ff">
+			<convert type="ServicePosition">Remaining</convert>
+		</widget>
+	</screen>
+	<!-- Mediaplayer -->
+	<screen name="MediaPlayerLCDScreen" position="0,0" size="160,128">
+		<widget source="session.CurrentService" render="Label" position="0,0" size="160,84" font="FdLcD;18" halign="center" valign="center" foregroundColor="#FFFF00">
+			<convert type="ServiceName">Name</convert>
+		</widget>
+		<widget source="session.CurrentService" render="Progress" position="2,88" size="156,9" borderWidth="1" foregroundColor="#02c6ff">
+			<convert type="ServicePosition">Position</convert>
+		</widget>
+		<widget source="global.CurrentTime" render="Label" position="0,102" size="70,26" font="FdLcD;24" halign="left" valign="center" noWrap="1">
+			<convert type="ClockToText" />
+		</widget>
+		<widget source="session.CurrentService" render="Label" position="72,102" size="88,26" font="FdLcD;18" halign="right" valign="center" noWrap="1" foregroundColor="#02c6ff">
+			<convert type="ServicePosition">Remaining,Negate</convert>
+		</widget>
+	</screen>
+	<!-- channelselection-->
+	<screen name="ChannelSelectionSummary" position="0,0" size="160,128">
+		<widget source="parent.ServiceEvent" render="Label" position="0,0" foregroundColor="#FFFF00" size="160,49" font="FdLcD;22" valign="center" halign="center">
+			<convert type="ServiceName">Name</convert>
+		</widget>
+		<widget source="parent.ServiceEvent" render="Label" position="0,63" size="160,65" font="FdLcD;18" halign="center" valign="center">
+			<convert type="EventName">Name</convert>
+		</widget>
+		<widget source="parent.ServiceEvent" render="Progress" position="0,51" size="160,10" borderWidth="2">
+			<convert type="EventTime">Progress</convert>
+		</widget>
+	</screen>
+	<!-- EPGSelection -->
+	<screen name="EPGSelectionSummary" position="0,0" size="160,128">
+		<widget source="parent.Service" render="Label" position="0,0" foregroundColor="#FFFF00" size="160,49" font="FdLcD;22" valign="center" halign="center">
+			<convert type="ServiceName">Name</convert>
+		</widget>
+		<widget source="parent.Event" render="Label" position="0,63" size="160,65" font="FdLcD;18" halign="center" valign="center">
+			<convert type="EventName">Name</convert>
+		</widget>
+		<widget source="parent.Event" render="Progress" position="0,51" size="160,10" borderWidth="2">
+			<convert type="EventTime">Progress</convert>
+		</widget>
+	</screen>
+	<!-- EPG Panels -->
+	<screen name="QuickEPGSummary" position="0,0" size="160,128">
+		<panel name="EPGSelectionSummary" />
+	</screen>
+	<screen name="GraphicalEPGSummary" position="0,0" size="160,128">
+		<panel name="EPGSelectionSummary" />
+	</screen>
+	<screen name="GraphicalEPGPIGSummary" position="0,0" size="160,128">
+		<panel name="EPGSelectionSummary" />
+	</screen>
+	<screen name="GraphicalInfoBarEPGSummary" position="0,0" size="160,128">
+		<panel name="EPGSelectionSummary" />
+	</screen>
+	<screen name="EPGSelectionMultiSummary" position="0,0" size="160,128">
+		<panel name="EPGSelectionSummary" />
+	</screen>
+	<screen name="EPGverticalSummary" position="0,0" size="160,128">
+		<panel name="EPGSelectionSummary" />
+	</screen>
+	<!-- EPG -->
+	<screen name="EventViewSummary" position="0,0" size="160,128">
+		<widget source="parent.Title" render="Label" position="0,49" size="160,79" font="FdLcD;15" halign="center" />
+		<widget source="parent.Service" render="Label" position="0,0" size="160,49" font="FdLcD;20" foregroundColor="#FFFF00" valign="center" halign="center">
+			<convert type="ServiceName">Name</convert>
+		</widget>
+	</screen>
+	<screen name="EventViewSimpleSummary" position="0,0" size="160,128">
+		<widget source="parent.Title" render="Label" position="0,49" size="160,79" font="FdLcD;15" halign="center" />
+		<widget source="parent.Service" render="Label" position="0,0" size="160,49" font="FdLcD;20" foregroundColor="#FFFF00" valign="center" halign="center">
+			<convert type="ServiceName">Name</convert>
+		</widget>
+	</screen>
+	<!-- Numberzap -->
+	<screen name="NumberZapSummary" position="0,0" size="160,128">
+		<widget source="parent.service_summary" render="Label" position="0,0" size="160,47" foregroundColor="#FFFF00" font="FdLcD;22" halign="center" valign="top" />
+		<widget source="parent.number_summary" render="Label" position="0,55" size="160,32" font="FdLcD;29" halign="center" valign="center" />
+		<widget source="global.CurrentTime" render="Label" position="center,92" size="87,32" font="FdLcD;29" halign="right" valign="bottom" noWrap="1">
+			<convert type="ClockToText" />
+		</widget>
+	</screen>
+	<screen name="IMDbLCDScreen" position="0,0" size="160,128">
+		<eLabel text="IMDb Search" position="0,0" foregroundColor="#FFFF00" size="160,98" font="FdLcD;19" halign="center" valign="center" />
+		<widget source="global.CurrentTime" render="Label" position="center,99" size="87,33" font="FdLcD;29" halign="right" valign="bottom" noWrap="1">
+			<convert type="ClockToText" />
+		</widget>
+	</screen>
+	<!-- menus-->
+	<screen name="MenuSummary" position="0,0" size="160,128">
+		<widget source="Title" render="Label" foregroundColor="#FFFF00" position="0,0" size="160,52" font="FdLcD;22" halign="center" valign="center" />
+		<widget source="entry" render="Label" position="0,53" size="160,75" font="FdLcD;19" halign="center" valign="center" />
+	</screen>
+	<!-- setup-->
+	<screen name="SetupSummary" position="0,0" size="160,128">
+		<widget source="entry" render="Label" position="0,0" size="160,73" font="FdLcD;17" foregroundColor="#FFFF00" halign="center" valign="center" />
+		<widget source="value" render="Label" position="0,73" size="160,55" font="FdLcD;16" halign="center" valign="center" />
+	</screen>
+	<!-- Quickmenü -->
+	<screen name="QuickMenuSummary" position="0,0" size="160,128">
+		<widget source="parent.Title" render="Label" position="0,0" foregroundColor="#FFFF00" size="160,69" font="FdLcD;16" halign="center" valign="center" />
+		<widget source="parent.summary_description" render="Label" position="0,71" size="160,57" font="FdLcD;15" halign="center" valign="center" />
+	</screen>
+	<!-- Metrix-Menu -->
+	<screen name="MainSettingsViewSummary" position="0,0" size="160,128">
+		<widget source="parent.titleText" render="Label" position="0,0" size="160,128" font="FdLcD;17" halign="center" valign="center" />
+	</screen>
+	<!-- Servicescan -->
+	<screen name="ServiceScanSummary" position="0,0" size="160,128">
+		<widget source="Title" render="Label" position="0,15" size="160,61" font="FdLcD;19" halign="center" valign="center" foregroundColor="#FFFF00" />
+		<widget name="scan_progress" position="0,87" size="160,16" foregroundColor="#02c6ff" borderWidth="2" />
+	</screen>
+	<!-- NetworkServices -->
+	<screen name="NetworkServicesSummary" position="0,0" size="160,128">
+		<widget source="status_summary" render="Label" position="0,0" size="160,84" zPosition="1" font="FdLcD;17" foregroundColor="#FFFF00" halign="center" valign="center" />
+		<widget source="autostartstatus_summary" render="Label" position="0,84" size="160,44" font="FdLcD;15" halign="center" valign="center" transparent="1" />
+	</screen>
+	<!-- misc-->
+	<screen name="ScreenSummary" position="0,0" size="160,128">
+		<widget source="Title" render="Label" position="0,0" size="160,128" font="FdLcD;20" halign="center" valign="center" />
+	</screen>
+	<!-- SwapSummary -->
+	<screen name="SwapSummary" position="0,0" size="160,128">
+		<widget source="parent.swapname_summary" render="Label" position="0,0" size="160,41" font="FdLcD;17" foregroundColor="#FFFF00" halign="left" valign="center" transparent="1" zPosition="1" />
+		<widget source="parent.swapactive_summary" render="Label" position="0,41" size="160,87" font="FdLcD;16" valign="center" halign="left" />
+	</screen>
+	<!-- DevicesPanel -->
+	<screen name="DevicesPanelSummary" position="0,0" size="160,128">
+		<widget source="parent.swapname_summary" render="Label" position="0,0" size="160,41" font="FdLcD;17" foregroundColor="#FFFF00" halign="left" valign="center" transparent="1" zPosition="1" />
+		<widget source="parent.swapactive_summary" render="Label" position="0,41" size="160,87" font="FdLcD;16" valign="center" halign="left" />
+	</screen>
+	<!-- Plugin browser -->
+	<screen name="PluginBrowserSummary" position="0,0" size="160,128">
+		<widget source="entry" render="Label" position="0,0" size="160,51" font="FdLcD;20" foregroundColor="#FFFF00" halign="center" valign="center" transparent="1" zPosition="1" />
+		<widget source="value" render="Label" position="0,51" size="160,77" font="FdLcD;16" valign="center" halign="center" />
+	</screen>
+	<!-- Plugin browser -->
+	<screen name="TaskViewSummary" position="0,0" size="160,128">
+		<widget source="parent.summary_job_name" render="Label" position="0,28" size="160,19" font="FdLcD;17" halign="left" noWrap="1" />
+		<widget source="parent.summary_job_task" render="Label" position="0,58" size="160,15" font="FdLcD;14" halign="left" noWrap="1" />
+		<widget source="parent.summary_job_progress" render="Progress" position="4,91" size="73,11" borderWidth="1" zPosition="1" />
+		<widget source="parent.summary_job_progress" render="Label" position="84,87" size="69,18" font="FdLcD;16" foregroundColor="#FFFF00" zposition="1" transparent="1">
+			<convert type="ProgressToText" />
+		</widget>
+	</screen>
+	<!-- SoftwareUpdate -->
+	<screen name="UpdatePluginSummary" position="0,0" size="160,128">
+		<widget source="parent.package" render="Label" position="0,0" size="160,58" font="FdLcD;17" foregroundColor="#FFFF00" halign="center" valign="center" transparent="1" zPosition="1" />
+		<widget source="parent.status" render="Label" position="0,58" size="160,70" font="FdLcD;16" valign="center" halign="center" />
+	</screen>
+	<!-- SoftwareUpdateChanges -->
+	<screen name="SoftwareUpdateChangesSummary" position="0,0" size="160,128">
+		<widget source="parent.title_summary" render="Label" position="0,0" size="160,36" font="FdLcD;16" halign="center" valign="center" foregroundColor="#FFFF00" />
+		<widget source="parent.text_summary" render="Label" position="0,36" size="160,92" font="FdLcD;15" halign="center" valign="center" />
+	</screen>
+	<screen name="WizardSummary" position="0,0" size="160,128">
+		<widget source="text" render="Label" position="0,0" size="160,41" font="FdLcD;17" foregroundColor="#FFFF00" halign="center" />
+		<widget source="parent.list" render="Label" position="0,41" font="FdLcD;15" halign="center" size="160,87">
+			<convert type="StringListSelection" />
+		</widget>
+	</screen>
+	<!-- ChoiceBox -->
+	<screen name="ChoiceBoxSummary" position="0,0" size="160,128">
+		<widget source="parent.summary_list" render="Label" position="2,2" size="156,124" font="FdLcD;13" />
+	</screen>
+	<screen name="MessageBoxSummary" position="0,0" size="160,128">
+		<widget source="text" render="Label" position="0,0" size="160,106" font="FdLcD;17" halign="center" />
+		<widget source="option" render="Label" position="0,108" size="160,20" font="FdLcD;16" foregroundColor="#FFFF00" halign="center" noWrap="1" />
+	</screen>
+	<screen name="MessageBoxSimpleSummary" position="0,0" size="160,128">
+		<panel name="MessageBoxSummary" />
+	</screen>
+	<!-- LocationBox_summary -->
+	<screen name="LocationBoxSummary" position="0,0" size="160,128">
+		<widget source="parent.text" render="Label" position="0,0" size="160,128" font="FdLcD;15" halign="center" valign="center" />
+	</screen>
+	<!-- console -->
+	<screen name="ConsoleSummary" position="0,0" size="160,128">
+		<widget source="parent.Title" render="Label" position="0,0" size="160,41" font="FdLcD;16" halign="center" valign="center" foregroundColor="#FFFF00" />
+		<widget source="parent.summary_description" render="Label" position="0,41" size="160,87" font="FdLcD;15" halign="center" valign="center" />
+	</screen>
+	<!--  TimerEditList -->
+	<screen name="TimerEditListSummary" position="0,0" size="160,128" flags="wfNoBorder">
+		<widget source="parent.Title" render="Label" position="0,0" size="1,1" font="FdLcD;1" foregroundColor="#000000" halign="center" noWrap="1" />
+		<widget source="service" render="Label" position="0,0" size="160,41" font="FdLcD;17" foregroundColor="#FFFF00" halign="left" valign="center" />
+		<widget source="name" render="Label" position="0,41" size="160,43" font="FdLcD;14" halign="left" valign="center" />
+		<widget source="time" render="Label" position="0,84" size="160,15" font="FdLcD;14" halign="left" transparent="1" />
+		<widget source="duration" render="Label" position="0,99" size="160,14" font="FdLcD;14" halign="left" transparent="1" />
+		<widget source="state" render="Label" position="0,113" size="160,15" font="FdLcD;14" halign="left" transparent="1" />
+	</screen>
+	<!-- TimerOverview -->
+	<screen name="TimerOverviewSummary" position="0,0" size="160,128" flags="wfNoBorder">
+		<widget source="parent.Title" render="Label" position="0,0" size="1,1" font="FdLcD;1" foregroundColor="#000000" halign="center" noWrap="1" />
+		<widget source="service" render="Label" position="0,0" size="160,41" font="FdLcD;17" foregroundColor="#FFFF00" halign="left" valign="center" />
+		<widget source="name" render="Label" position="0,41" size="160,43" font="FdLcD;14" foregroundColor="#02c6ff" halign="left" valign="center" />
+		<widget source="time" render="Label" position="0,84" size="160,15" font="FdLcD;14" halign="left" transparent="1" />
+		<widget source="duration" render="Label" position="0,99" size="160,14" font="FdLcD;14" halign="left" transparent="1" />
+		<widget source="state" render="Label" position="0,113" size="160,15" font="FdLcD;14" halign="left" transparent="1" />
+	</screen>
+	<!-- TimerLog_summary -->
+	<screen name="TimerLogSummary" position="0,0" size="160,128" flags="wfNoBorder">
+		<widget source="parent.Title" render="Label" position="0,0" size="160,41" font="FdLcD;17" foregroundColor="#FFFF00" halign="center" />
+		<widget source="parent.summary_description" render="Label" position="0,41" size="160,87" font="FdLcD;16" transparent="1" halign="center" valign="center" />
+	</screen>
+	<!-- AutoTimer -->
+	<screen name="AutoTimerOverviewSummary" position="0,0" size="160,128" flags="wfNoBorder">
+		<widget source="parent.Title" render="Label" position="0,0" size="160,41" font="FdLcD;17" foregroundColor="#FFFF00" halign="left" valign="center" />
+		<widget source="entry" render="Label" position="0,41" size="160,87" font="FdLcD;16" transparent="1" halign="center" valign="center" />
+	</screen>
+	<!-- PackageAction -->
+	<screen name="PackageActionSummary" position="0,0" size="160,128">
+		<widget source="category" render="Label" position="0,0" size="160,41" font="FdLcD;17" foregroundColor="#87cefa" halign="center" valign="center" transparent="1" zPosition="1" />
+		<widget source="name" render="Label" position="0,41" size="160,35" font="FdLcD;16" foregroundColor="#FFFF00" valign="center" halign="left" />
+		<widget source="description" render="Label" position="0,76" size="160,52" font="FdLcD;15" valign="center" halign="left" />
+	</screen>
+	<!-- RDS info -->
+	<screen name="RdsInfoDisplaySummary" position="0,0" size="160,128" zPosition="1" backgroundColor="#000000" flags="wfNoBorder">
+		<widget source="station" render="RunningText" position="0,0" size="160,20" font="Regular;17" halign="center" options="movetype=running,direction=left,wrap=0,always=0,startdelay=3000,steptime=80" />
+		<widget source="message" render="RunningText" position="0,22" size="160,91" font="Regular;16" halign="center" valign="center" options="movetype=running,direction=top,wrap=1,always=0,startdelay=2000,steptime=80" />
+		<widget name="picture" position="0,22" size="160,91" zPosition="1" alphatest="blend" scaleFlags="centerScaled" />
+		<widget source="global.CurrentTime" render="Label" position="80,113" size="80,15" font="Regular;13" halign="right" noWrap="1">
+			<convert type="ClockToText">Format:%H:%M</convert>
+		</widget>
+		<widget source="session.RecordState" render="FixedLabel" text="REC" position="0,113" size="80,15" font="Regular;13" noWrap="1">
+			<convert type="ConditionalShowHide" />
+		</widget>
+	</screen>
+	<!-- softwaremanagment -->
+	<!-- new_template -->
+	<screen name="BackupSelectionSummary" position="0,0" size="160,128">
+		<panel name="_templateSummary1" />
+	</screen>
+	<screen name="RestoreScreenSummary" position="0,0" size="160,128">
+		<panel name="_templateSummary1" />
+	</screen>
+	<screen name="installedPluginsSummary" position="0,0" size="160,128">
+		<panel name="_templateSummary1" />
+	</screen>
+	<screen name="RestartNetworkSummary" position="0,0" size="160,128">
+		<panel name="_templateSummary1" />
+	</screen>
+	<screen name="RestorePluginsSummary" position="0,0" size="160,128">
+		<panel name="_templateSummary1" />
+	</screen>
+	<screen name="RestoreMenuSummary" position="0,0" size="160,128">
+		<panel name="_templateSummary1" />
+	</screen>
+	<!-- new_templateSummary1 -->
+	<screen name="_templateSummary1" position="0,0" size="160,128">
+		<widget source="parent.Title" render="Label" position="0,0" size="160,63" font="FdLcD;17" halign="center" valign="center" foregroundColor="#FFFF00" />
+		<widget source="parent.summary_description" render="Label" position="0,63" size="160,65" font="FdLcD;15" halign="center" valign="center" />
+	</screen>
+	<screen name="CrossEPG_DownloaderSummary" position="0,0" size="160,128">
+		<widget source="parent.Title" render="Label" position="0,0" size="160,41" font="FdLcD;17" halign="left" noWrap="1" />
+		<widget source="parent.summary_action" render="Label" position="0,80" size="160,29" font="FdLcD;14" halign="left" noWrap="1" />
+		<widget source="parent.summary_status" render="Label" position="0,48" size="160,29" font="FdLcD;13" halign="left" noWrap="1" />
+	</screen>
+	<screen name="AutoBouquetsMaker_MenuSummary" position="0,0" size="160,128">
+		<widget source="SetupTitle" render="Label" position="0,0" size="160,41" font="FdLcD;17" halign="left" noWrap="1" />
+		<widget source="SetupEntry" render="Label" position="0,80" size="160,29" font="FdLcD;14" halign="left" noWrap="1" />
+		<widget source="SetupValue" render="Label" position="0,48" size="160,29" font="FdLcD;13" halign="left" noWrap="1" />
+	</screen>
+	<!-- FlashImage Summary -->
+	<screen name="FlashImageSummary" position="0,0" size="160,128">
+		<widget source="parent.summary_header" render="Label" position="0,0" size="160,128" font="FdLcD;17" halign="center" valign="center" />
+	</screen>
+	<!-- DVD -->
+	<screen name="DVDSummary" position="0,0" size="160,128">
+		<widget source="session.CurrentService" render="Label" position="0,0" size="160,20" font="FdLcD;13">
+			<convert type="ServiceName">Name</convert>
+		</widget>
+		<widget source="session.CurrentService" render="Progress" position="0,28" size="160,3" borderWidth="1">
+			<convert type="ServicePosition">Position</convert>
+		</widget>
+		<panel position="fill">
+			<widget source="session.CurrentService" render="Label" position="left" size="44,*" font="FdLcD;13" halign="left">
+				<convert type="ServicePosition">Position</convert>
+			</widget>
+			<widget name="Chapter" position="fill" font="FdLcD;13" halign="left" />
+		</panel>
+	</screen>
+</skin>
