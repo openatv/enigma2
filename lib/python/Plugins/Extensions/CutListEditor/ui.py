@@ -41,6 +41,15 @@ def CutListEntry(where, what):
 	elif what == 3:
 		type = "LAST"
 		type_col = 0x000000
+	elif what == 4:  # Saved resume position.
+		type = "SAVED"
+		type_col = 0x000000
+	elif what == 5:  # Media length.
+		type = "LENGTH"
+		type_col = 0x000000
+	else:
+		type = str(what)
+		type_col = 0x000000
 	return ((where, what), "%dh:%02dm:%02ds:%03d" % (h, m, s, ms), type, type_col)
 
 
