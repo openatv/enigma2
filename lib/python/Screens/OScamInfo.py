@@ -30,6 +30,7 @@ from Tools.ServiceAction import ServiceAction
 
 # GLOBALS
 MODULE_NAME = __name__.split(".")[-1]
+CLIENT_ORDER = {"s": 0, "h": 1, "p": 2, "r": 3, "c": 4, "a": 5}  # Every other type follows.
 
 
 def isLoopback(host):
@@ -247,7 +248,7 @@ class OSCamGlobals():
 		if webifok:
 			try:
 				xml = XML(result).find("log")
-				ret, result = True, xml.text.strip() if xml is not None else "<no log found>"
+				ret, result = True, xml.text.strip() if xml is not None and xml.text else "<no log found>"
 			except ParseError:
 				pass
 		return ret, result
@@ -390,11 +391,12 @@ class OSCamInfo(Screen, OSCamGlobals):
 
 	def _checkConfPath(self):
 		"""Check confPath in background thread"""
-		confPathResult = self.confPath()[0]
-		self._onConfPathChecked(confPathResult)
+		callFromThread(self._onConfPathChecked, self.confPath()[0])
 
 	def _onConfPathChecked(self, confPathResult):
 		"""Handle confPath result"""
+		if getattr(self, "actionsClosed", True):
+			return
 		if confPathResult is None:
 			config.oscaminfo.userDataFromConf.value = False
 			config.oscaminfo.userDataFromConf.save()
@@ -414,17 +416,21 @@ class OSCamInfo(Screen, OSCamGlobals):
 
 	def _fetchOScamData(self):
 		"""Fetch data in background thread, then update UI"""
-		if self._fetchInProgress:
+		if getattr(self, "_fetchInProgress", True):  # The screen may be closed before the thread starts.
 			return
 		self._fetchInProgress = True
 		try:
 			self._updateIsLocal()
-			webifok, api, url, signstatus, result = self.openWebIF()
-			self.lastWebifOk = webifok
-			self._updateMainUI(webifok, api, url, signstatus, result)
-			self.updateKeyLabels()
+			callFromThread(self._mainDataReceived, *self.openWebIF())
 		finally:
 			self._fetchInProgress = False
+
+	def _mainDataReceived(self, webifok, api, url, signstatus, result):
+		if getattr(self, "actionsClosed", True):  # Screen.doClose clears instance attributes before a pending request may finish.
+			return
+		self.lastWebifOk = webifok
+		self._updateMainUI(webifok, api, url, signstatus, result)
+		self.updateKeyLabels()
 
 	def updateKeyLabels(self):
 		self["key_red"].setText(_("Shutdown %s") % self.camName if self.lastWebifOk else "")
@@ -486,7 +492,7 @@ class OSCamInfo(Screen, OSCamGlobals):
 				login_dt = self.parseTimestamp(login_iso)
 				loginfmt = login_dt.strftime("%X").replace(" days", "d").replace(" day", "d") if login_dt else na
 				idle_iso = times.get("idle")
-				loginfmt += "\n%s" % self.strf_delta(timedelta(seconds=float(idle_iso)) if idle_iso else na)
+				loginfmt += "\n%s" % (self.strf_delta(timedelta(seconds=float(idle_iso))) if idle_iso else na)
 				status = connection.get("status", na)
 				totentitlements = connection.get("totentitlements", "0")
 				totentitlements = int(totentitlements) if totentitlements.isdigit() else 0
@@ -505,10 +511,10 @@ class OSCamInfo(Screen, OSCamGlobals):
 				rulist.append((currtype, readeruser, totentitlements or maxentitlements))
 				if currtype in ["p", "r"]:
 					status += "\n(%s entitlements)" % totentitlements if totentitlements else "\n(%s of %s cards)" % (locentitlements, maxentitlements)
-				bgcolor = self.bgColors[{"p": 0, "r": 0, "c": 1, "s": 2, "h": 2}.get(currtype, 5)]
+				bgcolor = self.bgColors[min({"p": 0, "r": 0, "c": 1}.get(currtype, 2), len(self.bgColors) - 1)]
 				outlist.append((bgcolor, currtype, readeruser, au, ip, port, protocol, srinfo, chinfo, lbvaluereader, loginfmt, status))
-			outlist.sort(key=lambda val: {"s": 0, "h": 1, "p": 2, "r": 3, "c": 4, "a": 5}[val[1]])  # sort according column 'client type' by customized sort order
-			rulist.sort(key=lambda val: {"s": 0, "h": 1, "p": 2, "r": 3, "c": 4, "a": 5}[val[0]])  # sort according column 'client type' by customized sort order
+			outlist.sort(key=lambda val: CLIENT_ORDER.get(val[1], 6))  # sort according column 'client type' by customized sort order
+			rulist.sort(key=lambda val: CLIENT_ORDER.get(val[0], 6))  # sort according column 'client type' by customized sort order
 			self.rulist = rulist
 			self["buildinfos"].setText("%s | %s | %s" % (version, srvidfile, url))
 			self["extrainfos"].setText("%s" % signed)
@@ -539,11 +545,12 @@ class OSCamInfo(Screen, OSCamGlobals):
 
 	def displayLog(self):
 		def fetchLog():
-			logok, result = self.updateLog()
-			self._updateLogUI(logok, result)
+			callFromThread(self._updateLogUI, *self.updateLog())
 		callInThread(fetchLog)
 
 	def _updateLogUI(self, logok, result):
+		if getattr(self, "actionsClosed", True):
+			return
 		if logok:
 			self["logtext"].setText(result)
 			self["logtext"].moveBottom()
@@ -801,10 +808,12 @@ class OSCamEntitlements(Screen, OSCamGlobals):
 		entitleslist = self.getJSONentitlements()
 		if not entitleslist:
 			entitleslist = self.getJSONstats()
-		self._updateEntitlementsUI(entitleslist)
+		callFromThread(self._updateEntitlementsUI, entitleslist)
 
 	def _updateEntitlementsUI(self, entitleslist):
 		"""Update entitlements UI"""
+		if not hasattr(self, "loop"):  # Screen.doClose clears instance attributes before a pending request may finish.
+			return
 		if entitleslist:
 			if entitleslist[0][1] == "key":
 				self["entitleslist"].style = "default"
@@ -1106,12 +1115,13 @@ class OSCamInfoLog(Screen, OSCamGlobals):
 	def _triggerLogUpdate(self):
 		"""Trigger log fetch in background thread"""
 		def fetchLog():
-			logok, result = self.updateLog()
-			self._updateLogUI(logok, result)
+			callFromThread(self._updateLogUI, *self.updateLog())
 		callInThread(fetchLog)
 
 	def _updateLogUI(self, logok, result):
 		"""Update log UI"""
+		if not hasattr(self, "loop"):  # Screen.doClose clears instance attributes before a pending request may finish.
+			return
 		if logok:
 			self["logtext"].setText(result)
 			self["logtext"].moveBottom()
