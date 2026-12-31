@@ -36,6 +36,7 @@ def checkFstabReservesMediaHDD(lines):
 			return True
 	return False
 
+
 def readFile(filename):
 	with open(filename) as fd:
 		data = fd.read().strip()
@@ -140,9 +141,6 @@ class Harddisk:
 	def __lt__(self, ob):
 		return self.device < ob.device
 
-	def partitionPath(self, n):
-		return join(self.dev_path, "part{n}")
-
 	def sysfsPath(self, filename):
 		return join("/sys/block/", self.device, filename)
 
@@ -241,6 +239,7 @@ class Harddisk:
 			return self.mountDevice()
 		return self.mount_path
 
+	# Not used in enigma2, only kept for external plugins.
 	def unmount(self):
 		dev = self.mountDevice()
 		if dev is None:  # Not mounted, return OK.
@@ -250,9 +249,10 @@ class Harddisk:
 		res = system(cmd)
 		return res >> 8
 
+	# Not used in enigma2, only kept for external plugins.
 	def mount(self):
 		if self.mount_device is None:  # Try mounting through fstab first.
-			dev = self.partitionPath("1")
+			dev = f"{self.dev_path}p1" if self.dev_path.startswith("/dev/mmcblk") else f"{self.dev_path}1"
 		else:  # If previously mounted, use the same spot.
 			dev = self.mount_device
 		try:

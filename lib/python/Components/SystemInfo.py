@@ -146,6 +146,7 @@ class BoxInformation:  # To maintain data integrity class variables should not b
 		cpuCount = 0
 		cpuSpeedStr = "-"
 		cpuSpeedMhz = self.getCPUSpeedMhz()
+		clusterSpeeds = []
 		processor = ""
 		for line in fileReadLines("/proc/cpuinfo", default=[], source=MODULE_NAME):
 			line = [x.strip() for x in line.strip().split(":", 1)]
@@ -162,6 +163,10 @@ class BoxInformation:  # To maintain data integrity class variables should not b
 		if processor.startswith("ARM") and isfile("/proc/stb/info/chipset"):
 			processor = f"{fileReadLine("/proc/stb/info/chipset", default="", source=MODULE_NAME).upper()} ({processor})"
 		if not cpuSpeedMhz:
+			for policy in sorted(glob("/sys/devices/system/cpu/cpufreq/policy*")):  # One policy per cluster, in the order of getCPUCurrentSpeed().
+				khz = fileReadLine(f"{policy}/cpuinfo_max_freq", default="", source=MODULE_NAME)
+				if khz.isdigit():
+					clusterSpeeds.append(format_string("%.1f", int(khz) / 1000000))
 			cpuSpeed = fileReadLine("/sys/devices/system/cpu/cpu0/cpufreq/cpuinfo_max_freq", default="", source=MODULE_NAME)
 			if cpuSpeed:
 				cpuSpeedMhz = int(cpuSpeed) / 1000
@@ -189,6 +194,8 @@ class BoxInformation:  # To maintain data integrity class variables should not b
 					temperature = int(line.split("temperature = ")[1].split()[0])
 					# break  # Without this break the code returns the last line containing the string!
 		cpuSpeedStr = _("%s GHz") % format_string("%.1f", cpuSpeedMhz / 1000) if cpuSpeedMhz and cpuSpeedMhz >= 1000 else _("%d MHz") % int(cpuSpeedMhz)
+		if len(set(clusterSpeeds)) > 1:  # Clusters of different speed, like 4 x 1.0 GHz and 4 x 1.8 GHz.
+			cpuSpeedStr = _("%s GHz") % " / ".join(clusterSpeeds)
 		if temperature:
 			temperature = f"{format_string("%.1f", temperature) if isinstance(temperature, float) else temperature}{DEGREE}C"
 		return (processor, cpuSpeedStr, ngettext("%d core", "%d cores", cpuCount) % cpuCount, temperature or "")
@@ -207,7 +214,7 @@ class BoxInformation:  # To maintain data integrity class variables should not b
 	def getRAMTemperature(self):
 		result = ""
 		for zone in glob("/sys/class/thermal/thermal_zone*"):
-			if fileReadLine(f"{zone}/type", default="", source=MODULE_NAME) == "ddr_thermal":
+			if fileReadLine(f"{zone}/type", default="", source=MODULE_NAME) in ("ddr_thermal", "ddr-thermal"):
 				temperature = fileReadLine(f"{zone}/temp", default="", source=MODULE_NAME)
 				if temperature.lstrip("-").isdigit():
 					result = f"{format_string("%.1f", int(temperature) / 1000)}{DEGREE}C"
