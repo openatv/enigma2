@@ -1,3 +1,7 @@
+from importlib.util import find_spec, module_from_spec
+from sys import modules
+from types import SimpleNamespace
+from unittest.mock import Mock
 import pytest
 
 from Tools.ASCIItranslit import legacyEncode
@@ -68,3 +72,63 @@ def testTolerantDictWindow():
 	entries = TolerantDict({120: "c", 110: "b", 100: "a"})
 	assert entries.get_all_in_window(105, 5) == [(100, "a"), (110, "b")]
 	assert entries.get_all_in_window(50, 5) == []
+
+
+@pytest.fixture
+def popupNotifications(monkeypatch):
+	# Load the real queues in isolation without importing GUI screens.
+	monkeypatch.setitem(modules, "Screens.MessageBox", SimpleNamespace(MessageBox=object))
+	monkeypatch.setitem(modules, "Screens.Toast", SimpleNamespace(Toast=object))
+	spec = find_spec("Tools.Notifications")
+	notifications = module_from_spec(spec)
+	spec.loader.exec_module(notifications)
+	return notifications
+
+
+def testReplaceClosedPopup(popupNotifications):
+	popupId = "EpgRefreshStartNotificationId"
+	closed = SimpleNamespace(close=Mock())
+	other = SimpleNamespace(execing=True, close=Mock())
+	current = popupNotifications.current_notifications
+	current.extend(((popupId, closed), ("Other", other)))
+	popupNotifications.AddPopup("Refresh started", 2, 4, popupId)
+	closed.close.assert_not_called()
+	other.close.assert_not_called()
+	assert current == [("Other", other)]
+	assert [x[4] for x in popupNotifications.notifications] == [popupId]
+
+
+def testRemovePopupDuringClose(popupNotifications):
+	current = popupNotifications.current_notifications
+	dialogs = []
+	for active in (True, False):
+		dialog = SimpleNamespace(execing=active, close=Mock())
+		dialogs.append(dialog)
+		entry = ("Refresh", dialog)
+		dialog.close.side_effect = lambda entry=entry: popupNotifications.removeCurrentNotification(entry)
+		current.append(entry)
+	popupNotifications.RemovePopup("Refresh")
+	for dialog in dialogs:
+		dialog.close.assert_called_once_with()
+	assert not current
+
+
+def testReplaceQueuedPopups(popupNotifications):
+	pending = popupNotifications.notifications
+	for popupId in ("Refresh", "Refresh", "Other"):
+		popupNotifications.AddNotificationWithID(popupId, object)
+	callback = Mock()
+	popupNotifications.AddPopupWithCallback(callback, "Updated", 2, 4, "Refresh")
+	assert [x[4] for x in pending] == ["Other", "Refresh"]
+	assert pending[-1][0] is callback
+	callback.assert_not_called()
+
+
+def testRemoveEqualNotificationsByIdentity(popupNotifications):
+	# Screens are dictionaries and can compare equal despite being different dialogs.
+	first = ("Refresh", {})
+	second = ("Refresh", {})
+	current = popupNotifications.current_notifications
+	current.extend((first, second))
+	popupNotifications.removeCurrentNotification(second)
+	assert len(current) == 1 and current[0] is first

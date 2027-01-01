@@ -50,21 +50,23 @@ def AddNotificationWithUniqueIDCallback(fnc, id, screen, *args, **kwargs):
 			return
 	__AddNotification(fnc, screen, id, *args, **kwargs)
 
-# we don't support notifications with callback and ID as this
-# would require manually calling the callback on cancelled popups.
+
+def removeCurrentNotification(notification):
+	# Screens inherit from dict, so different dialogs can compare equal.
+	current_notifications[:] = [x for x in current_notifications if x is not notification]
 
 
 def RemovePopup(id):
-	# remove similiar notifications
-	for x in notifications:
-		if x[4] and x[4] == id:
-			print("[Notifications] RemovePopup id = %s" % id)
-			notifications.remove(x)
-
-	for x in current_notifications:
-		if x[0] == id:
-			print("[Notifications] found in current notifications")
-			x[1].close()
+	if id:
+		notifications[:] = [x for x in notifications if x[4] != id]
+	for notification in current_notifications[:]:  # Closing a dialog can remove it from the list.
+		popupId, dialog = notification
+		if popupId == id:
+			# Screen.doClose clears execing. False still allows a deferred close.
+			if hasattr(dialog, "execing"):
+				dialog.close()
+			else:
+				removeCurrentNotification(notification)
 
 
 def AddPopup(text, type, timeout, id=None):
