@@ -67,7 +67,7 @@ class EPGSelectionBase(Screen):
 		self.pipServiceRelation = getRelationDict() if getRelationDict else {}
 		self.ChoiceBoxDialog = None
 		# key_green_choice tracks current timer state for the green button label.
-		self.key_green_choice = self.EMPTY
+		self.key_green_choice = None  # Unknown, the first selection sets the label.
 
 		# PiP state saved/restored around EPG open/close.
 		self.Oldpipshown = bool(self.session.pipshown)
@@ -388,7 +388,7 @@ class EPGSelectionBase(Screen):
 				self.close(closeType)
 			else:
 				self._updateButtonText()
-				self.key_green_choice = self.EMPTY  # Force the timer label update.
+				self.key_green_choice = None  # Force the timer label update.
 				self.onSelectionChanged()
 
 		self.session.openWithCallback(_setupDone, Setup, key)
