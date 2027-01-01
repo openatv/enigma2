@@ -12,6 +12,7 @@ class BoxBranding:
 		else:
 			# Apparently all the values are returned as text.
 			# (Boolean values would be better for processing.)
+			value = str(value)
 			if value.lower() in ("false", "no", "off", "disabled"):
 				# value = False
 				value = "False"
