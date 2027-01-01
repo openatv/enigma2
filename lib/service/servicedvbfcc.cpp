@@ -49,7 +49,7 @@ void eDVBServiceFCCPlay::serviceEvent(int event)
 			bool is_usb_tuner = checkUsbTuner();
 			bool fcc_state_decoding = getFCCStateDecoding();
 
-			if (is_usb_tuner)
+			if (is_usb_tuner || (fcc_state_decoding && hasWarmDecoder()))
 			{
 				if (fcc_state_decoding)
 				{
@@ -70,7 +70,12 @@ void eDVBServiceFCCPlay::serviceEvent(int event)
 				return;
 
 			eDebug("[eDVBServiceFCCPlay] eventNewProgramInfo %d %d %d", m_timeshift_enabled, m_timeshift_active, m_normal_decoding);
-			if (m_normal_decoding)
+			if (m_normal_decoding && m_fcc_mode == fcc_mode_preparing)
+			{
+				pushbackFCCEvents(evUpdatedInfo);
+				pushbackFCCEvents(evNewProgramInfo);
+			}
+			else if (m_normal_decoding)
 			{
 				eDVBServicePlay::serviceEvent(event);
 			}
@@ -148,7 +153,10 @@ void eDVBServiceFCCPlay::popFCCEvents()
 	{
 		if (*it == evUpdatedInfo)
 		{
-			updateFCCDecoder();
+			if (m_normal_decoding)
+				updateDecoder();
+			else
+				updateFCCDecoder();
 			break;
 		}
 	}
@@ -166,6 +174,8 @@ void eDVBServiceFCCPlay::popFCCEvents()
 		if (!getFCCStateDecoding())
 			break;
 		int event = *it;
+		if (event == evTunedIn)
+			rememberTuned();
 		m_event((iPlayableService*)this, event);
 	}
 }
@@ -471,6 +481,12 @@ void eDVBServiceFCCPlay::FCCDecoderStop()
 
 void eDVBServiceFCCPlay::switchToLive()
 {
+	if (m_normal_decoding)
+	{
+		eDVBServicePlay::switchToLive();
+		return;
+	}
+
 	if (!m_timeshift_active)
 		return;
 
@@ -491,6 +507,12 @@ void eDVBServiceFCCPlay::switchToLive()
 bool eDVBServiceFCCPlay::checkUsbTuner()
 {
 	return (bool)getFrontendInfo(iFrontendInformation_ENUMS::isUsbTuner);
+}
+
+bool eDVBServiceFCCPlay::hasWarmDecoder()
+{
+	ePtr<eDVBResourceManager> manager;
+	return !eDVBResourceManager::getInstance(manager) && manager->hasWarmDecoder();
 }
 
 bool eDVBServiceFCCPlay::getFCCStateDecoding()

@@ -23,7 +23,9 @@ protected:
 	void FCCDecoderStop();
 	void switchToLive();
 	bool checkUsbTuner();
+	bool hasWarmDecoder();
 	bool getFCCStateDecoding();
+	bool isPreparing() const { return m_fcc_mode == fcc_mode_preparing; }
 	void setNormalDecoding();
 
 	bool m_fcc_enable;

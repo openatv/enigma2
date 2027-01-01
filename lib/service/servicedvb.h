@@ -253,6 +253,8 @@ protected:
 	void gotNewEvent(int error);
 
 	void serviceEvent(int event);
+	void rememberTuned();
+	virtual bool isPreparing() const { return false; }
 	virtual void serviceEventTimeshift(int event);
 	sigc::signal<void(iPlayableService*, int)> m_event;
 

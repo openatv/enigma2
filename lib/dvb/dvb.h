@@ -254,6 +254,7 @@ public:
 	bool startWarmDecoder(int vpid, int vtype, int pcrpid, int apid, int atype, int achannel);
 	bool startWarmAudio(int apid, int atype, int achannel);
 	bool startWarmDescrambling(const std::string &service, const std::string &capmt);
+	bool hasWarmDecoder() const { return m_warm_decoder; }
 	bool takeWarmDecoder(iDVBDemux *demux, ePtr<iTSMPEGDecoder> &decoder);
 	RESULT allocatePVRChannel(const eDVBChannelID &channelid, eUsePtr<iDVBPVRChannel> &channel);
 	/* a running stream channel for this url, so a second user can share its connection */

@@ -1680,6 +1680,14 @@ void eDVBServicePlay::dvbiSignalLost()
 	m_event((iPlayableService*)this, evTuneFailed);
 }
 
+void eDVBServicePlay::rememberTuned()
+{
+	eUsePtr<iDVBChannel> channel;
+	ePtr<iDVBFrontend> frontend;
+	if (m_is_primary && m_reference.path.empty() && !m_service_handler.getChannel(channel) && channel && !channel->getFrontend(frontend) && frontend)
+		eDVBWarmStart::tuned(*static_cast<eDVBFrontend *>(&*frontend), m_reference.toString());
+}
+
 void eDVBServicePlay::serviceEvent(int event)
 {
 	m_tune_state = event;
@@ -1688,13 +1696,8 @@ void eDVBServicePlay::serviceEvent(int event)
 	{
 	case eDVBServicePMTHandler::eventTuned:
 	{
-		if (m_is_primary && m_reference.path.empty())
-		{
-			eUsePtr<iDVBChannel> channel;
-			ePtr<iDVBFrontend> frontend;
-			if (!m_service_handler.getChannel(channel) && channel && !channel->getFrontend(frontend) && frontend)
-				eDVBWarmStart::tuned(*static_cast<eDVBFrontend *>(&*frontend), m_reference.toString());
-		}
+		if (!isPreparing())
+			rememberTuned();
 		if (m_dvbi_signal_timer)
 			m_dvbi_signal_timer->stop();
 		/* fill now/next with info from the epg cache, will be replaced by EIT when it arrives */

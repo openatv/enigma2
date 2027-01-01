@@ -55,10 +55,7 @@ struct
 	std::string service;
 	int pid = -1, type = -1;
 } lastAudio;
-struct
-{
-	std::string service, data;
-} lastCapmt;
+std::map<std::string, std::string> sentCapmts;
 
 std::set<std::string> ciServices;
 std::atomic<bool> processing{false};
@@ -204,8 +201,7 @@ void eDVBWarmStart::prepareVideo()
 	long long shutdownTime = 0, wakeupTime = -1;
 	std::sscanf(eSimpleConfig::getString("config.misc.nextWakeup").c_str(), "%lld,%lld", &shutdownTime, &wakeupTime);
 	if ((wakeup && wakeupTime > 0) || eDVBDB::getInstance()->getService(eServiceReferenceDVB(pendingTune.service), entry) || !entry || (entry->isCrypted() && pendingTune.capmt.empty())
-		|| eSimpleConfig::getBool("config.ParentalControl.servicepinactive", false) || eSimpleConfig::getBool("config.ParentalControl.configured", false)
-		|| eSimpleConfig::getBool("config.plugins.fccsetup.activate", false))
+		|| eSimpleConfig::getBool("config.ParentalControl.servicepinactive", false) || eSimpleConfig::getBool("config.ParentalControl.configured", false))
 		return;
 	const int vpid = entry->getCacheEntry(eDVBService::cVPID);
 	const int pcrpid = entry->getCacheEntry(eDVBService::cPCRPID);
@@ -417,8 +413,7 @@ void eDVBWarmStart::ciAssigned(const std::string &service)
 
 void eDVBWarmStart::capmtSent(const std::string &service, const std::string &capmt)
 {
-	lastCapmt.service = service;
-	lastCapmt.data = capmt;
+	sentCapmts[service] = capmt;
 }
 
 void eDVBWarmStart::audioSelected(const std::string &service, int pid, int type)
@@ -458,7 +453,7 @@ void eDVBWarmStart::save(int exitCode)
 		const eAVControl *avControl = eAVControl::getInstance();
 		ePtr<gMainDC> osd;
 		const eSize osdSize = gMainDC::getInstance(osd) ? eSize(0, 0) : osd->size();
-		output << std::quoted(avControl ? avControl->getStartVideoMode() : "") << ' ' << osdSize.width() << ' ' << osdSize.height() << '\n' << std::quoted(lastCapmt.service == lastTuned.service && !ciServices.count(lastTuned.service) ? lastCapmt.data : "") << '\n';
+		output << std::quoted(avControl ? avControl->getStartVideoMode() : "") << ' ' << osdSize.width() << ' ' << osdSize.height() << '\n' << std::quoted(ciServices.count(lastTuned.service) ? "" : sentCapmts[lastTuned.service]) << '\n';
 	}
 	output.close();
 	if (!output.fail() && !::chmod(temporary.c_str(), 0600) && !::rename(temporary.c_str(), path.c_str()))
