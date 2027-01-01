@@ -1059,7 +1059,6 @@ class RecordTimerOverview(TimerOverviewBase):
 			print("[Timers] RecordTimer not updated.")
 
 	def toggleTimer(self):
-		timerChanged = True
 		timer = self["timerlist"].getCurrent()
 		if timer:
 			if timer.external:
@@ -1069,21 +1068,9 @@ class RecordTimerOverview(TimerOverviewBase):
 				if timer.disabled and timer.repeated and stateRunning and not timer.justplay:
 					return
 				if timer.disabled:
-					print("[Timers] Try to enable RecordTimer.")
-					timer.enable()
-					timerSanityCheck = TimerSanityCheck(self.session.nav.RecordTimer.timer_list, timer)
-					if not timerSanityCheck.check():
-						timer.disable()
-						print("[Timers] Sanity check failed.")
-						simulTimerList = timerSanityCheck.getSimulTimerList()
-						if simulTimerList is not None:
-							self.session.openWithCallback(self.editTimerCallback, ConflictTimerOverview, simulTimerList)
-							timerChanged = False
-					else:
-						print("[Timers] Sanity check passed.")
-						if timerSanityCheck.doubleCheck():
-							timer.disable()
+					self.enableTimer(timer)
 				else:
+					timerChanged = True
 					print("[Timers] Try to disable RecordTimer.")
 					if stateRunning:
 						if timer.isRunning() and timer.repeated:
@@ -1097,9 +1084,38 @@ class RecordTimerOverview(TimerOverviewBase):
 					else:
 						timer.disable()
 						timerChanged = False
-				if timerChanged:
-					self.session.nav.RecordTimer.timeChanged(timer)
-				self.reloadTimerList()
+					if timerChanged:
+						self.session.nav.RecordTimer.timeChanged(timer)
+					self.reloadTimerList()
+
+	def enableTimer(self, timer):
+		recordTimer = self.session.nav.RecordTimer
+		print("[Timers] Try to enable RecordTimer.")
+		timer.enable()
+		# A disabled timer can still be in the active list until it is rescheduled.
+		timerSanityCheck = TimerSanityCheck([x for x in recordTimer.timer_list if x is not timer], timer)
+		if timerSanityCheck.check():
+			print("[Timers] Sanity check passed.")
+			if timerSanityCheck.doubleCheck():
+				timer.disable()
+			recordTimer.timeChanged(timer)
+		else:
+			timer.disable()
+			print("[Timers] Sanity check failed.")
+			simulTimerList = timerSanityCheck.getSimulTimerList()
+			if simulTimerList:
+				self.session.openWithCallback(boundFunction(self.enableTimerCallback, timer), ConflictTimerOverview, simulTimerList)
+		self.reloadTimerList()
+
+	def enableTimerCallback(self, timer, result):
+		if result is True:
+			self.close(True)
+		elif result and result[0]:
+			recordTimer = self.session.nav.RecordTimer
+			if timer.external or result[1] is not timer:
+				self.editTimerCallback(result)
+			elif timer.disabled and (timer in recordTimer.processed_timers or timer in recordTimer.timer_list):
+				self.enableTimer(timer)
 
 	def toggleTimerCallback(self, timer, choice):
 		if choice is not None and timer.isRunning():
