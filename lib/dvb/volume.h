@@ -34,12 +34,15 @@ private:
 
 	bool mute_zero;
 	bool muted;
+	bool m_seekMute;
 	int leftVol, rightVol;
 	int m_volsteps;
 	int m_BaseVolume;
 	int m_VolumeOffset;
 
 	int checkVolume(int vol);
+	bool isSilenced() const { return muted || m_seekMute; }
+	void applyMute();
 
 public:
 	static eDVBVolumecontrol *getInstance();
@@ -54,6 +57,8 @@ public:
 	void volumeMute();
 	void volumeUnMute();
 	bool volumeToggleMute();
+	/* Temporary mute while winding, independent of the mute set by the user. */
+	void setSeekMute(bool on);
 
 	int getBaseVolume() { return m_BaseVolume; }
 	int getVolumeOffset() { return m_VolumeOffset; }

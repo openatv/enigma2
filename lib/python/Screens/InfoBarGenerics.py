@@ -1361,6 +1361,7 @@ class InfoBarSeek:
 
 	def __serviceStarted(self):
 		self.fast_winding_hint_message_showed = False
+		self.doPause(False)  # The last service may have ended while winding.
 		self.setSeekState(self.SEEK_STATE_PLAY)
 		self.__seekableStatusChanged()
 
@@ -1474,12 +1475,7 @@ class InfoBarSeek:
 		self.skipToggleShow = True  # Skip 'break' action (toggleShow) after 'make' action (unPauseService).
 
 	def doPause(self, pause):
-		if pause:
-			if not eDVBVolumecontrol.getInstance().isMuted(True):
-				eDVBVolumecontrol.getInstance().volumeMute()
-		else:
-			if eDVBVolumecontrol.getInstance().isMuted(True):
-				eDVBVolumecontrol.getInstance().volumeUnMute()
+		eDVBVolumecontrol.getInstance().setSeekMute(pause)  # This does not change the mute set by the user.
 
 	def doSeek(self, pts):
 		if config.crash.debugSeek.value:
