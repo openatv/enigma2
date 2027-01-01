@@ -51,7 +51,7 @@ public:
 	// Set write accumulation threshold (0 = continuous writing)
 	virtual void setMinWrite(size_t size) = 0;
 	// Single-service output only. Other demux implementations may leave PSI unchanged.
-	virtual void setServiceFilter(int serviceId, int pmtPid, bool shared) { }
+	virtual void setServiceFilter(int serviceId, int pmtPid, bool shared) { /* Nothing to do. */ }
 
 	enum {
 		eventWriteError,
@@ -67,7 +67,7 @@ public:
 	// Append optional methods so existing recorder vtable slots stay unchanged.
 	virtual RESULT setSplitSize(off_t bytes) { errno = ENOSYS; return -1; }
 	virtual long long getWrittenBytes() { errno = ENOSYS; return -1; }
-	virtual void setSyncOnStop(bool enabled) { }
+	virtual void setSyncOnStop(bool enabled) { /* Nothing to do. */ }
 };
 
 #endif

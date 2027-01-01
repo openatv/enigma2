@@ -249,16 +249,16 @@ bool parameter_init(unsigned int slot, uint8_t *dh_p, uint8_t *dh_g, uint8_t *dh
 EVP_PKEY *rsa_privatekey_open(const char *filename)
 {
 	FILE *fp;
-	EVP_PKEY *pkey = NULL;
+	EVP_PKEY *pkey = nullptr;
 
 	fp = fopen(filename, "r");
 	if (!fp)
 	{
 		eWarning("[CI RCC] rsa_privatekey_open can not open %s", filename);
-		return NULL;
+		return nullptr;
 	}
 
-	PEM_read_PrivateKey(fp, &pkey, NULL, NULL);
+	PEM_read_PrivateKey(fp, &pkey, nullptr, nullptr);
 	if (!pkey)
 		eWarning("[CI RCC] rsa_privatekey_open can not read %s", filename);
 
@@ -276,10 +276,10 @@ X509 *certificate_open(const char *filename)
 	if (!fp)
 	{
 		eWarning("[CI RCC] certificate_open can not open %s", filename);
-		return NULL;
+		return nullptr;
 	}
 
-	cert = PEM_read_X509(fp, NULL, NULL, NULL);
+	cert = PEM_read_X509(fp, nullptr, nullptr, nullptr);
 	if (!cert)
 		eWarning("[CI RCC] certificate_open can not read %s", filename);
 
@@ -292,7 +292,7 @@ int verify_cb(int ok, X509_STORE_CTX *ctx)
 {
 	if (X509_STORE_CTX_get_error(ctx) == X509_V_ERR_CERT_NOT_YET_VALID)
 	{
-		time_t now = time(NULL);
+		time_t now = time(nullptr);
 		struct tm t = {};
 		localtime_r(&now, &t);
 		if (t.tm_year < 2024)
@@ -315,7 +315,7 @@ bool certificate_validate(X509_STORE *store, X509 *cert)
 
 	store_ctx = X509_STORE_CTX_new();
 
-	X509_STORE_CTX_init(store_ctx, store, cert, NULL);
+	X509_STORE_CTX_init(store_ctx, store, cert, nullptr);
 	X509_STORE_CTX_set_verify_cb(store_ctx, verify_cb);
 	X509_STORE_CTX_set_flags(store_ctx, X509_V_FLAG_IGNORE_CRITICAL);
 
@@ -337,14 +337,14 @@ X509 *certificate_load_and_check(X509_STORE *store, const char *filename)
 	if (!cert)
 	{
 		eWarning("[CI RCC] certificate_load_and_check can not open %s", filename);
-		return NULL;
+		return nullptr;
 	}
 
 	if (!certificate_validate(store, cert))
 	{
 		eWarning("[CI RCC] certificate_load_and_check can not validate %s", filename);
 		X509_free(cert);
-		return NULL;
+		return nullptr;
 	}
 
 	X509_STORE_add_cert(store, cert);
@@ -356,18 +356,18 @@ X509 *certificate_import_and_check(X509_STORE *store, const uint8_t *data, int l
 {
 	X509 *cert;
 
-	cert = d2i_X509(NULL, &data, len);
+	cert = d2i_X509(nullptr, &data, len);
 	if (!cert)
 	{
 		eWarning("[CI RCC] certificate_import_and_check can not read certificate");
-		return NULL;
+		return nullptr;
 	}
 
 	if (!certificate_validate(store, cert))
 	{
 		eWarning("[CI RCC] certificate_import_and_check can not vaildate certificate\n");
 		X509_free(cert);
-		return NULL;
+		return nullptr;
 	}
 
 	X509_STORE_add_cert(store, cert);

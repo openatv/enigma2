@@ -277,7 +277,7 @@ eRamRecorder::eRamRecorder(eRamRingBuffer* buf, int packetsize) : eDVBRecordStre
 	assert(packetsize == 188);
 }
 
-eRamRecorder::~eRamRecorder() {}
+eRamRecorder::~eRamRecorder() = default;
 
 int eRamRecorder::writeData(int len) {
 	if (len <= 0 || !m_ring)
@@ -310,4 +310,4 @@ int eRamRecorder::writeData(int len) {
 	return written;
 }
 
-void eRamRecorder::flush() {}
+void eRamRecorder::flush() { /* Nothing to do. */ }

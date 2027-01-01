@@ -725,9 +725,9 @@ static void dreamsource_framerate_fraction(int framerate, int &num, int &den)
 
 static bool dreamsource_gstreamer_ready()
 {
-	GError *error = NULL;
+	GError *error = nullptr;
 
-	if (!gst_init_check(NULL, NULL, &error))
+	if (!gst_init_check(nullptr, nullptr, &error))
 	{
 		if (error)
 		{
@@ -827,8 +827,8 @@ static void dreamsource_log_gst_message(GstMessage *message)
 	{
 		case GST_MESSAGE_ERROR:
 		{
-			GError *message_error = NULL;
-			gchar *debug = NULL;
+			GError *message_error = nullptr;
+			gchar *debug = nullptr;
 
 			gst_message_parse_error(message, &message_error, &debug);
 			eWarning("[eEncoder][Dreamsource] pipeline error: %s%s%s",
@@ -2039,9 +2039,9 @@ out:
 
 void eEncoder::EncoderContext::threadDreamSource(void)
 {
-	GstElement *pipeline = NULL;
-	GstBus *bus = NULL;
-	GError *error = NULL;
+	GstElement *pipeline = nullptr;
+	GstBus *bus = nullptr;
+	GError *error = nullptr;
 	std::string pipeline_description;
 
 	hasStarted();

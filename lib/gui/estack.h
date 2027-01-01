@@ -41,7 +41,7 @@ public:
 	void show() override;
 
 protected:
-	int event(int event, void* data = 0, void* data2 = 0) override;
+	int event(int event, void* data = nullptr, void* data2 = nullptr) override;
 	void recalcLayout();
 	void invalidateChilds() override;
 	void forgetStackChild(eWidget* child) override;

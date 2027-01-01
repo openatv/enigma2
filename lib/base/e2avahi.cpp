@@ -103,7 +103,7 @@ static AvahiBrowserEntryList avahi_browsers;
 typedef std::list<eNetworkServiceBrowser*> NetworkServiceBrowserList;
 static NetworkServiceBrowserList networkservice_browsers;
 
-static void avahi_group_callback(AvahiEntryGroup* group, AvahiEntryGroupState state, void* d) {}
+static void avahi_group_callback(AvahiEntryGroup* /*group*/, AvahiEntryGroupState /*state*/, void* /*d*/) {}
 
 static void avahi_service_try_register(AvahiServiceEntry* entry) {
 	if (entry->group)
@@ -138,8 +138,8 @@ static void avahi_service_try_register(AvahiServiceEntry* entry) {
 
 /* Browser part */
 
-static void avahi_resolver_callback(AvahiServiceResolver* resolver, AvahiIfIndex iface, AvahiProtocol proto, AvahiResolverEvent event, const char* name, const char* type, const char* domain,
-									const char* host_name, const AvahiAddress* address, uint16_t port, AvahiStringList* txt, AvahiLookupResultFlags flags, void* d) {
+static void avahi_resolver_callback(AvahiServiceResolver* resolver, AvahiIfIndex /*iface*/, AvahiProtocol /*proto*/, AvahiResolverEvent event, const char* name, const char* type, const char* /*domain*/,
+									const char* host_name, const AvahiAddress* /*address*/, uint16_t port, AvahiStringList* /*txt*/, AvahiLookupResultFlags flags, void* d) {
 	AvahiBrowserEntry* entry = (AvahiBrowserEntry*)d;
 
 	switch (event) {
@@ -158,7 +158,7 @@ static void avahi_resolver_callback(AvahiServiceResolver* resolver, AvahiIfIndex
 }
 
 static void avahi_browser_callback(AvahiServiceBrowser* browser, AvahiIfIndex iface, AvahiProtocol proto, AvahiBrowserEvent event, const char* name, const char* type, const char* domain,
-								   AvahiLookupResultFlags flags, void* d) {
+								   AvahiLookupResultFlags /*flags*/, void* d) {
 	AvahiBrowserEntry* entry = (AvahiBrowserEntry*)d;
 	struct AvahiClient* client = avahi_service_browser_get_client(browser);
 
@@ -258,7 +258,7 @@ static void avahi_client_reset_all() {
 	e2avahi_networkservicebrowser_reset_all();
 }
 
-static void avahi_client_callback(AvahiClient* client, AvahiClientState state, void* d) {
+static void avahi_client_callback(AvahiClient* client, AvahiClientState state, [[maybe_unused]] void* d) {
 	avahiDebug("[Avahi] client state: %d", state);
 	switch (state) {
 		case AVAHI_CLIENT_S_RUNNING:
@@ -480,7 +480,7 @@ void eNetworkServiceBrowser::tryRegister(const std::string& serviceType) {
 		return; /* retried from e2avahi_networkservicebrowser_try_register_all() once running */
 	}
 
-	AvahiServiceBrowser* browser = avahi_service_browser_new(avahi_client, AVAHI_IF_UNSPEC, AVAHI_PROTO_UNSPEC, serviceType.c_str(), NULL, (AvahiLookupFlags)0, avahiBrowserCallback, this);
+	AvahiServiceBrowser* browser = avahi_service_browser_new(avahi_client, AVAHI_IF_UNSPEC, AVAHI_PROTO_UNSPEC, serviceType.c_str(), nullptr, (AvahiLookupFlags)0, avahiBrowserCallback, this);
 	if (!browser) {
 		avahiDebug("[eNetworkServiceBrowser] avahi_service_browser_new failed for %s: %s", serviceType.c_str(), avahi_strerror(avahi_client_errno(avahi_client)));
 		return;
@@ -537,7 +537,7 @@ static bool isLoopbackInterfaceIndex(int interfaceIndex) {
 	char ifName[IF_NAMESIZE];
 	if (!if_indextoname((unsigned int)interfaceIndex, ifName))
 		return false;
-	struct ifaddrs* ifaddr = NULL;
+	struct ifaddrs* ifaddr = nullptr;
 	if (getifaddrs(&ifaddr) != 0)
 		return false;
 	bool isLoopback = false;
@@ -552,7 +552,7 @@ static bool isLoopbackInterfaceIndex(int interfaceIndex) {
 }
 
 void eNetworkServiceBrowser::handleBrowserEvent(AvahiServiceBrowser* browser, int interfaceIndex, int protocol, AvahiBrowserEvent event, const char* name, const char* type, const char* domain,
-												AvahiLookupResultFlags flags) {
+												AvahiLookupResultFlags /*flags*/) {
 	switch (event) {
 		case AVAHI_BROWSER_NEW:
 			if (isLoopbackInterfaceIndex(interfaceIndex)) {
@@ -621,7 +621,7 @@ static bool isOwnAvahiHostname(const char* hostName) {
 static bool isOwnAddress(const char* addrStr) {
 	if (!addrStr || !*addrStr)
 		return false;
-	struct ifaddrs* ifaddr = NULL;
+	struct ifaddrs* ifaddr = nullptr;
 	if (getifaddrs(&ifaddr) != 0)
 		return false;
 	bool isOwn = false;
@@ -681,7 +681,7 @@ void eNetworkServiceBrowser::handleResolverEvent(int interfaceIndex, int protoco
 	}
 
 	for (AvahiStringList* l = txt; l; l = avahi_string_list_get_next(l)) {
-		char *key = NULL, *value = NULL;
+		char *key = nullptr, *value = nullptr;
 		size_t valueSize = 0;
 		if (avahi_string_list_get_pair(l, &key, &value, &valueSize) == 0) {
 			inst.txt.push_back(std::make_pair(std::string(key ? key : ""), value ? std::string(value, valueSize) : std::string()));

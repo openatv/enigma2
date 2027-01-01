@@ -36,9 +36,7 @@ eOipfApplication::eOipfApplication(const std::string &id, const std::string &nam
 {
 }
 
-eOipfApplication::~eOipfApplication()
-{
-}
+eOipfApplication::~eOipfApplication() = default;
 
 eOipfApplication eOipfApplication::getById(const std::string &id)
 {

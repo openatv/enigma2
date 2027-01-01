@@ -46,7 +46,7 @@ uint32_t *createGradientBuffer3(int graSize, const std::vector<gRGB> &colors)
 	float gStep2 = (float)(end_g - mid_g) / (steps / 2);
 	float bStep2 = (float)(end_b - mid_b) / (steps / 2);
 
-	if (gradientBuf != NULL)
+	if (gradientBuf != nullptr)
 	{
 		for (int x = 0; x < graSize; x++)
 		{

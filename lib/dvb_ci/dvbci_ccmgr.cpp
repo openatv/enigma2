@@ -57,7 +57,7 @@ eDVBCICcSession::eDVBCICcSession(eDVBCISlot *slot, int version) : m_slot(slot), 
 
 eDVBCICcSession::~eDVBCICcSession()
 {
-	m_slot->setCCManager(0);
+	m_slot->setCCManager(nullptr);
 	if (m_slot->getDescramblingOptions() != 1 && m_slot->getDescramblingOptions() != 3)
 		descrambler_deinit(m_descrambler_fd);
 
@@ -219,7 +219,7 @@ void eDVBCICcSession::cc_data_req(const uint8_t *data, unsigned int len)
 	send(cc_data_cnf_tag, dest, answ_len);
 }
 
-void eDVBCICcSession::cc_sync_req(const uint8_t *data, unsigned int len)
+void eDVBCICcSession::cc_sync_req(const uint8_t * /*data*/, unsigned int /*len*/)
 {
 	const uint8_t tag[3] = {0x9f, 0x90, 0x06};
 	const uint8_t status = 0x00; /* OK */

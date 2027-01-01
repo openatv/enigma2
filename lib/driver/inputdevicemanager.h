@@ -165,7 +165,7 @@ public:
 		STATE_CONNECTED = 2
 	};
 
-	eManagedInputDevice(eInputDeviceManager *manager = 0, const std::string &address = "");
+	eManagedInputDevice(eInputDeviceManager *manager = nullptr, const std::string &address = "");
 
 	int type() const { return TYPE_DREAMBLE; }
 	std::string address() const { return m_address; }
@@ -214,8 +214,8 @@ class eInputDeviceManager
 	std::string m_dfuAddress;
 	std::map<std::string, eManagedInputDevice*> m_devices;
 
-	int sendCommand(uint8_t command, const uint8_t *payload = 0, size_t payloadLen = 0);
-	int sendDeviceCommand(uint8_t command, eManagedInputDevice *device, const uint8_t *payload = 0, size_t payloadLen = 0);
+	int sendCommand(uint8_t command, const uint8_t *payload = nullptr, size_t payloadLen = 0);
+	int sendDeviceCommand(uint8_t command, eManagedInputDevice *device, const uint8_t *payload = nullptr, size_t payloadLen = 0);
 	void socketActivated(int what);
 	void scanTimeout();
 	void dfuTimeout();
@@ -263,7 +263,7 @@ public:
 	void refresh();
 	int connectDevice(eManagedInputDevice *device);
 	int disconnectDevice(eManagedInputDevice *device);
-	int vibrate(eManagedInputDevice *device = 0);
+	int vibrate(eManagedInputDevice *device = nullptr);
 	int setLedColor(eManagedInputDevice *device, int rgb);
 	int setLedColorIr(eManagedInputDevice *device, int rgb);
 	int setIrProtocol(eManagedInputDevice *device, bool isRepeat, IrProtocol *protocol);

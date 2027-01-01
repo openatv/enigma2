@@ -132,7 +132,7 @@ std::string eAVControl::getDriverVideoMode(const std::string &mode) const
 /// @brief Get video axis for the current video mode
 /// @param mode normalized video mode
 /// @return video axis
-std::string eAVControl::getVideoAxis(const std::string &mode) const
+std::string eAVControl::getVideoAxis([[maybe_unused]] const std::string &mode) const
 {
 #if defined(DREAMNEXTGEN) || defined(HAVE_AMLOGIC_HDMI)
 	std::string value = normalizeVideoMode(mode);
@@ -543,7 +543,7 @@ void eAVControl::setMatchedVideoMode(const std::string &mode, bool fractional) c
 		applyVideoMode(mode, FLAGS_DEBUG, fractional);
 }
 
-void eAVControl::applyVideoMode(const std::string &newMode, int flags, bool fractional) const
+void eAVControl::applyVideoMode(const std::string &newMode, int flags, [[maybe_unused]] bool fractional) const
 {
 	std::string driverMode = getDriverVideoMode(newMode);
 #if defined(DREAMNEXTGEN) || defined(HAVE_AMLOGIC_HDMI)
@@ -607,7 +607,7 @@ void eAVControl::applyVideoMode(const std::string &newMode, int flags, bool frac
 /// @brief Write the HDMI colour format for a video mode
 /// @param driverMode
 /// @param flags bit ( 1 = DEBUG , 2 = SUPPRESS_NOT_EXISTS , 4 = SUPPRESS_READWRITE_ERROR)
-void eAVControl::writeHDMIColorFormat(const std::string &driverMode, int flags) const
+void eAVControl::writeHDMIColorFormat([[maybe_unused]] const std::string &driverMode, [[maybe_unused]] int flags) const
 {
 #ifdef DREAMNEXTGEN
 	// Without a format the driver sends the deepest colour the TV reports.
@@ -624,7 +624,7 @@ void eAVControl::writeHDMIColorFormat(const std::string &driverMode, int flags) 
 
 /// @brief Apply the HDMI colour format to the current video mode
 /// @param flags bit ( 1 = DEBUG , 2 = SUPPRESS_NOT_EXISTS , 4 = SUPPRESS_READWRITE_ERROR)
-void eAVControl::applyHDMIColorFormat(int flags) const
+void eAVControl::applyHDMIColorFormat([[maybe_unused]] int flags) const
 {
 #ifdef HAVE_AMLOGIC_HDMI
 	std::string mode = getVideoMode("");

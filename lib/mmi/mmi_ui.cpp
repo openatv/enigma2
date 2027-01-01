@@ -76,7 +76,7 @@ int eMMI_UI::processMMIData(int slot_id, const unsigned char *tag, const void *d
 		unsigned char str[textlen + 1];
 		memcpy(str, ((unsigned char*)d), textlen);
 		str[textlen] = '\0';
-		std::string converted_str = convertDVBUTF8(str, textlen, -1, 1, 0);
+		std::string converted_str = convertDVBUTF8(str, textlen, -1, 1, nullptr);
 		eDebug("[eMMI_UI] enq-text: %s", converted_str.c_str());
 		mmiScreenEnq(slot_id, blind, alen, (char*)converted_str.c_str());
 		break;
@@ -114,7 +114,7 @@ int eMMI_UI::processMMIData(int slot_id, const unsigned char *tag, const void *d
 			unsigned char str[textlen + 1];
 			memcpy(str, ((unsigned char*)d), textlen);
 			str[textlen] = '\0';
-			std::string converted_str = convertDVBUTF8(str, textlen, -1, 1, 0);
+			std::string converted_str = convertDVBUTF8(str, textlen, -1, 1, nullptr);
 			mmiScreenAddText(slot_id, pos++, (char*)converted_str.c_str());
 			eDebug("[eMMI_UI] %s", converted_str.c_str());
 			d += textlen;

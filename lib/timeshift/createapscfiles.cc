@@ -307,7 +307,7 @@ int do_movie(char* inname)
 
 	const char *innameext = getext(inname);
 
-	std::string tmpname = makefilename(inname, innameext, 0);
+	std::string tmpname = makefilename(inname, innameext, nullptr);
 	f_ts = open(tmpname.c_str(), O_RDONLY | O_LARGEFILE | O_CLOEXEC);
 
 	if (f_ts == -1) {

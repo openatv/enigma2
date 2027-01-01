@@ -105,12 +105,12 @@ void eHttpStreamBase::stopWorker()
 ssize_t eHttpStreamBase::readLine(char **buffer, size_t *bufsize)
 {
 	size_t i = 0;
-	while (1)
+	while (true)
 	{
 		if (i >= *bufsize)
 		{
 			char *newbuf = (char*)realloc(*buffer, (*bufsize) + 1024);
-			if (newbuf == NULL)
+			if (newbuf == nullptr)
 				return -ENOMEM;
 			*buffer = newbuf;
 			*bufsize = (*bufsize) + 1024;
@@ -131,7 +131,7 @@ bool eHttpStreamBase::readPlaylist(long long contentLength, std::string &newurl)
 	std::string line;
 	bool firstChunk = true;
 	bool complete = false;
-	while (1)
+	while (true)
 	{
 		char c = '\n';
 		if (isChunked && currentChunkSize == 0)
@@ -192,7 +192,7 @@ int eHttpStreamBase::openUrl(const std::string &url, std::string &newurl)
 	std::string uri = url;
 	std::string request;
 	size_t buflen = 1024;
-	char *linebuf = NULL;
+	char *linebuf = nullptr;
 	int result;
 	int failure = -1;
 	char proto[100];
@@ -358,7 +358,7 @@ int eHttpStreamBase::openUrl(const std::string &url, std::string &newurl)
 	if (statuscode == 206)
 		finiteBody = true; // A range is never a live stream.
 
-	while (1)
+	while (true)
 	{
 		result = readLine(&linebuf, &buflen);
 		if (result < 0)
@@ -409,7 +409,7 @@ int eHttpStreamBase::openUrl(const std::string &url, std::string &newurl)
 		if (statuscode == 200 && !strncasecmp(linebuf, "content-length:", 15))
 		{
 			finiteBody = true; // A known length means a file, its end is real.
-			contentLength = strtoll(&linebuf[15], NULL, 10);
+			contentLength = strtoll(&linebuf[15], nullptr, 10);
 		}
 		if (result == 0)
 		{
@@ -627,7 +627,7 @@ ssize_t eHttpStreamBase::httpChunkedRead(void *buf, size_t count)
 					return ret; // No new data, drop the held partial packet.
 				if (ret <= 0)
 					break;
-				currentChunkSize = strtol(tmpBuf, NULL, 16);
+				currentChunkSize = strtol(tmpBuf, nullptr, 16);
 				if (currentChunkSize == 0)
 				{
 					finiteBody = true; // The last chunk ends the body.

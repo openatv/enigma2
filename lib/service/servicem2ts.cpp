@@ -794,7 +794,7 @@ RESULT eServiceFactoryM2TS::offlineOperations(const eServiceReference &ref, ePtr
 }
 
 eServiceM2TS::eServiceM2TS(const eServiceReference &ref)
-	:eDVBServicePlay(ref, NULL),
+	:eDVBServicePlay(ref, nullptr),
 	m_bluray_duration(0)
 {
 #ifdef HAVE_LIBBLURAY

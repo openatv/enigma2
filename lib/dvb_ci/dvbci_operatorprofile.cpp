@@ -3,9 +3,7 @@
 #include <lib/base/eerror.h>
 #include <lib/dvb_ci/dvbci_operatorprofile.h>
 
-eDVBCIOperatorProfileSession::eDVBCIOperatorProfileSession()
-{
-}
+eDVBCIOperatorProfileSession::eDVBCIOperatorProfileSession() = default;
 
 int eDVBCIOperatorProfileSession::receivedAPDU(const unsigned char *tag,const void *data, int len)
 {

@@ -157,7 +157,7 @@ protected:
 	eRect m_padding;
 	bool m_alphaBlend = false;
 	uint8_t m_align = eStackAlignNone;
-	virtual void invalidateChilds() {} // This will be overwritten in subclass
+	virtual void invalidateChilds() { /* Nothing to do. */ } // This will be overwritten in subclass
 	virtual void forgetStackChild(eWidget*) { /* only eStack keeps a child list */ }
 
 public:

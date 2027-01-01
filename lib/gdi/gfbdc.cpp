@@ -494,7 +494,7 @@ void gFBDC::setResolution(int xres, int yres, int bpp)
 		surface_back.data_phys = 0;
 	}
 
-	surface_third.data = 0;
+	surface_third.data = nullptr;
 	surface_third.data_phys = 0;
 #endif
 
@@ -604,7 +604,7 @@ bool gFBDC::resumeGraphics()
 	const int xres = surface.x;
 	const int yres = surface.y;
 	const int bpp = surface.bpp;
-	m_pixmap = 0;
+	m_pixmap = nullptr;
 	m_graphics_suspended = false;
 	setResolution(xres, yres, bpp);
 

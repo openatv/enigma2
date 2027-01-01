@@ -209,7 +209,7 @@ public:
 	}
 	bool operator<(const eServiceReference &c) const
 	{
-		if (!c) return 0;
+		if (!c) return false;
 
 		if (type < c.type)
 			return 1;

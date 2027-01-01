@@ -21,9 +21,7 @@ eAVSwitch::eAVSwitch()
 }
 
 
-eAVSwitch::~eAVSwitch()
-{
-}
+eAVSwitch::~eAVSwitch() = default;
 
 eAVSwitch *eAVSwitch::getInstance()
 {

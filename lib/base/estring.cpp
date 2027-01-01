@@ -932,7 +932,7 @@ int isUTF8(const std::string &string)
 std::string repairUTF8(const char *szIn, int len)
 {
 	Py_ssize_t sz = len;
-	PyObject * pyinput = PyUnicode_DecodeUTF8Stateful(szIn, sz, "ignore", NULL);
+	PyObject * pyinput = PyUnicode_DecodeUTF8Stateful(szIn, sz, "ignore", nullptr);
 	std::string res = PyUnicode_AsUTF8(pyinput);
 	Py_DECREF(pyinput);
 	return res;

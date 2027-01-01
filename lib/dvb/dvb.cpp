@@ -1142,8 +1142,8 @@ RESULT eDVBResourceManager::allocateFrontend(ePtr<eDVBAllocatedFrontend> &fe, eP
 	[[maybe_unused]] long link;
 
 	fbc_fe  = NULL;
-	best_fbc_fe = NULL;
-	best = NULL;
+	best_fbc_fe = nullptr;
+	best = nullptr;
 	bestval = 0;
 	foundone = 0;
 	check_fbc_leaf_linkable = false;
@@ -1676,7 +1676,7 @@ eDVBChannel* eDVBResourceManager::findStreamChannel(const std::string& url) {
 		if ((*i)->getStreamUsers() > 0 && state != iDVBChannel::state_failed && (*i)->getStreamUrl() == url)
 			return *i;
 	}
-	return NULL;
+	return nullptr;
 }
 
 RESULT eDVBResourceManager::allocatePVRChannel(const eDVBChannelID &channelid, eUsePtr<iDVBPVRChannel> &channel)

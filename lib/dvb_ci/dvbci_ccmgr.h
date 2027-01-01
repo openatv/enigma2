@@ -55,7 +55,7 @@ class eDVBCICcSession : public eDVBCISession
 
 	struct ciplus_element
 	{
-		uint8_t *m_data = NULL;
+		uint8_t *m_data = nullptr;
 		uint32_t m_size;
 		bool m_valid;
 		void init()
@@ -66,7 +66,7 @@ class eDVBCICcSession : public eDVBCISession
 		{
 			if (m_data)
 				free(m_data);
-			m_data = NULL;
+			m_data = nullptr;
 			m_size = 0;
 			m_valid = false;
 		};
@@ -110,26 +110,26 @@ class eDVBCICcSession : public eDVBCISession
 			if ((id < 1) || (id >= MAX_ELEMENTS))
 			{
 				eWarning("[CI RCC] invalid id %u", id);
-				return NULL;
+				return nullptr;
 			}
 			return &m_elements[id];
 		};
 		uint8_t *get_ptr(unsigned int id)
 		{
 			struct ciplus_element *e = get(id);
-			if (e == NULL)
-				return NULL;
+			if (e == nullptr)
+				return nullptr;
 
 			if (!e->m_valid)
 			{
 				eWarning("[CI RCC] %u not valid", id);
-				return NULL;
+				return nullptr;
 			}
 
 			if (!e->m_data)
 			{
 				eWarning("[CI RCC] %u doesn't exist", id);
-				return NULL;
+				return nullptr;
 			}
 
 			return e->m_data;
@@ -137,7 +137,7 @@ class eDVBCICcSession : public eDVBCISession
 		unsigned int get_buf(uint8_t *dest, unsigned int id)
 		{
 			struct ciplus_element *e = get(id);
-			if (e == NULL)
+			if (e == nullptr)
 				return 0;
 
 			if (!e->m_valid)

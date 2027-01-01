@@ -42,7 +42,7 @@ eDVBServicePMTHandler::eDVBServicePMTHandler()
 	m_no_pat_entry_delay(eTimer::create()), m_destroyed(nullptr), m_free_count(0), m_have_cached_program(false)
 {
 	m_use_decode_demux = 0;
-	m_stream_channel = NULL;
+	m_stream_channel = nullptr;
 	m_stream_wait_pat = false;
 	m_pmt_pid = -1;
 	m_dsmcc_pid = -1;
@@ -377,7 +377,7 @@ void eDVBServicePMTHandler::useStreamChannel(eDVBChannel* channel) {
 		return;
 	if (m_stream_channel) {
 		m_stream_channel->releaseStreamUser();
-		m_streamPrograms_connection = 0;
+		m_streamPrograms_connection = nullptr;
 	}
 	m_stream_channel = channel;
 	m_stream_wait_pat = false;
@@ -1186,7 +1186,7 @@ int eDVBServicePMTHandler::getChannel(eUsePtr<iDVBChannel> &channel)
 		}
 	}
 
-	channel = (m_sr_channel) ? m_sr_channel : m_channel;
+	channel = m_sr_channel ? m_sr_channel : m_channel;
 	if (channel)
 		return 0;
 	else
@@ -1281,7 +1281,7 @@ int eDVBServicePMTHandler::tune(eServiceReferenceDVB &ref, int use_decode_demux,
 int eDVBServicePMTHandler::tuneExt(eServiceReferenceDVB &ref, ePtr<iTsSource> &source, const char *streaminfo_file, eCueSheet *cue, bool simulate, eDVBService *service, serviceType type, bool descramble)
 {
 	RESULT res=0;
-	eDVBChannel* shared = NULL;
+	eDVBChannel* shared = nullptr;
 	m_reference = ref;
 	m_reference.name = ""; // clear name, we don't need it
 	m_pmt_pid = -1; // not the one of an earlier use of this handler
@@ -1453,11 +1453,11 @@ void eDVBServicePMTHandler::free()
 {
 	++m_free_count;
 	m_no_pat_entry_delay->stop();
-	m_channelStateChanged_connection = 0;
-	m_channelEvent_connection = 0;
+	m_channelStateChanged_connection = nullptr;
+	m_channelEvent_connection = nullptr;
 	// Disconnect before releasing the scan: a pending SDT timeout can otherwise
 	// call SDTScanEvent after the service has already released m_dvb_scan.
-	m_scan_event_connection = 0;
+	m_scan_event_connection = nullptr;
 	m_dvb_scan = 0;
 
 	if (m_ca_servicePtr)
@@ -1490,12 +1490,12 @@ void eDVBServicePMTHandler::free()
 			m_pvr_channel->setCueSheet(0);
 		} else {
 			/* the stream goes on for its other users: stop listening to it */
-			m_channelStateChanged_connection = 0;
-			m_channelEvent_connection = 0;
+			m_channelStateChanged_connection = nullptr;
+			m_channelEvent_connection = nullptr;
 		}
 	}
-	m_stream_channel = NULL;
-	m_streamPrograms_connection = 0;
+	m_stream_channel = nullptr;
+	m_streamPrograms_connection = nullptr;
 	m_stream_wait_pat = false;
 
 	m_OC.stop();
@@ -1509,7 +1509,7 @@ void eDVBServicePMTHandler::free()
 	ePtr<iDVBChannel> relayChannel(m_sr_channel);
 	ePtr<iDVBPVRChannel> pvrChannel(m_pvr_channel);
 	m_channel = 0;
-	m_sr_channel = 0;
+	m_sr_channel = nullptr;
 	m_pvr_channel = 0;
 	m_demux = 0;
 	m_pmt_ready = false;

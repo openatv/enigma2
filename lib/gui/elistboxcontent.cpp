@@ -92,9 +92,9 @@ public:
 	other way, as it involves iterating trough the list.
  */
 
-iListboxContent::~iListboxContent() {}
+iListboxContent::~iListboxContent() = default;
 
-iListboxContent::iListboxContent() : m_listbox(0) {}
+iListboxContent::iListboxContent() : m_listbox(nullptr) {}
 
 void iListboxContent::setListbox(eListbox* lb) {
 	m_listbox = lb;
@@ -239,7 +239,7 @@ static eSize calculateTextSize(gFont* font, const std::string& string, eSize tar
 	// during the setup of the font and text on the eLabel
 	eTextPara para(eRect(0, 0, targetSize.width(), targetSize.height()));
 	para.setFont(font);
-	para.renderString(string.empty() ? 0 : string.c_str(), nowrap ? 0 : RS_WRAP);
+	para.renderString(string.empty() ? nullptr : string.c_str(), nowrap ? 0 : RS_WRAP);
 	return para.getBoundBox().size();
 }
 
@@ -1021,7 +1021,7 @@ void eListboxPythonConfigContent::paint(gPainter &painter, eWindowStyle &style, 
 				painter.setRadius(radius, edges);
 			painter.drawRectangle(itemRect);
 		}
-		int alphablendflag = (alphablendtext) ? gPainter::RT_BLEND : 0;
+		int alphablendflag = alphablendtext ? gPainter::RT_BLEND : 0;
 
 		/* the first tuple element is a string for the left side.
 		   the second one will be called, and the result shall be an tuple.
@@ -1385,27 +1385,27 @@ int eListboxPythonConfigContent::currentCursorSelectable()
 eSize eListboxPythonConfigContent::calculateEntryTextSize(const std::string &string, bool headerFont)
 {
 	ePtr<gFont> fnt;
-	eListboxStyle *local_style = 0;
+	eListboxStyle *local_style = nullptr;
 
 	if (m_listbox)
 		local_style = m_listbox->getLocalStyle();
 
 	if (local_style)
-		fnt = ( headerFont ) ? local_style->m_headerfont : local_style->m_font;
+		fnt = headerFont ? local_style->m_headerfont : local_style->m_font;
 
 	if (!fnt) {
 		ePtr<eWindowStyle> style;
 		if (m_listbox)
 			m_listbox->getStyle(style);
 		if(style)
-			style->getFont((headerFont) ? eWindowStyle::fontHeader : eWindowStyle::fontEntry, fnt);
+			style->getFont(headerFont ? eWindowStyle::fontHeader : eWindowStyle::fontEntry, fnt);
 		else
 			return eSize(0, 0);
 	}
 
 	eTextPara para(eRect(0, 0, m_itemsize.width(), m_itemsize.height()));
 	para.setFont(fnt);
-	para.renderString(string.empty() ? 0 : string.c_str(), 0);
+	para.renderString(string.empty() ? nullptr : string.c_str(), 0);
 	return para.getBoundBox().size();
 }
 
@@ -1825,8 +1825,8 @@ void eListboxPythonMultiContent::paint(gPainter &painter, eWindowStyle &style, c
 
 	if (local_style)
 	{
-		int mode = (selected) ? 1 : 0;
-		mode += (marked) ? 2 : 0;
+		int mode = selected ? 1 : 0;
+		mode += marked ? 2 : 0;
 		int radius = local_style->cornerRadius(mode);
 		uint8_t edges = local_style->cornerRadiusEdges(mode);
 		if (radius || local_style->m_gradient_set[mode])

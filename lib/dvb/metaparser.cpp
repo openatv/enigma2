@@ -144,7 +144,7 @@ int eDVBMetaParser::parseRecordings(const std::string& filename) {
 
 	//	eDebug("[eDVBMetaParser] parsing recordings.epl..");
 
-	while (1) {
+	while (true) {
 		char line[1024];
 		if (!fgets(line, 1024, f))
 			break;

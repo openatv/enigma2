@@ -316,7 +316,7 @@ int eDBoxLCD::setLCDBrightness(int brightness)
 		return 0;
 
 	// eDebug("[eDboxLCD] setLCDBrightness %d", brightness);
-	FILE *f = NULL;
+	FILE *f = nullptr;
 	if (m_oled_brightness_proc == 1)
 		f = fopen(OLED_PROC_1, "w");
 	else if (m_oled_brightness_proc == 2)

@@ -77,7 +77,7 @@ static int convert_8Bit_to_24Bit(Cfilepara* filepara, unsigned char* dest) {
 
 static unsigned char* simple_resize_24(unsigned char* orgin, int ox, int oy, int dx, int dy) {
 	unsigned char* cr = new unsigned char[dx * dy * 3];
-	if (cr == NULL) {
+	if (cr == nullptr) {
 		eDebug("[ePicLoad] Error malloc");
 		return orgin;
 	}
@@ -99,7 +99,7 @@ static unsigned char* simple_resize_24(unsigned char* orgin, int ox, int oy, int
 
 static unsigned char* simple_resize_8(unsigned char* orgin, int ox, int oy, int dx, int dy) {
 	unsigned char* cr = new unsigned char[dx * dy];
-	if (cr == NULL) {
+	if (cr == nullptr) {
 		eDebug("[ePicLoad] Error malloc");
 		return orgin;
 	}
@@ -118,7 +118,7 @@ static unsigned char* simple_resize_8(unsigned char* orgin, int ox, int oy, int 
 
 static unsigned char* color_resize(unsigned char* orgin, int ox, int oy, int dx, int dy) {
 	unsigned char* cr = new unsigned char[dx * dy * 3];
-	if (cr == NULL) {
+	if (cr == nullptr) {
 		eDebug("[ePicLoad] resize Error malloc");
 		return orgin;
 	}
@@ -194,7 +194,7 @@ static unsigned char* bmp_load(const char* file, int* x, int* y) {
 
 	int fd = open(file, O_RDONLY);
 	if (fd == -1)
-		return NULL;
+		return nullptr;
 	if (lseek(fd, BMP_SIZE_OFFSET, SEEK_SET) == -1) {
 		close(fd);
 		return NULL;
@@ -429,9 +429,9 @@ static void png_load(Cfilepara* filepara, uint32_t background, bool forceRGB = f
 				filepara->palette = new gRGB[num_palette];
 
 			// Get tRNS data if present
-			png_bytep trans = NULL;
+			png_bytep trans = nullptr;
 			int num_trans = 0;
-			png_get_tRNS(png_ptr, info_ptr, &trans, &num_trans, 0);
+			png_get_tRNS(png_ptr, info_ptr, &trans, &num_trans, nullptr);
 
 			for (int i = 0; i < num_palette; i++) {
 				filepara->palette[i].r = palette[i].red;
@@ -484,7 +484,7 @@ static void png_load(Cfilepara* filepara, uint32_t background, bool forceRGB = f
 			png_color_16 bg;
 			bg.red = (background >> 16) & 0xFF;
 			bg.green = (background >> 8) & 0xFF;
-			bg.blue = (background) & 0xFF;
+			bg.blue = background & 0xFF;
 			bg.gray = bg.green;
 			bg.index = 0;
 			png_set_background(png_ptr, &bg, PNG_BACKGROUND_GAMMA_SCREEN, 0, 1.0);
@@ -516,7 +516,7 @@ static void png_load(Cfilepara* filepara, uint32_t background, bool forceRGB = f
 		if (!rowptr) {
 			eDebug("[ePicLoad] Error malloc rowptr");
 			delete[] pic_buffer;
-			png_destroy_read_struct(&png_ptr, &info_ptr, (png_infopp)NULL);
+			png_destroy_read_struct(&png_ptr, &info_ptr, (png_infopp)nullptr);
 			return;
 		}
 		for (unsigned int y = 0; y < height; ++y)
@@ -694,7 +694,7 @@ static int jpeg_save(const char* filename, int ox, int oy, unsigned char* pic_bu
 
 //-------------------------------------------------------------------
 
-inline void m_rend_gif_decodecolormap(unsigned char* cmb, unsigned char* rgbb, ColorMapObject* cm, int s, int l) {
+inline void m_rend_gif_decodecolormap(unsigned char* cmb, unsigned char* rgbb, ColorMapObject* cm, int /*s*/, int l) {
 	GifColorType* cmentry;
 	int i;
 	for (i = 0; i < l; i++) {
@@ -800,7 +800,7 @@ static void gif_load(Cfilepara* filepara, bool forceRGB = false) {
 				filepara->bits = 8;
 				slb = pic_buffer;
 
-				if (pic_buffer != NULL) {
+				if (pic_buffer != nullptr) {
 					cmap = (gft->Image.ColorMap ? gft->Image.ColorMap : gft->SColorMap);
 					cmaps = cmap->ColorCount;
 					filepara->palette_size = cmaps;
@@ -830,7 +830,7 @@ static void gif_load(Cfilepara* filepara, bool forceRGB = false) {
 					}
 					if (forceRGB) {
 						unsigned char* pic_buffer2 = new unsigned char[px * py * 3];
-						if (pic_buffer2 != NULL) {
+						if (pic_buffer2 != nullptr) {
 							unsigned char* slb2 = pic_buffer2;
 							slb = pic_buffer;
 							for (j = 0; j < py; j++) {
@@ -845,7 +845,7 @@ static void gif_load(Cfilepara* filepara, bool forceRGB = false) {
 							filepara->pic_buffer = pic_buffer2;
 							delete[] pic_buffer;
 							delete[] filepara->palette;
-							filepara->palette = NULL;
+							filepara->palette = nullptr;
 						}
 					}
 				}
@@ -945,7 +945,7 @@ static void webp_load(Cfilepara* filepara, bool forceRGB = false) {
 
 //---------------------------------------------------------------------------------------------
 
-ePicLoad::ePicLoad() : m_filepara(NULL), m_exif(NULL), threadrunning(false), m_conf(), msg_thread(this, 1, "ePicLoad_thread"), msg_main(eApp, 1, "ePicLoad_main") {
+ePicLoad::ePicLoad() : m_filepara(nullptr), m_exif(nullptr), threadrunning(false), m_conf(), msg_thread(this, 1, "ePicLoad_thread"), msg_main(eApp, 1, "ePicLoad_main") {
 	CONNECT(msg_thread.recv_msg, ePicLoad::gotMessage);
 	CONNECT(msg_main.recv_msg, ePicLoad::gotMessage);
 }
@@ -964,7 +964,7 @@ ePicLoad::~ePicLoad() {
 		waitFinished();
 	if (m_filepara != NULL)
 		delete m_filepara;
-	if (m_exif != NULL) {
+	if (m_exif != nullptr) {
 		m_exif->ClearExif();
 		delete m_exif;
 	}
@@ -1102,7 +1102,7 @@ void ePicLoad::decodeThumb() {
 	if (exif_thumbnail)
 		::unlink(THUMBNAILTMPFILE);
 
-	if (m_filepara->pic_buffer != NULL) {
+	if (m_filepara->pic_buffer != nullptr) {
 		// Save cachefile
 		if (m_conf.usecache && !exif_thumbnail && !cachefile_found) {
 			if (access(cachedir.c_str(), R_OK))
@@ -1186,18 +1186,18 @@ void ePicLoad::gotMessage(const Message& msg) {
 			break;
 		case Message::decode_finished: // called from main thread
 			// eDebug("[ePicLoad] decode finished... %s", m_filepara->file);
-			if ((m_filepara != NULL) && (m_filepara->callback)) {
+			if ((m_filepara != nullptr) && (m_filepara->callback)) {
 				eTrace("[ePicLoad] picinfo... %s", m_filepara->picinfo.c_str());
 				PictureData(m_filepara->picinfo.c_str());
 			} else {
-				if (m_filepara != NULL) {
+				if (m_filepara != nullptr) {
 					delete m_filepara;
 					m_filepara = NULL;
 				}
-				if (m_exif != NULL) {
+				if (m_exif != nullptr) {
 					m_exif->ClearExif();
 					delete m_exif;
-					m_exif = NULL;
+					m_exif = nullptr;
 				}
 			}
 			break;
@@ -1210,20 +1210,20 @@ void ePicLoad::gotMessage(const Message& msg) {
 }
 
 int ePicLoad::startThread(int what, const char* file, int x, int y, bool async) {
-	if (async && threadrunning && m_filepara != NULL) {
+	if (async && threadrunning && m_filepara != nullptr) {
 		eDebug("[ePicLoad] thread running");
 		m_filepara->callback = false;
 		return 1;
 	}
 
-	if (m_filepara != NULL) {
+	if (m_filepara != nullptr) {
 		delete m_filepara;
 		m_filepara = NULL;
 	}
-	if (m_exif != NULL) {
+	if (m_exif != nullptr) {
 		m_exif->ClearExif();
 		delete m_exif;
-		m_exif = NULL;
+		m_exif = nullptr;
 	}
 
 	int file_id = getFileType(file);
@@ -1357,7 +1357,7 @@ int ePicLoad::getData(ePtr<gPixmap>& result) {
 #ifdef DEBUG_PICLOAD
 	Stopwatch s;
 #endif
-	result = new gPixmap(m_filepara->max_x, m_filepara->max_y, m_filepara->bits == 8 ? 8 : 32, NULL, m_filepara->bits == 8 ? gPixmap::accelAlways : gPixmap::accelAuto);
+	result = new gPixmap(m_filepara->max_x, m_filepara->max_y, m_filepara->bits == 8 ? 8 : 32, nullptr, m_filepara->bits == 8 ? gPixmap::accelAlways : gPixmap::accelAuto);
 	gUnmanagedSurface* surface = result->surface;
 
 	int scrx = m_filepara->max_x;
@@ -1781,7 +1781,7 @@ RESULT ePicLoad::setPara(int width, int height, double aspectRatio, int as, bool
 		m_conf.resizetype = resizeType;
 
 	if (bg_str[0] == '#' && strlen(bg_str) == 9)
-		m_conf.background = static_cast<uint32_t>(strtoul(bg_str + 1, NULL, 16));
+		m_conf.background = static_cast<uint32_t>(strtoul(bg_str + 1, nullptr, 16));
 	eTrace("[ePicLoad] setPara max-X=%d max-Y=%d aspect_ratio=%lf cache=%d resize=%d bg=#%08X auto_orient=%d", m_conf.max_x, m_conf.max_y, m_conf.aspect_ratio, (int)m_conf.usecache,
 		   (int)m_conf.resizetype, m_conf.background, m_conf.auto_orientation);
 	return 1;
@@ -1822,7 +1822,7 @@ int ePicLoad::getFileType(const char* file) {
 
 // for old plugins
 SWIG_VOID(int)
-loadPic(ePtr<gPixmap>& result, std::string filename, int x, int y, int aspect, int resize_mode, int rotate, unsigned int background, std::string cachefile) {
+loadPic(ePtr<gPixmap>& result, std::string filename, int x, int y, int aspect, int resize_mode, int /*rotate*/, unsigned int background, std::string /*cachefile*/) {
 	long asp1, asp2;
 	eDebug("[ePicLoad] deprecated loadPic function used!!! please use the non blocking version! you can see demo code "
 		   "in Pictureplayer plugin... this function is removed in the near future!");

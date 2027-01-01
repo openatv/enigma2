@@ -456,7 +456,7 @@ eDVBRecordFileThread::eDVBRecordFileThread(int packetsize, int bufferCount, int 
 	 * completely, the default declaration).
 	 */
 	eFilePushThreadRecorder(
-		/*buffer*/ (unsigned char*) ::mmap(NULL, (buffersize > 0) ? (buffersize * bufferCount) : (bufferCount * packetsize * 1024), PROT_READ | PROT_WRITE, MAP_PRIVATE | MAP_ANONYMOUS, /*ignored*/-1, 0),
+		/*buffer*/ (unsigned char*) ::mmap(nullptr, (buffersize > 0) ? (buffersize * bufferCount) : (bufferCount * packetsize * 1024), PROT_READ | PROT_WRITE, MAP_PRIVATE | MAP_ANONYMOUS, /*ignored*/-1, 0),
 		/*buffersize*/ (buffersize > 0) ? buffersize : (packetsize * 1024), packetsize),
 	 m_ts_parser(packetsize),
 	 m_current_offset(0),
@@ -596,13 +596,13 @@ int eDVBRecordFileThread::AsyncIO::poll(int* short_write_count, bool allowCancel
 		return 1;
 	}
 
-	aio.aio_buf = NULL;
+	aio.aio_buf = nullptr;
 	return 0;
 }
 
 int eDVBRecordFileThread::AsyncIO::start(int fd, off_t offset, size_t nbytes, void* buffer)
 {
-	if (aio.aio_buf != NULL)
+	if (aio.aio_buf != nullptr)
 	{
 		errno = EBUSY;
 		return -1;
@@ -614,7 +614,7 @@ int eDVBRecordFileThread::AsyncIO::start(int fd, off_t offset, size_t nbytes, vo
 	aio.aio_buf = buffer;
 	int result = aio_write(&aio);
 	if (result < 0)
-		aio.aio_buf = NULL;
+		aio.aio_buf = nullptr;
 	return result;
 }
 

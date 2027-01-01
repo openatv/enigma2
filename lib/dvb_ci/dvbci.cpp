@@ -225,7 +225,7 @@ void eDVBCIInterfaces::thread()
 }
 
 // runs in the thread
-void eDVBCIInterfaces::gotMessageThread(const int &message)
+void eDVBCIInterfaces::gotMessageThread(const int & /*message*/)
 {
 	quit(0); // quit thread
 }
@@ -1557,7 +1557,7 @@ eDVBCISlot::eDVBCISlot(eMainloop *context, int nr) : startup_timeout(eTimer::cre
 	application_manager = 0;
 	mmi_session = 0;
 	ca_manager = 0;
-	cc_manager = 0;
+	cc_manager = nullptr;
 	use_count = 0;
 	current_tuner = -1;
 	linked_next = 0;
@@ -1684,7 +1684,7 @@ void eDVBCISlot::determineCIVersion()
 
 	const char *str1 = "$compatible[";
 	int len1 = strlen(str1);
-	char *compatId = 0;
+	char *compatId = nullptr;
 
 	for (unsigned int i = 0; i <= (sizeof(lv1Info) - len1); i++)
 	{
@@ -1715,7 +1715,7 @@ void eDVBCISlot::determineCIVersion()
 	char *label, *id, flag = '+';
 	int version = versionCI;
 
-	while ((label = strsep(&compatId, " ")) != 0)
+	while ((label = strsep(&compatId, " ")) != nullptr)
 	{
 		if (*label == '\0')
 			continue;
@@ -1729,7 +1729,7 @@ void eDVBCISlot::determineCIVersion()
 				if (*id == '-' || *id == '+' || *id == '*')
 					flag = *id++;
 
-				version = strtol(id, 0, 0);
+				version = strtol(id, nullptr, 0);
 				eDebug("[CI%d] CI+ %c%d CAM detected", slotid, flag, version);
 				break;
 			}

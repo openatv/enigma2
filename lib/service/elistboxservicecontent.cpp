@@ -84,7 +84,7 @@ void eListboxPythonServiceContent::setRoot(const eServiceReference &root, bool j
 
 	if (justSet)
 	{
-		m_lst = 0;
+		m_lst = nullptr;
 		return;
 	}
 	ASSERT(m_service_center);
@@ -150,7 +150,7 @@ void eListboxPythonServiceContent::getNext(eServiceReference &ref)
 		{
 			cursor = m_service_list.begin();
 		}
-		ref = *(cursor);
+		ref = *cursor;
 	}
 	else
 		ref = eServiceReference();
@@ -549,7 +549,7 @@ RESULT SwigFromPython(ePtr<gPixmap> &res, PyObject *obj);
 DEFINE_REF(eListboxPythonServiceContent);
 
 eListboxPythonServiceContent::eListboxPythonServiceContent()
-	: m_size(0), m_current_marked(false), m_hide_number_marker(false), m_hide_marker(false), m_record_indicator_mode(0)
+	: m_size(0), m_current_marked(false), m_hide_number_marker(false), m_hide_marker(false), m_record_indicator_mode(false)
 {
 	m_numbering_mode = eSimpleConfig::getInt("config.usage.numberMode", 0);
 	cursorHome();
