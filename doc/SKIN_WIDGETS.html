@@ -1,0 +1,717 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Enigma2 skin widgets</title>
+<meta name="claude:search" content="A visual reference for Enigma2 skin authors. Each widget (eLabel, eRectangle, ePixmap, eSlider, panel, eStack, Listbox, ScrollLabel, colour buttons) is shown with its skin XML next to a preview of how it looks on the TV screen. Previews are drawn in the browser from the XML. Similar to a component gallery or style guide for set-top box skins.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;700&family=JetBrains+Mono:wght@400;600&family=Roboto:wght@400;700&family=Roboto+Mono&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#1a1a19);--ink:light-dark(#141414,#ececea);--mut:light-dark(#55554f,#a8a8a2);--plane:light-dark(#d8d8d4,#262624);--line:light-dark(#c9c9c4,#3a3a37);--code:light-dark(#f3f3f0,#111110);--acc:#ffe600;--tag:light-dark(#0b5d8c,#7cc4f0);--atn:light-dark(#8a3b00,#f0b37c);--val:light-dark(#1d6b2f,#9ad6a4);--com:light-dark(#8a8a84,#77776f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+h1{font-weight:500;font-size:clamp(34px,5vw,52px);line-height:1.05;margin:0 0 14px}
+h2{font-weight:500;font-size:clamp(28px,3.4vw,38px);line-height:1.1;margin:0 0 10px}
+h3{font-weight:700;font-size:19px;margin:0 0 6px}
+p{margin:0 0 12px;max-width:70ch}
+a{color:inherit}
+code{font:14px "JetBrains Mono",ui-monospace,monospace;overflow-wrap:anywhere}
+.top{padding-bottom:20px}
+.top p{color:var(--mut);font-size:17px}
+.hero{display:grid;gap:28px;grid-template-columns:minmax(0,1fr);padding-top:8px}
+@media(min-width:1000px){.hero{grid-template-columns:minmax(0,2.2fr) minmax(0,1fr);align-items:end}}
+.tv{position:relative;background:#000;border:10px solid #111;border-radius:14px;box-shadow:0 1px 0 #333 inset,0 18px 40px -20px rgba(0,0,0,.6);overflow:hidden}
+.tv.big{border-width:14px;border-radius:18px}
+.tv .scr{position:absolute;left:0;top:0;transform-origin:0 0;overflow:hidden}
+.legend p{color:var(--mut)}
+.legend ul{margin:0;padding-left:18px;color:var(--mut)}
+.nav{position:sticky;top:0;z-index:5;display:flex;gap:4px;padding:10px max(5vw,16px);background:var(--plane);border-block:1px solid var(--line);white-space:nowrap}
+.nav a{flex:none;text-decoration:none;padding:8px 12px;border-radius:6px;font-weight:500;font-size:15px}
+.nav a:hover,.nav a:focus-visible{background:var(--bg);outline:none}
+.nav a.on{background:var(--acc);color:#141414}
+@media(max-width:899px){.nav{position:static}}
+section.sec{border-top:1px solid var(--line)}
+section.sec:nth-of-type(even){background:light-dark(#f7f7f5,#1f1f1e)}
+.intro{color:var(--mut);margin-bottom:22px}
+.intro code{color:var(--ink)}
+.card{display:grid;gap:18px;grid-template-columns:minmax(0,1fr);padding:22px 0;border-top:1px solid var(--line)}
+.card:first-of-type{border-top:0}
+@media(min-width:900px){.card{grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:32px}}
+.card .note{color:var(--mut);margin-bottom:14px}
+.code{position:relative;background:var(--code);border:1px solid var(--line);border-radius:8px}
+.code pre{margin:0;padding:14px 16px;overflow-x:auto;font:13.5px/1.6 "JetBrains Mono",ui-monospace,monospace;tab-size:4}
+.code button{position:absolute;top:6px;right:6px;font:600 13px "Hanken Grotesk",sans-serif;padding:0 12px;height:32px;border-radius:6px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.code button:focus-visible{outline:2px solid var(--tag);outline-offset:2px}
+.t{color:var(--tag)}.n{color:var(--atn)}.v{color:var(--val)}.c{color:var(--com);font-style:italic}
+table{border-collapse:collapse;width:100%;margin-top:14px;font-size:15px}
+th,td{text-align:left;vertical-align:top;padding:7px 10px 7px 0;border-bottom:1px solid var(--line)}
+th{font-weight:700;font-size:14px;color:var(--mut)}
+td:first-child{width:42%}
+td:first-child code{color:var(--atn)}
+.pv{display:flex;flex-direction:column;gap:8px}
+.pv small{color:var(--mut);font-size:13px}
+.err{color:#ff6b6b;font:14px "JetBrains Mono",monospace;padding:12px}
+footer{border-top:1px solid var(--line);color:var(--mut);font-size:15px}
+.el{position:absolute;box-sizing:border-box}
+.mq{display:inline-block;white-space:nowrap;animation:mq linear infinite}
+.mq.bo{animation-name:bo;animation-direction:alternate}
+@keyframes mq{from{transform:translateX(var(--w))}to{transform:translateX(calc(-1 * var(--d)))}}
+@keyframes bo{from{transform:translateX(0)}to{transform:translateX(calc(var(--w) - var(--d)))}}
+@media(prefers-reduced-motion:reduce){.mq{animation:none}}
+pre,.scroll{overflow-x:auto}.scroll a{flex:none}
+@media(max-width:600px){table{font-size:13px}}
+</style>
+</head>
+<body>
+<header class="band top"><div class="wrap">
+<h1>Enigma2 skin widgets</h1>
+<p>Every widget a skin can use, with the XML you put in the skin and a preview of how it looks on the TV. Copy an example, change the numbers, done.</p>
+</div></header>
+
+<nav class="nav scroll" id="nav" aria-label="Sections"></nav>
+
+<div class="band"><div class="wrap hero">
+<div class="pv">
+<div class="tv big" id="hero"></div>
+<small>Previews are drawn by your browser from the XML shown. Fonts and anti-aliasing differ a little from a real box. Channel names and pictures are sample content.</small>
+</div>
+<div class="legend">
+<h2>How to read the examples</h2>
+<p>An infobar built from the widgets on this page: a picture, a gradient, labels, a progress bar and a ring.</p>
+<ul>
+<li>All coordinates are skin pixels for the screen's <code>resolution</code>, here 1280×720 for the infobar and smaller canvases below.</li>
+<li>Colours are <code>#AARRGGBB</code>, where <code>AA</code> is transparency: <code>00</code> is opaque, <code>FF</code> invisible.</li>
+<li>A <code>&lt;widget name="…"&gt;</code> gets its content from Python. The Python line is given with each example.</li>
+</ul>
+</div>
+</div></div>
+
+<main id="main"></main>
+
+<footer class="band"><div class="wrap">
+<p>Sources: doc/SKIN_SAMPLES.md and doc/SKINATTRIBUTES.md in the enigma2 repository. When an attribute is missing here, the attribute reference lists all of them.</p>
+</div></footer>
+
+<script>
+{
+const HERO = {
+w: 1280, h: 720,
+data: { progress: { value: 42 }, signal: { value: 78 } },
+xml: `<ePixmap position="0,0" size="e,e" pixmap="backdrop.jpg" scale="scale" />
+<widget name="signal" position="e-150,40" size="110,110" orientation="orCircular" foregroundColor="#00FFE600" borderColor="#60FFFFFF" ringWidth="12" transparent="1" />
+<eLabel position="e-150,40" size="110,110" text="78%" font="Bold;28" horizontalAlignment="center" verticalAlignment="center" transparent="1" />
+<eRectangle position="0,e-230" size="e,230" backgroundGradient="#FF000000,#30000000,vertical" />
+<ePixmap position="50,e-185" size="170,102" pixmap="logo.png" alphatest="blend" scale="keepAspect" />
+<eLabel position="250,e-190" size="700,52" text="101  Channel One HD" font="Bold;40" foregroundColor="#00FFFFFF" transparent="1" />
+<eLabel position="e-220,e-190" size="170,52" text="20:15" font="Regular;40" horizontalAlignment="right" transparent="1" />
+<eLabel position="250,e-128" size="90,36" text="20:00" font="Regular;28" foregroundColor="#00FFE600" transparent="1" />
+<eLabel position="350,e-128" size="700,36" text="Evening News" font="Regular;28" transparent="1" />
+<widget name="progress" position="250,e-82" size="e-300,8" backgroundColor="#80FFFFFF" foregroundColor="#00FFE600" cornerRadius="4" />
+<eLabel position="250,e-62" size="90,36" text="20:30" font="Regular;26" foregroundColor="#00AAAAAA" transparent="1" />
+<eLabel position="350,e-62" size="700,36" text="Nature: The Alps" font="Regular;26" foregroundColor="#00AAAAAA" transparent="1" />`
+};
+
+const S = [
+{ id: "basics", title: "Screen basics", intro: "Where things go and what colours mean. Everything else builds on this.", ex: [
+{ t: "Position and size", note: "Numbers are pixels from the top left. <code>e</code> is the full width or height of the parent, <code>e-20</code> is 20 less, <code>center</code> centres the widget.",
+w: 640, h: 260, xml: `<eLabel position="20,20" size="200,60" text="20,20" backgroundColor="#00335577" font="Regular;22" horizontalAlignment="center" verticalAlignment="center" />
+<eLabel position="e-220,20" size="200,60" text="e-220,20" backgroundColor="#00335577" font="Regular;22" horizontalAlignment="center" verticalAlignment="center" />
+<eLabel position="center,center" size="240,60" text="center,center" backgroundColor="#00775533" font="Regular;22" horizontalAlignment="center" verticalAlignment="center" />
+<eLabel position="20,e-60" size="e-40,40" text="position 20,e-60  size e-40,40" backgroundColor="#00337755" font="Regular;20" horizontalAlignment="center" verticalAlignment="center" />`,
+a: [["position", "x,y – number, e-N, center"], ["size", "width,height – number, e, e-N"], ["zPosition", "Higher values are drawn on top"]] },
+{ t: "Colours and transparency", note: "The first two hex digits are transparency, the opposite of CSS: <code>00</code> is solid, <code>80</code> half see-through, <code>FF</code> invisible. Named colours from the skin's colour list work too.",
+w: 640, h: 220, xml: `<ePixmap position="0,0" size="e,e" pixmap="backdrop.jpg" scale="scale" />
+<eLabel position="20,40" size="135,140" text="#00104080" backgroundColor="#00104080" font="Regular;19" horizontalAlignment="center" verticalAlignment="center" />
+<eLabel position="175,40" size="135,140" text="#40104080" backgroundColor="#40104080" font="Regular;19" horizontalAlignment="center" verticalAlignment="center" />
+<eLabel position="330,40" size="135,140" text="#80104080" backgroundColor="#80104080" font="Regular;19" horizontalAlignment="center" verticalAlignment="center" />
+<eLabel position="485,40" size="135,140" text="#C0104080" backgroundColor="#C0104080" font="Regular;19" horizontalAlignment="center" verticalAlignment="center" />`,
+a: [["backgroundColor", "#AARRGGBB or a named colour"], ["foregroundColor", "Text or content colour, same format"], ["transparent", "1 = no background at all"]] }
+]},
+
+{ id: "elabel", title: "eLabel", intro: "Static text written straight into the skin. As <code>&lt;widget name=\"…\"&gt;</code> the text comes from Python: <code>self[\"title\"] = Label(\"Text\")</code>.", ex: [
+{ t: "Fonts", note: "<code>font</code> is face and size. Faces are defined in the skin, usually Regular, Bold and Console.",
+w: 640, h: 190, xml: `<eLabel position="20,20" size="600,40" text="Regular;28 – the default text font" font="Regular;28" foregroundColor="#00FFFFFF" transparent="1" />
+<eLabel position="20,75" size="600,40" text="Bold;28 – titles and channel names" font="Bold;28" foregroundColor="#00FFE600" transparent="1" />
+<eLabel position="20,130" size="600,40" text="Console;24 – 0123456789" font="Console;24" foregroundColor="#0088CCFF" transparent="1" />`,
+a: [["font", "Face;size, e.g. Regular;24"], ["text", "Text to show, translated with _() when available"]] },
+{ t: "Alignment", note: "Horizontal and vertical alignment inside the label box.",
+w: 640, h: 290, xml: `<eLabel position="20,20" size="190,80" text="left / top" backgroundColor="#00223344" font="Regular;20" horizontalAlignment="left" verticalAlignment="top" />
+<eLabel position="225,20" size="190,80" text="center / top" backgroundColor="#00223344" font="Regular;20" horizontalAlignment="center" verticalAlignment="top" />
+<eLabel position="430,20" size="190,80" text="right / top" backgroundColor="#00223344" font="Regular;20" horizontalAlignment="right" verticalAlignment="top" />
+<eLabel position="20,105" size="190,80" text="left / center" backgroundColor="#00223344" font="Regular;20" horizontalAlignment="left" verticalAlignment="center" />
+<eLabel position="225,105" size="190,80" text="center / center" backgroundColor="#00335577" font="Regular;20" horizontalAlignment="center" verticalAlignment="center" />
+<eLabel position="430,105" size="190,80" text="right / center" backgroundColor="#00223344" font="Regular;20" horizontalAlignment="right" verticalAlignment="center" />
+<eLabel position="20,190" size="190,80" text="left / bottom" backgroundColor="#00223344" font="Regular;20" horizontalAlignment="left" verticalAlignment="bottom" />
+<eLabel position="225,190" size="190,80" text="center / bottom" backgroundColor="#00223344" font="Regular;20" horizontalAlignment="center" verticalAlignment="bottom" />
+<eLabel position="430,190" size="190,80" text="right / bottom" backgroundColor="#00223344" font="Regular;20" horizontalAlignment="right" verticalAlignment="bottom" />`,
+a: [["horizontalAlignment", "left, center, right, block (justified)"], ["verticalAlignment", "top, center, bottom"]] },
+{ t: "Background, corners and borders", note: "<code>borderColor</code> draws around the box, <code>widgetBorderColor</code> inside it. <code>cornerRadius</code> can round single corners.",
+w: 640, h: 190, xml: `<eLabel position="20,20" size="290,60" text="Bordered box" font="Regular;22" backgroundColor="#00222222" borderColor="#00888888" borderWidth="2" cornerRadius="6" horizontalAlignment="center" verticalAlignment="center" />
+<eLabel position="330,20" size="290,60" text="12;topLeft,topRight" font="Regular;20" backgroundColor="#00333333" borderColor="#00AAAAAA" borderWidth="1" cornerRadius="12;topLeft,topRight" horizontalAlignment="center" verticalAlignment="center" />
+<eLabel position="20,110" size="290,60" text="Inner border" font="Regular;22" backgroundColor="#00111111" widgetBorderColor="#004488FF" widgetBorderWidth="2" cornerRadius="8" horizontalAlignment="center" verticalAlignment="center" />
+<eLabel position="330,110" size="290,60" text="Gradient background" font="Regular;22" backgroundGradient="#00224466,#00336699,horizontal" cornerRadius="30" horizontalAlignment="center" verticalAlignment="center" />`,
+a: [["borderColor / borderWidth", "Border around the widget"], ["widgetBorderColor / widgetBorderWidth", "Border drawn inside the widget"], ["cornerRadius", "N or N;topLeft,topRight,… also top, bottom, left, right"], ["backgroundGradient", "start[,center],end,horizontal|vertical"]] },
+{ t: "Shadow and outline", note: "Both help text stay readable on top of pictures.",
+w: 640, h: 200, xml: `<ePixmap position="0,0" size="e,e" pixmap="backdrop.jpg" scale="scale" />
+<eLabel position="20,20" size="600,50" text="Plain text" font="Bold;34" foregroundColor="#00FFFFFF" transparent="1" />
+<eLabel position="20,75" size="600,50" text="With shadowColor and shadowOffset" font="Bold;34" foregroundColor="#00FFFFFF" shadowColor="#00000000" shadowOffset="3,3" transparent="1" />
+<eLabel position="20,130" size="600,50" text="With textBorderColor" font="Bold;34" foregroundColor="#00FFFFFF" textBorderColor="#00000000" textBorderWidth="2" transparent="1" />`,
+a: [["shadowColor / shadowOffset", "Shadow colour and x,y offset"], ["textBorderColor / textBorderWidth", "Outline around each character"]] },
+{ t: "Wrap, no wrap and ellipsis", note: "Labels wrap long text by default. <code>padding</code> keeps text away from the edges.",
+w: 640, h: 190, xml: `<eLabel position="20,20" size="190,150" text="This text is longer and will be wrapped automatically." wrap="wrap" padding="8" font="Regular;22" backgroundColor="#00223344" />
+<eLabel position="225,20" size="190,150" text="This text is longer and will be cut off." wrap="noWrap" padding="8" font="Regular;22" backgroundColor="#00223344" />
+<eLabel position="430,20" size="190,150" text="This text is longer and ends with dots." wrap="ellipsis" padding="8" font="Regular;22" backgroundColor="#00223344" />`,
+a: [["wrap", "wrap, noWrap, ellipsis"], ["padding", "N or left,top,right,bottom"]] },
+{ t: "Scrolling text", note: "For text that does not fit. <code>mode=bounce</code> scrolls back and forth instead of looping.",
+w: 640, h: 130, xml: `<eLabel position="20,20" size="600,40" text="This is a very long scrolling ticker text that moves from right to left." font="Regular;26" backgroundColor="#00222222" scrollText="direction=left,stepDelay=80,startDelay=1000,endDelay=2000,stepSize=2,mode=cached" />
+<eLabel position="20,75" size="320,40" text="Channel name that is too long" font="Regular;26" backgroundColor="#00222222" scrollText="direction=left,stepDelay=60,startDelay=500,endDelay=1500,stepSize=2,mode=bounce" />`,
+a: [["scrollText", "direction, stepDelay, startDelay, endDelay, stepSize, mode"], ["mode", "cached, bounce, bounceCached, roll"]] },
+{ t: "Font scale", note: "Top: no <code>fontScale</code>, the text is cut off. Below: <code>fontScale</code> shrinks the font, or condenses it with <code>width</code>, only as far as needed and never below the floor.",
+w: 640, h: 150, xml: `<eLabel position="20,20" size="300,50" text="Channel One HD Extra" font="Regular;32" wrap="noWrap" backgroundColor="#00222222" />
+<eLabel position="20,80" size="300,50" text="Channel One HD Extra" font="Regular;32" fontScale="size;18" backgroundColor="#00222222" />
+<eLabel position="340,80" size="280,50" text="Channel One HD Extra" font="Regular;32" fontScale="width;16" backgroundColor="#00222222" />`,
+a: [["fontScale", "size;N shrinks the size, width;N condenses the characters"], ["N", "Positive = absolute floor, negative = at most N below font, omitted = -4"]] }
+]},
+
+{ id: "erectangle", title: "eRectangle", intro: "A plain shape without text or picture: backgrounds, dividers, frames and badges.", ex: [
+{ t: "Corners", note: "Round all corners, some of them, or make a circle with a radius of half the size.",
+w: 640, h: 260, xml: `<eRectangle position="20,20" size="100,100" backgroundColor="blue" cornerRadius="10;topLeft" />
+<eRectangle position="140,20" size="100,100" backgroundColor="blue" cornerRadius="10;topRight" />
+<eRectangle position="260,20" size="100,100" backgroundColor="blue" cornerRadius="20;bottom" />
+<eRectangle position="380,20" size="100,100" backgroundColor="blue" cornerRadius="20;left" />
+<eRectangle position="500,20" size="100,100" backgroundColor="blue" cornerRadius="50" />
+<eRectangle position="20,140" size="100,100" backgroundColor="blue" borderColor="red" borderWidth="4" />
+<eRectangle position="140,140" size="100,100" backgroundColor="blue" borderColor="red" borderWidth="4" cornerRadius="10" />
+<eRectangle position="260,140" size="100,100" backgroundGradient="blue,red,horizontal" cornerRadius="10" />
+<eRectangle position="380,140" size="100,100" backgroundGradient="blue,yellow,red,vertical" cornerRadius="10" />
+<eRectangle position="500,140" size="100,100" backgroundGradient="blue,red,horizontal" borderColor="red" borderWidth="4" cornerRadius="50" />`,
+a: [["cornerRadius", "N or N;corners"], ["backgroundGradient", "Two or three colours and a direction"], ["borderColor / borderWidth", "Frame around the shape"]] },
+{ t: "Overlay and badge", note: "A half-transparent rectangle over a picture, and a badge kept on top with <code>zPosition</code>.",
+w: 640, h: 230, xml: `<ePixmap position="0,0" size="e,e" pixmap="backdrop.jpg" scale="scale" />
+<eRectangle position="0,e-70" size="e,70" backgroundColor="#60000000" />
+<eLabel position="20,e-60" size="500,50" text="Evening News" font="Bold;30" verticalAlignment="center" transparent="1" />
+<eRectangle position="e-110,20" size="90,36" backgroundColor="#00E63946" cornerRadius="18" zPosition="2" />
+<eLabel position="e-110,20" size="90,36" text="NEW" font="Bold;20" horizontalAlignment="center" verticalAlignment="center" transparent="1" zPosition="3" />`,
+a: [["backgroundColor", "#60000000 lets the picture show through"], ["zPosition", "Keeps the badge above the picture"]] }
+]},
+
+{ id: "epixmap", title: "ePixmap", intro: "Pictures from the skin folder. As <code>&lt;widget name=\"cover\"&gt;</code> the picture is set from Python: <code>self[\"cover\"] = Pixmap()</code>.", ex: [
+{ t: "Scaling", note: "Without <code>scale</code> the picture keeps its own size and is cut off. <code>scale</code> stretches it, <code>keepAspect</code> fits it in.",
+w: 640, h: 240, xml: `<eRectangle position="20,20" size="190,170" backgroundColor="#00333333" />
+<ePixmap position="20,20" size="190,170" pixmap="photo.jpg" />
+<eRectangle position="225,20" size="190,170" backgroundColor="#00333333" />
+<ePixmap position="225,20" size="190,170" pixmap="photo.jpg" scale="scale" />
+<eRectangle position="430,20" size="190,170" backgroundColor="#00333333" />
+<ePixmap position="430,20" size="190,170" pixmap="photo.jpg" scale="keepAspect" />
+<eLabel position="20,200" size="190,30" text="no scale" font="Regular;20" horizontalAlignment="center" transparent="1" />
+<eLabel position="225,200" size="190,30" text="scale" font="Regular;20" horizontalAlignment="center" transparent="1" />
+<eLabel position="430,200" size="190,30" text="keepAspect" font="Regular;20" horizontalAlignment="center" transparent="1" />`,
+a: [["scale", "none/off, scale/stretch, keepAspect/on, width, height, fill"], ["pixmap", "Path relative to the skin folder"]] },
+{ t: "Corners, border and alpha", note: "Covers with rounded corners and a frame. <code>alphatest=\"blend\"</code> keeps the transparent parts of a PNG, like this logo.",
+w: 640, h: 300, xml: `<eRectangle position="0,0" size="e,e" backgroundGradient="#00203040,#00402030,horizontal" />
+<ePixmap position="20,10" size="185,278" pixmap="poster.jpg" scale="keepAspect" cornerRadius="12" />
+<ePixmap position="225,10" size="185,278" pixmap="poster.jpg" scale="keepAspect" cornerRadius="12" borderColor="#00FFE600" borderWidth="4" />
+<ePixmap position="430,90" size="190,114" pixmap="logo.png" alphatest="blend" scale="keepAspect" />`,
+a: [["alphatest", "off, on, blend – how transparency in the PNG is used"], ["cornerRadius", "Rounds the picture"], ["borderColor / borderWidth", "Frame around the picture"]] }
+]},
+
+{ id: "eslider", title: "eSlider", intro: "Progress and level bars. Python: <code>self[\"progress\"] = Slider(0, 100)</code>, then <code>self[\"progress\"].setValue(60)</code> once the screen is shown.", ex: [
+{ t: "Bars", note: "Horizontal or vertical, from either end. The foreground can be a gradient.",
+w: 640, h: 200, data: { p1: { value: 35 }, p2: { value: 60 }, p3: { value: 80 }, p4: { value: 70 }, p5: { value: 40 } },
+xml: `<widget name="p1" position="20,30" size="480,14" backgroundColor="#00222222" foregroundColor="#00CCCCCC" borderColor="#00888888" borderWidth="1" />
+<widget name="p2" position="20,80" size="480,14" backgroundColor="#00222222" foregroundColor="#00224466,#004488FF,horizontal" cornerRadius="7" />
+<widget name="p3" position="20,130" size="480,14" backgroundColor="#00222222" foregroundColor="#00E63946" orientation="orRightToLeft" />
+<widget name="p4" position="540,25" size="20,150" backgroundColor="#00222222" foregroundColor="#0044CC66" orientation="orBottomToTop" />
+<widget name="p5" position="590,25" size="20,150" backgroundColor="#00222222" foregroundColor="#00FFE600" orientation="orTopToBottom" />`,
+a: [["orientation", "orHorizontal, orRightToLeft, orVertical/orTopToBottom, orBottomToTop"], ["foregroundColor", "Colour or gradient of the filled part"], ["borderColor / borderWidth", "Frame of the bar"]] },
+{ t: "Rings", note: "<code>orientation=\"orCircular\"</code> draws a ring instead of a bar. <code>borderColor</code> is the track behind it. A very thick ring becomes a pie with flat ends.",
+w: 640, h: 170, data: { r1: { value: 25 }, r2: { value: 60 }, r3: { value: 100 }, r4: { value: 40 }, r5: { value: 85 } },
+xml: `<widget name="r1" position="20,30" size="110,110" foregroundColor="#004488FF" orientation="orCircular" transparent="1" />
+<widget name="r2" position="145,30" size="110,110" foregroundColor="#00FFE600" borderColor="#00404040" orientation="orCircular" ringWidth="12" transparent="1" />
+<eLabel position="145,30" size="110,110" text="60%" font="Regular;24" horizontalAlignment="center" verticalAlignment="center" transparent="1" zPosition="1" />
+<widget name="r3" position="270,30" size="110,110" foregroundColor="#0044CC66" orientation="orCircular" ringWidth="6" transparent="1" />
+<widget name="r4" position="395,30" size="110,110" foregroundColor="#00E63946" borderColor="#00404040" orientation="orCounterClockwise" ringWidth="14" transparent="1" />
+<widget name="r5" position="520,30" size="110,110" foregroundColor="#00FFE600" orientation="orCircular" ringWidth="55" transparent="1" />`,
+a: [["orientation", "orCircular/orClockwise, orCounterClockwise"], ["ringWidth", "Stroke width, default a tenth of the diameter"], ["foregroundColor", "Arc colour"], ["borderColor", "Track colour, no track when missing"]] }
+]},
+
+{ id: "buttons", title: "Colour buttons", intro: "The red, green, yellow and blue keys. Python sets the text: <code>self[\"key_red\"] = StaticText(_(\"Close\"))</code>. With <code>ConditionalShowHide</code> a button disappears when its text is empty.", ex: [
+{ t: "Key labels", note: "The colours <code>key_red</code>, <code>key_green</code> and so on come from the skin's colour list.",
+w: 640, h: 80, data: { key_red: { text: "Close" }, key_green: { text: "Save" }, key_yellow: { text: "Edit" }, key_blue: { text: "Info" } },
+xml: `<widget source="key_red" render="Label" position="10,20" size="145,40" backgroundColor="key_red" foregroundColor="key_text" font="Regular;20" horizontalAlignment="center" verticalAlignment="center" conditional="key_red">
+\t<convert type="ConditionalShowHide" />
+</widget>
+<widget source="key_green" render="Label" position="165,20" size="145,40" backgroundColor="key_green" foregroundColor="key_text" font="Regular;20" horizontalAlignment="center" verticalAlignment="center" conditional="key_green">
+\t<convert type="ConditionalShowHide" />
+</widget>
+<widget source="key_yellow" render="Label" position="320,20" size="145,40" backgroundColor="key_yellow" foregroundColor="key_text" font="Regular;20" horizontalAlignment="center" verticalAlignment="center" conditional="key_yellow">
+\t<convert type="ConditionalShowHide" />
+</widget>
+<widget source="key_blue" render="Label" position="475,20" size="145,40" backgroundColor="key_blue" foregroundColor="key_text" font="Regular;20" horizontalAlignment="center" verticalAlignment="center" conditional="key_blue">
+\t<convert type="ConditionalShowHide" />
+</widget>`,
+a: [["source", "Name of the StaticText in Python"], ["conditional", "Hides the widget when the source is empty"]] }
+]},
+
+{ id: "panel", title: "panel", intro: "A layout container without a look of its own. Children use <code>left</code>, <code>right</code>, <code>center</code> or <code>top</code>, <code>bottom</code> as position and are placed one after another.", ex: [
+{ t: "Horizontal layout", note: "<code>left</code> children line up from the left, <code>right</code> ones from the right. A second number moves a child down.",
+w: 640, h: 120, xml: `<panel position="10,10" size="620,100" layout="horizontal" spacing="10">
+\t<eLabel position="left" size="110,40" text="Left" backgroundColor="#0044CC66" foregroundColor="#00000000" horizontalAlignment="center" verticalAlignment="center" />
+\t<eLabel position="left,50" size="140,40" text="Inner left" backgroundColor="#00E63946" horizontalAlignment="center" verticalAlignment="center" />
+\t<eLabel position="right" size="110,40" text="Right" backgroundColor="#0044CC66" foregroundColor="#00000000" horizontalAlignment="center" verticalAlignment="center" />
+\t<eLabel position="right,50" size="140,40" text="Inner right" backgroundColor="#00E63946" horizontalAlignment="center" verticalAlignment="center" />
+\t<eLabel position="center,25" size="160,40" text="Center" backgroundColor="#00FFE600" foregroundColor="#00000000" horizontalAlignment="center" verticalAlignment="center" />
+</panel>`,
+a: [["layout", "horizontal or vertical"], ["spacing", "Gap between children"], ["position (child)", "left, right, center, optionally ,y"]] },
+{ t: "Vertical layout", note: "The same with <code>top</code> and <code>bottom</code>. The first number moves a child right.",
+w: 640, h: 230, xml: `<panel position="10,10" size="620,210" layout="vertical" spacing="8">
+\t<eLabel position="top" size="220,40" text="Top" backgroundColor="#0044CC66" foregroundColor="#00000000" padding="10" verticalAlignment="center" />
+\t<eLabel position="40,top" size="220,40" text="Inner top" backgroundColor="#00E63946" padding="10" verticalAlignment="center" />
+\t<eLabel position="bottom" size="220,40" text="Bottom" backgroundColor="#0044CC66" foregroundColor="#00000000" padding="10" verticalAlignment="center" />
+\t<eLabel position="40,bottom" size="220,40" text="Inner bottom" backgroundColor="#00E63946" padding="10" verticalAlignment="center" />
+\t<eLabel position="320,center" size="220,40" text="Center" backgroundColor="#00FFE600" foregroundColor="#00000000" padding="10" verticalAlignment="center" />
+</panel>`,
+a: [["position (child)", "top, bottom, center, optionally x,"]] }
+]},
+
+{ id: "estack", title: "eStack", intro: "Like a horizontal or vertical panel, but named widgets inside it close the gap when Python hides them.", ex: [
+{ t: "Buttons that move up", note: "Here <code>btn_yellow</code> is hidden from Python with <code>self[\"btn_yellow\"].hide()</code>, so the blue button moves next to green.",
+w: 640, h: 80, data: { btn_red: { text: "Close" }, btn_green: { text: "Save" }, btn_yellow: { text: "Edit", hidden: true }, btn_blue: { text: "Info" } },
+xml: `<eStack position="10,20" size="620,40" layout="horizontal" spacing="10">
+\t<widget name="btn_red" position="left" size="145,40" backgroundColor="key_red" font="Regular;20" horizontalAlignment="center" verticalAlignment="center" />
+\t<widget name="btn_green" position="left" size="145,40" backgroundColor="key_green" font="Regular;20" horizontalAlignment="center" verticalAlignment="center" />
+\t<widget name="btn_yellow" position="left" size="145,40" backgroundColor="key_yellow" font="Regular;20" horizontalAlignment="center" verticalAlignment="center" />
+\t<widget name="btn_blue" position="left" size="145,40" backgroundColor="key_blue" font="Regular;20" horizontalAlignment="center" verticalAlignment="center" />
+</eStack>`,
+a: [["layout", "horizontal or vertical"], ["spacing", "Gap between visible children"]] }
+]},
+
+{ id: "listbox", title: "Listbox", intro: "Lists are always named widgets. Simple lists use <code>name=\"list\"</code> with <code>MenuList</code>, source based lists use <code>render=\"Listbox\"</code> with a <code>List</code> source and can lay out each row with a template.", ex: [
+{ t: "Simple list", pretty: true, note: "Font, row height and colours for normal and selected rows. The scrollbar appears because there are more rows than fit.",
+w: 640, h: 230, data: { list: { sel: 1, items: ["Channel One HD", "Channel Two HD", "News 24", "Sport Live", "Kids Channel", "Music Hits", "Documentary", "Weather"] } },
+xml: `<widget name="list" position="20,10" size="600,210" font="Regular;24" itemHeight="42" backgroundColor="#00111111" backgroundColorSelected="#00223366" foregroundColor="#00DDDDDD" foregroundColorSelected="#00FFFFFF" scrollbarMode="showOnDemand" scrollbarWidth="6" enableWrapAround="1" />`,
+a: [["itemHeight", "Row height"], ["backgroundColorSelected / foregroundColorSelected", "Colours of the selected row"], ["scrollbarMode", "showNever, showAlways, showOnDemand"], ["enableWrapAround", "Jump from the last row to the first"]] },
+{ t: "Styled scrollbar", pretty: true, note: "Width, gap, colours, border and rounded ends of the scrollbar.",
+w: 640, h: 230, data: { list: { sel: 0, items: ["Recordings", "Timer list", "Media player", "Plugins", "Settings", "Information", "Standby"] } },
+xml: `<widget name="list" position="20,10" size="600,210" font="Regular;24" itemHeight="42" backgroundColor="#00111111" backgroundColorSelected="#00223366" foregroundColor="#00DDDDDD" foregroundColorSelected="#00FFFFFF" scrollbarMode="showAlways" scrollbarWidth="10" scrollbarOffset="6" scrollbarBorderWidth="1" scrollbarBorderColor="#00444444" scrollbarForegroundColor="#004488FF" scrollbarBackgroundColor="#00222222" scrollbarRadius="5" />`,
+a: [["scrollbarWidth / scrollbarOffset", "Width and gap to the list"], ["scrollbarForegroundColor / scrollbarBackgroundColor", "Thumb and track"], ["scrollbarBorderColor / scrollbarBorderWidth", "Frame"], ["scrollbarRadius", "Rounded ends"]] },
+{ t: "Row gradients and corners", pretty: true, note: "Each row gets its own gradient and rounded corners, the selected row a different one.",
+w: 640, h: 230, data: { list: { sel: 1, items: ["Audio tracks", "Subtitles", "Picture format", "Sleep timer", "Service info"] } },
+xml: `<widget name="list" position="20,10" size="600,210" font="Regular;24" itemHeight="42" itemSpacing="0,4" backgroundColor="#00000000" itemGradient="#00222222,#00333333,vertical" itemGradientSelected="#00224466,#00336699,vertical" itemCornerRadius="8" itemCornerRadiusSelected="8" foregroundColor="#00CCCCCC" foregroundColorSelected="#00FFFFFF" transparent="1" />`,
+a: [["itemGradient / itemGradientSelected", "Row backgrounds"], ["itemCornerRadius / itemCornerRadiusSelected", "Row corners"], ["itemSpacing", "Gap between rows: x,y"]] },
+{ t: "Template with icon and two lines", pretty: true, note: "The template places fields from each row: <code>index</code> names come from the <code>indexNames</code> of the Python <code>List</code>.",
+w: 640, h: 250, data: { mylist: { sel: 0, items: [
+{ Icon: "folder", Name: "Recordings", Description: "128 movies, 1.2 TB free" },
+{ Icon: "folder", Name: "Timeshift", Description: "Empty" },
+{ Icon: "folder", Name: "USB stick", Description: "14 files" },
+{ Icon: "folder", Name: "Network share", Description: "Not connected" }] } },
+xml: `<widget source="mylist" render="Listbox" position="20,10" size="600,230" backgroundColor="#00111111" backgroundColorSelected="#00223366" foregroundColor="#00DDDDDD" foregroundColorSelected="#00FFFFFF" scrollbarMode="showOnDemand" scrollbarWidth="6">
+\t<template name="Default" fonts="Regular;24,Regular;17" itemHeight="62">
+\t\t<mode name="default">
+\t\t\t<pixmap index="Icon" position="8,7" size="48,48" alpha="blend" scale="centerScaled" />
+\t\t\t<text index="Name" position="70,4" size="520,30" font="0" horizontalAlignment="left" verticalAlignment="center" />
+\t\t\t<text index="Description" position="70,34" size="520,24" font="1" horizontalAlignment="left" verticalAlignment="center" foregroundColor="#00AAAAAA" foregroundColorSelected="#00FFFFFF" />
+\t\t</mode>
+\t</template>
+</widget>`,
+a: [["template fonts", "Font list, text uses font=\"0\", \"1\", …"], ["text / pixmap / rectangle / progress", "Fields of a row, positioned inside the row"], ["foregroundColorSelected (field)", "Field colour when the row is selected"]] },
+{ t: "Grid", pretty: true, note: "<code>listOrientation=\"grid\"</code> lays rows out as tiles, e.g. for the plugin browser.",
+w: 640, h: 280, data: { pluginlist: { sel: 1, items: [
+{ Icon: "folder", Name: "Media" }, { Icon: "folder", Name: "Weather" }, { Icon: "folder", Name: "Backup" }, { Icon: "folder", Name: "Network" },
+{ Icon: "folder", Name: "Picons" }, { Icon: "folder", Name: "EPG" }, { Icon: "folder", Name: "Radio" }, { Icon: "folder", Name: "Tools" }] } },
+xml: `<widget source="pluginlist" render="Listbox" position="20,10" size="600,260" listOrientation="grid" itemWidth="140" itemHeight="120" itemSpacing="12,12" itemCornerRadius="10" itemGradient="#00222233,#00333344,vertical" itemGradientSelected="#00224466,#00336699,vertical" backgroundColor="#00111111" scrollbarMode="showNever">
+\t<template name="Default" fonts="Regular;20">
+\t\t<mode name="default">
+\t\t\t<pixmap index="Icon" position="46,14" size="48,48" alpha="blend" scale="centerScaled" />
+\t\t\t<text index="Name" position="0,72" size="140,36" font="0" horizontalAlignment="center" verticalAlignment="center" />
+\t\t</mode>
+\t</template>
+</widget>`,
+a: [["listOrientation", "vertical, horizontal, grid"], ["itemWidth / itemHeight", "Tile size"], ["itemSpacing", "Gap between tiles: x,y"]] }
+]},
+
+{ id: "scrolllabel", title: "ScrollLabel", intro: "Long text that the user scrolls with up and down, e.g. event descriptions. Python: <code>self[\"text\"] = ScrollLabel(longText)</code>.", ex: [
+{ t: "Scrollable text", pretty: true, note: "A scrollbar shows up when the text is longer than the widget.",
+w: 640, h: 220, data: { text: { scroll: true, text: "Nature: The Alps. A journey through the high mountains from Lake Geneva to Vienna, following the seasons. Ibex, marmots and golden eagles share the steep slopes with farmers who bring their cattle up to the summer pastures. The film shows how glaciers shaped the valleys and how the people living there adapt to a changing climate. With rare footage from the highest peaks." } },
+xml: `<widget name="text" position="20,10" size="600,200" font="Regular;22" backgroundColor="#00111111" foregroundColor="#00DDDDDD" scrollbarMode="showOnDemand" scrollbarWidth="6" />`,
+a: [["font", "Font of the text"], ["scrollbarMode", "showOnDemand shows the bar only when needed"]] }
+]}
+];
+
+const NAMED = { black: "#00000000", white: "#00FFFFFF", red: "#00FF0000", green: "#0000FF00", blue: "#000000FF", yellow: "#00FFFF00", grey: "#00808080", gray: "#00808080", transparent: "#FF000000", key_red: "#009F1313", key_green: "#001F771F", key_yellow: "#00A08000", key_blue: "#0018188B", key_back: "#00313131", key_text: "#00FFFFFF" };
+const FAM = { Regular: "Roboto,sans-serif", Bold: "Roboto,sans-serif", Console: "'Roboto Mono',monospace" };
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const isCol = s => !!s && (s[0] === "#" || s in NAMED);
+const ctx = document.createElement("canvas").getContext("2d");
+let uid = 0;
+
+function rgba(v) {
+	if (!v) return "";
+	v = v.trim();
+	if (v in NAMED) v = NAMED[v];
+	const m = /^#([0-9a-f]{6}|[0-9a-f]{8})$/i.exec(v);
+	if (!m) return v;
+	const h = m[1].length === 6 ? "00" + m[1] : m[1];
+	const n = i => parseInt(h.substr(i, 2), 16);
+	return `rgba(${n(2)},${n(4)},${n(6)},${+((255 - n(0)) / 255).toFixed(3)})`;
+}
+function paint(v) {
+	if (!v) return "";
+	const p = v.split(",").map(x => x.trim());
+	if (p.length === 1) return rgba(p[0]);
+	const cs = p.filter(isCol).map(rgba);
+	return cs.length > 1 ? `linear-gradient(${p.includes("horizontal") ? "to right" : "to bottom"},${cs.join(",")})` : cs[0] || "";
+}
+function font(v) {
+	const [f, s] = (v || "Regular;20").split(";");
+	return { fam: FAM[f] || FAM.Regular, wt: /Bold/.test(f) ? 700 : 400, size: parseFloat(s) || 20 };
+}
+const fcss = f => `font:${f.wt} ${f.size}px/1.2 ${f.fam};`;
+function tw(t, f) {
+	ctx.font = `${f.wt} ${f.size}px ${f.fam}`;
+	return ctx.measureText(t).width;
+}
+function len(v, parent, own = 0) {
+	v = (v ?? "0").trim();
+	let m;
+	if (v === "e") return parent;
+	if ((m = /^e-(\d+)$/.exec(v))) return parent - +m[1];
+	if (v === "center" || v === "c") return (parent - own) / 2;
+	if (v === "left" || v === "top") return 0;
+	if (v === "right" || v === "bottom") return parent - own;
+	if ((m = /^([\d.]+)%$/.exec(v))) return parent * m[1] / 100;
+	return parseFloat(v) || 0;
+}
+function radius(v) {
+	if (!v) return "";
+	const [r, e] = v.split(";");
+	const n = parseFloat(r) || 0;
+	if (!e) return `border-radius:${n}px;`;
+	const c = [0, 0, 0, 0];
+	const map = { topLeft: [0], topRight: [1], bottomRight: [2], bottomLeft: [3], top: [0, 1], bottom: [2, 3], left: [0, 3], right: [1, 2] };
+	e.split(",").forEach(k => (map[k.trim()] || []).forEach(i => c[i] = n));
+	return `border-radius:${c.map(x => x + "px").join(" ")};`;
+}
+function boxCss(n, b, opt = {}) {
+	const a = k => n.getAttribute(k);
+	let s = `left:${b.x}px;top:${b.y}px;width:${b.w}px;height:${b.h}px;`;
+	const z = a("zPosition");
+	if (z) s += `z-index:${parseInt(z, 10) + 1};`;
+	if (opt.bg !== false && a("transparent") !== "1") {
+		const p = paint(a("backgroundGradient") || a("backgroundColor"));
+		if (p) s += `background:${p};`;
+	}
+	s += radius(a("cornerRadius"));
+	const bw = parseFloat(a("borderWidth"));
+	if (opt.border !== false && bw && a("borderColor")) s += `border:${bw}px solid ${rgba(a("borderColor"))};`;
+	const ww = parseFloat(a("widgetBorderWidth"));
+	if (ww && a("widgetBorderColor")) s += `box-shadow:inset 0 0 0 ${ww}px ${rgba(a("widgetBorderColor"))};`;
+	return s;
+}
+
+function label(n, b, txt, ov = {}) {
+	const a = k => n.getAttribute(k);
+	let f = ov.font || font(a("font"));
+	const fg = ov.fg || rgba(a("foregroundColor") || "#00FFFFFF");
+	const ha = { left: "left", center: "center", right: "right", block: "justify" }[a("horizontalAlignment") || a("halign")] || "left";
+	const va = { top: "flex-start", center: "center", bottom: "flex-end" }[a("verticalAlignment") || a("valign")] || "flex-start";
+	const pd = (a("padding") || "0").split(",").map(Number);
+	const [pl, pt, pr, pb] = pd.length === 1 ? [pd[0], pd[0], pd[0], pd[0]] : pd.length === 2 ? [pd[0], pd[1], pd[0], pd[1]] : pd;
+	let wrap = a("wrap") || (a("noWrap") === "1" ? "noWrap" : "wrap");
+	const avail = b.w - pl - pr;
+	let sx = 1;
+	const fsc = a("fontScale");
+	if (fsc) {
+		const [m, nn] = fsc.split(";");
+		const lim = nn === undefined ? -4 : parseFloat(nn);
+		const floor = lim < 0 ? f.size + lim : lim;
+		const w0 = tw(txt, f);
+		const fit = w0 > avail ? avail / w0 : 1;
+		if (m === "width") sx = Math.max(floor / f.size, fit);
+		else f = { ...f, size: Math.max(floor, Math.min(f.size, f.size * fit)) };
+		wrap = "noWrap";
+	}
+	const ts = [];
+	const tb = parseFloat(a("textBorderWidth"));
+	if (tb && a("textBorderColor")) {
+		const c = rgba(a("textBorderColor"));
+		for (let i = 0; i < 16; i++) {
+			const t = i * Math.PI / 8;
+			ts.push(`${(Math.cos(t) * tb).toFixed(2)}px ${(Math.sin(t) * tb).toFixed(2)}px 0 ${c}`);
+		}
+	}
+	if (a("shadowColor")) {
+		const [dx, dy] = (a("shadowOffset") || "1,1").split(",").map(Number);
+		ts.push(`${dx}px ${dy}px 0 ${rgba(a("shadowColor"))}`);
+	}
+	let inner;
+	const sc = a("scrollText");
+	const d = sc ? tw(txt, f) : 0;
+	if (sc && d > avail) {
+		const o = Object.fromEntries(sc.split(",").map(p => p.split("=")));
+		const bounce = /bounce/.test(o.mode || "");
+		const speed = (+o.stepSize || 2) * 1000 / (+o.stepDelay || 80);
+		const dur = (bounce ? d - avail : d + avail) / speed;
+		inner = `<span class="mq${bounce ? " bo" : ""}" style="--w:${avail}px;--d:${d}px;animation-duration:${dur.toFixed(1)}s">${esc(txt)}</span>`;
+	} else {
+		const ws = wrap === "wrap" ? "normal" : "nowrap";
+		const ell = wrap === "ellipsis" ? "overflow:hidden;text-overflow:ellipsis;" : "";
+		const tf = sx < 1 ? `transform:scaleX(${sx.toFixed(3)});transform-origin:${ha === "justify" ? "left" : ha};` : "";
+		inner = `<span style="display:block;white-space:${ws};${ell}${tf}">${esc(txt)}</span>`;
+	}
+	return `<div class="el" style="${boxCss(n, b, { bg: ov.bg })}display:flex;flex-direction:column;justify-content:${va};text-align:${ha};padding:${pt}px ${pr}px ${pb}px ${pl}px;color:${fg};${fcss(f)}overflow:hidden;${ts.length ? `text-shadow:${ts.join(",")};` : ""}">${inner}</div>`;
+}
+
+const ART = { photo: [320, 180], poster: [185, 278], logo: [220, 132], folder: [48, 48] };
+function artKind(src) {
+	src = src || "";
+	return /logo/.test(src) ? "logo" : /poster|cover/.test(src) ? "poster" : /folder|icon/.test(src) ? "folder" : "photo";
+}
+function art(kind) {
+	const i = ++uid;
+	const g = {
+		photo: `<defs><linearGradient id="s${i}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1d4e89"/><stop offset=".75" stop-color="#f4a259"/></linearGradient><linearGradient id="m${i}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3d5a73"/><stop offset="1" stop-color="#22313f"/></linearGradient></defs><rect width="320" height="180" fill="url(#s${i})"/><circle cx="236" cy="78" r="24" fill="#ffd27a"/><path d="M0 128 L62 84 L104 108 L168 56 L214 98 L262 70 L320 104 V180 H0Z" fill="url(#m${i})"/><path d="M168 56 L186 72 L176 74 L160 66Z" fill="#e8eef2"/><path d="M0 150 Q80 126 160 146 T320 140 V180 H0Z" fill="#17222c"/>`,
+		poster: `<defs><linearGradient id="p${i}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5b1a2a"/><stop offset="1" stop-color="#14080c"/></linearGradient></defs><rect width="185" height="278" fill="url(#p${i})"/><circle cx="92" cy="110" r="58" fill="#e76f51"/><circle cx="92" cy="110" r="40" fill="#f4a261"/><path d="M0 170 Q92 130 185 170 V278 H0Z" fill="#2a0f17"/><rect x="24" y="206" width="137" height="16" rx="3" fill="#fff"/><rect x="44" y="232" width="97" height="9" rx="3" fill="#bbb"/>`,
+		logo: `<circle cx="58" cy="66" r="46" fill="#e63946"/><text x="58" y="84" font-size="52" font-weight="700" text-anchor="middle" fill="#fff" font-family="Roboto,sans-serif">1</text><text x="116" y="84" font-size="50" font-weight="700" fill="#fff" font-family="Roboto,sans-serif">ONE</text>`,
+		folder: `<path d="M4 12 Q4 8 8 8 H19 L23 12 H40 Q44 12 44 16 V38 Q44 42 40 42 H8 Q4 42 4 38Z" fill="#f2b632"/><path d="M4 18 H44 V38 Q44 42 40 42 H8 Q4 42 4 38Z" fill="#ffd166"/>`
+	}[kind];
+	const [w, h] = ART[kind];
+	return { w, h, g };
+}
+function pixmap(n, b, src) {
+	const A = art(artKind(src));
+	const sc = n.getAttribute("scale") || "0";
+	let par = "xMinYMin meet", vw = b.w, vh = b.h;
+	if (/^(scale|stretch|1)$/.test(sc)) par = "none";
+	else if (/^(keepAspect|on|aspect|centerScaled|width|height)$/.test(sc)) par = "xMidYMid meet";
+	else if (/fill|slice/.test(sc)) par = "xMidYMid slice";
+	else { vw = A.w; vh = A.h; }
+	return `<div class="el" style="${boxCss(n, b)}overflow:hidden"><svg width="${vw}" height="${vh}" viewBox="0 0 ${A.w} ${A.h}" preserveAspectRatio="${par}" style="display:block">${A.g}</svg></div>`;
+}
+
+function slider(n, b, d) {
+	const a = k => n.getAttribute(k);
+	const min = d.min ?? 0, max = d.max ?? 100;
+	const f = Math.max(0, Math.min(1, ((d.value ?? 50) - min) / (max - min)));
+	const o = a("orientation") || "orHorizontal";
+	if (/Circular|Clockwise/.test(o)) return ring(n, b, f, o === "orCounterClockwise");
+	const bw = parseFloat(a("borderWidth")) || 0;
+	const fg = paint(a("foregroundColor") || "#00CCCCCC");
+	const vert = /Vertical|TopToBottom|BottomToTop/.test(o), rev = /RightToLeft|BottomToTop/.test(o);
+	const fs = vert ? `left:0;width:100%;height:${f * 100}%;${rev ? "bottom:0" : "top:0"};` : `top:0;height:100%;width:${f * 100}%;${rev ? "right:0" : "left:0"};`;
+	return `<div class="el" style="${boxCss(n, b, { border: false })}${bw ? `border:${bw}px solid ${rgba(a("borderColor") || "#00FFFFFF")};` : ""}overflow:hidden"><div style="position:absolute;${fs}background:${fg};${radius(a("cornerRadius"))}"></div></div>`;
+}
+function ring(n, b, f, ccw) {
+	const a = k => n.getAttribute(k);
+	const D = Math.min(b.w, b.h);
+	const rwA = parseFloat(a("ringWidth"));
+	const rw = rwA > 0 ? Math.min(rwA, D / 2) : Math.max(1, D / 10);
+	const cx = b.w / 2, cy = b.h / 2, mid = D / 2 - rw / 2, inner = mid - rw / 2, outer = D / 2, dir = ccw ? -1 : 1;
+	const fg = rgba(a("foregroundColor") || "#00CCCCCC");
+	const full = c => inner > 0 ? `<circle cx="${cx}" cy="${cy}" r="${mid}" fill="none" stroke="${c}" stroke-width="${rw}"/>` : `<circle cx="${cx}" cy="${cy}" r="${outer}" fill="${c}"/>`;
+	const P = (r, t) => `${(cx + dir * r * Math.sin(t)).toFixed(2)} ${(cy - r * Math.cos(t)).toFixed(2)}`;
+	let s = a("borderColor") ? full(rgba(a("borderColor"))) : "";
+	const A = f * 2 * Math.PI, L = A > Math.PI ? 1 : 0, sw = ccw ? 0 : 1;
+	if (f >= 1) s += full(fg);
+	else if (f > 0) {
+		if (inner >= rw / 2) s += `<path d="M${P(mid, 0)} A${mid} ${mid} 0 ${L} ${sw} ${P(mid, A)}" fill="none" stroke="${fg}" stroke-width="${rw}" stroke-linecap="round"/>`;
+		else {
+			const ri = Math.max(0, inner);
+			s += `<path d="M${P(outer, 0)} A${outer} ${outer} 0 ${L} ${sw} ${P(outer, A)} ${ri > 0 ? `L${P(ri, A)} A${ri} ${ri} 0 ${L} ${1 - sw} ${P(ri, 0)}` : `L${cx} ${cy}`}Z" fill="${fg}"/>`;
+		}
+	}
+	return `<div class="el" style="${boxCss(n, b)}"><svg width="${b.w}" height="${b.h}" style="position:absolute;left:0;top:0">${s}</svg></div>`;
+}
+
+function scrollbar(n, b, frac) {
+	const a = k => n.getAttribute(k);
+	const sbw = parseFloat(a("scrollbarWidth") || 10);
+	const bwd = parseFloat(a("scrollbarBorderWidth")) || 0;
+	const r = a("scrollbarRadius") || 0;
+	const th = Math.max(sbw, (b.h - 2 * bwd) * Math.min(1, frac));
+	return `<div style="position:absolute;left:${b.w - sbw}px;top:0;width:${sbw}px;height:${b.h}px;box-sizing:border-box;background:${paint(a("scrollbarBackgroundColor")) || "transparent"};${bwd ? `border:${bwd}px solid ${rgba(a("scrollbarBorderColor") || "#00FFFFFF")};` : ""}border-radius:${r}px"><div style="position:absolute;left:0;right:0;top:0;height:${th}px;background:${rgba(a("scrollbarForegroundColor") || "#00CCCCCC")};border-radius:${r}px"></div></div>`;
+}
+function listbox(n, b, d) {
+	const a = k => n.getAttribute(k);
+	const items = d.items || [], sel = d.sel ?? 0;
+	const tpl = n.querySelector("template");
+	const mode = tpl && (tpl.querySelector('mode[name="default"]') || tpl.querySelector("mode"));
+	const fonts = tpl ? (tpl.getAttribute("fonts") || "Regular;20").split(",").map(font) : [font(a("font"))];
+	const ih = parseFloat(a("itemHeight") || mode?.getAttribute("itemHeight") || tpl?.getAttribute("itemHeight") || 30);
+	const grid = a("listOrientation") === "grid";
+	const [sx, sy] = (a("itemSpacing") || "0,0").split(",").map(Number);
+	const sbMode = a("scrollbarMode") || "showNever";
+	const sbw = parseFloat(a("scrollbarWidth") || 10), sbo = parseFloat(a("scrollbarOffset") || 5);
+	let iw = grid ? parseFloat(a("itemWidth") || 100) : b.w;
+	const rows = Math.max(1, Math.floor((b.h + sy) / (ih + sy)));
+	const colsFor = w => grid ? Math.max(1, Math.floor((w + sx) / (iw + sx))) : 1;
+	const show = sbMode === "showAlways" || (sbMode === "showOnDemand" && items.length > rows * colsFor(b.w));
+	const W = show ? b.w - sbw - sbo : b.w;
+	if (!grid) iw = W;
+	const cols = colsFor(W);
+	const fg = rgba(a("foregroundColor") || "#00DDDDDD"), fgS = rgba(a("foregroundColorSelected") || "#00FFFFFF");
+	let out = "";
+	items.slice(0, cols * (rows + 1)).forEach((it, i) => {
+		const s = i === sel, x = (i % cols) * (iw + sx), y = Math.floor(i / cols) * (ih + sy);
+		const bg = paint(a(s ? "itemGradientSelected" : "itemGradient")) || (s ? rgba(a("backgroundColorSelected") || "#00335577") : "");
+		const rad = radius(s ? a("itemCornerRadiusSelected") || a("itemCornerRadius") : a("itemCornerRadius"));
+		let inner = "";
+		if (mode) {
+			for (const c of mode.children) {
+				const ca = k => c.getAttribute(k);
+				const [pw, ph] = (ca("size") || "0,0").split(",");
+				const w = len(pw, iw), h = len(ph, ih);
+				const [px, py] = (ca("position") || "0,0").split(",");
+				const cb = { x: len(px, iw, w), y: len(py, ih, h), w, h };
+				const val = it[ca("index")];
+				if (c.tagName === "text") inner += label(c, cb, val ?? "", { font: fonts[+ca("font") || 0] || fonts[0], fg: s ? rgba(ca("foregroundColorSelected") || ca("foregroundColor")) || fgS : rgba(ca("foregroundColor")) || fg, bg: false });
+				else if (c.tagName === "pixmap") inner += pixmap(c, cb, String(val || ""));
+				else if (c.tagName === "progress") inner += slider(c, cb, { value: val });
+				else if (c.tagName === "rectangle") inner += `<div class="el" style="${boxCss(c, cb)}"></div>`;
+			}
+		} else {
+			inner = `<div class="el" style="left:10px;top:0;width:${iw - 20}px;height:${ih}px;display:flex;align-items:center;white-space:nowrap;overflow:hidden;color:${s ? fgS : fg};${fcss(fonts[0])}">${esc(it)}</div>`;
+		}
+		out += `<div class="el" style="left:${x}px;top:${y}px;width:${iw}px;height:${ih}px;${bg ? `background:${bg};` : ""}${rad}overflow:hidden">${inner}</div>`;
+	});
+	if (show) out += scrollbar(n, b, rows / Math.ceil(items.length / cols));
+	return `<div class="el" style="${boxCss(n, b)}overflow:hidden">${out}</div>`;
+}
+function scrollLabel(n, b, d) {
+	const a = k => n.getAttribute(k);
+	const sbMode = a("scrollbarMode") || "showNever";
+	const sbw = parseFloat(a("scrollbarWidth") || 10), sbo = parseFloat(a("scrollbarOffset") || 5);
+	const f = font(a("font"));
+	const lines = Math.ceil(tw(d.text, f) / (b.w - sbw - sbo)) + 1;
+	const vis = b.h / (f.size * 1.2);
+	const show = sbMode === "showAlways" || (sbMode === "showOnDemand" && lines > vis);
+	const tb = { x: 0, y: 0, w: show ? b.w - sbw - sbo : b.w, h: b.h };
+	return `<div class="el" style="${boxCss(n, b)}overflow:hidden">${label(n, tb, d.text, { bg: false })}${show ? scrollbar(n, b, vis / lines) : ""}</div>`;
+}
+
+function draw(c, b, data) {
+	const a = k => c.getAttribute(k);
+	const t = c.tagName, d = data[a("name") || a("source")] || {};
+	if (t === "eLabel") return label(c, b, a("text") || "");
+	if (t === "eRectangle") return `<div class="el" style="${boxCss(c, b)}"></div>`;
+	if (t === "ePixmap") return pixmap(c, b, a("pixmap"));
+	if (t === "panel" || t === "eStack") return `<div class="el" style="${boxCss(c, b)}">${layout(c, b.w, b.h, data)}</div>`;
+	if (t === "widget") {
+		if (a("render") === "Listbox" || d.items) return listbox(c, b, d);
+		if (a("orientation") || d.value !== undefined || a("render") === "Progress") return slider(c, b, d);
+		if (d.scroll) return scrollLabel(c, b, d);
+		if (d.pixmap || a("render") === "Pixmap") return pixmap(c, b, d.pixmap);
+		return label(c, b, d.text ?? "");
+	}
+	return "";
+}
+function layout(n, W, H, data) {
+	const lay = n.getAttribute("layout");
+	const sp = parseFloat(n.getAttribute("spacing")) || 0;
+	let l = 0, r = W, t = 0, bt = H, out = "";
+	for (const c of n.children) {
+		const d = data[c.getAttribute("name") || c.getAttribute("source")] || {};
+		if (d.hidden) continue;
+		const [sw, sh] = (c.getAttribute("size") || "0,0").split(",");
+		const w = len(sw, W), h = len(sh ?? sw, H);
+		let [px, py] = (c.getAttribute("position") || "0,0").split(",");
+		let x, y;
+		if (lay === "horizontal") {
+			if (px === "left") { x = l; l += w + sp; } else if (px === "right") { x = r - w; r -= w + sp; } else x = len(px, W, w);
+			y = len(py ?? "0", H, h);
+		} else if (lay === "vertical") {
+			if (py === undefined && /^(top|bottom|center)$/.test(px)) { py = px; px = "0"; }
+			if (py === "top") { y = t; t += h + sp; } else if (py === "bottom") { y = bt - h; bt -= h + sp; } else y = len(py, H, h);
+			x = len(px, W, w);
+		} else {
+			x = len(px, W, w);
+			y = len(py ?? px, H, h);
+		}
+		out += draw(c, { x, y, w, h }, data);
+	}
+	return out;
+}
+function screen(ex) {
+	const doc = new DOMParser().parseFromString(`<screen>${ex.xml}</screen>`, "application/xml");
+	if (doc.querySelector("parsererror")) return `<div class="err">XML error in this example</div>`;
+	return `<div class="scr" data-w="${ex.w}" style="width:${ex.w}px;height:${ex.h}px;background:${paint(ex.bg || "#00141820")}">${layout(doc.documentElement, ex.w, ex.h, ex.data || {})}</div>`;
+}
+
+function hl(src) {
+	const re = /(<!--[\s\S]*?-->)|(<\/?[A-Za-z]\w*)|(\/?>)|([A-Za-z_][\w.]*)(?==)|("[^"]*")/g;
+	let out = "", last = 0, m;
+	while ((m = re.exec(src))) {
+		out += esc(src.slice(last, m.index));
+		const cls = m[1] ? "c" : m[2] || m[3] ? "t" : m[4] ? "n" : "v";
+		out += `<span class="${cls}">${esc(m[0])}</span>`;
+		last = re.lastIndex;
+	}
+	return out + esc(src.slice(last));
+}
+function tidy(x, pretty) {
+	x = x.replace(/\t/g, "    ");
+	if (!pretty) return x;
+	return x.split("\n").map(l => {
+		const m = /^(\s*)(<\w+)((?:\s+[\w.]+="[^"]*")+)\s*(\/?>)$/.exec(l);
+		if (!m || l.length < 100) return l;
+		const attrs = m[3].trim().match(/[\w.]+="[^"]*"/g);
+		return `${m[1]}${m[2]}\n${attrs.map(a => `${m[1]}    ${a}`).join("\n")}\n${m[1]}${m[4]}`;
+	}).join("\n");
+}
+
+const EX = [];
+document.getElementById("nav").innerHTML = S.map(s => `<a href="#${s.id}">${esc(s.title)}</a>`).join("");
+document.getElementById("main").innerHTML = S.map(s => `<section class="sec band" id="${s.id}"><div class="wrap">
+<h2>${esc(s.title)}</h2><p class="intro">${s.intro}</p>
+${s.ex.map(e => { const i = EX.push(e) - 1; return `<div class="card">
+<div><h3>${esc(e.t)}</h3><p class="note">${e.note}</p>
+<div class="code"><button type="button" data-copy="${i}">Copy</button><pre><code>${hl(tidy(e.xml, e.pretty))}</code></pre></div>
+${e.a ? `<table><thead><tr><th>Attribute</th><th>What it does</th></tr></thead><tbody>${e.a.map(r => `<tr><td><code>${esc(r[0])}</code></td><td>${esc(r[1])}</td></tr>`).join("")}</tbody></table>` : ""}</div>
+<div class="pv"><div class="tv" data-ex="${i}" style="aspect-ratio:${e.w}/${e.h}"></div></div>
+</div>`; }).join("")}
+</div></section>`).join("");
+
+const heroBox = document.getElementById("hero");
+heroBox.style.aspectRatio = `${HERO.w}/${HERO.h}`;
+
+const fit = new ResizeObserver(list => {
+	for (const en of list) {
+		const scr = en.target.querySelector(".scr");
+		if (scr) scr.style.transform = `scale(${en.contentRect.width / +scr.dataset.w})`;
+	}
+});
+function renderAll() {
+	heroBox.innerHTML = screen(HERO);
+	fit.observe(heroBox);
+	document.querySelectorAll(".tv[data-ex]").forEach(el => {
+		el.innerHTML = screen(EX[+el.dataset.ex]);
+		fit.observe(el);
+	});
+}
+Promise.race([document.fonts.ready, new Promise(r => setTimeout(r, 1500))]).then(renderAll);
+
+document.addEventListener("click", e => {
+	const btn = e.target.closest("button[data-copy]");
+	if (!btn) return;
+	const done = t => { btn.textContent = t; setTimeout(() => btn.textContent = "Copy", 1600); };
+	try {
+		navigator.clipboard.writeText(tidy(EX[+btn.dataset.copy].xml, EX[+btn.dataset.copy].pretty)).then(() => done("Copied"), () => done("Select and copy"));
+	} catch (err) {
+		done("Select and copy");
+	}
+});
+
+const links = [...document.querySelectorAll("#nav a")];
+const spy = new IntersectionObserver(list => {
+	for (const en of list) if (en.isIntersecting) links.forEach(l => l.classList.toggle("on", l.getAttribute("href") === "#" + en.target.id));
+}, { rootMargin: "-30% 0px -60% 0px" });
+document.querySelectorAll("section.sec").forEach(s => spy.observe(s));
+}
+</script>
+</body>
+</html>
