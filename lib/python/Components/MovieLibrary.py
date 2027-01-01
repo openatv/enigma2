@@ -220,7 +220,10 @@ class MovieLibraryRegistry:
 						items.setdefault(path, {})["localDescription"] = item["localDescription"]
 					if not items.get(path, {}).get("poster"):
 						items.setdefault(path, {})["poster"] = item.get("poster", "")
-					for field, value in item.get("recording", {}).items():
+					recording = item.get("recording", {})
+					if "description" in recording and "description" not in items.get(path, {}):
+						items.setdefault(path, {})["metaDescription"] = True  # Only the short text from the .meta file.
+					for field, value in recording.items():
 						items.setdefault(path, {}).setdefault(field, value)
 				for path in parameters["paths"]:
 					item = items.setdefault(path, {})
@@ -253,7 +256,9 @@ class MovieLibraryRegistry:
 			print(f"[MovieLibrary] Provider request failed: {error}")
 			items = self.localDetails(parameters["paths"]) if operation == "details" and not parameters.get("databaseOnly") else {}
 			for item in items.values():
-				item.update(item.pop("recording", {}))
+				recording = item.pop("recording", {})
+				item.update(recording)
+				item["metaDescription"] = "description" in recording
 			if operation == "details" and not parameters.get("databaseOnly"):
 				for path in parameters["paths"]:
 					items.setdefault(path, {})["progress"] = MovieCutList.readProgress(path, resume=parameters.get("resume", {}).get(path))

@@ -458,6 +458,63 @@ self.console.ePopen(f"ifconfig {self.adapter} up", callback=ifUpCallback)
 self.console.ePopen(("/sbin/ifconfig", "/sbin/ifconfig", self.adapter, "up"), callback=ifUpCallback)
 ```
 
+### Exceptions
+
+Use exceptions for unexpected failures, not to control the normal flow or to hide coding errors.  
+Catch the exception you expect and keep the `try` block short. Don't use `except:` without a type.  
+C++ objects usually don't raise an exception but return `None`, so check the result.  
+Don't let an exception leave a callback that is called from C++.
+
+```python
+# Bad
+try:
+	with open(fileName) as fd:
+		self.data = self.parseData(fd.read())
+except:
+	pass
+
+# Good
+data = ""
+try:
+	with open(fileName) as fd:
+		data = fd.read()
+except OSError as err:
+	print(f"[Example] Error {err.errno}: Unable to read '{fileName}'!  ({err.strerror})")
+self.data = self.parseData(data)
+```
+
+### Dynamic code
+
+Don't use `exec()` or `eval()` with text from files, the network or the user. It allows others to run any code, and it is slow and hard to debug.
+
+| Task                          | Use                         |
+| ----------------------------- | --------------------------- |
+| Load a module by name         | `import_module()` from `importlib` |
+| Get an attribute by name      | `getattr(instance, name)`   |
+| Read a Python value from text | `literal_eval()` from `ast` |
+
+### Debug output
+
+Start each message with the module name in square brackets, so that the origin is easy to find in the log.  
+Remove debug output that is only useful during development, or comment it out.
+
+```python
+# Bad
+print(actionMap)
+
+# Good
+print(f"[Example] The action map is '{actionMap}'.")
+```
+
+### Threads and timers
+
+The user interface runs in the main loop. Anything that blocks the main loop freezes the receiver.
+
+- Use `eTimer` to run something later or repeatedly. Never call `sleep()` in the main loop.
+- Use `Console` to run a program, see [Shell commands](#shell-commands).
+- Use a worker thread only for blocking work like network or slow storage access. Start it with `deferToThread()` from `twisted.internet.threads`, its callbacks run in the main loop.
+- Never access screens, widgets or other enigma2 objects from a worker thread.
+
 ### Sizes and units
 
 Use `NumberScaler` from `Tools.Conversions` to show sizes like KB, MB or GB. Don't divide by 1024 and add the unit by hand.  

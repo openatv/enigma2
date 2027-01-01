@@ -147,7 +147,7 @@ class MovieInformation:
 			self.localDetails = " · ".join(x for x in (self.channel.text, self.localDetails) if x)
 		self.item.update({"title": title or basename(self.path), "description": description, "recordingTitle": title if items is None else (items or {}).get(self.path, {}).get("recordingTitle", "")})
 		self.updateText()
-		self.screen["MovieDetails"].text = self.localDetails
+		self.updateDetails()
 		self.screen["MovieLibraryStatus"].text = ""
 		self.screen["MoviePoster"].setPixmap(None)
 		self.screen["MovieBackdrop"].setPixmap(None)
@@ -161,7 +161,43 @@ class MovieInformation:
 		showDescription = self.movieList is None or self.movieList.descr_state == self.movieList.SHOW_DESCRIPTION
 		self.screen["MovieDescription"].text = (self.item.get("description") or (_("No description available.") if self.path else "")) if showDescription else ""
 
+	def updateDetails(self):
+		genres = self.item.get("genres", [])
+		if isinstance(genres, (list, tuple)):
+			genres = ", ".join(str(genre) for genre in genres)
+		details = [self.item.get("year")]
+		if self.item.get("type") == "series" and self.item.get("season") is not None and self.item.get("episode"):
+			# TRANSLATORS: %(season)s is the season number and %(episode)s the episode number.
+			details.append(_("Season %(season)s · Episode %(episode)s") % self.item)
+		if self.item.get("rating"):
+			# TRANSLATORS: %s is the rating from the movie database, for example 7.5.
+			details.append(_("Rating: %s") % self.item["rating"])
+		if not any(details) and not genres:
+			details = [self.localDetails]
+		if self.path and self.movieList is not None:
+			minutes = (int(self.item.get("duration") or 0) + 10) // 60  # Round like the ServiceTime converter.
+			if minutes > 0:
+				details.append(ngettext("%d Min", "%d Mins", minutes) % minutes)
+			if self.item.get("fileSize"):
+				details.append(MovieInfo.formatFileSize(self.item["fileSize"]))
+		details.append(genres)
+		self.screen["MovieDetails"].text = " · ".join(str(value) for value in details if value)
+
+	def loadDuration(self):
+		# Reading the length opens the file, so only do it for the movie the cursor stays on.
+		info = self.serviceSource.info
+		if info is not None:
+			duration = info.getLength(self.serviceSource.service)
+			if duration <= 0:
+				event = self.serviceSource.event
+				duration = event.getDuration() if event else 0
+			if duration > 0:
+				self.item["duration"] = duration
+				self.updateDetails()
+
 	def load(self):
+		if self.path and self.providedItems is None and self.movieList is not None:
+			self.loadDuration()
 		if self.providedItems is not None:
 			self.loaded({"items": self.providedItems})
 			return
@@ -185,23 +221,16 @@ class MovieInformation:
 		items = result.get("items", {})
 		description = self.item.get("description")
 		recordingTitle = self.item.get("recordingTitle", "")
-		self.item.update(items.get(self.path, {}))
+		duration = self.item.get("duration")
+		metadata = items.get(self.path, {})
+		self.item.update(metadata)
 		self.item["recordingTitle"] = self.item.get("recordingTitle") or recordingTitle
-		if not self.item.get("description"):
-			self.item["description"] = description or self.item.get("localDescription", "")
+		self.item["duration"] = self.item.get("duration") or duration
+		# The short .meta text must not replace the full description.
+		if metadata.get("metaDescription") or not self.item.get("description"):
+			self.item["description"] = description or self.item.get("description") or self.item.get("localDescription", "")
 		self.updateText()
-		genres = self.item.get("genres", [])
-		if isinstance(genres, (list, tuple)):
-			genres = ", ".join(str(genre) for genre in genres)
-		details = [self.item.get("year")]
-		if self.item.get("type") == "series" and self.item.get("season") is not None and self.item.get("episode"):
-			# TRANSLATORS: %(season)s is the season number and %(episode)s the episode number.
-			details.append(_("Season %(season)s · Episode %(episode)s") % self.item)
-		if self.item.get("rating"):
-			# TRANSLATORS: %s is the rating from the movie database, for example 7.5.
-			details.append(_("Rating: %s") % self.item["rating"])
-		details.append(genres)
-		self.screen["MovieDetails"].text = " · ".join(str(value) for value in details if value) or self.localDetails
+		self.updateDetails()
 		self.screen["MovieLibraryStatus"].text = _("Movie database unavailable") if result.get("error") else ""
 		if self.screen["MoviePoster"].downstream_elements:
 			self.artwork.load(self.item.get("poster"), self.posterSize, self.posterLoaded)

@@ -31,6 +31,16 @@ class MovieInfo(Converter):
 			raise ElementError(f"'{token}' is not <ShortDescription|MetaDescription|FullDescription|RecordServiceName|FileSize> for MovieInfo converter")
 		Converter.__init__(self, token)
 
+	@staticmethod
+	def formatFileSize(fileSize):
+		if fileSize >= 100000 * 1024 * 1024:
+			result = _("%.0f GB") % (fileSize / (1024.0 * 1024.0 * 1024.0))
+		elif fileSize >= 100000 * 1024:
+			result = _("%.2f GB") % (fileSize / (1024.0 * 1024.0 * 1024.0))
+		else:
+			result = _("%.0f MB") % (fileSize / (1024.0 * 1024.0))
+		return result
+
 	@cached
 	def getText(self):
 		def formatDescription(description, extended):
@@ -69,12 +79,7 @@ class MovieInfo(Converter):
 					else:
 						fileSize = info.getInfoObject(service, iServiceInformation.sFileSize)
 						if fileSize is not None:
-							if fileSize >= 100000 * 1024 * 1024:
-								text = _("%.0f GB") % (fileSize / (1024.0 * 1024.0 * 1024.0))
-							elif fileSize >= 100000 * 1024:
-								text = _("%.2f GB") % (fileSize / (1024.0 * 1024.0 * 1024.0))
-							else:
-								text = _("%.0f MB") % (fileSize / (1024.0 * 1024.0))
+							text = self.formatFileSize(fileSize)
 				case self.MOVIE_REC_SERVICE_NAME:
 					text = ServiceReference(info.getInfoString(service, iServiceInformation.sServiceref)).getServiceName()
 				case self.MOVIE_REC_SERVICE_REF:

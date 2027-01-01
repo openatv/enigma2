@@ -3,7 +3,7 @@ from enigma import eTimer
 from Components.International import international
 
 
-# For more information about using NumericalTextInput see /doc/NUMERICALTEXTINPUT
+# For more information about using NumericalTextInput see /doc/NUMERICALTEXTINPUT.md
 #
 class NumericalTextInput:
 	MAP_SEARCH_UPCASE = "SearchUpper"  # NOTE: Legacy interface for previous and deprecated versions of NumericalTextInput.

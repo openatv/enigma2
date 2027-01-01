@@ -67,6 +67,7 @@ eDVBVolumecontrol::eDVBVolumecontrol()
 #endif // DREAMNEXTGEN
 #endif // HAVE_ALSA
 	mute_zero = false;
+	m_seekMute = false;
 	m_VolumeOffset = 0;
 	volumeUnMute();
 	setVolume(100, 100);
@@ -401,16 +402,16 @@ int eDVBVolumecontrol::setVolume(int left, int right)
 	/* HW Master applies to all paths going through default→softvol→dmix. */
 	if (ensureMixer() && mainVolume)
 	{
-		da_set_master(mainVolume, muted ? 0 : leftVol,
+		da_set_master(mainVolume, isSilenced() ? 0 : leftVol,
 		              alsa_has_db, alsa_min_db, alsa_max_db);
 		if (snd_mixer_selem_has_playback_switch(mainVolume))
-			snd_mixer_selem_set_playback_switch_all(mainVolume, muted ? 0 : 1);
+			snd_mixer_selem_set_playback_switch_all(mainVolume, isSilenced() ? 0 : 1);
 	}
 	if (s_volume_change_cb)
-		s_volume_change_cb(muted ? 0 : leftVol);
+		s_volume_change_cb(isSilenced() ? 0 : leftVol);
 #else
 	if (mainVolume)
-		snd_mixer_selem_set_playback_volume_all(mainVolume, muted ? 0 : leftVol);
+		snd_mixer_selem_set_playback_volume_all(mainVolume, isSilenced() ? 0 : leftVol);
 #endif // DREAMNEXTGEN
 #else
 	/* convert to -1dB steps */
@@ -444,7 +445,7 @@ int eDVBVolumecontrol::setVolume(int left, int right)
 		else if (mute_zero)
 		{
 			mute_zero = false;
-			if(!muted)
+			if (!isSilenced())
 				ioctl(fd, AUDIO_SET_MUTE, false);
 		}
 #endif
@@ -465,7 +466,7 @@ int eDVBVolumecontrol::setVolume(int left, int right)
 		else if (mute_zero)
 		{
 			mute_zero = false;
-			if(!muted)
+			if (!isSilenced())
 				CFile::writeInt("/proc/stb/audio/j1_mute", 0);
 		}
 	}
@@ -474,104 +475,84 @@ int eDVBVolumecontrol::setVolume(int left, int right)
 }
 
 /**
- * @brief Mutes the volume for the DVB (Digital Video Broadcasting) system.
+ * @brief Applies the current mute state to the hardware.
  *
- * This function mutes the volume by setting the playback volume to zero if ALSA (Advanced Linux Sound Architecture) 
- * is available. If ALSA is not available, it uses the DVB API to mute the audio. Additionally, it writes to a 
- * specific file to ensure the mixer is muted due to exclusive access in the driver.
- *
- * @note The function sets the `muted` member variable to true to indicate that the volume is muted.
+ * The audio is silent while the user mute, the seek mute or the forced mute
+ * at volume 0 is active. Otherwise the stored volume is restored.
  */
-void eDVBVolumecontrol::volumeMute()
+void eDVBVolumecontrol::applyMute()
 {
+	const bool silent = isSilenced() || mute_zero;
 #ifdef HAVE_ALSA
-	eDebug("[eDVBVolumecontrol] Set volume ALSA Mute.");
+	eDebug("[eDVBVolumecontrol] Set volume ALSA %s, L=%d.", silent ? "Mute" : "unMute", leftVol);
 #if defined(DREAMNEXTGEN) || defined(GTX_DVB_AV)
-	muted = true;
 	if (ensureMixer() && mainVolume)
 	{
-		da_set_master(mainVolume, 0,
+		/* before the Master is up, so the switch does not click */
+		if (!silent)
+			da_mute_outputs(alsaMixerHandle, false);
+		da_set_master(mainVolume, silent ? 0 : leftVol,
 		              alsa_has_db, alsa_min_db, alsa_max_db);
 		if (snd_mixer_selem_has_playback_switch(mainVolume))
-			snd_mixer_selem_set_playback_switch_all(mainVolume, 0);
+			snd_mixer_selem_set_playback_switch_all(mainVolume, silent ? 0 : 1);
 		/* after the Master is down, so the switch does not click */
-		da_mute_outputs(alsaMixerHandle, true);
+		if (silent)
+			da_mute_outputs(alsaMixerHandle, true);
 	}
 	if (s_volume_change_cb)
-		s_volume_change_cb(0);
+		s_volume_change_cb(silent ? 0 : leftVol);
 #else
 	if (mainVolume)
-		snd_mixer_selem_set_playback_volume_all(mainVolume, 0);
-	muted = true;
+		snd_mixer_selem_set_playback_volume_all(mainVolume, silent ? 0 : leftVol);
 #endif
 #else
 	int fd = openMixer();
 	if (fd >= 0)
 	{
 #ifdef DVB_API_VERSION
-		ioctl(fd, AUDIO_SET_MUTE, true);
+		ioctl(fd, AUDIO_SET_MUTE, silent);
 #endif
 		closeMixer(fd);
 	}
-	muted = true;
 
 	// Workaround because the mixer is opened exclusive in the driver
-	CFile::writeInt("/proc/stb/audio/j1_mute", 1);
+	CFile::writeInt("/proc/stb/audio/j1_mute", silent ? 1 : 0);
 #endif
 }
 
 /**
- * @brief Unmutes the volume control.
+ * @brief Sets the user mute.
+ */
+void eDVBVolumecontrol::volumeMute()
+{
+	muted = true;
+	applyMute();
+}
+
+/**
+ * @brief Clears the user mute.
  *
- * This function unmutes the volume control by setting the appropriate
- * volume levels and flags. It handles both ALSA and non-ALSA systems.
- *
- * For ALSA systems, it sets the playback volume to the stored left volume
- * level and updates the muted flag.
- *
- * For non-ALSA systems, it opens the mixer device, sends an ioctl command
- * to unmute the audio, and closes the mixer device. Additionally, it writes
- * to a specific file to handle a workaround for exclusive mixer access in
- * the driver.
- *
- * @note This function modifies the `muted` member variable.
+ * The audio stays silent while the seek mute is active.
  */
 void eDVBVolumecontrol::volumeUnMute()
 {
-#ifdef HAVE_ALSA
-	eDebug("[eDVBVolumecontrol] Set volume ALSA unMute to L=%d.", leftVol);
-#if defined(DREAMNEXTGEN) || defined(GTX_DVB_AV)
 	muted = false;
-	if (ensureMixer() && mainVolume)
-	{
-		/* before the Master is up, so the switch does not click */
-		da_mute_outputs(alsaMixerHandle, false);
-		da_set_master(mainVolume, leftVol,
-		              alsa_has_db, alsa_min_db, alsa_max_db);
-		if (snd_mixer_selem_has_playback_switch(mainVolume))
-			snd_mixer_selem_set_playback_switch_all(mainVolume, 1);
-	}
-	if (s_volume_change_cb)
-		s_volume_change_cb(leftVol);
-#else
-	if (mainVolume)
-		snd_mixer_selem_set_playback_volume_all(mainVolume, leftVol);
-	muted = false;
-#endif
-#else
-	int fd = openMixer();
-	if (fd >= 0)
-	{
-#ifdef DVB_API_VERSION
-		ioctl(fd, AUDIO_SET_MUTE, false);
-#endif
-		closeMixer(fd);
-	}
-	muted = false;
+	applyMute();
+}
 
-	// Workaround because the mixer is opened exclusive in the driver
-	CFile::writeInt("/proc/stb/audio/j1_mute", 0);
-#endif
+/**
+ * @brief Sets or clears the temporary mute used while winding.
+ *
+ * This does not change the user mute, and isMuted() does not report it.
+ *
+ * @param on True to silence the audio, false to return to the user mute state.
+ */
+void eDVBVolumecontrol::setSeekMute(bool on)
+{
+	if (m_seekMute == on)
+		return;
+	m_seekMute = on;
+	applyMute();
 }
 
 /**

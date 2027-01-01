@@ -251,8 +251,7 @@ class TimerEntry:
 			# If day is NOT in the list of repeated days OR if the day IS in the list of the repeated days,
 			# check, if event is currently running then, if findRunningEvent is false, go to the next event.
 			while ((day[localBegin.tm_wday] != 0) or (mktime(localRepeatedBeginDate) > mktime(localBegin)) or (day[localBegin.tm_wday] == 0 and (findRunningEvent and localEnd < localNow) or ((not findRunningEvent) and localBegin < localNow))):
-				localBegin = self.addOneDay(localBegin)
-				localEnd = self.addOneDay(localEnd)
+				localBegin, localEnd = self.addOneDay(localBegin, localEnd)
 			# We now have a struct_time representation of begin and end in localtime, but we have to calculate back to (GMT) seconds since epoch.
 			self.begin = int(mktime(localBegin))
 			self.end = int(mktime(localEnd))
@@ -260,12 +259,21 @@ class TimerEntry:
 				self.end += 1
 			self.timeChanged()
 
-	def addOneDay(self, timeStruct):
-		oldHour = timeStruct.tm_hour
-		newDate = (datetime(timeStruct.tm_year, timeStruct.tm_mon, timeStruct.tm_mday, timeStruct.tm_hour, timeStruct.tm_min, timeStruct.tm_sec) + timedelta(days=1)).timetuple()
-		if localtime(mktime(newDate)).tm_hour != oldHour:
-			return (datetime(timeStruct.tm_year, timeStruct.tm_mon, timeStruct.tm_mday, timeStruct.tm_hour, timeStruct.tm_min, timeStruct.tm_sec) + timedelta(days=2)).timetuple()
-		return newDate
+	def addOneDay(self, localBegin, localEnd):
+		def addDays(timeStruct, days):
+			return (datetime(*timeStruct[:6]) + timedelta(days=days)).timetuple()
+
+		def timeExists(timeStruct):
+			return localtime(mktime(timeStruct)).tm_hour == timeStruct.tm_hour
+
+		# Skip the day if begin or end is in the hour missing at the start of daylight saving.
+		# Both must move by the same number of days or the length of the timer changes.
+		newBegin = addDays(localBegin, 1)
+		newEnd = addDays(localEnd, 1)
+		if not timeExists(newBegin) or not timeExists(newEnd):
+			newBegin = addDays(localBegin, 2)
+			newEnd = addDays(localEnd, 2)
+		return newBegin, newEnd
 
 	def resetState(self):
 		self.state = self.StateWaiting

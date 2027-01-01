@@ -29,7 +29,7 @@ class VirtualKeyboardList(MenuList):
 			self.l.setFont(2, gFont(iconFont[0], iconFont[1]))
 
 
-# For more information about using VirtualKeyboard see /doc/VIRTUALKEYBOARD.
+# For more information about using VirtualKeyboard see /doc/VIRTUALKEYBOARD.md.
 #
 class VirtualKeyboard(Screen):
 	VKB_DONE_ICON = 0
@@ -58,7 +58,7 @@ class VirtualKeyboard(Screen):
 			self.VKB_SAVE_ICON: ("Save", "ENTERICON"),
 			self.VKB_SEARCH_ICON: ("Search", "ENTERICON"),
 			self.VKB_DONE_TEXT: ("Done", _("Done")),
-			self.VKB_ENTER_TEXT: ("Done", _("Enter")),
+			self.VKB_ENTER_TEXT: ("Enter", _("Enter")),
 			self.VKB_OK_TEXT: ("OK", _("OK")),
 			self.VKB_SAVE_TEXT: ("Save", _("Save")),
 			self.VKB_SEARCH_TEXT: ("Search", _("Search"))
