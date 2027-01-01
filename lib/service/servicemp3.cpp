@@ -1139,6 +1139,7 @@ eServiceMP3::eServiceMP3(eServiceReference ref)
 	m_vtt_live = false;
 	m_errorInfo.missing_codec = "";
 	m_decoder = NULL;
+	m_pip = false;
 	m_subs_to_pull_handler_id = m_notify_source_handler_id = m_notify_element_added_handler_id = 0;
 	m_cc_probe_pad = nullptr;
 	m_cc_probe_id = 0;
@@ -1599,7 +1600,8 @@ eServiceMP3::~eServiceMP3() {
 	// disconnect subtitle callback
 
 	if (dvb_subsink) {
-		g_signal_handler_disconnect(dvb_subsink, m_subs_to_pull_handler_id);
+		if (m_subs_to_pull_handler_id)
+			g_signal_handler_disconnect(dvb_subsink, m_subs_to_pull_handler_id);
 		if (m_subtitle_widget) {
 			int oldsubs = m_currentSubtitleStream; // remember the last subtitle stream
 			disableSubtitles();
@@ -1749,6 +1751,54 @@ void eServiceMP3::setCacheEntry(bool isAudio, int pid) {
 RESULT eServiceMP3::connectEvent(const sigc::slot<void(iPlayableService*, int)>& event, ePtr<eConnection>& connection) {
 	connection = new eConnection((iPlayableService*)this, m_event.connect(event));
 	return 0;
+}
+
+/**
+ * @brief Plays the service as Picture in Picture, video only on the second decoder.
+ *
+ * It must be called before start(). If it fails, the service must not be started.
+ *
+ * @param[in] target The decoder index, only 1 is supported.
+ * @param[in] noaudio Must be true, PiP has no audio.
+ * @return RESULT Returns 0 on success, or -1 if the service cannot play as PiP.
+ */
+RESULT eServiceMP3::setTarget(int target, bool noaudio) {
+	if (target != 1 || !noaudio || m_pip || m_state != stIdle || !m_gst_playbin || m_is_dash_pipeline)
+		return -1;
+
+	/* Release the shared sinks first, also if PiP is refused below. The main picture
+	 * may use them, and playbin stops its sinks when it is destroyed. */
+	m_pip = true;
+	removeCCProbe();
+	m_cc_available = false;
+	if (m_subs_to_pull_handler_id) {
+		g_signal_handler_disconnect(dvb_subsink, m_subs_to_pull_handler_id);
+		m_subs_to_pull_handler_id = 0;
+	}
+	guint flags = 0;
+	g_object_get(m_gst_playbin, "flags", &flags, NULL);
+	flags &= ~(GST_PLAY_FLAG_AUDIO | GST_PLAY_FLAG_TEXT);
+	GstElement* audiosink = gst_element_factory_make("fakesink", "pip_fakesink");
+	GstElement* videosink = gst_element_factory_make("dvbvideosink", "pip_videosink");
+	if (audiosink)
+		g_object_set(audiosink, "sync", FALSE, "async", FALSE, NULL);
+	g_object_set(m_gst_playbin, "flags", flags, "suburi", NULL, "text-sink", NULL,
+		"audio-sink", audiosink, "video-sink", videosink, NULL);
+
+#ifdef DREAMNEXTGEN
+	/* the video sink always uses the main video layer */
+	return -1;
+#else
+	if (!audiosink || !videosink || m_sourceinfo.is_audio || m_ref.getData(0) == 2)
+		return -1;
+	if (::access("/dev/dvb/adapter0/video1", F_OK) < 0
+		|| !g_object_class_find_property(G_OBJECT_GET_CLASS(videosink), "decoder")) {
+		eDebug("[eServiceMP3] no second video decoder for PiP");
+		return -1;
+	}
+	g_object_set(videosink, "decoder", (guint)target, "e2-sync", FALSE, "e2-async", FALSE, NULL);
+	return 0;
+#endif
 }
 
 /**
@@ -2552,7 +2602,7 @@ RESULT eServiceMP3::getPlayPosition(pts_t& pts) {
 	// if not this procedure needs to be altered.
 	// if ((dvb_audiosink || dvb_videosink) && !m_paused && !m_seeking_or_paused && !m_sourceinfo.is_hls)
 	bool got_decoder_time = false;
-	if ((dvb_audiosink || dvb_videosink) && !m_paused && !m_seeking_or_paused) {
+	if (!m_pip && (dvb_audiosink || dvb_videosink) && !m_paused && !m_seeking_or_paused) {
 		// eDebug("[eServiceMP3] getPlayPosition Check dvb_audiosink or dvb_videosink");
 		if (m_sourceinfo.is_audio && dvb_audiosink) {
 			g_signal_emit_by_name(dvb_audiosink, "get-decoder-time", &pos);
@@ -2840,7 +2890,7 @@ int eServiceMP3::getInfo(int w) {
 		case sBuffer:
 			return m_bufferInfo.bufferPercent;
 		case sVideoType: {
-			if (!dvb_videosink)
+			if (!dvb_videosink || m_pip)
 				return -1;
 			guint64 v = -1;
 			g_signal_emit_by_name(dvb_videosink, "get-video-codec", &v);
@@ -3316,6 +3366,8 @@ void eServiceMP3::clearBuffers(bool force) {
  * @return int Returns 0 on success, or -1 if the selection fails.
  */
 int eServiceMP3::selectAudioStream(int i, bool skipAudioFix, bool remember) {
+	if (m_pip) // PiP has no audio
+		return -1;
 	if (m_is_dash_pipeline) {
 		/* Single-track DASH pipeline; any non-zero index = unsupported. */
 		m_currentAudioStream = 0;
@@ -5704,7 +5756,7 @@ int eServiceMP3::getPCMDelay() {
  */
 void eServiceMP3::setAC3Delay(int delay) {
 	ac3_delay = delay;
-	if (!m_gst_playbin || m_state != stRunning)
+	if (!m_gst_playbin || m_state != stRunning || m_pip)
 		return;
 	else {
 		int config_delay_int = delay;
@@ -5738,7 +5790,7 @@ void eServiceMP3::setAC3Delay(int delay) {
  */
 void eServiceMP3::setPCMDelay(int delay) {
 	pcm_delay = delay;
-	if (!m_gst_playbin || m_state != stRunning)
+	if (!m_gst_playbin || m_state != stRunning || m_pip)
 		return;
 	else {
 		int config_delay_int = delay;
