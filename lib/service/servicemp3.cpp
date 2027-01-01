@@ -1468,16 +1468,8 @@ eServiceMP3::eServiceMP3(eServiceReference ref)
 	else
 		m_gst_playbin = gst_element_factory_make("playbin", "playbin");
 	if (m_gst_playbin) {
-		if (dvb_audiosink) {
-			if (m_sourceinfo.is_audio) {
-				g_object_set(dvb_audiosink, "e2-sync", TRUE, NULL);
-				g_object_set(dvb_audiosink, "e2-async", TRUE, NULL);
-			} else {
-				g_object_set(dvb_audiosink, "e2-sync", FALSE, NULL);
-				g_object_set(dvb_audiosink, "e2-async", FALSE, NULL);
-			}
+		if (dvb_audiosink)
 			g_object_set(m_gst_playbin, "audio-sink", dvb_audiosink, NULL);
-		}
 		if (dvb_videosink && !m_sourceinfo.is_audio) {
 			g_object_set(dvb_videosink, "e2-sync", FALSE, NULL);
 			g_object_set(dvb_videosink, "e2-async", FALSE, NULL);
@@ -1825,6 +1817,11 @@ RESULT eServiceMP3::start() {
 	m_base_mpegts = -1;  // Reset MPEGTS base for WebVTT at new start
 	m_prerolled = false;
 	if (m_gst_playbin) {
+		/* Not in the constructor, the sink applies it at once and the main picture may use it while PiP is created. */
+		if (dvb_audiosink && !m_pip && !m_is_dash_pipeline) {
+			const gboolean sync = m_sourceinfo.is_audio ? TRUE : FALSE;
+			g_object_set(dvb_audiosink, "e2-sync", sync, "e2-async", sync, NULL);
+		}
 		eDebug("[eServiceMP3] *** starting pipeline ****");
 		GstStateChangeReturn ret;
 		ret = gst_element_set_state(m_gst_playbin, GST_STATE_READY);
@@ -3894,7 +3891,7 @@ void eServiceMP3::gstBusCall(GstMessage* msg) {
 				m_stream_tags = result;
 			}
 
-			if (!m_coverart) {
+			if (!m_coverart && !m_pip) { // the file belongs to the main service
 				const GValue* gv_image = gst_tag_list_get_value_index(tags, GST_TAG_IMAGE, 0);
 				if (gv_image) {
 					GstBuffer* buf_image;

@@ -222,7 +222,8 @@ class PictureInPicture(Screen):
 				return 0
 			mp3Service = None
 			if ref.toString().startswith("4097"):
-				if BoxInfo.getItem("brand") != "vuplus":  # The second decoder of VU+ only plays from the demux.
+				# The second decoder of VU+ only plays from the demux. The video sink of Dream One/Two has no second decoder.
+				if BoxInfo.getItem("brand") != "vuplus" and not BoxInfo.getItem("DreamOneTwo"):
 					mp3Service = eServiceCenter.getInstance().play(ref)
 					if mp3Service and mp3Service.setTarget(1, True):
 						mp3Service = None
