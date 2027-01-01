@@ -4,6 +4,7 @@ from ipaddress import ip_address
 from json import loads
 from os.path import exists
 from pathlib import Path
+from re import IGNORECASE, compile, sub
 from socket import gaierror, getaddrinfo, gethostname
 from ssl import _create_unverified_context as SkipCertificateVerification, create_default_context
 from time import time
@@ -12,7 +13,7 @@ from urllib.request import HTTPDigestAuthHandler, HTTPHandler, HTTPPasswordMgrWi
 from xml.etree.ElementTree import ParseError, XML
 from twisted.internet.reactor import callFromThread, callInThread
 
-from enigma import eTimer
+from enigma import eLabel, eSize, eTimer
 
 from skin import parameters
 from Components.About import GetIPsFromNetworkInterfaces
@@ -25,11 +26,16 @@ from Components.Sources.StaticText import StaticText
 from Screens.MessageBox import MessageBox
 from Screens.Screen import Screen
 from Screens.Setup import Setup
+from Screens.VirtualKeyBoard import VirtualKeyBoard
 from Tools.BoundFunction import boundFunction
+from Tools.Hex2strColor import Hex2strColor
 from Tools.ServiceAction import ServiceAction
 
 # GLOBALS
 MODULE_NAME = __name__.split(".")[-1]
+LOG_OK = compile(r": (found|cache)|cardok", IGNORECASE)
+LOG_ERROR = compile(r"timeout|not found|rejected|error|fail|invalid|needinit", IGNORECASE)
+LOG_WARNING = compile(r"restart|disabled|warning|expired", IGNORECASE)
 CLIENT_ORDER = {"s": 0, "h": 1, "p": 2, "r": 3, "c": 4, "a": 5}  # Every other type follows.
 
 
@@ -252,6 +258,30 @@ class OSCamGlobals():
 			except ParseError:
 				pass
 		return ret, result
+
+	def hideLogNames(self, line):  # The same data that the client list hides: the IP addresses and the reader that answered.
+		if config.softcam.hideServerName.value:
+			line = sub(r"\b\d{1,3}(?:\.\d{1,3}){3}\b", lambda match: "\u2022" * len(match.group()), line)
+			line = sub(r"(\) by )(\S+)", lambda match: match.group(1) + "\u2022" * len(match.group(2)), line)
+		return line
+
+	def colorizeLog(self, lines, widget):  # The colors follow the text color of the skin, so they are readable on light and on dark backgrounds.
+		textColor = widget.getForegroundColor() & 0xFFFFFF
+		luminance = ((textColor >> 16) * 299 + (textColor >> 8 & 0xFF) * 587 + (textColor & 0xFF) * 114) // 1000
+		defaultColors = (0x00006400, 0x00A00000, 0x00804000) if luminance < 128 else (0x0060E060, 0x00FF8080, 0x00FFD060)
+		okColor, errorColor, warningColor = parameters.get("OSCamInfoLogColors", defaultColors)
+		result = []
+		for line in lines:
+			if LOG_OK.search(line):
+				color = okColor
+			elif LOG_ERROR.search(line):
+				color = errorColor
+			elif LOG_WARNING.search(line):
+				color = warningColor
+			else:
+				color = textColor
+			result.append(f"{Hex2strColor(color)}{self.hideLogNames(line)}")
+		return "\n".join(result)
 
 
 class OSCamInfo(Screen, OSCamGlobals):
@@ -552,7 +582,7 @@ class OSCamInfo(Screen, OSCamGlobals):
 		if getattr(self, "actionsClosed", True):
 			return
 		if logok:
-			self["logtext"].setText(result)
+			self["logtext"].setText(self.colorizeLog(result.splitlines(), self["logtext"]))
 			self["logtext"].moveBottom()
 		else:
 			self["extrainfos"].setText(_("Unexpected error accessing WebIF: %s") % result)
@@ -1080,63 +1110,167 @@ class OSCamInfoCapability(Screen, OSCamGlobals):
 
 
 class OSCamInfoLog(Screen, OSCamGlobals):
+	MAX_LINES = 300  # More than the default history of OSCam (loghistorylines = 256).
+	DEFAULT_INTERVAL = 5  # Seconds, used when the automatic update is disabled in the settings and the user starts it here.
+
 	skin = """
 		<screen name="OSCamInfoLog" position="center,center" size="1920,1080" backgroundColor="#10101010" title="OSCamInfo Log" flags="wfNoBorder" resolution="1920,1080">
-			<widget source="Title" render="Label" position="15,15" size="1905,60" font="Regular;40" halign="center" valign="center" foregroundColor="white" backgroundColor="#10101010" />
+			<widget source="Title" render="Label" position="15,15" size="1605,60" font="Regular;40" halign="left" valign="center" foregroundColor="white" backgroundColor="#10101010" />
 			<widget source="global.CurrentTime" render="Label" position="1635,15" size="260,60" font="Regular;40" halign="right" valign="center" foregroundColor="#0092CBDF" backgroundColor="#10101010">
 				<convert type="ClockToText">Format:%H:%M:%S</convert>
 			</widget>
-			<widget name="logtext" position="15,70" size="1890,995" font="Regular;24" halign="left" valign="top" padding="10,0,10,0" foregroundColor="black" backgroundColor="#ECEAF6" noWrap="0" scrollbarMode="showOnDemand" scrollbarForegroundColor="black" />
+			<widget name="logtext" position="15,85" size="1890,910" font="Regular;24" halign="left" valign="top" padding="10,0,10,0" foregroundColor="black" backgroundColor="#ECEAF6" noWrap="0" scrollbarMode="showOnDemand" scrollbarForegroundColor="black" />
+			<eLabel name="red" position="20,1010" size="10,65" backgroundColor="red" zPosition="1" />
+			<eLabel name="green" position="320,1010" size="10,65" backgroundColor="green" zPosition="1" />
+			<eLabel name="yellow" position="620,1010" size="10,65" backgroundColor="yellow" zPosition="1" />
+			<widget source="key_red" render="Label" position="40,1020" size="270,42" font="Regular;30" halign="left" valign="center" foregroundColor="grey" />
+			<widget source="key_green" render="Label" position="340,1020" size="270,42" font="Regular;30" halign="left" valign="center" foregroundColor="grey" />
+			<widget source="key_yellow" render="Label" position="640,1020" size="270,42" font="Regular;30" halign="left" valign="center" foregroundColor="grey" />
 		</screen>
 		"""
 
 	def __init__(self, session):
 		Screen.__init__(self, session)
 		self.skinName = "OSCamInfoLog"
-		self.setTitle(_("OSCamInfo: Log"))
+		self.logClosed = False
+		self.fetchInProgress = False
+		self.isOnline = True
+		self.lastLog = []  # Last answer of the WebIF, used to find the new lines.
+		self.logLines = []
+		self.filterText = ""
+		self.isLive = bool(config.oscaminfo.autoUpdateLog.value)
 		self["logtext"] = ScrollLabel(_("<no log found>"))
-		self["actions"] = HelpableActionMap(self, ["NavigationActions", "OkCancelActions"], {
+		self["key_red"] = StaticText(_("Clear"))
+		self["key_green"] = StaticText()
+		self["key_yellow"] = StaticText(_("Filter"))
+		self["actions"] = HelpableActionMap(self, ["NavigationActions", "OkCancelActions", "ColorActions"], {
 			"ok": (self.exit, _("Close the screen")),
 			"cancel": (self.exit, _("Close the screen")),
-			"pageUp": (self.keyPageUp, _("Move up a page")),
-			"up": (self.keyPageUp, _("Move up a page")),
-			"down": (self.keyPageDown, _("Move down a page")),
-			"pageDown": (self.keyPageDown, _("Move down a page"))
+			"red": (self.keyClear, _("Clear the lines shown on the screen")),
+			"green": (self.keyLive, _("Pause or continue the automatic update")),
+			"yellow": (self.keyFilter, _("Show only the lines with a given text")),
+			"top": (self["logtext"].goTop, _("Move to the first line / screen")),
+			"pageUp": (self["logtext"].goPageUp, _("Move up a page")),
+			"left": (self["logtext"].goPageUp, _("Move up a page")),
+			"up": (self["logtext"].goLineUp, _("Move up a line")),
+			"down": (self["logtext"].goLineDown, _("Move down a line")),
+			"right": (self["logtext"].goPageDown, _("Move down a page")),
+			"pageDown": (self["logtext"].goPageDown, _("Move down a page")),
+			"bottom": (self["logtext"].goBottom, _("Move to the last line / screen"))
 			}, prio=1, description=_("OSCamInfo Log Actions"))
 		self.loop = eTimer()
 		self.loop.callback.append(self._triggerLogUpdate)
+		self.onClose.append(self.closeLog)
 		self.onLayoutFinish.append(self.onLayoutFinished)
+		self.updateState()
 
 	def onLayoutFinished(self):
-		if config.oscaminfo.autoUpdateLog.value:
-			self.loop.start(config.oscaminfo.autoUpdateLog.value * 1000, False)
+		self.updateLoop()
 		self._triggerLogUpdate()
+
+	def updateLoop(self):
+		self.loop.stop()
+		if self.isLive:
+			self.loop.start((config.oscaminfo.autoUpdateLog.value or self.DEFAULT_INTERVAL) * 1000, False)
+
+	def updateState(self):  # The state is shown in the title, so every skin has it.
+		state = []
+		if not self.isOnline:
+			state.append(_("Offline"))
+		elif not self.isLive:
+			state.append(_("Paused"))
+		if self.filterText:
+			state.append(f"{_('Filter')}: {self.filterText}")
+		title = _("OSCamInfo: Log")
+		self.setTitle(f"{title} ({', '.join(state)})" if state else title)
+		self["key_green"].setText(_("Pause") if self.isLive else _("Continue"))
 
 	def _triggerLogUpdate(self):
 		"""Trigger log fetch in background thread"""
 		def fetchLog():
-			callFromThread(self._updateLogUI, *self.updateLog())
-		callInThread(fetchLog)
+			logok, result = False, ""
+			try:
+				logok, result = self.updateLog()
+			finally:
+				callFromThread(self._updateLogUI, logok, result)
+
+		if not self.fetchInProgress:
+			self.fetchInProgress = True
+			callInThread(fetchLog)
 
 	def _updateLogUI(self, logok, result):
 		"""Update log UI"""
-		if not hasattr(self, "loop"):  # Screen.doClose clears instance attributes before a pending request may finish.
+		if getattr(self, "logClosed", True):  # Screen.doClose clears instance attributes before a pending request may finish.
 			return
+		self.fetchInProgress = False
+		if logok != self.isOnline:
+			self.isOnline = logok
+			self.updateState()
 		if logok:
-			self["logtext"].setText(result)
-			self["logtext"].moveBottom()
+			lines = [line.strip() for line in result.splitlines() if line.strip() and line != "<no log found>"]
+			newLines = self.getNewLines(self.lastLog, lines)
+			self.lastLog = lines
+			if newLines:
+				logLines = self.logLines + newLines
+				self.logLines = logLines[-self.MAX_LINES:]
+				self.showLog(removedLines=logLines[:-self.MAX_LINES])
+		elif not self.logLines:
+			self["logtext"].setText(_("Unexpected error accessing WebIF: %s") % result)
+
+	def getNewLines(self, oldLines, lines):  # The last lines of the previous answer are the first ones of this answer.
+		for size in range(min(len(oldLines), len(lines)), 0, -1):
+			if oldLines[-size:] == lines[:size]:
+				return lines[size:]
+		return lines
+
+	def filterLines(self, lines):
+		filterText = self.filterText.lower()
+		return [line for line in lines if filterText in line.lower()]
+
+	def getLinesHeight(self, lines, logText):  # Long lines are wrapped, so measure them like ScrollLabel does.
+		if not lines:
+			return 0
+		width = logText.leftText.size().width()
+		return eLabel.calculateTextSize(logText.getFont(), self.colorizeLog(lines, logText), eSize(width, 10000), not logText.lineWrap).height()
+
+	def showLog(self, moveBottom=False, removedLines=None):
+		logText = self["logtext"]
+		if moveBottom or logText.isAtLastPage():
+			position = None
+		else:  # Do not move the text while the user is reading older lines, also when lines are removed at the top.
+			position = logText.currentPosition - self.getLinesHeight(self.filterLines(removedLines or []), logText)
+		lines = self.filterLines(self.logLines)
+		logText.setText(self.colorizeLog(lines, logText) if lines else _("<no log found>"))
+		if position is None:
+			logText.goBottom()
 		else:
-			self.loop.stop()
-			self["logtext"].setText(_("Unexpected error accessing WebIF: %s" % result))
+			logText.setPos(position)
 
-	def keyPageDown(self):
-		self["logtext"].pageDown()
+	def keyClear(self):
+		self.logLines = []
+		self.showLog()
 
-	def keyPageUp(self):
-		self["logtext"].pageUp()
+	def keyLive(self):
+		self.isLive = not self.isLive
+		self.updateState()
+		self.updateLoop()
+		if self.isLive:
+			self._triggerLogUpdate()
+
+	def keyFilter(self):
+		def filterCallback(text):
+			if text is not None:
+				self.filterText = text.strip()
+				self.updateState()
+				self.showLog(moveBottom=True)
+
+		self.session.openWithCallback(filterCallback, VirtualKeyBoard, title=_("Show only the lines with this text (empty for all):"), text=self.filterText)
+
+	def closeLog(self):
+		self.logClosed = True
+		self.loop.stop()
 
 	def exit(self):
-		self.loop.stop()
 		self.close()
 
 
