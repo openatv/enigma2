@@ -25,4 +25,4 @@ jobs:
           pip install pytest
 
       - name: Run Tests
-        run: pytest tests/github/ -v --tb=short -s
+        run: pytest tests/github/ tests/python/ -v --tb=short -s
