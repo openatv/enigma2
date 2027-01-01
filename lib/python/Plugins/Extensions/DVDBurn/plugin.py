@@ -3,7 +3,7 @@ from Plugins.Plugin import PluginDescriptor
 
 def main(session, **kwargs):
 	from .TitleList import TitleList
-	return session.open(TitleList.TitleList)
+	return session.open(TitleList)
 
 
 def main_add(session, service, **kwargs):
