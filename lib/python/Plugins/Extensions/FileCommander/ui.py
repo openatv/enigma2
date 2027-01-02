@@ -656,7 +656,7 @@ class FileCommander(Screen, NumericalTextInput, StatInfo):
 					for name in names:
 						msg.append(f"- '{name}'")
 				directory = self.targetColumn.getCurrentDirectory()
-				targetNames = [x for x in names if exists(join(directory, x))]
+				targetNames = [x for x in [basename(normpath(y)) for y in srcPaths] if exists(join(directory, x))]
 				count = len(targetNames)
 				if count > FILES_TO_LIST:
 					targetNames = targetNames[:FILES_TO_LIST]
@@ -1114,7 +1114,7 @@ class FileCommander(Screen, NumericalTextInput, StatInfo):
 					msg = [_("Move these directories/files?")]
 					for name in names:
 						msg.append(f"- '{name}'")
-				targetNames = [x for x in names if exists(join(directory, x))]
+				targetNames = [x for x in [basename(normpath(y)) for y in srcPaths] if exists(join(directory, x))]
 				count = len(targetNames)
 				if count > FILES_TO_LIST:
 					targetNames = targetNames[:FILES_TO_LIST]
