@@ -113,6 +113,7 @@ def InitUsageConfig():
 	config.workaround.wakeupwindow = ConfigSelectionNumber(default=5, stepwidth=5, min=5, max=60, wraparound=True)
 
 	config.usage = ConfigSubsection()
+	config.setupSections = ConfigSubsection()  # The states of the setup sections, these are added by the Setup class.
 
 	# "UserInterface" settings.
 	#

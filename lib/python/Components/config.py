@@ -608,6 +608,31 @@ class ConfigYesNo(ConfigBoolean):
 		ConfigBoolean.__init__(self, default=default, descriptions={False: _("No"), True: _("Yes")}, graphic=graphic)
 
 
+# This is a settings list entry that shows or hides the entries of its section.
+#
+# The state is stored immediately.  It does not depend on saving or canceling the
+# settings screen.
+#
+class ConfigSection(ConfigBoolean):
+	def __init__(self, default=True):
+		ConfigBoolean.__init__(self, default=default, graphic=False)
+		self.count = 0  # The number of entries in the section, this is set by the Setup class.
+
+	def handleKey(self, key, callback=None):
+		prev = self.value
+		ConfigBoolean.handleKey(self, key)
+		if self.value != prev:
+			self.save()
+			if callable(callback):
+				callback()
+
+	def getText(self):
+		return "" if self.value else ngettext("%d entry", "%d entries", self.count) % self.count
+
+	def getMulti(self, selected):
+		return ("text", self.getText())
+
+
 # This is the control, and base class, for date and time settings.
 #
 class ConfigDateTime(ConfigElement):

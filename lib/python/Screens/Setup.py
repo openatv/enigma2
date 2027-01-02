@@ -2,7 +2,7 @@ from gettext import dgettext
 from os.path import getmtime, join as pathjoin
 from xml.etree.ElementTree import fromstring
 
-from Components.config import ConfigBoolean, ConfigNothing, ConfigSelection, config
+from Components.config import ConfigBoolean, ConfigNothing, ConfigSection, ConfigSelection, ConfigSubsection, config
 from Components.ConfigList import ConfigListScreen
 from Components.Label import Label
 from Components.SystemInfo import BoxInfo, getBoxDisplayName
@@ -69,6 +69,7 @@ class Setup(ConfigListScreen, Screen, ProtectedScreen):
 			self.skinName.append("Setup%s" % setup)
 		self.skinName.append("Setup")
 		self.list = []
+		self.defaultItems = []  # Entries that were reset to their defaults.
 		xmlData = setupDom(self.setup, self.plugin)
 		allowDefault = False
 		for setup in xmlData.findall("setup"):
@@ -88,11 +89,17 @@ class Setup(ConfigListScreen, Screen, ProtectedScreen):
 			self.createSetup()
 		ConfigListScreen.changedEntry(self)
 
+	def keyDefault(self):
+		self.defaultItems = [x for x in self["config"].getAllItems() if len(x) > 1 and not isinstance(x[1], ConfigSection)]
+		ConfigListScreen.keyDefault(self)
+		self.createSetup()
+
 	def createSetup(self, appendItems=None, prependItems=None):
 		oldList = self.list
 		self.showDefaultChanged = False
 		self.graphicSwitchChanged = False
 		self.list = prependItems or []
+		self.hiddenItems = []
 		self.pendingHeading = None
 		title = None
 		xmlData = setupDom(self.setup, self.plugin)
@@ -111,6 +118,10 @@ class Setup(ConfigListScreen, Screen, ProtectedScreen):
 		if title:
 			title = dgettext(self.pluginLanguageDomain, title) if self.pluginLanguageDomain else _(title)
 		self.setTitle(title if title else _("Setup"))
+		# Entries that were reset must be saved or canceled even if they are no longer available.
+		available = [x[1] for x in self.list + self.hiddenItems if len(x) > 1]
+		self.hiddenItems.extend(x for x in self.defaultItems if x[1] not in available)
+		self["config"].hiddenItems = self.hiddenItems
 		if not self.list:
 			self["config"].setList(self.list)
 		elif self.list != oldList or self.showDefaultChanged or self.graphicSwitchChanged:
@@ -132,6 +143,11 @@ class Setup(ConfigListScreen, Screen, ProtectedScreen):
 					self.pendingHeading = None  # A heading also ends the preceding group when it is filtered out.
 				if including and include:
 					self.addItem(element, indent=indent)
+			elif element.tag == "section":
+				if including:
+					self.pendingHeading = None
+					if include:
+						self.addSection(element, indent=indent)
 			elif element.tag == "if":
 				indent = element.get("indent", indent)
 				if including:
@@ -141,13 +157,52 @@ class Setup(ConfigListScreen, Screen, ProtectedScreen):
 			elif element.tag == "else":
 				including = True
 
+	def addSection(self, element, indent=""):
+		parentList = self.list
+		self.list = []
+		self.addItems(element, indent=indent)
+		items = self.list
+		self.list = parentList
+		self.pendingHeading = None  # A heading does not continue after the end of a section.
+		if items:  # Sections without any available entries are not displayed.
+			section = self.getSection(element)
+			if section:
+				oldCount = section.count
+				section.count = sum(len(x) > 1 for x in items)  # Do not count headings.
+				itemText, itemDescription = self.getItemTexts(element)
+				self.list.append((self.formatItemText(itemText), section, self.formatItemText(itemDescription)))
+				if not section.value and section.count != oldCount:  # The count is not part of the list, so the entry needs to be redrawn.
+					self["config"].invalidate(self.list[-1])
+			if section is None or section.value:
+				self.list.extend(items)
+			else:
+				self.hiddenItems.extend(items)
+
+	def getSection(self, element):  # Get the config element with the state of the section, it is created when it is used for the first time.
+		def getConfigName(name):
+			name = "".join(x if x.isalnum() else "_" for x in name)
+			return f"key_{name}" if name == "content" or name.startswith("key_") or hasattr(ConfigSubsection, name) else name  # Do not use the names of ConfigSubsection attributes.
+
+		section = None
+		sectionKey = getConfigName(element.get("key", ""))
+		if sectionKey:
+			setupKey = getConfigName(f"{self.plugin}_{self.setup}" if self.plugin else self.setup)
+			if setupKey not in config.setupSections.dict():
+				setattr(config.setupSections, setupKey, ConfigSubsection())
+			sections = getattr(config.setupSections, setupKey)
+			if sectionKey not in sections.dict():
+				expanded = element.get("expanded", "yes").lower() in ("1", "enabled", "expanded", "on", "true", "yes")
+				setattr(sections, sectionKey, ConfigSection(default=expanded))
+			section = getattr(sections, sectionKey)
+		return section
+
+	def getItemTexts(self, element):
+		text = element.get("text", "??")
+		description = element.get("description", " ")
+		return (dgettext(self.pluginLanguageDomain, text), dgettext(self.pluginLanguageDomain, description)) if self.pluginLanguageDomain else (_(text), _(description))
+
 	def addItem(self, element, indent=""):
-		if self.pluginLanguageDomain:
-			itemText = dgettext(self.pluginLanguageDomain, element.get("text", "??"))
-			itemDescription = dgettext(self.pluginLanguageDomain, element.get("description", " "))
-		else:
-			itemText = _(element.get("text", "??"))
-			itemDescription = _(element.get("description", " "))
+		itemText, itemDescription = self.getItemTexts(element)
 		restart = element.get("restart", "").lower()
 		data = element.get("data", "").split(",")
 		indent = element.get("indent", indent)
@@ -262,7 +317,8 @@ class Setup(ConfigListScreen, Screen, ProtectedScreen):
 		if item in self["config"].list:  # If the item is in the config list position to that item.
 			return self["config"].list.index(item)
 		for pos, data in enumerate(self["config"].list):
-			if data[0] == item[0] and data[1] == item[1]:  # If the label and config class match then position to that item.
+			label = data[0][0] if isinstance(data[0], tuple) else data[0]  # The current item does not contain the indent.
+			if len(data) > 1 and len(item) > 1 and label == item[0] and data[1] is item[1]:  # If the label and config class match then position to that item.
 				return pos
 		return 0  # We can't match the item to the config list then position to the top of the list.
 
@@ -303,10 +359,11 @@ class SetupSummary(ScreenSummary):
 def setupDom(setup=None, plugin=None):
 	# Constants for checkItems()
 	ROOT_ALLOWED = ("setup", )  # Tags allowed in top level of setupxml entry.
-	ELEMENT_ALLOWED = ("item", "if")  # Tags allowed in top level of setup entry. # noqa F841
-	IF_ALLOWED = ("item", "if", "elif", "else")  # Tags allowed inside <if />.
-	AFTER_ELSE_ALLOWED = ("item", "if")  # Tags allowed after <elif /> or <else />.
-	CHILDREN_ALLOWED = ("setup", "if", )  # Tags that may have children.
+	ELEMENT_ALLOWED = ("item", "section", "if")  # Tags allowed in top level of setup entry. # noqa F841
+	IF_ALLOWED = ("item", "section", "if", "elif", "else")  # Tags allowed inside <if />.
+	AFTER_ELSE_ALLOWED = ("item", "section", "if")  # Tags allowed after <elif /> or <else />.
+	SECTION_ALLOWED = ("item", "if")  # Tags allowed inside <section />.
+	CHILDREN_ALLOWED = ("setup", "section", "if")  # Tags that may have children.
 	TEXT_ALLOWED = ("item", )  # Tags that may have non-whitespace text (or tail).
 	KEY_ATTRIBUTES = {  # Tags that have a reference key mandatory attribute.
 		"setup": "key",
@@ -314,6 +371,7 @@ def setupDom(setup=None, plugin=None):
 	}
 	MANDATORY_ATTRIBUTES = {  # Tags that have a list of mandatory attributes.
 		"setup": ("key", "title"),
+		"section": ("key", "text"),
 		"item": ("text", )
 	}
 
@@ -344,7 +402,7 @@ def setupDom(setup=None, plugin=None):
 			if element.tag in CHILDREN_ALLOWED:
 				if element.tag in reference:
 					key = element.get(reference[element.tag])
-				checkItems(element, key, allowed=IF_ALLOWED)
+				checkItems(element, key, allowed=SECTION_ALLOWED if element.tag == "section" else IF_ALLOWED)
 			elif element.tag == "else":
 				allowed = AFTER_ELSE_ALLOWED  # Another else and elif not permitted after else.
 			elif element.tag == "elif":
@@ -396,7 +454,7 @@ def setupdom(setup=None, plugin=None):
 # Only used in AudioSelection screen...
 #
 def getConfigMenuItem(configElement):
-	for item in setupDom().findall("./setup/item/."):
+	for item in setupDom().findall("./setup//item"):
 		if item.text == configElement:
 			return _(item.attrib["text"]), eval(configElement)
 	return "", None

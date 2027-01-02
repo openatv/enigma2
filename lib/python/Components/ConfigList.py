@@ -2,7 +2,7 @@ from enigma import eListbox, eListboxPythonConfigContent, ePoint, eRCInput, eTim
 
 from skin import parameters
 from Components.ActionMap import HelpableActionMap, HelpableNumberActionMap
-from Components.config import ActionKeys, ConfigBoolean, ConfigElement, ConfigInteger, ConfigMACText, ConfigNumber, ConfigSelection, ConfigSequence, ConfigService, ConfigText, config, configfile
+from Components.config import ActionKeys, ConfigBoolean, ConfigElement, ConfigInteger, ConfigMACText, ConfigNumber, ConfigSection, ConfigSelection, ConfigSequence, ConfigService, ConfigText, config, configfile
 from Components.GUIComponent import GUIComponent
 from Components.Pixmap import Pixmap
 from Components.SystemInfo import getBoxDisplayName
@@ -27,6 +27,7 @@ class ConfigList(GUIComponent):
 		height, borderWidth = parameters.get("ConfigListSlider", (17, 0))
 		self.l.setSlider(height, borderWidth)
 		self.list = list
+		self.hiddenItems = []  # Entries of collapsed sections.  These are not displayed but are still saved and canceled.
 		self.timer = eTimer()
 		self.onSelectionChanged = []
 		self.current = None
@@ -103,7 +104,7 @@ class ConfigList(GUIComponent):
 			self.l.invalidateEntry(self.__list.index(entry))
 
 	def isChanged(self):
-		for item in self.list:
+		for item in self.getAllItems():
 			if len(item) > 1 and item[1].isChanged():
 				return True
 		return False
@@ -127,6 +128,9 @@ class ConfigList(GUIComponent):
 				assert len(x) < 2 or isinstance(x[1], ConfigElement), "[ConfigList] Error: Entry in ConfigList '%s' must be a ConfigElement!" % str(x[1])
 
 	list = property(getList, setList)
+
+	def getAllItems(self):
+		return [*self.list, *self.hiddenItems]
 
 	def goTop(self):
 		if self.instance:
@@ -404,9 +408,10 @@ class ConfigListScreen:
 		self.keySelect()
 
 	def keyDefault(self):  # This method should be replaced in sub-classes that need help to reset the defaults.
-		for item in self["config"].getList():
-			item[1].setValue(item[1].default)
-			self["config"].invalidate(item)
+		for item in self["config"].getAllItems():
+			if len(item) > 1 and not isinstance(item[1], ConfigSection):
+				item[1].setValue(item[1].default)
+				self["config"].invalidate(item)
 
 	def keyText(self):
 		def keyTextCallback(callback=None):
@@ -496,11 +501,11 @@ class ConfigListScreen:
 
 	def saveAll(self):
 		quitData = ()
-		for item in self["config"].list:
+		for item in self["config"].getAllItems():
 			if len(item) > 1:
 				if item[1].isChanged():
 					itemText = item[0][0] if isinstance(item[0], tuple) else item[0]
-					if itemText.endswith("*"):
+					if itemText.endswith("*") and not quitData:  # A reboot has priority over a GUI restart.
 						quitData = (QUIT_RESTART, _("Restart GUI now?"))
 					elif itemText.endswith("#"):
 						quitData = (QUIT_REBOOT, _("Reboot %s %s now?") % getBoxDisplayName())
@@ -537,7 +542,7 @@ class ConfigListScreen:
 	def cancelConfirm(self, result):
 		if not result:
 			return
-		for item in self["config"].list:
+		for item in self["config"].getAllItems():
 			if len(item) > 1:
 				item[1].cancel()
 		if not hasattr(self, "closeParameters"):
