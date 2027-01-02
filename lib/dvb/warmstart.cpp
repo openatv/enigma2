@@ -298,7 +298,7 @@ bool eDVBWarmStart::load(std::string &device, int &voltage)
 	std::ifstream input(path);
 	// Consume once. A failed startup must not repeatedly replay the same file.
 	::unlink(path.c_str());
-	if (!input || !::access((path + ".disabled").c_str(), F_OK))
+	if (!input || !eSimpleConfig::getBool("config.usage.warmstart", false))
 		return false;
 	std::string magic, currentSignature, trailing;
 	Profile profile;
@@ -429,7 +429,7 @@ void eDVBWarmStart::save(int exitCode)
 	std::string currentSignature;
 	std::map<std::string, std::string> settings;
 	if ((exitCode != 1 && exitCode != 2 && exitCode != 3 && exitCode != 45) || lastTuned.device.empty()
-		|| !signature(currentSignature, settings) || lastTuned.signature != currentSignature
+		|| !signature(currentSignature, settings) || lastTuned.signature != currentSignature || settings["config.usage.warmstart"] != "True"
 		|| (!settings["config.usage.shutdownOK"].empty() && settings["config.usage.shutdownOK"] != "True") || lastTuned.service != startService(settings))
 	{
 		::unlink(path.c_str());
