@@ -348,11 +348,16 @@ class NetworkMountSetup(Setup):
 		]))
 		self.username = NoSave(ConfigText(default=default("username"), fixed_size=False))
 		self.password = NoSave(ConfigPassword(default=default("password")))
-		self.smbVersion = NoSave(ConfigSelection(default=default("smbVersion", "3.0") or "3.0", choices=[
+		smbVersion = default("smbVersion", "3.0")
+		smbVersionChoices = [
 			("3.0", "SMB3"),
 			("2.0", "SMB2"),
 			("1.0", _("Legacy (SMB1)"))
-		]))
+		]
+		if not smbVersion and default("protocol") == "cifs":  # Existing mount without "vers=", the kernel selects the version.
+			smbVersion = "auto"
+			smbVersionChoices.insert(0, ("auto", _("Automatic")))
+		self.smbVersion = NoSave(ConfigSelection(default=smbVersion or "3.0", choices=smbVersionChoices))
 		self.smbCharset = NoSave(ConfigSelection(default=default("smbCharset", "utf8") or "utf8", choices=[
 			("utf8", "UTF-8"),
 			("iso8859-1", "ISO8859-1"),
