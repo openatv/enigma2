@@ -196,10 +196,9 @@ public:
 	RESULT audioDelay(ePtr<iAudioDelay>& ptr);
 	RESULT cueSheet(ePtr<iCueSheet>& ptr);
 
+	RESULT setTarget(int target, bool noaudio = false);
+
 	// not implemented (yet)
-	RESULT setTarget(int target, bool noaudio = false) {
-		return -1;
-	}
 	RESULT frontendInfo(ePtr<iFrontendInformation>& ptr) {
 		ptr = nullptr;
 		return -1;
@@ -537,6 +536,7 @@ private:
 	void pushClosedCaptions();
 	static GstPadProbeReturn ccVideoProbe(GstPad* pad, GstPadProbeInfo* info, gpointer user_data);
 	sourceStream m_sourceinfo;
+	bool m_pip; // video only on the second decoder, see setTarget()
 	gulong m_subs_to_pull_handler_id, m_notify_source_handler_id, m_notify_element_added_handler_id;
 
 	RESULT seekToImpl(pts_t to);

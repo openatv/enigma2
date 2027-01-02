@@ -220,10 +220,17 @@ class PictureInPicture(Screen):
 				if not config.usage.hide_zap_errors.value:
 					Toast.instance.showToast("PiP...\n" + _("Connected transcoding, limit - no PiP!"), Toast.TYPE_ERROR, 5, replaceId="ZapPipError")
 				return 0
-			if ref.toString().startswith("4097"):  # Change to service type 1 and try to play a stream as type 1
-				ref = eServiceReference("1" + ref.toString()[4:])
+			mp3Service = None
+			if ref.toString().startswith("4097"):
+				# The second decoder of VU+ only plays from the demux. The video sink of Dream One/Two has no second decoder.
+				if BoxInfo.getItem("brand") != "vuplus" and not BoxInfo.getItem("DreamOneTwo"):
+					mp3Service = eServiceCenter.getInstance().play(ref)
+					if mp3Service and mp3Service.setTarget(1, True):
+						mp3Service = None
+				if not mp3Service:  # Change to service type 1 and try to play a stream as type 1.
+					ref = eServiceReference("1" + ref.toString()[4:])
 			self.session.nav.pnav.setPiPService(ref)
-			if not self.isPlayableForPipService(ref):
+			if not mp3Service and not self.isPlayableForPipService(ref):
 				is_sr = self.isCurrentStreamRelay
 				if is_sr:
 					if self.pipservice:
@@ -233,8 +240,8 @@ class PictureInPicture(Screen):
 					Toast.instance.showToast(_("No free tuner!"), Toast.TYPE_ERROR, 5, replaceId="ZapPipError")
 				return 0 if not is_sr else 2
 			print("[PictureInPicture] playing pip service", ref and ref.toString())
-			self.pipservice = eServiceCenter.getInstance().play(ref)
-			if self.pipservice and not self.pipservice.setTarget(1, True):
+			self.pipservice = mp3Service or eServiceCenter.getInstance().play(ref)
+			if self.pipservice and (mp3Service or not self.pipservice.setTarget(1, True)):
 				if hasattr(self, "dishpipActive") and self.dishpipActive is not None:
 					self.dishpipActive.startPiPService(ref)
 				self.pipservice.start()
