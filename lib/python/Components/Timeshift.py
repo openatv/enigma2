@@ -173,6 +173,8 @@ class InfoBarTimeshift:
 		self.pauseAfterStart = False
 		self.notifyAfterStart = False
 		self.requestedStartGeneration = None
+		self.pts_prepared_retry_generation = None
+		self.pts_prepared_retry_count = 0
 		self.checkEvents_value = config.timeshift.checkEvents.value
 		self.pts_starttime = time()
 		self.ptsAskUser_wait = False
@@ -182,6 +184,8 @@ class InfoBarTimeshift:
 		self.BgFileEraser = eBackgroundFileEraser.getInstance()  # Initialize eBackgroundFileEraser.
 		self.pts_delay_timer = eTimer()  # Initialize PTS delay timer.
 		self.pts_delay_timer.callback.append(self.autostartPermanentTimeshift)
+		self.pts_prepared_retry_timer = eTimer()
+		self.pts_prepared_retry_timer.callback.append(self.startPreparedTimeshift)
 		self.pts_mergeRecords_timer = eTimer()  # Initialize PTS merge recordings timer.
 		self.pts_mergeRecords_timer.callback.append(self.ptsMergeRecords)
 		self.pts_mergeCleanUp_timer = eTimer()  # Initialize PTS merge cleanup timer.
@@ -212,8 +216,6 @@ class InfoBarTimeshift:
 		self.pts_curevent_servicerefname = ""
 		self.pts_curevent_station = ""
 		self.pts_curevent_eventid = None
-		self.pts_curevent_eitbegin = -1  # Unpadded event times for the EIT lookup.
-		self.pts_curevent_eitend = -1
 		harddiskmanager.on_partition_list_change.append(self.ptsPartitionChanged)
 		self.onClose.append(self.ptsStorageClosed)
 		deferToThread(self.saveJournal.recoverMerges).addBoth(self.recoveredTimeshiftMerges)
@@ -297,6 +299,9 @@ class InfoBarTimeshift:
 			self.ptsSetNextPlaybackFile(f"pts_livebuffer_{self.pts_eventcount}")
 
 	def __serviceStarted(self):
+		self.pts_prepared_retry_timer.stop()
+		self.pts_prepared_retry_generation = None
+		self.pts_prepared_retry_count = 0
 		self.pauseAfterStart = self.notifyAfterStart = False
 		self.startGeneration += 1
 		self.service_changed = 1
@@ -311,6 +316,9 @@ class InfoBarTimeshift:
 	def __serviceEnd(self):
 		priorityHandoff = getattr(self, "recordingPriorityHandoff", None) is not None
 		self.startGeneration += 1
+		self.pts_prepared_retry_timer.stop()
+		self.pts_prepared_retry_generation = None
+		self.pts_prepared_retry_count = 0
 		entry = self.timeshiftRegistry.buffers.get(f"pts_livebuffer_{self.pts_eventcount}") if self.save_current_timeshift else None
 		if entry:
 			self.timeshiftRegistry.acquire(entry)
@@ -585,8 +593,6 @@ class InfoBarTimeshift:
 			self.finishTimeshiftBuffer()
 			if self.switchToLive:
 				self.releaseTimeshiftPlayback()
-			if self.switchToLive and not self.event_changed and not config.timeshift.startDelay.value:
-				self.pts_firstplayable = self.pts_eventcount + 1  # The user ended this time shift: rewinding a later one must not enter it.
 			self.__seekableStatusChanged()
 
 	def activateTimeshiftEnd(self, back=True):  # Activates time shift, and seeks to (almost) the end.
@@ -688,12 +694,30 @@ class InfoBarTimeshift:
 		self.ptsCleanTimeshiftFolder(justZapped=False)
 
 	def autostartPermanentTimeshift(self):
+		# PTS_AUTOSTART_TSID_RETRY_15S
+		self.ptsDebug('AUTOSTART entered generation=%r delay=%r event_changed=%r enabled=%r' % (self.startGeneration, config.timeshift.startDelay.value, self.event_changed, self.timeshiftEnabled()))
 		if self.pts_delay_timer.isActive():
-			self.pts_delay_timer.stop()
-		if (config.timeshift.startDelay.value and not self.timeshiftEnabled()) or self.event_changed:
-			self.activatePermanentTimeshift()
+		    self.pts_delay_timer.stop()
+		if not ((config.timeshift.startDelay.value and not self.timeshiftEnabled()) or self.event_changed):
+		    self.pts_autostart_retries = 0
+		    return
+		if self.session.screen["Standby"].boolean or (config.timeshift.stopWhileRecording.value and self.pts_record_running):
+		    self.pts_autostart_retries = 0
+		    return
+		if not self.ptsLiveTVStatus():
+		    self.pts_autostart_retries = getattr(self, "pts_autostart_retries", 0) + 1
+		    self.ptsDebug('AUTOSTART WAIT retry=%r' % self.pts_autostart_retries)
+		    if self.pts_autostart_retries <= 15:
+		        self.pts_delay_timer.start(1000, True)
+		    else:
+		        self.pts_autostart_retries = 0
+		    return
+		self.pts_autostart_retries = 0
+		self.ptsDebug('AUTOSTART READY calling activation')
+		self.activatePermanentTimeshift()
 
 	def activatePermanentTimeshift(self):
+		self.ptsDebug('ACTIVATE CHECK standby=%r recording=%r live=%r' % (self.session.screen['Standby'].boolean, self.pts_record_running, self.ptsLiveTVStatus()))
 		if self.session.screen["Standby"].boolean or not self.ptsLiveTVStatus() or (config.timeshift.stopWhileRecording.value and self.pts_record_running):
 			self.pauseAfterStart = self.notifyAfterStart = False
 			return False
@@ -708,8 +732,10 @@ class InfoBarTimeshift:
 				self.activateTimeshiftEndAndPause()
 			self.pauseAfterStart = self.notifyAfterStart = False
 			return True
+		self.ptsDebug('ACTIVATE accepted generation=%r storagePreparing=%r' % (self.startGeneration, self.storagePreparing))
 		self.requestedStartGeneration = self.startGeneration
 		if not self.storagePreparing:
+			self.ptsDebug('STORAGE_PREPARE path=%r' % config.timeshift.path.value)
 			self.storagePreparing = True
 			path = config.timeshift.path.value
 			deferToThread(self.prepareTimeshiftFolder, path).addBoth(self.timeshiftStoragePrepared, self.startGeneration, path)
@@ -717,6 +743,7 @@ class InfoBarTimeshift:
 
 	def timeshiftStoragePrepared(self, result, generation, path):
 		self.storagePreparing = False
+		self.ptsDebug('STORAGE_PREPARED generation=%r current=%r result=%s' % (generation, self.startGeneration, type(result).__name__))
 		if generation != self.startGeneration or path != config.timeshift.path.value:
 			if self.requestedStartGeneration == self.startGeneration:
 				self.activatePermanentTimeshift()
@@ -726,18 +753,56 @@ class InfoBarTimeshift:
 			return
 		self.ptsStorage = result
 		self.cleanupStartRequest = (generation, path)
+		self.ptsDebug('CLEANUP_REQUEST generation=%r path=%r' % (generation, path))
 		self.ptsCleanTimeshiftFolder(justZapped=self.pts_justzapped)
 		self.pts_justzapped = False
 
 	def startPreparedTimeshift(self):
+		self.pts_prepared_retry_timer.stop()
+		self.ptsDebug('PREPARED_START generation=%r retry=%r' % (self.startGeneration, self.pts_prepared_retry_count))
+
+		# Reject retries belonging to an older service.
+		if (self.pts_prepared_retry_generation is not None and
+				self.pts_prepared_retry_generation != self.startGeneration):
+			self.pts_prepared_retry_generation = None
+			self.pts_prepared_retry_count = 0
+			self.pauseAfterStart = self.notifyAfterStart = False
+			return
+
+		if self.session.screen["Standby"].boolean or (config.timeshift.stopWhileRecording.value and self.pts_record_running):
+			self.pts_prepared_retry_generation = None
+			self.pts_prepared_retry_count = 0
+			self.pauseAfterStart = self.notifyAfterStart = False
+			return
+
+		# Wait for IPTV service information to become ready.
+		if not self.ptsLiveTVStatus():
+			if self.pts_prepared_retry_generation != self.startGeneration:
+				self.pts_prepared_retry_generation = self.startGeneration
+				self.pts_prepared_retry_count = 0
+			self.pts_prepared_retry_count += 1
+			self.ptsDebug('PREPARED_START WAIT retry=%r' % self.pts_prepared_retry_count)
+			if self.pts_prepared_retry_count <= 15:
+				self.pts_prepared_retry_timer.start(1000, True)
+				return
+			self.pts_prepared_retry_generation = None
+			self.pts_prepared_retry_count = 0
+			self.pauseAfterStart = self.notifyAfterStart = False
+			return
+
+		self.pts_prepared_retry_generation = None
+		self.pts_prepared_retry_count = 0
+		self.ptsDebug('PREPARED_START attempting activation')
 		if self.activatePreparedTimeshift():
 			if self.pauseAfterStart:
 				self.activateTimeshiftEndAndPause()
 			if self.notifyAfterStart:
 				self.session.showInfo(_("[Timeshift] Restarting time shift!"))
-		self.pauseAfterStart = self.notifyAfterStart = False
+		if getattr(self, 'pts_demux_retry_generation', None) != self.startGeneration:
+			self.pauseAfterStart = self.notifyAfterStart = False
 
 	def activatePreparedTimeshift(self):
+		self.ptsDebug('PREPARED_ACTIVATE REJECT standby=%r recording=%r live=%r' % (self.session.screen['Standby'].boolean, self.pts_record_running, self.ptsLiveTVStatus()))
 		if self.session.screen["Standby"].boolean or not self.ptsLiveTVStatus() or (config.timeshift.stopWhileRecording.value and self.pts_record_running):
 			return False
 		# (Re)start time shift now.
@@ -761,14 +826,38 @@ class InfoBarTimeshift:
 				self.pts_nextplaying = 0
 				self.ptsSetNextPlaybackFile("")
 		self.event_changed = False
+		self.ptsDebug('PREPARED_ACTIVATE getTimeshift')
 		ts = self.getTimeshift()
 		if ts is None:
 			self.ptsAbortTimeshift(_("Time shift could not be started. Please check the storage device and available space."))
 			return False
 		wasEnabled = ts.isTimeshiftEnabled()
-		if not wasEnabled and ts.startTimeshift():
+		self.ptsDebug('PREPARED_ACTIVATE startTimeshift failed')
+		start_result = ts.startTimeshift() if not wasEnabled else False
+		self.ptsDebug('START_RESULT wasEnabled=%r returned=%r' % (wasEnabled, start_result))
+		if not wasEnabled and start_result == -2:
+			generation = self.startGeneration
+			if getattr(self, 'pts_demux_retry_generation', None) != generation:
+				self.pts_demux_retry_generation = generation
+				self.pts_demux_retry_count = 0
+			self.pts_demux_retry_count += 1
+			if self.pts_demux_retry_count <= 15:
+				self.pts_prepared_retry_generation = generation
+				self.pts_prepared_retry_count = self.pts_demux_retry_count
+				self.ptsDebug('DEMUX_NOT_READY retry=%d/15' % self.pts_demux_retry_count)
+				self.pts_prepared_retry_timer.start(1000, True)
+				return False
+			self.ptsDebug('DEMUX_RETRY_EXHAUSTED')
+			self.pts_demux_retry_generation = None
+			self.pts_demux_retry_count = 0
 			self.ptsAbortTimeshift(_("Time shift could not be started. Please check the storage device and available space."))
 			return False
+		else:
+			self.pts_demux_retry_generation = None
+			self.pts_demux_retry_count = 0
+			if not wasEnabled and start_result:
+				self.ptsAbortTimeshift(_("Time shift could not be started. Please check the storage device and available space."))
+				return False
 		if not wasEnabled or self.pts_eventcount == 0:
 			self.pts_eventcount += 1  # Update internal event counter.
 			if (BoxInfo.getItem("machinebuild") == "vuuno" or BoxInfo.getItem("machinebuild") == "vuduo") and exists("/proc/stb/lcd/symbol_timeshift"):
@@ -825,11 +914,15 @@ class InfoBarTimeshift:
 		return (mount[0], mount[1])
 
 	def ptsAbortTimeshift(self, message, detail=None, stop=True, notify=False):
+		self.ptsDebug('ABORT message=%r detail=%r stop=%r manual=%r' % (message, detail, stop, self.pauseAfterStart or self.notifyAfterStart))
 		manualStart = self.pauseAfterStart or self.notifyAfterStart
 		self.startGeneration += 1
 		self.requestedStartGeneration = None
 		self.pauseAfterStart = self.notifyAfterStart = False
 		# Do not stop independent copy/merge jobs or delete previously saved buffers.
+		self.pts_prepared_retry_timer.stop()
+		self.pts_prepared_retry_generation = None
+		self.pts_prepared_retry_count = 0
 		for timer in (self.pts_delay_timer, self.pts_cleanUp_timer, self.pts_cleanEvent_timer, self.ts_rewind_timer,
 			self.pts_SeekBack_timer, self.pts_StartSeekBackTimer, self.pts_SeekToPos_timer, self.pts_CheckFileChanged_timer,
 			self.pts_blockZap_timer, self.pts_FileJump_timer):
@@ -1142,6 +1235,7 @@ class InfoBarTimeshift:
 				self.ptsAskUser("space_and_save" if self.isSeekable() else "space")
 			elif self.timeshiftEnabled() and time() - self.pts_starttime > 3600 * config.timeshift.maxHours.value:
 				self.ptsAskUser("time_and_save" if self.isSeekable() else "time")
+		self.ptsDebug('CLEANUP_FINISHED result=%s request=%r' % (type(result).__name__, self.cleanupStartRequest))
 		request = self.cleanupStartRequest
 		self.cleanupStartRequest = None
 		if request:
@@ -1186,39 +1280,32 @@ class InfoBarTimeshift:
 		return freespace
 
 	def ptsGetEventInfo(self):
-		# Do not carry an event ID or recording end time across channels without EPG.
-		self.pts_curevent_begin = int(self.pts_starttime)
-		self.pts_curevent_end = 0
-		self.pts_curevent_description = ""
-		self.pts_curevent_eventid = None
-		self.pts_curevent_eitbegin = -1
-		self.pts_curevent_eitend = -1
-		self.pts_curevent_servicerefname = ""
-		self.pts_curevent_station = ""
-		event = None
-		try:
-			serviceRef = self.session.nav.getCurrentlyPlayingServiceOrGroup()
-			if serviceRef is not None:
-				self.pts_curevent_servicerefname = serviceRef.toString()
-				info = eServiceCenter.getInstance().info(serviceRef)
-				if info:
-					self.pts_curevent_station = info.getName(serviceRef)
-			service = self.session.nav.getCurrentService()
-			info = service and service.info()
-			event = info and info.getEvent(0)
-		except Exception as err:
-			print(f"[Timeshift] Getting event information failed: {err}")
-		self.pts_curevent_name = self.pts_curevent_station or _("Timeshift")
-		if event is not None:
-			curEvent = parseEvent(event)
-			self.pts_curevent_begin = int(curEvent[0])
-			self.pts_curevent_end = int(curEvent[1])
-			self.pts_curevent_name = curEvent[2]
-			self.pts_curevent_description = curEvent[3]
-			self.pts_curevent_eventid = curEvent[4]
-			self.pts_curevent_eitbegin = event.getBeginTime()
-			self.pts_curevent_eitend = self.pts_curevent_eitbegin + event.getDuration()
+	    event = None
+	    try:
+	        serviceref = self.session.nav.getCurrentlyPlayingServiceOrGroup()
+	        serviceHandler = eServiceCenter.getInstance()
+	        info = serviceHandler.info(serviceref)
+	        self.pts_curevent_servicerefname = serviceref.toString()
+	        self.pts_curevent_station = info.getName(serviceref)
+	        service = self.session.nav.getCurrentService()
+	        info = service and service.info()
+	        event = info and info.getEvent(0)
+	    except Exception as err:
+	        print(f"[Timeshift] Getting event information failed: {err}")
 
+	    if event is not None:
+	        curEvent = parseEvent(event)
+	        self.pts_curevent_begin = int(curEvent[0])
+	        self.pts_curevent_end = int(curEvent[1])
+	        self.pts_curevent_name = curEvent[2]
+	        self.pts_curevent_description = curEvent[3]
+	        self.pts_curevent_eventid = curEvent[4]
+	    else:
+	        self.pts_curevent_begin = int(self.pts_starttime)
+	        self.pts_curevent_end = int(self.pts_starttime) + 86400
+	        self.pts_curevent_name = self.pts_curevent_station or _("Timeshift")
+	        self.pts_curevent_description = ""
+	        self.pts_curevent_eventid = None
 	def ptsFrontpanelActions(self, action=None):
 		if self.session.nav.RecordTimer.isRecording() or BoxInfo.getItem("NumFrontpanelLEDs", 0) == 0:
 			return
@@ -1276,18 +1363,19 @@ class InfoBarTimeshift:
 		self.timeshiftRegistry.writeMetadata(entry, content)
 
 	def timeshiftMetadataWritten(self, result, entry):
-		failed = isinstance(result, Failure)
-		entry.pendingWrites -= 1
-		if not entry.pendingWrites:
-			entry.sidecarsReady.set()
-		self.timeshiftRegistry.release(entry, failed=failed)
-		if failed:
-			if entry.active:
-				entry.autosave = False
-				self.ptsAbortTimeshift(_("Unable to update the time shift buffer."), str(result.value))
-			else:
-				self.ptsSaveTimeshiftFailed(str(result.value))
-
+	    if isinstance(result, int) and result != 0:
+	        result = Failure(OSError(_("Unable to write the time shift event information.")))
+	    failed = isinstance(result, Failure)
+	    entry.pendingWrites -= 1
+	    if not entry.pendingWrites:
+	        entry.sidecarsReady.set()
+	    self.timeshiftRegistry.release(entry, failed=failed)
+	    if failed:
+	        entry.autosave = False
+	        detail = str(result.value) if isinstance(result, Failure) else str(result)
+	        print(f"[Timeshift] Sidecar write failed; keeping native timeshift active: {detail}")
+	        if not entry.active:
+	            self.ptsSaveTimeshiftFailed(detail)
 	def ptsRecordCurrentEvent(self, task=None):
 		recording = RecordTimerEntry(ServiceReference(self.session.nav.getCurrentlyPlayingServiceOrGroup()), time(), self.pts_curevent_end, self.pts_curevent_name, self.pts_curevent_description, self.pts_curevent_eventid, afterEvent=AFTEREVENT.AUTO, justplay=False, always_zap=False, dirname=preferredTimeShiftRecordingPath())
 		self.recordTimeshiftContinuation(recording, task)
@@ -1399,14 +1487,7 @@ class InfoBarTimeshift:
 					self.timeshiftRegistry.acquire(entry)
 					entry.pendingWrites += 1
 					entry.sidecarsReady.clear()
-					arguments = (entry, eEPGCache.getInstance().saveEventToFile, serviceref, self.pts_curevent_eventid, self.pts_curevent_eitbegin, self.pts_curevent_eitend)
-
-					def writeEvent(result):
-						return deferToThread(self.timeshiftRegistry.writeEvent, *arguments)
-
-					# Run the EIT updates of one buffer in submission order, they share one file.
-					deferred = entry.eventWrite.addBoth(writeEvent) if entry.eventWrite else writeEvent(None)
-					entry.eventWrite = deferred.addBoth(self.timeshiftMetadataWritten, entry)
+					deferToThread(self.timeshiftRegistry.writeEvent, entry, eEPGCache.getInstance().saveEventToFile, serviceref, self.pts_curevent_eventid, -1, -1).addBoth(self.timeshiftMetadataWritten, entry)
 			except Exception as err:
 				print(f"[Timeshift] Error: {str(err)}")
 
@@ -1709,13 +1790,22 @@ class InfoBarTimeshift:
 									config.timeshift.isRecording.value = True
 									break
 
+	def ptsDebug(self, message):
+	    try:
+	        with open('/media/hdd/PTS_AUTOSTART_TRACE.log', 'a') as f:
+	            f.write('%.3f %s\n' % (time(), message))
+	    except Exception:
+	        pass
+
 	def ptsLiveTVStatus(self):
-		service = self.session.nav.getCurrentService()
-		info = service and service.info()
-		sTSID = info and info.getInfo(iServiceInformation.sTSID) or -1
-		return not (sTSID is None or sTSID == -1)
-
-
+	    service = self.session.nav.getCurrentService()
+	    info = service and service.info()
+	    if not info:
+	        return False
+	    sTSID = info.getInfo(iServiceInformation.sTSID)
+	    state = (bool(info), sTSID)
+	    if getattr(self, '_pts_debug_live_state', object()) != state: self._pts_debug_live_state = state; self.ptsDebug('LIVE_STATUS info=%r tsid=%r' % state)
+	    return sTSID is not None and sTSID >= 0
 class CopyTimeshiftJob(Job):
 	def __init__(self, toolbox, cmdline, srcfile, destfile, eventname):
 		Job.__init__(self, _("Saving time shift files"))
