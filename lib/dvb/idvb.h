@@ -780,7 +780,7 @@ public:
 	/* Force the push thread's read position to the given byte offset.
 	 * Default no-op — only used by RAM timeshift where the normal
 	 * cue-sheet seek path (through tstools) is not available. */
-	virtual void forceSourcePosition(off_t /*offset*/) {}
+	virtual void forceSourcePosition(off_t /*offset*/) { /* Nothing to do. */ }
 	virtual RESULT seekSourcePosition(off_t /*offset*/) { return -1; }
 
 		/* skipping must be done with a cue sheet */

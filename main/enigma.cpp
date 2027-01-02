@@ -470,19 +470,19 @@ bool checkLogin(const char *user, const char *password)
 		if (buffer)
 		{
 			struct passwd pwd = {};
-			struct passwd *pwdresult = NULL;
+			struct passwd *pwdresult = nullptr;
 			std::string crypt;
 			getpwnam_r(user, &pwd, buffer, 4096, &pwdresult);
 			if (pwdresult)
 			{
 				struct crypt_data cryptdata = {};
-				char *cryptresult = NULL;
+				char *cryptresult = nullptr;
 				cryptdata.initialized = 0;
 				crypt = pwd.pw_passwd;
 				if (crypt == "*" || crypt == "x")
 				{
 					struct spwd spwd = {};
-					struct spwd *spwdresult = NULL;
+					struct spwd *spwdresult = nullptr;
 					getspnam_r(user, &spwd, buffer, 4096, &spwdresult);
 					if (spwdresult)
 					{

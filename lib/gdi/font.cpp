@@ -732,8 +732,8 @@ void eTextPara::setFont(Font *fnt, Font *replacement, Font *fallback)
 					    &replacement_font->size) != 0))
 		{
 			eDebug("[eTextPara] setFont: FTC_Manager_Lookup_Size replacement_font failed!");
-			replacement_font = 0; // Optional, go on without it.
-			replacement_face = 0;
+			replacement_font = nullptr; // Optional, go on without it.
+			replacement_face = nullptr;
 		}
 	}
 	if (current_font)
@@ -759,8 +759,8 @@ void eTextPara::setFont(Font *fnt, Font *replacement, Font *fallback)
 					    &fallback_font->size) != 0))
 		{
 			eDebug("[eTextPara] setFont: FTC_Manager_Lookup_Size fallback_font failed!");
-			fallback_font = 0; // Optional, go on without it.
-			fallback_face = 0;
+			fallback_font = nullptr; // Optional, go on without it.
+			fallback_face = nullptr;
 		}
 	}
 	previous=0;
@@ -1179,7 +1179,7 @@ void eTextPara::blit(gDC &dc, const ePoint &offset, const gRGB &cbackground, con
 			} 
 			else if (surface->bpp == 32)
 			{
-				opcode = (m_blend) ? 4 : 3;
+				opcode = m_blend ? 4 : 3;
 
 				for (int i=0; i<16; ++i)
 				{

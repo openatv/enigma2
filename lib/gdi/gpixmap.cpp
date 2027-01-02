@@ -757,12 +757,12 @@ void gPixmap::drawRectangle(const gRegion& region, const eRect& area, const gRGB
 	const uint8_t GRADIENT_VERTICAL = 1;
 	uint32_t backColor = backgroundColor.argb();
 	backColor ^= 0xFF000000;
-	uint32_t borderCol = (borderWidth) ? borderColor.argb() : 0;
+	uint32_t borderCol = borderWidth ? borderColor.argb() : 0;
 	borderCol ^= 0xFF000000;
 	uint32_t* gradientBuf = nullptr;
 
 	const int maxGradientSize = (direction == GRADIENT_VERTICAL) ? area.height() : area.width();
-	const int gradientSize = (gradientFullSize) ? MAX(gradientFullSize, maxGradientSize) : maxGradientSize;
+	const int gradientSize = gradientFullSize ? MAX(gradientFullSize, maxGradientSize) : maxGradientSize;
 	if (!direction)
 		gradientBuf = createGradientBuffer2(gradientSize, backgroundColor, backgroundColor);
 	else if (gradientColors.size() == 2 || gradientColors.at(1) == gradientColors.at(2))

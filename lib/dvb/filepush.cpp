@@ -50,7 +50,7 @@ static void ignore_but_report_signals()
 	sigset_t sigmask;
 	sigemptyset(&sigmask);
 	sigaddset(&sigmask, SIGUSR1);
-	pthread_sigmask(SIG_UNBLOCK, &sigmask, NULL);
+	pthread_sigmask(SIG_UNBLOCK, &sigmask, nullptr);
 #endif
 
 	/* Set signal to NOT restart syscalls so we can detect -EINTR.
@@ -628,7 +628,7 @@ int eFilePushThreadRecorder::read_dmx(int fd, void *m_buffer, int size)
 				b = buf + 16 + i;
 				int pid = (b[1] & 0x1F) * 256 + b[2];
 
-				if ((b[3] & 0x80)) /* Mark decryption failed if not decrypted by enigma. */
+				if (b[3] & 0x80) /* Mark decryption failed if not decrypted by enigma. */
 				{
 					if ((errs++ % 100) == 0)
 						eDebug("decrypt errs %d, pid %d, m_buffer %p, pos %d, buf %p, i %d: %02X %02X %02X %02X", errs, pid, m_buffer, pos, buf, i, b[0], b[1], b[2], b[3]);

@@ -102,9 +102,7 @@ eDABDecoder::eDABDecoder(uint32_t serviceId, uint16_t ensembleId, const AudioCal
 	m_pad_decoder.SetMOTAppType(12); // unencrypted MOT in X-PAD
 }
 
-eDABDecoder::~eDABDecoder()
-{
-}
+eDABDecoder::~eDABDecoder() = default;
 
 std::vector<eDABDecoder::ServiceInfo> eDABDecoder::serviceList() const
 {

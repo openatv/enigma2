@@ -35,7 +35,7 @@ int eFBCTunerManager::ReadProcInt(int fe_index, const std::string & entry)
 #ifdef HAVE_DM_FBC
 	return(value == "A" ? 0 : 1);
 #else
-	return(value);
+	return value;
 #endif
 
 }
@@ -228,7 +228,7 @@ eFBCTunerManager::eFBCTunerManager(ePtr<eDVBResourceManager> res_mgr)
 eFBCTunerManager::~eFBCTunerManager()
 {
 	if(m_instance == this)
-		m_instance = (eFBCTunerManager*)0;
+		m_instance = (eFBCTunerManager*)nullptr;
 }
 
 void eFBCTunerManager::SetProcFBCID(int fe_id, int fbc_connect, bool fbc_is_linked)
@@ -310,7 +310,7 @@ bool eFBCTunerManager::IsSameFBCSet(int fe_a, int fe_b) const
 	b = m_tuners.find(fe_b);
 
 	if((a == m_tuners.end()) || (b == m_tuners.end()))
-		return(false);
+		return false;
 
 	return(a->second.set_id == b->second.set_id);
 }
@@ -320,7 +320,7 @@ bool eFBCTunerManager::IsRootFE(eDVBRegisteredFrontend *fe) const
 	tuners_t::const_iterator a;
 
 	if((a = m_tuners.find(FESlotID(fe))) == m_tuners.end())
-		return(false);
+		return false;
 
 	return a->second.is_root;
 }
@@ -370,7 +370,7 @@ long eFBCTunerManager::GetFELink(eDVBRegisteredFrontend *ptr)
 	if(link == 0)
 		link = -1;
 
-	return(link);
+	return link;
 }
 
 eDVBRegisteredFrontend *eFBCTunerManager::FrontendGetLinkPtr(eDVBFrontend *fe, link_ptr_t link_type)
@@ -380,8 +380,8 @@ eDVBRegisteredFrontend *eFBCTunerManager::FrontendGetLinkPtr(eDVBFrontend *fe, l
 
 	switch(link_type)
 	{
-		case(link_prev): data_type = eDVBFrontend::LINKED_PREV_PTR; break;
-		case(link_next): data_type = eDVBFrontend::LINKED_NEXT_PTR; break;
+		case link_prev: data_type = eDVBFrontend::LINKED_PREV_PTR; break;
+		case link_next: data_type = eDVBFrontend::LINKED_NEXT_PTR; break;
 		default: return(GetFEPtr(-1));
 	}
 
@@ -403,8 +403,8 @@ void eFBCTunerManager::FrontendSetLinkPtr(eDVBRegisteredFrontend *fe, link_ptr_t
 
 	switch(link_type)
 	{
-		case(link_prev): data_type = eDVBFrontend::LINKED_PREV_PTR; break;
-		case(link_next): data_type = eDVBFrontend::LINKED_NEXT_PTR; break;
+		case link_prev: data_type = eDVBFrontend::LINKED_PREV_PTR; break;
+		case link_next: data_type = eDVBFrontend::LINKED_NEXT_PTR; break;
 		default: return;
 	}
 
@@ -418,7 +418,7 @@ eDVBRegisteredFrontend *eFBCTunerManager::GetHead(eDVBRegisteredFrontend *fe)
 	while((prev_fe = FrontendGetLinkPtr(fe, link_prev)))
 		fe = prev_fe;
 
-	return(fe);
+	return fe;
 }
 
 eDVBRegisteredFrontend *eFBCTunerManager::GetTail(eDVBRegisteredFrontend *fe)
@@ -428,7 +428,7 @@ eDVBRegisteredFrontend *eFBCTunerManager::GetTail(eDVBRegisteredFrontend *fe)
 	while((next_fe = FrontendGetLinkPtr(fe, link_next)))
 		fe = next_fe;
 
-	return(fe);
+	return fe;
 }
 
 eDVBRegisteredFrontend *eFBCTunerManager::GetSimulFE(eDVBRegisteredFrontend *fe) const
@@ -465,7 +465,7 @@ void eFBCTunerManager::DisconnectLink(eDVBRegisteredFrontend *link_fe, eDVBRegis
 		eTrace("	[*][eFBCTunerManager::DisconnectLink] disconnect %d->%d %s", FESlotID(prev_fe), FESlotID(link_fe), simulate?"(simulate)":"");
 
 	FrontendSetLinkPtr(link_fe, link_prev, (eDVBRegisteredFrontend *)0);
-	FrontendSetLinkPtr(link_fe, link_next, (eDVBRegisteredFrontend *)0);
+	FrontendSetLinkPtr(link_fe, link_next, (eDVBRegisteredFrontend *)nullptr);
 	FrontendSetLinkPtr(prev_fe, link_next, next_fe);
 
 	if (next_fe)
@@ -509,7 +509,7 @@ int eFBCTunerManager::IsCompatibleWith(ePtr<iDVBFrontendParameters> &feparm, eDV
 
 
 		/* connect link */
-		ConnectLink(link_fe, /*prev_fe*/fe_insert_point, /*next_fe*/(eDVBRegisteredFrontend *)0, simulate);
+		ConnectLink(link_fe, /*prev_fe*/fe_insert_point, /*next_fe*/(eDVBRegisteredFrontend *)nullptr, simulate);
 
 		/* enable linked fe */
 		link_fe->m_frontend->setEnabled(true);
@@ -529,7 +529,7 @@ int eFBCTunerManager::IsCompatibleWith(ePtr<iDVBFrontendParameters> &feparm, eDV
 
 
 		/* disconnect link */
-		DisconnectLink(link_fe, /*prev_fe*/fe_insert_point, /*next_fe*/(eDVBRegisteredFrontend *)0, simulate);
+		DisconnectLink(link_fe, /*prev_fe*/fe_insert_point, /*next_fe*/(eDVBRegisteredFrontend *)nullptr, simulate);
 
 		/* disable linked fe */
 		link_fe->m_frontend->setEnabled(false);
@@ -560,9 +560,9 @@ void eFBCTunerManager::AddLink(eDVBRegisteredFrontend *leaf, eDVBRegisteredFront
 
 	// find the entry where to insert the leaf, it must be between slotid(leaf)-1 and slotid(leaf)+1
 
-	leaf_next			= (eDVBRegisteredFrontend *)0;
-	leaf_insert_after	= (eDVBRegisteredFrontend *)0;
-	leaf_insert_before	= (eDVBRegisteredFrontend *)0;
+	leaf_next			= (eDVBRegisteredFrontend *)nullptr;
+	leaf_insert_after	= (eDVBRegisteredFrontend *)nullptr;
+	leaf_insert_before	= (eDVBRegisteredFrontend *)nullptr;
 
 	for(leaf_current = root; leaf_current; leaf_current = leaf_next)
 	{
@@ -592,8 +592,8 @@ void eFBCTunerManager::AddLink(eDVBRegisteredFrontend *leaf, eDVBRegisteredFront
 
 		if(IsRootFE(simul_root))
 		{
-			leaf_insert_after = (eDVBRegisteredFrontend *)0;
-			leaf_insert_before = (eDVBRegisteredFrontend *)0;
+			leaf_insert_after = (eDVBRegisteredFrontend *)nullptr;
+			leaf_insert_before = (eDVBRegisteredFrontend *)nullptr;
 
 			for(leaf_current = simul_root; leaf_current; leaf_current = leaf_next)
 			{
@@ -742,7 +742,7 @@ bool eFBCTunerManager::IsFBCLink(int fe_id) const
 	std::map<int, tuner_t>::const_iterator it;
 
 	if((it = m_tuners.find(fe_id)) == m_tuners.end())
-		return(false);
+		return false;
 
 	return(!it->second.is_root);
 }

@@ -175,7 +175,7 @@ gPixmap *eWindowStyleSkinned::tiledEdge(struct borderSet &border, int index, boo
 	return strip;
 }
 
-void eWindowStyleSkinned::drawBorder(gPainter &painter, const eRect &pos, struct borderSet &border, int what, int flags)
+void eWindowStyleSkinned::drawBorder(gPainter &painter, const eRect &pos, struct borderSet &border, int /*what*/, int flags)
 {
 	int x = pos.left(), xm = pos.right();
 

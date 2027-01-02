@@ -205,6 +205,7 @@ static inline bool dreambcm_bcm_trace_enabled()
 }
 static inline void dreambcm_bcm_dump_stats(const char *, bool = false)
 {
+	// Nothing to do.
 }
 #endif
 
@@ -515,7 +516,7 @@ static void dreambcm_bcm_restore_accumulate(bool restore)
 }
 #endif
 
-int exec_list(const char *reason)
+int exec_list([[maybe_unused]] const char *reason)
 {
 	int ret;
 	struct

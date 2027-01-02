@@ -43,7 +43,7 @@ RESULT eRamServicePlay::startTimeshift() {
 	if (!recorder) {
 		eWarning("[eRamServicePlay] Failed to get recorder - RAM timeshift aborted");
 		m_ram_ring.reset();
-		m_record = 0;
+		m_record = nullptr;
 		return -3;
 	}
 
@@ -69,7 +69,7 @@ RESULT eRamServicePlay::startTimeshift() {
 	if (sret < 0) {
 		eWarning("[eRamServicePlay] record->start() failed: %d", sret);
 		m_ram_recorder = nullptr;
-		m_record = 0;
+		m_record = nullptr;
 		m_ram_ring.reset();
 		::unlink("/tmp/ram_timeshift.ap");
 		::unlink("/tmp/ram_timeshift.sc");
@@ -195,7 +195,7 @@ RESULT eRamServicePlay::stopTimeshift(bool swToLive) {
 		// use-after-free: eFilePushThread holds a raw pointer to the source
 		// and may be mid-read.
 		m_record->stop();
-		m_record = 0;
+		m_record = nullptr;
 	}
 
 	// Safe to release now — push thread is guaranteed stopped (stop() joins).

@@ -294,7 +294,7 @@ public:
 		std::string language_code; /* iso-639, if available. */
 		std::string codec; /* clear text codec description */
 		std::string title;
-		audioStream() : pad(0) {}
+		audioStream() : pad(nullptr) {}
 
 		bool operator==(const audioStream& rhs) const { return type == rhs.type && language_code == rhs.language_code && codec == rhs.codec; }
 
@@ -307,7 +307,7 @@ public:
 		std::string title;
 		/* -1 for video metadata; otherwise eCea608Decoder payload type. */
 		int cc_payload_type = -1;
-		subtitleStream() : pad(0) {}
+		subtitleStream() : pad(nullptr) {}
 
 
 		bool operator==(const subtitleStream& rhs) const { return type == rhs.type && language_code == rhs.language_code && title == rhs.title && cc_payload_type == rhs.cc_payload_type; }

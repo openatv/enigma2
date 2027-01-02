@@ -939,8 +939,8 @@ void eListbox::recalcSizeAlignment(bool scrollbarVisible)
 	if (m_orientation != orVertical && m_item_alignment != itemAlignLeftTop)
 	{
 
-		int xscrollBar = (m_orientation == orGrid) ? ((scrollbarVisible) ? m_scrollbar->size().width() + m_scrollbar_offset : 0) : 0;
-		int yscrollBar = (m_orientation == orHorizontal) ? ((scrollbarVisible) ? m_scrollbar->size().height() + m_scrollbar_offset : 0) : 0;
+		int xscrollBar = (m_orientation == orGrid) ? (scrollbarVisible ? m_scrollbar->size().width() + m_scrollbar_offset : 0) : 0;
+		int yscrollBar = (m_orientation == orHorizontal) ? (scrollbarVisible ? m_scrollbar->size().height() + m_scrollbar_offset : 0) : 0;
 		int xfullSpace = size().width() - xscrollBar;
 		int yfullSpace = size().height() - yscrollBar;
 		m_x_itemSpace = m_style.m_selection_width + m_defined_spacing.x();
@@ -1364,7 +1364,7 @@ void eListbox::setOrientation(uint8_t newOrentation)
 
 void eListbox::setItemSpacing(const ePoint &spacing, bool innerOnly)
 {
-	if ((spacing.x() >= 0 && spacing.y() >= 0))
+	if (spacing.x() >= 0 && spacing.y() >= 0)
 	{
 		m_spacing = spacing;
 		m_defined_spacing = spacing;

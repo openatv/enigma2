@@ -1187,7 +1187,7 @@ PyObject *eDVBServiceList::getContent(const char* format, bool sorted)
 
 		ret = PyList_New(services);
 		if (!ret)
-			return NULL;
+			return nullptr;
 		std::list<eServiceReference>::iterator it(tmplist.begin());
 
 		for (int cnt=0; cnt < services; ++cnt)
@@ -1197,7 +1197,7 @@ PyObject *eDVBServiceList::getContent(const char* format, bool sorted)
 			if (retcount > 1 && !tuple)
 			{
 				Py_DECREF(ret);
-				return NULL;
+				return nullptr;
 			}
 			for (int i=0; i < retcount; ++i)
 			{
@@ -1269,7 +1269,7 @@ PyObject *eDVBServiceList::getContent(const char* format, bool sorted)
 					Py_XDECREF(tmp);
 					Py_XDECREF(tuple);
 					Py_DECREF(ret);
-					return NULL;
+					return nullptr;
 				}
 				if (tmp)
 				{
@@ -1303,7 +1303,7 @@ RESULT eDVBServiceList::getNext(eServiceReference &ref)
 RESULT eDVBServiceList::startEdit(ePtr<iMutableServiceList> &res)
 {
 	res = 0;
-	m_edit_db = 0;
+	m_edit_db = nullptr;
 	if (m_parent.flags & eServiceReference::canDescent) // bouquet
 	{
 		ePtr<iDVBChannelList> db;
@@ -2310,11 +2310,11 @@ RESULT eDVBServicePlay::stop()
 	// A stopped service can outlive its demux. Release the subtitle readers
 	// before the demux is reused, without clearing the cached track selection.
 	m_subtitle_sync_timer->stop();
-	m_new_dvb_subtitle_page_connection = 0;
-	m_new_subtitle_stream_connection = 0;
-	m_new_subtitle_page_connection = 0;
-	m_subtitle_parser = 0;
-	m_teletext_parser = 0;
+	m_new_dvb_subtitle_page_connection = nullptr;
+	m_new_subtitle_stream_connection = nullptr;
+	m_new_subtitle_page_connection = nullptr;
+	m_subtitle_parser = nullptr;
+	m_teletext_parser = nullptr;
 	m_dvb_subtitle_pages.clear();
 	m_subtitle_pages.clear();
 
@@ -2326,10 +2326,10 @@ RESULT eDVBServicePlay::stop()
 
 	// Whoever still holds this service must not keep its picture on the screen (and its
 	// decoder busy) while the next one plays.
-	m_video_event_connection = 0;
+	m_video_event_connection = nullptr;
 	if (m_cue)
-		m_cue->setDecodingDemux(0, 0);
-	m_decoder = 0;
+		m_cue->setDecodingDemux(nullptr, nullptr);
+	m_decoder = nullptr;
 	return 0;
 }
 
@@ -2478,7 +2478,7 @@ RESULT eDVBServicePlay::setFastForward_internal(int ratio, bool final_seek)
 		{
 			long long _skipmode = skipmode;
 #ifndef GTX_DVB_AV /* the pictures are timed by their PTS there */
-			if ((m_current_video_pid_type == eDVBServicePMTHandler::videoStream::vtH265_HEVC))
+			if (m_current_video_pid_type == eDVBServicePMTHandler::videoStream::vtH265_HEVC)
 			{
 				if (ratio < 0)
 					_skipmode = skipmode * 3;
@@ -3678,7 +3678,7 @@ RESULT eDVBServicePlay::startTimeshift()
 		directory.push_back('\0');
 		if (!mkdtemp(directory.data()))
 		{
-			m_record = 0;
+			m_record = nullptr;
 			return -4;
 		}
 		m_timeshift_directory = directory.data();
@@ -3698,7 +3698,7 @@ RESULT eDVBServicePlay::startTimeshift()
 		_releaseTimeshiftDirectory(false);
 		m_timeshift_directory.clear();
 		m_timeshift_file.clear();
-		m_record = 0;
+		m_record = nullptr;
 		return -4;
 	}
 	// Check the opened file as well as the Python-side mount check: an unmount
@@ -3737,7 +3737,7 @@ RESULT eDVBServicePlay::startTimeshift()
 		_releaseTimeshiftDirectory(true);
 		m_timeshift_directory.clear();
 		m_timeshift_file.clear();
-		m_record = 0;
+		m_record = nullptr;
 		return -4;
 	}
 	m_record->enableAccessPoints(false); // no need for AP information during shift
@@ -3749,7 +3749,7 @@ RESULT eDVBServicePlay::startTimeshift()
 	if (m_record->start())
 	{
 		eWarning("[eDVBServicePlay] unable to start time shift recorder");
-		m_record = 0;
+		m_record = nullptr;
 		m_timeshift_enabled = 0;
 		if (m_timeshift_fd >= 0)
 		{
@@ -3810,7 +3810,7 @@ RESULT eDVBServicePlay::stopTimeshift(bool swToLive)
 	if (m_record)
 	{
 		result = m_record->stop();
-		m_record = 0;
+		m_record = nullptr;
 	}
 
 	m_timeshift_enabled = 0;
@@ -4959,7 +4959,7 @@ void eDVBServicePlay::checkSubtitleTiming()
 			}
 		} else
 		{
-			m_subtitle_sync_timer->start(wait / 90, 1);
+			m_subtitle_sync_timer->start(wait / 90, true);
 			break;
 		}
 	}

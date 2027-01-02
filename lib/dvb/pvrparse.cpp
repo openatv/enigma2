@@ -798,7 +798,7 @@ int eMPEGStreamInformationWriter::stopSave(void)
 			goto write_ap_error;
 		}
 		FILE *handle = f.handle;
-		f.handle = NULL;
+		f.handle = nullptr;
 		if (fclose(handle) < 0)
 		{
 			_setWriteError(errno);
@@ -859,7 +859,7 @@ void eMPEGStreamInformationWriter::writeStructureEntry(off_t offset, unsigned lo
 }
 
 eMPEGStreamInformationWriter::PendingWrite::PendingWrite():
-	m_buffer(NULL),
+	m_buffer(nullptr),
 	m_aio(),
 	_pending(false),
 	_error(0)
@@ -929,7 +929,7 @@ int eMPEGStreamInformationWriter::PendingWrite::poll()
 		if (error || result < 0 || static_cast<size_t>(result) != m_aio.aio_nbytes)
 			_error = error > 0 ? error : (result < 0 && errno ? errno : EIO);
 		free(m_buffer);
-		m_buffer = NULL;
+		m_buffer = nullptr;
 	}
 	if (_error)
 		errno = _error;

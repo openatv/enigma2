@@ -113,10 +113,10 @@ public:
 // --- MOTManagerObserver -----------------------------------------------------------------
 class MOTManagerObserver {
 public:
-	virtual ~MOTManagerObserver() {}
+	virtual ~MOTManagerObserver() = default;
 
-	virtual void MOTFileCompleted(const MOT_FILE& /*file*/) {}
-	virtual void MOTFileProgress(const double /*fraction*/) {}
+	virtual void MOTFileCompleted(const MOT_FILE& /*file*/) { /* Nothing to do. */ }
+	virtual void MOTFileProgress(const double /*fraction*/) { /* Nothing to do. */ }
 };
 
 

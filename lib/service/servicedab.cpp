@@ -1559,9 +1559,7 @@ private:
 
 DEFINE_REF(eStaticServiceDABInfo);
 
-eStaticServiceDABInfo::eStaticServiceDABInfo()
-{
-}
+eStaticServiceDABInfo::eStaticServiceDABInfo() = default;
 
 RESULT eStaticServiceDABInfo::getName(const eServiceReference &ref, std::string &name)
 {
@@ -1974,7 +1972,7 @@ bool eServiceDABRecord::startRTLSDR()
 	m_sdr_worker.reset(new eDABSDRWorker(channel, serviceId, std::string(),
 		[this](const uint8_t *data, size_t length, uint64_t, bool) { writeAudio(data, length); },
 		eDABSDRWorker::PCMCallback(),
-		[](const uint8_t *, size_t, int) { },
+		[](const uint8_t *, size_t, int) { /* Nothing to do. */ },
 		eDABSDRWorker::SPIImageCallback(), eDABSDRWorker::SPICallback(), eDABSDRWorker::MOTCallback(),
 		m_worker_pump));
 	if (!m_sdr_worker->start())
@@ -3699,7 +3697,7 @@ RESULT eServiceDAB::rdsDecoder(ePtr<iRdsDecoder> &ptr) { ptr = this; return 0; }
 RESULT eServiceDAB::stream(ePtr<iStreamableService> &ptr) { ptr = nullptr; return -1; }
 RESULT eServiceDAB::streamed(ePtr<iStreamedService> &ptr) { ptr = nullptr; return -1; }
 RESULT eServiceDAB::keys(ePtr<iServiceKeys> &ptr) { ptr = nullptr; return -1; }
-void eServiceDAB::setQpipMode(bool, bool) { }
+void eServiceDAB::setQpipMode(bool, bool) { /* Nothing to do. */ }
 
 std::string eServiceDAB::getText(int x)
 {
@@ -3721,8 +3719,8 @@ std::string eServiceDAB::getText(int x)
 	return std::string();
 }
 
-void eServiceDAB::showRassSlidePicture() { }
-void eServiceDAB::showRassInteractivePic(int, int) { }
+void eServiceDAB::showRassSlidePicture() { /* Nothing to do. */ }
+void eServiceDAB::showRassInteractivePic(int, int) { /* Nothing to do. */ }
 
 ePyObject eServiceDAB::getRassInteractiveMask()
 {

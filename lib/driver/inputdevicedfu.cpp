@@ -89,7 +89,7 @@ bool eDreamBleDfuSession::send(uint8_t command, const uint8_t *data, size_t size
 void eDreamBleDfuSession::notify()
 {
 	m_state = NOTIFY;
-	send(0xd0, 0, 0, DFU_EVT_ENABLE_NOTIFY_ERROR);
+	send(0xd0, nullptr, 0, DFU_EVT_ENABLE_NOTIFY_ERROR);
 }
 
 void eDreamBleDfuSession::beginSection(uint8_t section)

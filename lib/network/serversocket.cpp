@@ -13,7 +13,7 @@ void eServerSocket::notifier(int)
 	socklen_t clientlen;
 	struct sockaddr_storage client_addr;
 	char straddr[INET6_ADDRSTRLEN];
-	const void *address = 0;
+	const void *address = nullptr;
 
 #ifdef DEBUG_SERVERSOCKET
 	eDebug("[eServerSocket] incoming connection!");

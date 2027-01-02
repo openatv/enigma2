@@ -332,7 +332,7 @@ void eWidgetDesktop::paintModalIm(eWidget *widget)
 	eWidgetDesktopCompBuffer *comp = widget->m_comp_buffer[0];
 	if (!comp || (bbox.size() != comp->m_screen_size))
 	{
-		createBufferForWidget(widget, 0, fullscreen ? &bbox : 0);
+		createBufferForWidget(widget, 0, fullscreen ? &bbox : nullptr);
 		comp = widget->m_comp_buffer[0];
 		dirty = abs_region; /* fresh buffer: render everything */
 	}

@@ -145,7 +145,7 @@ void PixmapCache::Set(const char *filename, gPixmap* pixmap)
 				it->second.pixmap = pixmap;
 				it->second.filesize = img_stat.st_size;
 				it->second.modifiedDate = img_stat.st_mtime;
-				it->second.lastUsed = ::time(0);
+				it->second.lastUsed = ::time(nullptr);
 			}
 			else
 			{

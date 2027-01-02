@@ -64,7 +64,7 @@ protected:
 	void Reset();
 public:
 	DataGroup(size_t dg_size_max);
-	virtual ~DataGroup() {}
+	virtual ~DataGroup() = default;
 
 	bool ProcessDataSubfield(bool start, const uint8_t *data, size_t len);
 };
@@ -204,13 +204,13 @@ typedef std::list<XPAD_CI> xpad_cis_t;
 // --- PADDecoderObserver -----------------------------------------------------------------
 class PADDecoderObserver {
 public:
-	virtual ~PADDecoderObserver() {}
+	virtual ~PADDecoderObserver() = default;
 
-	virtual void PADChangeDynamicLabel(const DL_STATE& /*dl*/) {}
-	virtual void PADChangeSlide(const MOT_FILE& /*slide*/) {}
-	virtual void PADFileProgress(const double /*fraction*/) {}
+	virtual void PADChangeDynamicLabel(const DL_STATE& /*dl*/) { /* Nothing to do. */ }
+	virtual void PADChangeSlide(const MOT_FILE& /*slide*/) { /* Nothing to do. */ }
+	virtual void PADFileProgress(const double /*fraction*/) { /* Nothing to do. */ }
 
-	virtual void PADLengthError(size_t /*announced_xpad_len*/, size_t /*xpad_len*/) {}
+	virtual void PADLengthError(size_t /*announced_xpad_len*/, size_t /*xpad_len*/) { /* Nothing to do. */ }
 };
 
 

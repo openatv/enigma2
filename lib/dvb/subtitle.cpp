@@ -1166,7 +1166,7 @@ void eDVBSubtitleParser::subtitle_redraw(int page_id)
 DEFINE_REF(eDVBSubtitleParser);
 
 eDVBSubtitleParser::eDVBSubtitleParser()
-	:m_pages(0), m_display_size(720,576)
+	:m_pages(nullptr), m_display_size(720,576)
 {
 }
 

@@ -55,9 +55,7 @@ eDVBScan::eDVBScan(iDVBChannel *channel, bool usePAT, bool debug)
 	m_updateLCN = false;
 }
 
-eDVBScan::~eDVBScan()
-{
-}
+eDVBScan::~eDVBScan() = default;
 
 int eDVBScan::isValidONIDTSID(int orbital_position, eOriginalNetworkID onid, eTransportStreamID tsid)
 {
@@ -1827,7 +1825,7 @@ void eDVBScan::insertInto(iDVBChannelList *db, bool backgroundscanresult)
 			bouquetref.setData(0, bouquetType);
 			eServiceReference rootref(eServiceReference::idDVB, eServiceReference::flagDirectory, "FROM BOUQUET \"bouquets." + extension + "\" ORDER BY bouquet");
 			rootref.setData(0, bouquetType);
-			eBouquet *root = NULL;
+			eBouquet *root = nullptr;
 			if (db->getBouquet(rootref, root) || !root)
 			{
 				eDebug("[eDVBScan] failed to find bouquet root for '%s'!", bouquetname.c_str());

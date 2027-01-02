@@ -109,8 +109,8 @@ struct eStreamServerDBus: public sigc::trackable
 	eFixedMessagePump<eStreamServerDBusEvent> event_pump;
 
 	eStreamServerDBus(eStreamServer *owner)
-		: owner(owner), connection(NULL), signal_connection(NULL), signal_context(NULL), signal_loop(NULL), signal_thread(NULL),
-		  name_watch_id(0), backend(NULL), stopping(0), available(false), rtsp_path("stream"), hls_path("stream"), event_pump(eApp, 0)
+		: owner(owner), connection(nullptr), signal_connection(nullptr), signal_context(nullptr), signal_loop(nullptr), signal_thread(nullptr),
+		  name_watch_id(0), backend(nullptr), stopping(0), available(false), rtsp_path("stream"), hls_path("stream"), event_pump(eApp, 0)
 	{
 		CONNECT(event_pump.recv_msg, eStreamServerDBus::handleEvent);
 		signal_thread = g_thread_new("estreamserver-dbus", signalThread, this);
@@ -130,10 +130,10 @@ struct eStreamServerDBus: public sigc::trackable
 	static gpointer signalThread(gpointer user_data)
 	{
 		eStreamServerDBus *self = static_cast<eStreamServerDBus*>(user_data);
-		GError *error = NULL;
+		GError *error = nullptr;
 		self->signal_context = g_main_context_new();
 		g_main_context_push_thread_default(self->signal_context);
-		self->signal_connection = g_bus_get_sync(G_BUS_TYPE_SYSTEM, NULL, &error);
+		self->signal_connection = g_bus_get_sync(G_BUS_TYPE_SYSTEM, nullptr, &error);
 		if (!self->signal_connection)
 		{
 			self->sendError("DBus signal connection failed", error);
@@ -141,8 +141,8 @@ struct eStreamServerDBus: public sigc::trackable
 				g_error_free(error);
 			g_main_context_pop_thread_default(self->signal_context);
 			g_main_context_unref(self->signal_context);
-			self->signal_context = NULL;
-			return NULL;
+			self->signal_context = nullptr;
+			return nullptr;
 		}
 		self->subscribeSignals(&live555_backend);
 		self->watchName(&live555_backend);
@@ -155,25 +155,25 @@ struct eStreamServerDBus: public sigc::trackable
 			self->name_watch_id = 0;
 		}
 		g_main_loop_unref(self->signal_loop);
-		self->signal_loop = NULL;
+		self->signal_loop = nullptr;
 		g_object_unref(self->signal_connection);
-		self->signal_connection = NULL;
+		self->signal_connection = nullptr;
 		g_main_context_pop_thread_default(self->signal_context);
 		g_main_context_unref(self->signal_context);
-		self->signal_context = NULL;
-		return NULL;
+		self->signal_context = nullptr;
+		return nullptr;
 	}
 
 	void subscribeSignals(const eStreamServerDBusBackend *signal_backend)
 	{
 		g_dbus_connection_signal_subscribe(signal_connection, signal_backend->name, signal_backend->interface,
-			NULL, signal_backend->path, NULL, G_DBUS_SIGNAL_FLAGS_NONE, onSignal, this, NULL);
+			nullptr, signal_backend->path, nullptr, G_DBUS_SIGNAL_FLAGS_NONE, onSignal, this, nullptr);
 	}
 
 	void watchName(const eStreamServerDBusBackend *signal_backend)
 	{
 		name_watch_id = g_bus_watch_name_on_connection(signal_connection, signal_backend->name,
-			G_BUS_NAME_WATCHER_FLAGS_NONE, onNameAppeared, onNameVanished, this, NULL);
+			G_BUS_NAME_WATCHER_FLAGS_NONE, onNameAppeared, onNameVanished, this, nullptr);
 	}
 
 	static void onNameAppeared(GDBusConnection * /*connection*/, const gchar *name, const gchar *name_owner, gpointer user_data)
@@ -192,7 +192,7 @@ struct eStreamServerDBus: public sigc::trackable
 		if (g_atomic_int_get(&self->stopping))
 			return;
 		if (!strcmp(name, live555_backend.name))
-			self->backend = NULL;
+			self->backend = nullptr;
 		self->setAvailable(false);
 		eDebug("[eStreamServer] DBus backend %s vanished", name);
 	}
@@ -214,12 +214,12 @@ struct eStreamServerDBus: public sigc::trackable
 	{
 		if (!value || !g_variant_is_of_type(value, G_VARIANT_TYPE_STRING))
 			return default_value;
-		return std::string(g_variant_get_string(value, NULL));
+		return std::string(g_variant_get_string(value, nullptr));
 	}
 
 	static int firstInt(GVariant *parameters)
 	{
-		GVariant *child = parameters && g_variant_n_children(parameters) > 0 ? g_variant_get_child_value(parameters, 0) : NULL;
+		GVariant *child = parameters && g_variant_n_children(parameters) > 0 ? g_variant_get_child_value(parameters, 0) : nullptr;
 		int value = variantToInt(child, 0);
 		if (child)
 			g_variant_unref(child);
@@ -228,15 +228,15 @@ struct eStreamServerDBus: public sigc::trackable
 
 	static std::string childString(GVariant *parameters, gsize index)
 	{
-		GVariant *child = parameters && g_variant_n_children(parameters) > index ? g_variant_get_child_value(parameters, index) : NULL;
+		GVariant *child = parameters && g_variant_n_children(parameters) > index ? g_variant_get_child_value(parameters, index) : nullptr;
 		std::string value = variantToString(child, "");
 		if (child)
 			g_variant_unref(child);
 		return value;
 	}
 
-	static void onSignal(GDBusConnection *connection, const gchar *sender_name, const gchar *object_path,
-		const gchar *interface_name, const gchar *signal_name, GVariant *parameters, gpointer user_data)
+	static void onSignal(GDBusConnection * /*connection*/, const gchar * /*sender_name*/, const gchar * /*object_path*/,
+		const gchar * /*interface_name*/, const gchar *signal_name, GVariant *parameters, gpointer user_data)
 	{
 		eStreamServerDBus *self = static_cast<eStreamServerDBus*>(user_data);
 		if (!strcmp(signal_name, "ping"))
@@ -332,8 +332,8 @@ struct eStreamServerDBus: public sigc::trackable
 	{
 		if (connection)
 			return true;
-		GError *error = NULL;
-		connection = g_bus_get_sync(G_BUS_TYPE_SYSTEM, NULL, &error);
+		GError *error = nullptr;
+		connection = g_bus_get_sync(G_BUS_TYPE_SYSTEM, nullptr, &error);
 		if (!connection)
 		{
 			sendError("DBus connection failed", error);
@@ -348,21 +348,21 @@ struct eStreamServerDBus: public sigc::trackable
 	GVariant *getPropertyOn(const eStreamServerDBusBackend *candidate, const char *property, bool report_error)
 	{
 		if (!ensureConnection())
-			return NULL;
-		GError *error = NULL;
+			return nullptr;
+		GError *error = nullptr;
 		GVariant *reply = g_dbus_connection_call_sync(connection, candidate->name, candidate->path,
 			"org.freedesktop.DBus.Properties", "Get",
 			g_variant_new("(ss)", candidate->interface, property),
-			G_VARIANT_TYPE("(v)"), G_DBUS_CALL_FLAGS_NONE, 1000, NULL, &error);
+			G_VARIANT_TYPE("(v)"), G_DBUS_CALL_FLAGS_NONE, 1000, nullptr, &error);
 		if (!reply)
 		{
 			if (report_error)
 				sendError(property, error);
 			if (error)
 				g_error_free(error);
-			return NULL;
+			return nullptr;
 		}
-		GVariant *value = NULL;
+		GVariant *value = nullptr;
 		g_variant_get(reply, "(v)", &value);
 		g_variant_unref(reply);
 		return value;
@@ -379,7 +379,7 @@ struct eStreamServerDBus: public sigc::trackable
 				setAvailable(true);
 				return true;
 			}
-			backend = NULL;
+			backend = nullptr;
 			setAvailable(false);
 		}
 		GVariant *value = getPropertyOn(&live555_backend, "sourceState", false);
@@ -391,7 +391,7 @@ struct eStreamServerDBus: public sigc::trackable
 			eDebug("[eStreamServer] using DBus backend %s", backend->name);
 			return true;
 		}
-		backend = NULL;
+		backend = nullptr;
 		setAvailable(false);
 		return false;
 	}
@@ -399,7 +399,7 @@ struct eStreamServerDBus: public sigc::trackable
 	GVariant *getProperty(const char *property, bool report_error = true)
 	{
 		if (!ensureBackend())
-			return NULL;
+			return nullptr;
 		return getPropertyOn(backend, property, report_error);
 	}
 
@@ -434,11 +434,11 @@ struct eStreamServerDBus: public sigc::trackable
 				g_variant_unref(value);
 			return false;
 		}
-		GError *error = NULL;
+		GError *error = nullptr;
 		GVariant *reply = g_dbus_connection_call_sync(connection, backend->name, backend->path,
 			"org.freedesktop.DBus.Properties", "Set",
 			g_variant_new("(ssv)", backend->interface, property, value),
-			G_VARIANT_TYPE_UNIT, G_DBUS_CALL_FLAGS_NONE, 1000, NULL, &error);
+			G_VARIANT_TYPE_UNIT, G_DBUS_CALL_FLAGS_NONE, 1000, nullptr, &error);
 		if (!reply)
 		{
 			sendError(property, error);
@@ -458,10 +458,10 @@ struct eStreamServerDBus: public sigc::trackable
 				g_variant_unref(parameters);
 			return false;
 		}
-		GError *error = NULL;
+		GError *error = nullptr;
 		GVariant *reply = g_dbus_connection_call_sync(connection, backend->name, backend->path,
 			backend->interface, method, parameters, G_VARIANT_TYPE("(b)"),
-			G_DBUS_CALL_FLAGS_NONE, 3000, NULL, &error);
+			G_DBUS_CALL_FLAGS_NONE, 3000, nullptr, &error);
 		if (!reply)
 		{
 			sendError(method, error);
@@ -483,10 +483,10 @@ struct eStreamServerDBus: public sigc::trackable
 				g_variant_unref(parameters);
 			return false;
 		}
-		GError *error = NULL;
+		GError *error = nullptr;
 		GVariant *reply = g_dbus_connection_call_sync(connection, backend->name, backend->path,
 			backend->interface, method, parameters, G_VARIANT_TYPE_UNIT,
-			G_DBUS_CALL_FLAGS_NONE, 3000, NULL, &error);
+			G_DBUS_CALL_FLAGS_NONE, 3000, nullptr, &error);
 		if (!reply)
 		{
 			sendError(method, error);
@@ -500,7 +500,7 @@ struct eStreamServerDBus: public sigc::trackable
 };
 
 eStreamClient::eStreamClient(eStreamServer *handler, int socket, const std::string remotehost)
- : parent(handler), encoderFd(-1), streamFd(socket), streamThread(NULL), m_remotehost(remotehost),
+ : parent(handler), encoderFd(-1), streamFd(socket), streamThread(nullptr), m_remotehost(remotehost),
    m_useencoder(false), m_live555Upstream(false), running(false), m_timeout(eTimer::create(eApp))
 {
 }
@@ -943,7 +943,7 @@ eStreamServer::~eStreamServer()
 		it = clients.erase(it);
 	}
 	delete m_dbus;
-	m_dbus = NULL;
+	m_dbus = nullptr;
 	unlink(classic_encoder_lock_file);
 }
 

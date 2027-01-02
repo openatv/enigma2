@@ -156,9 +156,7 @@ eManagedInputDevice::eManagedInputDevice(eInputDeviceManager *manager, const std
 {
 }
 
-eManagedInputDevice::~eManagedInputDevice()
-{
-}
+eManagedInputDevice::~eManagedInputDevice() = default;
 
 void eManagedInputDevice::setManager(eInputDeviceManager *manager)
 {
@@ -309,7 +307,7 @@ int eManagedInputDevice::dfuFlash(const char *datFile, const char *binFile)
 	return m_manager ? m_manager->dfuFlash(this, datFile, binFile) : eInputDeviceDfuFlasher::DFU_ERROR;
 }
 
-eInputDeviceManager *eInputDeviceManager::instance = 0;
+eInputDeviceManager *eInputDeviceManager::instance = nullptr;
 
 eInputDeviceManager *eInputDeviceManager::getInstance()
 {
@@ -350,7 +348,7 @@ eInputDeviceManager::~eInputDeviceManager()
 	for (std::map<std::string, eManagedInputDevice*>::iterator it = m_devices.begin(); it != m_devices.end(); ++it)
 		it->second->Release();
 	m_devices.clear();
-	instance = 0;
+	instance = nullptr;
 }
 
 void eInputDeviceManager::start()
@@ -387,11 +385,11 @@ void eInputDeviceManager::start()
 void eInputDeviceManager::stop()
 {
 	m_dfuSession.stop();
-	m_dfuTimer = 0;
+	m_dfuTimer = nullptr;
 	if (m_scanTimer)
 		m_scanTimer->stop();
-	m_notifier = 0;
-	m_scanTimer = 0;
+	m_notifier = nullptr;
+	m_scanTimer = nullptr;
 	if (m_fd >= 0)
 	{
 		::close(m_fd);
@@ -441,7 +439,7 @@ std::string eInputDeviceManager::version() const
 eManagedInputDevice *eInputDeviceManager::getDevice(const std::string &address)
 {
 	if (address.empty())
-		return 0;
+		return nullptr;
 	return findOrCreateDevice(address);
 }
 

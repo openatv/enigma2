@@ -1616,7 +1616,7 @@ RESULT eEPGCache::saveEventToFile(const char* filename, const eServiceReference 
 	if (ret == 0)
 	{
 		std::string path(filename);
-		PyThreadState *threadState = NULL;
+		PyThreadState *threadState = nullptr;
 		if (Py_IsInitialized() && PyGILState_Check())
 			threadState = PyEval_SaveThread();
 		// No Python API or borrowed cache data is used until the GIL is restored.
@@ -1823,7 +1823,7 @@ std::vector< ePtr<eServiceEvent> > eEPGCache::lookupEvents(const eServiceReferen
 	std::vector< ePtr<eServiceEvent> > events;
 
 	if (startTime < 0)
-		startTime = ::time(0);
+		startTime = ::time(nullptr);
 
 	if (startTimeQuery(service, (time_t)startTime, minutes))
 		return events;
@@ -2039,7 +2039,7 @@ PyObject *eEPGCache::lookupEvent(ePyObject list, ePyObject convertFunc)
 		--argcount;
 
 	bool forceReturnTen = strchr(argstring, 'M') ? true : false;
-	int forceMaxItems = (forceReturnTen) ? 10 : 0;
+	int forceMaxItems = forceReturnTen ? 10 : 0;
 	if (!forceReturnTen && !forceReturnOne && argcount > 0)
 	{
 		char lastarg = argstring[argcount - 1];
@@ -2057,7 +2057,7 @@ PyObject *eEPGCache::lookupEvent(ePyObject list, ePyObject convertFunc)
 		return NULL;
 	}
 
-	ePyObject nowTime = strchr(argstring, 'C') ? PyLong_FromLong(::time(0)) : ePyObject();
+	ePyObject nowTime = strchr(argstring, 'C') ? PyLong_FromLong(::time(nullptr)) : ePyObject();
 
 	int must_get_service_name = strchr(argstring, 'N') ? 1 : strchr(argstring, 'n') ? 2 : 0;
 
@@ -2216,7 +2216,7 @@ PyObject *eEPGCache::lookupEvent(ePyObject list, ePyObject convertFunc)
 							time_t end = (time_t)ev_data->getStartTime() + ev_data->getDuration();
 							if (end <= stime + 1200)
 							{
-								const eventData *next_ev_data = 0;
+								const eventData *next_ev_data = nullptr;
 								lookupEventTime(ref, stime, next_ev_data, 1);
 								if (next_ev_data)
 									ev_data = next_ev_data;

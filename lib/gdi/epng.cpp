@@ -237,12 +237,12 @@ int loadPNG(ePtr<gPixmap> &result, const char *filename, int accel, int cached)
 		surface->transparent = true;
 	else
 	{
-		png_bytep trans_alpha = NULL;
+		png_bytep trans_alpha = nullptr;
 		int num_trans = 0;
-		png_color_16p trans_color = NULL;
+		png_color_16p trans_color = nullptr;
 
 		png_get_tRNS(png_ptr, info_ptr, &trans_alpha, &num_trans, &trans_color);
-		surface->transparent = (trans_alpha != NULL);
+		surface->transparent = (trans_alpha != nullptr);
 	}
 	
 	int num_palette = -1, num_trans = -1;
@@ -666,7 +666,7 @@ int loadWEBP(ePtr<gPixmap>& result, const char* filename, int cached) {
 		return 0;
 
 	CFile infile(filename, "rb");
-	result = 0;
+	result = nullptr;
 
 	FILE* f = infile;
 	if (!f)
@@ -696,7 +696,7 @@ int loadWEBP(ePtr<gPixmap>& result, const char* filename, int cached) {
 		return -1;
 	}
 
-	result = new gPixmap(width, height, 32, cached ? PixmapCache::PixmapDisposed : NULL);
+	result = new gPixmap(width, height, 32, cached ? PixmapCache::PixmapDisposed : nullptr);
 	result->surface->transparent = features.has_alpha;
 
 	unsigned char* dst = (unsigned char*)result->surface->data;

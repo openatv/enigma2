@@ -1899,6 +1899,7 @@ bool dreamGE2DIsManagedSurface(const gUnmanagedSurface *surface)
 
 void dreamGE2DReleaseAccelMemory()
 {
+	// Nothing to do.
 }
 
 bool dreamGE2DFill(gUnmanagedSurface *dst, const eRect &area, unsigned long col)
@@ -1926,6 +1927,7 @@ bool dreamGE2DHasAlphaBlendingSupport()
 
 void dreamGE2DReset()
 {
+	// Nothing to do.
 }
 
 #endif

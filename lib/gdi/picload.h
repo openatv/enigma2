@@ -25,15 +25,15 @@ struct Cfilepara {
 	bool transparent;
 
 	Cfilepara(const char* mfile, int mid, std::string size)
-		: file(strdup(mfile)), pic_buffer(NULL), palette(NULL), palette_size(0), bits(24), id(mid), max_x(0), max_y(0),
+		: file(strdup(mfile)), pic_buffer(NULL), palette(nullptr), palette_size(0), bits(24), id(mid), max_x(0), max_y(0),
 		  ox(0), oy(0), picinfo(mfile), callback(true), transparent(true) {
 		picinfo += "\n" + size + "\n";
 	}
 
 	~Cfilepara() {
-		if (pic_buffer != NULL)
+		if (pic_buffer != nullptr)
 			delete[] pic_buffer;
-		if (palette != NULL)
+		if (palette != nullptr)
 			delete[] palette;
 		free(file);
 	}

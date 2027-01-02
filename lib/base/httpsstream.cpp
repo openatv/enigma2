@@ -8,7 +8,7 @@
 #include <sys/socket.h>
 
 eHttpsStream::eHttpsStream()
-	: eHttpStreamBase("eHttpsStream", "https://"), ctx(NULL), ssl(NULL)
+	: eHttpStreamBase("eHttpsStream", "https://"), ctx(nullptr), ssl(nullptr)
 {
 }
 

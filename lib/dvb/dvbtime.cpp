@@ -248,7 +248,7 @@ eDVBLocalTimeHandler::~eDVBLocalTimeHandler()
 		eDebug("Dont set RTC to previous valid time, Giga box!");
 #else
 		eDebug("[eDVBLocalTimeHandler] Set RTC to previous valid time.");
-		setRTC(::time(0), m_time_debug);
+		setRTC(::time(nullptr), m_time_debug);
 #endif
 	}
 }
@@ -339,7 +339,7 @@ void eDVBLocalTimeHandler::setUseDVBTime(bool b)
 					it->second.channel->getCurrentFrontendParameters(parms);
 					if (parms)
 						parms->getSystem(system);
-					it->second.timetable = NULL;
+					it->second.timetable = nullptr;
 					if (system == iDVBFrontend::feATSC)
 						it->second.timetable = new STT(it->second.channel);
 					else
@@ -409,7 +409,7 @@ void eDVBLocalTimeHandler::updateTime(time_t tp_time, eDVBChannel *chan, int upd
 					   tp_dt.tm_sec);
 
 			// compare with system time
-			time_t linuxTime = time(0);
+			time_t linuxTime = time(nullptr);
 			int time_difference = tp_time - linuxTime;
 			int atime_difference = abs(time_difference);
 
@@ -423,9 +423,9 @@ void eDVBLocalTimeHandler::updateTime(time_t tp_time, eDVBChannel *chan, int upd
 					if (errno == EINVAL)
 					{
 						timeval tnow;
-						gettimeofday(&tnow, 0);
+						gettimeofday(&tnow, nullptr);
 						tnow.tv_sec = tp_time;
-						settimeofday(&tnow, 0);
+						settimeofday(&tnow, nullptr);
 					}
 					else
 					{

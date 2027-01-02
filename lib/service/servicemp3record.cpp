@@ -276,7 +276,7 @@ void eServiceMP3Record::startDVBIPipeline(GstElement *pipeline, gpointer user_da
 	{
 		std::lock_guard<std::mutex> lock(self->m_pipeline_mutex);
 		if (!self->m_stopping && gst_element_set_state(pipeline, GST_STATE_PLAYING) == GST_STATE_CHANGE_FAILURE)
-			GST_ELEMENT_ERROR(pipeline, RESOURCE, FAILED, ("Cannot start DVB-I recording"), (NULL));
+			GST_ELEMENT_ERROR(pipeline, RESOURCE, FAILED, ("Cannot start DVB-I recording"), (nullptr));
 	}
 	self->completeDVBITask();
 }
@@ -324,7 +324,7 @@ void eServiceMP3Record::handleDVBIPadAdded(GstElement *, GstPad *pad, gpointer u
 	if (!caps || gst_caps_is_empty(caps))
 	{
 		if (caps) gst_caps_unref(caps);
-		GST_ELEMENT_ERROR(self->m_source, STREAM, FORMAT, ("Missing DVB-I recording stream caps"), (NULL));
+		GST_ELEMENT_ERROR(self->m_source, STREAM, FORMAT, ("Missing DVB-I recording stream caps"), (nullptr));
 		return;
 	}
 	const GstStructure *structure = gst_caps_get_structure(caps, 0);
@@ -363,7 +363,7 @@ void eServiceMP3Record::handleDVBIPadAdded(GstElement *, GstPad *pad, gpointer u
 	GstElement *branch = gst_parse_bin_from_description(description.c_str(), TRUE, &error);
 	if (!branch || error)
 	{
-		GST_ELEMENT_ERROR(self->m_source, CORE, MISSING_PLUGIN, ("Cannot create DVB-I recording parser: %s", error ? error->message : "unknown error"), (NULL));
+		GST_ELEMENT_ERROR(self->m_source, CORE, MISSING_PLUGIN, ("Cannot create DVB-I recording parser: %s", error ? error->message : "unknown error"), (nullptr));
 		if (error) g_error_free(error);
 		if (branch) gst_object_unref(branch);
 		return;
@@ -393,7 +393,7 @@ void eServiceMP3Record::handleDVBIPadAdded(GstElement *, GstPad *pad, gpointer u
 		}
 		gst_element_set_state(branch, GST_STATE_NULL);
 		gst_bin_remove(GST_BIN(self->m_recording_pipeline), branch);
-		GST_ELEMENT_ERROR(self->m_source, STREAM, MUX, ("Cannot link DVB-I recording stream"), (NULL));
+		GST_ELEMENT_ERROR(self->m_source, STREAM, MUX, ("Cannot link DVB-I recording stream"), (nullptr));
 		return;
 	}
 	if (muxPad)
@@ -694,7 +694,7 @@ void eServiceMP3Record::handleUridecNotifySource(GObject *object, GParamSpec *un
 	g_object_get(object, "source", &source, NULL);
 	if (source)
 	{
-		if (g_object_class_find_property(G_OBJECT_GET_CLASS(source), "timeout") != 0)
+		if (g_object_class_find_property(G_OBJECT_GET_CLASS(source), "timeout") != nullptr)
 		{
 			GstElementFactory *factory = gst_element_get_factory(source);
 			if (factory)

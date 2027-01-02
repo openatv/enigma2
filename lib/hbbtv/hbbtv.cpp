@@ -15,7 +15,7 @@
 std::string hbbtvUserAgent = HBBTV_USER_AGENT;
 std::string hbbtvUserAgentArdReplay = HBBTV_USER_AGENT_ARD_REPLAY;
 
-eHbbtv *eHbbtv::instance = 0;
+eHbbtv *eHbbtv::instance = nullptr;
 
 eHbbtv::eHbbtv()
 	: m_aitSignalsEnabled(false),
@@ -45,7 +45,7 @@ void eHbbtv::debug(const char *fmt, ...) const
 eHbbtv::~eHbbtv()
 {
 	if (instance == this)
-		instance = 0;
+		instance = nullptr;
 }
 
 eHbbtv *eHbbtv::getInstance()
@@ -129,7 +129,7 @@ PyObject *eHbbtv::getApplicationIdsAndNamePy()
 {
 	PyObject *list = PyList_New(0);
 	if (!list)
-		return NULL;
+		return nullptr;
 
 	for (std::list<std::pair<std::string, std::string> >::const_iterator it = m_applicationList.begin(); it != m_applicationList.end(); ++it)
 	{
@@ -137,7 +137,7 @@ PyObject *eHbbtv::getApplicationIdsAndNamePy()
 		if (!tuple)
 		{
 			Py_DECREF(list);
-			return NULL;
+			return nullptr;
 		}
 		PyList_Append(list, tuple);
 		Py_DECREF(tuple);
@@ -506,7 +506,7 @@ void eHbbtv::prevService()
 
 void eHbbtv::onCurrentServiceStop()
 {
-	m_playableService = 0;
+	m_playableService = nullptr;
 	m_currentService = eServiceReference();
 	clearApplications();
 	setStreamState(STREAM_STATE_STOPPED, STREAM_ERROR_NONE);

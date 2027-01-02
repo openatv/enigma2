@@ -159,7 +159,7 @@ static bool isSourceSeekable(GstElement* pipeline)
 	GstQuery* query = gst_query_new_seeking(GST_FORMAT_TIME);
 	gboolean seekable = FALSE;
 	if (gst_element_query(pipeline, query))
-		gst_query_parse_seeking(query, NULL, &seekable, NULL, NULL);
+		gst_query_parse_seeking(query, nullptr, &seekable, nullptr, nullptr);
 	gst_query_unref(query);
 	return seekable;
 }
@@ -183,13 +183,13 @@ static GstElement* createDashPlaybackPipeline(const std::string& uri, const std:
 		"! audio/mpeg,mpegversion=4,framed=true,stream-format=raw "
 		"! " + asink_factory + " name=dashaudiosink";
 
-	GError* error = NULL;
+	GError* error = nullptr;
 	GstElement* element = gst_parse_launch(pipeline.c_str(), &error);
 	if (!element) {
 		eWarning("[eServiceMP3] failed to create DASH pipeline: %s",
 		         error ? error->message : "unknown error");
 		if (error) g_error_free(error);
-		return NULL;
+		return nullptr;
 	}
 	if (error) {
 		eWarning("[eServiceMP3] DASH pipeline parse warning: %s", error->message);
@@ -228,7 +228,7 @@ static GstElement* createDashPlaybackPipeline(const std::string& uri, const std:
 	req_ts.tv_sec = msec / 1000;
 	req_ts.tv_nsec = (msec % 1000) * 1000000L;
 	int32_t olderrno = errno; // Some OS seem to set errno to ETIMEDOUT when sleeping
-	while (1) {
+	while (true) {
 		/* Sleep for the time specified in req_ts. If interrupted by a
 		signal, place the remaining time left to sleep back into req_ts. */
 		int rval = nanosleep(&req_ts, &req_ts);
@@ -252,7 +252,7 @@ static GstElement* createDashPlaybackPipeline(const std::string& uri, const std:
  */
 static int64_t getCurrentTimeMs() {
 	struct timeval tv;
-	gettimeofday(&tv, 0);
+	gettimeofday(&tv, nullptr);
 	return (int64_t)tv.tv_sec * 1000 + tv.tv_usec / 1000;
 }
 
@@ -827,7 +827,7 @@ RESULT eServiceFactoryMP3::offlineOperations(const eServiceReference& ref, ePtr<
 
 DEFINE_REF(eStaticServiceMP3Info)
 
-eStaticServiceMP3Info::eStaticServiceMP3Info() {}
+eStaticServiceMP3Info::eStaticServiceMP3Info() = default;
 
 /**
  * @brief Retrieves the name of the service referenced by the given service reference.
@@ -1023,7 +1023,7 @@ int eStreamBufferInfo::getBufferSize() const {
 DEFINE_REF(eServiceMP3InfoContainer);
 
 eServiceMP3InfoContainer::eServiceMP3InfoContainer()
-	: doubleValue(0.0), bufferValue(NULL), bufferData(NULL), bufferSize(0) {}
+	: doubleValue(0.0), bufferValue(nullptr), bufferData(nullptr), bufferSize(0) {}
 
 eServiceMP3InfoContainer::~eServiceMP3InfoContainer() {
 	if (bufferValue) {
@@ -1453,7 +1453,7 @@ eServiceMP3::eServiceMP3(eServiceReference ref)
 			m_currentAudioStream = 0;
 		} else {
 			m_event((iPlayableService*)this, evUser + 12);
-			m_gst_playbin = NULL;
+			m_gst_playbin = nullptr;
 			m_errorInfo.error_message = "failed to create GStreamer DASH pipeline!\n";
 			eDebug("[eServiceMP3] sorry, can't play DASH: %s", m_errorInfo.error_message.c_str());
 		}
@@ -1538,7 +1538,7 @@ eServiceMP3::eServiceMP3(eServiceReference ref)
 			g_object_set(m_gst_playbin, "current-text", m_currentSubtitleStream, NULL);
 		}
 		GstBus* bus = gst_pipeline_get_bus(GST_PIPELINE(m_gst_playbin));
-		gst_bus_set_sync_handler(bus, gstBusSyncHandler, this, NULL);
+		gst_bus_set_sync_handler(bus, gstBusSyncHandler, this, nullptr);
 		gst_object_unref(bus);
 
 		if (suburi != NULL)
@@ -1558,7 +1558,7 @@ eServiceMP3::eServiceMP3(eServiceReference ref)
 
 			} else {
 				if (::access(m_external_subtitle_path.c_str(), R_OK) >= 0) {
-					gchar* luri = g_filename_to_uri(m_external_subtitle_path.c_str(), NULL, NULL);
+					gchar* luri = g_filename_to_uri(m_external_subtitle_path.c_str(), nullptr, nullptr);
 					eDebug("[eServiceMP3] m_external_subtitle uri: %s", luri);
 					g_object_set(m_gst_playbin, "suburi", luri, NULL);
 					g_free(luri);
@@ -1648,7 +1648,7 @@ eServiceMP3::~eServiceMP3() {
 		eDebug("[eServiceMP3] **** PIPELINE DESTRUCTED ****");
 	}
 
-	m_new_dvb_subtitle_page_connection = 0;
+	m_new_dvb_subtitle_page_connection = nullptr;
 	m_new_pgs_subtitle_page_connection = nullptr;
 }
 
@@ -3366,9 +3366,9 @@ int eServiceMP3::selectAudioStream(int i, bool skipAudioFix, bool remember) {
 		eDebug("[eServiceMP3] current-audio stays %d, retrying the switch to audio stream %d", current_audio, i);
 		/* The input-selector of GStreamer >= 1.28 changes with the next buffer only. A sink
 		   that has taken audio for many seconds lets none pass, see applySubtitleStreamSwitch(). */
-		GstPad* audioPad = NULL;
+		GstPad* audioPad = nullptr;
 		g_signal_emit_by_name(m_gst_playbin, "get-audio-pad", i, &audioPad);
-		GstElement* selector = audioPad ? gst_pad_get_parent_element(audioPad) : NULL;
+		GstElement* selector = audioPad ? gst_pad_get_parent_element(audioPad) : nullptr;
 		if (selector) {
 			gst_element_call_async(selector, forceSelectorCommit, gst_object_ref(audioPad), (GDestroyNotify)gst_object_unref);
 			gst_object_unref(selector);
@@ -3759,10 +3759,10 @@ void eServiceMP3::gstBusCall(GstMessage* msg) {
 					|| err->code == GST_RESOURCE_ERROR_SEEK)) {
 				// Notify Navigation before the existing stop/EOF handling. It may
 				// retry live TV, but must leave movie players and normal EOF alone.
-				GstElement* input = NULL;
+				GstElement* input = nullptr;
 				g_object_get(m_gst_playbin, "source", &input, NULL);
-				GstElementFactory* factory = input ? gst_element_get_factory(input) : NULL;
-				const GstStructure* details = NULL;
+				GstElementFactory* factory = input ? gst_element_get_factory(input) : nullptr;
+				const GstStructure* details = nullptr;
 				guint status = 0;
 				gst_message_parse_error_details(msg, &details);
 				if (details)
@@ -3927,7 +3927,7 @@ void eServiceMP3::gstBusCall(GstMessage* msg) {
 					GstTagList* tags = NULL;
 					GstPad* pad = 0;
 					g_signal_emit_by_name(m_gst_playbin, "get-audio-pad", i, &pad);
-					GstCaps* caps = pad ? gst_pad_get_current_caps(pad) : NULL;
+					GstCaps* caps = pad ? gst_pad_get_current_caps(pad) : nullptr;
 					if (pad)
 						gst_object_unref(pad);
 					// Keep playbin's indices even if an unselected pad has no caps yet.
@@ -3940,7 +3940,7 @@ void eServiceMP3::gstBusCall(GstMessage* msg) {
 					audio.language_code = "und";
 					g_codec = NULL;
 					g_lang = NULL;
-					g_title = NULL;
+					g_title = nullptr;
 					g_signal_emit_by_name(m_gst_playbin, "get-audio-tags", i, &tags);
 					if (tags && GST_IS_TAG_LIST(tags)) {
 						if (gst_tag_list_get_string(tags, GST_TAG_AUDIO_CODEC, &g_codec)) {
@@ -3976,7 +3976,7 @@ void eServiceMP3::gstBusCall(GstMessage* msg) {
 				}
 
 				for (i = 0; i < n_text; i++) {
-					gchar *g_codec = NULL, *g_lang = NULL, *g_lang_title = NULL;
+					gchar *g_codec = nullptr, *g_lang = nullptr, *g_lang_title = nullptr;
 					GstTagList* tags = NULL;
 					g_signal_emit_by_name(m_gst_playbin, "get-text-tags", i, &tags);
 					subtitleStream subs;
@@ -4226,7 +4226,7 @@ void eServiceMP3::handleMessage(GstMessage* msg) {
  * @param[in] user_data User data passed to the handler.
  * @return GST_BUS_DROP to drop the message after processing.
  */
-GstBusSyncReply eServiceMP3::gstBusSyncHandler(GstBus* bus, GstMessage* message, gpointer user_data) {
+GstBusSyncReply eServiceMP3::gstBusSyncHandler(GstBus* /*bus*/, GstMessage* message, gpointer user_data) {
 	eServiceMP3* _this = (eServiceMP3*)user_data;
 	if (_this)
 		_this->handleMessage(message);
@@ -4318,12 +4318,12 @@ void eServiceMP3::HandleTocEntry(GstMessage* msg) {
  * @param[in] unused Unused parameter (not used in this implementation).
  * @param[in] user_data User data passed to the callback (eServiceMP3 instance).
  */
-void eServiceMP3::playbinNotifySource(GObject* object, GParamSpec* unused, gpointer user_data) {
+void eServiceMP3::playbinNotifySource(GObject* object, GParamSpec* /*unused*/, gpointer user_data) {
 	GstElement* source = NULL;
 	eServiceMP3* _this = (eServiceMP3*)user_data;
 	g_object_get(object, "source", &source, NULL);
 	if (source) {
-		if (g_object_class_find_property(G_OBJECT_GET_CLASS(source), "timeout") != 0) {
+		if (g_object_class_find_property(G_OBJECT_GET_CLASS(source), "timeout") != nullptr) {
 			GstElementFactory* factory = gst_element_get_factory(source);
 			if (factory) {
 				const gchar* sourcename = gst_plugin_feature_get_name(GST_PLUGIN_FEATURE(factory));
@@ -4333,14 +4333,14 @@ void eServiceMP3::playbinNotifySource(GObject* object, GParamSpec* unused, gpoin
 				}
 			}
 		}
-		if (g_object_class_find_property(G_OBJECT_GET_CLASS(source), "ssl-strict") != 0) {
+		if (g_object_class_find_property(G_OBJECT_GET_CLASS(source), "ssl-strict") != nullptr) {
 			g_object_set(G_OBJECT(source), "ssl-strict", FALSE, NULL);
 		}
-		if (g_object_class_find_property(G_OBJECT_GET_CLASS(source), "user-agent") != 0 &&
+		if (g_object_class_find_property(G_OBJECT_GET_CLASS(source), "user-agent") != nullptr &&
 			!_this->m_useragent.empty()) {
 			g_object_set(G_OBJECT(source), "user-agent", _this->m_useragent.c_str(), NULL);
 		}
-		if (g_object_class_find_property(G_OBJECT_GET_CLASS(source), "extra-headers") != 0 &&
+		if (g_object_class_find_property(G_OBJECT_GET_CLASS(source), "extra-headers") != nullptr &&
 			!_this->m_extra_headers.empty()) {
 			GstStructure* extras = gst_structure_new_empty("extras");
 			size_t pos = 0;
@@ -4395,7 +4395,7 @@ void eServiceMP3::playbinNotifySource(GObject* object, GParamSpec* unused, gpoin
  * @param[in] element The GStreamer element that was added.
  * @param[in] user_data User data passed to the callback (eServiceMP3 instance).
  */
-void eServiceMP3::handleElementAdded(GstBin* bin, GstElement* element, gpointer user_data) {
+void eServiceMP3::handleElementAdded(GstBin* /*bin*/, GstElement* element, gpointer user_data) {
 	eServiceMP3* _this = (eServiceMP3*)user_data;
 	if (_this) {
 		gchar* elementname = gst_element_get_name(element);
@@ -4518,7 +4518,7 @@ eAutoInitPtr<eServiceFactoryMP3> init_eServiceFactoryMP3(eAutoInitNumbers::servi
  * @param[in] buffer The GstBuffer containing the subtitle data.
  * @param[in] user_data User data passed to the callback (eServiceMP3 instance).
  */
-void eServiceMP3::gstCBsubtitleAvail(GstElement* subsink, GstBuffer* buffer, gpointer user_data) {
+void eServiceMP3::gstCBsubtitleAvail(GstElement* /*subsink*/, GstBuffer* buffer, gpointer user_data) {
 	eServiceMP3* _this = (eServiceMP3*)user_data;
 	if (!_this || !buffer || !_this->m_subtitle_widget || _this->m_currentSubtitleStream < 0) {
 		if (buffer)
@@ -4543,7 +4543,7 @@ void eServiceMP3::gstCBsubtitleAvail(GstElement* subsink, GstBuffer* buffer, gpo
  * @param[in] unused Unused parameter (not used in this implementation).
  * @param[in] user_data User data passed to the callback (eServiceMP3 instance).
  */
-void eServiceMP3::gstTextpadHasCAPS(GstPad* pad, GParamSpec* unused, gpointer user_data) {
+void eServiceMP3::gstTextpadHasCAPS(GstPad* pad, GParamSpec* /*unused*/, gpointer user_data) {
 	eServiceMP3* _this = (eServiceMP3*)user_data;
 
 	gst_object_ref(pad);
@@ -4579,7 +4579,7 @@ void eServiceMP3::gstTextpadHasCAPS_synced(GstPad* pad) {
 
 		if (subs.type == stUnknown) {
 			GstTagList* tags = NULL;
-			gchar *g_lang = NULL, *g_lang_title = NULL;
+			gchar *g_lang = nullptr, *g_lang_title = nullptr;
 			g_signal_emit_by_name(m_gst_playbin, "get-text-tags", m_currentSubtitleStream, &tags);
 
 			subs.language_code = "und";
@@ -4737,7 +4737,7 @@ void eServiceMP3::pushDVBSubtitles() {
 	if (getPlayPosition(running_pts) < 0)
 		eTrace("[eServiceMP3] Cant get current decoder time.");
 
-	while (1) {
+	while (true) {
 		eDVBSubtitlePage dvb_page;
 		pts_t show_time;
 		if (!m_dvb_subtitle_pages.empty()) {
@@ -4761,7 +4761,7 @@ void eServiceMP3::pushDVBSubtitles() {
 		} else {
 			eDebug("[eServiceMP3] Delay early subtitle by %.03fs. Page stack size %zu", diff / 1000.0f,
 				   m_dvb_subtitle_pages.size());
-			m_dvb_subtitle_sync_timer->start(diff, 1);
+			m_dvb_subtitle_sync_timer->start(diff, true);
 			break;
 		}
 	}
@@ -5026,7 +5026,7 @@ exit:
  * regular pango subtitle path.
  */
 /** @brief Wake the main thread after the first real field-1 caption payload. */
-void eServiceMP3::captionDataReady(int events) {
+void eServiceMP3::captionDataReady(int /*events*/) {
 	char ready;
 	while (read(m_cc_notify_pipe[0], &ready, sizeof(ready)) > 0) {}
 	if (m_state == stRunning && !m_subtitles_paused && !m_cc_sync_timer->isActive())
@@ -5081,7 +5081,7 @@ void eServiceMP3::removeCCProbe() {
 }
 
 /** @brief Collect timestamped CC1 pairs on the streaming thread. */
-GstPadProbeReturn eServiceMP3::ccVideoProbe(GstPad* pad, GstPadProbeInfo* info, gpointer user_data) {
+GstPadProbeReturn eServiceMP3::ccVideoProbe(GstPad* /*pad*/, GstPadProbeInfo* info, gpointer user_data) {
 	CCProbeContext *context = static_cast<CCProbeContext*>(user_data);
 	std::lock_guard<std::mutex> lifetime(context->mutex);
 	eServiceMP3 *_this = context->service;
@@ -5353,7 +5353,7 @@ void eServiceMP3::applySubtitleStreamSwitch() {
 	   PLAYING a reader can sit in the sink's clock wait until the cue's display
 	   time -- for external SRT/ASS up to the next cue. Hence the event is sent
 	   from a GStreamer pool thread, never from the E2 main thread. */
-	GstPad* textPad = NULL;
+	GstPad* textPad = nullptr;
 	if (textStream >= 0 && g_signal_lookup("get-text-pad", G_OBJECT_TYPE(m_gst_playbin)))
 		g_signal_emit_by_name(m_gst_playbin, "get-text-pad", textStream, &textPad);
 	if (textPad) {
@@ -5786,7 +5786,7 @@ void eServiceMP3::loadCuesheet() {
 	FILE* f = fopen(filename.c_str(), "rb");
 
 	if (f) {
-		while (1) {
+		while (true) {
 			unsigned long long where;
 			unsigned int what;
 

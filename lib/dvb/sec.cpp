@@ -2239,7 +2239,7 @@ bool eDVBSatelliteEquipmentControl::setAdvancedsatposdependsRoot(int advanced_sa
 
 RESULT eDVBSatelliteEquipmentControl::resetAdvancedsatposdependsRoot(int link)
 {
-	eDVBRegisteredFrontend *root=NULL;
+	eDVBRegisteredFrontend *root=nullptr;
 	long advanced_satposdepends = -1;
 	bool in_use = false;
 

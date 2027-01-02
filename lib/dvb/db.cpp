@@ -180,7 +180,7 @@ const int eDVBService::nAudioCacheTags = sizeof(eDVBService::audioCacheTags) / s
 
 
 eDVBService::eDVBService()
-	:m_cache(0), m_aus_da_flag(0), m_lcn(0), m_flags(0)
+	:m_cache(nullptr), m_aus_da_flag(0), m_lcn(0), m_flags(0)
 {
 }
 
@@ -2721,7 +2721,7 @@ RESULT eDVBDB::addOrUpdateBouquet(const std::string &name, const std::string &fi
 	std::string bouquetquery = "FROM BOUQUET \"" + filename + "\" ORDER BY bouquet";
 	eServiceReference bouquetref(eServiceReference::idDVB, eServiceReference::flagDirectory, bouquetquery);
 	bouquetref.setData(0, type); 
-	eBouquet *bouquet = NULL;
+	eBouquet *bouquet = nullptr;
 	eServiceReference rootref(eServiceReference::idDVB, eServiceReference::flagDirectory, "FROM BOUQUET \"bouquets" + ext + "\" ORDER BY bouquet");
 	if (!db->getBouquet(bouquetref, bouquet) && bouquet)
 	{
@@ -2797,7 +2797,7 @@ RESULT eDVBDB::appendServicesToBouquet(const std::string &filename, ePyObject se
 	std::string bouquetquery = "FROM BOUQUET \"" + filename + "\" ORDER BY bouquet";
 	eServiceReference bouquetref(eServiceReference::idDVB, eServiceReference::flagDirectory, bouquetquery);
 	bouquetref.setData(0, type); 
-	eBouquet *bouquet = NULL;
+	eBouquet *bouquet = nullptr;
 	if (!db->getBouquet(bouquetref, bouquet) && bouquet)
 	{
 		
@@ -2858,7 +2858,7 @@ RESULT eDVBDB::removeBouquet(const std::string &filename_regex)
 		return -1;
 	}
 	dirent *entry;
-	while((entry = readdir(dir)) != NULL)
+	while((entry = readdir(dir)) != nullptr)
 		if (entry->d_type == DT_REG)
 		{
 			std::string path = entry->d_name;
@@ -2874,7 +2874,7 @@ RESULT eDVBDB::removeBouquet(const std::string &filename_regex)
 				std::string bouquetquery = "FROM BOUQUET \"" + path + "\" ORDER BY bouquet";
 				eServiceReference bouquetref(eServiceReference::idDVB, eServiceReference::flagDirectory, bouquetquery);
 				bouquetref.setData(0, type); 
-				eBouquet *bouquet = NULL;
+				eBouquet *bouquet = nullptr;
 				eServiceReference rootref(eServiceReference::idDVB, eServiceReference::flagDirectory, "FROM BOUQUET \"bouquets" + ext + "\" ORDER BY bouquet");
 				if (!db->getBouquet(bouquetref, bouquet) && bouquet)
 				{
@@ -3631,7 +3631,7 @@ RESULT parseExpression(ePtr<eDVBChannelQuery> &res, std::list<std::string>::cons
 
 RESULT eDVBChannelQuery::compile(ePtr<eDVBChannelQuery> &res, std::string query)
 {
-	res = 0;
+	res = nullptr;
 	std::list<std::string> tokens;
 
 	std::string current_token;
@@ -3740,7 +3740,7 @@ RESULT eDVBChannelQuery::compile(ePtr<eDVBChannelQuery> &res, std::string query)
 	}
 	else if (parseExpression(res, tokens.begin(), tokens.end()))
 	{
-		res = 0;
+		res = nullptr;
 		return -1;
 	}
 

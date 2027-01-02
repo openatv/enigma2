@@ -73,11 +73,11 @@
 #define TAG_THUMBNAIL_LENGTH 0x0202
 
 Cexif::Cexif() {
-	m_exifinfo = NULL;
-	Data = NULL;
+	m_exifinfo = nullptr;
+	Data = nullptr;
 }
 
-Cexif::~Cexif() {}
+Cexif::~Cexif() = default;
 
 void Cexif::ClearExif() {
 	if (Data)
@@ -148,14 +148,14 @@ bool Cexif::DecodeExifJpeg(const char* filename) {
 			free(Data);
 		itemlen -= 2;
 		Data = (unsigned char*)malloc(itemlen);
-		if (Data == NULL) {
+		if (Data == nullptr) {
 			strcpy(m_szLastError, "Could not allocate memory");
 			return false;
 		}
 
 		if (fread(Data, 1, itemlen, hFile) != itemlen) {
 			free(Data);
-			Data = NULL;
+			Data = nullptr;
 			strcpy(m_szLastError, "Premature end of file?");
 			return false;
 		}
@@ -213,17 +213,17 @@ bool Cexif::DecodeExifPNG(const char* filename) {
 
 	eTrace("[EXIF] getting exif from PNG");
 	strcpy(m_szLastError, "Cannot get PNG EXIF data");
-	png_structp png_ptr = png_create_read_struct(PNG_LIBPNG_VER_STRING, NULL, NULL, NULL);
-	if (png_ptr == NULL)
+	png_structp png_ptr = png_create_read_struct(PNG_LIBPNG_VER_STRING, nullptr, nullptr, nullptr);
+	if (png_ptr == nullptr)
 		return false;
 	png_infop info_ptr = png_create_info_struct(png_ptr);
-	if (info_ptr == NULL) {
-		png_destroy_read_struct(&png_ptr, (png_infopp)NULL, (png_infopp)NULL);
+	if (info_ptr == nullptr) {
+		png_destroy_read_struct(&png_ptr, (png_infopp)nullptr, (png_infopp)nullptr);
 		return false;
 	}
 
 	if (setjmp(png_jmpbuf(png_ptr))) {
-		png_destroy_read_struct(&png_ptr, &info_ptr, (png_infopp)NULL);
+		png_destroy_read_struct(&png_ptr, &info_ptr, (png_infopp)nullptr);
 		return false;
 	}
 
@@ -231,11 +231,11 @@ bool Cexif::DecodeExifPNG(const char* filename) {
 
 	png_init_io(png_ptr, hFile);
 	png_read_info(png_ptr, info_ptr);
-	png_get_IHDR(png_ptr, info_ptr, &width, &height, &bit_depth, &color_type, NULL, NULL, NULL);
+	png_get_IHDR(png_ptr, info_ptr, &width, &height, &bit_depth, &color_type, nullptr, nullptr, nullptr);
 	channels = png_get_channels(png_ptr, info_ptr);
 
 	// --- get eXIf-Chunk ---
-	png_unknown_chunkp unknowns = NULL;
+	png_unknown_chunkp unknowns = nullptr;
 	int num_unknowns = png_get_unknown_chunks(png_ptr, info_ptr, &unknowns);
 	for (int i = 0; i < num_unknowns; ++i) {
 		if (memcmp(unknowns[i].name, "eXIf", 4) == 0) {
@@ -247,7 +247,7 @@ bool Cexif::DecodeExifPNG(const char* filename) {
 
 	png_byte* row = (unsigned char*)malloc(width * channels * bit_depth / 8);
 	for (png_uint_32 i = 0; i < height; i++)
-		png_read_row(png_ptr, row, NULL);
+		png_read_row(png_ptr, row, nullptr);
 	png_read_end(png_ptr, info_ptr);
 
 	// --- Fallback: Text-Chunks ---
@@ -296,7 +296,7 @@ bool Cexif::DecodeExifPNG(const char* filename) {
 			//		s);
 		}
 	}
-	png_destroy_read_struct(&png_ptr, &info_ptr, (png_infopp)NULL);
+	png_destroy_read_struct(&png_ptr, &info_ptr, (png_infopp)nullptr);
 	free(row);
 
 	return true;
