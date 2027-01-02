@@ -282,23 +282,31 @@ class OpkgComponent:
 	def consoleDataAvail(self, data):
 		def consoleDataParse(line):
 			self.checkPiconStorageError(line)
+			if line.startswith(" * "):  # Opkg before 0.7.0 used " * function:", newer versions use "error: function:".
+				line = f"error: {line[3:]}"
 			if line:  # Skip empty lines. (Continuation lines should only occur in list commands.)
 				try:
 					argv = line.split()
 					argc = len(argv)
 					if line.startswith(f"{self.opkg}: unknown sub-command ") or line.startswith(f"{self.opkg}: the \""):
 						self.callCallbacks(self.EVENT_SYNTAX_ERROR, line)
-					elif line.startswith(" * opkg_download_backend: Failed to download"):
+					elif line.startswith("error: opkg_download_backend: Failed to download"):
 						self.callCallbacks(self.EVENT_NETWORK_ERROR, (self.opkgCommand, argv[5][:-1], argv[8][:-1]))
-					elif line.startswith(" * opkg_lock: Could not lock"):
+					elif line.startswith("error: opkg_lock: Could not lock"):
 						self.callCallbacks(self.EVENT_OPKG_IN_USE, (self.command, self.opkgCommand))
-					elif line.startswith(" * opkg_cmd_exec: Command failed to capture privilege lock:"):
+					elif line.startswith("error: opkg_cmd_exec: Command failed to capture privilege lock:"):
 						self.callCallbacks(self.EVENT_OPKG_IN_USE, (self.command, self.opkgCommand))
-					elif line.startswith(" * opkg_solver_install: Cannot install package "):
+					elif line.startswith("error: opkg_solver_install: Cannot install package "):
 						self.callCallbacks(self.EVENT_CANT_INSTALL, (self.opkgCommand, argv[5][:-1]))
-					elif line.startswith(" * pkg_verify: File size mismatch:"):
+					elif line.startswith("error: opkg_solver_install: No candidates to install "):
+						self.callCallbacks(self.EVENT_CANT_INSTALL, (self.opkgCommand, argv[6]))
+					elif line.startswith("error: libsolv_solver_transaction_preamble: Failed to download "):
+						self.callCallbacks(self.EVENT_CANT_INSTALL, (self.opkgCommand, argv[5][:-1]))
+					elif line.startswith("Solver encountered "):
+						self.callCallbacks(self.EVENT_ERROR, (self.command, self.opkgCommand))
+					elif line.startswith("error: pkg_verify: File size mismatch:"):
 						self.callCallbacks(self.EVENT_OPKG_MISMATCH, (self.opkgCommand, argv[5], argv[7], argv[10]))
-					elif line == " * rm_r: Failed to open dir /var/cache/opkg: No such file or directory.":
+					elif line == "error: rm_r: Failed to open dir /var/cache/opkg: No such file or directory.":
 						self.opkgCacheEmpty = True
 					elif line.startswith("opkg_download: ERROR:"):
 						self.callCallbacks(self.EVENT_ERROR, (self.command, self.opkgCommand))
@@ -330,7 +338,8 @@ class OpkgComponent:
 					elif line.startswith("Upgrading "):
 						if argc == 8:
 							self.updated.append(argv[1])
-							self.callCallbacks(self.EVENT_UPDATE, (argv[1], argv[3], argv[5]))
+							oldVersion = argv[3] if argv[2] == "from" else argv[2].strip("()")  # The internal solver uses "foo from 1.0 to 1.1", libsolv uses "foo (1.0) to foo (1.1)".
+							self.callCallbacks(self.EVENT_UPDATE, (argv[1], oldVersion, argv[5].strip("()")))
 						elif argc == 5:
 							self.callCallbacks(self.EVENT_UPGRADE, argv[1])  # NOTE: This is not currently used.
 					elif line.find("Configuration file '") >= 0:
