@@ -8,7 +8,7 @@ from re import IGNORECASE, compile, sub
 from socket import gaierror, getaddrinfo, gethostname
 from ssl import _create_unverified_context as SkipCertificateVerification, create_default_context
 from time import time
-from urllib.parse import unquote
+from urllib.parse import quote_plus, unquote_plus, urlencode
 from urllib.request import HTTPDigestAuthHandler, HTTPHandler, HTTPPasswordMgrWithDefaultRealm, HTTPSHandler, Request, build_opener
 from xml.etree.ElementTree import ParseError, XML
 from twisted.internet.reactor import callFromThread, callInThread
@@ -36,6 +36,9 @@ MODULE_NAME = __name__.split(".")[-1]
 LOG_OK = compile(r": (found|cache)|cardok", IGNORECASE)
 LOG_ERROR = compile(r"timeout|not found|rejected|error|fail|invalid|needinit", IGNORECASE)
 LOG_WARNING = compile(r"restart|disabled|warning|expired", IGNORECASE)
+STATUS_ERROR = compile(r"error|needinit|unknown|no card|disconnected|^off$", IGNORECASE)
+HTML_TAG = compile(r"<[^>]*>")
+CONTROL_CHARACTERS = compile(r"[\x00-\x08\x0b\x0c\x0e-\x1f]")
 CLIENT_ORDER = {"s": 0, "h": 1, "p": 2, "r": 3, "c": 4, "a": 5}  # Every other type follows.
 
 
@@ -73,14 +76,14 @@ class OSCamGlobals():
 	def __init__(self):
 		pass
 
-	def openWebIF(self, part="status", label="", fmt="json", log=False):
+	def openWebIF(self, part="status", label="", fmt="json", log=False, params=None):
 		udata = self.getUserData()
 		if isinstance(udata, str):
 			return False, None, None, None, udata.encode()
 		proto, ip, port, user, pwd, api, signstatus = udata
 		webifok, url, result = self.callApi(proto=proto, ip=ip, port=port,
 						username=user, password=pwd, api=api,
-						fmt=fmt, part=part, label=label, log=log)
+						fmt=fmt, part=part, label=label, log=log, params=params)
 		return webifok, api, url, signstatus, result
 
 	def parseWebIFJSON(self, result, tag="oscam"):
@@ -192,16 +195,21 @@ class OSCamGlobals():
 					ret = proto, ip, port, user, pwd, api, signstatus
 		return ret
 
-	def callApi(self, proto="http", ip="127.0.0.1", port="83", username=None, password=None, api="oscamapi", fmt="json", part="status", label="", log=False):
+	def callApi(self, proto="http", ip="127.0.0.1", port="83", username=None, password=None, api="oscamapi", fmt="json", part="status", label="", log=False, params=None):
 		webhandler = HTTPHandler if proto == "http" else HTTPSHandler(context=(create_default_context() if config.oscaminfo.verifycert.value else SkipCertificateVerification()))  # NOSONAR silence S4830 + S5527
-		if part in ["status", "userstats"]:
+		if part in ["readerlist", "userstats"]:
+			appendix = f"&{urlencode(params)}" if params else ""
+			url = f"{proto}://{ip}:{port}/{api}.{fmt}?part={part}{appendix}"
+		elif part == "status":
 			style, appendix = ("html", "&appendlog=1") if log else (fmt, "")
+			if params:
+				appendix = f"{appendix}&{urlencode(params)}"
 			url = f"{proto}://{ip}:{port}/{api}.{style}?part=status{appendix}"
 		elif part in ["restart", "shutdown"]:
 			url = f"{proto}://{ip}:{port}/shutdown.html?action={part}"
 		elif label:
 			key = "file" if part == "files" else "label"                                            # e.g. http://127.0.0.1:8080/oscamapi.html?part=files&file=oscam.conf
-			url = f"{proto}://{ip}:{port}/{api}.{fmt}?part={part}&{key}={label}"                    # e.g. http://127.0.0.1:8080/oscamapi.json?part=entitlement&label=MyReader
+			url = f"{proto}://{ip}:{port}/{api}.{fmt}?part={part}&{key}={quote_plus(label)}"        # e.g. http://127.0.0.1:8080/oscamapi.json?part=entitlement&label=MyReader
 		opener = build_opener(webhandler)
 		if username and password and url:
 			pwman = HTTPPasswordMgrWithDefaultRealm()
@@ -259,10 +267,27 @@ class OSCamGlobals():
 				pass
 		return ret, result
 
+	def hideText(self, text):
+		return "\u2022" * len(text) if text and config.softcam.hideServerName.value else text
+
+	def readConfigFile(self, name):
+		"""Read a file of the softcam, return success and its text or the error message"""
+		webifok, api, url, signstatus, result = self.openWebIF(part="files", label=name, fmt="html")
+		text = CONTROL_CHARACTERS.sub("", result.decode("UTF-8", "replace"))
+		if webifok:
+			try:
+				xml = XML(text).find("file")
+				if xml is not None:
+					return True, (xml.text or "").strip()
+			except ParseError:
+				pass
+			text = _("Invalid response from WebIF.")
+		return False, text
+
 	def hideLogNames(self, line):  # The same data that the client list hides: the IP addresses and the reader that answered.
 		if config.softcam.hideServerName.value:
-			line = sub(r"\b\d{1,3}(?:\.\d{1,3}){3}\b", lambda match: "\u2022" * len(match.group()), line)
-			line = sub(r"(\) by )(\S+)", lambda match: match.group(1) + "\u2022" * len(match.group(2)), line)
+			line = sub(r"\b\d{1,3}(?:\.\d{1,3}){3}\b", lambda match: self.hideText(match.group()), line)
+			line = sub(r"(\) by )(\S+)", lambda match: f"{match.group(1)}{self.hideText(match.group(2))}", line)
 		return line
 
 	def colorizeLog(self, lines, widget):  # The colors follow the text color of the skin, so they are readable on light and on dark backgrounds.
@@ -354,8 +379,9 @@ class OSCamInfo(Screen, OSCamGlobals):
 			<widget source="key_entitlements" render="Label" position="1260,1020" size="250,42" font="Regular;30" halign="left" valign="center" foregroundColor="grey">
 				<convert type="ConditionalShowHide" />
 			</widget>
-			<widget source="key_menu" render="Label" position="1530,1020" size="150,42" font="Regular;30" halign="center" valign="center" foregroundColor="black" backgroundColor="grey" />
-			<widget source="key_exit" render="Label" position="1730,1020" size="150,42" font="Regular;30" halign="center" valign="center" foregroundColor="black" backgroundColor="grey" />
+			<widget source="key_menu" render="Label" position="1515,1020" size="120,42" font="Regular;30" halign="center" valign="center" foregroundColor="black" backgroundColor="grey" />
+			<widget source="key_info" render="Label" position="1650,1020" size="120,42" font="Regular;30" halign="center" valign="center" foregroundColor="black" backgroundColor="grey" />
+			<widget source="key_exit" render="Label" position="1785,1020" size="120,42" font="Regular;30" halign="center" valign="center" foregroundColor="black" backgroundColor="grey" />
 		</screen>
 		"""
 
@@ -389,9 +415,11 @@ class OSCamInfo(Screen, OSCamGlobals):
 		self["key_OK"] = StaticText()
 		self["key_entitlements"] = StaticText()
 		self["key_menu"] = StaticText(_("Menu"))
+		self["key_info"] = StaticText(_("Info"))
 		self["key_exit"] = StaticText(_("Exit"))
-		self["actions"] = HelpableActionMap(self, ["NavigationActions", "OkCancelActions", "ColorActions", "MenuActions"], {
-			"ok": (self.keyOk, _("Show details")),
+		self["actions"] = HelpableActionMap(self, ["NavigationActions", "OkCancelActions", "ColorActions", "MenuActions", "InfoActions"], {
+			"ok": (self.keyOk, _("Show entitlements")),
+			"info": (self.keyDetails, _("Show details")),
 			"cancel": (self.exit, _("Close the screen")),
 			"menu": (self.keyMenu, _("Open Settings")),
 			"red": (self.keyShutdown, _("Shutdown %s") % self.camName),
@@ -407,6 +435,7 @@ class OSCamInfo(Screen, OSCamGlobals):
 		self.onClose.append(self.closeActions)
 		self.onLayoutFinish.append(self.onLayoutFinished)
 		self.bgColors = parameters.get("OSCamInfoBGcolors", (0x10fcfce1, 0x10f1f6e6, 0x10e2e0ef))
+		self.errorColor = parameters.get("OSCamInfoErrorColor", None if "OSCamInfoBGcolors" in parameters else 0x10f6c9c9)  # Do not mix the default color with the colors of a skin.
 
 	def onLayoutFinished(self):
 		self.showHideKeyOk()
@@ -504,18 +533,14 @@ class OSCamInfo(Screen, OSCamGlobals):
 				request = client.get("request", {})
 				times = client.get("times", {})
 				currtype = client.get("type", "")
-				readeruser = unquote({"s": "root", "h": "root", "p": client.get("rname_enc", ""), "r": client.get("rname_enc", ""), "c": client.get("name_enc", "")}.get(currtype, na))
+				readeruser = unquote_plus({"s": "root", "h": "root", "p": client.get("rname_enc", ""), "r": client.get("rname_enc", ""), "c": client.get("name_enc", "")}.get(currtype, na))
 				au = {"-1": "ON", "0": "OFF", "1": "ACTIVE"}.get(client.get("au", na), na)
-				ip = connection.get("ip", "")
-				if ip and config.softcam.hideServerName.value:
-					ip = "\u2022" * len(ip)
+				ip = self.hideText(connection.get("ip", ""))
 				port = connection.get("port", na)
 				protocol = "\n".join(client.get("protocol", "").split(" "))
 				srinfo = "%s:%s@%s" % (request.get("srvid", na), request.get("caid", na), request.get("provid", na))
 				chinfo = "%s\n%s" % (request.get("chname", na), request.get("chprovider", na))
-				answered = request.get("answered", "")
-				if answered and config.softcam.hideServerName.value:
-					answered = "\u2022" * len(answered)
+				answered = self.hideText(request.get("answered", ""))
 				ecmtime = request.get("ecmtime", na)
 				lbvaluereader = "%s (%s ms)" % (answered, ecmtime) if answered and ecmtime else request.get("lbvalue", na)
 				login_iso = times.get("login")
@@ -538,10 +563,12 @@ class OSCamInfo(Screen, OSCamGlobals):
 						value = entitlement.get(element, "0")
 						value = int(value) if value.isdigit() else 0
 						maxentitlements = max(maxentitlements, value)
-				rulist.append((currtype, readeruser, totentitlements or maxentitlements))
+				rulist.append((currtype, readeruser, totentitlements or maxentitlements, client))
 				if currtype in ["p", "r"]:
 					status += "\n(%s entitlements)" % totentitlements if totentitlements else "\n(%s of %s cards)" % (locentitlements, maxentitlements)
 				bgcolor = self.bgColors[min({"p": 0, "r": 0, "c": 1}.get(currtype, 2), len(self.bgColors) - 1)]
+				if self.errorColor is not None and currtype in ["p", "r"] and STATUS_ERROR.search(connection.get("status", "")):
+					bgcolor = self.errorColor
 				outlist.append((bgcolor, currtype, readeruser, au, ip, port, protocol, srinfo, chinfo, lbvaluereader, loginfmt, status))
 			outlist.sort(key=lambda val: CLIENT_ORDER.get(val[1], 6))  # sort according column 'client type' by customized sort order
 			rulist.sort(key=lambda val: CLIENT_ORDER.get(val[0], 6))  # sort according column 'client type' by customized sort order
@@ -609,6 +636,12 @@ class OSCamInfo(Screen, OSCamGlobals):
 		if self.rulist and self.rulist[idx][2] > 0 and self.rulist[idx][0] in ["p", "r"]:
 			self.loop.stop()
 			self.session.openWithCallback(self.keyCallback, OSCamEntitlements, self.rulist[idx][1])
+
+	def keyDetails(self):
+		idx = self["outlist"].getSelectedIndex()
+		if self.rulist and idx < len(self.rulist):
+			self.loop.stop()
+			self.session.openWithCallback(self.menuCallback, OSCamInfoDetails, self.rulist[idx][3], self.rulist[idx][1])
 
 	def keyMenu(self):
 		self.session.openWithCallback(self.menuCallback, OSCamInfoSetup)
@@ -894,7 +927,7 @@ class OSCamEntitlements(Screen, OSCamGlobals):
 			bgcoloridx = 0
 			na = _("n/a")
 			for client in self.clients:
-				if client.get("type", "") in ["p", "r"] and client.get("rname_enc", "") == self.readeruser:
+				if client.get("type", "") in ["p", "r"] and unquote_plus(client.get("rname_enc", "")) == self.readeruser:
 					for entitle in client.get("connection", {}).get("entitlements", []):
 						bgcolor = self.bgColors[bgcoloridx]
 						caid = entitle.get("caid", "")
@@ -1107,6 +1140,339 @@ class OSCamInfoCapability(Screen, OSCamGlobals):
 
 	def exit(self):
 		self.close()
+
+
+class OSCamInfoDetails(Screen, OSCamGlobals):
+	skin = """
+		<screen name="OSCamInfoDetails" position="center,center" size="1300,1000" backgroundColor="#10101010" title="OSCamInfo Details" flags="wfNoBorder" resolution="1920,1080">
+			<widget source="Title" render="Label" position="15,15" size="1270,60" font="Regular;40" halign="center" valign="center" foregroundColor="white" backgroundColor="#10101010" />
+			<widget name="detailtext" position="15,85" size="1270,825" font="Regular;28" halign="left" valign="top" foregroundColor="black" backgroundColor="#ECEAF6" splitPosition="340" splitSeparated="1" splitCharacter="|" splitMargin="10" scrollbarMode="showOnDemand" scrollbarForegroundColor="black" />
+			<eLabel name="red" position="20,925" size="10,65" backgroundColor="red" zPosition="1" />
+			<eLabel name="green" position="295,925" size="10,65" backgroundColor="green" zPosition="1" />
+			<eLabel name="yellow" position="570,925" size="10,65" backgroundColor="yellow" zPosition="1" />
+			<widget source="key_red" render="Label" position="40,935" size="245,42" font="Regular;28" halign="left" valign="center" foregroundColor="grey" />
+			<widget source="key_green" render="Label" position="315,935" size="245,42" font="Regular;28" halign="left" valign="center" foregroundColor="grey" />
+			<widget source="key_yellow" render="Label" position="590,935" size="245,42" font="Regular;28" halign="left" valign="center" foregroundColor="grey" />
+			<widget source="key_exit" render="Label" position="1135,935" size="150,42" font="Regular;30" halign="center" valign="center" foregroundColor="black" backgroundColor="grey" />
+		</screen>
+		"""
+
+	def __init__(self, session, client, name):
+		Screen.__init__(self, session)
+		self.skinName = "OSCamInfoDetails"
+		self.setTitle(_("OSCamInfo: Details for '%s'") % name)
+		self.client = client
+		self.name = name
+		self.detailsClosed = False
+		self.fetchInProgress = False
+		clientType = client.get("type", "")
+		self.isReader = clientType in ["p", "r"]
+		self.canDisconnect = clientType == "c" and "dvbapi" not in client.get("protocol", "").lower()  # OSCam refuses to disconnect DVB-API.
+		self["detailtext"] = ScrollLabel()
+		self["key_red"] = StaticText(_("Disconnect") if self.canDisconnect else "")
+		self["key_green"] = StaticText(_("Restart reader") if self.isReader else "")
+		self["key_yellow"] = StaticText(_("Readers/Users"))
+		self["key_exit"] = StaticText(_("Exit"))
+		self["actions"] = HelpableActionMap(self, ["NavigationActions", "OkCancelActions", "ColorActions"], {
+			"ok": (self.close, _("Close the screen")),
+			"cancel": (self.close, _("Close the screen")),
+			"red": (self.keyDisconnect, _("Disconnect this client")),
+			"green": (self.keyRestartReader, _("Restart this reader")),
+			"yellow": (self.keySwitchList, _("Enable or disable readers and users")),
+			"pageUp": (self["detailtext"].goPageUp, _("Move up a page")),
+			"up": (self["detailtext"].goLineUp, _("Move up a line")),
+			"down": (self["detailtext"].goLineDown, _("Move down a line")),
+			"pageDown": (self["detailtext"].goPageDown, _("Move down a page"))
+			}, prio=1, description=_("OSCamInfo Details Actions"))
+		self["actions"].setEnabledAction("red", self.canDisconnect)
+		self["actions"].setEnabledAction("green", self.isReader)
+		self.loop = eTimer()
+		self.loop.callback.append(self._triggerUpdate)
+		self.onClose.append(self.closeDetails)
+		self.onLayoutFinish.append(self.onLayoutFinished)
+
+	def onLayoutFinished(self):
+		self.showDetails()
+		if config.oscaminfo.autoUpdate.value:
+			self.loop.start(config.oscaminfo.autoUpdate.value * 1000, False)
+
+	def showDetails(self):
+		def duration(seconds):
+			return str(timedelta(seconds=int(float(seconds)))) if seconds else ""
+
+		request = self.client.get("request", {})
+		times = self.client.get("times", {})
+		connection = self.client.get("connection", {})
+		history = [int(x) for x in request.get("ecmhistory", "").split(",") if x.strip().isdigit()]
+		answers = [x for x in history if x > 0]
+		caid = request.get("caid", "")
+		ecmTime = request.get("ecmtime", "")
+		details = [
+			(_("Status"), connection.get("status", "")),
+			(_("Description"), self.client.get("desc", "")),
+			(_("Protocol"), self.client.get("protocol", "")),
+			(_("IP address"), self.hideText(connection.get("ip", ""))),
+			(_("Port"), connection.get("port", "")),
+			(_("Channel"), request.get("chname", "")),
+			(_("Provider"), request.get("chprovider", "")),
+			(_("CAID:ProvID"), f"{caid}:{request.get('provid', '')}" if caid.strip("0") else ""),
+			(_("Service ID"), request.get("srvid", "") if caid.strip("0") else ""),
+			(_("Answered by"), self.hideText(request.get("answered", ""))),
+			(_("ECM time"), f"{ecmTime} ms" if ecmTime.isdigit() and int(ecmTime) else ""),
+			(_("ECM min / avg / max"), f"{min(answers)} / {sum(answers) // len(answers)} / {max(answers)} ms" if answers else ""),
+			(_("Loadbalancer value"), request.get("lbvalue", "") if self.isReader else ""),
+			(_("Online"), duration(times.get("online", ""))),
+			(_("Idle"), duration(times.get("idle", ""))),
+			(_("Last ECM times"), ", ".join(str(x) for x in history) if answers else "")
+		]
+		detailText = self["detailtext"]
+		position = detailText.currentPosition
+		detailText.setText("\n".join(f"{label}|{value}" for label, value in details if value))
+		detailText.setPos(position)
+
+	def _triggerUpdate(self):
+		self._request()
+
+	def _request(self, params=None):
+		"""Fetch the status in background thread, params are the parameters of an action"""
+		def fetchStatus():
+			webifok, client, readOnly, message = False, None, False, ""
+			try:
+				webifok, client, readOnly, message = self.fetchClient(current)
+				if params and webifok and not readOnly and (client or self.isReader):  # Many versions execute the command even if the WebIF is read only.
+					webifok, client, readOnly, message = self.fetchClient(current, params)
+			finally:
+				callFromThread(self._statusReceived, params is not None, webifok, client, readOnly, message)
+
+		current = self.client
+		if params or not self.fetchInProgress:
+			self.fetchInProgress = True
+			callInThread(fetchStatus)
+
+	def fetchClient(self, current, params=None):
+		webifok, api, url, signstatus, result = self.openWebIF(params=params)
+		if not webifok:
+			return False, None, False, result.decode("UTF-8", "ignore")
+		jsonData = self.parseWebIFJSON(result, (api or "").removesuffix("api"))
+		if jsonData is None:
+			return False, None, False, _("Invalid JSON response from WebIF. Status information may be out of date.")
+		return True, self.findClient(current, jsonData.get("status", {}).get("client", [])), str(jsonData.get("readonly", "0")) == "1", ""
+
+	def findClient(self, current, clients):
+		keys = ("type", "rname_enc") if current.get("type", "") in ["p", "r"] else ("thid",)  # A restarted reader has a new thread.
+		return next((client for client in clients if all(client.get(key) == current.get(key) for key in keys)), None)
+
+	def _statusReceived(self, isAction, webifok, client, readOnly, message):
+		if getattr(self, "detailsClosed", True):
+			return
+		self.fetchInProgress = False
+		if client:
+			self.client = client
+			self.showDetails()
+		if isAction:
+			if not webifok:
+				self.session.open(MessageBox, _("Unexpected error accessing WebIF: %s") % message, MessageBox.TYPE_ERROR, timeout=5)
+			elif readOnly:
+				self.session.open(MessageBox, _("The command was not executed: the WebIF is read only."), MessageBox.TYPE_ERROR, timeout=5)
+			elif self.canDisconnect:
+				self.close()
+
+	def keyDisconnect(self):
+		def disconnectCallback(answer):
+			if answer:
+				self._request({"action": "kill", "threadid": self.client.get("thid", "").removeprefix("id_")})
+
+		if self.canDisconnect:
+			self.session.openWithCallback(disconnectCallback, MessageBox, _("Do you really want to disconnect '%s'?") % self.name, MessageBox.TYPE_YESNO, timeout=10, default=False)
+
+	def keyRestartReader(self):
+		def restartCallback(answer):
+			if answer:
+				self._request({"action": "restart", "label": self.name})
+
+		if self.isReader:
+			self.session.openWithCallback(restartCallback, MessageBox, _("Do you really want to restart the reader '%s'?") % self.name, MessageBox.TYPE_YESNO, timeout=10, default=False)
+
+	def keySwitchList(self):
+		self.session.open(OSCamInfoSwitchList)
+
+	def closeDetails(self):
+		self.detailsClosed = True
+		self.loop.stop()
+
+
+class OSCamInfoSwitchList(Screen, OSCamGlobals):
+	COLOR_ENABLED = 0x10e6f6e6
+	COLOR_DISABLED = 0x10d0d0d0
+
+	skin = """
+		<screen name="OSCamInfoSwitchList" position="center,center" size="1300,1000" backgroundColor="#10101010" title="OSCamInfo Readers and Users" flags="wfNoBorder" resolution="1920,1080">
+			<widget source="Title" render="Label" position="15,15" size="1270,60" font="Regular;40" halign="center" valign="center" foregroundColor="white" backgroundColor="#10101010" />
+			<widget source="switchlist" render="Listbox" position="15,85" size="1270,825" backgroundColor="#10b3b3b3" enableWrapAround="1" scrollbarMode="showOnDemand">
+				<convert type="TemplatedMultiContent">
+					{"template": [  # index 0 is backgroundcolor
+					MultiContentEntryText(pos=(0,0), size=(498,53), font=0, flags=RT_HALIGN_LEFT|RT_VALIGN_CENTER, color=0x000000, backcolor=MultiContentTemplateColor(0), text=1),  # name
+					MultiContentEntryText(pos=(500,0), size=(248,53), font=0, flags=RT_HALIGN_CENTER|RT_VALIGN_CENTER, color=0x000000, backcolor=MultiContentTemplateColor(0), text=2),  # protocol
+					MultiContentEntryText(pos=(750,0), size=(318,53), font=0, flags=RT_HALIGN_CENTER|RT_VALIGN_CENTER, color=0x000000, backcolor=MultiContentTemplateColor(0), text=3),  # status
+					MultiContentEntryText(pos=(1070,0), size=(200,53), font=0, flags=RT_HALIGN_CENTER|RT_VALIGN_CENTER, color=0x000000, backcolor=MultiContentTemplateColor(0), text=4)  # enabled
+					], "fonts": [gFont("Regular",27)], "itemHeight":55
+					}
+				</convert>
+			</widget>
+			<eLabel name="green" position="20,925" size="10,65" backgroundColor="green" zPosition="1" />
+			<eLabel name="yellow" position="320,925" size="10,65" backgroundColor="yellow" zPosition="1" />
+			<widget source="key_green" render="Label" position="40,935" size="270,42" font="Regular;30" halign="left" valign="center" foregroundColor="grey" />
+			<widget source="key_yellow" render="Label" position="340,935" size="270,42" font="Regular;30" halign="left" valign="center" foregroundColor="grey" />
+			<widget source="key_exit" render="Label" position="1135,935" size="150,42" font="Regular;30" halign="center" valign="center" foregroundColor="black" backgroundColor="grey" />
+		</screen>
+		"""
+
+	def __init__(self, session):
+		Screen.__init__(self, session)
+		self.skinName = "OSCamInfoSwitchList"
+		self.listClosed = False
+		self.requestInProgress = False
+		self.showUsers = False
+		self.keepSelection = False
+		self.entries = []  # (name, protocol, status, enabled)
+		self["switchlist"] = List([])
+		self["key_green"] = StaticText()
+		self["key_yellow"] = StaticText()
+		self["key_exit"] = StaticText(_("Exit"))
+		self["actions"] = HelpableActionMap(self, ["OkCancelActions", "ColorActions"], {
+			"cancel": (self.close, _("Close the screen")),
+			"green": (self.keySwitch, _("Enable or disable the selected entry")),
+			"yellow": (self.keyMode, _("Change between readers and users"))
+			}, prio=1, description=_("OSCamInfo Readers and Users Actions"))
+		self.onClose.append(self.closeList)
+		self.onLayoutFinish.append(self.onLayoutFinished)
+
+	def onLayoutFinished(self):
+		self["switchlist"].onSelectionChanged.append(self.updateKeys)
+		self._request()
+
+	def updateKeys(self):
+		entry = self.getEntry()
+		self["key_green"].setText((_("Disable") if entry[3] else _("Enable")) if entry else "")
+		self["key_yellow"].setText(_("Readers") if self.showUsers else _("Users"))
+
+	def updateTitle(self):
+		self.setTitle(f"OSCamInfo: {_('Users') if self.showUsers else _('Readers')} ({sum(1 for entry in self.entries if entry[3])}/{len(self.entries)})")
+
+	def getEntry(self):
+		index = self["switchlist"].getSelectedIndex() or 0
+		return self.entries[index] if 0 <= index < len(self.entries) else None
+
+	def _request(self, name=None, enable=False):
+		"""Fetch the list in background thread, enable or disable an entry before"""
+		def fetchList():
+			success, readOnly, entries = False, False, _("Invalid response from WebIF.")
+			try:
+				fetch = self.fetchUsers if showUsers else self.fetchReaders
+				success, readOnly, entries = fetch()
+				if name is not None and success and not readOnly:  # Many versions execute the command even if the WebIF is read only.
+					success, readOnly, entries = fetch({"action": "enable" if enable else "disable", "user" if showUsers else "label": name})
+			finally:
+				callFromThread(self._listReceived, showUsers, name, enable, success, readOnly, entries)
+
+		showUsers = self.showUsers
+		if not self.requestInProgress:
+			self.requestInProgress = True
+			callInThread(fetchList)
+
+	def fetchReaders(self, params=None):
+		webifok, api, url, signstatus, result = self.openWebIF(part="readerlist", params=params)
+		if not webifok:
+			return False, False, result.decode("UTF-8", "ignore")
+		jsonData = self.parseWebIFJSON(result, (api or "").removesuffix("api"))
+		if jsonData is None:
+			return False, False, _("Invalid response from WebIF.")
+		entries = []
+		for reader in jsonData.get("readers", []):
+			status = HTML_TAG.sub("", reader.get("status", "")).strip()
+			entries.append((unquote_plus(reader.get("label", "")), reader.get("protocol", ""), status, str(reader.get("enabled", "1")) == "1"))
+		names = [entry[0] for entry in entries]
+		entries += [entry for entry in self.fetchConfiguredReaders((api or "").removesuffix("api")) if entry[0] not in names]
+		return True, str(jsonData.get("readonly", "0")) == "1", entries
+
+	def fetchConfiguredReaders(self, cam):  # Some versions do not list the disabled readers.
+		readers = []
+		success, text = self.readConfigFile(f"{cam}.server")
+		for line in text.splitlines() if success else []:
+			line = line.strip()
+			option, separator, value = (x.strip() for x in line.partition("="))
+			if line.lower() == "[reader]":
+				readers.append({})
+			elif line.startswith("["):
+				readers.append(None)
+			elif readers and readers[-1] is not None and separator:
+				readers[-1][option.lower()] = value
+		return [(reader["label"], reader.get("protocol", ""), "", (reader.get("enable") or "1") != "0") for reader in readers if reader and reader.get("label")]
+
+	def fetchUsers(self, params=None):
+		webifok, api, url, signstatus, result = self.openWebIF(part="userstats", fmt="html", params=params)
+		if not webifok:
+			return False, False, result.decode("UTF-8", "ignore")
+		try:
+			xml = XML(CONTROL_CHARACTERS.sub("", result.decode("UTF-8", "replace")))
+		except ParseError:
+			return False, False, _("Invalid response from WebIF.")
+		entries = []
+		for user in xml.iter("user"):
+			status = user.get("status", "")
+			entries.append((user.get("name", ""), user.get("protocol", ""), status.replace("(disabled)", "").strip(), "disabled" not in status))
+		return True, xml.get("readonly", "0") == "1", entries
+
+	def _listReceived(self, showUsers, name, enable, success, readOnly, entries):
+		if getattr(self, "listClosed", True):  # Screen.doClose clears instance attributes before a pending request may finish.
+			return
+		self.requestInProgress = False
+		if showUsers != self.showUsers:  # The user changed the list in the meantime.
+			self._request()
+			return
+		if success:
+			self.entries = entries
+			switchList = [(self.COLOR_ENABLED if entry[3] else self.COLOR_DISABLED, f" {entry[0]}", entry[1], entry[2], _("Enabled") if entry[3] else _("Disabled")) for entry in entries]
+			if switchList and self.keepSelection:
+				self["switchlist"].updateList(switchList)
+			else:
+				self["switchlist"].setList(switchList)
+				self["switchlist"].setIndex(0)
+				self.keepSelection = True
+			self.updateTitle()
+			self.updateKeys()
+		if not success:
+			message = _("Unexpected error accessing WebIF: %s") % entries
+		elif name is not None and readOnly:
+			message = _("The command was not executed: the WebIF is read only.")
+		elif name is not None and (name, enable) not in [(entry[0], entry[3]) for entry in entries]:
+			message = _("'%s' was not changed.") % name
+		else:
+			return
+		self.session.open(MessageBox, message, MessageBox.TYPE_ERROR, timeout=5)
+
+	def keySwitch(self):
+		def switchCallback(answer):
+			if answer:
+				self._request(entry[0], not entry[3])
+
+		entry = self.getEntry()
+		if entry and not self.requestInProgress:
+			if entry[3]:
+				self.session.openWithCallback(switchCallback, MessageBox, _("Do you really want to disable '%s'?") % entry[0], MessageBox.TYPE_YESNO, timeout=10, default=False)
+			else:
+				switchCallback(True)
+
+	def keyMode(self):
+		self.showUsers = not self.showUsers
+		self.entries = []
+		self.keepSelection = False
+		self.updateTitle()
+		self.updateKeys()
+		self._request()
+
+	def closeList(self):
+		self.listClosed = True
 
 
 class OSCamInfoLog(Screen, OSCamGlobals):
