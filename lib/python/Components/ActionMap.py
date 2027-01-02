@@ -312,6 +312,21 @@ class NumberActionMap(ActionMap):
 		return result
 
 
+def getCommonHelpText(action):  # Return the default help text for common actions, None if there is no default.
+	if action.isdigit():
+		return _("Number or SMS style data entry")
+	return {
+		"bottom": _("Move to the last line / screen"),
+		"cancel": _("Close the screen"),
+		"close": _("Close the screen and exit all menus"),
+		"down": _("Move down a line"),
+		"pageDown": _("Move down a screen"),
+		"pageUp": _("Move up a screen"),
+		"top": _("Move to the first line / screen"),
+		"up": _("Move up a line")
+	}.get(action)
+
+
 # An ActionMap which automatically puts the actions into the helpList.
 #
 # A context list is allowed, and for backward compatibility, a single
@@ -324,6 +339,9 @@ class NumberActionMap(ActionMap):
 # ActionMapconstructor,	the collected help strings (with correct
 # context, action) is added to the screen's "helpList", which will
 # be picked up by the "Screen".
+#
+# Use 0 as the help text to get the default text for common actions,
+# e.g. "up": (self.keyUp, 0).
 #
 class HelpableActionMap(ActionMap):
 	def __init__(self, parent, contexts, actions=None, prio=0, description=None):
@@ -338,7 +356,7 @@ class HelpableActionMap(ActionMap):
 				if not isinstance(response, (list, tuple)):
 					response = (response, None)
 				if queryKeyBinding(context, action):
-					actionList.append((action, response[1]))
+					actionList.append((action, getCommonHelpText(action) if response[1] == 0 else response[1]))
 				actionDict[action] = response[0]
 			parent.helpList.append((self, context, actionList))
 		ActionMap.__init__(self, contexts, actionDict, prio, parentScreen=parent)
@@ -346,11 +364,13 @@ class HelpableActionMap(ActionMap):
 	def addAction(self, parent, context, action, response):
 		if not isinstance(response, (list, tuple)):
 			response = (response, None)
-		elif queryKeyBinding(context, action) and response[1]:
-			for (actionMap, oldContext, actions) in parent.helpList:
-				if oldContext == context and actionMap == self:
-					actions.append((action, response[1]))
-					break
+		elif queryKeyBinding(context, action):
+			helpText = getCommonHelpText(action) if response[1] == 0 else response[1]
+			if helpText:
+				for (actionMap, oldContext, actions) in parent.helpList:
+					if oldContext == context and actionMap == self:
+						actions.append((action, helpText))
+						break
 		ActionMap.addAction(self, action, response[0])
 
 	def removeAction(self, parent, context, action):
